@@ -23,13 +23,24 @@ if (!connectionString) {
 export const databaseUrl: string = connectionString;
 
 /**
+ * Seconds an unused connection stays open. Longer than the most frequent
+ * background job (the status snapshot, every 5 minutes) so the pool keeps a
+ * warm connection between ticks instead of reconnecting for each one: at 30 s
+ * the pool emptied between almost every tick and request, and production
+ * opened ~120 connections an hour, each a TLS handshake, a SCRAM login, a new
+ * server backend and postgres.js's type lookup. Connections are still recycled
+ * by postgres.js's default `max_lifetime` (30-60 minutes).
+ */
+const IDLE_TIMEOUT_SECONDS = 10 * 60;
+
+/**
  * `prepare: false` because the shared instance sits behind a connection pooler
  * for other tenants; prepared statements do not survive a pooled connection
  * being handed to another session.
  */
 export const sql = postgres(connectionString, {
   max: Number(process.env.DATABASE_POOL_MAX ?? 10),
-  idle_timeout: 30,
+  idle_timeout: IDLE_TIMEOUT_SECONDS,
   connect_timeout: 10,
   prepare: false,
   onnotice: () => {
