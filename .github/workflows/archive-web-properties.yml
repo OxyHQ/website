@@ -42,7 +42,7 @@ jobs:
           set -u
           URLS="
           https://oxy.so
-          https://mention.earth
+          https://mention.org
           https://fairco.in
           https://syra.fm
           https://homiio.com

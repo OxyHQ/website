@@ -2,7 +2,7 @@
  * Helpers for building Mention compose-intent deep links.
  *
  * Mention exposes a Twitter-style intent endpoint at
- * `https://mention.earth/compose` that pre-fills the composer with text, a
+ * `https://mention.org/compose` that pre-fills the composer with text, a
  * URL, hashtags, and an optional `via @handle` attribution. Full parameter
  * reference: `packages/frontend/docs/INTENT_URL.md` in the Mention repo.
  *
@@ -12,7 +12,7 @@
  */
 
 /** Base intent URL — all share buttons point at this single endpoint. */
-const MENTION_COMPOSE_URL = 'https://mention.earth/compose';
+const MENTION_COMPOSE_URL = 'https://mention.org/compose';
 
 export interface MentionShareParams {
   /** Pre-filled body text. */

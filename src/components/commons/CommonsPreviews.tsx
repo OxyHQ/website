@@ -73,7 +73,7 @@ export default function CommonsPreviews() {
             />
             <h3>Sign in to Mention</h3>
             <p className="commons-preview-description">
-              mention.earth
+              mention.org
               <br />
               Chrome on your computer
             </p>

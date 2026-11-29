@@ -84,7 +84,7 @@ const SOCIAL_URLS = {
   linkedIn: 'https://www.linkedin.com/company/oxyhq/',
   x: 'https://x.com/oxyhqinc',
   facebook: 'https://facebook.com/OxyHQ',
-  mention: 'https://mention.earth/@oxy',
+  mention: 'https://mention.org/@oxy',
 } as const;
 
 interface LegalLink {

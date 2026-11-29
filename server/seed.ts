@@ -443,7 +443,7 @@ async function seed() {
       tagline: 'Open social network',
       description:
         'A social network built on respect. No engagement-maxxing algorithms, no surveillance ads — just genuine connection on the open fediverse. Your profile, your content, your unique link.',
-      href: 'https://mention.earth/',
+      href: 'https://mention.org/',
       landingUrl: '/mention',
       external: false,
       cta: 'Explore Mention',
@@ -1543,7 +1543,7 @@ async function seed() {
       type: 'video',
       coverImage: academyCoverImages[6],
       category: categoryRef('advanced'),
-      href: 'https://mention.earth/',
+      href: 'https://mention.org/',
       external: true,
       featured: false,
       status: 'published',
