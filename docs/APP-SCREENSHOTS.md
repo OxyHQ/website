@@ -7,7 +7,7 @@ WebP versions. Marketing images keep the existing photographic device mockups in
 
 | App | Production source | View and mockup |
 | --- | --- | --- |
-| Mention | https://mention.earth/@mention | Public product profile and Deck announcement inside the original blue-lit laptop |
+| Mention | https://mention.org/@mention | Public product profile and Deck announcement inside the original blue-lit laptop |
 | Alia | https://alia.onl/ | Conversation start screen inside the original purple-lit laptop |
 | Inbox | https://inbox.oxy.so/ | Signed-in message list with example content inside the original blue phone |
 | Homiio | https://homiio.com/ | Public home search and city discovery inside the original phone on warm stone |

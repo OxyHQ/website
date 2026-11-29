@@ -95,13 +95,13 @@ describe('shared SEO output', () => {
 
   test('external canonicals never advertise a competing locale set', () => {
     const { head } = renderSEO(
-      { ...input, canonicalUrl: 'https://mention.earth/jobs/example/' },
+      { ...input, canonicalUrl: 'https://mention.org/jobs/example/' },
       null,
       {
         locales: [{ code: 'es', translationReady: true }],
       },
     );
-    expect(head).toContain('href="https://mention.earth/jobs/example/"');
+    expect(head).toContain('href="https://mention.org/jobs/example/"');
     expect(head).not.toContain('hreflang');
   });
 

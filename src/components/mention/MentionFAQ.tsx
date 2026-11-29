@@ -32,7 +32,7 @@ const MENTION_FAQ_GROUPS = [
       {
         question: 'Can I choose my own Mention link?',
         answer:
-          'Yes. Claim a unique mention.earth link and use it as a portable address for your public presence.',
+          'Yes. Claim a unique mention.org link and use it as a portable address for your public presence.',
       },
       {
         question: 'Can I leave Mention with my data?',

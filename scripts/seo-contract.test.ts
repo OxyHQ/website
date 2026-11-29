@@ -30,7 +30,7 @@ describe('internal links point at the canonical URL', () => {
     // A real file in public/ — a slash here is a 404, not a redirect.
     expect(canonicalTo('/llms.txt')).toBe('/llms.txt');
     expect(canonicalTo('/og-default.png')).toBe('/og-default.png');
-    expect(canonicalTo('https://mention.earth/@oxy')).toBe('https://mention.earth/@oxy');
+    expect(canonicalTo('https://mention.org/@oxy')).toBe('https://mention.org/@oxy');
     // An absolute link to our own origin is an internal link written the long
     // way, and it 308s just the same.
     expect(canonicalTo('https://oxy.so/newsroom')).toBe('https://oxy.so/newsroom/');

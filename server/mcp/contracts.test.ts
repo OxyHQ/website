@@ -47,7 +47,7 @@ async function seed(): Promise<Seed> {
     .values({
       productId: 'mention',
       name: 'Mention',
-      href: 'https://mention.earth',
+      href: 'https://mention.org',
       brand: '#111111',
       mark: 'M',
       category: category._id,
