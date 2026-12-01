@@ -69,6 +69,20 @@ describe('shared SEO output', () => {
     expect(head).not.toContain('og:image:width');
   });
 
+  test('uses the normal share image on Codea pages', () => {
+    for (const canonicalPath of [
+      '/codea/',
+      '/codea/extension/',
+      '/apps/codea/',
+      '/apps/codex-extension/',
+    ]) {
+      const { head } = renderSEO({ ...input, canonicalPath, ogImage: '/og-default.png' });
+      expect(head).toContain('property="og:image" content="https://oxy.so/og-default.png"');
+      expect(head).toContain('name="twitter:image" content="https://oxy.so/og-default.png"');
+      expect(head).not.toContain('og:image:width');
+    }
+  });
+
   test('empty editorial fields cannot erase a page title or description', () => {
     const empty: SeoData = {
       ...cms,
