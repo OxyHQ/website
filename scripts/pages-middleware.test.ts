@@ -71,6 +71,38 @@ test('an existing locale document is never replaced by the application shell', a
   expect(requests).toEqual([undefined]);
 });
 
+test('FairCoin wallet serves its dedicated share tags in the static document', async () => {
+  const { head } = renderSEO({
+    title: 'FAIRWallet',
+    description: 'Wallet',
+    canonicalPath: '/faircoin/wallet',
+  });
+  const fetchMock = spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
+  const visited: string[] = [];
+  try {
+    const result = await onRequest({
+      request: new Request('https://fairco.in/wallet/'),
+      env: {},
+      next: async (request?: Request) => {
+        visited.push(request ? new URL(request.url).pathname : '');
+        return new Response(`<html><head>${head}</head></html>`, {
+          headers: { 'Content-Type': 'text/html' },
+        });
+      },
+    } as unknown as Parameters<typeof onRequest>[0]);
+    const html = await result.text();
+    expect(visited).toEqual(['/faircoin/wallet/']);
+    expect(html).toContain(
+      'property="og:image" content="https://fairco.in/images/social/faircoin-wallet.jpg?v=2"',
+    );
+    expect(html).toContain(
+      'name="twitter:image" content="https://fairco.in/images/social/faircoin-wallet.jpg?v=2"',
+    );
+  } finally {
+    fetchMock.mockRestore();
+  }
+});
+
 test('FairCoin receives its own metadata and identity before JavaScript runs', async () => {
   const { head } = renderSEO(
     {
@@ -97,6 +129,12 @@ test('FairCoin receives its own metadata and identity before JavaScript runs', a
     } as unknown as Parameters<typeof onRequest>[0]);
     const html = await result.text();
     expect(html).toContain('href="https://fairco.in/"');
+    expect(html).toContain(
+      'property="og:image" content="https://fairco.in/images/social/faircoin.jpg?v=2"',
+    );
+    expect(html).toContain(
+      'name="twitter:image" content="https://fairco.in/images/social/faircoin.jpg?v=2"',
+    );
     expect(html).toContain('"name":"FairCoin"');
     expect(html).toContain('"@id":"https://fairco.in/#website"');
     expect(html).not.toContain('"@type":"Organization"');

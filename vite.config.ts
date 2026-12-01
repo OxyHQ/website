@@ -188,10 +188,9 @@ export default defineConfig(({ mode }) => ({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     ViteImageOptimizer({
-      // The canonical Kaana SVG is a byte-pinned source asset. Running it
-      // through SVGO would both invalidate that identity and crash on its
-      // referenced compositing groups.
-      exclude: /kaana\.svg$/,
+      // Keep Kaana's byte-pinned SVG and the final, already optimized share
+      // JPEGs intact. Re-encoding the illustrations introduces color fringes.
+      exclude: /(?:kaana\.svg|images\/social\/[\w-]+\.jpg)$/,
       jpg: { quality: 80, progressive: true },
       jpeg: { quality: 80, progressive: true },
       png: { quality: 80, effort: 4 },
