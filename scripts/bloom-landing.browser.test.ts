@@ -265,6 +265,8 @@ try {
     context.setDefaultTimeout(COLD_RENDER_TIMEOUT);
     await context.addInitScript((mode) => localStorage.setItem('theme', mode), mode);
     const page = await context.newPage();
+    // Components such as the calendar also render their own level-one heading.
+    const heroHeading = page.locator('main .bloom-landing > section:first-of-type > h1');
     observeRendering(page);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -287,7 +289,7 @@ try {
       .evaluate((node) => getComputedStyle(node).backgroundColor);
     await page.unroute('**/*.js');
     await page.reload();
-    await page.locator('main h1').waitFor();
+    await heroHeading.waitFor();
     invariant(
       (await page
         .locator('.bloom-landing')
@@ -679,9 +681,9 @@ try {
       'mobile gallery is not one column',
     );
     await page.goto(`${origin}/es/bloom/`);
-    await page.locator('main h1').waitFor();
+    await heroHeading.waitFor();
     invariant(
-      !(await page.locator('main h1').innerText()).includes('React Design System'),
+      !(await heroHeading.innerText()).includes('React Design System'),
       'Spanish hero is not translated',
     );
     await assertNoOverflow(page);
