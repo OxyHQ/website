@@ -266,7 +266,7 @@ try {
     await context.addInitScript((mode) => localStorage.setItem('theme', mode), mode);
     const page = await context.newPage();
     // Components such as the calendar also render their own level-one heading.
-    const heroHeading = page.locator('main .bloom-landing > section:first-of-type > h1');
+    const heroHeading = page.locator('.bloom-landing main > section:first-of-type > h1');
     observeRendering(page);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
