@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { appSocialImage } from '../data/appSocialImages';
 import { useLocaleContext, DEFAULT_LOCALE, type Locale } from '../lib/i18n';
 import {
   brandConfig,
@@ -98,9 +99,10 @@ export default function SEO({
     cmsRoute,
     locale === DEFAULT_LOCALE,
   );
-  // A page hands over a site-relative path (the same artwork its card shows);
-  // og:image has to be absolute.
-  const pageImage = cmsRoute?.ogImage ?? ogImage ?? cms?.ogImage;
+  // App pages use share art dedicated to their product. Other pages can still
+  // supply site-relative or external artwork through their props or the CMS.
+  const productImage = brand === 'oxy' ? appSocialImage(canonicalPath) : undefined;
+  const pageImage = productImage ?? cmsRoute?.ogImage ?? ogImage ?? cms?.ogImage;
   const image = pageImage
     ? pageImage.startsWith('/')
       ? `${origin}${pageImage}`
@@ -175,6 +177,9 @@ export default function SEO({
       <meta property="og:description" content={metaDescription} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={image} />
+      {productImage && <meta property="og:image:width" content="1200" />}
+      {productImage && <meta property="og:image:height" content="630" />}
+      {productImage && <meta property="og:image:type" content="image/jpeg" />}
       <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={siteName} />

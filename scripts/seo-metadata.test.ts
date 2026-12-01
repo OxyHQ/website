@@ -55,6 +55,20 @@ describe('shared SEO output', () => {
     expect(head).toContain('content="Choose your Oxy plan."');
   });
 
+  test('advertises the dedicated card for an app and its product page', () => {
+    const ogImage = 'https://oxy.so/images/social/mention.jpg';
+    for (const canonicalPath of ['/mention/', '/apps/mention']) {
+      const { head } = renderSEO({ ...input, canonicalPath, ogImage: '/old.png' });
+      expect(head).toContain(`property="og:image" content="${ogImage}"`);
+      expect(head).toContain(`name="twitter:image" content="${ogImage}"`);
+      expect(head).toContain('property="og:image:width" content="1200"');
+      expect(head).toContain('property="og:image:height" content="630"');
+    }
+    const { head } = renderSEO({ ...input, canonicalPath: '/apps/unlisted', ogImage: '/old.png' });
+    expect(head).toContain('property="og:image" content="https://oxy.so/old.png"');
+    expect(head).not.toContain('og:image:width');
+  });
+
   test('empty editorial fields cannot erase a page title or description', () => {
     const empty: SeoData = {
       ...cms,
