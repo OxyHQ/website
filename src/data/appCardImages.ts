@@ -1,10 +1,6 @@
 /**
- * One piece of artwork per product route.
- *
- * The homepage renders it (the "Apps that put people first" cards, and the
- * Commons band), the route's own page uses it as its OG image, and
- * `scripts/prerender.ts` emits the same URL into the static `<head>` — so what
- * someone sees on the page is what a link preview shows.
+ * Product artwork used on the homepage and as a fallback on app pages.
+ * Dedicated link previews live in appSocialImages.ts.
  */
 export const APP_CARD_IMAGES: Record<string, string> = {
   '/mention': '/images/landing/mention-laptop.png?v=20261030',
