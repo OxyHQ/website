@@ -101,7 +101,7 @@ export default function SEO({
   );
   // App pages use share art dedicated to their product. Other pages can still
   // supply site-relative or external artwork through their props or the CMS.
-  const productImage = brand === 'oxy' ? appSocialImage(canonicalPath) : undefined;
+  const productImage = appSocialImage(canonicalPath, brand);
   const pageImage = productImage ?? cmsRoute?.ogImage ?? ogImage ?? cms?.ogImage;
   const image = pageImage
     ? pageImage.startsWith('/')

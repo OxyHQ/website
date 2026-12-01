@@ -1,3 +1,5 @@
+import type { SeoBrand } from '../lib/seo';
+
 const PRODUCT_IDS = new Set([
   'accounts',
   'alia',
@@ -46,6 +48,8 @@ const ROUTE_PRODUCTS: Readonly<Record<string, string>> = {
   '/astro': 'astro',
   '/clarity': 'clarity',
   '/commons': 'commons',
+  '/faircoin': 'faircoin',
+  '/faircoin/wallet': 'faircoin-wallet',
   '/homiio': 'homiio',
   '/horizon': 'horizon',
   '/inbox': 'inbox',
@@ -62,9 +66,20 @@ const ROUTE_PRODUCTS: Readonly<Record<string, string>> = {
   '/tnp': 'tnp',
 };
 
+const FAIRCOIN_PRODUCTS: Readonly<Record<string, string>> = {
+  '': 'faircoin',
+  '/wallet': 'faircoin-wallet',
+};
+
 /** Dedicated share art for app pages. Product cards have their own images. */
-export function appSocialImage(pathname: string): string | undefined {
+export function appSocialImage(pathname: string, brand: SeoBrand = 'oxy'): string | undefined {
   const path = pathname.replace(/\/+$/, '');
-  const product = ROUTE_PRODUCTS[path] ?? (path.startsWith('/apps/') ? path.slice(6) : '');
-  return PRODUCT_IDS.has(product) ? `/images/social/${product}.jpg` : undefined;
+  const faircoinPath = path.replace(/^\/faircoin(?=\/|$)/, '');
+  const product =
+    brand === 'faircoin'
+      ? FAIRCOIN_PRODUCTS[faircoinPath]
+      : (ROUTE_PRODUCTS[path] ?? (path.startsWith('/apps/') ? path.slice(6) : ''));
+  // The underlying URL remains available to integrations. A new card revision
+  // lets socials fetch this collection even with the previous image cached.
+  return product && PRODUCT_IDS.has(product) ? `/images/social/${product}.jpg?v=2` : undefined;
 }

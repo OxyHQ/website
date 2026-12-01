@@ -90,6 +90,7 @@ import { BUILD_SNAPSHOT } from '../src/lib/ai/snapshot';
 import { modelPath } from '../src/lib/ai/modelId';
 import { publisherName } from '../src/lib/ai/catalog';
 import { APP_CARD_IMAGES } from '../src/data/appCardImages';
+import { appSocialImage } from '../src/data/appSocialImages';
 import { OXY_STORE_ID } from '../src/data/store-config';
 import { createMercariaClient } from '@mercaria.co/sdk';
 import { readMercariaCatalog } from '../src/lib/mercaria-store';
@@ -156,7 +157,7 @@ const API_BASE = process.env.VITE_API_URL || 'https://website-api.oxy.so';
 // intentionally lightweight; `view=full` is the explicit build-time contract.
 const NEWSROOM_API = `${API_BASE}/api/newsroom?limit=500&view=full`;
 const JOBS_API = `${API_BASE}/api/jobs`;
-const PRODUCTS_API = `${API_BASE}/api/products?surface=products`;
+const PRODUCTS_API = `${API_BASE}/api/products`;
 const FEATURES_API = `${API_BASE}/api/features`;
 /** The features list caps `limit` server-side; asking for more returns this many. */
 const FEATURE_PRERENDER_PAGE_SIZE = 50;
@@ -747,6 +748,7 @@ async function fetchFeatureRequests(): Promise<FeatureApiEntry[]> {
 
 interface ProductApiEntry {
   productId: string;
+  showOnProducts: boolean;
   name: string;
   tagline?: string;
   description?: string;
@@ -760,7 +762,14 @@ async function fetchProducts(): Promise<ProductApiEntry[]> {
     const products = (await res.json()) as ProductApiEntry[];
     // Without an id there is no URL to emit, and without a name there is no
     // title — skip rather than interpolating `undefined` into either.
-    return products.filter((product) => product.productId && product.name);
+    // A public detail can exist outside the /apps listing (e.g. Accounts).
+    // Its share artwork belongs in that detail's initial HTML as well.
+    return products.filter(
+      (product) =>
+        product.productId &&
+        product.name &&
+        (product.showOnProducts || appSocialImage(`/apps/${product.productId}`)),
+    );
   } catch (err) {
     console.warn('[prerender] products fetch failed:', (err as Error).message);
     return [];

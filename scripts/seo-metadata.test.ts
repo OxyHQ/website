@@ -56,7 +56,7 @@ describe('shared SEO output', () => {
   });
 
   test('advertises the dedicated card for an app and its product page', () => {
-    const ogImage = 'https://oxy.so/images/social/mention.jpg';
+    const ogImage = 'https://oxy.so/images/social/mention.jpg?v=2';
     for (const canonicalPath of ['/mention/', '/apps/mention']) {
       const { head } = renderSEO({ ...input, canonicalPath, ogImage: '/old.png' });
       expect(head).toContain(`property="og:image" content="${ogImage}"`);

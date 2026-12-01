@@ -4,6 +4,7 @@ import {
   faircoinApexHref,
   faircoinParticipationRoute,
 } from '../src/lib/faircoin-participation-routes';
+import { appSocialImage } from '../src/data/appSocialImages';
 import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { serializeStructuredData } from '../src/lib/structuredData';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
@@ -108,13 +109,16 @@ const onRequest: PagesFunction<Env> = async (context) => {
   }
   // The approved apex routes reuse their real static document, including its
   // translated prose. Never send these public explanations through app-shell.
-  const landingLocale = SUPPORTED_LOCALES.find((locale) => url.pathname === `/${locale}/`);
-  const landingDocument =
-    faircoinHost && (url.pathname === '/' || landingLocale)
-      ? `${landingLocale ? `/${landingLocale}` : ''}/faircoin/`
+  const segments = url.pathname.split('/').filter(Boolean);
+  const locale = SUPPORTED_LOCALES.find((code) => code === segments[0]);
+  const barePath = `/${(locale ? segments.slice(1) : segments).join('/')}`;
+  const productImage = faircoinHost ? appSocialImage(barePath, 'faircoin') : undefined;
+  const productDocument =
+    faircoinHost && (barePath === '/' || barePath === '/wallet')
+      ? `${locale ? `/${locale}` : ''}/faircoin${barePath === '/' ? '/' : '/wallet/'}`
       : null;
-  let response = landingDocument
-    ? await next(new Request(new URL(landingDocument, url), request))
+  let response = productDocument
+    ? await next(new Request(new URL(productDocument, url), request))
     : participation && url.pathname === participation.apex
       ? await next(new Request(new URL(participation.document, url), request))
       : await next();
@@ -174,6 +178,7 @@ const onRequest: PagesFunction<Env> = async (context) => {
       'faircoin',
     );
     const meta = resolveSeoOrDefault(seoData, url.pathname, url.hostname);
+    const image = productImage ? new URL(productImage, meta.canonical).href : meta.ogImage;
     const participationTitle = (value: string) => value.replace(/ \| Oxy$/, ' | FairCoin');
     const setContent = (value: string) => ({
       element(el: Element) {
@@ -207,7 +212,7 @@ const onRequest: PagesFunction<Env> = async (context) => {
       )
       .on('meta[property="og:description"]', participation ? {} : setContent(meta.description))
       .on('meta[property="og:url"]', setContent(meta.canonical))
-      .on('meta[property="og:image"]', setContent(meta.ogImage))
+      .on('meta[property="og:image"]', setContent(image))
       .on('meta[property="og:image:alt"]', setContent(meta.title))
       .on('meta[property="og:site_name"]', setContent(meta.siteName))
       .on(
@@ -221,7 +226,7 @@ const onRequest: PagesFunction<Env> = async (context) => {
           : setContent(meta.title),
       )
       .on('meta[name="twitter:description"]', participation ? {} : setContent(meta.description))
-      .on('meta[name="twitter:image"]', setContent(meta.ogImage))
+      .on('meta[name="twitter:image"]', setContent(image))
       .on('meta[name="twitter:image:alt"]', setContent(meta.title))
       .on('meta[name="twitter:site"], meta[property="og:locale:alternate"]', {
         element(el) {
