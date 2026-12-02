@@ -42,6 +42,7 @@ const de: Translations = {
     version: 'Angebotsversion',
     monthly: 'pro Monat',
     billingTerms: 'Kein Testzeitraum. Monatlich zahlen oder mit jährlicher Abrechnung 20 % sparen.',
+    vatIncluded: 'inkl. MwSt.',
     taxInclusive: 'Endpreis inklusive anwendbarer Steuern auf den Kauf.',
     pricesIncludeTax: 'Alle Preise enthalten die Mehrwertsteuer und andere anfallende Steuern.',
     personalNoMercaria: 'Die persönlichen Pläne enthalten Mercaria nicht.',
@@ -57,8 +58,6 @@ const de: Translations = {
     businessBody: 'Für Organisationen, die mit Oxy arbeiten.',
     creatorBody: 'Für Menschen, die gestalten und teilen.',
     billingPeriod: 'Abrechnungszeitraum',
-    annualUnavailable: 'Jährliche Abrechnung ist nicht verfügbar.',
-    monthlyOnly: 'Nur monatlich',
     annualSavings: '20 % sparen bei jährlicher Zahlung',
     contactPricing: 'Preis anfragen',
     contactSales: 'Vertrieb kontaktieren',
@@ -517,10 +516,10 @@ const de: Translations = {
   pricing: {
     seoTitle: 'Preise',
     seoDescription:
-      'Preise für Oxy. Die Oxy-Apps sind kostenlos und Open Source. Pläne fügen deinem Oxy-Konto monatliche Credits für die API-Nutzung hinzu: Starte mit 1.000 kostenlosen Credits.',
+      'Preise für Oxy. Die Oxy-Apps sind kostenlos und source-available (öffentlicher Code). Pläne fügen deinem Oxy-Konto monatliche Credits für die API-Nutzung hinzu: Starte mit 1.000 kostenlosen Credits.',
     heading: 'Preise, die mit dir wachsen.',
     subheading:
-      'Der größte Teil von Oxy ist kostenlos und Open Source. Bezahlte Pläne ergänzen Hosting, Support und Teamfunktionen.',
+      'Der größte Teil von Oxy ist kostenlos und source-available (öffentlicher Code). Bezahlte Pläne ergänzen Hosting, Support und Teamfunktionen.',
     annual: 'Jährlich',
     monthly: 'Monatlich',
     saveAnnual: 'Sparen mit dem Jahresplan',
@@ -1202,7 +1201,13 @@ const de: Translations = {
     inferenceCta: 'Inferenzpreise ansehen',
     freeTitle: 'Starte kostenlos.',
     freeBody:
-      'Dein Oxy-Konto und die kostenlosen Open-Source-Apps stehen allen offen. Abos bieten zusätzliche Werkzeuge und Kapazität. Oxy ist werbefrei und Verifizierung ist niemals käuflich.',
+      'Dein Oxy-Konto und die kostenlosen Source-available-Apps (öffentlicher Code) stehen allen offen. Abos bieten zusätzliche Werkzeuge und Kapazität. Oxy ist werbefrei und Verifizierung ist niemals käuflich.',
+    faqVerificationQuestion: 'Kann ich ein Verifizierungsabzeichen kaufen?',
+    faqVerificationAnswer:
+      'Verifizierung wird weder verkauft noch ist sie in einem Plan enthalten: Sie wird durch Reputation verdient. Zahlt ein bereits verifiziertes Konto für Mention Plus, wird sein Häkchen golden („Verifiziert durch Reputation · Plus-Abonnent“). Zahlt es nicht mehr, kehrt das Häkchen zur Standardfarbe zurück, und verliert das Konto die Verifizierung, verliert es das Häkchen auch bei laufender Zahlung.',
+    faqAdsQuestion: 'Kann man für Werbung oder mehr Sichtbarkeit bezahlen?',
+    faqAdsAnswer:
+      'Oxy ist zu 100 % werbefrei, auch im Free-Plan: Wir verkaufen weder Werbung noch gesponserte Platzierungen noch deine Daten. Auf Mention kann jeder für Boost bezahlen, das einem Beitrag in den Empfehlungen mehr Gewicht gibt; geboostete Empfehlungen kannst du in den Einstellungen ausblenden. Abos und Boost kaufen niemals Verifizierung, Reputation oder bevorzugte Moderation. Bestehende kostenlose Werkzeuge, Sicherheit und Datenexport bleiben kostenlos.',
     faqTitle: 'Etwas mehr Klarheit.',
     faqPlanQuestion: 'Brauche ich Oxy One, um Oxy zu nutzen?',
     faqPlanAnswer:

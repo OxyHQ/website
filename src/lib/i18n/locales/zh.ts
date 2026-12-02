@@ -41,6 +41,7 @@ const zh: Translations = {
     version: '方案版本',
     monthly: '每月',
     billingTerms: '无试用期。可按月付费，或选择年付立省 20%。',
+    vatIncluded: '含增值税',
     taxInclusive: '最终价格，包含适用的购买税费。',
     pricesIncludeTax: '所有价格均含增值税及其他适用税费。',
     personalNoMercaria: '个人方案不包含 Mercaria。',
@@ -54,8 +55,6 @@ const zh: Translations = {
     businessBody: '适合使用 Oxy 的组织。',
     creatorBody: '适合创作与分享的人。',
     billingPeriod: '计费周期',
-    annualUnavailable: '暂不提供按年付费。',
-    monthlyOnly: '仅限按月付费',
     annualSavings: '按年付费可节省 20%',
     contactPricing: '咨询价格',
     contactSales: '联系销售',
@@ -495,9 +494,10 @@ const zh: Translations = {
   pricing: {
     seoTitle: '定价',
     seoDescription:
-      'Oxy 定价。Oxy 应用免费且开源。套餐为你的 Oxy 账户增加每月可用于 API 调用的积分:从 1,000 个免费积分开始。',
+      'Oxy 定价。Oxy 应用免费且 source-available（公开代码）。套餐为你的 Oxy 账户增加每月可用于 API 调用的积分:从 1,000 个免费积分开始。',
     heading: '与你共同成长的定价方案。',
-    subheading: 'Oxy 的大部分内容是免费且开源的。付费计划增加托管、支持和团队功能。',
+    subheading:
+      'Oxy 的大部分内容是免费且 source-available（公开代码）的。付费计划增加托管、支持和团队功能。',
     annual: '年度',
     monthly: '月度',
     saveAnnual: '选择年度方案节省更多',
@@ -1149,7 +1149,13 @@ const zh: Translations = {
     inferenceCta: '查看推理价格',
     freeTitle: '从免费开始。',
     freeBody:
-      'Oxy 账户和免费的开源应用面向所有人。订阅增加工具和容量。Oxy 完全无广告，认证绝不出售。',
+      'Oxy 账户和免费的 source-available（公开代码）应用面向所有人。订阅增加工具和容量。Oxy 完全无广告，认证绝不出售。',
+    faqVerificationQuestion: '可以付费购买认证标识吗？',
+    faqVerificationAnswer:
+      '认证不出售，也不包含在任何套餐中：它通过声誉获得。如果已认证的账户订阅 Mention Plus，其认证标记会变为金色（“声誉认证 · Plus 订阅者”）。如果停止付费，标记会恢复为标准颜色；如果失去认证，即使仍在付费，也会失去该标记。',
+    faqAdsQuestion: '可以付费投放广告或获得更多曝光吗？',
+    faqAdsAnswer:
+      'Oxy 完全无广告，Free 套餐也不例外：我们不出售广告、赞助展示位置或你的数据。在 Mention 上，任何人都可以付费使用 Boost，它会让一条帖子在推荐中获得更高权重；你可以在设置中隐藏被加速的推荐。订阅和 Boost 永远无法购买认证、声誉或优先审核。现有的免费工具、安全功能和数据导出仍然免费。',
     faqTitle: '了解得更清楚。',
     faqPlanQuestion: '使用 Oxy 需要 Oxy One 吗？',
     faqPlanAnswer:

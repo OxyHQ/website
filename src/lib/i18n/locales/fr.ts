@@ -43,6 +43,7 @@ const fr: Translations = {
     monthly: 'par mois',
     billingTerms:
       'Sans période d’essai. Payez au mois ou économisez 20 % avec la facturation annuelle.',
+    vatIncluded: 'TVA incluse',
     taxInclusive: 'Prix final, taxes applicables à l’achat comprises.',
     pricesIncludeTax: 'Tous les prix incluent la TVA et les autres taxes applicables.',
     personalNoMercaria: 'Les offres Personnel n’incluent pas Mercaria.',
@@ -59,8 +60,6 @@ const fr: Translations = {
     businessBody: 'Pour les organisations qui travaillent avec Oxy.',
     creatorBody: 'Pour les personnes qui créent et partagent.',
     billingPeriod: 'Période de facturation',
-    annualUnavailable: 'La facturation annuelle n’est pas disponible.',
-    monthlyOnly: 'Mensuel uniquement',
     annualSavings: 'Économisez 20 % avec la facturation annuelle',
     contactPricing: 'Demander un tarif',
     contactSales: 'Contacter le service commercial',
@@ -517,10 +516,10 @@ const fr: Translations = {
   pricing: {
     seoTitle: 'Tarifs',
     seoDescription:
-      "Tarifs d'Oxy. Les applications Oxy sont gratuites et open source. Les forfaits ajoutent des crédits mensuels pour l'utilisation de l'API sur votre compte Oxy : commencez avec 1 000 crédits gratuits.",
+      "Tarifs d'Oxy. Les applications Oxy sont gratuites et source-available (code public). Les forfaits ajoutent des crédits mensuels pour l'utilisation de l'API sur votre compte Oxy : commencez avec 1 000 crédits gratuits.",
     heading: 'Des tarifs qui grandissent avec vous.',
     subheading:
-      "La majeure partie d'Oxy est gratuite et open source. Les forfaits payants ajoutent l'hébergement, le support et des fonctionnalités d'équipe.",
+      "La majeure partie d'Oxy est gratuite et source-available (code public). Les forfaits payants ajoutent l'hébergement, le support et des fonctionnalités d'équipe.",
     annual: 'Annuel',
     monthly: 'Mensuel',
     saveAnnual: 'Économisez avec le forfait annuel',
@@ -1201,7 +1200,13 @@ const fr: Translations = {
     inferenceCta: 'Voir les tarifs d’inférence',
     freeTitle: 'Commencez gratuitement.',
     freeBody:
-      'Votre compte Oxy et les apps gratuites et open source sont accessibles à tous. Les abonnements ajoutent des outils et de la capacité. Oxy est sans publicité et la vérification ne s’achète jamais.',
+      'Votre compte Oxy et les apps gratuites et source-available (code public) sont accessibles à tous. Les abonnements ajoutent des outils et de la capacité. Oxy est sans publicité et la vérification ne s’achète jamais.',
+    faqVerificationQuestion: 'Puis-je payer pour un badge de vérification ?',
+    faqVerificationAnswer:
+      'La vérification ne se vend pas et n’est incluse dans aucune offre : elle se gagne par la réputation. Si un compte déjà vérifié paie Mention Plus, sa coche devient dorée (« Vérifié par réputation · abonné Plus »). S’il cesse de payer, elle reprend la couleur habituelle, et s’il perd sa vérification, il perd la coche même en continuant de payer.',
+    faqAdsQuestion: 'Peut-on payer pour des publicités ou plus de visibilité ?',
+    faqAdsAnswer:
+      'Oxy est 100 % sans publicité, y compris sur Free : nous ne vendons ni publicités, ni placement sponsorisé, ni vos données. Sur Mention, chacun peut payer pour Boost, qui donne plus de poids à une publication dans les recommandations ; vous pouvez masquer les recommandations boostées dans les Paramètres. Les abonnements et Boost n’achètent jamais la vérification, la réputation ni une modération préférentielle. Les outils gratuits existants, la sécurité et l’export des données restent gratuits.',
     faqTitle: 'Quelques précisions.',
     faqPlanQuestion: 'Faut-il Oxy One pour utiliser Oxy ?',
     faqPlanAnswer:

@@ -42,6 +42,7 @@ const pt: Translations = {
     version: 'Versão da oferta',
     monthly: 'por mês',
     billingTerms: 'Sem período de teste. Pague mensalmente ou economize 20% com o pagamento anual.',
+    vatIncluded: 'IVA incluído',
     taxInclusive: 'Preço final, incluindo os impostos aplicáveis à compra.',
     pricesIncludeTax: 'Todos os preços incluem o IVA e os demais impostos aplicáveis.',
     personalNoMercaria: 'Os planos Pessoais não incluem o Mercaria.',
@@ -56,8 +57,6 @@ const pt: Translations = {
     businessBody: 'Para organizações que trabalham com a Oxy.',
     creatorBody: 'Para quem cria e partilha.',
     billingPeriod: 'Período de faturação',
-    annualUnavailable: 'A faturação anual não está disponível.',
-    monthlyOnly: 'Apenas mensal',
     annualSavings: 'Poupe 20% com o pagamento anual',
     contactPricing: 'Consultar preço',
     contactSales: 'Contactar vendas',
@@ -511,10 +510,10 @@ const pt: Translations = {
   pricing: {
     seoTitle: 'Preços',
     seoDescription:
-      'Preços da Oxy. As apps Oxy são gratuitas e de código aberto. Os planos adicionam créditos mensais para a utilização da API na sua conta Oxy: comece com 1000 créditos gratuitos.',
+      'Preços da Oxy. As apps Oxy são gratuitas e source-available (código público). Os planos adicionam créditos mensais para a utilização da API na sua conta Oxy: comece com 1000 créditos gratuitos.',
     heading: 'Preços que crescem consigo.',
     subheading:
-      'A maior parte da Oxy é gratuita e de código aberto. Os planos pagos adicionam alojamento, suporte e funcionalidades de equipa.',
+      'A maior parte da Oxy é gratuita e source-available (código público). Os planos pagos adicionam alojamento, suporte e funcionalidades de equipa.',
     annual: 'Anual',
     monthly: 'Mensal',
     saveAnnual: 'Poupe com o plano anual',
@@ -1196,7 +1195,13 @@ const pt: Translations = {
     inferenceCta: 'Ver preços de inferência',
     freeTitle: 'Comece pelo gratuito.',
     freeBody:
-      'Sua conta Oxy e os apps gratuitos e de código aberto são para todos. As assinaturas adicionam ferramentas e capacidade. Oxy não tem anúncios, e a verificação nunca está à venda.',
+      'Sua conta Oxy e os apps gratuitos e source-available (código público) são para todos. As assinaturas adicionam ferramentas e capacidade. Oxy não tem anúncios, e a verificação nunca está à venda.',
+    faqVerificationQuestion: 'Posso pagar por um selo de verificação?',
+    faqVerificationAnswer:
+      'A verificação não é vendida nem está incluída em nenhum plano: ela é conquistada por reputação. Se uma conta já verificada pagar o Mention Plus, o seu selo fica dourado (“Verificado por reputação · assinante Plus”). Se deixar de pagar, ele volta à cor padrão e, se perder a verificação, perde o selo mesmo continuando a pagar.',
+    faqAdsQuestion: 'É possível pagar por anúncios ou mais visibilidade?',
+    faqAdsAnswer:
+      'Oxy é 100% sem anúncios, inclusive no Free: não vendemos anúncios, posicionamento patrocinado nem os seus dados. No Mention, qualquer pessoa pode pagar pelo Boost, que dá mais peso a uma publicação nas recomendações; você pode ocultar as recomendações impulsionadas em Configurações. As assinaturas e o Boost nunca compram verificação, reputação nem moderação preferencial. As ferramentas gratuitas existentes, a segurança e a exportação de dados continuam gratuitas.',
     faqTitle: 'Um pouco mais de clareza.',
     faqPlanQuestion: 'Preciso do Oxy One para usar o Oxy?',
     faqPlanAnswer:

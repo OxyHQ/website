@@ -42,6 +42,7 @@ const ko: Translations = {
     version: '오퍼 버전',
     monthly: '월',
     billingTerms: '체험 기간 없음. 월간으로 결제하거나 연간 결제로 20% 절약하세요.',
+    vatIncluded: 'VAT 포함',
     taxInclusive: '구매에 적용되는 세금이 포함된 최종 가격입니다.',
     pricesIncludeTax: '모든 가격에는 부가가치세(VAT)와 기타 적용 세금이 포함되어 있습니다.',
     personalNoMercaria: '개인 요금제에는 Mercaria가 포함되지 않습니다.',
@@ -55,8 +56,6 @@ const ko: Translations = {
     businessBody: 'Oxy로 일하는 조직을 위해.',
     creatorBody: '만들고 공유하는 분을 위해.',
     billingPeriod: '결제 주기',
-    annualUnavailable: '연간 결제는 이용할 수 없습니다.',
-    monthlyOnly: '월간 결제만 가능',
     annualSavings: '연간 결제로 20% 할인',
     contactPricing: '가격 문의',
     contactSales: '영업팀에 문의',
@@ -503,10 +502,10 @@ const ko: Translations = {
   pricing: {
     seoTitle: '요금제',
     seoDescription:
-      'Oxy 요금. Oxy 앱은 무료이며 오픈소스입니다. 플랜은 Oxy 계정의 API 사용에 쓰는 월간 크레딧을 추가합니다. 무료 크레딧 1,000개로 시작하세요.',
+      'Oxy 요금. Oxy 앱은 무료이며 source-available(공개 코드)입니다. 플랜은 Oxy 계정의 API 사용에 쓰는 월간 크레딧을 추가합니다. 무료 크레딧 1,000개로 시작하세요.',
     heading: '여러분과 함께 성장하는 요금제.',
     subheading:
-      'Oxy의 대부분은 무료이며 오픈소스입니다. 유료 플랜은 호스팅, 지원, 팀 기능을 추가합니다.',
+      'Oxy의 대부분은 무료이며 source-available(공개 코드)입니다. 유료 플랜은 호스팅, 지원, 팀 기능을 추가합니다.',
     annual: '연간',
     monthly: '월간',
     saveAnnual: '연간 결제로 절약',
@@ -1177,7 +1176,13 @@ const ko: Translations = {
     inferenceCta: '추론 요금 보기',
     freeTitle: '무료로 시작하세요.',
     freeBody:
-      'Oxy 계정과 무료 오픈 소스 앱은 누구나 이용할 수 있습니다. 구독은 도구와 용량을 추가합니다. Oxy에는 광고가 없으며 인증은 판매하지 않습니다.',
+      'Oxy 계정과 무료 source-available(공개 코드) 앱은 누구나 이용할 수 있습니다. 구독은 도구와 용량을 추가합니다. Oxy에는 광고가 없으며 인증은 판매하지 않습니다.',
+    faqVerificationQuestion: '인증 배지를 구매할 수 있나요?',
+    faqVerificationAnswer:
+      '인증은 판매되지 않으며 어떤 요금제에도 포함되지 않습니다. 인증은 평판을 통해 얻는 것입니다. 이미 인증된 계정이 Mention Plus를 결제하면 체크 표시가 금색으로 바뀝니다("평판으로 인증됨 · Plus 구독자"). 결제를 중단하면 표준 색상으로 돌아가며, 인증을 잃으면 결제 중이더라도 체크 표시를 잃습니다.',
+    faqAdsQuestion: '광고나 더 많은 노출을 비용을 내고 이용할 수 있나요?',
+    faqAdsAnswer:
+      'Oxy는 Free 플랜을 포함해 100% 광고가 없습니다. 광고, 후원 노출 위치, 사용자 데이터를 판매하지 않습니다. Mention에서는 누구나 Boost를 결제할 수 있으며, Boost는 추천에서 게시물에 더 큰 비중을 부여합니다. 부스트된 추천은 설정에서 숨길 수 있습니다. 구독과 Boost로는 인증, 평판, 우선적 모더레이션을 구매할 수 없습니다. 기존 무료 도구, 보안, 데이터 내보내기는 계속 무료입니다.',
     faqTitle: '더 자세히 알아보세요.',
     faqPlanQuestion: 'Oxy를 사용하려면 Oxy One이 필요한가요?',
     faqPlanAnswer:

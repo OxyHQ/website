@@ -154,6 +154,11 @@ try {
   await page
     .getByText('No trial. Pay monthly, or save 20% with annual billing.', { exact: true })
     .waitFor();
+  assert(
+    !/monthly only/i.test(await page.locator('body').innerText()),
+    'The page must not say that billing is monthly only',
+  );
+  await page.locator('[data-one-offers]').getByText('· VAT included', { exact: true }).waitFor();
   await page.locator('[data-one-offers]').getByText('per month', { exact: true }).waitFor();
   await page
     .getByTestId('one-tax-terms')
@@ -306,6 +311,32 @@ try {
   assert(
     (await pricingOne.getByText('Free and open-source apps', { exact: true }).count()) === 0,
     'Free apps must not be listed as a paid benefit',
+  );
+  assert(
+    !/open[- ]source/i.test(await page.locator('main').innerText()),
+    'Pricing copy must say source-available (public code), not open source',
+  );
+  assert(
+    (await pricingOne.locator('[data-subscription-app=mercaria]').count()) === 0 &&
+      (await pricingOne
+        .locator('[data-one-tiers], [data-plan-comparison]')
+        .getByText(/Mercaria/)
+        .count()) === 0,
+    'Personal plans do not include Mercaria',
+  );
+  assert(
+    (await tierCards.locator('[data-tax-note]').count()) === 4 &&
+      (await tierCards.locator('[data-tax-note]').allTextContents()).every(
+        (text) => text === 'VAT included',
+      ),
+    'Every paid personal plan must say VAT is included',
+  );
+  assert(
+    (await tierCards
+      .filter({ has: page.getByRole('heading', { name: 'Free', exact: true }) })
+      .locator('[data-tax-note]')
+      .count()) === 0,
+    'The Free plan needs no price statement',
   );
   assert(
     (await tierCards
@@ -559,6 +590,25 @@ try {
   await pricingOne.getByRole('radio', { name: 'Annual', exact: true }).click();
   await pricingOne.getByText('Save 20% with annual billing', { exact: true }).waitFor();
   assert(
+    (await tierCards.locator('[data-tax-note]').count()) === 4,
+    'The annual view must keep saying VAT is included',
+  );
+  for (const href of await tierCards
+    .locator('a')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? '')))
+    assert(
+      !/annual|interval|period|checkout/i.test(href),
+      'The annual view is informational: no CTA may start an annual checkout',
+    );
+  assert(
+    await tierCards
+      .getByRole('link', { name: 'Get started', exact: true })
+      .evaluateAll((els) =>
+        els.every((el) => el.getAttribute('href') === 'https://accounts.oxy.so/payments'),
+      ),
+    'Purchase actions must stay the same on the annual view',
+  );
+  assert(
     (await pricingOne.getByRole('radio', { name: 'Annual', exact: true }).count()) === 1,
     'Each audience needs a billing toggle',
   );
@@ -602,6 +652,18 @@ try {
   assert(
     (await comparison.getByText('Homiio Plus', { exact: true }).count()) === 4,
     'Family must retain the personal Homiio subscription',
+  );
+  assert(
+    (await pricingOne.locator('[data-subscription-app=mercaria]').count()) === 0 &&
+      (await pricingOne
+        .locator('[data-one-tiers], [data-plan-comparison]')
+        .getByText(/Mercaria/)
+        .count()) === 0,
+    'Family plans do not include Mercaria',
+  );
+  assert(
+    (await tierCards.locator('[data-tax-note]').count()) === 4,
+    'Every paid Family plan must say VAT is included',
   );
   assert(
     (await pricingOne.getByTestId('business-seats').count()) === 0,
@@ -663,6 +725,14 @@ try {
     .locator('header')
     .evaluate((el) => getComputedStyle(el).getPropertyValue('--primary'));
   assert(businessPrimary !== personalPrimary, 'Business must change the whole page theme');
+  assert(
+    (await tierCards.locator('[data-tax-note]').count()) === 4 &&
+      (await tierCards.locator('[data-seat-tax]').count()) === 4 &&
+      (await tierCards.locator('[data-seat-tax]').allTextContents()).every(
+        (text) => text === 'VAT included',
+      ),
+    'Business totals and per-seat prices must say VAT is included',
+  );
   assert(
     (await page
       .locator('footer')
@@ -831,6 +901,10 @@ try {
   await pricingOne.getByRole('radio', { name: 'Annual', exact: true }).click();
   await tabs.getByRole('tab', { name: 'Creator', exact: true }).click();
   assert(
+    (await tierCards.locator('[data-tax-note]').count()) === 4,
+    'Every paid Creator plan must say VAT is included',
+  );
+  assert(
     (await comparison.getByText('Mercaria Creator', { exact: true }).count()) === 4,
     'Creator bundles must include the merchandise subscription',
   );
@@ -914,10 +988,23 @@ try {
   await verification.click();
   await page
     .getByText(
-      'No. Verified badges are not sold or included in paid plans. Anyone can apply for verification; it is awarded to real people of public relevance based on authenticity and notability. A paid subscription is not required.',
+      'Verification is never sold or included in any plan: it is earned through reputation. If an already-verified account pays for Mention Plus, its check turns gold ("Verified by reputation · Plus subscriber"). If it stops paying, the check goes back to the standard color, and if it loses verification, it loses the check even while paying.',
       { exact: true },
     )
     .waitFor();
+  await page
+    .getByRole('button', { name: 'Can anyone pay for ads or more visibility?', exact: true })
+    .click();
+  await page
+    .getByText(
+      'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, reputation or preferential moderation. Existing free tools, security and data export stay free.',
+      { exact: true },
+    )
+    .waitFor();
+  assert(
+    (await page.getByText(/sponsored placement, boosts or organic reach/).count()) === 0,
+    'The ads FAQ must not claim that boosts are never sold',
+  );
   assert(
     (await page
       .getByRole('button', { name: 'Who is the Creator plan for?', exact: true })

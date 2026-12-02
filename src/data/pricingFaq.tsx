@@ -1,4 +1,6 @@
 import type { FaqGroup } from '../components/sections/FaqSection';
+import en from '../lib/i18n/locales/en';
+import type { TranslateFn } from '../lib/i18n';
 import { formatCurrency } from '@oxy.so/bloom/locale';
 import { Link } from '../lib/navigation';
 import {
@@ -8,6 +10,47 @@ import {
   OXY_ONE_BUSINESS_PLANS,
   OXY_ONE_CREATOR_PLANS,
 } from './pricing';
+
+/**
+ * The verification and ads FAQ items read their question and answer from the
+ * locale dictionaries (`pricingHub.faqVerification*`, `pricingHub.faqAds*`), so
+ * they are translated with the rest of the site. English is the source of truth
+ * for the default render; `localizePricingFaqGroups` swaps in the active locale.
+ * The questions stay stable because `getAudienceFaqGroups` selects by them.
+ */
+const VERIFICATION_FAQ_QUESTION = en.pricingHub.faqVerificationQuestion;
+const VERIFICATION_FAQ_ANSWER = en.pricingHub.faqVerificationAnswer;
+const ADS_FAQ_QUESTION = en.pricingHub.faqAdsQuestion;
+const ADS_FAQ_ANSWER = en.pricingHub.faqAdsAnswer;
+
+const LOCALIZED_FAQ_ITEMS = {
+  [VERIFICATION_FAQ_QUESTION]: {
+    question: 'pricingHub.faqVerificationQuestion',
+    answer: 'pricingHub.faqVerificationAnswer',
+  },
+  [ADS_FAQ_QUESTION]: {
+    question: 'pricingHub.faqAdsQuestion',
+    answer: 'pricingHub.faqAdsAnswer',
+  },
+} as const;
+
+/** Returns the groups with the verification and ads items in the active locale. */
+export function localizePricingFaqGroups(
+  groups: readonly FaqGroup[],
+  t: TranslateFn,
+): readonly FaqGroup[] {
+  return groups.map((group) =>
+    group.items
+      ? {
+          ...group,
+          items: group.items.map((item) => {
+            const keys = LOCALIZED_FAQ_ITEMS[item.question];
+            return keys ? { question: t(keys.question), answer: t(keys.answer) } : item;
+          }),
+        }
+      : group,
+  );
+}
 
 export const PRICING_FAQ_GROUPS = [
   {
@@ -194,14 +237,12 @@ export const PRICING_FAQ_GROUPS = [
         ),
       },
       {
-        question: 'Can anyone pay for ads or more visibility?',
-        answer:
-          'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, reputation or preferential moderation.',
+        question: ADS_FAQ_QUESTION,
+        answer: ADS_FAQ_ANSWER,
       },
       {
-        question: 'Can I pay for a verified badge?',
-        answer:
-          'No. Verified badges are not sold or included in paid plans. Anyone can apply for verification; it is awarded to real people of public relevance based on authenticity and notability. A paid subscription is not required.',
+        question: VERIFICATION_FAQ_QUESTION,
+        answer: VERIFICATION_FAQ_ANSWER,
       },
       {
         question: 'Can I cancel a monthly credit plan?',
@@ -353,7 +394,7 @@ export function getAudienceFaqGroups(
               },
               {
                 question: 'How do the base fee and seats work?',
-                answer: `Your total is the team base fee plus the per-user price multiplied by the number of members. Every member needs a paid seat; seats are not included in the base fee. For example, Business Go with five members costs ${formatCurrency((OXY_ONE_BUSINESS_PLANS.Go.monthlyPrice + 5 * OXY_ONE_BUSINESS_PLANS.Go.monthlySeatPrice) / 100, 'USD', 'en-US')} per month. Annual billing saves 20% on both the base fee and the seats. Monthly credits are also calculated as a base allowance plus the allowance for each active seat, shared by the team.`,
+                answer: `Your total is the team base fee plus the per-user price multiplied by the number of members. Every member needs a paid seat; seats are not included in the base fee. For example, Business Go with five members costs ${formatCurrency((OXY_ONE_BUSINESS_PLANS.Go.monthlyPrice + 5 * OXY_ONE_BUSINESS_PLANS.Go.monthlySeatPrice) / 100, 'USD', 'en-US')} per month, VAT included. Annual billing saves 20% on both the base fee and the seats. Monthly credits are also calculated as a base allowance plus the allowance for each active seat, shared by the team.`,
               },
             ]
           : []),
@@ -385,8 +426,8 @@ export function getAudienceFaqGroups(
         (item) =>
           item.question === 'Where do I buy or manage a plan?' ||
           item.question === 'Where can I get help with billing?' ||
-          item.question === 'Can I pay for a verified badge?' ||
-          item.question === 'Can anyone pay for ads or more visibility?',
+          item.question === VERIFICATION_FAQ_QUESTION ||
+          item.question === ADS_FAQ_QUESTION,
       ),
     },
     ...(!creator

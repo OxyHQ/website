@@ -104,7 +104,11 @@ export const OXY_ONE_BUSINESS_PLANS = {
   },
 } as const;
 
-/** Verification, basic app access and model access are not subscription gates. */
+/**
+ * Verification, basic app access and model access are not subscription gates:
+ * verification is earned by reputation, never sold. (A paying, already-verified
+ * account only gets its check recolored gold.)
+ */
 export const OXY_ONE_CREATOR_PLANS = {
   Go: { monthlyPrice: 2900, monthlyCredits: 10000, creditDiscount: 10, storageGB: 20 },
   Pro: { monthlyPrice: 6900, monthlyCredits: 25000, creditDiscount: 15, storageGB: 100 },
