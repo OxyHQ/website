@@ -27,7 +27,7 @@ const redirects = buildRedirectsFile({
   .map((line) => line.trim().split(/\s+/));
 
 describe('transparency document migration', () => {
-  test('every old document URL permanently redirects in either slash form, including locale bookmarks', () => {
+  test('document migrations permanently redirect in either slash form, including locale bookmarks', () => {
     for (const [from, to] of TRANSPARENCY_REDIRECTS) {
       for (const prefix of ['', '/en', '/es']) {
         expect(redirects).toContainEqual([`${prefix}${from}`, to, '301']);
@@ -39,7 +39,7 @@ describe('transparency document migration', () => {
       expect(canonicalTo({ pathname: from, hash: '#details' })).toEqual({ pathname, hash });
     }
   });
-  test('retired legal pages point to their sections in the unified CMS payloads', () => {
+  test('retired legal pages fall through and the unified CMS sections stay anchored', () => {
     for (const [slug, document, index, heading] of [
       ['mention-terms', terms, 24, 'Annex A: Mention'],
       ['mention-privacy', privacy, 11, '10. Mention'],
@@ -48,12 +48,19 @@ describe('transparency document migration', () => {
     ] as const) {
       expect(LEGAL_DOCUMENTS.some((document) => document.slug.startsWith(slug))).toBe(false);
       expect(document.sections[index - 1]?.heading).toBe(heading);
-      const destination = `/transparency/legal/${document.slug.slice('legal-'.length)}/#section-${index}`;
       for (const prefix of ['/legal', '/transparency/legal']) {
-        expect(transparencyDestination(`${prefix}/${slug}/`)).toBe(destination);
+        for (const suffix of ['', '/']) {
+          const path = `${prefix}/${slug}${suffix}`;
+          expect(transparencyDestination(path)).toBeUndefined();
+          for (const locale of ['', '/en', '/es']) {
+            expect(redirects.some(([from]) => from === `${locale}${path}`)).toBe(false);
+          }
+        }
       }
     }
-    expect(terms.sections).toHaveLength(26);
+    expect(terms.sections).toHaveLength(27);
+    expect(terms.sections[25]?.heading).toBe('Annex D: Oxy One');
+    expect(terms.sections[26]?.heading).toBe('Annex C: Model withdrawal form');
     expect(privacy.sections).toHaveLength(22);
   });
   test('company marketing routes and unknown documents are not redirected', () => {

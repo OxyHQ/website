@@ -124,6 +124,14 @@ export const TRANSPARENCY_DOCUMENTS = [
   },
 ] as const;
 
+/** Retired legal paths that need the normal 404 even under locale redirects. */
+export const RETIRED_PRODUCT_LEGAL_PATHS = [
+  'mention-terms',
+  'mention-privacy',
+  'peable-terms',
+  'peable-privacy',
+].flatMap((slug) => [`/legal/${slug}`, `/transparency/legal/${slug}`]);
+
 /** Exact migrations only: unknown document names must still return a 404. */
 export const TRANSPARENCY_REDIRECTS: ReadonlyArray<readonly [string, string]> = [
   ['/company/transparency', '/transparency/'],
@@ -132,14 +140,6 @@ export const TRANSPARENCY_REDIRECTS: ReadonlyArray<readonly [string, string]> = 
   ),
   ['/legal', '/transparency/legal/'],
   ...LEGAL_DOCUMENTS.map(({ slug }) => [`/legal/${slug}`, `/transparency/legal/${slug}/`] as const),
-  ['/legal/mention-terms', '/transparency/legal/terms/#section-24'],
-  ['/legal/mention-privacy', '/transparency/legal/privacy/#section-11'],
-  ['/legal/peable-terms', '/transparency/legal/terms/#section-25'],
-  ['/legal/peable-privacy', '/transparency/legal/privacy/#section-12'],
-  ['/transparency/legal/mention-terms', '/transparency/legal/terms/#section-24'],
-  ['/transparency/legal/mention-privacy', '/transparency/legal/privacy/#section-11'],
-  ['/transparency/legal/peable-terms', '/transparency/legal/terms/#section-25'],
-  ['/transparency/legal/peable-privacy', '/transparency/legal/privacy/#section-12'],
   ['/account-deletion', `${ACCOUNT_DELETION_PAGE.path}/`],
   ['/company/transparency/policies/child-safety', `${CHILD_SAFETY_PAGE.path}/`],
   ['/company/transparency/policies/privacy', '/transparency/legal/privacy/'],
