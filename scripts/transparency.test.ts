@@ -53,7 +53,9 @@ describe('transparency document migration', () => {
         expect(transparencyDestination(`${prefix}/${slug}/`)).toBe(destination);
       }
     }
-    expect(terms.sections).toHaveLength(26);
+    expect(terms.sections).toHaveLength(27);
+    expect(terms.sections[25]?.heading).toBe('Annex D: Oxy One');
+    expect(terms.sections[26]?.heading).toBe('Annex C: Model withdrawal form');
     expect(privacy.sections).toHaveLength(22);
   });
   test('company marketing routes and unknown documents are not redirected', () => {

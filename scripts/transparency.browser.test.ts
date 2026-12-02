@@ -194,7 +194,7 @@ try {
   try {
     const staticPage = await noScript.newPage();
     for (const [path, title, sections, hash, heading] of [
-      ['terms', 'Terms & Conditions', 26, 'section-25', 'Annex B: Peable'],
+      ['terms', 'Terms & Conditions', 27, 'section-25', 'Annex B: Peable'],
       ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
@@ -204,6 +204,16 @@ try {
       assert.equal(await staticPage.locator(`#${hash}`).textContent(), heading);
       assert.equal(await staticPage.getByText('Last updated 2 December 2026.').count(), 1);
       if (path === 'terms') {
+        assert.equal(await staticPage.locator('#section-24-heading-6').textContent(), 'A6. Boost');
+        assert.equal(
+          await staticPage.locator('#section-24-heading-7').textContent(),
+          'A7. Verified check',
+        );
+        assert.equal(await staticPage.locator('#section-26').textContent(), 'Annex D: Oxy One');
+        assert.equal(
+          await staticPage.locator('#section-27').textContent(),
+          'Annex C: Model withdrawal form',
+        );
         assert.equal(
           await staticPage
             .getByText(
