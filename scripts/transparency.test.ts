@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import mentionPrivacy from '../content/legal/mention-privacy.cms.json';
-import mentionTerms from '../content/legal/mention-terms.cms.json';
+import privacy from '../content/legal/privacy.cms.json';
+import terms from '../content/legal/terms.cms.json';
 import { canonicalTo } from '../src/lib/canonicalPath';
 import {
   ACCOUNT_DELETION_PAGE,
@@ -33,35 +33,28 @@ describe('transparency document migration', () => {
         expect(redirects).toContainEqual([`${prefix}${from}`, to, '301']);
         expect(redirects).toContainEqual([`${prefix}${from}/`, to, '301']);
       }
-      expect(canonicalTo(`${from}?source=footer#details`)).toBe(`${to}?source=footer#details`);
-      expect(canonicalTo({ pathname: from, hash: '#details' })).toEqual({
-        pathname: to,
-        hash: '#details',
-      });
+      const [pathname, section] = to.split('#');
+      const hash = section ? `#${section}` : '#details';
+      expect(canonicalTo(`${from}?source=footer#details`)).toBe(`${pathname}?source=footer${hash}`);
+      expect(canonicalTo({ pathname: from, hash: '#details' })).toEqual({ pathname, hash });
     }
   });
-  test('the Peable legal documents are public legal pages backed by their CMS slugs', () => {
-    const peable = LEGAL_DOCUMENTS.filter(({ slug }) => slug.startsWith('peable-'));
-    expect(peable.map(({ slug, title }) => [slug, title])).toEqual([
-      ['peable-terms', 'Peable Merchant Terms'],
-      ['peable-privacy', 'Peable Privacy Notice'],
-    ]);
-    for (const { slug } of peable) {
-      expect(redirects).toContainEqual([`/legal/${slug}`, `/transparency/legal/${slug}/`, '301']);
+  test('retired legal pages point to their sections in the unified CMS payloads', () => {
+    for (const [slug, document, index, heading] of [
+      ['mention-terms', terms, 24, 'Annex A: Mention'],
+      ['mention-privacy', privacy, 11, '10. Mention'],
+      ['peable-terms', terms, 25, 'Annex B: Peable'],
+      ['peable-privacy', privacy, 12, '11. Peable'],
+    ] as const) {
+      expect(LEGAL_DOCUMENTS.some((document) => document.slug.startsWith(slug))).toBe(false);
+      expect(document.sections[index - 1]?.heading).toBe(heading);
+      const destination = `/transparency/legal/${document.slug.slice('legal-'.length)}/#section-${index}`;
+      for (const prefix of ['/legal', '/transparency/legal']) {
+        expect(transparencyDestination(`${prefix}/${slug}/`)).toBe(destination);
+      }
     }
-  });
-  test('the Mention legal documents are public legal pages backed by their CMS slugs', () => {
-    const mention = LEGAL_DOCUMENTS.filter(({ slug }) => slug.startsWith('mention-'));
-    expect(mention.map(({ slug, title }) => [slug, title])).toEqual([
-      ['mention-terms', 'Mention Terms of Service'],
-      ['mention-privacy', 'Mention Privacy Policy'],
-    ]);
-    expect(mention.map(({ slug, title }) => [`legal-${slug}`, title])).toEqual(
-      [mentionTerms, mentionPrivacy].map(({ slug, title }) => [slug, title]),
-    );
-    for (const { slug } of mention) {
-      expect(redirects).toContainEqual([`/legal/${slug}`, `/transparency/legal/${slug}/`, '301']);
-    }
+    expect(terms.sections).toHaveLength(26);
+    expect(privacy.sections).toHaveLength(22);
   });
   test('company marketing routes and unknown documents are not redirected', () => {
     for (const path of [

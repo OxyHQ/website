@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
+import privacyPolicy from '../content/legal/privacy.cms.json';
 
 const reserved = Bun.serve({ port: 0, fetch: () => new Response('reserved') });
 const port = reserved.port;
@@ -62,6 +63,7 @@ const errors: string[] = [];
 page.on('pageerror', (error) => errors.push(error.message));
 let legalState: 'published' | 'empty' | 'missing' | 'error' = 'published';
 let newsroomError = false;
+let useUnifiedPrivacy = false;
 await context.route('**/*', async (route) => {
   const url = new URL(route.request().url());
   if (url.origin !== origin && url.origin !== 'https://website-api.oxy.so') return route.abort();
@@ -85,6 +87,11 @@ await context.route('**/*', async (route) => {
       : route.fulfill({ json: { posts: [post], total: 1, page: 1, pages: 1 } });
   if (url.pathname === `/api/newsroom/${post.slug}`) return route.fulfill({ json: post });
   if (url.pathname === '/api/pages/legal-privacy') {
+    if (useUnifiedPrivacy) {
+      // The client must scroll when the CMS response arrives after navigation.
+      await Bun.sleep(200);
+      return route.fulfill({ json: privacyPolicy });
+    }
     if (legalState === 'missing')
       return route.fulfill({ status: 404, json: { error: 'Page not found' } });
     if (legalState === 'error')
@@ -133,15 +140,7 @@ try {
   assert.equal(await page.locator('#documents a[href="/transparency/manifesto/"]').count(), 1);
   await page.screenshot({ path: '/tmp/transparency-desktop.png' });
   await visit('/transparency/legal/', 'Legal documents');
-  assert.equal(await page.locator('#documents ul li').count(), 14);
-  assert.equal(
-    await page.locator('#documents a[href="/transparency/legal/mention-terms/"]').count(),
-    1,
-  );
-  assert.equal(
-    await page.locator('#documents a[href="/transparency/legal/mention-privacy/"]').count(),
-    1,
-  );
+  assert.equal(await page.locator('#documents ul li').count(), 10);
   assert.equal(
     await page.locator('#documents a[href="/transparency/legal/report-content/"]').count(),
     1,
@@ -181,6 +180,43 @@ try {
   ]) {
     await visit(from, title);
     assert.equal(page.url(), `${origin}${to}`);
+  }
+  useUnifiedPrivacy = true;
+  await visit('/legal/peable-privacy/?source=test#old-section', 'Privacy Policy');
+  assert.equal(page.url(), `${origin}/transparency/legal/privacy/?source=test#section-12`);
+  await page.waitForFunction(() => {
+    const heading = document.getElementById('section-12');
+    return heading && scrollY > 0 && heading.getBoundingClientRect().top < 200;
+  });
+  useUnifiedPrivacy = false;
+
+  const noScript = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const staticPage = await noScript.newPage();
+    for (const [path, title, sections, hash, heading] of [
+      ['terms', 'Terms & Conditions', 26, 'section-25', 'Annex B: Peable'],
+      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable'],
+    ] as const) {
+      const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
+      assert.equal(response?.status(), 200);
+      assert.equal(await staticPage.locator('main h1').textContent(), title);
+      assert.equal(await staticPage.locator('main h2[id^="section-"]').count(), sections);
+      assert.equal(await staticPage.locator(`#${hash}`).textContent(), heading);
+      assert.equal(await staticPage.getByText('Last updated 2 December 2026.').count(), 1);
+      if (path === 'terms') {
+        assert.equal(
+          await staticPage
+            .getByText(
+              'B5.13 Records. Peable logs each measure taken under this section, with its reason.',
+              { exact: true },
+            )
+            .count(),
+          1,
+        );
+      }
+    }
+  } finally {
+    await noScript.close();
   }
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [path, title] of [

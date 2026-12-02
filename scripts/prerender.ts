@@ -45,6 +45,8 @@ import { readFile, writeFile, mkdir, stat, readdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { build as viteBuild } from 'vite';
+import privacyPolicy from '../content/legal/privacy.cms.json';
+import termsAndConditions from '../content/legal/terms.cms.json';
 import { fetchPrerender } from './prerender-fetch';
 import {
   renderFaircoinParticipation,
@@ -60,6 +62,7 @@ import {
 } from './deployment-file-budget';
 import type { SyncedIndex } from './types.ts';
 import { buildSitemapXml, classifyRoute, toW3CDate, type SitemapEntry } from './sitemap.ts';
+import { canonicalHref } from '../src/lib/canonicalPath';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import { buildRedirectsFile } from './redirects.ts';
 import {
@@ -1569,6 +1572,33 @@ function injectRootTemplate(shell: string, template: string): string {
   return `${shell.slice(0, idx)}<div id="root">${template}</div>${shell.slice(idx + root.length)}`;
 }
 
+const legalPublications = new Map([
+  ['/transparency/legal/terms', termsAndConditions],
+  ['/transparency/legal/privacy', privacyPolicy],
+]);
+
+function renderLegalPublication(publication: typeof termsAndConditions): string {
+  const sections = [...publication.sections].sort((a, b) => a.order - b.order);
+  const body = sections
+    .map((section, index) => {
+      const id = `section-${index + 1}`;
+      let headingIndex = 0;
+      // The approved publication supplies the HTML for this static snapshot.
+      const content = section.content
+        .replace(
+          /<(h[234])>/gi,
+          (_, tag: string) => `<${tag} id="${id}-heading-${++headingIndex}">`,
+        )
+        .replace(
+          /(<a href=")([^"]+)(")/gi,
+          (_, start: string, href: string, end: string) => `${start}${canonicalHref(href)}${end}`,
+        );
+      return `<section class="mt-10"><h2 id="${id}" class="scroll-m-6 text-subheading-3">${escapeHtml(section.heading)}</h2>${content}</section>`;
+    })
+    .join('');
+  return `<main><article class="mx-auto w-full max-w-[46rem] px-4 py-16 text-blog-body [&_p]:mt-4 [&_a]:text-primary [&_a]:underline [&_h3]:mt-8 [&_h3]:text-body-1 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:ps-5 [&_table]:block [&_table]:overflow-x-auto [&_td]:border [&_td]:border-border [&_td]:p-3 [&_th]:border [&_th]:border-border [&_th]:p-3"><h1 class="text-heading-responsive-lg text-text">${escapeHtml(publication.title)}</h1>${body}</article></main>`;
+}
+
 const HOME_IMAGE_PRELOAD =
   '<link rel="preload" as="image" href="/images/landing/hero-bg-800.avif" imagesrcset="/images/landing/hero-bg-800.avif 800w, /images/landing/hero-bg-1200.avif 1200w, /images/landing/hero-bg.avif 1600w" imagesizes="(max-width: 1023px) 100vw, 70vw" fetchpriority="high">';
 
@@ -1776,9 +1806,12 @@ async function writeRoute(
           renderNewsroomIndexBootstrapTemplate(job.newsroomIndexPosts),
         )
       : withHomeVisual;
-    const withBody = job.body
-      ? injectBody(withIndexBootstrap, job.body, job.url, ssr.renderMarkdownBody)
-      : withIndexBootstrap;
+    const legalPublication = legalPublications.get(job.url);
+    const withBody = legalPublication
+      ? injectRootTemplate(withIndexBootstrap, renderLegalPublication(legalPublication))
+      : job.body
+        ? injectBody(withIndexBootstrap, job.body, job.url, ssr.renderMarkdownBody)
+        : withIndexBootstrap;
     const stripped = stripExistingMeta(withBody);
     const structuredData = job.structuredData ? ssr.renderStructuredData(job.structuredData) : '';
     const prerenderMarker = job.prerenderKind === 'newsroom-post' ? NEWSROOM_PRERENDER_MARKER : '';
