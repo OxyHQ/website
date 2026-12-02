@@ -32,27 +32,6 @@ export const LEGAL_DOCUMENTS = [
     description: 'Our commitment to digital accessibility.',
   },
   { slug: 'llms', title: 'LLMs', description: 'How Oxy uses large language models.' },
-  {
-    slug: 'peable-terms',
-    title: 'Peable Merchant Terms',
-    description: 'The terms for businesses and sellers that accept payments through Peable.',
-  },
-  {
-    slug: 'peable-privacy',
-    title: 'Peable Privacy Notice',
-    description: 'How personal data is handled when you use Peable.',
-  },
-  {
-    slug: 'mention-terms',
-    title: 'Mention Terms of Service',
-    description:
-      "The terms that apply when you use Mention, Oxy's social network, and its paid plan Mention Plus.",
-  },
-  {
-    slug: 'mention-privacy',
-    title: 'Mention Privacy Policy',
-    description: 'How Mention collects, uses and protects your personal data.',
-  },
 ] as const;
 
 /**
@@ -153,6 +132,14 @@ export const TRANSPARENCY_REDIRECTS: ReadonlyArray<readonly [string, string]> = 
   ),
   ['/legal', '/transparency/legal/'],
   ...LEGAL_DOCUMENTS.map(({ slug }) => [`/legal/${slug}`, `/transparency/legal/${slug}/`] as const),
+  ['/legal/mention-terms', '/transparency/legal/terms/#section-24'],
+  ['/legal/mention-privacy', '/transparency/legal/privacy/#section-11'],
+  ['/legal/peable-terms', '/transparency/legal/terms/#section-25'],
+  ['/legal/peable-privacy', '/transparency/legal/privacy/#section-12'],
+  ['/transparency/legal/mention-terms', '/transparency/legal/terms/#section-24'],
+  ['/transparency/legal/mention-privacy', '/transparency/legal/privacy/#section-11'],
+  ['/transparency/legal/peable-terms', '/transparency/legal/terms/#section-25'],
+  ['/transparency/legal/peable-privacy', '/transparency/legal/privacy/#section-12'],
   ['/account-deletion', `${ACCOUNT_DELETION_PAGE.path}/`],
   ['/company/transparency/policies/child-safety', `${CHILD_SAFETY_PAGE.path}/`],
   ['/company/transparency/policies/privacy', '/transparency/legal/privacy/'],

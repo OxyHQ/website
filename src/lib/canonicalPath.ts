@@ -14,7 +14,7 @@
  * signals cannot disagree. React Router matches slash-agnostically, so routes
  * keep their bare `path` declarations.
  */
-import type { To } from 'react-router-dom';
+import { createPath, parsePath, type To } from 'react-router-dom';
 import { withDocumentTrailingSlash } from './seoUrl';
 import { transparencyDestination } from './transparency';
 
@@ -89,16 +89,20 @@ export function canonicalTo(to: To): To {
     // Relative (`../x`), bare hash (`#faq`) and third-party absolute targets
     // are not documents this build controls.
     if (!to.startsWith('/') || to.startsWith('//')) return to;
-    const pathname = to.split(/[?#]/)[0] ?? '';
-    if (!isDocumentPath(pathname)) return to;
-    return withDocumentTrailingSlash(
-      (transparencyDestination(pathname) ?? pathname) + to.slice(pathname.length),
-    );
+    const { pathname, search, hash } = parsePath(to);
+    if (!pathname || !isDocumentPath(pathname)) return to;
+    const destination = transparencyDestination(pathname);
+    if (!destination) return withDocumentTrailingSlash(to);
+    const target = parsePath(destination);
+    return createPath({ ...target, search, hash: target.hash ?? hash });
   }
   if (!to.pathname?.startsWith('/') || !isDocumentPath(to.pathname)) return to;
+  const destination = transparencyDestination(to.pathname);
+  const target = destination ? parsePath(destination) : undefined;
   return {
     ...to,
-    pathname: withDocumentTrailingSlash(transparencyDestination(to.pathname) ?? to.pathname),
+    pathname: withDocumentTrailingSlash(target?.pathname ?? to.pathname),
+    ...(target?.hash && { hash: target.hash }),
   };
 }
 

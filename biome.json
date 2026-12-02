@@ -157,12 +157,9 @@
   },
   "overrides": [
     {
-      "includes": [
-        "content/legal/mention-terms.cms.json",
-        "content/legal/mention-privacy.cms.json"
-      ],
+      "includes": ["content/legal/*.cms.json"],
       "formatter": {
-        "indentWidth": 1
+        "enabled": false
       }
     },
     {

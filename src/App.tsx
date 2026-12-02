@@ -1,6 +1,6 @@
 import { MotionConfig } from 'framer-motion';
 import { useState, useCallback, useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, parsePath, useLocation } from 'react-router-dom';
 import { Navigate } from './lib/navigation';
 import { TRANSPARENCY_REDIRECTS } from './lib/transparency';
 import TransparencyPage from './pages/TransparencyPage';
@@ -244,7 +244,8 @@ function CollapseDefaultLocalePrefix() {
 
 function TransparencyRedirect({ to }: { to: string }) {
   const { search, hash } = useLocation();
-  return <Navigate to={to + search + hash} replace />;
+  const destination = parsePath(to);
+  return <Navigate to={{ ...destination, search, hash: destination.hash ?? hash }} replace />;
 }
 
 function PublicRoutes() {

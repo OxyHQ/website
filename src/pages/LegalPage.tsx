@@ -1,4 +1,4 @@
-import { Fragment, useMemo } from 'react';
+import { Fragment, useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { errorStatus } from '../api/client';
 import { usePage } from '../api/hooks';
@@ -45,6 +45,13 @@ function LegalDocument({ document }: { document: (typeof LEGAL_DOCUMENTS)[number
       });
     return { sections, entries };
   }, [data?.sections]);
+
+  useEffect(() => {
+    if (sections.length === 0 || !window.location.hash) return;
+    // The CMS headings mount after the browser's initial fragment navigation.
+    const id = window.location.hash.slice(1);
+    window.document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }, [sections]);
   // A 404 means the CMS holds no page for this document yet (not published),
   // which is a state of its own; only other failures are a load error.
   const loadFailed = error !== null && errorStatus(error) !== 404;
