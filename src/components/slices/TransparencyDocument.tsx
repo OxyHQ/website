@@ -9,6 +9,8 @@ type Props = Omit<LongformArticleProps, 'locale' | 'shareUrl'> & {
   canonicalPath: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
+  /** For a page that must not be indexed, such as a draft previewed in development. */
+  noIndex?: boolean;
   theme?: string;
 };
 
@@ -17,6 +19,7 @@ export default function TransparencyDocument({
   canonicalPath,
   ogImage,
   ogType,
+  noIndex,
   theme = '',
   ...article
 }: Props) {
@@ -30,6 +33,7 @@ export default function TransparencyDocument({
         canonicalPath,
         ogImage,
         ogType,
+        noIndex,
       }}
       className={`${theme} slice-theme bg-background text-foreground`}
       mainClassName="flex-1"

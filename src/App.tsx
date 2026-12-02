@@ -104,6 +104,8 @@ const BloomComponentsHub = lazy(() =>
 const DevelopersPage = lazy(() => import('./pages/DevelopersPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
+const StatementsPage = lazy(() => import('./pages/StatementsPage'));
+const StatementPage = lazy(() => import('./pages/StatementPage'));
 const ReportContentPage = lazy(() => import('./pages/ReportContentPage'));
 const CounterNoticePage = lazy(() => import('./pages/CounterNoticePage'));
 const AccountDeletionPage = lazy(() => import('./pages/AccountDeletionPage'));
@@ -494,6 +496,10 @@ function PublicRoutes() {
       <Route path="transparency/account-deletion" element={<AccountDeletionPage />} />
       <Route path="transparency/child-safety" element={<ChildSafetyPage />} />
       <Route path="transparency/legal" element={<TransparencyPage legal />} />
+      {/* Content-gated: each page is a 404 until a statement is published
+          (`src/content/statements/`, `docs/statements.md`). */}
+      <Route path="transparency/statements" element={<StatementsPage />} />
+      <Route path="transparency/statements/:slug" element={<StatementPage />} />
       {TRANSPARENCY_REDIRECTS.map(([from, to]) => (
         <Route key={from} path={from.slice(1)} element={<TransparencyRedirect to={to} />} />
       ))}
