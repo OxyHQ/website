@@ -65,7 +65,8 @@ export default function OnePlansSection({
   const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly');
   const [localPersonalMode, setLocalPersonalMode] = useState<PersonalPlanMode>('individual');
   const mode = personalMode ?? localPersonalMode;
-  const family = (audience ?? 'personal') === 'personal' && mode === 'family';
+  const isPersonal = (audience ?? 'personal') === 'personal';
+  const family = isPersonal && mode === 'family';
   const changePersonalMode = onPersonalModeChange ?? setLocalPersonalMode;
   const [estimatedSeats, setEstimatedSeats] = useState(1);
   const seatsControl = useRef<HTMLDivElement>(null);
@@ -547,7 +548,7 @@ export default function OnePlansSection({
               </p>
             )}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
-              {(audience ?? 'personal') === 'personal' && (
+              {isPersonal && (
                 <SegmentedControl
                   type="radio"
                   label={t('one.planMembership')}
@@ -628,7 +629,7 @@ export default function OnePlansSection({
           </p>
           <p data-one-tax-notice className="mt-2 max-w-3xl text-sm text-muted-foreground">
             {t('one.pricesIncludeTax')}
-            {(audience ?? 'personal') === 'personal' ? ` ${t('one.personalNoMercaria')}` : ''}
+            {isPersonal ? ` ${t('one.personalNoMercaria')}` : ''}
           </p>
 
           {(!audience || audience === 'personal') && !family && (
