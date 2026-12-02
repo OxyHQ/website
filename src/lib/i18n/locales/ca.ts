@@ -41,9 +41,12 @@ const ca: Translations = {
     path: 'Descobreix Oxy One',
     version: 'Versió de l’oferta',
     monthly: 'al mes',
-    billingTerms: 'Sense període de prova. Facturació mensual o anual (l’anual estalvia un 20 %).',
+    billingTerms:
+      'Sense període de prova. Paga mensualment o estalvia un 20 % amb el pagament anual.',
     vatIncluded: 'IVA inclòs',
     taxInclusive: 'Preu final, inclosos els impostos aplicables a la compra.',
+    pricesIncludeTax: 'Tots els preus inclouen l’IVA i els altres impostos aplicables.',
+    personalNoMercaria: 'Els plans Personal no inclouen Mercaria.',
     storageTitle: 'Emmagatzematge compartit',
     accountTitle: 'El teu compte d’Oxy',
     aliaBody:

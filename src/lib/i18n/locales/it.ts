@@ -42,9 +42,11 @@ const it: Translations = {
     version: 'Versione dell’offerta',
     monthly: 'al mese',
     billingTerms:
-      'Nessun periodo di prova. Fatturazione mensile o annuale (con quella annuale risparmi il 20%).',
+      'Nessun periodo di prova. Paga ogni mese o risparmia il 20% con la fatturazione annuale.',
     vatIncluded: 'IVA inclusa',
     taxInclusive: 'Prezzo finale, incluse le imposte applicabili all’acquisto.',
+    pricesIncludeTax: 'Tutti i prezzi includono l’IVA e le altre imposte applicabili.',
+    personalNoMercaria: 'I piani Personal non includono Mercaria.',
     storageTitle: 'Spazio condiviso',
     accountTitle: 'Il tuo account Oxy',
     aliaBody:

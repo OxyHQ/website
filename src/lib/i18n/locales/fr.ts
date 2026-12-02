@@ -42,9 +42,11 @@ const fr: Translations = {
     version: 'Version de l’offre',
     monthly: 'par mois',
     billingTerms:
-      'Sans période d’essai. Facturation mensuelle ou annuelle (l’annuelle fait économiser 20 %).',
+      'Sans période d’essai. Payez au mois ou économisez 20 % avec la facturation annuelle.',
     vatIncluded: 'TVA incluse',
     taxInclusive: 'Prix final, taxes applicables à l’achat comprises.',
+    pricesIncludeTax: 'Tous les prix incluent la TVA et les autres taxes applicables.',
+    personalNoMercaria: 'Les offres Personnel n’incluent pas Mercaria.',
     storageTitle: 'Stockage partagé',
     accountTitle: 'Votre compte Oxy',
     aliaBody:

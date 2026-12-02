@@ -59,15 +59,15 @@ export const PRICING_FAQ_GROUPS = [
       {
         question: 'Can I use Oxy without a paid plan?',
         answer:
-          'Yes. Personal plans include Free, Go, Pro, Max and Ultra. Business has its own Go, Pro, Max and Ultra plans, and Creator is available separately. The Oxy apps are free and source-available (public code), so you can get started without choosing a paid plan.',
+          'Yes. Personal plans include Free, Go, Pro, Max and Ultra. Business has its own Go, Pro, Max and Ultra plans, and Creator is available separately. The Oxy apps are free to use and their source code is public (source-available), so you can get started without choosing a paid plan.',
       },
       {
         question: 'What comes with a free account?',
         answer: (
           <>
-            Your Oxy account and the free, source-available (public code) apps are available without
-            Oxy One. Each app’s free usage allowance still applies, and you can buy extra credits
-            when you need them.{' '}
+            Your Oxy account and the free apps, whose source code is public (source-available), are
+            available without Oxy One. Each app’s free usage allowance still applies, and you can
+            buy extra credits when you need them.{' '}
             <Link
               className="text-primary-text underline underline-offset-4 hover:text-foreground"
               to="/apps/"

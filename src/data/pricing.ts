@@ -43,14 +43,17 @@ export const OXY_ONE_AUDIENCE_THEMES = {
   business: 'one-professional-theme',
 } as const;
 
-/** Approved prices and credits; proposed storage capacities for the bundle design.
- * USD minor units; credits renew monthly even on annual plans. Free 2 GB and Go 20 GB follow
+/** Approved prices and credits (final Personal credits per OxyHQ/oxy contracts `products/one.ts`:
+ * each plan includes at least the matching Alia plan's credits plus 25%, rounded up); proposed
+ * storage capacities for the bundle design. USD minor units, tax-inclusive. Annual billing is
+ * 20% off twelve months (see `onePlanQuote`). Credits renew monthly even on annual plans and
+ * do not roll over. Free 2 GB and Go 20 GB follow
  * the new product direction; existing backend quotas are not changed here. */
 export const OXY_ONE_PERSONAL_PLANS = {
   Free: { monthlyPrice: 0, monthlyCredits: 0, creditDiscount: 0, storageGB: 2 },
-  Go: { monthlyPrice: 1500, monthlyCredits: 4000, creditDiscount: 5, storageGB: 20 },
-  Pro: { monthlyPrice: 2999, monthlyCredits: 10000, creditDiscount: 10, storageGB: 100 },
-  Max: { monthlyPrice: 9900, monthlyCredits: 50000, creditDiscount: 15, storageGB: 500 },
+  Go: { monthlyPrice: 1500, monthlyCredits: 5000, creditDiscount: 5, storageGB: 20 },
+  Pro: { monthlyPrice: 2999, monthlyCredits: 13000, creditDiscount: 10, storageGB: 100 },
+  Max: { monthlyPrice: 9900, monthlyCredits: 63000, creditDiscount: 15, storageGB: 500 },
   Ultra: { monthlyPrice: 40000, monthlyCredits: 200000, creditDiscount: 20, storageGB: 2000 },
 } as const;
 

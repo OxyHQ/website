@@ -152,7 +152,7 @@ try {
     'SDK monthly price missing',
   );
   await page
-    .getByText('No trial. Monthly or annual billing (annual saves 20%).', { exact: true })
+    .getByText('No trial. Pay monthly, or save 20% with annual billing.', { exact: true })
     .waitFor();
   assert(
     !/monthly only/i.test(await page.locator('body').innerText()),
@@ -285,9 +285,9 @@ try {
     'Paid personal tiers must explain their included credits',
   );
   for (const [name, credits] of [
-    ['Go', '4,000'],
-    ['Pro', '10,000'],
-    ['Max', '50,000'],
+    ['Go', '5,000'],
+    ['Pro', '13,000'],
+    ['Max', '63,000'],
     ['Ultra', '200,000'],
   ]) {
     await tierCards
@@ -296,6 +296,14 @@ try {
       .getByText(`${credits} credits / month`, { exact: true })
       .waitFor();
   }
+  await pricingOne
+    .locator('[data-one-tax-notice]')
+    .getByText(
+      'All prices include VAT and other applicable taxes. Personal plans do not include Mercaria.',
+      { exact: true },
+    )
+    .first()
+    .waitFor();
   assert(
     (await pricingOne.getByText('One Oxy account', { exact: true }).count()) === 0,
     'Account access is not a paid differentiator',
@@ -310,7 +318,10 @@ try {
   );
   assert(
     (await pricingOne.locator('[data-subscription-app=mercaria]').count()) === 0 &&
-      (await pricingOne.getByText(/Mercaria/).count()) === 0,
+      (await pricingOne
+        .locator('[data-one-tiers], [data-plan-comparison]')
+        .getByText(/Mercaria/)
+        .count()) === 0,
     'Personal plans do not include Mercaria',
   );
   assert(
@@ -644,7 +655,10 @@ try {
   );
   assert(
     (await pricingOne.locator('[data-subscription-app=mercaria]').count()) === 0 &&
-      (await pricingOne.getByText(/Mercaria/).count()) === 0,
+      (await pricingOne
+        .locator('[data-one-tiers], [data-plan-comparison]')
+        .getByText(/Mercaria/)
+        .count()) === 0,
     'Family plans do not include Mercaria',
   );
   assert(
