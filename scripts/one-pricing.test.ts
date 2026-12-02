@@ -62,4 +62,18 @@ describe('Oxy One approved bundle pricing', () => {
       }
     }
   });
+  test('Personal final credits and annual quotes match the approved Oxy One contract', () => {
+    const personal = getOnePlans('personal');
+    expect(personal.map((p) => [p.name, p.monthlyCredits])).toEqual([
+      ['Free', 0],
+      ['Go', 5000],
+      ['Pro', 13000],
+      ['Max', 63000],
+      ['Ultra', 200000],
+    ]);
+    expect(personal.slice(1).map((p) => onePlanQuote(p, 'annual', undefined).totalAnnual)).toEqual([
+      14400, 28790, 95040, 384000,
+    ]);
+    expect(personal.slice(1).map((p) => p.creditDiscount)).toEqual([5, 10, 15, 20]);
+  });
 });

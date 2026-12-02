@@ -41,8 +41,10 @@ const ja: Translations = {
     path: 'Oxy One を見る',
     version: 'オファーのバージョン',
     monthly: '月額',
-    billingTerms: '無料体験なし。月額プランのみで、年額プランはありません。',
+    billingTerms: '無料体験なし。月額払い、または年額払いで20%お得です。',
     taxInclusive: '購入に適用される税金を含む最終価格です。',
+    pricesIncludeTax: 'すべての価格にVATおよびその他の適用される税金が含まれます。',
+    personalNoMercaria: 'パーソナルプランにはMercariaは含まれません。',
     storageTitle: '共有ストレージ',
     accountTitle: 'あなたのOxyアカウント',
     aliaBody: '考えを整理したり、文章を書いたり、日々の作業を進めたり。Aliaを毎日に。',
@@ -65,7 +67,7 @@ const ja: Translations = {
     personal: '個人向け',
     personalPlansTitle: '個人向けバンドルプランと料金',
     personalPlansDescription:
-      'Oxy Oneなら、つながりを広げる限定機能と、Mention、Inbox、Mercaria、Homiioでのコンテンツ作成・編集に使えるより多くのAI利用枠に加え、Alia AIによる画像・動画生成も利用できます。すべてを1つのサブスクリプションで。',
+      'Oxy Oneなら、つながりを広げる限定機能と、Mention、Inbox、Homiioでのコンテンツ作成・編集に使えるより多くのAI利用枠に加え、Alia AIによる画像・動画生成も利用できます。すべてを1つのサブスクリプションで。',
     businessPlansTitle: 'ビジネス向けプランと料金',
     businessPlansDescription:
       'Oxy Oneは、顧客とつながり、コンテンツを作成し、ビジネスを成長させるためのツールとAIをまとめて提供します。あなたの働き方に合う、1つのサブスクリプションです。',

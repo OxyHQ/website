@@ -41,8 +41,10 @@ const ko: Translations = {
     path: 'Oxy One 살펴보기',
     version: '오퍼 버전',
     monthly: '월',
-    billingTerms: '체험 기간 없음. 월간 요금제만 제공하며 연간 요금제는 없습니다.',
+    billingTerms: '체험 기간 없음. 월간으로 결제하거나 연간 결제로 20% 절약하세요.',
     taxInclusive: '구매에 적용되는 세금이 포함된 최종 가격입니다.',
+    pricesIncludeTax: '모든 가격에는 부가가치세(VAT)와 기타 적용 세금이 포함되어 있습니다.',
+    personalNoMercaria: '개인 요금제에는 Mercaria가 포함되지 않습니다.',
     storageTitle: '공유 저장 공간',
     accountTitle: '나의 Oxy 계정',
     aliaBody: '생각을 정리하고 글을 쓰고 일상적인 작업을 마치는 데 Alia를 활용하세요.',
@@ -64,7 +66,7 @@ const ko: Translations = {
     personal: '개인용',
     personalPlansTitle: '개인 번들 요금제 및 가격',
     personalPlansDescription:
-      'Oxy One은 사람들과 연결되는 전용 기능과 Mention, Inbox, Mercaria, Homiio에서 콘텐츠를 만들고 편집할 수 있는 더 많은 AI 사용량을 제공합니다. Alia AI로 이미지와 동영상도 생성하세요. 모두 하나의 구독으로 이용할 수 있습니다.',
+      'Oxy One은 사람들과 연결되는 전용 기능과 Mention, Inbox, Homiio에서 콘텐츠를 만들고 편집할 수 있는 더 많은 AI 사용량을 제공합니다. Alia AI로 이미지와 동영상도 생성하세요. 모두 하나의 구독으로 이용할 수 있습니다.',
     businessPlansTitle: '비즈니스 요금제 및 가격',
     businessPlansDescription:
       'Oxy One은 고객과 소통하고 콘텐츠를 만들며 비즈니스를 성장시키는 도구와 AI를 한데 모았습니다. 업무 방식에 맞춘 하나의 구독으로 이용하세요.',

@@ -626,6 +626,10 @@ export default function OnePlansSection({
           <p data-catalogue-proposal className="mt-6 max-w-3xl text-sm text-muted-foreground">
             {t('one.catalogueProposal')}
           </p>
+          <p data-one-tax-notice className="mt-2 max-w-3xl text-sm text-muted-foreground">
+            {t('one.pricesIncludeTax')}
+            {(audience ?? 'personal') === 'personal' ? ` ${t('one.personalNoMercaria')}` : ''}
+          </p>
 
           {(!audience || audience === 'personal') && !family && (
             <div

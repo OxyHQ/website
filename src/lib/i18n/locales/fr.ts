@@ -41,8 +41,11 @@ const fr: Translations = {
     path: 'Découvrir Oxy One',
     version: 'Version de l’offre',
     monthly: 'par mois',
-    billingTerms: 'Sans période d’essai. Mensuel uniquement ; aucune offre annuelle.',
+    billingTerms:
+      'Sans période d’essai. Payez au mois ou économisez 20 % avec la facturation annuelle.',
     taxInclusive: 'Prix final, taxes applicables à l’achat comprises.',
+    pricesIncludeTax: 'Tous les prix incluent la TVA et les autres taxes applicables.',
+    personalNoMercaria: 'Les offres Personnel n’incluent pas Mercaria.',
     storageTitle: 'Stockage partagé',
     accountTitle: 'Votre compte Oxy',
     aliaBody:
@@ -67,7 +70,7 @@ const fr: Translations = {
     personal: 'Personnel',
     personalPlansTitle: 'Formules personnelles et tarifs',
     personalPlansDescription:
-      'Oxy One vous offre des fonctionnalités exclusives pour échanger et davantage d’IA pour créer et modifier du contenu sur Mention, Inbox, Mercaria et Homiio, ainsi que la génération d’images et de vidéos avec Alia AI. Le tout dans un seul abonnement.',
+      'Oxy One vous offre des fonctionnalités exclusives pour échanger et davantage d’IA pour créer et modifier du contenu sur Mention, Inbox et Homiio, ainsi que la génération d’images et de vidéos avec Alia AI. Le tout dans un seul abonnement.',
     businessPlansTitle: 'Formules et tarifs pour les entreprises',
     businessPlansDescription:
       'Oxy One réunit des outils et de l’IA pour vous aider à échanger avec vos clients, créer du contenu et développer votre activité. Un abonnement adapté à votre façon de travailler.',
