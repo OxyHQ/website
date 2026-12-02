@@ -157,6 +157,15 @@
   },
   "overrides": [
     {
+      "includes": [
+        "content/legal/mention-terms.cms.json",
+        "content/legal/mention-privacy.cms.json"
+      ],
+      "formatter": {
+        "indentWidth": 1
+      }
+    },
+    {
       "includes": ["**/*.{ts,tsx}", "!scripts/**", "!server/**", "!functions/**"],
       "linter": {
         "rules": {
