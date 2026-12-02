@@ -182,13 +182,17 @@ try {
     assert.equal(page.url(), `${origin}${to}`);
   }
   useUnifiedPrivacy = true;
-  await visit('/legal/peable-privacy/?source=test#old-section', 'Privacy Policy');
-  assert.equal(page.url(), `${origin}/transparency/legal/privacy/?source=test#section-12`);
+  await visit('/transparency/legal/privacy/?source=test#section-12', 'Privacy Policy');
   await page.waitForFunction(() => {
     const heading = document.getElementById('section-12');
     return heading && scrollY > 0 && heading.getBoundingClientRect().top < 200;
   });
   useUnifiedPrivacy = false;
+
+  for (const path of ['/transparency/legal/mention-terms/', '/en/legal/peable-privacy/']) {
+    await visit(path, 'Page not found');
+    assert.equal(page.url(), `${origin}${path}`);
+  }
 
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   try {

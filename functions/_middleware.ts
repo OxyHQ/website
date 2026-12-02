@@ -9,6 +9,7 @@ import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { serializeStructuredData } from '../src/lib/structuredData';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
+import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 
 /**
  * Cloudflare Pages edge middleware: per-host SEO at request time.
@@ -76,11 +77,11 @@ async function newsroomPostExists(
   }
 }
 
-function asNotFound(response: Response, html: string): Response {
+function asNotFound(response: Response, body: BodyInit | null): Response {
   const headers = new Headers(response.headers);
   headers.set('Cache-Control', 'public, max-age=60, must-revalidate');
   headers.set('X-Robots-Tag', 'noindex, nofollow');
-  return new Response(html, { status: 404, statusText: 'Not Found', headers });
+  return new Response(body, { status: 404, statusText: 'Not Found', headers });
 }
 
 const onRequest: PagesFunction<Env> = async (context) => {
@@ -112,6 +113,11 @@ const onRequest: PagesFunction<Env> = async (context) => {
   const segments = url.pathname.split('/').filter(Boolean);
   const locale = SUPPORTED_LOCALES.find((code) => code === segments[0]);
   const barePath = `/${(locale ? segments.slice(1) : segments).join('/')}`;
+  // Retired documents use the normal 404 before the static locale redirects run.
+  if (locale && RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {
+    const notFound = await next(new Request(new URL('/404', url), request));
+    return asNotFound(notFound, notFound.body);
+  }
   const productImage = faircoinHost ? appSocialImage(barePath, 'faircoin') : undefined;
   const productDocument =
     faircoinHost && (barePath === '/' || barePath === '/wallet')
