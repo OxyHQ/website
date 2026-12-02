@@ -13,6 +13,7 @@ import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import rehypeSlug from 'rehype-slug';
 import mdxHeadings from './scripts/vite-mdx-headings';
+import statementDrafts from './scripts/vite-statement-drafts';
 import docsChunks from './scripts/vite-docs-chunks';
 import oxyosReleasesFeed from './scripts/vite-oxyos-releases-feed';
 import reactNativeWeb from 'vite-plugin-react-native-web';
@@ -151,6 +152,7 @@ export default defineConfig(({ mode }) => ({
     // re-parsing the raw source (which `enforce: 'pre'` would also transform).
     // Adds `export const headings` to every MDX module, before the compiler
     // turns the document into JavaScript.
+    statementDrafts(),
     mdxHeadings(),
     mdxExceptRaw({
       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],

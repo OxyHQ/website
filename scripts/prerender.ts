@@ -48,6 +48,8 @@ import { build as viteBuild } from 'vite';
 import privacyPolicy from '../content/legal/privacy.cms.json';
 import termsAndConditions from '../content/legal/terms.cms.json';
 import { fetchPrerender } from './prerender-fetch';
+import { parseFrontmatter, stripFrontmatter } from './mdx-frontmatter';
+import { buildStatementRoutes, readStatementFiles } from './statements-routes';
 import {
   renderFaircoinParticipation,
   renderFaircoinPreparationChapter,
@@ -149,6 +151,7 @@ const SYNCED_DIR = path.join(WEBSITE_ROOT, 'src', 'content', '_synced');
 const HELP_DIR = path.join(WEBSITE_ROOT, 'src', 'content', 'help');
 const ACADEMY_DIR = path.join(WEBSITE_ROOT, 'src', 'content', 'academy');
 const COMPANY_DIR = path.join(WEBSITE_ROOT, 'src', 'content', 'company');
+const STATEMENTS_DIR = path.join(WEBSITE_ROOT, 'src', 'content', 'statements');
 /**
  * Backend origin for the CMS-driven content baked into the prerendered HTML.
  * Reads the same `VITE_API_URL` the SPA does (`src/api/client.ts`) so a staging
@@ -843,40 +846,6 @@ async function walkMdxEntries(
   return Array.from(bySlug.values());
 }
 
-/**
- * Minimal YAML-ish frontmatter parser. Handles `key: value` and `key: "value"`
- * lines between the leading and trailing `---` markers. Sufficient for our
- * MDX files — anything more elaborate (lists, nested objects) is left as
- * a raw string; SEO only cares about a few flat string fields.
- */
-/** The document without its frontmatter block, which is metadata, not prose. */
-function stripFrontmatter(source: string): string {
-  const match = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(source);
-  return match ? source.slice(match[0].length).trim() : source.trim();
-}
-
-function parseFrontmatter(source: string): Record<string, unknown> {
-  if (!source.startsWith('---')) return {};
-  const end = source.indexOf('\n---', 3);
-  if (end < 0) return {};
-  const block = source.slice(3, end).trim();
-  const out: Record<string, unknown> = {};
-  for (const line of block.split('\n')) {
-    const idx = line.indexOf(':');
-    if (idx < 0) continue;
-    const key = line.slice(0, idx).trim();
-    let value = line.slice(idx + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1);
-    }
-    out[key] = value;
-  }
-  return out;
-}
-
 interface DocsPageMeta {
   slug: string;
   title: string;
@@ -1439,6 +1408,8 @@ async function enumerateAllRoutes(): Promise<RouteEntry[]> {
       enumerateCompanyArticleRoutes(),
       enumerateDocsRoutes(),
     ]);
+  // Empty until a statement is published: the area has no documents before that.
+  const statementRoutes = buildStatementRoutes(await readStatementFiles(STATEMENTS_DIR));
 
   for (const entry of buildNewsroomRoutes(news)) result.set(entry.url, entry);
   const newsroomIndex = result.get('/newsroom');
@@ -1459,6 +1430,7 @@ async function enumerateAllRoutes(): Promise<RouteEntry[]> {
   for (const { url, seo } of academyRoutes) result.set(url, { url, seo });
   for (const entry of companyRoutes) result.set(entry.url, entry);
   for (const entry of docsRoutes) result.set(entry.url, entry);
+  for (const entry of statementRoutes) result.set(entry.url, entry);
 
   // The public model catalogue. Every customer-safe entry in the committed
   // snapshot gets a document, so a model page is in the HTML before any

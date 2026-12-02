@@ -1,6 +1,8 @@
 import TransparencyCollection, {
   type TransparencyCollectionProps,
 } from '../components/transparency/TransparencyCollection';
+import { listStatements } from '../content/statements-loader';
+import { STATEMENTS_PATH, statementPath } from '../lib/statements';
 import {
   ACCOUNT_DELETION_PAGE,
   CHILD_SAFETY_PAGE,
@@ -14,6 +16,25 @@ const legalDocuments = LEGAL_DOCUMENTS.map((document) => ({
   ...document,
   path: `/transparency/legal/${document.slug}/`,
 }));
+
+/**
+ * Published statements, as a group for the hub. Empty while there are none, so
+ * the hub links nowhere until the first one is published.
+ */
+const statements = listStatements();
+const statementsGroups: TransparencyCollectionProps['groups'] =
+  statements.length === 0
+    ? []
+    : [
+        {
+          id: 'statements',
+          title: 'Statements',
+          documents: [
+            { title: 'All statements', path: `${STATEMENTS_PATH}/` },
+            ...statements.map(({ slug, title }) => ({ title, path: `${statementPath(slug)}/` })),
+          ],
+        },
+      ];
 
 const transparencyCollection: TransparencyCollectionProps = {
   canonicalPath: '/transparency/',
@@ -44,6 +65,7 @@ const transparencyCollection: TransparencyCollectionProps = {
       title: 'Legal & policies',
       documents: [{ title: 'Legal documents', path: '/transparency/legal/' }],
     },
+    ...statementsGroups,
     {
       id: 'safety',
       title: 'Safety & your data',
