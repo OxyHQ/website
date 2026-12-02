@@ -2,7 +2,7 @@ import { MotionConfig } from 'framer-motion';
 import { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, parsePath, useLocation } from 'react-router-dom';
 import { Navigate } from './lib/navigation';
-import { TRANSPARENCY_REDIRECTS } from './lib/transparency';
+import { RETIRED_PRODUCT_LEGAL_PATHS, TRANSPARENCY_REDIRECTS } from './lib/transparency';
 import TransparencyPage from './pages/TransparencyPage';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { OxyProvider, useAccountColor, useOxy } from '@oxy.so/services/ui/client';
@@ -623,6 +623,11 @@ function AppProviders() {
                         <Route path="*" element={<NotFoundPage />} />
                       </Route>
                     ))}
+                    <Route path={DEFAULT_LOCALE} element={<LocaleLayout />}>
+                      {RETIRED_PRODUCT_LEGAL_PATHS.map((path) => (
+                        <Route key={path} path={path.slice(1)} element={<NotFoundPage />} />
+                      ))}
+                    </Route>
                     <Route path={`${DEFAULT_LOCALE}/*`} element={<CollapseDefaultLocalePrefix />} />
                   </Routes>
                 </Suspense>
