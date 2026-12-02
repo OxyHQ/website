@@ -57,8 +57,10 @@ const en = {
     path: 'Explore Oxy One',
     version: 'Offer version',
     monthly: 'per month',
-    billingTerms: 'No trial. Monthly only; no annual plan.',
+    billingTerms: 'No trial. Pay monthly, or save 20% with annual billing.',
     taxInclusive: 'Final price, including applicable purchase taxes.',
+    pricesIncludeTax: 'All prices include VAT and other applicable taxes.',
+    personalNoMercaria: 'Personal plans do not include Mercaria.',
     storageTitle: 'Shared storage',
     accountTitle: 'Your Oxy account',
     aliaBody: 'Bring Alia into your day for thinking, writing and getting things done.',
@@ -81,7 +83,7 @@ const en = {
     personal: 'Personal',
     personalPlansTitle: 'Personal bundle plans and pricing',
     personalPlansDescription:
-      'Oxy One gives you exclusive features to connect and more AI usage to create and edit content across Mention, Inbox, Mercaria and Homiio, plus image and video generation with Alia AI. All in one subscription.',
+      'Oxy One gives you exclusive features to connect and more AI usage to create and edit content across Mention, Inbox and Homiio, plus image and video generation with Alia AI. All in one subscription.',
     businessPlansTitle: 'Business plans and pricing',
     businessPlansDescription:
       'Oxy One brings together tools and AI to help you connect with customers, create content and grow your business. All in one subscription, built around the way you work.',

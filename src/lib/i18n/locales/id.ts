@@ -66,8 +66,10 @@ const id: Translations = {
     path: 'Jelajahi Oxy One',
     version: 'Versi penawaran',
     monthly: 'per bulan',
-    billingTerms: 'Tanpa masa uji coba. Hanya bulanan; tanpa paket tahunan.',
+    billingTerms: 'Tanpa masa uji coba. Bayar bulanan, atau hemat 20% dengan penagihan tahunan.',
     taxInclusive: 'Harga akhir, termasuk pajak pembelian yang berlaku.',
+    pricesIncludeTax: 'Semua harga sudah termasuk PPN dan pajak lain yang berlaku.',
+    personalNoMercaria: 'Paket Personal tidak termasuk Mercaria.',
     storageTitle: 'Penyimpanan bersama',
     accountTitle: 'Akun Oxy Anda',
     aliaBody: 'Gunakan Alia sehari-hari untuk berpikir, menulis, dan menyelesaikan tugas.',
@@ -91,7 +93,7 @@ const id: Translations = {
     personal: 'Pribadi',
     personalPlansTitle: 'Paket bundel pribadi dan harga',
     personalPlansDescription:
-      'Oxy One menawarkan fitur eksklusif untuk terhubung dan lebih banyak penggunaan AI untuk membuat serta mengedit konten di Mention, Inbox, Mercaria, dan Homiio, ditambah pembuatan gambar dan video dengan Alia AI. Semuanya dalam satu langganan.',
+      'Oxy One menawarkan fitur eksklusif untuk terhubung dan lebih banyak penggunaan AI untuk membuat serta mengedit konten di Mention, Inbox, dan Homiio, ditambah pembuatan gambar dan video dengan Alia AI. Semuanya dalam satu langganan.',
     businessPlansTitle: 'Paket bisnis dan harga',
     businessPlansDescription:
       'Oxy One menyatukan alat dan AI untuk membantu Anda terhubung dengan pelanggan, membuat konten, dan mengembangkan bisnis. Semuanya dalam satu langganan yang sesuai dengan cara Anda bekerja.',

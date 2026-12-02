@@ -151,7 +151,9 @@ try {
     (await page.getByTestId('one-price').innerText()).replace(/\s/g, ' ') === 'USD 29.99',
     'SDK monthly price missing',
   );
-  await page.getByText('No trial. Monthly only; no annual plan.', { exact: true }).waitFor();
+  await page
+    .getByText('No trial. Pay monthly, or save 20% with annual billing.', { exact: true })
+    .waitFor();
   await page.locator('[data-one-offers]').getByText('per month', { exact: true }).waitFor();
   await page
     .getByTestId('one-tax-terms')
@@ -278,9 +280,9 @@ try {
     'Paid personal tiers must explain their included credits',
   );
   for (const [name, credits] of [
-    ['Go', '4,000'],
-    ['Pro', '10,000'],
-    ['Max', '50,000'],
+    ['Go', '5,000'],
+    ['Pro', '13,000'],
+    ['Max', '63,000'],
     ['Ultra', '200,000'],
   ]) {
     await tierCards
@@ -289,6 +291,14 @@ try {
       .getByText(`${credits} credits / month`, { exact: true })
       .waitFor();
   }
+  await pricingOne
+    .locator('[data-one-tax-notice]')
+    .getByText(
+      'All prices include VAT and other applicable taxes. Personal plans do not include Mercaria.',
+      { exact: true },
+    )
+    .first()
+    .waitFor();
   assert(
     (await pricingOne.getByText('One Oxy account', { exact: true }).count()) === 0,
     'Account access is not a paid differentiator',

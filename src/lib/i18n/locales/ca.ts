@@ -41,8 +41,11 @@ const ca: Translations = {
     path: 'Descobreix Oxy One',
     version: 'Versió de l’oferta',
     monthly: 'al mes',
-    billingTerms: 'Sense període de prova. Només mensual; sense pla anual.',
+    billingTerms:
+      'Sense període de prova. Paga mensualment o estalvia un 20 % amb el pagament anual.',
     taxInclusive: 'Preu final, inclosos els impostos aplicables a la compra.',
+    pricesIncludeTax: 'Tots els preus inclouen l’IVA i els altres impostos aplicables.',
+    personalNoMercaria: 'Els plans Personal no inclouen Mercaria.',
     storageTitle: 'Emmagatzematge compartit',
     accountTitle: 'El teu compte d’Oxy',
     aliaBody:
@@ -66,7 +69,7 @@ const ca: Translations = {
     personal: 'Personal',
     personalPlansTitle: 'Plans i preus de paquets personals',
     personalPlansDescription:
-      'Oxy One t’ofereix funcions exclusives per connectar i més ús d’IA per crear i editar contingut a Mention, Inbox, Mercaria i Homiio, a més de generar imatges i vídeos amb Alia AI. Tot en una sola subscripció.',
+      'Oxy One t’ofereix funcions exclusives per connectar i més ús d’IA per crear i editar contingut a Mention, Inbox i Homiio, a més de generar imatges i vídeos amb Alia AI. Tot en una sola subscripció.',
     businessPlansTitle: 'Plans i preus per a empreses',
     businessPlansDescription:
       'Oxy One reuneix eines i IA per ajudar-te a connectar amb clients, crear contingut i fer créixer el teu negoci. Tot en una subscripció adaptada a la teva manera de treballar.',

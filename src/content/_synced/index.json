@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T16:26:24.994Z",
+  "generatedAt": "2026-12-02T17:39:49.689Z",
   "packages": [
     {
       "package": "@oxy.so/bloom",
@@ -41549,6 +41549,13 @@
               "file": "alia/main/oxyhq-auth.md",
               "order": 1000,
               "section": "guides"
+            },
+            {
+              "slug": "pre-push-verify",
+              "title": "Pre-push checks",
+              "file": "alia/main/pre-push-verify.md",
+              "order": 1000,
+              "section": "guides"
             }
           ]
         }
@@ -41998,6 +42005,13 @@
               "section": "guides"
             },
             {
+              "slug": "boost",
+              "title": "Paid Boost is disabled",
+              "file": "mention/main/boost.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
               "slug": "channels-and-lanes",
               "title": "Lanes and Channels",
               "file": "mention/main/channels-and-lanes.md",
@@ -42117,6 +42131,20 @@
               "section": "guides"
             },
             {
+              "slug": "mention-org-domain-move",
+              "title": "mention.org: Mention's primary domain",
+              "file": "mention/main/mention-org-domain-move.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "mention-org-vacate-earth",
+              "title": "Leaving mention.earth",
+              "file": "mention/main/mention-org-vacate-earth.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
               "slug": "mention-plus-payments",
               "title": "Mention Plus payment sheet",
               "file": "mention/main/mention-plus-payments.md",
@@ -42180,6 +42208,13 @@
               "section": "guides"
             },
             {
+              "slug": "pre-push-verify",
+              "title": "Pre-push checks",
+              "file": "mention/main/pre-push-verify.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
               "slug": "PRODUCT_POSITIONING",
               "title": "Product positioning",
               "file": "mention/main/PRODUCT_POSITIONING.md",
@@ -42204,6 +42239,13 @@
               "slug": "reference-card-sdks",
               "title": "Published reference-card SDKs",
               "file": "mention/main/reference-card-sdks.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "repost-rename",
+              "title": "The boost -> repost rename in storage",
+              "file": "mention/main/repost-rename.md",
               "order": 1000,
               "section": "guides"
             },
@@ -42684,6 +42726,13 @@
               "slug": "postgres",
               "title": "Data storage: PostgreSQL, and nothing else",
               "file": "homiio/main/postgres.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "pre-push-verify",
+              "title": "Pre-push checks",
+              "file": "homiio/main/pre-push-verify.md",
               "order": 1000,
               "section": "guides"
             },
@@ -43257,6 +43306,13 @@
               "slug": "postgres-alia-migration",
               "title": "PostgreSQL and Alia cutover",
               "file": "clarity/main/postgres-alia-migration.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "pre-push-verify",
+              "title": "Pre-push checks",
+              "file": "clarity/main/pre-push-verify.md",
               "order": 1000,
               "section": "guides"
             },

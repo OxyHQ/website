@@ -40,8 +40,10 @@ const zh: Translations = {
     path: '了解 Oxy One',
     version: '方案版本',
     monthly: '每月',
-    billingTerms: '无试用期。仅提供月付方案，无年付方案。',
+    billingTerms: '无试用期。可按月付费，或选择年付立省 20%。',
     taxInclusive: '最终价格，包含适用的购买税费。',
+    pricesIncludeTax: '所有价格均含增值税及其他适用税费。',
+    personalNoMercaria: '个人方案不包含 Mercaria。',
     storageTitle: '共享存储空间',
     accountTitle: '你的 Oxy 账户',
     aliaBody: '让 Alia 融入日常，帮助你思考、写作和完成任务。',
@@ -63,7 +65,7 @@ const zh: Translations = {
     personal: '个人',
     personalPlansTitle: '个人组合套餐与价格',
     personalPlansDescription:
-      'Oxy One 提供专属社交功能和更多 AI 使用额度，让你在 Mention、Inbox、Mercaria 和 Homiio 中创作和编辑内容，还能使用 Alia AI 生成图像与视频。一次订阅，全部享有。',
+      'Oxy One 提供专属社交功能和更多 AI 使用额度，让你在 Mention、Inbox 和 Homiio 中创作和编辑内容，还能使用 Alia AI 生成图像与视频。一次订阅，全部享有。',
     businessPlansTitle: '企业套餐与价格',
     businessPlansDescription:
       'Oxy One 汇集工具与 AI，帮助你联系客户、创作内容并发展业务。一次订阅，贴合你的工作方式。',
