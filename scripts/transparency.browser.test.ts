@@ -223,6 +223,22 @@ try {
           1,
         );
         assert.equal(
+          await staticPage.locator('#section-26-heading-6').textContent(),
+          'D6. Mention Plus, the check, and Boost',
+        );
+        assert.equal(
+          await staticPage
+            .getByText(
+              /^D6\.3 Business Boost allowance\. Each paid Business plan includes Boost worth US\$50 a month/,
+            )
+            .count(),
+          1,
+        );
+        assert.equal(
+          await staticPage.getByText(/Mention does not add a label to boosted posts\./).count(),
+          1,
+        );
+        assert.equal(
           await staticPage
             .getByText(
               'B5.13 Records. Peable logs each measure taken under this section, with its reason.',
