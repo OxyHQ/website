@@ -78,6 +78,37 @@ export const CompanyFrontmatter = z.object({
 
 export type CompanyFrontmatter = z.infer<typeof CompanyFrontmatter>;
 
+/** A calendar date, `YYYY-MM-DD`: what front matter holds, and what the sitemap reads. */
+const IsoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'expected a YYYY-MM-DD date')
+  // `2026-02-30` matches the shape and parses (to March), so check it round-trips.
+  .refine(
+    (value) => {
+      const date = new Date(`${value}T00:00:00Z`);
+      return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+    },
+    { message: 'not a real calendar date' },
+  );
+
+/**
+ * Frontmatter for a company statement (`src/content/statements/<slug>.mdx`).
+ * See `docs/statements.md` for the authoring guide.
+ */
+export const StatementFrontmatter = z.object({
+  title: z.string(),
+  description: z.string(),
+  /** Date the statement was issued. */
+  date: IsoDate,
+  /** Only `published` statements are routed, linked or listed in the sitemap. */
+  status: z.enum(['draft', 'published']),
+  /** The date the facts stated are accurate to, when that differs from `date`. */
+  asOf: IsoDate.optional(),
+  ogImage: z.string().optional(),
+});
+
+export type StatementFrontmatter = z.infer<typeof StatementFrontmatter>;
+
 /* ─── Locale parsing helpers ─── */
 
 /**

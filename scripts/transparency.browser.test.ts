@@ -219,6 +219,10 @@ try {
           'Annex C: Model withdrawal form',
         );
         assert.equal(
+          await staticPage.getByText(/^B4\.1A Donations to verified non-profits: 0%\./).count(),
+          1,
+        );
+        assert.equal(
           await staticPage
             .getByText(
               'B5.13 Records. Peable logs each measure taken under this section, with its reason.',

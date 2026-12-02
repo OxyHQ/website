@@ -17,9 +17,18 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { isSpaFallbackPath } from '../src/lib/spaFallback';
 import { faircoinParticipationRoute } from '../src/lib/faircoin-participation-routes';
+import { STATEMENTS_PATH } from '../src/lib/statements';
 
 const ROOT = path.resolve(import.meta.dir, '..');
 const DIST = path.join(ROOT, 'dist');
+
+/**
+ * Routes the app declares that have a document only while content exists: the
+ * statements index and each statement. With none published they must answer
+ * 404, so they are exempt from "every declared route resolves" and instead must
+ * never be absorbed by a fallback (checked below), or the 404 would be decorative.
+ */
+const CONTENT_GATED_ROUTES = new Set([STATEMENTS_PATH, `${STATEMENTS_PATH}/:slug`]);
 
 interface RedirectRule {
   from: string;
@@ -137,6 +146,7 @@ function main(): void {
 
   const unreachable: string[] = [];
   for (const route of declaredRoutes()) {
+    if (CONTENT_GATED_ROUTES.has(route)) continue;
     // A sample instance of the family: `/u/:username` -> `/u/x`.
     const sample = route.replace(/[:*][^/]*/g, 'x');
     // Both forms, because they are two different requests. Links now publish
@@ -162,7 +172,13 @@ function main(): void {
 
   // The other half of the contract: a path the app does not route must NOT be
   // absorbed by a fallback rule, or the 404 is decorative.
-  const mustNotMatch = ['/definitely-not-a-page', '/pricing-old', '/newsroom-old/thing'];
+  const mustNotMatch = [
+    '/definitely-not-a-page',
+    '/pricing-old',
+    '/newsroom-old/thing',
+    // Content-gated: a statement that is not published must be a real 404.
+    `${STATEMENTS_PATH}/not-published`,
+  ];
   const absorbed = mustNotMatch.filter(
     (p) => reachable.some((rule) => ruleMatches(rule, p)) || isSpaFallbackPath(p),
   );
