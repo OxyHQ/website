@@ -66,7 +66,8 @@ const id: Translations = {
     path: 'Jelajahi Oxy One',
     version: 'Versi penawaran',
     monthly: 'per bulan',
-    billingTerms: 'Tanpa masa uji coba. Hanya bulanan; tanpa paket tahunan.',
+    billingTerms: 'Tanpa uji coba. Penagihan bulanan atau tahunan (tahunan hemat 20%).',
+    vatIncluded: 'Termasuk PPN',
     taxInclusive: 'Harga akhir, termasuk pajak pembelian yang berlaku.',
     storageTitle: 'Penyimpanan bersama',
     accountTitle: 'Akun Oxy Anda',
@@ -80,8 +81,6 @@ const id: Translations = {
     businessBody: 'Untuk organisasi yang bekerja dengan Oxy.',
     creatorBody: 'Untuk mereka yang berkarya dan berbagi.',
     billingPeriod: 'Periode penagihan',
-    annualUnavailable: 'Penagihan tahunan tidak tersedia.',
-    monthlyOnly: 'Hanya bulanan',
     annualSavings: 'Hemat 20% dengan pembayaran tahunan',
     contactPricing: 'Hubungi untuk harga',
     contactSales: 'Hubungi penjualan',
@@ -91,7 +90,7 @@ const id: Translations = {
     personal: 'Pribadi',
     personalPlansTitle: 'Paket bundel pribadi dan harga',
     personalPlansDescription:
-      'Oxy One menawarkan fitur eksklusif untuk terhubung dan lebih banyak penggunaan AI untuk membuat serta mengedit konten di Mention, Inbox, Mercaria, dan Homiio, ditambah pembuatan gambar dan video dengan Alia AI. Semuanya dalam satu langganan.',
+      'Oxy One menawarkan fitur eksklusif untuk terhubung dan lebih banyak penggunaan AI untuk membuat serta mengedit konten di Mention, Inbox, dan Homiio, ditambah pembuatan gambar dan video dengan Alia AI. Semuanya dalam satu langganan.',
     businessPlansTitle: 'Paket bisnis dan harga',
     businessPlansDescription:
       'Oxy One menyatukan alat dan AI untuk membantu Anda terhubung dengan pelanggan, membuat konten, dan mengembangkan bisnis. Semuanya dalam satu langganan yang sesuai dengan cara Anda bekerja.',
@@ -761,7 +760,13 @@ const id: Translations = {
     inferenceCta: 'Lihat harga inferensi',
     freeTitle: 'Mulai dari yang gratis.',
     freeBody:
-      'Akun Oxy dan aplikasi gratis bersumber terbuka tersedia untuk semua orang. Langganan menambah alat dan kapasitas. Oxy bebas iklan dan verifikasi tidak pernah dijual.',
+      'Akun Oxy dan aplikasi gratis source-available (kode publik) tersedia untuk semua orang. Langganan menambah alat dan kapasitas. Oxy bebas iklan dan verifikasi tidak pernah dijual.',
+    faqVerificationQuestion: 'Bisakah saya membayar untuk lencana verifikasi?',
+    faqVerificationAnswer:
+      'Verifikasi tidak dijual dan tidak termasuk dalam paket mana pun: verifikasi diperoleh melalui reputasi. Jika akun yang sudah terverifikasi membayar Mention Plus, centangnya berubah menjadi emas (“Terverifikasi berdasarkan reputasi · pelanggan Plus”). Jika berhenti membayar, centang kembali ke warna standar, dan jika kehilangan verifikasi, centang hilang meskipun tetap membayar.',
+    faqAdsQuestion: 'Bisakah siapa pun membayar untuk iklan atau visibilitas lebih besar?',
+    faqAdsAnswer:
+      'Oxy 100% bebas iklan, termasuk di Free: kami tidak menjual iklan, penempatan bersponsor, atau data Anda. Di Mention, siapa pun dapat membayar Boost, yang memberi bobot lebih pada sebuah postingan dalam rekomendasi; Anda dapat menyembunyikan rekomendasi yang di-boost di Pengaturan. Langganan dan Boost tidak pernah membeli verifikasi, reputasi, atau moderasi istimewa. Alat gratis yang ada, keamanan, dan ekspor data tetap gratis.',
     faqTitle: 'Penjelasan lebih lanjut.',
     faqPlanQuestion: 'Apakah Oxy One diperlukan untuk menggunakan Oxy?',
     faqPlanAnswer:

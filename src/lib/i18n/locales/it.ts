@@ -41,7 +41,9 @@ const it: Translations = {
     path: 'Scopri Oxy One',
     version: 'Versione dell’offerta',
     monthly: 'al mese',
-    billingTerms: 'Nessun periodo di prova. Solo mensile; nessun piano annuale.',
+    billingTerms:
+      'Nessun periodo di prova. Fatturazione mensile o annuale (con quella annuale risparmi il 20%).',
+    vatIncluded: 'IVA inclusa',
     taxInclusive: 'Prezzo finale, incluse le imposte applicabili all’acquisto.',
     storageTitle: 'Spazio condiviso',
     accountTitle: 'Il tuo account Oxy',
@@ -55,8 +57,6 @@ const it: Translations = {
     businessBody: 'Per le organizzazioni che lavorano con Oxy.',
     creatorBody: 'Per chi crea e condivide.',
     billingPeriod: 'Periodo di fatturazione',
-    annualUnavailable: 'La fatturazione annuale non è disponibile.',
-    monthlyOnly: 'Solo mensile',
     annualSavings: 'Risparmia il 20% con il pagamento annuale',
     contactPricing: 'Richiedi un prezzo',
     contactSales: 'Contatta le vendite',
@@ -66,7 +66,7 @@ const it: Translations = {
     personal: 'Personale',
     personalPlansTitle: 'Pacchetti personali e prezzi',
     personalPlansDescription:
-      'Oxy One ti offre funzioni esclusive per connetterti e un maggiore utilizzo dell’IA per creare e modificare contenuti su Mention, Inbox, Mercaria e Homiio, oltre alla generazione di immagini e video con Alia AI. Tutto in un solo abbonamento.',
+      'Oxy One ti offre funzioni esclusive per connetterti e un maggiore utilizzo dell’IA per creare e modificare contenuti su Mention, Inbox e Homiio, oltre alla generazione di immagini e video con Alia AI. Tutto in un solo abbonamento.',
     businessPlansTitle: 'Piani e prezzi per le aziende',
     businessPlansDescription:
       'Oxy One riunisce strumenti e IA per aiutarti a connetterti con i clienti, creare contenuti e far crescere la tua attività. Un unico abbonamento pensato per il tuo modo di lavorare.',
@@ -510,10 +510,10 @@ const it: Translations = {
   pricing: {
     seoTitle: 'Prezzi',
     seoDescription:
-      "Prezzi di Oxy. Le app Oxy sono gratuite e open source. I piani aggiungono crediti mensili per l'uso dell'API sul tuo account Oxy: inizia con 1.000 crediti gratuiti.",
+      "Prezzi di Oxy. Le app Oxy sono gratuite e source-available (codice pubblico). I piani aggiungono crediti mensili per l'uso dell'API sul tuo account Oxy: inizia con 1.000 crediti gratuiti.",
     heading: 'Prezzi che crescono con te.',
     subheading:
-      'La maggior parte di Oxy è gratis e open source. I piani a pagamento aggiungono hosting, supporto e funzioni per team.',
+      'La maggior parte di Oxy è gratis e source-available (codice pubblico). I piani a pagamento aggiungono hosting, supporto e funzioni per team.',
     annual: 'Annuale',
     monthly: 'Mensile',
     saveAnnual: 'Risparmia con il piano annuale',
@@ -1190,7 +1190,13 @@ const it: Translations = {
     inferenceCta: 'Vedi i prezzi dell’inferenza',
     freeTitle: 'Inizia gratis.',
     freeBody:
-      'Il tuo account Oxy e le app gratuite e open source sono per tutti. Gli abbonamenti aggiungono strumenti e capacità. Oxy è senza pubblicità e la verifica non è mai in vendita.',
+      'Il tuo account Oxy e le app gratuite e source-available (codice pubblico) sono per tutti. Gli abbonamenti aggiungono strumenti e capacità. Oxy è senza pubblicità e la verifica non è mai in vendita.',
+    faqVerificationQuestion: 'Posso pagare per un badge di verifica?',
+    faqVerificationAnswer:
+      'La verifica non si vende e non è inclusa in nessun piano: si guadagna con la reputazione. Se un account già verificato paga Mention Plus, il suo segno di spunta diventa dorato («Verificato per reputazione · abbonato Plus»). Se smette di pagare, torna al colore standard e, se perde la verifica, perde il segno di spunta anche continuando a pagare.',
+    faqAdsQuestion: 'Si possono pagare pubblicità o più visibilità?',
+    faqAdsAnswer:
+      'Oxy è senza pubblicità al 100%, anche su Free: non vendiamo pubblicità, posizionamenti sponsorizzati né i tuoi dati. Su Mention chiunque può pagare Boost, che dà più peso a un post nei consigli; puoi nascondere i consigli potenziati in Impostazioni. Gli abbonamenti e Boost non comprano mai verifica, reputazione o moderazione preferenziale. Gli strumenti gratuiti esistenti, la sicurezza e l’esportazione dei dati restano gratuiti.',
     faqTitle: 'Un po’ più di chiarezza.',
     faqPlanQuestion: 'Serve Oxy One per usare Oxy?',
     faqPlanAnswer:

@@ -41,7 +41,8 @@ const ja: Translations = {
     path: 'Oxy One を見る',
     version: 'オファーのバージョン',
     monthly: '月額',
-    billingTerms: '無料体験なし。月額プランのみで、年額プランはありません。',
+    billingTerms: '無料体験なし。月払いまたは年払い（年払いで20%お得）。',
+    vatIncluded: 'VAT込み',
     taxInclusive: '購入に適用される税金を含む最終価格です。',
     storageTitle: '共有ストレージ',
     accountTitle: 'あなたのOxyアカウント',
@@ -54,8 +55,6 @@ const ja: Translations = {
     businessBody: 'Oxyを活用する組織向け。',
     creatorBody: '制作し、共有する方へ。',
     billingPeriod: '請求期間',
-    annualUnavailable: '年払いは利用できません。',
-    monthlyOnly: '月払いのみ',
     annualSavings: '年払いで20%お得',
     contactPricing: '料金を問い合わせる',
     contactSales: '営業担当に問い合わせる',
@@ -65,7 +64,7 @@ const ja: Translations = {
     personal: '個人向け',
     personalPlansTitle: '個人向けバンドルプランと料金',
     personalPlansDescription:
-      'Oxy Oneなら、つながりを広げる限定機能と、Mention、Inbox、Mercaria、Homiioでのコンテンツ作成・編集に使えるより多くのAI利用枠に加え、Alia AIによる画像・動画生成も利用できます。すべてを1つのサブスクリプションで。',
+      'Oxy Oneなら、つながりを広げる限定機能と、Mention、Inbox、Homiioでのコンテンツ作成・編集に使えるより多くのAI利用枠に加え、Alia AIによる画像・動画生成も利用できます。すべてを1つのサブスクリプションで。',
     businessPlansTitle: 'ビジネス向けプランと料金',
     businessPlansDescription:
       'Oxy Oneは、顧客とつながり、コンテンツを作成し、ビジネスを成長させるためのツールとAIをまとめて提供します。あなたの働き方に合う、1つのサブスクリプションです。',
@@ -509,10 +508,10 @@ const ja: Translations = {
   pricing: {
     seoTitle: '料金',
     seoDescription:
-      'Oxyの料金。Oxyアプリは無料でオープンソースです。プランではOxyアカウントのAPI利用に使える月間クレジットが追加されます。まずは無料の1,000クレジットから始められます。',
+      'Oxyの料金。Oxyアプリは無料でsource-available（コード公開）です。プランではOxyアカウントのAPI利用に使える月間クレジットが追加されます。まずは無料の1,000クレジットから始められます。',
     heading: 'あなたとともに成長する料金プラン。',
     subheading:
-      'Oxyのほとんどは無料でオープンソースです。有料プランはホスティング、サポート、チーム機能を追加します。',
+      'Oxyのほとんどは無料でsource-available（コード公開）です。有料プランはホスティング、サポート、チーム機能を追加します。',
     annual: '年額',
     monthly: '月額',
     saveAnnual: '年額プランで節約',
@@ -1191,7 +1190,13 @@ const ja: Translations = {
     inferenceCta: '推論料金を見る',
     freeTitle: '無料から始めましょう。',
     freeBody:
-      'Oxyアカウントと無料のオープンソースアプリは誰でも利用できます。サブスクリプションでツールや容量が追加されます。Oxyに広告はなく、認証を販売することもありません。',
+      'Oxyアカウントと無料のsource-available（コード公開）アプリは誰でも利用できます。サブスクリプションでツールや容量が追加されます。Oxyに広告はなく、認証を販売することもありません。',
+    faqVerificationQuestion: '認証バッジは購入できますか？',
+    faqVerificationAnswer:
+      '認証は販売されることも、どのプランに含まれることもありません。認証は評判によって獲得されるものです。すでに認証されているアカウントがMention Plusを支払うと、そのチェックマークは金色になります（「評判により認証済み · Plus購読者」）。支払いをやめると標準の色に戻り、認証を失った場合は、支払いを続けていてもチェックマークを失います。',
+    faqAdsQuestion: '広告やより高い露出を購入できますか？',
+    faqAdsAnswer:
+      'Oxyは100%広告なしで、Freeでも同様です。広告、スポンサー枠、お客様のデータは販売しません。Mentionでは、誰でもBoostを購入でき、おすすめの中で投稿の重みが増します。ブーストされたおすすめは設定で非表示にできます。サブスクリプションとBoostで、認証、評判、優先的なモデレーションを購入することはできません。既存の無料ツール、セキュリティ、データエクスポートは引き続き無料です。',
     faqTitle: 'もう少し詳しく。',
     faqPlanQuestion: 'Oxyの利用にOxy Oneは必要ですか？',
     faqPlanAnswer:

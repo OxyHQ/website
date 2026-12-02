@@ -41,7 +41,8 @@ const ca: Translations = {
     path: 'Descobreix Oxy One',
     version: 'Versió de l’oferta',
     monthly: 'al mes',
-    billingTerms: 'Sense període de prova. Només mensual; sense pla anual.',
+    billingTerms: 'Sense període de prova. Facturació mensual o anual (l’anual estalvia un 20 %).',
+    vatIncluded: 'IVA inclòs',
     taxInclusive: 'Preu final, inclosos els impostos aplicables a la compra.',
     storageTitle: 'Emmagatzematge compartit',
     accountTitle: 'El teu compte d’Oxy',
@@ -55,8 +56,6 @@ const ca: Translations = {
     businessBody: 'Per a organitzacions que treballen amb Oxy.',
     creatorBody: 'Per a qui crea i comparteix.',
     billingPeriod: 'Període de facturació',
-    annualUnavailable: 'La facturació anual no està disponible.',
-    monthlyOnly: 'Només mensual',
     annualSavings: 'Estalvia un 20 % amb el pagament anual',
     contactPricing: 'Consulta el preu',
     contactSales: 'Contacta amb vendes',
@@ -66,7 +65,7 @@ const ca: Translations = {
     personal: 'Personal',
     personalPlansTitle: 'Plans i preus de paquets personals',
     personalPlansDescription:
-      'Oxy One t’ofereix funcions exclusives per connectar i més ús d’IA per crear i editar contingut a Mention, Inbox, Mercaria i Homiio, a més de generar imatges i vídeos amb Alia AI. Tot en una sola subscripció.',
+      'Oxy One t’ofereix funcions exclusives per connectar i més ús d’IA per crear i editar contingut a Mention, Inbox i Homiio, a més de generar imatges i vídeos amb Alia AI. Tot en una sola subscripció.',
     businessPlansTitle: 'Plans i preus per a empreses',
     businessPlansDescription:
       'Oxy One reuneix eines i IA per ajudar-te a connectar amb clients, crear contingut i fer créixer el teu negoci. Tot en una subscripció adaptada a la teva manera de treballar.',
@@ -511,10 +510,10 @@ const ca: Translations = {
   pricing: {
     seoTitle: 'Preus',
     seoDescription:
-      "Preus d'Oxy. Les apps d'Oxy són gratuïtes i de codi obert. Els plans afegeixen crèdits mensuals per a l'ús de l'API al teu compte Oxy: comença amb 1.000 crèdits gratuïts.",
+      "Preus d'Oxy. Les apps d'Oxy són gratuïtes i de codi públic (source-available). Els plans afegeixen crèdits mensuals per a l'ús de l'API al teu compte Oxy: comença amb 1.000 crèdits gratuïts.",
     heading: 'Preus que creixen amb tu.',
     subheading:
-      "La major part d'Oxy és gratis i de codi obert. Els plans de pagament afegeixen allotjament, suport i funcions d'equip.",
+      "La major part d'Oxy és gratis i de codi públic (source-available). Els plans de pagament afegeixen allotjament, suport i funcions d'equip.",
     annual: 'Anual',
     monthly: 'Mensual',
     saveAnnual: 'Estalvia amb el pla anual',
@@ -1195,7 +1194,13 @@ const ca: Translations = {
     inferenceCta: 'Veure preus d’inferència',
     freeTitle: 'Comença amb el que és gratuït.',
     freeBody:
-      'El compte d’Oxy i les apps gratuïtes i de codi obert són per a tothom. Les subscripcions afegeixen eines i capacitat. Oxy no té anuncis i la verificació mai no està a la venda.',
+      'El compte d’Oxy i les apps gratuïtes i de codi públic (source-available) són per a tothom. Les subscripcions afegeixen eines i capacitat. Oxy no té anuncis i la verificació mai no està a la venda.',
+    faqVerificationQuestion: 'Puc pagar per una insígnia de verificació?',
+    faqVerificationAnswer:
+      'La verificació no es ven ni ve inclosa en cap pla: es guanya per reputació. Si un compte ja verificat paga Mention Plus, el seu check passa a daurat ("Verificat per reputació · subscriptor Plus"). Si deixa de pagar, torna al color normal, i si perd la verificació, perd el check encara que pagui.',
+    faqAdsQuestion: 'Es poden pagar anuncis o més visibilitat?',
+    faqAdsAnswer:
+      'Oxy no té anuncis, tampoc a Free: no venem anuncis, posicionament patrocinat ni les teves dades. A Mention, qualsevol pot pagar Boost, que dona més pes a una publicació a les recomanacions; pots amagar les recomanacions impulsades a Configuració. Les subscripcions i Boost mai compren verificació, reputació ni moderació preferent. Les eines gratuïtes existents, la seguretat i l’exportació de dades continuen sent gratuïtes.',
     faqTitle: 'Tot una mica més clar.',
     faqPlanQuestion: 'Necessito Oxy One per fer servir Oxy?',
     faqPlanAnswer:

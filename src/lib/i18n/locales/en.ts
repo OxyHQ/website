@@ -57,7 +57,8 @@ const en = {
     path: 'Explore Oxy One',
     version: 'Offer version',
     monthly: 'per month',
-    billingTerms: 'No trial. Monthly only; no annual plan.',
+    billingTerms: 'No trial. Monthly or annual billing (annual saves 20%).',
+    vatIncluded: 'VAT included',
     taxInclusive: 'Final price, including applicable purchase taxes.',
     storageTitle: 'Shared storage',
     accountTitle: 'Your Oxy account',
@@ -70,8 +71,6 @@ const en = {
     businessBody: 'For organisations working with Oxy.',
     creatorBody: 'For people who create and share.',
     billingPeriod: 'Billing period',
-    annualUnavailable: 'Annual billing is not available.',
-    monthlyOnly: 'Monthly only',
     annualSavings: 'Save 20% with annual billing',
     contactPricing: 'Contact for pricing',
     contactSales: 'Contact sales',
@@ -81,7 +80,7 @@ const en = {
     personal: 'Personal',
     personalPlansTitle: 'Personal bundle plans and pricing',
     personalPlansDescription:
-      'Oxy One gives you exclusive features to connect and more AI usage to create and edit content across Mention, Inbox, Mercaria and Homiio, plus image and video generation with Alia AI. All in one subscription.',
+      'Oxy One gives you exclusive features to connect and more AI usage to create and edit content across Mention, Inbox and Homiio, plus image and video generation with Alia AI. All in one subscription.',
     businessPlansTitle: 'Business plans and pricing',
     businessPlansDescription:
       'Oxy One brings together tools and AI to help you connect with customers, create content and grow your business. All in one subscription, built around the way you work.',
@@ -699,10 +698,10 @@ const en = {
   pricing: {
     seoTitle: 'Pricing',
     seoDescription:
-      'Pricing for Oxy. The Oxy apps are free and open source. Plans add monthly credits for API usage on your Oxy account: start with 1,000 free credits.',
+      'Pricing for Oxy. The Oxy apps are free and source-available (public code). Plans add monthly credits for API usage on your Oxy account: start with 1,000 free credits.',
     heading: 'Pricing that grows with you.',
     subheading:
-      'Most of Oxy is free and open source. Paid plans add hosting, support, and team features.',
+      'Most of Oxy is free and source-available (public code). Paid plans add hosting, support, and team features.',
     annual: 'Annual',
     monthly: 'Monthly',
     saveAnnual: 'Save with annual',
@@ -1447,7 +1446,13 @@ const en = {
     inferenceCta: 'View inference pricing',
     freeTitle: 'Start with what’s free.',
     freeBody:
-      'Your Oxy account and free, open-source apps are for everyone. Subscriptions add tools and capacity. Oxy is ad-free, and verification is never for sale.',
+      'Your Oxy account and free, source-available (public code) apps are for everyone. Subscriptions add tools and capacity. Oxy is ad-free, and verification is never for sale.',
+    faqVerificationQuestion: 'Can I pay for a verified badge?',
+    faqVerificationAnswer:
+      'Verification is never sold or included in any plan: it is earned through reputation. If an already-verified account pays for Mention Plus, its check turns gold ("Verified by reputation · Plus subscriber"). If it stops paying, the check goes back to the standard color, and if it loses verification, it loses the check even while paying.',
+    faqAdsQuestion: 'Can anyone pay for ads or more visibility?',
+    faqAdsAnswer:
+      'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, reputation or preferential moderation. Existing free tools, security and data export stay free.',
     faqTitle: 'A little more clarity.',
     faqPlanQuestion: 'Do I need Oxy One to use Oxy?',
     faqPlanAnswer:

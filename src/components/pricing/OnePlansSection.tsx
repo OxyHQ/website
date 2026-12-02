@@ -139,6 +139,8 @@ export default function OnePlansSection({
           : undefined,
       basePrice: tier.monthlySeatPrice !== undefined ? formatPrice(quote.baseMonthly) : undefined,
       seatPrice: quote.seatMonthly === undefined ? undefined : formatPrice(quote.seatMonthly),
+      // Every displayed price is final: the Free plan shows none, so it needs no note.
+      taxNote: free ? undefined : t('one.vatIncluded'),
       description: creditDiscount
         ? `${creditDiscount}% off credit packs`
         : 'Standard credit pricing',
@@ -159,11 +161,11 @@ export default function OnePlansSection({
                 items: [
                   {
                     label: 'Team base fee',
-                    detail: `${formatPrice(quote.baseMonthly)} ${t('one.baseMonthly')}`,
+                    detail: `${formatPrice(quote.baseMonthly)} ${t('one.baseMonthly')} · ${t('one.vatIncluded')}`,
                   },
                   {
                     label: 'Seats for your team',
-                    detail: `${formatPrice(quote.seatMonthly ?? 0)} ${t('one.perSeatMonthly')}`,
+                    detail: `${formatPrice(quote.seatMonthly ?? 0)} ${t('one.perSeatMonthly')} · ${t('one.vatIncluded')}`,
                   },
                 ],
               },
@@ -368,6 +370,7 @@ export default function OnePlansSection({
                                   : 'one.monthly',
                             )}
                             annualTotal={plan.annualTotal}
+                            taxNote={plan.taxNote}
                             unavailable="—"
                           />
                         </CardDescription>
@@ -379,6 +382,9 @@ export default function OnePlansSection({
                               </p>
                               <p data-seat-price className="mt-1 text-sm font-semibold">
                                 + {plan.seatPrice} {t('one.perSeatMonthly')}
+                              </p>
+                              <p data-seat-tax className="mt-1 text-sm">
+                                {t('one.vatIncluded')}
                               </p>
                             </div>
                           </CardDescription>
@@ -667,6 +673,12 @@ export default function OnePlansSection({
                               <span className="text-base text-muted-foreground">
                                 {t('one.monthly')}
                               </span>
+                              {plan.price.taxTreatment === 'inclusive' &&
+                                plan.price.merchantTotal === 'final' && (
+                                  <span className="text-base text-muted-foreground">
+                                    · {t('one.vatIncluded')}
+                                  </span>
+                                )}
                             </p>
                             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                               {t('one.billingTerms')}
@@ -811,6 +823,7 @@ function PlanPrice({
   billingPeriod,
   periodLabel,
   annualTotal,
+  taxNote,
   unavailable,
 }: {
   price?: string;
@@ -818,10 +831,11 @@ function PlanPrice({
   billingPeriod: 'monthly' | 'annual';
   periodLabel: string;
   annualTotal?: string;
+  taxNote?: string;
   unavailable: string;
 }) {
   return (
-    <div className="mt-4 grid min-h-[6.25rem] lg:mt-8">
+    <div className="mt-4 grid min-h-[7.25rem] lg:mt-8">
       <div
         aria-hidden={!visible}
         className={`col-start-1 row-start-1 transition-opacity duration-300 motion-reduce:transition-none ${visible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
@@ -876,6 +890,11 @@ function PlanPrice({
             className="mt-1 animate-price-copy text-xs  motion-reduce:animate-none"
           >
             {annualTotal}
+          </p>
+        )}
+        {taxNote && (
+          <p data-tax-note className="mt-1 text-xs">
+            {taxNote}
           </p>
         )}
       </div>
