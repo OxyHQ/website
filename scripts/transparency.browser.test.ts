@@ -203,6 +203,17 @@ try {
       assert.equal(await staticPage.locator('main h2[id^="section-"]').count(), sections);
       assert.equal(await staticPage.locator(`#${hash}`).textContent(), heading);
       assert.equal(await staticPage.getByText('Last updated 2 December 2026.').count(), 1);
+      if (path === 'terms') {
+        assert.equal(
+          await staticPage
+            .getByText(
+              'B5.13 Records. Peable logs each measure taken under this section, with its reason.',
+              { exact: true },
+            )
+            .count(),
+          1,
+        );
+      }
     }
   } finally {
     await noScript.close();
