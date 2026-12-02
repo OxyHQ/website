@@ -1,6 +1,8 @@
 import { expect, spyOn, test } from 'bun:test';
 import { onRequest } from '../functions/_middleware';
 import { renderSEO } from '../src/entry-server';
+import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
+import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 
 test('static assets pass through the Pages middleware untouched', async () => {
   const response = new Response('original asset', {
@@ -53,6 +55,35 @@ for (const pathname of ['/es/a-typo/', '/zz/pricing/', '/es/developers/docs/']) 
     expect(visited).not.toContain('/app-shell');
   });
 }
+
+test('retired product legal documents use the normal 404 in every locale', async () => {
+  for (const locale of ['', ...SUPPORTED_LOCALES]) {
+    for (const path of RETIRED_PRODUCT_LEGAL_PATHS) {
+      for (const suffix of ['', '/']) {
+        const pathname = `${locale ? `/${locale}` : ''}${path}${suffix}`;
+        const result = await onRequest({
+          request: new Request(`https://oxy.so${pathname}`),
+          env: {},
+          next: async (request?: Request) => {
+            if (request && new URL(request.url).pathname === '/404') {
+              return new Response('normal 404 document', {
+                headers: { 'Content-Type': 'text/html' },
+              });
+            }
+            if (locale) return Response.redirect(`https://oxy.so${path}${suffix}`, 301);
+            return new Response('normal 404 document', {
+              status: 404,
+              headers: { 'Content-Type': 'text/html' },
+            });
+          },
+        } as unknown as Parameters<typeof onRequest>[0]);
+        expect(result.status).toBe(404);
+        expect(result.headers.get('Location')).toBeNull();
+        expect(await result.text()).toBe('normal 404 document');
+      }
+    }
+  }
+});
 
 test('an existing locale document is never replaced by the application shell', async () => {
   const requests: Array<Request | undefined> = [];

@@ -182,19 +182,23 @@ try {
     assert.equal(page.url(), `${origin}${to}`);
   }
   useUnifiedPrivacy = true;
-  await visit('/legal/peable-privacy/?source=test#old-section', 'Privacy Policy');
-  assert.equal(page.url(), `${origin}/transparency/legal/privacy/?source=test#section-12`);
+  await visit('/transparency/legal/privacy/?source=test#section-12', 'Privacy Policy');
   await page.waitForFunction(() => {
     const heading = document.getElementById('section-12');
     return heading && scrollY > 0 && heading.getBoundingClientRect().top < 200;
   });
   useUnifiedPrivacy = false;
 
+  for (const path of ['/transparency/legal/mention-terms/', '/en/legal/peable-privacy/']) {
+    await visit(path, 'Page not found');
+    assert.equal(page.url(), `${origin}${path}`);
+  }
+
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   try {
     const staticPage = await noScript.newPage();
     for (const [path, title, sections, hash, heading] of [
-      ['terms', 'Terms & Conditions', 26, 'section-25', 'Annex B: Peable'],
+      ['terms', 'Terms & Conditions', 27, 'section-25', 'Annex B: Peable'],
       ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
@@ -204,6 +208,16 @@ try {
       assert.equal(await staticPage.locator(`#${hash}`).textContent(), heading);
       assert.equal(await staticPage.getByText('Last updated 2 December 2026.').count(), 1);
       if (path === 'terms') {
+        assert.equal(await staticPage.locator('#section-24-heading-6').textContent(), 'A6. Boost');
+        assert.equal(
+          await staticPage.locator('#section-24-heading-7').textContent(),
+          'A7. Verified check',
+        );
+        assert.equal(await staticPage.locator('#section-26').textContent(), 'Annex D: Oxy One');
+        assert.equal(
+          await staticPage.locator('#section-27').textContent(),
+          'Annex C: Model withdrawal form',
+        );
         assert.equal(
           await staticPage
             .getByText(
