@@ -38,6 +38,16 @@ describe('transparency document migration', () => {
       });
     }
   });
+  test('the Peable legal documents are public legal pages backed by their CMS slugs', () => {
+    const peable = LEGAL_DOCUMENTS.filter(({ slug }) => slug.startsWith('peable-'));
+    expect(peable.map(({ slug, title }) => [slug, title])).toEqual([
+      ['peable-terms', 'Peable Merchant Terms'],
+      ['peable-privacy', 'Peable Privacy Notice'],
+    ]);
+    for (const { slug } of peable) {
+      expect(redirects).toContainEqual([`/legal/${slug}`, `/transparency/legal/${slug}/`, '301']);
+    }
+  });
   test('company marketing routes and unknown documents are not redirected', () => {
     for (const path of [
       '/company',

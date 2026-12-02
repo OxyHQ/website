@@ -96,6 +96,13 @@ const legalCollection: TransparencyCollectionProps = {
       documents: legalDocuments.filter(({ slug }) => ['security', 'accessibility'].includes(slug)),
     },
     {
+      id: 'peable',
+      title: 'Peable payments',
+      documents: legalDocuments.filter(({ slug }) =>
+        ['peable-terms', 'peable-privacy'].includes(slug),
+      ),
+    },
+    {
       id: 'ai',
       title: 'AI transparency',
       documents: legalDocuments.filter(({ slug }) => slug === 'llms'),
