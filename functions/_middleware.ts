@@ -113,10 +113,12 @@ const onRequest: PagesFunction<Env> = async (context) => {
   const segments = url.pathname.split('/').filter(Boolean);
   const locale = SUPPORTED_LOCALES.find((code) => code === segments[0]);
   const barePath = `/${(locale ? segments.slice(1) : segments).join('/')}`;
-  // Retired documents use the normal 404 before the static locale redirects run.
-  if (locale && RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {
+  // Serve the normal 404 before asset lookup can return an old document or locale redirect.
+  if (RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {
     const notFound = await next(new Request(new URL('/404', url), request));
-    return asNotFound(notFound, notFound.body);
+    const response = asNotFound(notFound, notFound.body);
+    response.headers.set('Cache-Control', 'no-store');
+    return response;
   }
   const productImage = faircoinHost ? appSocialImage(barePath, 'faircoin') : undefined;
   const productDocument =

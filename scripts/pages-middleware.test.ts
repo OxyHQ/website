@@ -71,14 +71,14 @@ test('retired product legal documents use the normal 404 in every locale', async
               });
             }
             if (locale) return Response.redirect(`https://oxy.so${path}${suffix}`, 301);
-            return new Response('normal 404 document', {
-              status: 404,
+            return new Response('stale prerendered document', {
               headers: { 'Content-Type': 'text/html' },
             });
           },
         } as unknown as Parameters<typeof onRequest>[0]);
         expect(result.status).toBe(404);
         expect(result.headers.get('Location')).toBeNull();
+        expect(result.headers.get('Cache-Control')).toBe('no-store');
         expect(await result.text()).toBe('normal 404 document');
       }
     }
