@@ -32,6 +32,16 @@ export const LEGAL_DOCUMENTS = [
     description: 'Our commitment to digital accessibility.',
   },
   { slug: 'llms', title: 'LLMs', description: 'How Oxy uses large language models.' },
+  {
+    slug: 'peable-terms',
+    title: 'Peable Merchant Terms',
+    description: 'The terms for businesses and sellers that accept payments through Peable.',
+  },
+  {
+    slug: 'peable-privacy',
+    title: 'Peable Privacy Notice',
+    description: 'How personal data is handled when you use Peable.',
+  },
 ] as const;
 
 /**
