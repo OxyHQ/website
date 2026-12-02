@@ -133,7 +133,15 @@ try {
   assert.equal(await page.locator('#documents a[href="/transparency/manifesto/"]').count(), 1);
   await page.screenshot({ path: '/tmp/transparency-desktop.png' });
   await visit('/transparency/legal/', 'Legal documents');
-  assert.equal(await page.locator('#documents ul li').count(), 12);
+  assert.equal(await page.locator('#documents ul li').count(), 14);
+  assert.equal(
+    await page.locator('#documents a[href="/transparency/legal/mention-terms/"]').count(),
+    1,
+  );
+  assert.equal(
+    await page.locator('#documents a[href="/transparency/legal/mention-privacy/"]').count(),
+    1,
+  );
   assert.equal(
     await page.locator('#documents a[href="/transparency/legal/report-content/"]').count(),
     1,

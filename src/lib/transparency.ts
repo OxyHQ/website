@@ -42,6 +42,17 @@ export const LEGAL_DOCUMENTS = [
     title: 'Peable Privacy Notice',
     description: 'How personal data is handled when you use Peable.',
   },
+  {
+    slug: 'mention-terms',
+    title: 'Mention Terms of Service',
+    description:
+      "The terms that apply when you use Mention, Oxy's social network, and its paid plan Mention Plus.",
+  },
+  {
+    slug: 'mention-privacy',
+    title: 'Mention Privacy Policy',
+    description: 'How Mention collects, uses and protects your personal data.',
+  },
 ] as const;
 
 /**

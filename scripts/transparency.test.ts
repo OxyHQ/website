@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test';
+import mentionPrivacy from '../content/legal/mention-privacy.cms.json';
+import mentionTerms from '../content/legal/mention-terms.cms.json';
 import { canonicalTo } from '../src/lib/canonicalPath';
 import {
   ACCOUNT_DELETION_PAGE,
@@ -45,6 +47,19 @@ describe('transparency document migration', () => {
       ['peable-privacy', 'Peable Privacy Notice'],
     ]);
     for (const { slug } of peable) {
+      expect(redirects).toContainEqual([`/legal/${slug}`, `/transparency/legal/${slug}/`, '301']);
+    }
+  });
+  test('the Mention legal documents are public legal pages backed by their CMS slugs', () => {
+    const mention = LEGAL_DOCUMENTS.filter(({ slug }) => slug.startsWith('mention-'));
+    expect(mention.map(({ slug, title }) => [slug, title])).toEqual([
+      ['mention-terms', 'Mention Terms of Service'],
+      ['mention-privacy', 'Mention Privacy Policy'],
+    ]);
+    expect(mention.map(({ slug, title }) => [`legal-${slug}`, title])).toEqual(
+      [mentionTerms, mentionPrivacy].map(({ slug, title }) => [slug, title]),
+    );
+    for (const { slug } of mention) {
       expect(redirects).toContainEqual([`/legal/${slug}`, `/transparency/legal/${slug}/`, '301']);
     }
   });

@@ -103,6 +103,13 @@ const legalCollection: TransparencyCollectionProps = {
       ),
     },
     {
+      id: 'mention',
+      title: 'Mention',
+      documents: legalDocuments.filter(({ slug }) =>
+        ['mention-terms', 'mention-privacy'].includes(slug),
+      ),
+    },
+    {
       id: 'ai',
       title: 'AI transparency',
       documents: legalDocuments.filter(({ slug }) => slug === 'llms'),
