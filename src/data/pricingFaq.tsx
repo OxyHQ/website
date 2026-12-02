@@ -196,7 +196,7 @@ export const PRICING_FAQ_GROUPS = [
       {
         question: 'Can anyone pay for ads or more visibility?',
         answer:
-          'No. Oxy is 100% ad-free, including on Free. We do not sell ads, sponsored placement, boosts or organic reach. Subscriptions pay for additional tools and capacity, never verification, reputation or preferential moderation. Existing free tools, security and data export stay free.',
+          'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, reputation or preferential moderation.',
       },
       {
         question: 'Can I pay for a verified badge?',
