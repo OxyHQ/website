@@ -1,6 +1,7 @@
 /* Barrel for the website i18n layer. */
 
-export { LocaleProvider, OXY_LOCALE_STORAGE_KEY } from './locale-context';
+export { LocaleProvider } from './locale-context';
+export { OXY_LOCALE_STORAGE_KEY } from './locale-preference';
 export { useLocaleContext, useCurrentLocale, useTranslation } from './use-translation';
 export { LocaleContext, type LocaleContextValue } from './context';
 export {

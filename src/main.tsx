@@ -18,6 +18,9 @@ import App from './App.tsx';
 import { queryClient } from './api/queryClient';
 import { seedNewsroomBootstrap } from './lib/newsroom-bootstrap';
 import { preloadNewsroomPostRoute } from './lib/route-preload';
+import { loadLocaleDictionary } from './lib/i18n/dictionaries';
+import { resolveInitialLocale } from './lib/i18n/locale-preference';
+import { DEFAULT_LOCALE } from './lib/i18n/types';
 
 // An already-open tab can request a lazy chunk from the previous deployment
 // after Cloudflare has atomically switched the site to the new asset set. Vite
@@ -40,11 +43,18 @@ const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root not found');
 rootElement.inert = !!rootElement.previousElementSibling?.hasAttribute('data-site-first-paint');
 
+const pathname = window.location.pathname;
+const locale = resolveInitialLocale(pathname);
+const localeReady =
+  locale !== DEFAULT_LOCALE && !/^\/admin(?:\/|$)/i.test(pathname)
+    ? loadLocaleDictionary(locale)
+    : undefined;
+
 // The Newsroom index and direct article requests carry inert build-time data.
 // Seed it before React's first render so the index does not wait on the list
 // API and a direct article never regresses from readable prose to a loader.
 seedNewsroomBootstrap(queryClient);
-if (/^\/(?:[a-z]{2}\/)?newsroom\/[^/]+\/?$/.test(window.location.pathname)) {
+if (/^\/(?:[a-z]{2}\/)?newsroom\/[^/]+\/?$/.test(pathname)) {
   try {
     await preloadNewsroomPostRoute();
   } catch {
@@ -53,6 +63,7 @@ if (/^\/(?:[a-z]{2}\/)?newsroom\/[^/]+\/?$/.test(window.location.pathname)) {
     // must not stop the app from attempting its normal render.
   }
 }
+if (localeReady) await localeReady;
 
 createRoot(rootElement).render(
   <StrictMode>
