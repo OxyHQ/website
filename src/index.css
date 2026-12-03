@@ -431,10 +431,20 @@ body {
  * Consumers: `.container` below, and the `layout-px` / `layout-px-large`
  * utilities in `styles/slice-theme.css`.
  */
+/* The hydrated page inherits the window inset published by its Bloom root. */
+.site-window {
+  display: contents;
+  --site-header-occlusion-bottom: calc(
+    var(--site-header-chrome-height) +
+    var(--bloom-connection-notice-height, 0px)
+  );
+}
+
 :root {
   --layout-max-width: 90rem; /* 1440px */
   --layout-gutter: 1.25rem;
-  --site-header-occlusion-bottom: calc(
+  --site-header-occlusion-bottom: var(--site-header-chrome-height);
+  --site-header-chrome-height: calc(
     var(--site-header-banner-visible-height) +
     var(--site-header-height)
   );

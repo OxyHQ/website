@@ -941,7 +941,7 @@ export default function Navbar({
         `${Math.round(rect.height)}px`,
       );
       document.documentElement.style.setProperty(
-        '--site-header-occlusion-bottom',
+        '--site-header-chrome-height',
         `${Math.round(bannerOffsetRef.current + rect.height)}px`,
       );
     };
@@ -962,7 +962,7 @@ export default function Navbar({
       ) || 0;
     if (headerHeight > 0) {
       document.documentElement.style.setProperty(
-        '--site-header-occlusion-bottom',
+        '--site-header-chrome-height',
         `${Math.round(bannerOffset + headerHeight)}px`,
       );
     }
@@ -1135,10 +1135,12 @@ export default function Navbar({
       {/* ─── Banner ─── */}
       {bannerVisible && (
         <div
-          className="site-banner fixed top-0 left-0 right-0 z-[51] flex h-(--site-header-banner-visible-height) items-center justify-center bg-primary text-primary-foreground"
+          className="site-banner fixed left-0 right-0 z-[51] flex h-(--site-header-banner-visible-height) items-center justify-center bg-primary text-primary-foreground"
           style={{
+            top: 'var(--bloom-connection-notice-height, 0px)',
             boxShadow: 'var(--shadow-s)',
-            transform: `translateY(${-Math.min(scrollY, bannerHeight)}px)`,
+            transform: `translateY(${bannerOffset - bannerHeight}px)`,
+            clipPath: `inset(${bannerHeight - bannerOffset}px 0 0)`,
           }}
         >
           <div className="container flex h-full items-center justify-center">
@@ -1206,7 +1208,7 @@ export default function Navbar({
         data-menu-open={isOpen || mobileOpen || searchOpen}
         className={`fixed left-0 right-0 z-50 transition-[backdrop-filter] duration-300 ${isTransparent || mergePricingSubheader ? '' : 'backdrop-blur-md'}`}
         style={{
-          top: bannerOffset,
+          top: `calc(var(--bloom-connection-notice-height, 0px) + ${bannerOffset}px)`,
           background: isTransparent || mergePricingSubheader ? 'transparent' : headerSurface,
         }}
       >
@@ -1576,8 +1578,8 @@ export default function Navbar({
             mobileOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
           style={{
-            top: `calc(${bannerOffset}px + var(--site-header-height))`,
-            height: `calc(100dvh - ${bannerOffset}px - var(--site-header-height))`,
+            top: `calc(var(--bloom-connection-notice-height, 0px) + ${bannerOffset}px + var(--site-header-height))`,
+            height: `calc(100dvh - var(--bloom-connection-notice-height, 0px) - ${bannerOffset}px - var(--site-header-height))`,
           }}
           id={mobilePanelId}
           aria-hidden={!mobileOpen}
