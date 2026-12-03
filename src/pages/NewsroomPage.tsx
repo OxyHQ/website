@@ -19,9 +19,7 @@ export default function NewsroomPage() {
   // deduplicates the request while letting the page describe real articles.
   const { data: newsroomData } = useNewsroomPosts({ limit: 50 });
   // Host-aware so a page served on fairco.in never emits oxy.so JSON-LD.
-  const { origin, siteName } = brandConfig(
-    typeof window === 'undefined' ? undefined : window.location.hostname,
-  );
+  const brand = brandConfig(typeof window === 'undefined' ? undefined : window.location.hostname);
   const title = pageData?.title ?? 'Newsroom';
   const description =
     pageData?.description ??
@@ -33,7 +31,7 @@ export default function NewsroomPage() {
       <StructuredData
         data={buildNewsroomCollectionStructuredData(
           newsroomData?.posts ?? [],
-          { origin, siteName, ogImage: `${origin}/og-default.png` },
+          brand,
           title,
           description,
         )}

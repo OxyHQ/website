@@ -8,6 +8,7 @@
  * how to *resolve* it, plus the fixed brand identities keyed by host.
  */
 
+import { socialCoverPath } from '../data/appSocialImages';
 import { withDocumentTrailingSlash } from './seoUrl';
 
 export type SeoBrand = 'oxy' | 'faircoin';
@@ -46,7 +47,7 @@ const BRANDS: Record<SeoBrand, BrandIdentity> = {
   oxy: {
     origin: 'https://oxy.so',
     siteName: 'Oxy',
-    fallbackOgImage: '/og-default.png',
+    fallbackOgImage: socialCoverPath('oxy'),
     fallbackTitle: 'Oxy, an open-source ecosystem of ethical technology',
     fallbackDescription:
       'Oxy is an independent, open-source ecosystem of ethical technology built to empower people, not exploit them. Apps, AI, an operating system, a browser, identity and more. Mention, Allo, Inbox, Codea, Oxy AI, OxyOS, Astro, TNP, FairCoin and Homiio.',
@@ -54,7 +55,7 @@ const BRANDS: Record<SeoBrand, BrandIdentity> = {
   faircoin: {
     origin: 'https://fairco.in',
     siteName: 'FairCoin',
-    fallbackOgImage: '/og-faircoin.png',
+    fallbackOgImage: socialCoverPath('faircoin'),
     fallbackTitle: 'FairCoin, community run cryptocurrency',
     fallbackDescription:
       'FairCoin is a community run cryptocurrency. Decentralized, fair, free of speculation. Hybrid PoW and PoS, capped at 33M coins. Wallets, masternodes, explorer and an optional Base bridge.',
