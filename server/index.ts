@@ -9,6 +9,7 @@ import { config } from './config.js';
 import { databaseUrl, db, sql as pgClient } from './db/postgres.js';
 import { migrateUnderLock } from './db/migrationLock.js';
 import { categories, navigationDropdowns, products } from './db/schema/index.js';
+import { syncLegalPages } from './services/legalPages.js';
 import { startSyncInterval } from './services/githubSync.js';
 import { startFeaturePriorityInterval } from './services/featurePriority.js';
 import { startStatusSnapshotInterval } from './services/statusSnapshot.js';
@@ -139,6 +140,8 @@ async function connectWithRetry(): Promise<void> {
 
       await migrateEcosystemDropdown();
       await migrateProductCategoryRefs();
+      // Legal copy lives in content/legal/*.cms.json; the row browsers read follows it.
+      await syncLegalPages();
 
       startSyncInterval();
       startFeaturePriorityInterval();
