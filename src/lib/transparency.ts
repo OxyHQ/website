@@ -32,6 +32,41 @@ export const LEGAL_DOCUMENTS = [
     description: 'Our commitment to digital accessibility.',
   },
   { slug: 'llms', title: 'LLMs', description: 'How Oxy uses large language models.' },
+  {
+    slug: 'crowdsource-terms',
+    title: 'CrowdSource Terms of Use — User & Juror Terms',
+    description: 'The terms for people who use CrowdSource and for jurors, in English and Spanish.',
+  },
+  {
+    slug: 'crowdsource-privacy',
+    title: 'CrowdSource Privacy Notice',
+    description:
+      'How Oxy handles personal data in CrowdSource reputation, juries and appeals, in English and Spanish.',
+  },
+  {
+    slug: 'crowdsource-api',
+    title: 'CrowdSource API Terms and Data Processing Agreement (Template)',
+    description:
+      'Template API terms and data processing agreement for third parties that connect to CrowdSource. A template, not a signed agreement.',
+  },
+  {
+    slug: 'crowdsource-integrators',
+    title: 'CrowdSource reputation — legal rules for integrators',
+    description:
+      'The binding legal rules for apps, sites and services that send events to CrowdSource or read Oxy reputation.',
+  },
+  {
+    slug: 'crowdsource-catalog',
+    title: 'Points Catalog — Legal Rules',
+    description:
+      'The public legal rules and generic catalog that bind every version of the CrowdSource Points Catalog, in English and Spanish.',
+  },
+  {
+    slug: 'crowdsource-council',
+    title: 'Council Collaboration Agreement (Template)',
+    description:
+      'Template collaboration agreement between a council and Oxy for using CrowdSource. A template, not a signed agreement.',
+  },
 ] as const;
 
 /**

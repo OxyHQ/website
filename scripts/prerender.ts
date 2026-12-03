@@ -45,6 +45,12 @@ import { readFile, writeFile, mkdir, stat, readdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { build as viteBuild } from 'vite';
+import crowdSourceApi from '../content/legal/crowdsource-api.cms.json';
+import crowdSourceCatalog from '../content/legal/crowdsource-catalog.cms.json';
+import crowdSourceCouncil from '../content/legal/crowdsource-council.cms.json';
+import crowdSourceIntegrators from '../content/legal/crowdsource-integrators.cms.json';
+import crowdSourcePrivacy from '../content/legal/crowdsource-privacy.cms.json';
+import crowdSourceTerms from '../content/legal/crowdsource-terms.cms.json';
 import privacyPolicy from '../content/legal/privacy.cms.json';
 import termsAndConditions from '../content/legal/terms.cms.json';
 import { fetchPrerender } from './prerender-fetch';
@@ -1547,6 +1553,12 @@ function injectRootTemplate(shell: string, template: string): string {
 const legalPublications = new Map([
   ['/transparency/legal/terms', termsAndConditions],
   ['/transparency/legal/privacy', privacyPolicy],
+  ['/transparency/legal/crowdsource-terms', crowdSourceTerms],
+  ['/transparency/legal/crowdsource-privacy', crowdSourcePrivacy],
+  ['/transparency/legal/crowdsource-api', crowdSourceApi],
+  ['/transparency/legal/crowdsource-integrators', crowdSourceIntegrators],
+  ['/transparency/legal/crowdsource-catalog', crowdSourceCatalog],
+  ['/transparency/legal/crowdsource-council', crowdSourceCouncil],
 ]);
 
 function renderLegalPublication(publication: typeof termsAndConditions): string {

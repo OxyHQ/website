@@ -1,4 +1,10 @@
 import { describe, expect, test } from 'bun:test';
+import crowdsourceApi from '../content/legal/crowdsource-api.cms.json';
+import crowdsourceCatalog from '../content/legal/crowdsource-catalog.cms.json';
+import crowdsourceCouncil from '../content/legal/crowdsource-council.cms.json';
+import crowdsourceIntegrators from '../content/legal/crowdsource-integrators.cms.json';
+import crowdsourcePrivacy from '../content/legal/crowdsource-privacy.cms.json';
+import crowdsourceTerms from '../content/legal/crowdsource-terms.cms.json';
 import privacy from '../content/legal/privacy.cms.json';
 import terms from '../content/legal/terms.cms.json';
 import { canonicalTo } from '../src/lib/canonicalPath';
@@ -62,6 +68,24 @@ describe('transparency document migration', () => {
     expect(terms.sections[25]?.heading).toBe('Annex D: Oxy One');
     expect(terms.sections[26]?.heading).toBe('Annex C: Model withdrawal form');
     expect(privacy.sections).toHaveLength(22);
+  });
+  test('the CrowdSource legal documents are listed, redirected from /legal and published from their CMS files', () => {
+    for (const [slug, document] of [
+      ['crowdsource-terms', crowdsourceTerms],
+      ['crowdsource-privacy', crowdsourcePrivacy],
+      ['crowdsource-api', crowdsourceApi],
+      ['crowdsource-integrators', crowdsourceIntegrators],
+      ['crowdsource-catalog', crowdsourceCatalog],
+      ['crowdsource-council', crowdsourceCouncil],
+    ] as const) {
+      const listed = LEGAL_DOCUMENTS.find((entry) => entry.slug === slug);
+      expect(String(listed?.title)).toBe(document.title);
+      expect(document.slug).toBe(`legal-${slug}`);
+      expect(transparencyDestination(`/legal/${slug}`)).toBe(`/transparency/legal/${slug}/`);
+      expect(document.sections.length).toBeGreaterThan(0);
+    }
+    expect(crowdsourceCouncil.description).toContain('template');
+    expect(crowdsourceApi.description).toContain('template');
   });
   test('company marketing routes and unknown documents are not redirected', () => {
     for (const path of [

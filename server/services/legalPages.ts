@@ -64,6 +64,42 @@ export const LEGAL_PAGES: readonly LegalPageSpec[] = [
     sectionCount: 22,
     anchors: {},
   },
+  {
+    file: 'crowdsource-terms.cms.json',
+    slug: 'legal-crowdsource-terms',
+    sectionCount: 3,
+    anchors: {},
+  },
+  {
+    file: 'crowdsource-privacy.cms.json',
+    slug: 'legal-crowdsource-privacy',
+    sectionCount: 3,
+    anchors: {},
+  },
+  {
+    file: 'crowdsource-api.cms.json',
+    slug: 'legal-crowdsource-api',
+    sectionCount: 4,
+    anchors: {},
+  },
+  {
+    file: 'crowdsource-integrators.cms.json',
+    slug: 'legal-crowdsource-integrators',
+    sectionCount: 12,
+    anchors: {},
+  },
+  {
+    file: 'crowdsource-catalog.cms.json',
+    slug: 'legal-crowdsource-catalog',
+    sectionCount: 7,
+    anchors: {},
+  },
+  {
+    file: 'crowdsource-council.cms.json',
+    slug: 'legal-crowdsource-council',
+    sectionCount: 2,
+    anchors: {},
+  },
 ];
 
 export type LegalSyncStatus = 'created' | 'updated' | 'unchanged' | 'refused';

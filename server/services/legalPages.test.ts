@@ -240,6 +240,62 @@ describe('the legal documents in the repository', () => {
   );
 });
 
+describe('the CrowdSource legal documents', () => {
+  const crowdsource = [
+    { slug: 'crowdsource-terms', title: 'CrowdSource Terms of Use — User & Juror Terms' },
+    { slug: 'crowdsource-privacy', title: 'CrowdSource Privacy Notice' },
+    {
+      slug: 'crowdsource-api',
+      title: 'CrowdSource API Terms and Data Processing Agreement (Template)',
+    },
+    {
+      slug: 'crowdsource-integrators',
+      title: 'CrowdSource reputation — legal rules for integrators',
+    },
+    { slug: 'crowdsource-catalog', title: 'Points Catalog — Legal Rules' },
+    { slug: 'crowdsource-council', title: 'Council Collaboration Agreement (Template)' },
+  ];
+
+  test('each document is synced at boot under legal-<path>', () => {
+    for (const { slug } of crowdsource) {
+      expect(LEGAL_PAGES.find((page) => page.slug === `legal-${slug}`)).toMatchObject({
+        file: `${slug}.cms.json`,
+        anchors: {},
+      });
+    }
+  });
+
+  test.each(crowdsource)(
+    '$slug has a title, a heading on every section and content',
+    async ({ slug, title }) => {
+      const content = (await Bun.file(
+        new URL(`../../content/legal/${slug}.cms.json`, import.meta.url),
+      ).json()) as ReturnType<typeof document>;
+      expect(content.slug).toBe(`legal-${slug}`);
+      expect(content.title).toBe(title);
+      for (const entry of content.sections) {
+        expect(entry.heading.trim()).not.toBe('');
+        expect(entry.content.trim()).not.toBe('');
+        expect(entry.content).not.toMatch(/<script|<img|onerror=/i);
+      }
+    },
+  );
+
+  test('the public contact and legal entity stay as published', async () => {
+    for (const { slug } of crowdsource) {
+      const raw = await Bun.file(
+        new URL(`../../content/legal/${slug}.cms.json`, import.meta.url),
+      ).text();
+      expect(raw).toContain('legal@oxy.so');
+    }
+    const terms = await Bun.file(
+      new URL('../../content/legal/crowdsource-terms.cms.json', import.meta.url),
+    ).text();
+    expect(terms).toContain('Oxy Platforms, Inc.');
+    expect(terms).toContain('2810 N Church St, STE 91894, Wilmington, DE 19802, USA');
+  });
+});
+
 describe('resolveLegalSpec', () => {
   test('a pinned slug keeps its spec, with or without a file', () => {
     const pinned = LEGAL_PAGES[0];
