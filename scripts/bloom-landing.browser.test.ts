@@ -721,7 +721,13 @@ try {
       firstMobile && secondMobile && secondMobile.y > firstMobile.y,
       'mobile gallery is not one column',
     );
-    await verifyOpeningHandoff(page, '/es/bloom/', mode);
+    // Locale readiness comes from the CMS. Its fallback still has to render
+    // the Spanish landing, even when no localized HTML could be emitted.
+    if (await Bun.file(join(ROOT, 'dist', 'es', 'bloom', 'index.html')).exists()) {
+      await verifyOpeningHandoff(page, '/es/bloom/', mode);
+    } else {
+      await page.goto(`${origin}/es/bloom/`);
+    }
     await heroHeading.waitFor();
     invariant(
       !(await heroHeading.innerText()).includes('React Design System'),
