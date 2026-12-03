@@ -52,6 +52,7 @@
     "generate:bloom-live-scope": "bun scripts/generate-bloom-live-scope.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "bun server/db/migrate.ts",
+    "legal:sync": "bun server/scripts/sync-legal-pages.ts",
     "db:check-locks": "oxy-db-check-migration-locks --migrations=server/db/migrations --after=27 --hot-tables=locales,media,navigation_dropdowns,newsroom_posts,pages,site_settings,translations",
     "oxy-files": "bun server/scripts/oxy-files.ts",
     "test:links": "bun scripts/internal-links.test.ts",
