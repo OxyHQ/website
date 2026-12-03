@@ -130,7 +130,11 @@ await context.route('**/*', async (route) => {
 
 async function visit(path: string, title: string) {
   await page.goto(`${origin}${path}`);
-  await page.getByRole('heading', { level: 1, name: title, exact: true }).waitFor();
+  // A prerendered heading can appear before React takes over the document.
+  await page
+    .locator('#root')
+    .getByRole('heading', { level: 1, name: title, exact: true })
+    .waitFor();
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('main').count(), 1);
 }
