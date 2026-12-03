@@ -22,7 +22,12 @@ export function releaseOxyServices(oxy: OxyServices) {
 function backendClient(): LinkedHttpClient {
   if (!oxyServices)
     throw new Error('API client not initialized: setOxyServices() must run before apiFetch()');
-  linked ??= oxyServices.createLinkedClient({ baseURL: API_BASE });
+  linked ??= oxyServices.createLinkedClient({
+    // Without an explicit API origin, the browser uses Vite's same-origin proxy.
+    // The linked transport requires an absolute base to resolve request URLs.
+    baseURL:
+      typeof window === 'undefined' ? API_BASE : new URL(API_BASE, window.location.origin).href,
+  });
   return linked;
 }
 
