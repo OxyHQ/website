@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import SliceIcon from './SliceIcon';
+import { useTranslation } from '../../lib/i18n';
 
 export interface TocEntry {
   id: string;
@@ -70,6 +71,7 @@ function Row({
  * copied URL reopens at the same place.
  */
 export default function ArticleToc({ entries, pdfHref }: ArticleTocProps) {
+  const { t } = useTranslation();
   const [openOnMobile, setOpenOnMobile] = useState(false);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [activeId, setActiveId] = useState(entries[0]?.id);
@@ -203,7 +205,7 @@ export default function ArticleToc({ entries, pdfHref }: ArticleTocProps) {
         rel="noopener noreferrer"
         className={`flex shrink-0 items-center rounded-full border border-border px-3.5 py-2 text-b3 text-foreground outline-none transition-all duration-100 ease-impulse hover:border-primary ${className}`}
       >
-        Download PDF
+        {t('longform.downloadPdf')}
         <SliceIcon name="download" className="ms-1 size-4" />
       </a>
     );
@@ -211,7 +213,7 @@ export default function ArticleToc({ entries, pdfHref }: ArticleTocProps) {
   return (
     <nav
       ref={navRef}
-      aria-label="Table of contents"
+      aria-label={t('longform.toc')}
       className="sticky top-[var(--header-height)] col-span-full text-b4 max-lg:z-10 max-lg:w-full max-lg:bg-background/95 lg:col-start-1 lg:col-span-2 lg:row-span-99 lg:row-start-1 lg:top-[calc(var(--header-height)+5rem)] lg:w-full lg:max-w-[13rem] lg:min-h-0 lg:overflow-clip"
     >
       {/* Narrow: one disclosure so the article starts at the top of the screen. */}
@@ -223,7 +225,7 @@ export default function ArticleToc({ entries, pdfHref }: ArticleTocProps) {
             aria-expanded={openOnMobile}
             className="flex flex-1 cursor-pointer items-center justify-between rounded-full border border-border px-3.5 py-2 text-b3 text-foreground outline-none"
           >
-            <span>Table of contents</span>
+            <span>{t('longform.toc')}</span>
             <SliceIcon
               name="chevron-down"
               className={`size-4 transition-transform duration-200 ${openOnMobile ? 'rotate-180' : 'rotate-0'}`}
@@ -289,7 +291,9 @@ export default function ArticleToc({ entries, pdfHref }: ArticleTocProps) {
                     setExpanded((state) => ({ ...state, [entry.id]: !state[entry.id] }))
                   }
                   aria-expanded={Boolean(expanded[entry.id])}
-                  aria-label={expanded[entry.id] ? 'Collapse section' : 'Expand section'}
+                  aria-label={t(
+                    `longform.${expanded[entry.id] ? 'collapseSection' : 'expandSection'}`,
+                  )}
                   className="-me-3 cursor-pointer p-3 text-muted-foreground transition-colors duration-100 hover:text-primary"
                 >
                   <SliceIcon

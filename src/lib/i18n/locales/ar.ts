@@ -1513,6 +1513,38 @@ const ar: Translations = {
       'لا تُدرج عناوين محافظ أو مفاتيح أو عبارات استرداد أو وثائق هوية أو معلومات مالية.',
     backHome: 'العودة إلى FairCoin',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: 'الشؤون القانونية',
+    loading: 'جارٍ تحميل المستند…',
+    unavailableTitle: 'المستند غير متاح',
+    unavailableBody: 'تعذّر تحميل هذا المستند. حاول مرة أخرى أو راسل',
+    retry: 'إعادة المحاولة',
+    pendingTitle: 'في انتظار النشر',
+    pendingBody: 'هذا المستند قيد الإعداد وسيُنشر هنا عندما يصبح جاهزًا.',
+    pendingContact: 'للاستفسارات القانونية أو المتعلقة بالخصوصية أو الامتثال، راسل',
+    ctaTitle: 'استكشف المجموعة.',
+    ctaLabel: 'جميع المستندات القانونية',
+    englishPrevails:
+      'هذه ترجمة للتيسير. تسود النسخة الإنجليزية، دون المساس بأي حق إلزامي للمستهلك.',
+    spanishOriginal: 'النص الأصلي لهذا النموذج باللغة الإسبانية. هذه ترجمة للتيسير.',
+    readEnglish: 'قراءة النسخة الإنجليزية',
+    readSpanish: 'قراءة الأصل الإسباني',
+    languages: 'لغات المستند',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: 'جدول المحتويات',
+    expandSection: 'توسيع القسم',
+    collapseSection: 'طي القسم',
+    downloadPdf: 'تنزيل ملف PDF',
+    listen: 'الاستماع إلى المقال',
+    pause: 'إيقاف مؤقت',
+    resume: 'استئناف الاستماع',
+    listenUnavailable: 'الاستماع إلى المقال غير متاح في هذا المتصفح',
+    share: 'مشاركة',
+    copied: 'تم النسخ',
+  },
 };
 
 export default ar;

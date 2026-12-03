@@ -1,3 +1,6 @@
+import { hasLegalTranslation, LEGAL_TRANSLATION_LOCALES } from './transparency';
+import { DEFAULT_LOCALE } from './i18n/types';
+
 /**
  * Which routes exist in a locale other than the default — the single authority
  * shared by `<SEO>` (hreflang), `scripts/sitemap.ts` (`xhtml:link` alternates)
@@ -25,8 +28,9 @@ export const UNTRANSLATED_PREFIXES: readonly string[] = [
   '/peable',
   '/payments',
   '/developers/docs',
-  // This document collection currently has English copy only. Add translated
-  // sources before advertising locale mirrors or reciprocal hreflang.
+  // English copy only, except the legal documents with translated sources
+  // (`TRANSLATED_LEGAL_SLUGS`). Add translated sources before advertising locale
+  // mirrors or reciprocal hreflang for anything else here.
   '/transparency',
   // Courses and lessons are English MDX with no `.es.mdx`/`.ca.mdx` siblings;
   // the chrome is translated, the teaching is not. Drop this once lessons are.
@@ -38,10 +42,17 @@ export const UNTRANSLATED_PREFIXES: readonly string[] = [
 /**
  * True when `path` (a bare, default-locale route path) has a real translation
  * and may therefore be mirrored, advertised in hreflang and given sitemap
- * alternates.
+ * alternates. Pass `locale` to ask about one mirror: a legal document is
+ * translated into some locales, not into every one the site routes.
  */
-export function hasLocalizedVariants(path: string): boolean {
+export function hasLocalizedVariants(path: string, locale?: string): boolean {
   const normalized = path.replace(/\/+$/, '') || '/';
+  const legalSlug = /^\/transparency\/legal\/([^/]+)$/.exec(normalized)?.[1];
+  if (legalSlug && hasLegalTranslation(legalSlug, LEGAL_TRANSLATION_LOCALES[0]!)) {
+    return (
+      locale === undefined || locale === DEFAULT_LOCALE || hasLegalTranslation(legalSlug, locale)
+    );
+  }
   return !UNTRANSLATED_PREFIXES.some(
     (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`),
   );

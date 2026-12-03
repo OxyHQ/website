@@ -70,7 +70,7 @@ export function localizedFallbackDocument(pathname: string): string | null {
   const [code, ...segments] = pathname.split('/').filter(Boolean);
   if (code === DEFAULT_LOCALE || !SUPPORTED_LOCALES.some((locale) => locale === code)) return null;
   const bare = `/${segments.join('/')}`;
-  return hasLocalizedVariants(bare) ? withDocumentTrailingSlash(bare) : null;
+  return hasLocalizedVariants(bare, code) ? withDocumentTrailingSlash(bare) : null;
 }
 
 export { SPA_FALLBACK_PATTERNS };

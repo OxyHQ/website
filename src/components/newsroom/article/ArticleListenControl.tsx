@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RiPauseFill } from '@oxy.so/bloom/icons/RiPauseFill';
 import { RiPlayFill } from '@oxy.so/bloom/icons/RiPlayFill';
+import { useTranslation } from '../../../lib/i18n';
 import { articleSpeechText, estimatedSpeechDuration } from './articleSpeech';
 
 type SpeechState = 'idle' | 'playing' | 'paused';
@@ -23,6 +24,7 @@ export default function ArticleListenControl({
   /** Optional editorial duration used before rendered prose can be measured. */
   durationLabel?: string;
 }) {
+  const { t } = useTranslation();
   const text = useMemo(() => articleSpeechText(title, resume, content), [content, resume, title]);
   const duration = useMemo(
     () => durationLabel ?? estimatedSpeechDuration(text),
@@ -77,21 +79,16 @@ export default function ArticleListenControl({
   };
 
   const active = state !== 'idle';
+  const label = t(
+    `longform.${state === 'paused' ? 'resume' : state === 'playing' ? 'pause' : 'listen'}`,
+  );
   return (
     <div className="flex min-w-0 items-center gap-3 text-body-sm text-foreground">
       <button
         type="button"
         onClick={toggle}
         disabled={!supported}
-        aria-label={
-          !supported
-            ? 'Listen to article is unavailable in this browser'
-            : state === 'playing'
-              ? 'Pause article'
-              : state === 'paused'
-                ? 'Resume article'
-                : 'Listen to article'
-        }
+        aria-label={supported ? label : t('longform.listenUnavailable')}
         aria-pressed={active}
         className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-45"
       >
@@ -101,13 +98,7 @@ export default function ArticleListenControl({
           <RiPlayFill width={16} height={16} fill="currentColor" />
         )}
       </button>
-      <span className="whitespace-nowrap">
-        {state === 'paused'
-          ? 'Resume article'
-          : state === 'playing'
-            ? 'Pause article'
-            : 'Listen to article'}
-      </span>
+      <span className="whitespace-nowrap">{label}</span>
       <span aria-hidden className="h-5 w-px bg-border" />
       <span className="tabular-nums text-muted-foreground">{duration}</span>
     </div>
