@@ -31,14 +31,6 @@ export interface HelpEntry {
   frontmatter: z.infer<typeof HelpFrontmatter>;
   /** The article's own `##`–`####` headings, for its table of contents. */
   headings: MdxHeading[];
-  /**
-   * Resolved cover image URL — author-set `coverImage` from frontmatter when
-   * present, otherwise the auto-generated OG card at
-   * `/images/help-og/<slug>.png` produced by `scripts/build-help-og-images.ts`.
-   * Listing cards and the article header should prefer this over
-   * `frontmatter.coverImage` so unset articles fall back to the generated PNG.
-   */
-  cover: string;
   /** Searchable article body and estimated reading time, derived from the source. */
   searchText: string;
   readingMinutes: number;
@@ -160,14 +152,6 @@ function buildIndex(): HelpIndex {
     }
     const Component = lazy(componentLoader);
 
-    // Generated OG card fallback. `scripts/build-help-og-images.ts` writes
-    // a card per `(locale, slug)` pair — the default locale keeps the bare
-    // path for backwards-compat with existing OG URLs, every other locale
-    // nests under `/<locale>/`. Author-set covers always win.
-    const localePrefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
-    const generatedCover = `/images/help-og${localePrefix}/${slug}.png`;
-    const cover = parsed.data.coverImage ?? generatedCover;
-
     const searchText = (rawModules[path] ?? '')
       .replace(/^---[\s\S]*?---/, '')
       .replace(/<[^>]+>/g, ' ')
@@ -182,13 +166,8 @@ function buildIndex(): HelpIndex {
       locale,
       searchText,
       readingMinutes,
-      // Mirror the resolved cover back into frontmatter.coverImage so legacy
-      // consumers that read the field directly (e.g. before this loader
-      // exposed `cover`) also benefit from the fallback without having to
-      // know about it.
-      frontmatter: { ...parsed.data, coverImage: cover },
+      frontmatter: parsed.data,
       headings: mod.headings ?? [],
-      cover,
       Component,
     };
     byKey.set(`${locale}:${slug}`, entry);
