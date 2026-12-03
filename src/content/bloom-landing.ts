@@ -3,6 +3,7 @@ export const BLOOM_SEO = {
   title: 'Bloom UI, a React design system for every platform',
   description:
     'One UI library for React, React Native and Expo. Build with real components, agent interfaces, interactive charts and a shared theme system.',
-  canonicalPath: '/bloom/',
+  // Route enumeration compares bare paths. The SEO renderer adds the slash.
+  canonicalPath: '/bloom',
   ogImage: 'https://oxy.so/images/nav-bloom-ui.webp',
 };

@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'bun:test';
-import { renderSEO } from '../src/entry-server';
+import { renderNewsroomIndex, renderSEO } from '../src/entry-server';
+import type { NewsroomPostSummary } from '../src/data/newsroom';
+import { BLOOM_SEO } from '../src/content/bloom-landing';
+import en from '../src/lib/i18n/locales/en';
+import { INITIAL_NEWSROOM_ARTICLE_COUNT, orderNewsroomSummaries } from '../src/lib/newsroom-index';
+import { renderNewsroomCardFirstPaintThemes } from './newsroom-first-paint-theme';
 import { buildSiteIdentity, type SeoData } from '../src/lib/seo';
 import { localizedSeoCopy } from './localized-seo';
 import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
@@ -37,6 +42,24 @@ describe('shared SEO output', () => {
     expect(localizedSeoCopy('/apps/mention', es)).toBeNull();
     expect(localizedSeoCopy('/developers/docs', es)).toBeNull();
   });
+  test('Bloom uses a bare route for enumeration and localized document URLs in the head', () => {
+    expect(BLOOM_SEO.canonicalPath).toBe('/bloom');
+
+    const copy = localizedSeoCopy(BLOOM_SEO.canonicalPath, es);
+    const { head } = renderSEO({ ...BLOOM_SEO, ...copy }, null, {
+      locale: 'es',
+      locales: [
+        { code: 'es', translationReady: true },
+        { code: 'ca', translationReady: true },
+      ],
+    });
+
+    expect(head).toContain(es.bloom.seoTitle);
+    expect(head).toContain(es.bloom.description);
+    expect(head).toContain('rel="canonical" href="https://oxy.so/es/bloom/"');
+    expect(head).toContain('hreflang="ca" href="https://oxy.so/ca/bloom/"');
+  });
+
   test('keeps translated metadata when the CMS contains default-language copy', () => {
     const { head } = renderSEO(input, cms, {
       locale: 'es',
@@ -144,5 +167,51 @@ describe('shared SEO output', () => {
       },
     ]);
     expect(JSON.stringify(data)).not.toContain('oxy');
+  });
+});
+
+describe('Newsroom index first paint', () => {
+  const posts: NewsroomPostSummary[] = Array.from({ length: 11 }, (_, index) => ({
+    slug: `story-${index}`,
+    title: `Newsroom story ${index}`,
+    resume: '',
+    coverImage: index === 3 ? 'https://media.example.com/cover.webp' : undefined,
+    categories: ['Product'],
+    publishedAt: new Date(Date.UTC(2026, 0, index + 1)).toISOString(),
+    featured: index === 3,
+    themePreset: index === 3 ? 'cobalt' : undefined,
+  }));
+
+  test('renders a real heading, featured image and ten canonical article links', () => {
+    const ordered = orderNewsroomSummaries(posts).slice(0, INITIAL_NEWSROOM_ARTICLE_COUNT);
+    const { body: html, head } = renderNewsroomIndex(ordered, en.newsroom);
+    const links = [...html.matchAll(/href="(\/newsroom\/[^"]+\/)"/g)].map((match) => match[1]);
+
+    expect(html).toMatch(/<h1[^>]*>Newsroom<\/h1>/);
+    expect(html).toMatch(/<h2[^>]*>Newsroom story 3<\/h2>/);
+    expect(head).toContain('rel="preload" as="image" href="https://media.example.com/cover.webp"');
+    expect(html).toContain('src="https://media.example.com/cover.webp"');
+    expect(html).toContain('data-newsroom-card-theme="cobalt"');
+    expect(links.slice(0, 2)).toEqual(['/newsroom/story-3/', '/newsroom/story-10/']);
+    expect(links).toHaveLength(10);
+    expect(links).not.toContain('/newsroom/story-0/');
+  });
+
+  test('scopes only the visible card roles and emits each light and dark recipe once', () => {
+    const css = renderNewsroomCardFirstPaintThemes(['cobalt', 'cobalt', 'oxy']);
+
+    expect(css.match(/data-newsroom-card-theme="cobalt"/g)).toHaveLength(2);
+    expect(css).toContain('--color-foreground:var(--foreground)');
+    expect(css).toContain('--color-muted-foreground:var(--muted-foreground)');
+    expect(css).toContain('--color-primary:var(--primary)');
+    expect(css).toContain('--color-surface:var(--surface)');
+    expect(css).not.toContain('--background');
+  });
+
+  test('keeps the real heading when publication data is temporarily unavailable', () => {
+    const { body: html, head } = renderNewsroomIndex([], en.newsroom);
+    expect(head).toBe('');
+    expect(html).toMatch(/<h1[^>]*>Newsroom<\/h1>/);
+    expect(html).not.toContain('/newsroom/');
   });
 });

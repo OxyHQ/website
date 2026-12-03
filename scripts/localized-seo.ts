@@ -7,6 +7,7 @@ const COPY_KEYS: Record<string, readonly [string, string]> = {
   '/pricing': ['pricingHub.seoTitle', 'pricingHub.description'],
   '/one': ['pricing.seoTitle', 'one.lead'],
   '/store': ['store.title', 'store.description'],
+  '/bloom': ['bloom.seoTitle', 'bloom.description'],
   '/company': ['company.seoTitle', 'company.seoDescription'],
   '/enterprise': ['enterprisePage.seoTitle', 'enterprisePage.seoDescription'],
   '/faircoin/participate': [

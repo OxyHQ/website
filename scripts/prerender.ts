@@ -57,6 +57,7 @@ import { fetchPrerender } from './prerender-fetch';
 import {
   NEWSROOM_FIRST_PAINT_LOGO,
   renderNewsroomFirstPaintTheme,
+  renderNewsroomCardFirstPaintThemes,
 } from './newsroom-first-paint-theme';
 import { parseFrontmatter, stripFrontmatter } from './mdx-frontmatter';
 import { buildStatementRoutes, readStatementFiles } from './statements-routes';
@@ -78,6 +79,7 @@ import { canonicalHref } from '../src/lib/canonicalPath';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import type { AppColorName } from '@oxy.so/bloom/color-presets';
 import { newsroomThemeFor } from '../src/lib/newsroom-theme';
+import { INITIAL_NEWSROOM_ARTICLE_COUNT, orderNewsroomSummaries } from '../src/lib/newsroom-index';
 import { buildRedirectsFile } from './redirects.ts';
 import {
   ACCOUNT_DELETION_PAGE,
@@ -216,6 +218,10 @@ interface SsrRenderers {
   renderSEO: RenderSEOFn;
   renderMarkdownBody: RenderMarkdownFn;
   renderNewsroomBody: (post: NewsroomPost, markdown: string, locale?: Locale) => string;
+  renderNewsroomIndex: (
+    posts: NewsroomPostSummary[],
+    copy: Translations['newsroom'],
+  ) => { body: string; head: string };
   renderStructuredData: RenderStructuredDataFn;
 }
 
@@ -285,6 +291,9 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
   if (typeof mod.renderNewsroomBody !== 'function') {
     throw new Error('[prerender] SSR bundle did not export renderNewsroomBody()');
   }
+  if (typeof mod.renderNewsroomIndex !== 'function') {
+    throw new Error('[prerender] SSR bundle did not export renderNewsroomIndex()');
+  }
   if (typeof mod.renderStructuredData !== 'function') {
     throw new Error('[prerender] SSR bundle did not export renderStructuredData()');
   }
@@ -292,6 +301,7 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
     renderSEO: mod.renderSEO,
     renderMarkdownBody: mod.renderMarkdownBody,
     renderNewsroomBody: mod.renderNewsroomBody,
+    renderNewsroomIndex: mod.renderNewsroomIndex,
     renderStructuredData: mod.renderStructuredData,
   };
 }
@@ -1172,19 +1182,6 @@ function newsroomSummary(post: NewsroomApiPost): NewsroomPostSummary {
   };
 }
 
-function orderedNewsroomSummaries(posts: NewsroomApiPost[]): NewsroomPostSummary[] {
-  const sorted = posts
-    .map(newsroomSummary)
-    .sort(
-      (left, right) => new Date(right.publishedAt).getTime() - new Date(left.publishedAt).getTime(),
-    );
-  const featuredIndex = sorted.findIndex((post) => post.featured);
-  if (featuredIndex <= 0) return sorted;
-  const featured = sorted[featuredIndex];
-  if (!featured) return sorted;
-  return [featured, ...sorted.slice(0, featuredIndex), ...sorted.slice(featuredIndex + 1)];
-}
-
 function newsroomDateline(post: NewsroomApiPost): string | undefined {
   const published = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString('en-US', {
@@ -1440,7 +1437,10 @@ async function enumerateAllRoutes(): Promise<RouteEntry[]> {
   const newsroomIndex = result.get('/newsroom');
   if (newsroomIndex) {
     const brand = brandConfig();
-    newsroomIndex.newsroomIndexPosts = orderedNewsroomSummaries(news).slice(0, 50);
+    newsroomIndex.newsroomIndexPosts = orderNewsroomSummaries(news.map(newsroomSummary)).slice(
+      0,
+      50,
+    );
     newsroomIndex.structuredData = buildNewsroomCollectionStructuredData(
       news.map(normalizeNewsroomPost),
       brand,
@@ -1828,6 +1828,7 @@ async function writeRoute(
       ? newsroomThemeFor(job.body.newsroomPost)
       : undefined;
     let firstPaint = '';
+    let firstPaintHead = '';
     if (legalPublication) {
       firstPaint = firstPaintHeader(copy.navbar) + renderLegalPublication(legalPublication);
     } else if (job.body) {
@@ -1848,10 +1849,19 @@ async function writeRoute(
       );
     } else if (isHome) {
       firstPaint = firstPaintHeader(copy.navbar) + renderHomeFirstPaint(copy.home);
+    } else if (job.newsroomIndexPosts) {
+      const initialPosts = job.newsroomIndexPosts
+        .slice(0, INITIAL_NEWSROOM_ARTICLE_COUNT)
+        .map((post) => ({ ...post, themePreset: newsroomThemeFor(post) }));
+      const index = ssr.renderNewsroomIndex(initialPosts, copy.newsroom);
+      firstPaint = firstPaintHeader(copy.navbar) + index.body;
+      firstPaintHead =
+        index.head +
+        renderNewsroomCardFirstPaintThemes(initialPosts.map((post) => post.themePreset));
     } else if (marketingCanvas) {
       firstPaint = `<div data-prerender-canvas class="${marketingCanvas} min-h-screen" aria-hidden="true"></div>${participationCopy}`;
     }
-    const bootstrap = job.newsroomIndexPosts
+    const bootstrap = job.newsroomIndexPosts?.length
       ? renderNewsroomIndexBootstrapTemplate(job.newsroomIndexPosts)
       : job.body?.newsroomPost
         ? renderNewsroomBootstrapTemplate(job.body.newsroomPost)
@@ -1865,10 +1875,6 @@ async function writeRoute(
       job.seo.canonicalPath === '/newsroom' || job.seo.canonicalPath.startsWith('/newsroom/')
         ? `<link rel="alternate" type="application/rss+xml" title="Oxy Newsroom" href="${SITE_URL}/newsroom.xml">`
         : '';
-    const leadingImage = job.newsroomIndexPosts?.[0];
-    const newsroomImagePreload = leadingImage?.coverImage
-      ? `<link rel="preload" as="image" href="${escapeHtml(leadingImage.coverImage)}" fetchpriority="high"${leadingImage.coverImageSrcSet ? ` imagesrcset="${escapeHtml(leadingImage.coverImageSrcSet)}" imagesizes="(min-width: 1024px) 75vw, 100vw"` : ''}>`
-      : '';
     const html = injectHead(
       stripped,
       [
@@ -1876,7 +1882,7 @@ async function writeRoute(
         structuredData,
         prerenderMarker,
         newsroomFeed,
-        newsroomImagePreload,
+        firstPaintHead,
         newsroomTheme ? renderNewsroomFirstPaintTheme(newsroomTheme) : '',
         isHome ? HOME_IMAGE_PRELOAD : '',
       ]

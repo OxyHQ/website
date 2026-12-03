@@ -1,9 +1,15 @@
-import { Link } from '../../lib/navigation';
 import { BloomColorScope } from '@oxy.so/bloom/theme';
 import type { NewsroomPostSummary } from '../../data/newsroom';
 import { useCurrentLocale } from '../../lib/i18n';
 import { newsroomThemeFor } from '../../lib/newsroom-theme';
 import { usePrefetchNewsroomPost } from '../../api/hooks';
+import {
+  NEWS_CARD_LINK_CLASS,
+  NewsCardTile,
+  NewsImage,
+  NewsMeta,
+  NewsroomArticleLink,
+} from './NewsCardTile';
 
 function NewsroomLink({
   article,
@@ -19,16 +25,14 @@ function NewsroomLink({
   const preload = usePrefetchNewsroomPost(article.slug);
 
   return (
-    <Link
-      to={`/newsroom/${article.slug}`}
-      aria-label={ariaLabel}
-      onPointerEnter={() => void preload()}
-      onPointerDown={() => void preload()}
-      onFocus={() => void preload()}
+    <NewsroomArticleLink
+      article={article}
+      ariaLabel={ariaLabel}
       className={className}
+      prefetch={() => void preload()}
     >
       {children}
-    </Link>
+    </NewsroomArticleLink>
   );
 }
 
@@ -42,119 +46,33 @@ function ThemedCard({
   return <BloomColorScope colorPreset={newsroomThemeFor(article)}>{children}</BloomColorScope>;
 }
 
-function NewsImage({
+function ThemedCardTile({
   article,
-  className,
-  priority = false,
-  sizes,
+  featured,
 }: {
   article: NewsroomPostSummary;
-  className: string;
-  priority?: boolean;
-  sizes: string;
+  featured?: boolean;
 }) {
+  const prefetch = usePrefetchNewsroomPost(article.slug);
   return (
-    <div className={`relative overflow-hidden rounded-md bg-surface ${className}`}>
-      <div
-        aria-hidden
-        className="absolute inset-0 flex items-center justify-center bg-surface text-heading-responsive-sm text-muted-foreground"
-      >
-        Oxy
-      </div>
-      {article.coverImage && (
-        <img
-          src={article.coverImage}
-          srcSet={article.coverImageSrcSet}
-          sizes={article.coverImageSrcSet ? sizes : undefined}
-          alt={article.imageAlt?.trim() ?? ''}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
-          decoding="async"
-          width={1200}
-          height={675}
-          onError={(event) => {
-            event.currentTarget.hidden = true;
-          }}
-          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
-        />
-      )}
-    </div>
-  );
-}
-
-function NewsMeta({ article }: { article: NewsroomPostSummary }) {
-  const locale = useCurrentLocale();
-  const date = new Date(article.publishedAt).toLocaleDateString(locale, {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-
-  return (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-body-sm text-muted-foreground">
-      {article.categories[0] && <span>{article.categories[0]}</span>}
-      {article.categories[0] && <span aria-hidden>·</span>}
-      <time className="whitespace-nowrap" dateTime={article.publishedAt}>
-        {date}
-      </time>
-    </p>
+    <ThemedCard article={article}>
+      <NewsCardTile article={article} featured={featured} prefetch={() => void prefetch()} />
+    </ThemedCard>
   );
 }
 
 export function NewsCardFeatured({ article }: { article: NewsroomPostSummary }) {
-  return (
-    <ThemedCard article={article}>
-      <NewsroomLink
-        article={article}
-        className="group relative block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-      >
-        <NewsImage
-          article={article}
-          priority
-          sizes="(min-width: 1024px) 75vw, 100vw"
-          className="aspect-[4/5] w-full @lg:aspect-video"
-        />
-        <div className="mt-5 flex max-w-4xl flex-col gap-2 @lg:pe-10">
-          <h2 className="text-display-6 text-foreground transition-colors group-hover:text-muted-foreground">
-            {article.title}
-          </h2>
-          <NewsMeta article={article} />
-        </div>
-      </NewsroomLink>
-    </ThemedCard>
-  );
+  return <ThemedCardTile article={article} featured />;
 }
 
 export function NewsCardGrid({ article }: { article: NewsroomPostSummary }) {
-  return (
-    <ThemedCard article={article}>
-      <NewsroomLink
-        article={article}
-        className="group relative block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-      >
-        <NewsImage
-          article={article}
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          className="aspect-square w-full"
-        />
-        <div className="mt-3 flex flex-col gap-1.5">
-          <h3 className="text-heading-xl text-foreground transition-colors group-hover:text-muted-foreground">
-            {article.title}
-          </h3>
-          <NewsMeta article={article} />
-        </div>
-      </NewsroomLink>
-    </ThemedCard>
-  );
+  return <ThemedCardTile article={article} />;
 }
 
 export function NewsCardCarousel({ article }: { article: NewsroomPostSummary }) {
   return (
     <ThemedCard article={article}>
-      <NewsroomLink
-        article={article}
-        className="group relative block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-      >
+      <NewsroomLink article={article} className={NEWS_CARD_LINK_CLASS}>
         <NewsImage
           article={article}
           sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 85vw"
