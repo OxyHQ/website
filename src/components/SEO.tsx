@@ -108,6 +108,7 @@ export default function SEO({
       ? `${origin}${pageImage}`
       : pageImage
     : defaultOgImage;
+  const hasSocialCover = productImage !== undefined || image === defaultOgImage;
 
   const fullTitle =
     canonicalPath === '/' ? metaTitle : `${normalizeSeoTitle(metaTitle, siteName)} | ${siteName}`;
@@ -177,9 +178,9 @@ export default function SEO({
       <meta property="og:description" content={metaDescription} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={image} />
-      {productImage && <meta property="og:image:width" content="1200" />}
-      {productImage && <meta property="og:image:height" content="630" />}
-      {productImage && <meta property="og:image:type" content="image/jpeg" />}
+      {hasSocialCover && <meta property="og:image:width" content="1200" />}
+      {hasSocialCover && <meta property="og:image:height" content="630" />}
+      {hasSocialCover && <meta property="og:image:type" content="image/jpeg" />}
       <meta property="og:image:alt" content={fullTitle} />
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content={siteName} />

@@ -55,6 +55,19 @@ describe('shared SEO output', () => {
     expect(head).toContain('content="Choose your Oxy plan."');
   });
 
+  test('uses approved brand covers when a page has no editorial image', () => {
+    const { head } = renderSEO(input);
+    const image = 'https://oxy.so/images/social/oxy.jpg?v=2';
+    expect(head).toContain(`property="og:image" content="${image}"`);
+    expect(head).toContain(`name="twitter:image" content="${image}"`);
+    expect(head).toContain('property="og:image:width" content="1200"');
+    expect(head).toContain('property="og:image:height" content="630"');
+    expect(head).toContain('property="og:image:type" content="image/jpeg"');
+    const { head: editorial } = renderSEO(input, cms);
+    expect(editorial).toContain('property="og:image" content="https://oxy.so/og-default.png"');
+    expect(editorial).not.toContain('og:image:width');
+  });
+
   test('advertises the dedicated card for an app and its product page', () => {
     const ogImage = 'https://oxy.so/images/social/mention.jpg?v=2';
     for (const canonicalPath of ['/mention/', '/apps/mention']) {
