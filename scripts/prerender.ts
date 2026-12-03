@@ -1854,7 +1854,7 @@ async function writeRoute(
         .slice(0, INITIAL_NEWSROOM_ARTICLE_COUNT)
         .map((post) => ({ ...post, themePreset: newsroomThemeFor(post) }));
       const index = ssr.renderNewsroomIndex(initialPosts, copy.newsroom);
-      firstPaint = firstPaintHeader(copy.navbar) + index.body;
+      firstPaint = firstPaintHeader(copy.navbar, NEWSROOM_FIRST_PAINT_LOGO) + index.body;
       firstPaintHead =
         index.head +
         renderNewsroomCardFirstPaintThemes(initialPosts.map((post) => post.themePreset));
