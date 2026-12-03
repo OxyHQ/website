@@ -1,6 +1,6 @@
 import { isFairCoinHost } from './host';
 import { DEFAULT_LOCALE, type Locale } from './i18n/types';
-import en from './i18n/locales/en';
+import { fallbackDictionary as en, loadLocaleDictionary } from './i18n/dictionaries';
 import {
   ACCOUNT_DELETION_PAGE,
   CHILD_SAFETY_PAGE,
@@ -317,7 +317,7 @@ export async function searchSite(
   // The apex is a separate public surface. Do not query Oxy's docs, newsroom
   // or user directory and then present links to pages this host cannot mount.
   if (isFairCoinHost()) {
-    const dictionary = (await import(`./i18n/locales/${locale}.ts`)).default;
+    const dictionary = await loadLocaleDictionary(locale);
     return searchFaircoinPages(query, dictionary.faircoinParticipation, locale);
   }
   const prod = await searchProd(query);

@@ -49,9 +49,14 @@ import { serializeStructuredData } from './lib/structuredData';
 import ArticleMarkdown from './components/newsroom/article/ArticleMarkdown';
 import ArticleHeroFrame from './components/newsroom/article/ArticleHeroFrame';
 import type { NewsroomPost } from './data/newsroom';
-import { DEFAULT_LOCALE, type Locale } from './lib/i18n/types';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from './lib/i18n/types';
 import { LocaleProvider } from './lib/i18n';
+import { loadLocaleDictionary } from './lib/i18n/dictionaries';
 import type { SeoData } from './lib/seo';
+
+// The build renderer's calls remain synchronous after this module loads.
+// Client entry points only preload their selected locale.
+await Promise.all(SUPPORTED_LOCALES.map(loadLocaleDictionary));
 
 /**
  * A page's prose, as HTML, for the document the crawler is served.
