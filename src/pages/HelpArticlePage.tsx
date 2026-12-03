@@ -9,6 +9,7 @@ import { ARTICLE_BLOCK } from '../components/slices/articleBlock';
 import { Link } from '../lib/navigation';
 import { useCurrentLocale, useTranslation } from '../lib/i18n';
 import { HELP_CATEGORIES, loadHelpBySlug } from '../content/help-loader';
+import { helpSocialImage } from '../data/helpSocialImages';
 
 /** Help and institutional documents share one reading screen and MDX renderer. */
 export default function HelpArticlePage() {
@@ -55,7 +56,7 @@ export default function HelpArticlePage() {
     <TransparencyDocument
       key={`${locale}:${entry.slug}`}
       canonicalPath={`/help/${entry.slug}/`}
-      ogImage={entry.cover}
+      ogImage={helpSocialImage(frontmatter.category, frontmatter.coverImage)}
       ogType="article"
       theme="help-theme"
       title={frontmatter.title}

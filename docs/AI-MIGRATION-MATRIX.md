@@ -72,7 +72,7 @@ and impossible to test.
 | Item | Why it waits |
 |---|---|
 | Model-detail prose in the prerendered body | `scripts/prerender.ts` splices the `<head>` for a component page and renders prose only where a route HAS prose — newsroom posts and synced docs. A model page is a document, so it qualifies; with zero entries there is nothing to render. |
-| Generated OG images per model | `scripts/build-help-og-images.ts` is the pipeline to extend. Zero entries means zero images, and an unexercised image build is a silent failure waiting for the first model. |
+| OG images per model | Select approved social artwork when the first public model entries are available. |
 | Sorting by latency or throughput | Needs a stated measurement method and enough samples to be stable. A sortable column implies both. |
 | Pagination or virtualisation of the catalogue | Decided by how large the catalogue turns out to be; paginating a short list costs crawlability for nothing. |
 

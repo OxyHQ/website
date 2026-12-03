@@ -116,7 +116,6 @@ bun run generate:theme            # regenerate src/styles/theme.generated.css fr
 bun run sync-docs                 # pull docs content into src/
 bun run sync-changelog            # pull changelog content into src/
 bun run prerender                 # prerender routes without a full rebuild
-bun run build:help-og             # OG images for help articles
 bun run build:faircoin-og         # OG images for FairCoin pages
 bun run optimize-media            # compress media in place
 bun run analyze                   # bundle stats

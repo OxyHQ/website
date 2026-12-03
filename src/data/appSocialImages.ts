@@ -71,6 +71,11 @@ const FAIRCOIN_PRODUCTS: Readonly<Record<string, string>> = {
   '/wallet': 'faircoin-wallet',
 };
 
+export function socialCoverPath(product: string): string {
+  // Keep the existing asset URL available and give cached previews a revision.
+  return `/images/social/${product}.jpg?v=2`;
+}
+
 /** Dedicated share art for app pages. Product cards have their own images. */
 export function appSocialImage(pathname: string, brand: SeoBrand = 'oxy'): string | undefined {
   const path = pathname.replace(/\/+$/, '');
@@ -79,7 +84,5 @@ export function appSocialImage(pathname: string, brand: SeoBrand = 'oxy'): strin
     brand === 'faircoin'
       ? FAIRCOIN_PRODUCTS[faircoinPath]
       : (ROUTE_PRODUCTS[path] ?? (path.startsWith('/apps/') ? path.slice(6) : ''));
-  // The underlying URL remains available to integrations. A new card revision
-  // lets socials fetch this collection even with the previous image cached.
-  return product && PRODUCT_IDS.has(product) ? `/images/social/${product}.jpg?v=2` : undefined;
+  return product && PRODUCT_IDS.has(product) ? socialCoverPath(product) : undefined;
 }

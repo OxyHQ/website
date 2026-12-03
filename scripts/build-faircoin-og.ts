@@ -7,11 +7,10 @@
  *   public/og-faircoin.png
  *
  * used as the `og:image` / `twitter:image` for FairCoin surfaces
- * (fairco.in apex routes and oxy.so/faircoin/*). Built the same way as the
- * help-article cards in `build-help-og-images.ts`: satori (React → SVG) +
- * @resvg/resvg-js (SVG → PNG), with fonts read straight off disk. No headless
- * browser, deterministic bytes for the same inputs so the committed PNG stays
- * stable across machines.
+ * (fairco.in apex routes and oxy.so/faircoin/*). Built with satori (React → SVG)
+ * and @resvg/resvg-js (SVG → PNG), with fonts read straight off disk. The same
+ * inputs produce deterministic bytes so the committed PNG stays stable across
+ * machines.
  *
  * Brand: FairCoin. The palette mirrors Bloom's `faircoin` color preset (see
  * `src/styles/faircoin-theme.css`) — a near-black olive background with the

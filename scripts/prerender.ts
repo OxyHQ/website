@@ -110,6 +110,7 @@ import { modelPath } from '../src/lib/ai/modelId';
 import { publisherName } from '../src/lib/ai/catalog';
 import { APP_CARD_IMAGES } from '../src/data/appCardImages';
 import { appSocialImage } from '../src/data/appSocialImages';
+import { helpSocialImage } from '../src/data/helpSocialImages';
 import { OXY_STORE_ID } from '../src/data/store-config';
 import { createMercariaClient } from '@mercaria.co/sdk';
 import { readMercariaCatalog } from '../src/lib/mercaria-store';
@@ -1033,29 +1034,19 @@ async function enumerateCompanyArticleRoutes(): Promise<RouteEntry[]> {
 
 async function enumerateHelpRoutes(): Promise<Array<{ url: string; seo: SEOProps }>> {
   const entries = await walkMdxEntries(HELP_DIR);
-  const helpOgRoot = path.join(WEBSITE_ROOT, 'public', 'images', 'help-og');
   return entries.map(({ slug, frontmatter }) => {
     const title = typeof frontmatter.title === 'string' ? frontmatter.title : slug;
     const description =
       typeof frontmatter.description === 'string'
         ? frontmatter.description
         : `Help article: ${title}.`;
-    // Help articles get auto-generated OG cards under public/images/help-og/.
-    // Author-set `coverImage:` in frontmatter wins; otherwise we point at the
-    // generated PNG iff the build step actually wrote one.
-    let ogImage: string | undefined;
-    if (typeof frontmatter.coverImage === 'string' && frontmatter.coverImage.length > 0) {
-      ogImage = frontmatter.coverImage;
-    } else if (existsSync(path.join(helpOgRoot, `${slug}.png`))) {
-      ogImage = `${SITE_URL}/images/help-og/${slug}.png`;
-    }
     return {
       url: `/help/${slug}`,
       seo: {
         title,
         description,
         canonicalPath: `/help/${slug}`,
-        ogImage,
+        ogImage: helpSocialImage(frontmatter.category, frontmatter.coverImage),
       },
     };
   });

@@ -240,11 +240,31 @@ try {
   await page.getByRole('link', { name: 'View all articles', exact: true }).click();
   await page.locator('[data-help-result]').first().waitFor();
   assert.equal(await page.locator('[data-help-result]').count(), 14);
+  const assertArticleShareImage = async (path: string, product: string) => {
+    const image = `https://oxy.so/images/social/${product}.jpg?v=2`;
+    const response = await page.goto(`${origin}${path}`);
+    assert.ok(response && response.ok(), `${path}: expected prerendered HTML`);
+    const html = await response.text();
+    assert.ok(
+      html.includes(`property="og:image" content="${image}"`),
+      `${path}: prerendered OG image`,
+    );
+    assert.ok(
+      html.includes(`name="twitter:image" content="${image}"`),
+      `${path}: prerendered Twitter image`,
+    );
+    await page.locator('[data-article-body] > h2').first().waitFor();
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), image);
+    assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'), image);
+  };
   // Help uses the manifesto's reading screen. Tutorial blocks, warning
   // callouts and code must remain in its prose column at every viewport.
-  for (const slug of ['account/add-recovery-email', 'console/api-keys', 'inbox/encryption']) {
-    await page.goto(`${origin}/help/${slug}/`);
-    await page.locator('[data-article-body] > h2').first().waitFor();
+  for (const [slug, product] of [
+    ['account/add-recovery-email', 'accounts'],
+    ['console/api-keys', 'console'],
+    ['inbox/encryption', 'inbox'],
+  ]) {
+    await assertArticleShareImage(`/help/${slug}/`, product);
     assert.equal(await page.locator('meta[property="og:type"]').getAttribute('content'), 'article');
     assert.equal(await page.locator('nav[aria-label*="breadcrumb" i]').count(), 0);
     for (const width of [390, 1440]) {
@@ -285,9 +305,11 @@ try {
       await page.getByRole('button', { name: 'Code copied', exact: true }).waitFor();
     }
   }
-  await page.goto(`${origin}/es/help/account/add-recovery-email/`);
-  await page.locator('[data-article-body] > h2').first().waitFor();
+  await assertArticleShareImage('/es/help/account/add-recovery-email/', 'accounts');
   assert.ok((await page.locator('h1').textContent())?.includes('recuperación'));
+  const legacyImage = await fetch(`${origin}/images/help-og/es/account/add-recovery-email.png`);
+  assert.equal(legacyImage.status, 200);
+  assert.equal(legacyImage.headers.get('content-type'), 'image/png');
   await page.goto(`${origin}/help/no-such-article/`);
   await page.getByRole('heading', { name: '404 — Page not found', exact: true }).waitFor();
   assert.ok(
