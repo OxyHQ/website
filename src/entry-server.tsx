@@ -43,18 +43,19 @@ import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { renderToString, renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import SEO from './components/SEO';
-import { serializeStructuredData } from './lib/structuredData';
-import ArticleMarkdown from './components/newsroom/article/ArticleMarkdown';
-import ArticleHeroFrame from './components/newsroom/article/ArticleHeroFrame';
 import { NewsCardTile } from './components/newsroom/NewsCardTile';
 import {
   NewsroomArticleGrid,
   NewsroomHeading,
   NewsroomIndexFrame,
 } from './components/newsroom/NewsroomIndexFrame';
-import type { NewsroomPost, NewsroomPostSummary } from './data/newsroom';
+import type { NewsroomPostSummary } from './data/newsroom';
 import type { Translations } from './lib/i18n/locales/en';
+import SEO from './components/SEO';
+import { serializeStructuredData } from './lib/structuredData';
+import ArticleMarkdown from './components/newsroom/article/ArticleMarkdown';
+import ArticleHeroFrame from './components/newsroom/article/ArticleHeroFrame';
+import type { NewsroomPost } from './data/newsroom';
 import { DEFAULT_LOCALE, type Locale } from './lib/i18n/types';
 import { LocaleProvider } from './lib/i18n';
 import type { SeoData } from './lib/seo';
