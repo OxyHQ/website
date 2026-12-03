@@ -87,6 +87,15 @@ describe('transparency document migration', () => {
     expect(crowdsourceCouncil.description).toContain('template');
     expect(crowdsourceApi.description).toContain('template');
   });
+  test('Annex A lists the paid Mention tools without a theme perk', () => {
+    const annex = String(terms.sections[23].content);
+    const benefits = annex.match(/<p>A5\.3 .*?<\/p>/)?.[0];
+    expect(benefits).toContain('advanced insights');
+    expect(benefits).toContain('scheduled posts');
+    expect(benefits).toContain('editing posts');
+    expect(benefits).toContain('longer videos');
+    expect(benefits).not.toMatch(/theme|monochrome/i);
+  });
   test('company marketing routes and unknown documents are not redirected', () => {
     for (const path of [
       '/company',
