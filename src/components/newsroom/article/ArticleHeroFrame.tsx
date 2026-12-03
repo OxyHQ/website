@@ -3,6 +3,9 @@ import type { NewsroomPost } from '../../../data/newsroom';
 import type { Locale } from '../../../lib/i18n/types';
 import { Link } from '../../../lib/navigation';
 
+const COVER_SIZES =
+  '(min-width: 90rem) 69.75rem, (min-width: 64rem) calc(83.333vw - 5.25rem), (min-width: 48rem) calc(83.333vw - 2.75rem), (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2.5rem)';
+
 /** The same editorial grid serves both the built HTML and the interactive article. */
 export default function ArticleHeroFrame({
   post,
@@ -57,6 +60,8 @@ export default function ArticleHeroFrame({
           <figure className="col-span-full md:col-start-2 md:col-span-10">
             <img
               src={post.coverImage}
+              srcSet={post.coverImageSrcSet}
+              sizes={post.coverImageSrcSet ? COVER_SIZES : undefined}
               alt={post.imageAlt ?? ''}
               width={1440}
               height={810}

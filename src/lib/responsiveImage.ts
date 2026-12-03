@@ -5,6 +5,7 @@ export interface ResponsiveImageSource {
 
 interface MediaValue {
   url?: unknown;
+  width?: unknown;
   thumbnails?: {
     sm?: unknown;
     md?: unknown;
@@ -39,14 +40,30 @@ export function resolveResponsiveImage(field: unknown): ResponsiveImageSource {
 
   if (!lg) return { src };
 
-  const candidates = [
-    sm ? `${sm} 200w` : undefined,
-    md ? `${md} 400w` : undefined,
-    `${lg} 800w`,
-  ].filter((candidate): candidate is string => Boolean(candidate));
+  const originalWidth =
+    typeof media.width === 'number' && Number.isInteger(media.width) && media.width > 0
+      ? media.width
+      : Infinity;
+  const candidates = new Map<number, string>();
+  for (const [url, legacyWidth] of [
+    [sm, 200],
+    [md, 400],
+    [lg, 800],
+  ] as const) {
+    if (!url) continue;
+
+    // Oxy Files uses wider WebP variants and does not upscale small originals.
+    // Older media has fixed-size thumbnails with no variant parameter.
+    const variant = /[?&]variant=w(320|640|1280)(?:[&#]|$)/.exec(url);
+    const width = variant ? Math.min(Number(variant[1]), originalWidth) : legacyWidth;
+    if (!candidates.has(width)) candidates.set(width, url);
+  }
 
   return {
     src,
-    srcSet: candidates.length > 1 ? candidates.join(', ') : undefined,
+    srcSet:
+      candidates.size > 1
+        ? [...candidates].map(([width, url]) => `${url} ${width}w`).join(', ')
+        : undefined,
   };
 }
