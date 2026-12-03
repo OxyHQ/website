@@ -4,6 +4,7 @@ import type { AddressInfo } from 'node:net';
 import express from 'express';
 import { eq, sql } from 'drizzle-orm';
 import { config } from '../config.js';
+import { FAIRCOIN_PARTICIPATION } from '../constants/faircoinParticipation.js';
 import { db } from '../db/postgres.js';
 import { faircoinApplications } from '../db/schema/index.js';
 import {
@@ -31,13 +32,7 @@ const input = {
   conditions: 'Scope agreed individually',
   contactConsent: true,
 };
-const environmentKeys = [
-  'FAIRCOIN_APPLICATIONS_ENABLED',
-  'FAIRCOIN_APPLICATION_REVIEWER',
-  'FAIRCOIN_APPLICATION_RETENTION_DAYS',
-  'FAIRCOIN_APPLICATION_PRIVACY_CONTACT',
-] as const;
-const previous = Object.fromEntries(environmentKeys.map((key) => [key, process.env[key]]));
+const committed = { ...FAIRCOIN_PARTICIPATION };
 let site: http.Server;
 let fakeOxy: http.Server;
 let base = '';
@@ -64,10 +59,12 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   await resetDatabase();
-  process.env.FAIRCOIN_APPLICATIONS_ENABLED = 'true';
-  process.env.FAIRCOIN_APPLICATION_REVIEWER = 'Assigned reviewer';
-  process.env.FAIRCOIN_APPLICATION_RETENTION_DAYS = '90';
-  process.env.FAIRCOIN_APPLICATION_PRIVACY_CONTACT = 'privacy@example.test';
+  Object.assign(FAIRCOIN_PARTICIPATION, {
+    enabled: true,
+    reviewer: 'Assigned reviewer',
+    retentionDays: 90,
+    privacyContact: 'privacy@example.test',
+  });
   oxyService.invalidateAppPermissions();
   const app = express();
   // Represents the verified SDK session; the real app-permission gate still
@@ -87,10 +84,7 @@ beforeEach(async () => {
 afterEach(async () => {
   site.closeAllConnections();
   await new Promise<void>((resolve) => site.close(() => resolve()));
-  for (const key of environmentKeys) {
-    if (previous[key] === undefined) delete process.env[key];
-    else process.env[key] = previous[key];
-  }
+  Object.assign(FAIRCOIN_PARTICIPATION, committed);
 });
 afterAll(async () => {
   fakeOxy.closeAllConnections();
@@ -110,7 +104,7 @@ const admin = (path = '', method = 'GET', body?: unknown, token = 'reviewer') =>
   });
 
 test('disabled intake exposes preparation only and accepts no private data', async () => {
-  process.env.FAIRCOIN_APPLICATIONS_ENABLED = 'false';
+  FAIRCOIN_PARTICIPATION.enabled = false;
   const response = await fetch(`${base}/status`);
   expect(response.headers.get('cache-control')).toBe('no-store');
   expect(await response.json()).toEqual({
@@ -279,7 +273,7 @@ test('expiry removes all private data even when approved or intake is disabled',
     .update(faircoinApplications)
     .set({ status: 'approved', deleteAfter: new Date(Date.now() - 1) })
     .where(eq(faircoinApplications._id, first.id));
-  process.env.FAIRCOIN_APPLICATIONS_ENABLED = 'false';
+  FAIRCOIN_PARTICIPATION.enabled = false;
   const beforePurge = (await (await admin()).json()) as { total: number };
   expect(beforePurge.total).toBe(1);
   expect(await purgeExpiredFaircoinApplications()).toBe(1);

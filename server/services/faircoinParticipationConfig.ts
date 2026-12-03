@@ -1,24 +1,24 @@
 import { z } from 'zod';
+import {
+  FAIRCOIN_PARTICIPATION,
+  type FaircoinParticipationSettings,
+} from '../constants/faircoinParticipation.js';
 
 const enabledConfig = z.object({
   reviewer: z.string().trim().min(1).max(160),
-  retentionDays: z.coerce.number().int().min(1).max(365),
+  retentionDays: z.number().int().min(1).max(365),
   privacyContact: z.string().trim().toLowerCase().email().max(254),
 });
 
 /** Explicit activation, independent of landing publication and pilot status. */
 export function readFaircoinParticipationConfig(
-  environment: Readonly<Record<string, string | undefined>> = process.env,
+  settings: Readonly<FaircoinParticipationSettings> = FAIRCOIN_PARTICIPATION,
 ) {
-  const flag = environment.FAIRCOIN_APPLICATIONS_ENABLED?.trim() || 'false';
-  if (flag !== 'true' && flag !== 'false') {
-    throw new Error('FAIRCOIN_APPLICATIONS_ENABLED must be true or false');
-  }
-  if (flag === 'false') return { enabled: false as const };
+  if (!settings.enabled) return { enabled: false as const };
   const result = enabledConfig.safeParse({
-    reviewer: environment.FAIRCOIN_APPLICATION_REVIEWER,
-    retentionDays: environment.FAIRCOIN_APPLICATION_RETENTION_DAYS,
-    privacyContact: environment.FAIRCOIN_APPLICATION_PRIVACY_CONTACT,
+    reviewer: settings.reviewer,
+    retentionDays: settings.retentionDays,
+    privacyContact: settings.privacyContact,
   });
   if (!result.success) {
     // Configuration values may identify the reviewer. Do not include them.

@@ -6,9 +6,8 @@
  * three connectors (injected/MetaMask, WalletConnect, Coinbase Wallet), and
  * the public Base RPC endpoint.
  *
- * The WalletConnect Project ID is read from `VITE_WALLETCONNECT_PROJECT_ID`
- * with a fall-through dev placeholder so previews still load. Production
- * deployments should provision a real Project ID at https://cloud.reown.com.
+ * The WalletConnect Project ID is a constant below, empty until a real project
+ * is provisioned at https://cloud.reown.com; the connector is off while it is.
  */
 import { http, createConfig } from 'wagmi';
 import { base } from 'wagmi/chains';
@@ -19,9 +18,9 @@ const PUBLIC_BASE_RPC = 'https://mainnet.base.org';
 // Only enable WalletConnect when the operator provisions a real project at
 // https://cloud.reown.com. The placeholder ID returns 403 on getWallets and
 // 3000 "Project not found" on the relayer socket, which spams the console.
-const WALLETCONNECT_PROJECT_ID = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID as
-  | string
-  | undefined;
+// The project id is public (it ships in the bundle), so it is set here, not in
+// the environment. No project is provisioned yet, so WalletConnect stays off.
+const WALLETCONNECT_PROJECT_ID: string = '';
 
 const connectors = [
   injected({ shimDisconnect: true }),

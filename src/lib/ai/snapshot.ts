@@ -18,7 +18,7 @@
  * Tuesday", not as "Oxy has no models" — and the second one is a claim about
  * the product, published by an HTTP timeout.
  *
- * While `OXY_PUBLIC_CATALOG_URL` is unpublished the committed snapshot is
+ * While `PUBLIC_CATALOG_URL` (`catalog.ts`) is unset the committed snapshot is
  * deliberately EMPTY and carries `source: "placeholder"`. That is the honest
  * state: the catalogue endpoint does not exist yet (Oxy #972), and an invented
  * model list would be a fabrication with a schema around it.
@@ -26,6 +26,7 @@
 import snapshotJson from '../../data/ai/catalog-snapshot.json';
 import {
   CatalogSchemaError,
+  PUBLIC_CATALOG_URL,
   parsePublicCatalog,
   toCustomerSafeCatalog,
   type PublicCatalog,
@@ -49,8 +50,7 @@ export function isCatalogUnpublished(catalog: PublicCatalog): boolean {
 
 /** Where the browser asks for fresher data. Unset in a build with no endpoint yet. */
 function publicCatalogEndpoint(): string | undefined {
-  const configured = import.meta.env.VITE_OXY_PUBLIC_CATALOG_URL as string | undefined;
-  return configured && configured.length > 0 ? configured : undefined;
+  return PUBLIC_CATALOG_URL;
 }
 
 export interface CatalogRefreshResult {

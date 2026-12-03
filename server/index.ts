@@ -50,7 +50,7 @@ const mcpCatalogRegistration: McpCatalogRegistration | null =
 const activity = startEcosystemTraffic({
   service: 'website',
   ready: isBootstrapComplete,
-  baseURL: process.env.OXY_API_BASE,
+  baseURL: config.oxyApiBase,
   workloadCredentials: createAwsWorkloadCredentialProvider(),
 });
 const app = createApp({
@@ -200,13 +200,13 @@ function startInquiryRetentionSweep(): void {
  * with an old schema or partially reconciled inventory.
  */
 /**
- * Fail fast on a malformed `FEATURE_PRIORITY_TIERS`.
+ * Fail fast on an unusable priority tier table.
  *
  * Deliberately here, before anything starts, and deliberately not inside
  * `connectWithRetry`: a throw in there is caught by the reconnect loop, which
  * reports a configuration error as a database outage and re-runs the
  * migrations and `startSyncInterval` on every retry. This is a deploy-time
- * mistake in an environment variable, so exiting is right. A task that exits
+ * mistake in a committed constant, so exiting is right. A task that exits
  * immediately never takes traffic, and the one already running keeps serving
  * until someone fixes the value.
  */

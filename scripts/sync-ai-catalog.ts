@@ -9,7 +9,7 @@
  *
  * The rules this script exists to enforce, in the order they bite:
  *
- *  1. **No endpoint means no change.** `OXY_PUBLIC_CATALOG_URL` is unset until
+ *  1. **No endpoint means no change.** `PUBLIC_CATALOG_URL` (`src/lib/ai/catalog.ts`) is unset until
  *     the control plane publishes one (OxyHQ/oxy#972). The committed snapshot
  *     stands, and the build carries on — a public static build must never
  *     require a production secret or a reachable private service.
@@ -29,6 +29,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   CATALOG_SCHEMA_VERSION,
+  PUBLIC_CATALOG_URL,
   assertNoInternalLeakage,
   parsePublicCatalog,
   toCustomerSafeCatalog,
@@ -68,10 +69,10 @@ async function main(): Promise<void> {
   const committed = await readCommittedSnapshot();
   assertNoInternalLeakage(committed);
 
-  const url = process.env.OXY_PUBLIC_CATALOG_URL;
+  const url = PUBLIC_CATALOG_URL;
   if (!url) {
     console.log(
-      `[ai-catalog] OXY_PUBLIC_CATALOG_URL unset — keeping the committed snapshot ` +
+      `[ai-catalog] PUBLIC_CATALOG_URL unset — keeping the committed snapshot ` +
         `(${committed.entries.length} entries, source "${committed.source}")`,
     );
     return;

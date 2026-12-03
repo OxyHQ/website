@@ -33,13 +33,16 @@ export const databaseUrl: string = connectionString;
  */
 const IDLE_TIMEOUT_SECONDS = 10 * 60;
 
+/** Connections one task may hold open. */
+const POOL_MAX = 10;
+
 /**
  * `prepare: false` because the shared instance sits behind a connection pooler
  * for other tenants; prepared statements do not survive a pooled connection
  * being handed to another session.
  */
 export const sql = postgres(connectionString, {
-  max: Number(process.env.DATABASE_POOL_MAX ?? 10),
+  max: POOL_MAX,
   idle_timeout: IDLE_TIMEOUT_SECONDS,
   connect_timeout: 10,
   prepare: false,

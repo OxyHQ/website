@@ -100,7 +100,7 @@ export function createApp(options: AppOptions): express.Express {
   /**
    * Browser origins the site's API answers, beyond the Oxy family
    * (`https://oxy.so` and its one-label subdomains), which the SDK admits
-   * itself. `CORS_ORIGIN` adds more, comma-separated.
+   * itself.
    */
   const appOrigins = [
     'https://fairco.in',
@@ -111,17 +111,13 @@ export function createApp(options: AppOptions): express.Express {
     'http://localhost:4173',
     'http://localhost:8081',
     'http://localhost:19006',
-    ...config.corsOrigin
-      .split(',')
-      .map((origin) => origin.trim())
-      .filter(Boolean),
   ];
   const isAllowedSiteOrigin = createOxyOriginCheck(appOrigins);
 
   /**
    * The MCP endpoint and its OAuth metadata come BEFORE the site's CORS policy.
    * The MCP transport enforces its own origin allow-list (Claude's origins plus
-   * `MCP_ALLOWED_ORIGINS`), answers its own preflight and exposes
+   * `config.mcp.allowedOrigins`), answers its own preflight and exposes
    * `WWW-Authenticate`; the site policy below does not list Claude's origins, so
    * running it first refused those clients before the transport ever saw them.
    * Mounted before express.json() too — the transport reads the raw body itself.

@@ -10,6 +10,7 @@ The complete, reasoned rules behind the short checklist in [`AGENTS.md`](../AGEN
 - **Site admin = `website.content.manage`, held by `oxy` org owners/admins via oxy's first-party registry**; no grants or id lists. MCP asks the same key with the tool call (`isMcpSiteAdmin`); MCP non-admins read only via public REST routes, else admin-only (`docs/MCP.md`).
 - **Careers are read-only Clarity Jobs** (`server/services/careers.ts`), written in Mention. No jobs table here.
 - **No local auth middleware**: `@oxy.so/core/server` for every protected route.
+- **The environment holds only credentials and per-environment endpoints that cannot be derived** (`.env.example` is the whole list). A limit, interval, feature switch, rollout hold, public id or public URL is a constant in code (`server/config.ts` for the API, the module that uses it for the SPA), changed by a reviewed commit. A client id or Intercom app id ships inside the bundle, so it is public and never a variable. A new `process.env.X` or `import.meta.env.VITE_X` needs a secret or an endpoint that differs per environment to justify it; tests override the `config` object (`server/test/setup.ts`), not the environment.
 - **Validate deploy-time configuration BEFORE `app.listen()`, never inside `connectWithRetry`** — a throw there reads as a database problem, re-runs migrations and stacks another sync interval per retry.
 
 ## Database (PostgreSQL, drizzle + postgres.js)

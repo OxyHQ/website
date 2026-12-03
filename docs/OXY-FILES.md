@@ -82,9 +82,8 @@ suite replaces.
 |---|---|---|
 | Registered website workload | Oxy workload registry + ECS task role | Temporary role credentials; local IAM SSO requires its own registered binding |
 | `OXY_FILES_WEBHOOK_SECRET` | SSM `/oxy/website-api/OXY_FILES_WEBHOOK_SECRET` (SecureString) + the `secrets` list of `module "website_api"` in oxy-infra `terraform-uswest2/app-services.tf` | shown once when the endpoint is set; without it events get 503 and Oxy retries. The task definition ignores Terraform changes, so the revision carrying it is rolled out by hand (oxy-infra runbook 46) |
-| `OXY_CLOUD_URL` | optional | default `https://cloud.oxy.so` |
-| `OXY_FILES_RECONCILE_HOURS` | optional | default 24 |
-| `AWS_S3_BUCKET`, `AWS_S3_KEY_PREFIX`, `CDN_BASE_URL` | existing | legacy storage only, until retirement |
+| Cloud URL, reconcile interval | `config.oxyFiles` in `server/config.ts` | constants (`https://cloud.oxy.so`, 24 h), not environment |
+| `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | SSM `/oxy/website-api/` | legacy storage only, until retirement; the bucket name and CDN base are constants in `config.s3` |
 
 The legacy objects share a bucket and a host with Oxy's own files, so the
 code refuses a legacy delete outside `oxy-website/` (`deleteLegacyObject`):
@@ -167,10 +166,10 @@ Then, in one website PR and one oxy-infra change:
 - website: drop `server/services/s3.ts`, `server/services/thumbnails.ts`, the
   legacy half of `server/services/oxyFiles.ts` and of `server/services/media.ts`
   (`isKeyInUse`, `storage_cleanups` and its sweep), the `key` column's legacy
-  meaning, and the `AWS_S3_*`/`CDN_BASE_URL` configuration; a `post` migration
+  meaning, and the `config.s3`/`R2_*` configuration; a `post` migration
   drops `storage_cleanups`. `media_storage_migrations` stays as the record.
 - oxy-infra: remove the website task role's media-bucket policy, the
-  `AWS_S3_*`/`CDN_BASE_URL` task environment, and the `/oxy-website/*` cache
+  `R2_*` task secrets, and the `/oxy-website/*` cache
   behavior of the `cloud.oxy.so` distribution.
 - Delete the objects under `public/oxy-website/` in the media bucket, after a
   final listing of their keys and sizes is archived.

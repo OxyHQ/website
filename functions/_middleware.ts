@@ -25,17 +25,8 @@ import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
  * we fall back to the brand bootstrap meta, so this can never make things worse.
  */
 
-/** Cloudflare Pages runtime bindings this middleware reads. */
-interface Env {
-  /**
-   * Website backend origin, mirroring the `VITE_API_URL` the SPA reads. Set it
-   * as a Pages environment variable to point a preview deployment at a staging
-   * backend; unset it falls back to production.
-   */
-  VITE_API_URL?: string;
-}
-
-const DEFAULT_API_BASE = 'https://website-api.oxy.so';
+/** Website backend origin. A constant: the Pages project carries no runtime variables. */
+const API_BASE = 'https://website-api.oxy.so';
 
 async function fetchSeoData(
   apiBase: string,
@@ -84,8 +75,8 @@ function asNotFound(response: Response, body: BodyInit | null): Response {
   return new Response(body, { status: 404, statusText: 'Not Found', headers });
 }
 
-const onRequest: PagesFunction<Env> = async (context) => {
-  const { request, next, env } = context;
+const onRequest: PagesFunction = async (context) => {
+  const { request, next } = context;
   const url = new URL(request.url);
   const faircoinHost = brandForHost(url.hostname) === 'faircoin';
   if (faircoinHost && url.pathname === '/sitemap.xml') {
@@ -167,11 +158,7 @@ const onRequest: PagesFunction<Env> = async (context) => {
   if (newsroomPath && response.status === 200) {
     const html = await response.clone().text();
     if (!hasPrerenderedNewsroomPost(html)) {
-      const exists = await newsroomPostExists(
-        env.VITE_API_URL || DEFAULT_API_BASE,
-        newsroomPath.slug,
-        newsroomPath.locale,
-      );
+      const exists = await newsroomPostExists(API_BASE, newsroomPath.slug, newsroomPath.locale);
       if (exists === false) return asNotFound(response, html);
     }
   }
@@ -180,11 +167,7 @@ const onRequest: PagesFunction<Env> = async (context) => {
   if (brandForHost(url.hostname) !== 'faircoin') return response;
 
   try {
-    const seoData = await fetchSeoData(
-      env.VITE_API_URL || DEFAULT_API_BASE,
-      url.pathname,
-      'faircoin',
-    );
+    const seoData = await fetchSeoData(API_BASE, url.pathname, 'faircoin');
     const meta = resolveSeoOrDefault(seoData, url.pathname, url.hostname);
     const image = productImage ? new URL(productImage, meta.canonical).href : meta.ogImage;
     const participationTitle = (value: string) => value.replace(/ \| Oxy$/, ' | FairCoin');

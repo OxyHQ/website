@@ -226,9 +226,9 @@ describe('transport composition', () => {
   });
 
   test('the site API keeps serving its own origins', async () => {
-    const response = await fetch(`${BASE}/api/hero`, { headers: { origin: 'https://site.test' } });
+    const response = await fetch(`${BASE}/api/hero`, { headers: { origin: 'https://fairco.in' } });
     expect(response.status).toBe(200);
-    expect(response.headers.get('access-control-allow-origin')).toBe('https://site.test');
+    expect(response.headers.get('access-control-allow-origin')).toBe('https://fairco.in');
   });
 
   test('protected resource metadata names this resource and Oxy', async () => {
