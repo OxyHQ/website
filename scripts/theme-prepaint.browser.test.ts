@@ -1,9 +1,11 @@
 import { join } from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, type Browser, type Page } from 'playwright';
 import { buildSeedScopeVars, getPresetVars } from '@oxy.so/bloom/design-tokens';
 import { BRAND_SURFACES } from '../src/theme/brands';
 import { fontFamilies } from '@oxy.so/bloom/fonts';
 import terms from '../content/legal/terms.cms.json';
+import { newsroomThemeFor } from '../src/lib/newsroom-theme';
+import type { NewsroomPost } from '../src/data/newsroom';
 
 const ROOT = join(import.meta.dir, '..');
 const TOKENS = ['--background', '--card', '--primary', '--secondary', '--tertiary'] as const;
@@ -27,6 +29,92 @@ function normalizeColor(value: string): string {
   // Vite may minify the generated value to hex, while browsers may serialize
   // modern `rgb(1 2 3)` syntax as legacy `rgb(1, 2, 3)`.
   return [...normalized.matchAll(/[\d.]+/g)].map((match) => match[0]).join(',');
+}
+
+function readNewsroomColors(page: Page, staticView: boolean) {
+  return page.evaluate((isStatic) => {
+    const root = document.querySelector(isStatic ? '[data-newsroom-first-paint-theme]' : '#root');
+    const heading = root?.querySelector('article h1');
+    const article = root?.querySelector('article');
+    const banner = root?.querySelector(isStatic ? '.first-paint-banner' : '.site-banner');
+    const logo = root?.querySelector('header nav a[href="/"] svg path[fill]');
+    if (!heading || !article || !banner || !logo)
+      throw new Error('Newsroom palette probes missing');
+    return {
+      heading: getComputedStyle(heading).color,
+      article: getComputedStyle(article).backgroundColor,
+      banner: getComputedStyle(banner).backgroundColor,
+      logo: getComputedStyle(logo).fill,
+    };
+  }, staticView);
+}
+
+async function verifyNewsroomPalette(browser: Browser, origin: string) {
+  const route = 'newsroom/bloom-color-system-theme-recipes/';
+  if (!(await Bun.file(join(ROOT, 'dist', route, 'index.html')).exists())) {
+    // Newsroom is optional in local builds with an unavailable CMS.
+    console.log('[theme-prepaint] Newsroom article unavailable in this build');
+    return;
+  }
+
+  for (const mode of ['light', 'dark'] as const) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    try {
+      await context.addInitScript((savedMode) => localStorage.setItem('theme', savedMode), mode);
+      const page = await context.newPage();
+      let releaseEntry: () => void = () => undefined;
+      const entryGate = new Promise<void>((resolve) => {
+        releaseEntry = resolve;
+      });
+      await page.route(/\/assets\/[^/]+\/main-[^/]+\.js$/, async (entry) => {
+        await entryGate;
+        await entry.continue();
+      });
+      try {
+        await page.goto(`${origin}/${route}`, { waitUntil: 'commit' });
+        const firstPaint = page.locator('[data-newsroom-first-paint-theme]');
+        await firstPaint.locator('article h1').waitFor();
+        await page.waitForFunction(() =>
+          [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(
+            (link) => link.sheet,
+          ),
+        );
+        const data = await page.locator('#newsroom-post-bootstrap').evaluate((element) => {
+          if (!(element instanceof HTMLTemplateElement)) throw new Error('Newsroom data missing');
+          return JSON.parse(element.content.textContent ?? '') as { post: NewsroomPost };
+        });
+        const preset = newsroomThemeFor(data.post);
+        const expected = getPresetVars(preset, mode);
+        const before = await readNewsroomColors(page, true);
+        invariant(
+          normalizeColor(before.heading) === normalizeColor(expected['--primary'] ?? '') &&
+            normalizeColor(before.article) === normalizeColor(expected['--background'] ?? '') &&
+            normalizeColor(before.banner) === normalizeColor(expected['--primary'] ?? '') &&
+            normalizeColor(before.logo) === normalizeColor(expected['--primary'] ?? ''),
+          `Newsroom did not paint Bloom ${preset} in ${mode} mode before React: ${JSON.stringify(before)}`,
+        );
+        releaseEntry();
+        await firstPaint.waitFor({ state: 'detached' });
+        await page.locator('#root article h1').waitFor();
+        const after = await readNewsroomColors(page, false);
+        for (const role of Object.keys(before) as (keyof typeof before)[]) {
+          invariant(
+            normalizeColor(before[role]) === normalizeColor(after[role]),
+            `Newsroom ${role} changed in ${mode} mode: ${before[role]} → ${after[role]}`,
+          );
+        }
+        invariant(
+          (await page.locator('#newsroom-first-paint-style').count()) === 0,
+          'Newsroom kept the static palette after React took over',
+        );
+      } finally {
+        releaseEntry();
+      }
+    } finally {
+      await context.close();
+    }
+  }
+  console.log('[theme-prepaint] Newsroom article, banner and logo retain their editorial palette');
 }
 
 // Ask the OS for a free port, then let Vite preview serve the built app. This
@@ -428,6 +516,7 @@ try {
   await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
   await page.locator('#root #section-1').waitFor();
   await page.unroute(termsApi);
+  await verifyNewsroomPalette(browser, origin);
 
   invariant(pageErrors.length === 0, `browser page errors: ${pageErrors.join('; ')}`);
 

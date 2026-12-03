@@ -16,6 +16,7 @@ export function SiteFirstPaintHandoff() {
     if (!firstPaint) return;
     const finish = () => {
       firstPaint.remove();
+      document.getElementById('newsroom-first-paint-style')?.remove();
       root?.removeAttribute('inert');
       // The browser may have reached an anchor in the static view before
       // React mounted. Transfer that destination to the now-visible route.
