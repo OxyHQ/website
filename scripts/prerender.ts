@@ -54,6 +54,10 @@ import crowdSourceTerms from '../content/legal/crowdsource-terms.cms.json';
 import privacyPolicy from '../content/legal/privacy.cms.json';
 import termsAndConditions from '../content/legal/terms.cms.json';
 import { fetchPrerender } from './prerender-fetch';
+import {
+  NEWSROOM_FIRST_PAINT_LOGO,
+  renderNewsroomFirstPaintTheme,
+} from './newsroom-first-paint-theme';
 import { parseFrontmatter, stripFrontmatter } from './mdx-frontmatter';
 import { buildStatementRoutes, readStatementFiles } from './statements-routes';
 import {
@@ -72,6 +76,8 @@ import type { SyncedIndex } from './types.ts';
 import { buildSitemapXml, classifyRoute, toW3CDate, type SitemapEntry } from './sitemap.ts';
 import { canonicalHref } from '../src/lib/canonicalPath';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
+import type { AppColorName } from '@oxy.so/bloom/color-presets';
+import { newsroomThemeFor } from '../src/lib/newsroom-theme';
 import { buildRedirectsFile } from './redirects.ts';
 import {
   ACCOUNT_DELETION_PAGE,
@@ -1548,17 +1554,27 @@ function capProse(markdown: string, url: string): string {
   return boundary > MAX_PROSE_CHARS / 2 ? head.slice(0, boundary) : head;
 }
 
-function injectFirstPaint(shell: string, view: string, bootstrap = '', isHome = false): string {
+function injectFirstPaint(
+  shell: string,
+  view: string,
+  bootstrap = '',
+  isHome = false,
+  newsroomTheme?: AppColorName,
+): string {
   const root = '<div id="root"></div>';
   const idx = shell.indexOf(root);
   if (idx < 0) throw new Error('[prerender] shell missing an empty #root container');
+  const theme = newsroomTheme ? ` data-newsroom-first-paint-theme="${newsroomTheme}"` : '';
   const firstPaint = view
-    ? `<div data-site-first-paint="${isHome ? 'home' : 'page'}">${view}</div>`
+    ? `<div data-site-first-paint="${isHome ? 'home' : 'page'}"${theme}>${view}</div>`
     : '';
   return `${shell.slice(0, idx)}${firstPaint}${root}${bootstrap}${shell.slice(idx + root.length)}`;
 }
 
-function firstPaintHeader(copy: Translations['navbar']): string {
+function firstPaintHeader(
+  copy: Translations['navbar'],
+  logo = '<img src="/logo-mark.svg" width="28" height="28" alt="">',
+): string {
   const links = (
     [
       ['About', '/company'],
@@ -1573,7 +1589,7 @@ function firstPaintHeader(copy: Translations['navbar']): string {
   return `<div class="first-paint-banner bg-primary text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.bannerDefault)} <span aria-hidden="true">→</span></a></div>
     <header class="first-paint-header">
       <nav class="container relative flex min-h-12 items-center">
-        <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.homepage)}"><img src="/logo-mark.svg" width="28" height="28" alt=""></a>
+        <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.homepage)}">${logo}</a>
         <ul class="first-paint-nav hidden items-center gap-1 lg:flex">${links}</ul>
       </nav>
     </header>`;
@@ -1808,12 +1824,15 @@ async function writeRoute(
         ? renderFaircoinPreparationChapter(copy.faircoinParticipation, job.locale)
         : '';
     const isHome = job.seo.canonicalPath === '/';
+    const newsroomTheme = job.body?.newsroomPost
+      ? newsroomThemeFor(job.body.newsroomPost)
+      : undefined;
     let firstPaint = '';
     if (legalPublication) {
       firstPaint = firstPaintHeader(copy.navbar) + renderLegalPublication(legalPublication);
     } else if (job.body) {
       firstPaint =
-        firstPaintHeader(copy.navbar) +
+        firstPaintHeader(copy.navbar, newsroomTheme ? NEWSROOM_FIRST_PAINT_LOGO : undefined) +
         (job.body.newsroomPost
           ? ssr.renderNewsroomBody(
               job.body.newsroomPost,
@@ -1837,7 +1856,9 @@ async function writeRoute(
       : job.body?.newsroomPost
         ? renderNewsroomBootstrapTemplate(job.body.newsroomPost)
         : '';
-    const stripped = stripExistingMeta(injectFirstPaint(localized, firstPaint, bootstrap, isHome));
+    const stripped = stripExistingMeta(
+      injectFirstPaint(localized, firstPaint, bootstrap, isHome, newsroomTheme),
+    );
     const structuredData = job.structuredData ? ssr.renderStructuredData(job.structuredData) : '';
     const prerenderMarker = job.prerenderKind === 'newsroom-post' ? NEWSROOM_PRERENDER_MARKER : '';
     const newsroomFeed =
@@ -1856,6 +1877,7 @@ async function writeRoute(
         prerenderMarker,
         newsroomFeed,
         newsroomImagePreload,
+        newsroomTheme ? renderNewsroomFirstPaintTheme(newsroomTheme) : '',
         isHome ? HOME_IMAGE_PRELOAD : '',
       ]
         .filter(Boolean)
