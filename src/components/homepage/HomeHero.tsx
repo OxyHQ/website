@@ -9,6 +9,15 @@ import { usePageChromeStore } from '../../stores/pageChromeStore';
 import { useTranslation } from '../../lib/i18n';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
 import { LANDING_FILM } from '../../data/landingMedia';
+import {
+  HOME_HERO_NEWS_BACKDROP,
+  HOME_HERO_NEWS_SCRIM,
+  HOME_HERO_POSTER,
+  HOME_HERO_POSTER_SIZES,
+  HOME_HERO_POSTER_SRCSET,
+  HOME_HERO_TITLE,
+  HOME_HERO_TITLE_INSET,
+} from '../../lib/homeFirstPaint';
 
 /* ──────────────────────────────────────────────
  * HomeHero
@@ -30,14 +39,10 @@ import { LANDING_FILM } from '../../data/landingMedia';
  * video taking whatever height is left over.
  * ──────────────────────────────────────────── */
 
-const IMG = '/images/landing';
 const IMG_HERO = '/images/hero';
 
-const DEFAULT_POSTER = `${IMG}/hero-bg.avif`;
 /** The video's own first frame. The still below the panel is a different picture. */
 const PANEL_POSTER = LANDING_FILM.poster;
-/** Behind the newsroom cell, under a scrim. */
-const NEWS_CELL_BACKDROP = `${IMG}/4lffisf9oaY443RqgB8sCKLHJc.avif`;
 
 /**
  * The panel's copy, one line per element: each is centred on its own.
@@ -93,8 +98,13 @@ export default function HomeHero() {
     { src: `${IMG_HERO}/emoji-seedling.png`, alt: t('home.heroIconSeedling') },
     { src: `${IMG_HERO}/emoji-globe.png`, alt: t('home.heroIconGlobe') },
   ];
-  const poster = heroMediaUrl(hero?.backgroundPoster) || DEFAULT_POSTER;
-  const usesDefaultPoster = poster === DEFAULT_POSTER;
+  const poster = heroMediaUrl(hero?.backgroundPoster) || HOME_HERO_POSTER;
+  const usesDefaultPoster = poster === HOME_HERO_POSTER;
+  // A direct visit already shows this title in the opening HTML. Only animate
+  // on client-side entry so the real heading never disappears at handoff.
+  const [hasServerHeading] = useState(
+    () => typeof document !== 'undefined' && !!document.querySelector('[data-home-first-paint]'),
+  );
 
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -348,15 +358,13 @@ export default function HomeHero() {
           <div className="flex w-full max-lg:flex-1 max-lg:pt-28 lg:h-[60dvh]">
             <div ref={leftTopRef} className="w-full shrink-0 lg:w-[70%]">
               <div className="flex size-full flex-col justify-end">
-                <div
-                  ref={titleRef}
-                  className="flex flex-col justify-end px-[var(--layout-gutter)] will-change-transform lg:px-0 lg:pb-10 lg:pe-0 lg:ps-[max(var(--layout-gutter),calc((100vw-var(--layout-max-width))/2+var(--layout-gutter)))]"
-                >
+                <div ref={titleRef} className={HOME_HERO_TITLE_INSET}>
                   <AnimatedTitle
                     as="h1"
                     randomness={1}
                     grow
-                    className="w-full max-w-[760px] text-balance font-display text-[clamp(2.25rem,3.6vw,4rem)] font-medium leading-[0.95] tracking-[-0.04em]"
+                    static={hasServerHeading}
+                    className={HOME_HERO_TITLE}
                   >
                     {title}
                   </AnimatedTitle>
@@ -487,12 +495,8 @@ export default function HomeHero() {
               */}
                 <img
                   src={poster}
-                  srcSet={
-                    usesDefaultPoster
-                      ? `${IMG}/hero-bg-800.avif 800w, ${IMG}/hero-bg-1200.avif 1200w, ${DEFAULT_POSTER} 1600w`
-                      : undefined
-                  }
-                  sizes={usesDefaultPoster ? '(max-width: 1023px) 100vw, 70vw' : undefined}
+                  srcSet={usesDefaultPoster ? HOME_HERO_POSTER_SRCSET : undefined}
+                  sizes={usesDefaultPoster ? HOME_HERO_POSTER_SIZES : undefined}
                   alt=""
                   aria-hidden="true"
                   className="absolute left-0 top-0 z-[2] h-full w-full object-cover lg:h-dvh"
@@ -516,7 +520,7 @@ export default function HomeHero() {
                 out on scroll and the picture has to stay where it is.
               */}
                 <img
-                  src={NEWS_CELL_BACKDROP}
+                  src={HOME_HERO_NEWS_BACKDROP}
                   alt=""
                   aria-hidden="true"
                   className="absolute inset-0 -z-10 size-full object-cover"
@@ -526,7 +530,7 @@ export default function HomeHero() {
                 {/* Heavier at the foot, where the card and the label sit. */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-gradient-to-b from-background/65 via-background/80 to-background/92"
+                  className={`absolute inset-0 -z-10 ${HOME_HERO_NEWS_SCRIM}`}
                 />
 
                 <button

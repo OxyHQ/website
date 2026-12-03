@@ -37,8 +37,8 @@
  *      they stay client-rendered behind Cloudflare's SPA fallback.
  *
  * No edge middleware, no HTML rewriting. Every prerendered file is
- * served as-is by Cloudflare Pages, with the SPA hydrating the body on
- * the client as before.
+ * served as-is by Cloudflare Pages, with the SPA taking over after the
+ * requested route is ready to paint.
  */
 
 import { readFile, writeFile, mkdir, stat, readdir, rm } from 'node:fs/promises';
@@ -90,7 +90,15 @@ import {
   isRtlLocale,
   type Locale,
 } from '../src/lib/i18n/types';
-import en from '../src/lib/i18n/locales/en';
+import en, { type Translations } from '../src/lib/i18n/locales/en';
+import {
+  HOME_HERO_NEWS_BACKDROP,
+  HOME_HERO_NEWS_SCRIM,
+  HOME_HERO_POSTER_SIZES,
+  HOME_HERO_POSTER_SRCSET,
+  HOME_HERO_TITLE,
+  HOME_HERO_TITLE_INSET,
+} from '../src/lib/homeFirstPaint';
 import { HORIZON_SEO } from '../src/data/ecosystem/map';
 import { marketingCanvasClass } from '../src/lib/marketingCanvas';
 import { BLOOM_SEO } from '../src/content/bloom-landing';
@@ -201,6 +209,7 @@ type RenderStructuredDataFn = (data: Record<string, unknown>) => string;
 interface SsrRenderers {
   renderSEO: RenderSEOFn;
   renderMarkdownBody: RenderMarkdownFn;
+  renderNewsroomBody: (post: NewsroomPost, markdown: string, locale?: Locale) => string;
   renderStructuredData: RenderStructuredDataFn;
 }
 
@@ -267,12 +276,16 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
   if (typeof mod.renderMarkdownBody !== 'function') {
     throw new Error('[prerender] SSR bundle did not export renderMarkdownBody()');
   }
+  if (typeof mod.renderNewsroomBody !== 'function') {
+    throw new Error('[prerender] SSR bundle did not export renderNewsroomBody()');
+  }
   if (typeof mod.renderStructuredData !== 'function') {
     throw new Error('[prerender] SSR bundle did not export renderStructuredData()');
   }
   return {
     renderSEO: mod.renderSEO,
     renderMarkdownBody: mod.renderMarkdownBody,
+    renderNewsroomBody: mod.renderNewsroomBody,
     renderStructuredData: mod.renderStructuredData,
   };
 }
@@ -1515,14 +1528,6 @@ function escapeHtml(value: string): string {
 }
 
 /**
- * Put the page's prose inside the container the app mounts into.
- *
- * `createRoot` empties that container before its first render, so this is what
- * a crawler that runs no JavaScript reads, and what a reader sees for the
- * moment before the bundle takes over — the same text either way, in the same
- * classes.
- */
-/**
  * How much prose one document may carry.
  *
  * The generated API references are the reason there is a limit at all: one
@@ -1543,11 +1548,35 @@ function capProse(markdown: string, url: string): string {
   return boundary > MAX_PROSE_CHARS / 2 ? head.slice(0, boundary) : head;
 }
 
-function injectRootTemplate(shell: string, template: string): string {
+function injectFirstPaint(shell: string, view: string, bootstrap = '', isHome = false): string {
   const root = '<div id="root"></div>';
   const idx = shell.indexOf(root);
   if (idx < 0) throw new Error('[prerender] shell missing an empty #root container');
-  return `${shell.slice(0, idx)}<div id="root">${template}</div>${shell.slice(idx + root.length)}`;
+  const firstPaint = view
+    ? `<div data-site-first-paint="${isHome ? 'home' : 'page'}">${view}</div>`
+    : '';
+  return `${shell.slice(0, idx)}${firstPaint}${root}${bootstrap}${shell.slice(idx + root.length)}`;
+}
+
+function firstPaintHeader(copy: Translations['navbar']): string {
+  const links = (
+    [
+      ['About', '/company'],
+      [copy.platform, '/apps'],
+      ['AI', '/ai'],
+      ['Resources', '/developers'],
+      [copy.newsroom, '/newsroom'],
+    ] as const
+  )
+    .map(([label, to]) => `<li><a href="${canonicalHref(to)}">${escapeHtml(label)}</a></li>`)
+    .join('');
+  return `<div class="first-paint-banner bg-primary text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.bannerDefault)} <span aria-hidden="true">→</span></a></div>
+    <header class="first-paint-header">
+      <nav class="container relative flex min-h-12 items-center">
+        <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.homepage)}"><img src="/logo-mark.svg" width="28" height="28" alt=""></a>
+        <ul class="first-paint-nav hidden items-center gap-1 lg:flex">${links}</ul>
+      </nav>
+    </header>`;
 }
 
 const legalPublications = new Map([
@@ -1583,40 +1612,44 @@ function renderLegalPublication(publication: typeof termsAndConditions): string 
   return `<main><article class="mx-auto w-full max-w-[46rem] px-4 py-16 text-blog-body [&_p]:mt-4 [&_a]:text-primary [&_a]:underline [&_h3]:mt-8 [&_h3]:text-body-1 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:ps-5 [&_table]:block [&_table]:overflow-x-auto [&_td]:border [&_td]:border-border [&_td]:p-3 [&_th]:border [&_th]:border-border [&_th]:p-3"><h1 class="text-heading-responsive-lg text-text">${escapeHtml(publication.title)}</h1>${body}</article></main>`;
 }
 
-const HOME_IMAGE_PRELOAD =
-  '<link rel="preload" as="image" href="/images/landing/hero-bg-800.avif" imagesrcset="/images/landing/hero-bg-800.avif 800w, /images/landing/hero-bg-1200.avif 1200w, /images/landing/hero-bg.avif 1600w" imagesizes="(max-width: 1023px) 100vw, 70vw" fetchpriority="high">';
+const HOME_IMAGE_PRELOAD = `<link rel="preload" as="image" href="/images/landing/hero-bg-800.avif" imagesrcset="${HOME_HERO_POSTER_SRCSET}" imagesizes="${HOME_HERO_POSTER_SIZES}" fetchpriority="high">`;
 
-const HOME_PRERENDER_VISUAL = [
-  '<div class="home-prerender-visual" aria-hidden="true">',
-  '<img src="/images/landing/hero-bg-800.avif"',
-  ' srcset="/images/landing/hero-bg-800.avif 800w, /images/landing/hero-bg-1200.avif 1200w, /images/landing/hero-bg.avif 1600w"',
-  ' sizes="(max-width: 1023px) 100vw, 70vw" alt="" width="1600" height="1200"',
-  ' loading="eager" decoding="async" fetchpriority="high">',
-  '</div>',
-].join('');
+function renderHomeFirstPaint(copy: Translations['home']): string {
+  const copyLines = [copy.heroPanelSentence1, copy.heroPanelSentence2, copy.heroPanelSentence3]
+    .map((line) => `<p>${escapeHtml(line)}</p>`)
+    .join('');
+  return `<main class="home-prerender-visual bg-background" data-home-first-paint>
+    <div class="flex w-full max-lg:flex-1 max-lg:pt-28 lg:h-[60dvh]">
+      <div class="flex w-full shrink-0 flex-col justify-end lg:w-[70%]">
+        <div class="${HOME_HERO_TITLE_INSET}"><h1 class="${HOME_HERO_TITLE}">${escapeHtml(copy.heroTitleDefault)}</h1></div>
+        <div class="flex flex-col items-start gap-6 px-[var(--layout-gutter)] pb-8 pt-6 lg:hidden">
+          <div class="text-body-lg text-muted-foreground">${copyLines}</div>
+          <p class="font-mono text-label-sm uppercase text-muted-foreground">${escapeHtml(copy.heroNewsroom)}</p>
+        </div>
+      </div>
+      <aside class="home-prerender-copy hidden w-[30%] flex-col justify-end bg-surface lg:flex">${copyLines}</aside>
+    </div>
+    <div class="flex w-full max-lg:h-[32svh] lg:h-[40dvh]">
+      <div class="relative size-full shrink-0 lg:w-[70%]">
+        <img src="/images/landing/hero-bg-800.avif" srcset="${HOME_HERO_POSTER_SRCSET}" sizes="${HOME_HERO_POSTER_SIZES}" alt="" width="1600" height="1200" loading="eager" decoding="async" fetchpriority="high" class="absolute left-0 top-0 h-full w-full object-cover lg:h-dvh">
+      </div>
+      <div class="relative hidden w-[30%] flex-col justify-end overflow-hidden lg:flex">
+        <img src="${HOME_HERO_NEWS_BACKDROP}" alt="" class="absolute inset-0 size-full object-cover">
+        <div class="absolute inset-0 ${HOME_HERO_NEWS_SCRIM}" aria-hidden="true"></div>
+        <p class="relative p-10 font-mono text-label-sm uppercase text-muted-foreground">${escapeHtml(copy.heroNewsroom)}</p>
+      </div>
+    </div>
+  </main>`;
+}
 
-function injectBody(
-  shell: string,
-  body: PageBody,
-  url: string,
-  renderMarkdownBody: RenderMarkdownFn,
-): string {
-  const newsroomCover = body.newsroomPost?.coverImage
-    ? `<figure class="mt-10"><img src="${escapeHtml(body.newsroomPost.coverImage)}" alt="${escapeHtml(body.newsroomPost.imageAlt ?? '')}" width="1440" height="810" loading="eager" fetchpriority="high" decoding="async" class="aspect-video w-full rounded-radius-12 object-cover object-center"></figure>`
-    : '';
+function renderBody(body: PageBody, url: string, renderMarkdownBody: RenderMarkdownFn): string {
   const parts = [
     `<h1 class="text-heading-responsive-lg text-text">${escapeHtml(body.heading)}</h1>`,
     body.meta ? `<p class="mt-4 text-sm text-text-secondary">${escapeHtml(body.meta)}</p>` : '',
     body.standfirst ? `<p class="mt-6 text-lg text-text">${escapeHtml(body.standfirst)}</p>` : '',
-    newsroomCover,
     `<div class="mt-10">${renderMarkdownBody(capProse(body.markdown, url))}</div>`,
   ];
-  const article = `<article class="mx-auto w-full max-w-[46rem] px-4 py-16">${parts.join('')}</article>`;
-  const bootstrap = body.newsroomPost ? renderNewsroomBootstrapTemplate(body.newsroomPost) : '';
-  const root = '<div id="root"></div>';
-  const idx = shell.indexOf(root);
-  if (idx < 0) throw new Error('[prerender] shell missing an empty #root container');
-  return `${shell.slice(0, idx)}<div id="root">${bootstrap}${article}</div>${shell.slice(idx + root.length)}`;
+  return `<main><article class="mx-auto w-full max-w-[46rem] px-4 py-16">${parts.join('')}</article></main>`;
 }
 
 /**
@@ -1765,38 +1798,46 @@ async function writeRoute(
     // without leaving a page theme on <body> after client-side navigation.
     const marketingCanvas = marketingCanvasClass(job.seo.canonicalPath);
     const participation = faircoinParticipationRoute(job.url);
-    const participationCopy =
-      participation || job.seo.canonicalPath === '/faircoin'
-        ? (await import(`../src/lib/i18n/locales/${job.locale ?? DEFAULT_LOCALE}.ts`)).default
-            .faircoinParticipation
-        : null;
-    const withHomeVisual =
-      participation && participationCopy
-        ? injectRootTemplate(
-            localized,
-            renderFaircoinParticipation(participation.page, participationCopy, job.locale),
-          )
-        : job.seo.canonicalPath === '/'
-          ? injectRootTemplate(localized, HOME_PRERENDER_VISUAL)
-          : marketingCanvas
-            ? injectRootTemplate(
-                localized,
-                `<div data-prerender-canvas class="${marketingCanvas} min-h-screen" aria-hidden="true"></div>${participationCopy ? renderFaircoinPreparationChapter(participationCopy, job.locale) : ''}`,
-              )
-            : localized;
-    const withIndexBootstrap = job.newsroomIndexPosts
-      ? injectRootTemplate(
-          withHomeVisual,
-          renderNewsroomIndexBootstrapTemplate(job.newsroomIndexPosts),
-        )
-      : withHomeVisual;
     const legalPublication = legalPublications.get(job.url);
-    const withBody = legalPublication
-      ? injectRootTemplate(withIndexBootstrap, renderLegalPublication(legalPublication))
-      : job.body
-        ? injectBody(withIndexBootstrap, job.body, job.url, ssr.renderMarkdownBody)
-        : withIndexBootstrap;
-    const stripped = stripExistingMeta(withBody);
+    const copy: Translations =
+      job.locale && job.locale !== DEFAULT_LOCALE
+        ? (await import(`../src/lib/i18n/locales/${job.locale}.ts`)).default
+        : en;
+    const participationCopy =
+      job.seo.canonicalPath === '/faircoin'
+        ? renderFaircoinPreparationChapter(copy.faircoinParticipation, job.locale)
+        : '';
+    const isHome = job.seo.canonicalPath === '/';
+    let firstPaint = '';
+    if (legalPublication) {
+      firstPaint = firstPaintHeader(copy.navbar) + renderLegalPublication(legalPublication);
+    } else if (job.body) {
+      firstPaint =
+        firstPaintHeader(copy.navbar) +
+        (job.body.newsroomPost
+          ? ssr.renderNewsroomBody(
+              job.body.newsroomPost,
+              capProse(job.body.markdown, job.url),
+              job.locale,
+            )
+          : renderBody(job.body, job.url, ssr.renderMarkdownBody));
+    } else if (participation) {
+      firstPaint = renderFaircoinParticipation(
+        participation.page,
+        copy.faircoinParticipation,
+        job.locale,
+      );
+    } else if (isHome) {
+      firstPaint = firstPaintHeader(copy.navbar) + renderHomeFirstPaint(copy.home);
+    } else if (marketingCanvas) {
+      firstPaint = `<div data-prerender-canvas class="${marketingCanvas} min-h-screen" aria-hidden="true"></div>${participationCopy}`;
+    }
+    const bootstrap = job.newsroomIndexPosts
+      ? renderNewsroomIndexBootstrapTemplate(job.newsroomIndexPosts)
+      : job.body?.newsroomPost
+        ? renderNewsroomBootstrapTemplate(job.body.newsroomPost)
+        : '';
+    const stripped = stripExistingMeta(injectFirstPaint(localized, firstPaint, bootstrap, isHome));
     const structuredData = job.structuredData ? ssr.renderStructuredData(job.structuredData) : '';
     const prerenderMarker = job.prerenderKind === 'newsroom-post' ? NEWSROOM_PRERENDER_MARKER : '';
     const newsroomFeed =
@@ -1815,7 +1856,7 @@ async function writeRoute(
         prerenderMarker,
         newsroomFeed,
         newsroomImagePreload,
-        job.seo.canonicalPath === '/' ? HOME_IMAGE_PRELOAD : '',
+        isHome ? HOME_IMAGE_PRELOAD : '',
       ]
         .filter(Boolean)
         .join('\n    '),
@@ -1972,7 +2013,7 @@ async function writeFallbackDocuments(shell: string): Promise<void> {
     '<main class="prerender-prose"><h1>Page not found</h1>' +
     '<p>The page you asked for does not exist on oxy.so.</p>' +
     `<p><a href="${SITE_URL}/">Go to the home page</a></p></main>`;
-  const notFound = injectHead(injectRootTemplate(bare, notFoundBody), notFoundHead);
+  const notFound = injectHead(injectFirstPaint(bare, notFoundBody), notFoundHead);
   await writeFile(path.join(DIST_DIR, '404.html'), notFound, 'utf8');
 
   console.log('[prerender] wrote app-shell.html + 404.html');

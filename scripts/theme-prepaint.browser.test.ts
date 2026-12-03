@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import { buildSeedScopeVars, getPresetVars } from '@oxy.so/bloom/design-tokens';
 import { BRAND_SURFACES } from '../src/theme/brands';
 import { fontFamilies } from '@oxy.so/bloom/fonts';
+import terms from '../content/legal/terms.cms.json';
 
 const ROOT = join(import.meta.dir, '..');
 const TOKENS = ['--background', '--card', '--primary', '--secondary', '--tertiary'] as const;
@@ -83,6 +84,32 @@ try {
     else await route.continue();
   });
   await page.goto(origin, { waitUntil: 'load' });
+  const homeNavBeforeReact = await page.locator('[data-site-first-paint] header nav').boundingBox();
+  invariant(homeNavBeforeReact, 'home HTML did not send visible navigation before React');
+  const articleHeaderInset = await page.evaluate(() => {
+    const opening = document.createElement('div');
+    opening.setAttribute('data-site-first-paint', 'page');
+    opening.innerHTML =
+      '<header class="first-paint-header"></header><link rel="preload" as="image"><main></main>';
+    document.body.appendChild(opening);
+    const main = opening.querySelector('main');
+    const inset = main && Number.parseFloat(getComputedStyle(main).paddingBlockStart);
+    opening.remove();
+    return inset;
+  });
+  invariant(
+    articleHeaderInset === homeNavBeforeReact.y + homeNavBeforeReact.height,
+    'the article first paint lost its header space when the renderer emitted a cover preload',
+  );
+  const firstHeading = page.locator('[data-home-first-paint] h1');
+  invariant(
+    await firstHeading.isVisible(),
+    'home HTML did not send a visible headline before React',
+  );
+  const homeHeading = (await firstHeading.textContent())?.trim();
+  invariant(homeHeading, 'the home HTML headline is empty');
+  const homeCanonical = await page.locator('head link[rel="canonical"]').getAttribute('href');
+  invariant(homeCanonical, 'home HTML did not provide a canonical URL');
   const preReact = await page.evaluate((tokens) => {
     const root = document.documentElement;
     const styles = getComputedStyle(root);
@@ -189,6 +216,23 @@ try {
       tokens.map((token) => [token, styles.getPropertyValue(token).trim()]),
     );
   }, TOKENS);
+  await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
+  const homeNavAfterReact = await page.locator('#root header nav').boundingBox();
+  invariant(homeNavAfterReact, 'live home navigation did not mount');
+  invariant(
+    Math.abs(homeNavAfterReact.y - homeNavBeforeReact.y) <= 1 &&
+      Math.abs(homeNavAfterReact.height - homeNavBeforeReact.height) <= 1,
+    'home navigation changed position or height during the HTML handoff',
+  );
+  invariant(
+    (await page.locator('#root .oxy-landing h1').textContent())?.trim() === homeHeading,
+    'the home heading changed when React took over',
+  );
+  invariant(
+    (await page.locator('head link[rel="canonical"]').count()) === 1 &&
+      (await page.locator('head link[rel="canonical"]').getAttribute('href')) === homeCanonical,
+    'home canonical was lost or duplicated during the handoff',
+  );
   for (const token of TOKENS) {
     invariant(
       normalizeColor(preReact.values[token] ?? '') === normalizeColor(postReact[token] ?? ''),
@@ -309,7 +353,16 @@ try {
       try {
         await page.reload({ waitUntil: 'domcontentloaded' });
         const loading = page.locator('[data-route-loading]');
-        await loading.waitFor();
+        await loading.waitFor({ state: 'attached' });
+        invariant(
+          await canvas.isVisible(),
+          `${routePath} lost its HTML while the app chunk loaded`,
+        );
+        invariant(!(await loading.isVisible()), `${routePath} replaced its canvas with a loader`);
+        invariant(
+          (await page.locator('head link[rel="canonical"][data-static-seo]').count()) === 1,
+          `${routePath} lost its static canonical before the route was ready`,
+        );
         const loadingBackground = await loading.evaluate(
           (el) => getComputedStyle(el).backgroundColor,
         );
@@ -322,6 +375,10 @@ try {
       }
       await canvas.waitFor({ state: 'detached' });
       await page.locator('[data-route-loading]').waitFor({ state: 'detached' });
+      invariant(
+        (await page.locator('head link[rel="canonical"]').count()) === 1,
+        `${routePath} did not retain one canonical after the route mounted`,
+      );
       await page.unroute('**/*');
       const mountedSurface = page.locator(surface).first();
       await mountedSurface.waitFor();
@@ -334,6 +391,44 @@ try {
       );
     }
   }
+
+  // The legal route chunk can be ready while its CMS request is still pending.
+  let releaseTerms: () => void = () => undefined;
+  const termsGate = new Promise<void>((resolve) => {
+    releaseTerms = resolve;
+  });
+  const termsApi = (url: URL) => url.pathname === '/api/pages/legal-terms';
+  await page.route(termsApi, async (route) => {
+    const headers = {
+      'access-control-allow-origin': origin,
+      'access-control-allow-methods': 'GET, OPTIONS',
+      'access-control-allow-headers':
+        route.request().headers()['access-control-request-headers'] ?? '',
+    };
+    if (route.request().method() === 'OPTIONS') {
+      await route.fulfill({ status: 204, headers });
+      return;
+    }
+    await termsGate;
+    await route.fulfill({ json: terms, headers });
+  });
+  try {
+    await page.goto(`${origin}/transparency/legal/terms/`, { waitUntil: 'domcontentloaded' });
+    const loading = page.locator('#root [data-route-body-loading]');
+    await loading.waitFor({ state: 'attached' });
+    const introduction = page.locator('[data-site-first-paint] #section-1');
+    invariant(
+      await introduction.isVisible(),
+      'the legal document disappeared while its CMS was pending',
+    );
+    invariant(!(await loading.isVisible()), 'legal prose was replaced by the pending spinner');
+  } finally {
+    releaseTerms();
+  }
+  await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
+  await page.locator('#root #section-1').waitFor();
+  await page.unroute(termsApi);
+
   invariant(pageErrors.length === 0, `browser page errors: ${pageErrors.join('; ')}`);
 
   console.log(

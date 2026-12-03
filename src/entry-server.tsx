@@ -36,11 +36,9 @@
  *
  * Mount safety
  * ------------
- * The app mounts with `createRoot`, which EMPTIES the container before its
- * first render — so the prose above is a pre-hydration view, never markup React
- * has to reconcile. The meta tags are a different story: helmet re-emits them
- * client-side, and the static markup matches what it produces, so there is no
- * diff and no flash there either.
+ * The app mounts with `createRoot` into an empty container, next to the
+ * prerendered HTML. The reader keeps that HTML until the route can replace it
+ * in one paint. React never reconciles the visible static prose.
  */
 import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { renderToString, renderToStaticMarkup } from 'react-dom/server';
@@ -49,6 +47,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import SEO from './components/SEO';
 import { serializeStructuredData } from './lib/structuredData';
 import ArticleMarkdown from './components/newsroom/article/ArticleMarkdown';
+import ArticleHeroFrame from './components/newsroom/article/ArticleHeroFrame';
+import type { NewsroomPost } from './data/newsroom';
+import { DEFAULT_LOCALE, type Locale } from './lib/i18n/types';
 import { LocaleProvider } from './lib/i18n';
 import type { SeoData } from './lib/seo';
 
@@ -67,12 +68,32 @@ import type { SeoData } from './lib/seo';
  * out of the SSR trouble the rest of the page tree would bring (see the note at
  * the top of this file).
  *
- * The app mounts with `createRoot`, which empties the container before its first
- * render, so this markup is a pre-hydration view and never something React has
- * to reconcile.
+ * The app mounts with `createRoot` next to this markup. A direct visit keeps
+ * the prose visible while React loads and commits the route.
  */
 export function renderMarkdownBody(markdown: string): string {
   return renderToStaticMarkup(<ArticleMarkdown content={markdown} />);
+}
+
+export function renderNewsroomBody(
+  post: NewsroomPost,
+  markdown: string,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
+  return renderToStaticMarkup(
+    <MemoryRouter>
+      <main>
+        <article className="mt-10 flex flex-col gap-12 bg-background md:gap-16">
+          <ArticleHeroFrame post={post} locale={locale} />
+          <section className="w-full bg-background text-foreground">
+            <div className="container grid grid-cols-8 place-items-start gap-x-2.5 pb-24 pt-10 sm:grid-cols-12 sm:gap-x-5 sm:pt-16 md:gap-x-6 md:pb-32 2xl:pb-40">
+              <ArticleMarkdown content={markdown} />
+            </div>
+          </section>
+        </article>
+      </main>
+    </MemoryRouter>,
+  );
 }
 
 /** Serialize route-specific JSON-LD with the same escaping as the client. */

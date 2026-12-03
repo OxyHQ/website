@@ -125,10 +125,7 @@ try {
   await submit();
   await alert().getByText('Check these fields before you submit').waitFor();
   assert.equal(await alert().locator('li').count(), 9, 'Every required field is listed');
-  assert.ok(
-    await page.evaluate(() => document.activeElement?.hasAttribute('data-claim-summary')),
-    'Focus moves to the error summary',
-  );
+  await page.locator('[data-claim-summary]:focus').waitFor({ timeout: 5_000 });
   assert.equal(claims.length, 0, 'An invalid form must not reach the API');
 
   // ── The statements follow the kind ──

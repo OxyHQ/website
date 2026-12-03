@@ -244,12 +244,12 @@ try {
     await page.setViewportSize({ width, height: width < 1024 ? 844 : 1000 });
     for (const route of ['participate', 'pilot']) {
       await page.goto(`${origin}/faircoin/${route}/`);
-      await page.locator('main h1').waitFor();
+      await page.locator('#root main h1').waitFor();
       await page.evaluate(() => document.fonts.ready);
       const bounds = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth > innerWidth,
-        title: document.querySelector('main h1')?.getBoundingClientRect().top ?? 0,
-        header: document.querySelector('header')?.getBoundingClientRect().bottom ?? 0,
+        title: document.querySelector('#root main h1')?.getBoundingClientRect().top ?? 0,
+        header: document.querySelector('#root header')?.getBoundingClientRect().bottom ?? 0,
       }));
       assert(!bounds.overflow, `${route} must fit ${width}px`);
       assert(bounds.title >= bounds.header + 24, `${route} clears header at ${width}px`);
@@ -258,8 +258,16 @@ try {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
     await page.goto(`${origin}/faircoin/#participation`);
-    await page.locator('#participation').waitFor();
-    await page.locator('#participation').evaluate((element) =>
+    const chapter = page.locator('#root #participation');
+    await chapter.waitFor();
+    assert(
+      await chapter.evaluate((element) => {
+        const top = element.getBoundingClientRect().top;
+        return top >= -1 && top < innerHeight / 2;
+      }),
+      `Direct navigation keeps the live participation chapter in view at ${width}px`,
+    );
+    await chapter.evaluate((element) =>
       window.scrollTo({
         top: element.getBoundingClientRect().top + scrollY,
         behavior: 'instant',
@@ -273,12 +281,12 @@ try {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
       await page.goto(`${origin}/faircoin/pilot/`);
-      await page.locator('.pilot-story h1').waitFor();
-      await page.locator('.pilot-hero .pilot-action').focus();
+      await page.locator('#root .pilot-story h1').waitFor();
+      await page.locator('#root .pilot-hero .pilot-action').focus();
       await page.keyboard.press('Enter');
       await page.getByLabel('Project name', { exact: true }).waitFor();
       await page.goBack();
-      await page.locator('.pilot-story h1').waitFor();
+      await page.locator('#root .pilot-story h1').waitFor();
       for (const id of [
         'pilot-match',
         'pilot-agree',
@@ -286,7 +294,7 @@ try {
         'pilot-agree',
         'pilot-match',
       ]) {
-        const section = page.locator(`#${id}`);
+        const section = page.locator(`#root #${id}`);
         await section.evaluate((element) =>
           window.scrollTo({
             top: element.getBoundingClientRect().top + scrollY,
@@ -347,12 +355,14 @@ try {
   }
   await page.goto(`${origin}/es/faircoin/pilot/`);
   await page
+    .locator('#root')
     .getByRole('heading', { name: 'Cómo funciona el piloto de FairCoin', exact: true })
     .waitFor();
   await page.locator('main a[href="/es/faircoin/participate/"]').first().click();
-  await page.locator('main h1').waitFor();
+  await page.locator('#root main h1').waitFor();
   await page.goBack();
   await page
+    .locator('#root')
     .getByRole('heading', { name: 'Cómo funciona el piloto de FairCoin', exact: true })
     .waitFor();
   await page.goForward();
@@ -367,6 +377,7 @@ try {
   });
   await page.goto('https://fairco.in/es/pilot/');
   await page
+    .locator('#root')
     .getByRole('heading', { name: 'Cómo funciona el piloto de FairCoin', exact: true })
     .waitFor();
   assert.equal(
@@ -375,7 +386,7 @@ try {
   );
   await page.locator('main a[href="/es/participate/"]').first().click();
   await page.reload();
-  await page.locator('main h1').waitFor();
+  await page.locator('#root main h1').waitFor();
   assert.equal(
     await page.locator('link[rel="canonical"]').getAttribute('href'),
     'https://fairco.in/es/participate/',

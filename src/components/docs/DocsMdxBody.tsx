@@ -52,7 +52,13 @@ export function DocsMdxBody({ file }: { file: string }) {
   return (
     <div className="docs-prose-body min-w-0 [&>h1:first-child]:hidden">
       <MDXProvider components={mdxComponents}>
-        <Suspense fallback={<div className="text-sm text-muted-foreground">Loading…</div>}>
+        <Suspense
+          fallback={
+            <div data-route-body-loading className="text-sm text-muted-foreground">
+              Loading…
+            </div>
+          }
+        >
           {createElement(lazyComponent)}
           <ScrollToHash key={file} />
         </Suspense>

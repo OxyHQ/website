@@ -45,7 +45,7 @@ The complete, reasoned rules behind the short checklist in [`AGENTS.md`](../AGEN
 - **A locale mirror exists only where a translation does** — `src/lib/localizedRoute.ts`, one authority for `<SEO>`, sitemap and prerender. hreflang is reciprocal: it must carry the DEFAULT locale's self-reference, which `translationReady` never yields. And an unreachable `/api/locales` is not "no locales" — `_redirects` takes `localeReadinessKnown` apart, or one timeout 301s every live `/es/…` away.
 - **A route serves prose only where prose is what it HAS** — newsroom posts and synced docs. A marketing page is components; a heading repeating its `<title>` is boilerplate.
 - **A locale mirror keeps the shell and drops the prose**: the markdown behind it is the default locale's text, and a `/es/` URL serving English prose reads worse than none.
-- The app mounts with `createRoot`, which empties `#root` first, so prerendered prose is never markup React reconciles. **Do not switch to `hydrateRoot`** without making the markup match the page tree.
+- The app mounts with `createRoot` in an empty `#root`. An adjacent `[data-site-first-paint]` keeps the opening HTML visible until the requested route commits, so React never reconciles the static snapshot. **Do not switch to `hydrateRoot`** without making the markup match the page tree.
 - **Verify with JavaScript blocked, and mind the trailing slash** — `vite preview` answers the slashless form with the SPA fallback, so a slashless probe reads an empty shell.
 
 ## Feature board
