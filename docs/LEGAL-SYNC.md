@@ -24,7 +24,7 @@ Adding a translation locale means adding it to `LEGAL_TRANSLATION_LOCALES` in bo
 
 Change the JSON in a PR. The deploy that ships it writes the row: the server calls `syncLegalPages` (`server/services/legalPages.ts`) at every boot, after migrations. A task that boots later finds equal content and writes nothing.
 
-`.github/workflows/deploy-aws.yml` filters on paths that do not include `content/legal/`, so a PR that changes only JSON does not roll the API: dispatch that workflow after merging.
+`content/legal/**` is one of the paths of `.github/workflows/deploy-aws.yml`, so a PR that changes only JSON rolls the API when it merges.
 
 Check before merging, against a database that holds the current row:
 

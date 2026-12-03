@@ -139,7 +139,7 @@ jobs:
           # What the API image is built from and runs: its build inputs, the
           # pin and gate over them, the server and its install, and every
           # workflow that builds it. Not on a push either: the deploy builds it.
-          image_paths='^(Dockerfile$|Dockerfile\.dockerignore$|\.dockerignore$|server/|package\.json$|bun\.lock$|\.github/scripts/(reviewed-image|check-server-imports)|\.github/actions/expose-actions-runtime/|\.github/workflows/(checks|deploy-aws|refresh-build-cache)\.yml$)'
+          image_paths='^(Dockerfile$|Dockerfile\.dockerignore$|\.dockerignore$|server/|content/legal/|package\.json$|bun\.lock$|\.github/scripts/(reviewed-image|check-server-imports)|\.github/actions/expose-actions-runtime/|\.github/workflows/(checks|deploy-aws|refresh-build-cache)\.yml$)'
           server=false; review=false; image=false
           grep -qE "$server_paths" <<<"$files" && server=true
           [ "$EVENT" = pull_request ] && grep -qE "$review_paths" <<<"$files" && review=true
