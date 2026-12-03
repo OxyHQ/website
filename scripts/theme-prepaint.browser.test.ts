@@ -91,7 +91,7 @@ try {
     opening.setAttribute('data-site-first-paint', 'page');
     opening.innerHTML =
       '<header class="first-paint-header"></header><link rel="preload" as="image"><main></main>';
-    document.body.append(opening);
+    document.body.appendChild(opening);
     const main = opening.querySelector('main');
     const inset = main && Number.parseFloat(getComputedStyle(main).paddingBlockStart);
     opening.remove();
