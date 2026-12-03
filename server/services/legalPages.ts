@@ -1,11 +1,18 @@
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { db } from '../db/postgres.js';
 import { newObjectId } from '../db/schema/columns.js';
-import { pages } from '../db/schema/index.js';
+import { pages, translations } from '../db/schema/index.js';
+import {
+  hashLegalContent,
+  LEGAL_TRANSLATION_LOCALES,
+  type LegalContent,
+  type LegalSection as Section,
+} from './legalContent.js';
+
+export { hashLegalContent, LEGAL_TRANSLATION_LOCALES };
 
 /* ──────────────────────────────────────────────
  * Legal pages: `content/legal/*.cms.json` is the source, the `pages` row is the copy.
@@ -15,21 +22,25 @@ import { pages } from '../db/schema/index.js';
  * JSON therefore published a new clause to crawlers and the old one to people,
  * until someone replaced the row by hand with a token.
  *
+ * Translations (`content/legal/<locale>/*.cms.json`) are written by the same
+ * sync to the `translations` rows the API overlays for `?locale=`.
+ *
  * `syncLegalPages` closes that gap on the normal path: the server calls it
  * after migrations at every boot (`server/index.ts`), and
  * `bun run legal:sync [--dry-run]` calls the same code by hand. A legal edit is
  * a change to the JSON in a PR; the deploy that ships it writes the row.
  * ──────────────────────────────────────────── */
 
-/** One section as the CMS stores it. */
-type Section = Record<string, unknown> & { heading?: unknown };
-
-interface LegalDocument {
+interface LegalDocument extends LegalContent {
   slug: string;
-  title: string;
-  description: string;
-  sections: Section[];
   promptPhrases: string[];
+}
+
+interface LegalTranslation extends LegalContent {
+  slug: string;
+  locale: string;
+  /** `hashLegalContent` of the English file this was translated from. */
+  sourceHash: string;
 }
 
 /**
@@ -45,62 +56,141 @@ export interface LegalPageSpec {
   sectionCount: number;
   /** Anchor number (`section-<n>`, 1-based) to the exact heading it must show. */
   anchors: Record<number, string>;
+  /** Locales with a translated file beside the English one. */
+  translations?: readonly string[];
+  /**
+   * The headings of a published structure this file may replace, although it
+   * drops or renames sections. Only a row showing exactly these headings is
+   * restructured; any other stored structure stays under the append-only guard.
+   */
+  restructuredFrom?: readonly string[];
 }
 
+/**
+ * `restructuredFrom` below is the structure published before the documents moved
+ * from same-page second-language blocks to translated copies (3 December 2026).
+ */
 export const LEGAL_PAGES: readonly LegalPageSpec[] = [
   {
     file: 'terms.cms.json',
     slug: 'legal-terms',
-    sectionCount: 29,
+    sectionCount: 28,
     anchors: {
       12: '11. Paid services',
       26: 'Annex D: Oxy One',
       27: 'Annex C: Model withdrawal form',
       28: 'Annex E: Gemies credits',
-      29: 'Anexo E: Créditos de Gemies',
     },
+    translations: LEGAL_TRANSLATION_LOCALES,
+    restructuredFrom: [
+      'Introduction',
+      '1. What these Terms cover',
+      '2. Who can use Oxy',
+      '3. Your Oxy account',
+      '4. Your content',
+      '5. Rules of conduct',
+      '6. How we moderate',
+      '7. Reporting illegal or rule-breaking content (notice and action)',
+      '8. Statement of reasons',
+      '9. Complaints about our decisions',
+      '10. Out-of-court dispute settlement',
+      '11. Paid services',
+      '12. AI features',
+      '13. Developers and connected apps',
+      '14. Young people',
+      '15. Our software and our rights',
+      '16. Availability and changes to the Services',
+      '17. Ending your use',
+      '18. Disclaimers and liability',
+      '19. Governing law and disputes',
+      '20. Changes to these Terms',
+      '21. General',
+      '22. Contact',
+      'Annex A: Mention',
+      'Annex B: Peable',
+      'Annex D: Oxy One',
+      'Annex C: Model withdrawal form',
+      'Annex E: Gemies credits',
+      'Anexo E: Créditos de Gemies',
+    ],
   },
   {
     file: 'privacy.cms.json',
     slug: 'legal-privacy',
     sectionCount: 22,
     anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
   },
   {
     file: 'crowdsource-terms.cms.json',
     slug: 'legal-crowdsource-terms',
-    sectionCount: 3,
+    sectionCount: 2,
     anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
+    restructuredFrom: [
+      'CrowdSource Terms of Use — User & Juror Terms / Términos de uso de CrowdSource — Usuarios y jurados',
+      'PART A — ENGLISH',
+      'PARTE B — ESPAÑOL',
+    ],
   },
   {
     file: 'crowdsource-privacy.cms.json',
     slug: 'legal-crowdsource-privacy',
-    sectionCount: 3,
+    sectionCount: 2,
     anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
+    restructuredFrom: [
+      'CrowdSource Privacy Notice / Aviso de privacidad de CrowdSource',
+      'ENGLISH',
+      'ESPAÑOL',
+    ],
   },
   {
     file: 'crowdsource-api.cms.json',
     slug: 'legal-crowdsource-api',
-    sectionCount: 4,
+    sectionCount: 3,
     anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
+    restructuredFrom: [
+      'CrowdSource API Terms and Data Processing Agreement (Template) / Términos de API y Encargo de tratamiento (plantilla)',
+      'PART 1 — API TERMS',
+      'PART 2 — DATA PROCESSING AGREEMENT (GDPR art. 28)',
+      'PARTE 3 — RESUMEN EN ESPAÑOL',
+    ],
   },
   {
     file: 'crowdsource-integrators.cms.json',
     slug: 'legal-crowdsource-integrators',
     sectionCount: 12,
     anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
   },
   {
     file: 'crowdsource-catalog.cms.json',
     slug: 'legal-crowdsource-catalog',
     sectionCount: 7,
     anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
+    restructuredFrom: [
+      'Points Catalog — Legal Rules / Reglas legales del catálogo de puntos',
+      '1. Rules for all contexts / Reglas comunes',
+      '2. Anti-collusion / Anticoliusión',
+      '3. NEVER add or subtract points for / NUNCA suman ni restan puntos',
+      '4. Generic catalog (base values, before weight and decays) / Catálogo genérico (base, antes de peso y caídas)',
+      '5. Context rules / Reglas por contexto',
+      '6. Governance',
+    ],
   },
   {
     file: 'crowdsource-council.cms.json',
     slug: 'legal-crowdsource-council',
     sectionCount: 2,
     anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
+    restructuredFrom: [
+      'Convenio de colaboración con ayuntamientos — Plantilla / Council Collaboration Agreement (Template)',
+      'Cláusulas',
+    ],
   },
 ];
 
@@ -108,6 +198,8 @@ export type LegalSyncStatus = 'created' | 'updated' | 'unchanged' | 'refused';
 
 export interface LegalSyncResult {
   slug: string;
+  /** Set for a translation; absent for the English page row. */
+  locale?: string;
   status: LegalSyncStatus;
   /** Content hash of the stored row, null when there was none. */
   oldHash: string | null;
@@ -131,41 +223,6 @@ export interface SyncLegalPagesOptions {
 }
 
 const DEFAULT_DIRECTORY = new URL('../../content/legal/', import.meta.url);
-
-/** JSON with object keys sorted, so the hash ignores the key order `jsonb` does not keep. */
-function canonicalJson(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
-  if (value !== null && typeof value === 'object') {
-    const entries = Object.entries(value as Record<string, unknown>)
-      .filter(([, entry]) => entry !== undefined)
-      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-    return `{${entries.map(([key, entry]) => `${JSON.stringify(key)}:${canonicalJson(entry)}`).join(',')}}`;
-  }
-  return JSON.stringify(value);
-}
-
-/** The fields the file owns. `_id`, `slug` and the timestamps stay the row's. */
-function contentOf(
-  document: Pick<LegalDocument, 'title' | 'description' | 'sections' | 'promptPhrases'>,
-) {
-  return {
-    title: document.title,
-    description: document.description,
-    sections: document.sections,
-    promptPhrases: document.promptPhrases,
-  };
-}
-
-export function hashLegalContent(document: Parameters<typeof contentOf>[0]): {
-  hash: string;
-  bytes: number;
-} {
-  const canonical = canonicalJson(contentOf(document));
-  return {
-    hash: createHash('sha256').update(canonical).digest('hex'),
-    bytes: Buffer.byteLength(canonical),
-  };
-}
 
 function headingOf(section: Section | undefined): string | null {
   return typeof section?.heading === 'string' ? section.heading : null;
@@ -206,7 +263,8 @@ function readDocument(directory: URL, spec: LegalPageSpec): LegalDocument {
  * Why this document must not be written, or null. Checks the file against the
  * spec first (count and pinned anchors), then against the stored row: every
  * section already published must keep its place and heading, so a sync can add
- * a section at the end but never drops or reorders one.
+ * a section at the end but never drops or reorders one, unless the row shows
+ * exactly the structure the spec says this file replaces.
  */
 export function structureProblem(
   spec: LegalPageSpec,
@@ -222,7 +280,12 @@ export function structureProblem(
       return `#section-${anchor} would show ${JSON.stringify(actual)}, the spec pins ${JSON.stringify(heading)}`;
     }
   }
-  if (stored) {
+  const replaced = spec.restructuredFrom;
+  const restructures =
+    replaced !== undefined &&
+    stored?.length === replaced.length &&
+    stored.every((section, index) => headingOf(section) === replaced[index]);
+  if (stored && !restructures) {
     if (incoming.length < stored.length) {
       return `${spec.slug} would drop sections: stored ${stored.length}, incoming ${incoming.length}`;
     }
@@ -237,12 +300,104 @@ export function structureProblem(
   return null;
 }
 
+/** Why this translation must not be written, or null. */
+export function translationProblem(
+  english: LegalContent,
+  translation: Pick<LegalTranslation, 'sourceHash' | 'sections'>,
+): string | null {
+  if (translation.sections.length !== english.sections.length) {
+    return `has ${translation.sections.length} sections, English has ${english.sections.length}`;
+  }
+  const { hash } = hashLegalContent(english);
+  if (translation.sourceHash !== hash) {
+    return `was translated from ${translation.sourceHash.slice(0, 12)}, English is ${hash.slice(0, 12)}`;
+  }
+  return null;
+}
+
+type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+function reportLine(result: LegalSyncResult): string {
+  return (
+    `[legal-sync] ${result.slug}${result.locale ? ` (${result.locale})` : ''}: ${result.status}` +
+    `${result.dryRun ? ' (dry run)' : ''}` +
+    ` hash ${result.oldHash?.slice(0, 12) ?? 'none'} -> ${result.newHash.slice(0, 12)}` +
+    `, ${result.oldBytes ?? 0} -> ${result.newBytes} bytes` +
+    (result.reason ? `: ${result.reason}` : '')
+  );
+}
+
+/**
+ * Write one locale's translation to the `translations` row the API overlays on
+ * the page. `documentId` is undefined only in a dry run that would create the page.
+ */
+async function syncTranslation(
+  tx: Transaction,
+  spec: LegalPageSpec,
+  locale: string,
+  directory: URL,
+  english: LegalDocument,
+  documentId: string | undefined,
+  dryRun: boolean,
+): Promise<LegalSyncResult> {
+  const url = new URL(`${locale}/${spec.file.split('/').pop()}`, new URL(spec.file, directory));
+  const file = JSON.parse(readFileSync(url, 'utf8')) as LegalTranslation;
+  if (file.slug !== spec.slug || file.locale !== locale) {
+    throw new Error(
+      `${url.pathname} declares "${file.slug}" (${file.locale}), expected "${spec.slug}"`,
+    );
+  }
+  const fields = { title: file.title, description: file.description, sections: file.sections };
+  const next = hashLegalContent(fields);
+  const [row] = documentId
+    ? await tx
+        .select()
+        .from(translations)
+        .where(
+          and(
+            eq(translations.locale, locale),
+            eq(translations.collectionName, 'pages'),
+            eq(translations.documentId, documentId),
+          ),
+        )
+        .limit(1)
+    : [];
+  const previous = row ? hashLegalContent(row.fields as unknown as LegalContent) : null;
+  const result: LegalSyncResult = {
+    slug: spec.slug,
+    locale,
+    status: 'unchanged',
+    oldHash: previous?.hash ?? null,
+    newHash: next.hash,
+    oldBytes: previous?.bytes ?? null,
+    newBytes: next.bytes,
+    dryRun,
+  };
+  if (previous?.hash === next.hash) return result;
+  const problem = translationProblem(english, file);
+  if (problem) return { ...result, status: 'refused', reason: problem };
+  result.status = row ? 'updated' : 'created';
+  if (!dryRun && documentId) {
+    if (row) {
+      await tx
+        .update(translations)
+        .set({ fields, updatedAt: new Date() })
+        .where(eq(translations._id, row._id));
+    } else {
+      await tx
+        .insert(translations)
+        .values({ _id: newObjectId(), locale, collectionName: 'pages', documentId, fields });
+    }
+  }
+  return result;
+}
+
 async function syncOne(
   spec: LegalPageSpec,
   directory: URL,
   dryRun: boolean,
   log: (line: string) => void,
-): Promise<LegalSyncResult> {
+): Promise<LegalSyncResult[]> {
   const document = readDocument(directory, spec);
   const next = hashLegalContent(document);
 
@@ -265,44 +420,59 @@ async function syncOne(
       newBytes: next.bytes,
       dryRun,
     };
-    const report = () =>
-      log(
-        `[legal-sync] ${spec.slug}: ${result.status}${dryRun ? ' (dry run)' : ''}` +
-          ` hash ${result.oldHash?.slice(0, 12) ?? 'none'} -> ${next.hash.slice(0, 12)}` +
-          `, ${result.oldBytes ?? 0} -> ${next.bytes} bytes` +
-          (result.reason ? `: ${result.reason}` : ''),
-      );
+    let documentId = row?._id;
 
-    if (previous?.hash === next.hash) {
-      report();
-      return result;
-    }
-    const problem = structureProblem(spec, document.sections, row?.sections ?? null);
-    if (problem) {
-      result.status = 'refused';
-      result.reason = problem;
-      report();
-      return result;
-    }
-    result.status = row ? 'updated' : 'created';
-    if (!dryRun) {
-      const content = contentOf(document);
-      if (row) {
-        await tx
-          .update(pages)
-          .set({ ...content, updatedAt: new Date() })
-          .where(eq(pages._id, row._id));
-      } else {
-        await tx.insert(pages).values({ _id: newObjectId(), slug: spec.slug, ...content });
+    if (previous?.hash !== next.hash) {
+      const problem = structureProblem(spec, document.sections, row?.sections ?? null);
+      if (problem) {
+        // The row keeps the old English, so its translations are left with it.
+        result.status = 'refused';
+        result.reason = problem;
+        log(reportLine(result));
+        return [result];
+      }
+      result.status = row ? 'updated' : 'created';
+      if (!dryRun) {
+        const content = {
+          title: document.title,
+          description: document.description,
+          sections: document.sections,
+          promptPhrases: document.promptPhrases,
+        };
+        if (row) {
+          await tx
+            .update(pages)
+            .set({ ...content, updatedAt: new Date() })
+            .where(eq(pages._id, row._id));
+        } else {
+          documentId = newObjectId();
+          await tx.insert(pages).values({ _id: documentId, slug: spec.slug, ...content });
+        }
       }
     }
-    report();
-    return result;
+    log(reportLine(result));
+
+    const results = [result];
+    for (const locale of spec.translations ?? []) {
+      const translated = await syncTranslation(
+        tx,
+        spec,
+        locale,
+        directory,
+        document,
+        documentId,
+        dryRun,
+      );
+      log(reportLine(translated));
+      results.push(translated);
+    }
+    return results;
   });
 }
 
 /**
- * Write each legal document to its page row when the content differs.
+ * Write each legal document to its page row, and each translation to its
+ * translation row, when the content differs.
  *
  * Idempotent: equal content writes nothing, and `updatedAt` moves only on a real
  * change. A document that fails the structure guard is logged and left as it
@@ -319,10 +489,13 @@ export async function syncLegalPages(
   } = options;
   const results: LegalSyncResult[] = [];
   for (const spec of specs) {
-    const result = await syncOne(spec, directory, dryRun, log);
-    if (result.status === 'refused')
-      console.error(`[legal-sync] refused ${spec.slug}: ${result.reason}`);
-    results.push(result);
+    for (const result of await syncOne(spec, directory, dryRun, log)) {
+      if (result.status === 'refused') {
+        const locale = result.locale ? ` (${result.locale})` : '';
+        console.error(`[legal-sync] refused ${spec.slug}${locale}: ${result.reason}`);
+      }
+      results.push(result);
+    }
   }
   return results;
 }

@@ -1533,6 +1533,38 @@ const ko: Translations = {
     privacyWarning: '지갑 주소, 키, 복구 문구, 신분증 또는 금융 정보를 입력하지 마세요.',
     backHome: 'FairCoin으로 돌아가기',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: '법률',
+    loading: '문서를 불러오는 중…',
+    unavailableTitle: '문서를 사용할 수 없습니다',
+    unavailableBody: '이 문서를 불러오지 못했습니다. 다시 시도하거나 다음 주소로 문의하세요:',
+    retry: '다시 시도',
+    pendingTitle: '게시 준비 중',
+    pendingBody: '이 문서는 준비 중이며, 준비가 끝나면 여기에 게시됩니다.',
+    pendingContact: '법률, 개인정보 보호 또는 규정 준수 문의:',
+    ctaTitle: '모음을 살펴보세요.',
+    ctaLabel: '모든 법률 문서',
+    englishPrevails:
+      '이 문서는 편의를 위한 번역본입니다. 소비자의 강행 권리를 제한하지 않는 범위에서 영어본이 우선합니다.',
+    spanishOriginal: '이 서식의 원문은 스페인어입니다. 이 문서는 편의를 위한 번역본입니다.',
+    readEnglish: '영어본 읽기',
+    readSpanish: '스페인어 원문 읽기',
+    languages: '문서 언어',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: '목차',
+    expandSection: '섹션 펼치기',
+    collapseSection: '섹션 접기',
+    downloadPdf: 'PDF 다운로드',
+    listen: '기사 듣기',
+    pause: '일시 정지',
+    resume: '이어 듣기',
+    listenUnavailable: '이 브라우저에서는 기사 듣기를 사용할 수 없습니다',
+    share: '공유',
+    copied: '복사됨',
+  },
 };
 
 export default ko;

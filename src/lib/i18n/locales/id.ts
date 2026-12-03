@@ -1138,6 +1138,39 @@ const id: Translations = {
       'Jangan sertakan alamat dompet, kunci, frasa pemulihan, dokumen identitas, atau informasi keuangan.',
     backHome: 'Kembali ke FairCoin',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: 'Hukum',
+    loading: 'Memuat dokumen…',
+    unavailableTitle: 'Dokumen tidak tersedia',
+    unavailableBody: 'Kami tidak dapat memuat dokumen ini. Coba lagi, atau hubungi',
+    retry: 'Coba lagi',
+    pendingTitle: 'Menunggu publikasi',
+    pendingBody: 'Dokumen ini sedang disiapkan dan akan diterbitkan di sini setelah siap.',
+    pendingContact: 'Untuk pertanyaan hukum, privasi, atau kepatuhan, hubungi',
+    ctaTitle: 'Jelajahi koleksinya.',
+    ctaLabel: 'Semua dokumen hukum',
+    englishPrevails:
+      'Ini adalah terjemahan untuk memudahkan. Versi bahasa Inggris yang berlaku, tanpa membatasi hak wajib konsumen.',
+    spanishOriginal:
+      'Teks asli templat ini berbahasa Spanyol. Ini adalah terjemahan untuk memudahkan.',
+    readEnglish: 'Baca versi bahasa Inggris',
+    readSpanish: 'Baca teks asli bahasa Spanyol',
+    languages: 'Bahasa dokumen',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: 'Daftar isi',
+    expandSection: 'Buka bagian',
+    collapseSection: 'Tutup bagian',
+    downloadPdf: 'Unduh PDF',
+    listen: 'Dengarkan artikel',
+    pause: 'Jeda artikel',
+    resume: 'Lanjutkan artikel',
+    listenUnavailable: 'Mendengarkan artikel tidak tersedia di peramban ini',
+    share: 'Bagikan',
+    copied: 'Disalin',
+  },
 };
 
 export default id;

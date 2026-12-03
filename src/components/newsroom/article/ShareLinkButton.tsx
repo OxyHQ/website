@@ -18,7 +18,7 @@ export default function ShareLinkButton({ url }: { url: string }) {
       aria-live="polite"
       className="flex min-h-10 items-center justify-between gap-2 rounded-full px-2 py-2 text-body-sm text-foreground outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <span>{copied ? 'Copied' : 'Share'}</span>
+      <span>{t(`longform.${copied ? 'copied' : 'share'}`)}</span>
       {copied ? (
         <RiCheckLine width={16} height={16} fill="currentColor" aria-hidden />
       ) : (

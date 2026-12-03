@@ -1,13 +1,15 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { eq } from 'drizzle-orm';
+import { config } from '../config.js';
 import { db } from '../db/postgres.js';
-import { pages } from '../db/schema/index.js';
+import { locales, pages, translations } from '../db/schema/index.js';
 import { resetDatabase } from '../test/helpers.js';
 import { ensureApp } from '../test/app.js';
+import { invalidateLocaleCache } from '../middleware/locale.js';
 import {
   hashLegalContent,
   LEGAL_PAGES,
@@ -15,7 +17,9 @@ import {
   type LegalPageSpec,
   structureProblem,
   syncLegalPages,
+  translationProblem,
 } from './legalPages.js';
+import { LEGAL_TRANSLATION_LOCALES } from './legalContent.js';
 
 const SLUG = 'legal-demo';
 const spec: LegalPageSpec = {
@@ -211,6 +215,143 @@ describe('syncLegalPages', () => {
   });
 });
 
+describe('translated documents', () => {
+  const translated: LegalPageSpec = { ...spec, translations: ['es'] };
+  const english = () => document();
+  const publishTranslation = (overrides: Record<string, unknown> = {}) => {
+    mkdirSync(path.join(folder, 'es'), { recursive: true });
+    writeFileSync(
+      path.join(folder, 'es', spec.file),
+      JSON.stringify({
+        slug: SLUG,
+        locale: 'es',
+        sourceHash: hashLegalContent(english()).hash,
+        title: 'Términos',
+        description: 'Una demo.',
+        sections: [
+          section(0, 'Introducción'),
+          section(1, '1. Servicios de pago'),
+          section(2, 'Anexo'),
+        ],
+        ...overrides,
+      }),
+    );
+  };
+  const run = (options: { dryRun?: boolean } = {}) =>
+    syncLegalPages({ ...options, directory, specs: [translated], log: () => {} });
+  const rows = () => db.select().from(translations);
+
+  beforeEach(() => publishTranslation());
+
+  test('writes one translation row for the page, then nothing more', async () => {
+    expect((await run()).map(({ locale, status }) => [locale, status])).toEqual([
+      [undefined, 'created'],
+      ['es', 'created'],
+    ]);
+    const [row] = await rows();
+    expect(row).toMatchObject({
+      locale: 'es',
+      collectionName: 'pages',
+      documentId: (await stored())._id,
+    });
+    expect((await run()).map(({ status }) => status)).toEqual(['unchanged', 'unchanged']);
+    expect(await rows()).toEqual([row]);
+  });
+
+  test('the public API serves the translation for its locale and English otherwise', async () => {
+    await db.insert(locales).values([
+      { code: 'en', name: 'English', nativeName: 'English', isDefault: true },
+      { code: 'es', name: 'Spanish', nativeName: 'Español' },
+    ]);
+    invalidateLocaleCache();
+    await run();
+    const get = async (query: string) =>
+      (await (
+        await fetch(`http://127.0.0.1:${config.port}/api/pages/${SLUG}${query}`)
+      ).json()) as ReturnType<typeof document>;
+    const spanish = await get('?locale=es');
+    expect(spanish.title).toBe('Términos');
+    expect(spanish.sections.map((entry) => entry.heading)).toEqual([
+      'Introducción',
+      '1. Servicios de pago',
+      'Anexo',
+    ]);
+    expect((await get('')).title).toBe('Demo Terms');
+  });
+
+  test('a changed translation updates its row alone', async () => {
+    await run();
+    const page = await stored();
+    publishTranslation({ title: 'Términos y condiciones' });
+    expect((await run()).map(({ status }) => status)).toEqual(['unchanged', 'updated']);
+    expect(await stored()).toEqual(page);
+    expect((await rows())[0].fields.title).toBe('Términos y condiciones');
+  });
+
+  test('refuses a translation of another English text', async () => {
+    publishTranslation({ sourceHash: 'f'.repeat(64) });
+    const [, result] = await run();
+    expect(result).toMatchObject({ locale: 'es', status: 'refused' });
+    expect(result.reason).toContain('was translated from');
+    expect(await rows()).toEqual([]);
+  });
+
+  test('refuses a translation with another section count', () => {
+    expect(
+      translationProblem(english(), {
+        sourceHash: hashLegalContent(english()).hash,
+        sections: [section(0, 'Introducción')],
+      }),
+    ).toContain('1 sections');
+  });
+
+  test('dry run writes neither the page nor the translation', async () => {
+    expect((await run({ dryRun: true })).map(({ status }) => status)).toEqual([
+      'created',
+      'created',
+    ]);
+    expect(await stored()).toBeUndefined();
+    expect(await rows()).toEqual([]);
+  });
+
+  test('a refused page leaves its translations alone', async () => {
+    await run();
+    const before = await rows();
+    publish(document({ sections: [section(0, 'Introduction')] }));
+    publishTranslation({ title: 'Otro' });
+    expect((await run()).map(({ status }) => status)).toEqual(['refused']);
+    expect(await rows()).toEqual(before);
+  });
+});
+
+describe('a declared restructure', () => {
+  const published = ['Introduction', '1. Paid services', 'Annex', 'Anexo'];
+  const restructuring: LegalPageSpec = { ...spec, restructuredFrom: published };
+
+  test('replaces exactly the structure it names', async () => {
+    const before: LegalPageSpec = { ...spec, sectionCount: 4 };
+    publish(document({ sections: published.map((heading, index) => section(index, heading)) }));
+    await syncLegalPages({ directory, specs: [before], log: () => {} });
+
+    publish(document());
+    expect((await sync())[0].status).toBe('refused');
+    const [result] = await syncLegalPages({ directory, specs: [restructuring], log: () => {} });
+    expect(result.status).toBe('updated');
+    expect((await stored()).sections).toHaveLength(3);
+  });
+
+  test('keeps the guard on any other stored structure', () => {
+    const other = ['Introduction', '1. Paid services', 'Annex', 'Something else'];
+    expect(
+      structureProblem(
+        restructuring,
+        document().sections,
+        other.map((heading, index) => section(index, heading)),
+      ),
+    ).toContain('drop');
+  });
+});
+
 describe('structureProblem', () => {
   test('allows a section appended after the published ones', () => {
     const grown: LegalPageSpec = { ...spec, sectionCount: 4 };
@@ -238,6 +379,30 @@ describe('the legal documents in the repository', () => {
       expect(hashLegalContent(content).hash).toHaveLength(64);
     },
   );
+
+  const translations = LEGAL_PAGES.flatMap((shipped) =>
+    LEGAL_TRANSLATION_LOCALES.map((locale) => ({ locale, ...shipped })),
+  );
+
+  test.each(translations)('$locale/$file translates the current English', async (shipped) => {
+    expect(shipped.translations).toContain(shipped.locale);
+    const read = (name: string) =>
+      Bun.file(new URL(`../../content/legal/${name}`, import.meta.url)).json();
+    const english = (await read(shipped.file)) as ReturnType<typeof document>;
+    const translated = (await read(`${shipped.locale}/${shipped.file}`)) as ReturnType<
+      typeof document
+    > & { locale: string; sourceHash: string };
+    expect(translated.slug).toBe(shipped.slug);
+    expect(translated.locale).toBe(shipped.locale);
+    // A change to the English needs the translations updated, and their
+    // `sourceHash` set to the value this reports.
+    expect(translationProblem(english, translated)).toBeNull();
+    expect(translated.sections.map((entry, index) => entry.order === index)).not.toContain(false);
+    for (const entry of translated.sections) {
+      expect(entry.heading.trim()).not.toBe('');
+      expect(entry.content).not.toMatch(/<script|<img|onerror=/i);
+    }
+  });
 });
 
 describe('the CrowdSource legal documents', () => {

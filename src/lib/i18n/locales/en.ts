@@ -1817,6 +1817,39 @@ const en = {
       'Do not include wallet addresses, keys, recovery phrases, identity documents or financial information.',
     backHome: 'Back to FairCoin',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: 'Legal',
+    loading: 'Loading document…',
+    unavailableTitle: 'Document unavailable',
+    unavailableBody: 'We could not load this document. Please try again, or contact',
+    retry: 'Try again',
+    pendingTitle: 'Publication pending',
+    pendingBody: 'This document is being prepared and will be published here once it is ready.',
+    pendingContact: 'For legal, privacy or compliance questions, contact',
+    ctaTitle: 'Explore the collection.',
+    ctaLabel: 'All legal documents',
+    englishPrevails:
+      'This is a translation for convenience. The English version prevails, without limiting any mandatory consumer right.',
+    spanishOriginal:
+      'The original text of this template is in Spanish. This is a translation for convenience.',
+    readEnglish: 'Read the English version',
+    readSpanish: 'Read the Spanish original',
+    languages: 'Document languages',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: 'Table of contents',
+    expandSection: 'Expand section',
+    collapseSection: 'Collapse section',
+    downloadPdf: 'Download PDF',
+    listen: 'Listen to article',
+    pause: 'Pause article',
+    resume: 'Resume article',
+    listenUnavailable: 'Listen to article is unavailable in this browser',
+    share: 'Share',
+    copied: 'Copied',
+  },
 };
 
 export default en;

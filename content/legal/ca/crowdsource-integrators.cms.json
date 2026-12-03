@@ -1,0 +1,81 @@
+{
+  "slug": "legal-crowdsource-integrators",
+  "locale": "ca",
+  "sourceHash": "41840bf753315606405c4997f4852e720e1ac28d1c26c1dd9659f1ae60cb25a8",
+  "title": "Reputació de CrowdSource — regles legals per a integradors",
+  "description": "Les regles legals vinculants per a les aplicacions, els llocs web i els serveis que envien esdeveniments a CrowdSource o llegeixen la reputació d'Oxy.",
+  "sections": [
+    {
+      "type": "text",
+      "order": 0,
+      "content": "<p><strong>Versió 1.0</strong> — 3 de desembre de 2026 (Europe/Madrid). Aquesta pàgina resumeix les regles legals vinculants per a les aplicacions, els llocs web i altres serveis que envien esdeveniments a CrowdSource o llegeixen la reputació d'Oxy. Els textos complets són els Termes de CrowdSource, l'Avís de privadesa de CrowdSource, els Termes de l'API i el DPA, i les regles legals del Catàleg de punts, publicats per <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
+      "heading": "Reputació de CrowdSource — regles legals per a integradors"
+    },
+    {
+      "type": "text",
+      "order": 1,
+      "content": "<p>La reputació es calcula i s'emmagatzema només al backend de CrowdSource. La teva aplicació no suma, resta ni guarda punts d'Oxy. Envies un <strong>tipus d'acció genèric</strong> del Catàleg públic, juntament amb les proves, mitjançant l'SDK oficial (<code>@crowdsource.you/core</code> o el successor que Oxy publiqui). Les decisions tornen en un <strong>webhook signat</strong>, que has de verificar.</p>",
+      "heading": "1. On resideix la reputació"
+    },
+    {
+      "type": "text",
+      "order": 2,
+      "content": "<p>Has de signar els <strong>Termes de l'API i el DPA de l'article 28 del RGPD</strong>. Sense contracte signat no hi ha clau. <strong>Respons de la veracitat dels esdeveniments que envies</strong>. Si els esdeveniments són fabricats, Oxy revoca la clau i <strong>anul·la els punts viciats</strong>.</p>",
+      "heading": "2. Abans d'obtenir una clau"
+    },
+    {
+      "type": "text",
+      "order": 3,
+      "content": "<ul><li>Puntuar una persona en un servei de tercers requereix que aquesta persona <strong>iniciï sessió amb un compte d'Oxy</strong> i accepti la pantalla de consentiment estàndard (no l'alteris).</li><li><strong>Sense compte d'Oxy no hi ha reputació d'Oxy.</strong> Pots continuar moderant dins del teu propi servei (per exemple, amagar un comentari).</li><li>Només pots <strong>llegir</strong> la reputació d'un usuari amb el seu permís, per a la finalitat que has declarat. No hi ha cap consulta pública anònima. No revenguis la reputació ni creïs perfils a l'ombra.</li></ul>",
+      "heading": "3. Usuaris i consentiment"
+    },
+    {
+      "type": "text",
+      "order": 4,
+      "content": "<p>Només accions del Catàleg, amb les proves mínimes per a aquell tipus de cas. No enviïs noms, fotos, biografies, dades de categories especials, dades penals, policials o judicials, dades d'ubicació o biomètriques per puntuar, ni dades de menors de 14 anys sense una base jurídica.</p><p>Per als esdeveniments d'acords, envia només una <strong>prova signada per un tercer que l'operació es va produir</strong> (una confirmació de pagament o de lliurament). <strong>No enviïs l'import</strong> tret que Oxy el demani perquè un jurat o una reversió el necessiten estrictament.</p><p>Els esdeveniments autodeclarats puntuen 0.</p>",
+      "heading": "4. Què pots enviar"
+    },
+    {
+      "type": "text",
+      "order": 5,
+      "content": "<p><code>points = base × source weight × daily decay × per-source decay</code>, i després amb un <strong>topall de ±50</strong>.</p><ul><li>Les bases només són <strong>0,01, 1, 10 o 50</strong>, amb el signe que correspon al tipus d'acció. No pots fixar un valor personalitzat.</li><li>El pes de la font és de <strong>×0,5 a ×1,5</strong>, segons una <strong>fórmula fixa, pública i versionada</strong>. No és IA. <strong>Mai no s'augmenta perquè paguis a Oxy o perquè siguis una aplicació d'Oxy</strong>. Les fonts noves comencen a ×0,5. Si es detecta una fabricació, el pes pot baixar immediatament.</li><li>L'atenuació diària només s'aplica als positius repetibles; no redueix les penalitzacions. L'atenuació per font s'aplica en una finestra de 30 dies. Els inquilins (tenants) d'un mateix operador compten com una sola font.</li><li>Els canvis del Catàleg o de la fórmula s'anuncien amb una antelació mínima de <strong>30 dies</strong> i <strong>no són retroactius</strong>, excepte l'anul·lació d'esdeveniments fraudulents.</li></ul>",
+      "heading": "5. Com es calculen els punts"
+    },
+    {
+      "type": "text",
+      "order": 6,
+      "content": "<p><strong>Cada deducció necessita un jurat aleatori de 5 persones, que decideix per 3 de 5.</strong> Els usuaris poden apel·lar en el termini de 30 dies davant d'un nou jurat. Si una apel·lació prospera, has de revertir la teva acció posterior en el termini de 7 dies des del webhook. Quan s'apliqui el Reglament de Serveis Digitals, has d'emetre una <strong>exposició de motius</strong> (art. 17). El contingut dels casos se suprimeix al cap de 30 dies; el llibre de registre no conserva contingut dels casos.</p><p>Una denúncia per si sola no resta punts. Una denúncia rebutjada només resta punts al denunciant en cas de <strong>mala fe manifesta</strong> (art. 23 del DSA), no per un error de bona fe ni per la mera repetició. Les persones menors de 14 anys <strong>no reben cap deducció</strong>.</p>",
+      "heading": "6. Jurats, apel·lacions i avisos"
+    },
+    {
+      "type": "text",
+      "order": 7,
+      "content": "<ul><li>Cada <strong>parella de persones</strong> compta com a màxim <strong>una vegada per període publicat del Catàleg</strong> (per defecte: 12 mesos mòbils) per als acords i per a les atestacions presencials entre contraparts.</li><li>Els acords requereixen una prova signada per un tercer que s'han produït (pagament o lliurament).</li><li><strong>Els cercles recíprocs puntuen 0.</strong></li><li>Organitzar un esdeveniment només puntua si hi assisteixen <strong>persones verificades independents de l'organitzador</strong>.</li></ul>",
+      "heading": "7. Anticol·lusió (has de fer complir la part relativa a les proves)"
+    },
+    {
+      "type": "text",
+      "order": 8,
+      "content": "<p><strong>No has</strong> d'utilitzar la reputació d'Oxy per prendre o fonamentar decisions sobre <strong>crèdit, ocupació, assegurances, accés a l'habitatge, immigració o actuació policial</strong>. És una condició essencial. Els serveis propis d'Oxy només poden tenir en compte la reputació amb revisió humana o d'un jurat i un dret d'impugnació (art. 22 del RGPD).</p><p>No demanis un augment del pes, un valor privat del Catàleg ni la puntuació de res del que figura com a \"mai no puntuat\" a les regles legals del Catàleg (motius protegits, opinions, salut, pagaments, Plus, deutes controvertits, deutes o sancions municipals, ús de serveis públics, exercici de drets o el fet de ser denunciat).</p>",
+      "heading": "8. Ús prohibit"
+    },
+    {
+      "type": "text",
+      "order": 9,
+      "content": "<p>Els ajuntaments necessiten un conveni o un contracte públic i el compliment de l'ENS (RD 311/2022) abans de tractar dades reals. Les conclusions dels jurats no són actes administratius. Les ajudes públiques continuen sent competència de l'ajuntament. Els deutes i les sancions municipals i l'ús de serveis públics no es puntuen.</p>",
+      "heading": "9. Ajuntaments"
+    },
+    {
+      "type": "text",
+      "order": 10,
+      "content": "<p>Si mostres una insígnia d'estil Mention, el daurat significa una <strong>subscripció de pagament a Mention Plus</strong>, i s'ha d'indicar com a tal. No és una verificació d'identitat. El pagament no ha de modificar els punts.</p>",
+      "heading": "10. Mencions de la marca daurada"
+    },
+    {
+      "type": "text",
+      "order": 11,
+      "content": "<p><a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>. Els canvis d'aquestes regles per a integradors segueixen el preavís de 30 dies dels Termes de l'API i del Catàleg.</p>",
+      "heading": "11. Contacte"
+    }
+  ]
+}

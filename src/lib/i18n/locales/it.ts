@@ -1573,6 +1573,39 @@ const it: Translations = {
       'Non inserire indirizzi di portafoglio, chiavi, frasi di recupero, documenti d’identità o informazioni finanziarie.',
     backHome: 'Torna a FairCoin',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: 'Note legali',
+    loading: 'Caricamento del documento…',
+    unavailableTitle: 'Documento non disponibile',
+    unavailableBody: 'Non è stato possibile caricare questo documento. Riprova o scrivi a',
+    retry: 'Riprova',
+    pendingTitle: 'In attesa di pubblicazione',
+    pendingBody: 'Questo documento è in preparazione e sarà pubblicato qui quando sarà pronto.',
+    pendingContact: 'Per domande legali, sulla privacy o sulla conformità, scrivi a',
+    ctaTitle: 'Esplora la raccolta.',
+    ctaLabel: 'Tutti i documenti legali',
+    englishPrevails:
+      'Questa è una traduzione di cortesia. Prevale la versione inglese, senza limitare i diritti inderogabili dei consumatori.',
+    spanishOriginal:
+      'Il testo originale di questo modello è in spagnolo. Questa è una traduzione di cortesia.',
+    readEnglish: 'Leggi la versione inglese',
+    readSpanish: 'Leggi l’originale in spagnolo',
+    languages: 'Lingue del documento',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: 'Indice',
+    expandSection: 'Espandi sezione',
+    collapseSection: 'Comprimi sezione',
+    downloadPdf: 'Scarica PDF',
+    listen: 'Ascolta l’articolo',
+    pause: 'Metti in pausa l’articolo',
+    resume: 'Riprendi l’articolo',
+    listenUnavailable: 'L’ascolto dell’articolo non è disponibile in questo browser',
+    share: 'Condividi',
+    copied: 'Copiato',
+  },
 };
 
 export default it;

@@ -1,7 +1,10 @@
 import { chromium } from 'playwright';
 import { strict as assert } from 'node:assert';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import privacyPolicy from '../content/legal/privacy.cms.json';
+import terms from '../content/legal/terms.cms.json';
+import termsCatalan from '../content/legal/ca/terms.cms.json';
+import termsSpanish from '../content/legal/es/terms.cms.json';
 
 const reserved = Bun.serve({ port: 0, fetch: () => new Response('reserved') });
 const port = reserved.port;
@@ -123,6 +126,11 @@ await context.route('**/*', async (route) => {
       },
     });
   }
+  if (url.pathname === '/api/pages/legal-terms') {
+    const locale = url.searchParams.get('locale');
+    const document = locale === 'es' ? termsSpanish : locale === 'ca' ? termsCatalan : terms;
+    return route.fulfill({ json: document });
+  }
   if (url.pathname.startsWith('/api/'))
     return route.fulfill({ status: 503, json: { error: 'Test: API unavailable' } });
   return route.continue();
@@ -206,7 +214,7 @@ try {
   try {
     const staticPage = await noScript.newPage();
     for (const [path, title, sections, hash, heading, updated] of [
-      ['terms', 'Terms & Conditions', 29, 'section-25', 'Annex B: Peable', '3 December 2026'],
+      ['terms', 'Terms & Conditions', 28, 'section-25', 'Annex B: Peable', '3 December 2026'],
       ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '2 December 2026'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
@@ -230,11 +238,10 @@ try {
           await staticPage.locator('#section-28').textContent(),
           'Annex E: Gemies credits',
         );
-        assert.equal(
-          await staticPage.locator('#section-29').textContent(),
-          'Anexo E: Créditos de Gemies',
-        );
-        assert.equal(await staticPage.locator('a[href="#section-29"]').count(), 1);
+        // The Spanish annex lives on the Spanish page, not under the English one.
+        assert.equal(await staticPage.locator('#section-29').count(), 0);
+        assert.equal(await staticPage.getByText('Créditos de Gemies').count(), 0);
+        assert.equal(await staticPage.getByText(/traducción de conveniencia/).count(), 0);
         assert.equal(
           await staticPage
             .getByText(
@@ -298,9 +305,61 @@ try {
         );
       }
     }
+    // Locale documents exist when the build could read which locales are ready.
+    if (existsSync(new URL('../dist/es/transparency/legal/terms/index.html', import.meta.url))) {
+      const response = await staticPage.goto(`${origin}/es/transparency/legal/terms/#section-28`);
+      assert.equal(response?.status(), 200);
+      assert.equal(await staticPage.locator('html').getAttribute('lang'), 'es');
+      assert.equal(await staticPage.locator('main h1').textContent(), 'Términos y condiciones');
+      assert.equal(await staticPage.locator('main h2[id^="section-"]').count(), 28);
+      assert.equal(
+        await staticPage.locator('#section-28').textContent(),
+        'Anexo E: Créditos de Gemies',
+      );
+      assert.equal(await staticPage.locator('[data-legal-translation-notice]').count(), 1);
+      assert.equal(
+        await staticPage.locator('link[rel="canonical"]').getAttribute('href'),
+        'https://oxy.so/es/transparency/legal/terms/',
+      );
+      assert.equal(await staticPage.locator('link[hreflang="ca"]').count(), 1);
+      console.log('PASS legal locales: prerendered Spanish Terms without JavaScript');
+    } else {
+      console.log('SKIP legal locales: this build mirrored no locale');
+    }
   } finally {
     await noScript.close();
   }
+
+  // A link to the retired Spanish anchor opens the Spanish annex.
+  await page.goto(`${origin}/transparency/legal/terms/#section-29`);
+  await page.waitForURL('**/es/transparency/legal/terms/#section-28');
+  await page.getByRole('heading', { level: 1, name: 'Términos y condiciones' }).waitFor();
+  await page.getByRole('heading', { name: 'Anexo E: Créditos de Gemies' }).waitFor();
+  await page.locator('[data-legal-translation-notice]').waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'es');
+  await page.getByRole('navigation', { name: 'Índice' }).waitFor();
+  assert.equal(
+    (await page.locator('[data-article-body] a[href="/es/transparency/legal/privacy/"]').count()) >
+      0,
+    true,
+  );
+  await page.getByRole('link', { name: 'Leer la versión en inglés' }).click();
+  await page.waitForURL((url) => url.pathname === '/transparency/legal/terms/');
+  await page.getByRole('heading', { level: 1, name: 'Terms & Conditions' }).waitFor();
+  await page.getByRole('heading', { name: 'Annex E: Gemies credits' }).waitFor();
+  assert.equal(await page.locator('[data-legal-translation-notice]').count(), 0);
+  assert.equal(await page.getByRole('heading', { name: 'Anexo E: Créditos de Gemies' }).count(), 0);
+  console.log('PASS legal locales: retired anchor, Spanish reader and the way back to English');
+
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const picker = page.getByRole('dialog', { name: 'Settings', exact: true });
+  await picker.getByRole('button', { name: 'Language', exact: true }).click();
+  await picker.getByRole('button', { name: 'Català', exact: true }).click();
+  // The picker keeps the reader's place, so the fragment travels with them.
+  await page.waitForURL((url) => url.pathname === '/ca/transparency/legal/terms/');
+  await page.getByRole('heading', { level: 1, name: 'Termes i condicions' }).waitFor();
+  await page.evaluate(() => localStorage.removeItem('oxy:locale'));
+  console.log('PASS legal locales: the language picker switches the document');
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [path, title] of [
     ['/transparency/', 'Transparency Center'],

@@ -35,13 +35,12 @@ export const LEGAL_DOCUMENTS = [
   {
     slug: 'crowdsource-terms',
     title: 'CrowdSource Terms of Use — User & Juror Terms',
-    description: 'The terms for people who use CrowdSource and for jurors, in English and Spanish.',
+    description: 'The terms for people who use CrowdSource and for jurors.',
   },
   {
     slug: 'crowdsource-privacy',
     title: 'CrowdSource Privacy Notice',
-    description:
-      'How Oxy handles personal data in CrowdSource reputation, juries and appeals, in English and Spanish.',
+    description: 'How Oxy handles personal data in CrowdSource reputation, juries and appeals.',
   },
   {
     slug: 'crowdsource-api',
@@ -59,7 +58,7 @@ export const LEGAL_DOCUMENTS = [
     slug: 'crowdsource-catalog',
     title: 'Points Catalog — Legal Rules',
     description:
-      'The public legal rules and generic catalog that bind every version of the CrowdSource Points Catalog, in English and Spanish.',
+      'The public legal rules and generic catalog that bind every version of the CrowdSource Points Catalog.',
   },
   {
     slug: 'crowdsource-council',
@@ -68,6 +67,64 @@ export const LEGAL_DOCUMENTS = [
       'Template collaboration agreement between a council and Oxy for using CrowdSource. A template, not a signed agreement.',
   },
 ] as const;
+
+/**
+ * The documents with a source in `content/legal/`. English is the source and
+ * each has a translated copy in `content/legal/<locale>/`, so these are the only
+ * Transparency pages with locale mirrors (`./localizedRoute`). The rest of
+ * `LEGAL_DOCUMENTS` lives only in the CMS, in English.
+ */
+export const TRANSLATED_LEGAL_SLUGS: readonly string[] = [
+  'terms',
+  'privacy',
+  'crowdsource-terms',
+  'crowdsource-privacy',
+  'crowdsource-api',
+  'crowdsource-integrators',
+  'crowdsource-catalog',
+  'crowdsource-council',
+];
+
+/** Mirrors `LEGAL_TRANSLATION_LOCALES` in `server/services/legalContent.ts`. */
+export const LEGAL_TRANSLATION_LOCALES: readonly string[] = ['es', 'ca'];
+
+/** True when `slug` has a translated copy in `locale`. */
+export function hasLegalTranslation(slug: string, locale: string): boolean {
+  return TRANSLATED_LEGAL_SLUGS.includes(slug) && LEGAL_TRANSLATION_LOCALES.includes(locale);
+}
+
+/**
+ * What a reader in `locale` must be told about the text in front of them, or
+ * null when it is the original. English prevails (Terms, section 1.5), except
+ * for the council template, which is drafted in Spanish under Spanish law.
+ */
+export function legalTranslationNotice(
+  slug: string,
+  locale: string,
+): 'englishPrevails' | 'spanishOriginal' | null {
+  if (!TRANSLATED_LEGAL_SLUGS.includes(slug)) return null;
+  if (slug === 'crowdsource-council') return locale === 'es' ? null : 'spanishOriginal';
+  return hasLegalTranslation(slug, locale) ? 'englishPrevails' : null;
+}
+
+/** Keeps a link between legal documents in the language the reader is reading. */
+export function localizeLegalHref(href: string, locale: string): string {
+  const slug = /^\/transparency\/legal\/([^/?#]+)/.exec(href)?.[1];
+  return slug && hasLegalTranslation(slug, locale) ? `/${locale}${href}` : href;
+}
+
+/**
+ * Anchors that left their page but are still linked from outside. The Spanish
+ * Annex E was section 29 of the English Terms until it became section 28 of the
+ * Spanish ones. Returns where `anchor` (and its sub-headings) lives now.
+ */
+export function retiredLegalAnchor(
+  slug: string,
+  anchor: string,
+): { locale: string; anchor: string } | null {
+  if (slug !== 'terms' || !/^section-29(?:$|-)/.test(anchor)) return null;
+  return { locale: 'es', anchor: anchor.replace('section-29', 'section-28') };
+}
 
 /**
  * The public "Report content / rights claim" form (ADR 0043 D10 in Oxy core).
@@ -158,6 +215,18 @@ export const TRANSPARENCY_DOCUMENTS = [
     description: 'Our approach to openness: code, decisions, incidents and money.',
   },
 ] as const;
+
+/** Every document route of the Transparency Center; statements are listed apart. */
+export const TRANSPARENCY_ROUTES: readonly string[] = [
+  '/transparency',
+  ...TRANSPARENCY_DOCUMENTS.map(({ path }) => path),
+  '/transparency/legal',
+  ...LEGAL_DOCUMENTS.map(({ slug }) => `/transparency/legal/${slug}`),
+  REPORT_CONTENT_PAGE.path,
+  COUNTER_NOTICE_PAGE.path,
+  ACCOUNT_DELETION_PAGE.path,
+  CHILD_SAFETY_PAGE.path,
+];
 
 /** Retired legal paths that need the normal 404 even under locale redirects. */
 export const RETIRED_PRODUCT_LEGAL_PATHS = [

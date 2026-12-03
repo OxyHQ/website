@@ -1552,6 +1552,39 @@ const ja: Translations = {
       'ウォレットのアドレス、鍵、復元フレーズ、本人確認書類、金融情報を入力しないでください。',
     backHome: 'FairCoinに戻る',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: '法務情報',
+    loading: '文書を読み込んでいます…',
+    unavailableTitle: '文書を表示できません',
+    unavailableBody:
+      'この文書を読み込めませんでした。もう一度お試しいただくか、次の宛先にご連絡ください：',
+    retry: '再試行',
+    pendingTitle: '公開準備中',
+    pendingBody: 'この文書は準備中です。準備ができ次第、ここで公開します。',
+    pendingContact: '法務、プライバシー、コンプライアンスに関するお問い合わせ先：',
+    ctaTitle: 'コレクションを見る。',
+    ctaLabel: 'すべての法務文書',
+    englishPrevails:
+      'これは参考のための翻訳です。消費者の強行法規上の権利を制限することなく、英語版が優先します。',
+    spanishOriginal: 'このひな形の原文はスペイン語です。これは参考のための翻訳です。',
+    readEnglish: '英語版を読む',
+    readSpanish: 'スペイン語の原文を読む',
+    languages: '文書の言語',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: '目次',
+    expandSection: 'セクションを開く',
+    collapseSection: 'セクションを閉じる',
+    downloadPdf: 'PDFをダウンロード',
+    listen: '記事を聞く',
+    pause: '読み上げを一時停止',
+    resume: '読み上げを再開',
+    listenUnavailable: 'このブラウザーでは記事の読み上げを利用できません',
+    share: '共有',
+    copied: 'コピーしました',
+  },
 };
 
 export default ja;

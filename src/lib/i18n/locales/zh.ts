@@ -1478,6 +1478,37 @@ const zh: Translations = {
     privacyWarning: '请勿填写钱包地址、密钥、恢复短语、身份证件或财务信息。',
     backHome: '返回 FairCoin',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: '法律信息',
+    loading: '正在加载文档…',
+    unavailableTitle: '文档无法使用',
+    unavailableBody: '无法加载此文档。请重试，或联系',
+    retry: '重试',
+    pendingTitle: '即将发布',
+    pendingBody: '本文档正在准备中，完成后将在此发布。',
+    pendingContact: '如有法律、隐私或合规问题，请联系',
+    ctaTitle: '浏览合集。',
+    ctaLabel: '全部法律文件',
+    englishPrevails: '本译文仅供参考。以英文版本为准，但不限制消费者依法享有的任何强制性权利。',
+    spanishOriginal: '本模板的原文为西班牙语。本译文仅供参考。',
+    readEnglish: '阅读英文版本',
+    readSpanish: '阅读西班牙语原文',
+    languages: '文档语言',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: '目录',
+    expandSection: '展开章节',
+    collapseSection: '收起章节',
+    downloadPdf: '下载 PDF',
+    listen: '收听文章',
+    pause: '暂停播放',
+    resume: '继续播放',
+    listenUnavailable: '此浏览器不支持收听文章',
+    share: '分享',
+    copied: '已复制',
+  },
 };
 
 export default zh;

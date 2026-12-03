@@ -45,14 +45,6 @@ import { readFile, writeFile, mkdir, stat, readdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { build as viteBuild } from 'vite';
-import crowdSourceApi from '../content/legal/crowdsource-api.cms.json';
-import crowdSourceCatalog from '../content/legal/crowdsource-catalog.cms.json';
-import crowdSourceCouncil from '../content/legal/crowdsource-council.cms.json';
-import crowdSourceIntegrators from '../content/legal/crowdsource-integrators.cms.json';
-import crowdSourcePrivacy from '../content/legal/crowdsource-privacy.cms.json';
-import crowdSourceTerms from '../content/legal/crowdsource-terms.cms.json';
-import privacyPolicy from '../content/legal/privacy.cms.json';
-import termsAndConditions from '../content/legal/terms.cms.json';
 import { fetchPrerender } from './prerender-fetch';
 import {
   NEWSROOM_FIRST_PAINT_LOGO,
@@ -85,10 +77,14 @@ import {
   ACCOUNT_DELETION_PAGE,
   CHILD_SAFETY_PAGE,
   COUNTER_NOTICE_PAGE,
+  hasLegalTranslation,
   LEGAL_DOCUMENTS,
   REPORT_CONTENT_PAGE,
+  TRANSLATED_LEGAL_SLUGS,
   TRANSPARENCY_DOCUMENTS,
 } from '../src/lib/transparency';
+import { readLegalPublication, renderLegalPublication } from './legal-prerender';
+import { escapeHtml } from './escape-html';
 import type { SeoData } from '../src/lib/seo';
 import type { SEOLocaleSeed } from '../src/entry-server';
 import {
@@ -1365,18 +1361,27 @@ async function expandRoutesForLocales(
   // superseded docs version already canonicalizes to the current one — a
   // `/es/…/0.6.8/…` document is then a duplicate of a duplicate.
   const mirrorable = base.filter(
-    (job) =>
-      hasLocalizedVariants(job.url) && job.seo.canonicalPath === job.url && !job.seo.canonicalUrl,
+    (job) => job.seo.canonicalPath === job.url && !job.seo.canonicalUrl,
   );
   for (const locale of locales) {
     const { default: dictionary } = await import(`../src/lib/i18n/locales/${locale}.ts`);
     for (const job of mirrorable) {
+      if (!hasLocalizedVariants(job.url, locale)) continue;
+      const legalSlug = legalSlugOf(job.url);
+      const legal =
+        legalSlug && hasLegalTranslation(legalSlug, locale)
+          ? await readLegalPublication(legalSlug, locale)
+          : null;
       expanded.push({
         // No `body`: the markdown behind it is the default locale's text, and a
         // `/es/` URL serving English prose reads worse to a crawler than one
         // serving none.
         url: job.url === '/' ? `/${locale}` : `/${locale}${job.url}`,
-        seo: { ...job.seo, ...localizedSeoCopy(job.seo.canonicalPath, dictionary) },
+        seo: {
+          ...job.seo,
+          ...localizedSeoCopy(job.seo.canonicalPath, dictionary),
+          ...(legal && { title: legal.title, description: legal.description }),
+        },
         locale,
         prerenderKind: job.prerenderKind,
       });
@@ -1512,18 +1517,6 @@ function applyHtmlLang(shell: string, locale: Locale): string {
   );
 }
 
-const HTML_ESCAPES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-};
-
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => HTML_ESCAPES[char] ?? char);
-}
-
 /**
  * How much prose one document may carry.
  *
@@ -1586,37 +1579,10 @@ function firstPaintHeader(
     </header>`;
 }
 
-const legalPublications = new Map([
-  ['/transparency/legal/terms', termsAndConditions],
-  ['/transparency/legal/privacy', privacyPolicy],
-  ['/transparency/legal/crowdsource-terms', crowdSourceTerms],
-  ['/transparency/legal/crowdsource-privacy', crowdSourcePrivacy],
-  ['/transparency/legal/crowdsource-api', crowdSourceApi],
-  ['/transparency/legal/crowdsource-integrators', crowdSourceIntegrators],
-  ['/transparency/legal/crowdsource-catalog', crowdSourceCatalog],
-  ['/transparency/legal/crowdsource-council', crowdSourceCouncil],
-]);
-
-function renderLegalPublication(publication: typeof termsAndConditions): string {
-  const sections = [...publication.sections].sort((a, b) => a.order - b.order);
-  const body = sections
-    .map((section, index) => {
-      const id = `section-${index + 1}`;
-      let headingIndex = 0;
-      // The approved publication supplies the HTML for this static snapshot.
-      const content = section.content
-        .replace(
-          /<(h[234])>/gi,
-          (_, tag: string) => `<${tag} id="${id}-heading-${++headingIndex}">`,
-        )
-        .replace(
-          /(<a href=")([^"]+)(")/gi,
-          (_, start: string, href: string, end: string) => `${start}${canonicalHref(href)}${end}`,
-        );
-      return `<section class="mt-10"><h2 id="${id}" class="scroll-m-6 text-subheading-3">${escapeHtml(section.heading)}</h2>${content}</section>`;
-    })
-    .join('');
-  return `<main><article class="mx-auto w-full max-w-[46rem] px-4 py-16 text-blog-body [&_p]:mt-4 [&_a]:text-primary [&_a]:underline [&_h3]:mt-8 [&_h3]:text-body-1 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:ps-5 [&_table]:block [&_table]:overflow-x-auto [&_td]:border [&_td]:border-border [&_td]:p-3 [&_th]:border [&_th]:border-border [&_th]:p-3"><h1 class="text-heading-responsive-lg text-text">${escapeHtml(publication.title)}</h1>${body}</article></main>`;
+/** The slug of a legal document with a source in `content/legal/`, from its bare path. */
+function legalSlugOf(barePath: string): string | undefined {
+  const slug = /^\/transparency\/legal\/([^/]+)\/?$/.exec(barePath)?.[1];
+  return slug && TRANSLATED_LEGAL_SLUGS.includes(slug) ? slug : undefined;
 }
 
 const HOME_IMAGE_PRELOAD = `<link rel="preload" as="image" href="/images/landing/hero-bg-800.avif" imagesrcset="${HOME_HERO_POSTER_SRCSET}" imagesizes="${HOME_HERO_POSTER_SIZES}" fetchpriority="high">`;
@@ -1791,6 +1757,7 @@ async function writeRoute(
   shell: string,
   job: RenderJob,
   localeSeed: SEOLocaleSeed[],
+  mirroredLocales: readonly Locale[],
 ): Promise<boolean> {
   try {
     // CMS SEO is keyed on the bare canonical path — a locale mirror shares the
@@ -1805,7 +1772,7 @@ async function writeRoute(
     // without leaving a page theme on <body> after client-side navigation.
     const marketingCanvas = marketingCanvasClass(job.seo.canonicalPath);
     const participation = faircoinParticipationRoute(job.url);
-    const legalPublication = legalPublications.get(job.url);
+    const legalSlug = legalSlugOf(job.seo.canonicalPath);
     const copy: Translations =
       job.locale && job.locale !== DEFAULT_LOCALE
         ? (await import(`../src/lib/i18n/locales/${job.locale}.ts`)).default
@@ -1820,8 +1787,17 @@ async function writeRoute(
       : undefined;
     let firstPaint = '';
     let firstPaintHead = '';
-    if (legalPublication) {
-      firstPaint = firstPaintHeader(copy.navbar) + renderLegalPublication(legalPublication);
+    if (legalSlug) {
+      const locale = job.locale ?? DEFAULT_LOCALE;
+      firstPaint =
+        firstPaintHeader(copy.navbar) +
+        renderLegalPublication({
+          publication: await readLegalPublication(legalSlug, locale),
+          slug: legalSlug,
+          locale,
+          mirroredLocales,
+          copy: copy.legalDocument,
+        });
     } else if (job.body) {
       firstPaint =
         firstPaintHeader(copy.navbar, newsroomTheme ? NEWSROOM_FIRST_PAINT_LOGO : undefined) +
@@ -2132,7 +2108,7 @@ async function main(): Promise<void> {
       const idx = cursor++;
       const job = jobs[idx];
       if (!job) continue;
-      const ok = await writeRoute(ssr, shell, job, localeInfo.seed);
+      const ok = await writeRoute(ssr, shell, job, localeInfo.seed, localeInfo.locales);
       if (ok) succeeded++;
       else failed++;
       if ((idx + 1) % 100 === 0 || idx + 1 === jobs.length) {

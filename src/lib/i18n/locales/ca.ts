@@ -1576,6 +1576,39 @@ const ca: Translations = {
       'No incloguis adreces de cartera, claus, frases de recuperació, documents d’identitat ni informació financera.',
     backHome: 'Tornar a FairCoin',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: 'Legal',
+    loading: 'S’està carregant el document…',
+    unavailableTitle: 'Document no disponible',
+    unavailableBody: 'No hem pogut carregar aquest document. Torna-ho a provar o escriu a',
+    retry: 'Torna-ho a provar',
+    pendingTitle: 'Pendent de publicació',
+    pendingBody: 'Aquest document s’està preparant i es publicarà aquí quan estigui llest.',
+    pendingContact: 'Per a consultes legals, de privadesa o de compliment, escriu a',
+    ctaTitle: 'Explora la col·lecció.',
+    ctaLabel: 'Tots els documents legals',
+    englishPrevails:
+      'Aquesta és una traducció de conveniència. Preval la versió en anglès, sense limitar cap dret imperatiu dels consumidors.',
+    spanishOriginal:
+      'El text original d’aquesta plantilla és en castellà. Aquesta és una traducció de conveniència.',
+    readEnglish: 'Llegeix la versió en anglès',
+    readSpanish: 'Llegeix l’original en castellà',
+    languages: 'Idiomes del document',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: 'Índex',
+    expandSection: 'Desplega la secció',
+    collapseSection: 'Replega la secció',
+    downloadPdf: 'Baixa el PDF',
+    listen: 'Escolta l’article',
+    pause: 'Posa l’article en pausa',
+    resume: 'Reprèn l’article',
+    listenUnavailable: 'La lectura en veu alta no està disponible en aquest navegador',
+    share: 'Comparteix',
+    copied: 'Copiat',
+  },
 };
 
 export default ca;

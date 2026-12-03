@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { readdirSync } from 'node:fs';
 import crowdsourceApi from '../content/legal/crowdsource-api.cms.json';
 import crowdsourceCatalog from '../content/legal/crowdsource-catalog.cms.json';
 import crowdsourceCouncil from '../content/legal/crowdsource-council.cms.json';
@@ -12,13 +13,24 @@ import {
   ACCOUNT_DELETION_PAGE,
   CHILD_SAFETY_PAGE,
   COUNTER_NOTICE_PAGE,
+  hasLegalTranslation,
   LEGAL_DOCUMENTS,
+  LEGAL_TRANSLATION_LOCALES,
+  legalTranslationNotice,
+  localizeLegalHref,
   REPORT_CONTENT_PAGE,
+  retiredLegalAnchor,
+  TRANSLATED_LEGAL_SLUGS,
   TRANSPARENCY_DOCUMENTS,
   TRANSPARENCY_REDIRECTS,
   transparencyDestination,
 } from '../src/lib/transparency';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
+import en from '../src/lib/i18n/locales/en';
+import es from '../src/lib/i18n/locales/es';
+import { LEGAL_TRANSLATION_LOCALES as SERVER_TRANSLATION_LOCALES } from '../server/services/legalContent';
+import { readLegalPublication, renderLegalPublication } from './legal-prerender';
+import { buildSitemapXml } from './sitemap';
 import { buildRedirectsFile } from './redirects';
 import { articleReadingProgress } from '../src/lib/articleReadingProgress';
 
@@ -64,13 +76,10 @@ describe('transparency document migration', () => {
         }
       }
     }
-    expect(terms.sections).toHaveLength(29);
+    expect(terms.sections).toHaveLength(28);
     expect(terms.sections[25]?.heading).toBe('Annex D: Oxy One');
     expect(terms.sections[26]?.heading).toBe('Annex C: Model withdrawal form');
     expect(terms.sections[27]?.heading).toBe('Annex E: Gemies credits');
-    // The Spanish convenience translation, linked from the English annex.
-    expect(terms.sections[27]?.content).toContain('<a href="#section-29">');
-    expect(terms.sections[28]?.heading).toBe('Anexo E: Créditos de Gemies');
     expect(privacy.sections).toHaveLength(22);
   });
   test('the CrowdSource legal documents are listed, redirected from /legal and published from their CMS files', () => {
@@ -112,7 +121,7 @@ describe('transparency document migration', () => {
       expect(canonicalTo(path)).toBe(`${path}/`);
     }
   });
-  test('legal and institutional documents share the collection without untranslated mirrors', () => {
+  test('only the legal documents with translated sources have locale mirrors', () => {
     const paths = [
       ...TRANSPARENCY_DOCUMENTS.map(({ path }) => path),
       ...LEGAL_DOCUMENTS.map(({ slug }) => `/transparency/legal/${slug}`),
@@ -120,10 +129,159 @@ describe('transparency document migration', () => {
       COUNTER_NOTICE_PAGE.path,
       ACCOUNT_DELETION_PAGE.path,
       CHILD_SAFETY_PAGE.path,
+      '/transparency',
+      '/transparency/legal',
     ];
     expect(new Set(paths).size).toBe(paths.length);
-    for (const path of paths) expect(hasLocalizedVariants(path)).toBe(false);
-    expect(hasLocalizedVariants('/company')).toBe(true);
+    const translated = TRANSLATED_LEGAL_SLUGS.map((slug) => `/transparency/legal/${slug}`);
+    for (const path of paths) {
+      for (const locale of ['es', 'ca']) {
+        expect(hasLocalizedVariants(path, locale)).toBe(translated.includes(path));
+      }
+      // A locale the site mirrors is not thereby one the document is translated into.
+      expect(hasLocalizedVariants(path, 'fr')).toBe(false);
+      expect(hasLocalizedVariants(`${path}/`)).toBe(translated.includes(path));
+    }
+    expect(hasLocalizedVariants('/company', 'fr')).toBe(true);
+  });
+  test('locale redirects skip the translated documents and cover every other page', () => {
+    const sources = redirects.map(([from]) => from);
+    expect(sources).not.toContain('/es/transparency/*');
+    for (const slug of TRANSLATED_LEGAL_SLUGS) {
+      expect(sources).not.toContain(`/es/transparency/legal/${slug}`);
+      expect(sources).not.toContain(`/es/transparency/legal/${slug}/`);
+    }
+    for (const path of [
+      '/transparency',
+      '/transparency/legal',
+      '/transparency/legal/cookies',
+      '/transparency/manifesto',
+      '/transparency/statements',
+      CHILD_SAFETY_PAGE.path,
+    ]) {
+      expect(redirects).toContainEqual([`/es${path}/`, `${path}/`, '301']);
+    }
+    expect(redirects).toContainEqual([
+      '/es/transparency/statements/*',
+      '/transparency/statements/:splat',
+      '301',
+    ]);
+  });
+  test('the sitemap advertises only the translated locales of a legal document', () => {
+    const xml = buildSitemapXml(
+      [
+        { path: '/transparency/legal/terms', changefreq: 'monthly', priority: 0.5 },
+        { path: '/transparency/legal/cookies', changefreq: 'monthly', priority: 0.5 },
+      ],
+      { siteUrl: 'https://oxy.so', defaultLocale: 'en', localeCodes: ['es', 'ca', 'fr'] },
+    );
+    for (const code of ['en', 'es', 'ca']) {
+      expect(xml).toContain(`hreflang="${code}"`);
+    }
+    expect(xml).toContain('https://oxy.so/es/transparency/legal/terms/');
+    expect(xml).not.toContain('hreflang="fr"');
+    expect(xml).not.toContain('/es/transparency/legal/cookies/');
+  });
+});
+
+describe('translated legal documents', () => {
+  const LEGAL = new URL('../content/legal/', import.meta.url);
+  const sources = (folder: string) =>
+    readdirSync(new URL(folder, LEGAL))
+      .filter((name) => name.endsWith('.cms.json'))
+      .map((name) => name.replace('.cms.json', ''))
+      .sort();
+
+  test('every English source has a copy in each translation locale', () => {
+    expect([...LEGAL_TRANSLATION_LOCALES]).toEqual([...SERVER_TRANSLATION_LOCALES]);
+    expect(sources('./')).toEqual([...TRANSLATED_LEGAL_SLUGS].sort());
+    for (const locale of LEGAL_TRANSLATION_LOCALES) {
+      expect(sources(`${locale}/`)).toEqual(sources('./'));
+    }
+  });
+  test('translations keep the links and clause numbers of the English', async () => {
+    const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).sort();
+    const clauses = (html: string) => html.match(/\b[A-E]\d+\.\d+[A-Z]?\b/g)?.sort() ?? [];
+    for (const slug of TRANSLATED_LEGAL_SLUGS) {
+      const english = await readLegalPublication(slug, 'en');
+      for (const locale of LEGAL_TRANSLATION_LOCALES) {
+        const translated = await readLegalPublication(slug, locale);
+        expect(translated.sections).toHaveLength(english.sections.length);
+        for (const [index, section] of english.sections.entries()) {
+          const copy = translated.sections[index]!.content;
+          expect(clauses(copy)).toEqual(clauses(section.content));
+          expect(new Set(hrefs(copy))).toEqual(new Set(hrefs(section.content)));
+        }
+      }
+    }
+  });
+  test('no English document carries a second-language block', async () => {
+    for (const slug of TRANSLATED_LEGAL_SLUGS) {
+      const english = await readLegalPublication(slug, 'en');
+      const text = JSON.stringify(english);
+      expect(text).not.toMatch(/ESPAÑOL|Español|in English and Spanish|English summary|EN \/ ES/);
+      expect(text).not.toMatch(/ \/ (Proveedor|Responsable|Reglas|Catálogo|Contenido)/);
+    }
+  });
+  test('Annex E is English on the English Terms and Spanish on the Spanish ones', async () => {
+    const english = await readLegalPublication('terms', 'en');
+    const spanish = await readLegalPublication('terms', 'es');
+    expect(english.sections[27]?.heading).toBe('Annex E: Gemies credits');
+    expect(english.sections[27]?.content).not.toContain('section-29');
+    expect(spanish.sections[27]?.heading).toBe('Anexo E: Créditos de Gemies');
+    expect(spanish.sections[27]?.content).toContain(
+      'Solicito el acceso inmediato a los créditos y reconozco que perderé mi derecho de desistimiento de 14 días',
+    );
+  });
+  test('the static document names its language versions and which one prevails', async () => {
+    const render = async (slug: string, locale: 'en' | 'es') =>
+      renderLegalPublication({
+        publication: await readLegalPublication(slug, locale),
+        slug,
+        locale,
+        mirroredLocales: ['es', 'ca'],
+        copy: (locale === 'es' ? es : en).legalDocument,
+      });
+    const english = await render('terms', 'en');
+    expect(english).not.toContain('Créditos de Gemies');
+    expect(english).not.toContain('data-legal-translation-notice');
+    expect(english).toContain('href="/es/transparency/legal/terms/" hreflang="es"');
+    expect(english).toContain('href="/transparency/legal/privacy/"');
+    const spanish = await render('terms', 'es');
+    expect(spanish).toContain('Anexo E: Créditos de Gemies');
+    expect(spanish).toContain(es.legalDocument.englishPrevails);
+    expect(spanish).toContain('href="/es/transparency/legal/privacy/"');
+    // The policies without a translation keep their English address.
+    expect(spanish).toContain('href="/transparency/legal/cookies/"');
+    expect(await render('crowdsource-council', 'en')).toContain(
+      'href="/es/transparency/legal/crowdsource-council/" hreflang="es"',
+    );
+    expect(await render('crowdsource-council', 'es')).not.toContain(
+      'data-legal-translation-notice',
+    );
+  });
+  test('notices, links and the retired Spanish anchor', () => {
+    expect(legalTranslationNotice('terms', 'es')).toBe('englishPrevails');
+    expect(legalTranslationNotice('terms', 'en')).toBeNull();
+    // French readers are shown the English text itself.
+    expect(legalTranslationNotice('terms', 'fr')).toBeNull();
+    expect(legalTranslationNotice('crowdsource-council', 'en')).toBe('spanishOriginal');
+    expect(hasLegalTranslation('cookies', 'es')).toBe(false);
+    expect(localizeLegalHref('/transparency/legal/terms/#section-12', 'ca')).toBe(
+      '/ca/transparency/legal/terms/#section-12',
+    );
+    expect(localizeLegalHref('/transparency/legal/terms/', 'en')).toBe(
+      '/transparency/legal/terms/',
+    );
+    expect(retiredLegalAnchor('terms', 'section-29')).toEqual({
+      locale: 'es',
+      anchor: 'section-28',
+    });
+    expect(retiredLegalAnchor('terms', 'section-29-heading-3')?.anchor).toBe(
+      'section-28-heading-3',
+    );
+    expect(retiredLegalAnchor('terms', 'section-28')).toBeNull();
+    expect(retiredLegalAnchor('privacy', 'section-29')).toBeNull();
   });
 });
 

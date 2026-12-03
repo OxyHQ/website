@@ -1,0 +1,81 @@
+{
+  "slug": "legal-crowdsource-integrators",
+  "locale": "es",
+  "sourceHash": "41840bf753315606405c4997f4852e720e1ac28d1c26c1dd9659f1ae60cb25a8",
+  "title": "Reputación de CrowdSource — reglas legales para integradores",
+  "description": "Las reglas legales vinculantes para las apps, sitios y servicios que envían eventos a CrowdSource o leen la reputación de Oxy.",
+  "sections": [
+    {
+      "type": "text",
+      "order": 0,
+      "content": "<p><strong>Versión 1.0</strong> — 3 de diciembre de 2026 (Europe/Madrid). Esta página resume las reglas legales vinculantes para las apps, sitios y otros servicios que envían eventos a CrowdSource o leen la reputación de Oxy. Los textos completos son los Términos de CrowdSource, el Aviso de privacidad de CrowdSource, los Términos de API y el Encargo de tratamiento, y las reglas legales del Catálogo de puntos, publicados por <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
+      "heading": "Reputación de CrowdSource — reglas legales para integradores"
+    },
+    {
+      "type": "text",
+      "order": 1,
+      "content": "<p>La reputación se calcula y se guarda únicamente en el backend de CrowdSource. Tu app no suma, resta ni conserva puntos de Oxy. Tú envías un <strong>tipo de acción genérico</strong> del Catálogo público, más la evidencia, a través del SDK oficial (<code>@crowdsource.you/core</code> o el sucesor que Oxy publique). Las decisiones vuelven en un <strong>webhook firmado</strong>, que debes verificar.</p>",
+      "heading": "1. Dónde reside la reputación"
+    },
+    {
+      "type": "text",
+      "order": 2,
+      "content": "<p>Debes firmar los <strong>Términos de API y el Encargo de tratamiento del artículo 28 del RGPD</strong>. Sin contrato firmado, no hay clave. <strong>Respondes de la veracidad de los eventos que envías</strong>. Si los eventos son fabricados, Oxy revoca la clave y <strong>anula los puntos viciados</strong>.</p>",
+      "heading": "2. Antes de obtener una clave"
+    },
+    {
+      "type": "text",
+      "order": 3,
+      "content": "<ul><li>Para puntuar a una persona en un servicio de un tercero, esa persona debe <strong>iniciar sesión con una cuenta Oxy</strong> y aceptar la pantalla de consentimiento estándar (no la alteres).</li><li><strong>Sin cuenta Oxy no hay reputación de Oxy.</strong> Puedes seguir moderando dentro de tu propio servicio (por ejemplo, ocultar un comentario).</li><li>Puedes <strong>leer</strong> la reputación de un usuario solo con el permiso de ese usuario, para la finalidad que indicaste. No hay consulta pública anónima. No revendas la reputación ni crees un perfil en la sombra.</li></ul>",
+      "heading": "3. Usuarios y consentimiento"
+    },
+    {
+      "type": "text",
+      "order": 4,
+      "content": "<p>Solo acciones del Catálogo, con la evidencia mínima para ese tipo de caso. No envíes nombres, fotos, biografías, datos de categorías especiales, datos penales, policiales o judiciales, ubicación ni datos biométricos para puntuar, ni datos de menores de 14 años sin una base jurídica.</p><p>En los eventos de acuerdo, envía solo <strong>prueba firmada por un tercero de que el trato se produjo</strong> (la confirmación de un pago o de una entrega). <strong>No envíes el importe</strong> salvo que Oxy lo pida porque un jurado o una reversión lo necesiten estrictamente.</p><p>Los eventos autodeclarados valen 0.</p>",
+      "heading": "4. Qué puedes enviar"
+    },
+    {
+      "type": "text",
+      "order": 5,
+      "content": "<p><code>points = base × source weight × daily decay × per-source decay</code>, y después <strong>con un tope de ±50</strong>.</p><ul><li>Las bases son solo <strong>0,01, 1, 10 o 50</strong>, con el signo según el tipo de acción. No puedes fijar un valor personalizado.</li><li>El peso de la fuente va de <strong>×0,5 a ×1,5</strong> y sale de una <strong>fórmula fija, pública y versionada</strong>. No es IA. <strong>Nunca se incrementa porque pagues a Oxy ni porque seas una app de Oxy</strong>. Las fuentes nuevas empiezan en ×0,5. Si se detecta una fabricación, el peso puede bajar de inmediato.</li><li>La caída diaria se aplica solo a los positivos repetibles; las penas no se reducen por ella. La caída por fuente se aplica en una ventana de 30 días. Los inquilinos del mismo operador cuentan como una sola fuente.</li><li>Los cambios del Catálogo o de la fórmula se anuncian con al menos <strong>30 días</strong> de antelación y <strong>no son retroactivos</strong>, salvo la anulación de eventos fraudulentos.</li></ul>",
+      "heading": "5. Cómo se calculan los puntos"
+    },
+    {
+      "type": "text",
+      "order": 6,
+      "content": "<p><strong>Toda resta necesita un jurado de 5 personas elegidas al azar, que decide por 3 de 5.</strong> Los usuarios pueden apelar en un plazo de 30 días ante un nuevo jurado. Si una apelación prospera, debes revertir la medida que hayas aplicado en un plazo de 7 días desde el webhook. Cuando se aplique el Reglamento de Servicios Digitales, debes emitir una <strong>exposición de motivos</strong> (art. 17). El contenido de los casos se borra a los 30 días; el libro no conserva contenido del caso.</p><p>Un reporte por sí solo no resta puntos. Un reporte desestimado solo resta al denunciante por <strong>mala fe clara</strong> (DSA art. 23), no por un error honesto ni por la mera reiteración. Las personas menores de 14 años no reciben <strong>ninguna resta</strong>.</p>",
+      "heading": "6. Jurados, apelaciones y avisos"
+    },
+    {
+      "type": "text",
+      "order": 7,
+      "content": "<ul><li>Cada <strong>pareja de personas</strong> cuenta como máximo <strong>una vez por periodo publicado en el Catálogo</strong> (por defecto: 12 meses móviles) en los acuerdos y en las atestaciones presenciales entre contrapartes.</li><li>Los acuerdos exigen prueba firmada por un tercero de que se produjeron (pago o entrega).</li><li><strong>Los anillos recíprocos valen 0.</strong></li><li>Organizar un acto solo puntúa si asisten <strong>personas verificadas e independientes del organizador</strong>.</li></ul>",
+      "heading": "7. Anticolusión (debes hacer cumplir la parte relativa a la evidencia)"
+    },
+    {
+      "type": "text",
+      "order": 8,
+      "content": "<p><strong>No debes</strong> usar la reputación de Oxy para adoptar o fundamentar decisiones sobre <strong>crédito, empleo, seguros, acceso a vivienda, inmigración o policía</strong>. Esta es una cláusula esencial. Los propios servicios de Oxy solo pueden tener en cuenta la reputación con revisión humana o del jurado y derecho a impugnar (RGPD art. 22).</p><p>No solicites un aumento de peso, un valor privado en el Catálogo ni la puntuación de nada que figure como «nunca se puntúa» en las reglas legales del Catálogo (motivos protegidos, opiniones, salud, pagos, Plus, deudas discutidas, deudas o sanciones municipales, uso de servicios públicos, ejercicio de derechos o haber sido reportado).</p>",
+      "heading": "8. Uso prohibido"
+    },
+    {
+      "type": "text",
+      "order": 9,
+      "content": "<p>Los ayuntamientos necesitan un convenio o un contrato público y cumplir el ENS (RD 311/2022) antes de tratar datos reales. Las conclusiones del jurado no son actos administrativos. Las ayudas públicas siguen siendo competencia del ayuntamiento. Las deudas y sanciones municipales y el uso de servicios públicos no se puntúan.</p>",
+      "heading": "9. Ayuntamientos"
+    },
+    {
+      "type": "text",
+      "order": 10,
+      "content": "<p>Si muestras una insignia al estilo de Mention, el dorado significa una <strong>suscripción de pago a Mention Plus</strong>, indicada como tal. No es una verificación de identidad. El pago no debe cambiar los puntos.</p>",
+      "heading": "10. Menciones del check dorado"
+    },
+    {
+      "type": "text",
+      "order": 11,
+      "content": "<p><a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>. Los cambios de estas reglas para integradores siguen el preaviso de 30 días previsto en los Términos de API y en el Catálogo.</p>",
+      "heading": "11. Contacto"
+    }
+  ]
+}

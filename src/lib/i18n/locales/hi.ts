@@ -1096,6 +1096,38 @@ const hi: Translations = {
     privacyWarning: 'वॉलेट पते, चाबियाँ, रिकवरी वाक्यांश, पहचान दस्तावेज़ या वित्तीय जानकारी शामिल न करें।',
     backHome: 'FairCoin पर वापस जाएँ',
   },
+  // ── Legal documents (/transparency/legal/<document>) ──
+  legalDocument: {
+    eyebrow: 'कानूनी',
+    loading: 'दस्तावेज़ लोड हो रहा है…',
+    unavailableTitle: 'दस्तावेज़ उपलब्ध नहीं है',
+    unavailableBody: 'यह दस्तावेज़ लोड नहीं हो सका। फिर से कोशिश करें या यहाँ लिखें',
+    retry: 'फिर से कोशिश करें',
+    pendingTitle: 'प्रकाशन बाकी है',
+    pendingBody: 'यह दस्तावेज़ तैयार किया जा रहा है और तैयार होने पर यहाँ प्रकाशित होगा।',
+    pendingContact: 'कानूनी, निजता या अनुपालन से जुड़े सवालों के लिए यहाँ लिखें',
+    ctaTitle: 'संग्रह देखें।',
+    ctaLabel: 'सभी कानूनी दस्तावेज़',
+    englishPrevails:
+      'यह सुविधा के लिए किया गया अनुवाद है। उपभोक्ता के किसी अनिवार्य अधिकार को सीमित किए बिना, अंग्रेज़ी संस्करण मान्य होगा।',
+    spanishOriginal: 'इस टेम्पलेट का मूल पाठ स्पेनिश में है। यह सुविधा के लिए किया गया अनुवाद है।',
+    readEnglish: 'अंग्रेज़ी संस्करण पढ़ें',
+    readSpanish: 'स्पेनिश मूल पाठ पढ़ें',
+    languages: 'दस्तावेज़ की भाषाएँ',
+  },
+  // ── Long-document furniture: contents and listen control ──
+  longform: {
+    toc: 'विषय सूची',
+    expandSection: 'अनुभाग खोलें',
+    collapseSection: 'अनुभाग बंद करें',
+    downloadPdf: 'PDF डाउनलोड करें',
+    listen: 'लेख सुनें',
+    pause: 'लेख रोकें',
+    resume: 'लेख फिर शुरू करें',
+    listenUnavailable: 'इस ब्राउज़र में लेख सुनना उपलब्ध नहीं है',
+    share: 'साझा करें',
+    copied: 'कॉपी हो गया',
+  },
 };
 
 export default hi;

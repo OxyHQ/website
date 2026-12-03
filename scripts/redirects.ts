@@ -32,8 +32,13 @@
  * locales this build actually mirrored — a fact only the prerender knows.
  */
 
-import { UNTRANSLATED_PREFIXES } from '../src/lib/localizedRoute';
-import { TRANSPARENCY_REDIRECTS } from '../src/lib/transparency';
+import { hasLocalizedVariants, UNTRANSLATED_PREFIXES } from '../src/lib/localizedRoute';
+import { STATEMENTS_PATH } from '../src/lib/statements';
+import {
+  LEGAL_TRANSLATION_LOCALES,
+  TRANSPARENCY_REDIRECTS,
+  TRANSPARENCY_ROUTES,
+} from '../src/lib/transparency';
 
 /** Retired URLs that are still linked from outside. */
 const LEGACY_REDIRECTS: ReadonlyArray<readonly [from: string, to: string]> = [
@@ -178,6 +183,18 @@ export function buildRedirectsFile(opts: RedirectsOptions): string {
     );
     for (const code of mirrored) {
       for (const prefix of UNTRANSLATED_PREFIXES) {
+        // A splat is matched before the static asset, so it would redirect the
+        // translated legal documents too: list the untranslated routes instead.
+        if (prefix === '/transparency' && LEGAL_TRANSLATION_LOCALES.includes(code)) {
+          for (const path of TRANSPARENCY_ROUTES) {
+            if (!hasLocalizedVariants(path, code)) {
+              push(...rule(`/${code}${path}`, `${path}/`, 301));
+            }
+          }
+          push(...rule(`/${code}${STATEMENTS_PATH}`, `${STATEMENTS_PATH}/`, 301));
+          push(...rule(`/${code}${STATEMENTS_PATH}/*`, `${STATEMENTS_PATH}/:splat`, 301));
+          continue;
+        }
         push(...rule(`/${code}${prefix}`, `${prefix}/`, 301));
         push(...rule(`/${code}${prefix}/*`, `${prefix}/:splat`, 301));
       }

@@ -131,7 +131,9 @@ export default function SEO({
   // picking its own canonical.
   const localized = !noIndex && !externalCanonicalUrl && hasLocalizedVariants(canonicalPath);
   const alternateCodes: readonly Locale[] = localized
-    ? locales.filter((l) => l.translationReady).map((l) => l.code)
+    ? locales
+        .filter((l) => l.translationReady && hasLocalizedVariants(canonicalPath, l.code))
+        .map((l) => l.code)
     : [];
   // hreflang is reciprocal: every page in the set must list the whole set,
   // itself included. The default locale is `translationReady: false` by
