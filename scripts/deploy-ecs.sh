@@ -59,15 +59,18 @@ if [ "$SERVICE" = "website-api" ] && ! jq -e --arg name "INTERCOM_MESSENGER_SECR
   SECRET_ARN="arn:aws:ssm:$AWS_REGION:$ACCOUNT_ID:parameter/oxy/$SERVICE/INTERCOM_MESSENGER_SECRET"
 fi
 jq --arg container "$SERVICE" --arg image "$EXPECTED_IMAGE" --arg secret "$SECRET_ARN" \
-  --argjson retired '["AWS_S3_BUCKET","AWS_S3_KEY_PREFIX"]' '
+  --argjson retired '["AWS_S3_BUCKET","AWS_S3_KEY_PREFIX","CDN_BASE_URL","OXY_API_BASE","FAIRCOIN_APPLICATIONS_ENABLED","FAIRCOIN_APPLICATION_REVIEWER","FAIRCOIN_APPLICATION_RETENTION_DAYS","FAIRCOIN_APPLICATION_PRIVACY_CONTACT","R2_BUCKET"]' '
   del(.taskDefinitionArn, .revision, .status, .requiresAttributes,
       .compatibilities, .registeredAt, .registeredBy, .tags)
   | .containerDefinitions |= map(
       if .name == $container then
         .image = $image
         # The media store is R2 only (OxyHQ/oxy ADR 0047): the S3 variables
-        # the running revision still carries are dropped, never carried on.
+        # the running revision still carries are dropped, never carried on. So
+        # are the names that became code constants (endpoints, the FairCoin
+        # application settings and the public bucket name).
         | .environment = ((.environment // []) | map(select(.name as $n | $retired | index($n) | not)))
+        | if has("secrets") then .secrets |= map(select(.name as $n | $retired | index($n) | not)) else . end
         | if $secret != "" then
             .secrets = ((.secrets // []) + [{name: "INTERCOM_MESSENGER_SECRET", valueFrom: $secret}])
           else . end
