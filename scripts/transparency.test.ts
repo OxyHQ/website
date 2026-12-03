@@ -64,10 +64,13 @@ describe('transparency document migration', () => {
         }
       }
     }
-    expect(terms.sections).toHaveLength(28);
+    expect(terms.sections).toHaveLength(29);
     expect(terms.sections[25]?.heading).toBe('Annex D: Oxy One');
     expect(terms.sections[26]?.heading).toBe('Annex C: Model withdrawal form');
     expect(terms.sections[27]?.heading).toBe('Annex E: Gemies credits');
+    // The Spanish convenience translation, linked from the English annex.
+    expect(terms.sections[27]?.content).toContain('<a href="#section-29">');
+    expect(terms.sections[28]?.heading).toBe('Anexo E: Créditos de Gemies');
     expect(privacy.sections).toHaveLength(22);
   });
   test('the CrowdSource legal documents are listed, redirected from /legal and published from their CMS files', () => {

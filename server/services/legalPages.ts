@@ -51,12 +51,13 @@ export const LEGAL_PAGES: readonly LegalPageSpec[] = [
   {
     file: 'terms.cms.json',
     slug: 'legal-terms',
-    sectionCount: 28,
+    sectionCount: 29,
     anchors: {
       12: '11. Paid services',
       26: 'Annex D: Oxy One',
       27: 'Annex C: Model withdrawal form',
       28: 'Annex E: Gemies credits',
+      29: 'Anexo E: Créditos de Gemies',
     },
   },
   {

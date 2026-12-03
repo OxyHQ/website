@@ -202,7 +202,7 @@ try {
   try {
     const staticPage = await noScript.newPage();
     for (const [path, title, sections, hash, heading, updated] of [
-      ['terms', 'Terms & Conditions', 28, 'section-25', 'Annex B: Peable', '3 December 2026'],
+      ['terms', 'Terms & Conditions', 29, 'section-25', 'Annex B: Peable', '3 December 2026'],
       ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '2 December 2026'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
@@ -226,6 +226,11 @@ try {
           await staticPage.locator('#section-28').textContent(),
           'Annex E: Gemies credits',
         );
+        assert.equal(
+          await staticPage.locator('#section-29').textContent(),
+          'Anexo E: Créditos de Gemies',
+        );
+        assert.equal(await staticPage.locator('a[href="#section-29"]').count(), 1);
         assert.equal(
           await staticPage
             .getByText(
