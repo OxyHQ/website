@@ -70,6 +70,26 @@ describe('Newsroom performance contracts', () => {
     ).toEqual({ src: 'compact-original.png' });
   });
 
+  test('uses the Cloud rendition widths and deduplicates variants for small originals', () => {
+    const sm = 'https://cloud.example/cover?variant=w320';
+    const md = 'https://cloud.example/cover?variant=w640';
+    const lg = 'https://cloud.example/cover?variant=w1280';
+    const thumbnails = { sm, md, lg };
+
+    expect(resolveResponsiveImage({ width: 1672, thumbnails })).toEqual({
+      src: lg,
+      srcSet: `${sm} 320w, ${md} 640w, ${lg} 1280w`,
+    });
+    expect(resolveResponsiveImage({ width: 750, thumbnails })).toEqual({
+      src: lg,
+      srcSet: `${sm} 320w, ${md} 640w, ${lg} 750w`,
+    });
+    expect(resolveResponsiveImage({ width: 250, thumbnails })).toEqual({
+      src: lg,
+      srcSet: undefined,
+    });
+  });
+
   test('retries one transient failure only', () => {
     expect(shouldRetryNewsroomRequest(0, new Error('network'))).toBe(true);
     expect(shouldRetryNewsroomRequest(1, new Error('network'))).toBe(false);
