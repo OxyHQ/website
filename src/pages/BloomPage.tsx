@@ -29,7 +29,6 @@ import { RiChat3Line } from '@oxy.so/bloom/icons/RiChat3Line';
 import { RiHeartPulseLine } from '@oxy.so/bloom/icons/RiHeartPulseLine';
 import { RiUserLine } from '@oxy.so/bloom/icons/RiUserLine';
 import { RiBox3Line } from '@oxy.so/bloom/icons/RiBox3Line';
-import { BloomColorScope } from '@oxy.so/bloom/theme';
 import { LocaleProvider as BloomLocaleProvider } from '@oxy.so/bloom/locale';
 import { RiCodeSSlashLine } from '@oxy.so/bloom/icons/RiCodeSSlashLine';
 import { RiLayoutGridLine } from '@oxy.so/bloom/icons/RiLayoutGridLine';
@@ -37,6 +36,11 @@ import { RiFileCopyLine } from '@oxy.so/bloom/icons/RiFileCopyLine';
 import PageShell from '../components/layout/PageShell';
 import ChartPreview from '../components/bloom/ChartPreview';
 import BloomPreview, { type BloomDemoName } from '../components/bloom/BloomPreview';
+import {
+  BLOOM_COMPONENTS_PATH,
+  BLOOM_INSTALL_COMMAND,
+  BloomLandingOpening,
+} from '../components/bloom/BloomLandingOpening';
 import { Link } from '../lib/navigation';
 import { useTranslation } from '../lib/i18n';
 import { useCopyToClipboard } from '../lib/useCopyToClipboard';
@@ -45,7 +49,7 @@ import AgentInterfaceSection from '../components/bloom/AgentInterfaceSection';
 import CodeBlock from '../content/_components/CodeBlock';
 import '../styles/bloom-landing.css';
 
-const DOCS = '/developers/docs/bloom/components/';
+const DOCS = BLOOM_COMPONENTS_PATH;
 const LANGUAGE_DOCS = '/developers/docs/bloom-language/';
 const LANGUAGE_POINTS = ['fast', 'native', 'mention'] as const;
 const LANGUAGE_STATS = ['pixels', 'cost', 'speed'] as const;
@@ -396,6 +400,9 @@ export default function BloomPage() {
   const { t, locale } = useTranslation();
   const reduce = useReducedMotion();
   const [currentCase, setCurrentCase] = useState(0);
+  const [startedOnStaticOpening] = useState(
+    () => document.querySelector('[data-site-first-paint] [data-bloom-opening]') !== null,
+  );
   const [example, setExample] = useState<(typeof CASES)[number]>('chat');
   const [device, setDevice] = useState('desktop');
   const [spread, setSpread] = useState(false);
@@ -405,7 +412,7 @@ export default function BloomPage() {
     if (reduce) return;
     const timer = setInterval(() => {
       if (document.visibilityState === 'visible' && window.scrollY < 500)
-        setCurrentCase((v) => (v + 1) % CASES.length);
+        setCurrentCase((v) => v + 1);
     }, 3600);
     return () => clearInterval(timer);
   }, [reduce]);
@@ -421,168 +428,20 @@ export default function BloomPage() {
         className="bloom-landing bg-background"
         mainClassName="relative flex flex-1 flex-col"
       >
-        <div
-          className="landing-grain pointer-events-none absolute inset-x-0 top-0 h-[1900px]"
-          aria-hidden
+        <BloomLandingOpening
+          text={text}
+          example={text(CASES[currentCase % CASES.length]!)}
+          animateTitle={currentCase > 0 || !startedOnStaticOpening}
+          actions={
+            <>
+              <Action href="#install">{text('install')}</Action>
+              <Action secondary asChild leadingIcon={RiLayoutGridLine}>
+                <Link to={DOCS}>{text('components')}</Link>
+              </Action>
+            </>
+          }
+          preview={(name) => <BloomPreview name={name} />}
         />
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[620px] overflow-hidden"
-          aria-hidden
-        >
-          <BloomColorScope colorPreset="blue" style={{ display: 'contents' }}>
-            <div className="landing-glow absolute -top-10 right-[30%] h-[420px] w-[70px] rotate-6" />
-          </BloomColorScope>
-          <BloomColorScope colorPreset="rose" style={{ display: 'contents' }}>
-            <div className="landing-glow absolute -top-10 right-[21%] h-[420px] w-[60px] -rotate-3" />
-          </BloomColorScope>
-        </div>
-        <section className="relative mx-auto flex w-full max-w-[980px] flex-col items-start px-5 pt-[17px] text-left sm:items-center sm:px-6 sm:pt-[54px] sm:text-center">
-          <Link
-            className="lg-host group relative mb-5 inline-flex items-center gap-2 rounded-full border border-border-button-default bg-background-primary-default py-1 pr-3 pl-1.5 text-body-medium text-text-secondary shadow-xs sm:mb-6"
-            to={DOCS}
-          >
-            <span className="rounded-full bg-background-secondary-default px-2 py-0.5 text-[11px] leading-4 font-semibold tracking-wide">
-              Bloom UI
-            </span>
-            {text('eyebrow')}
-          </Link>
-          <h1 className="w-full max-w-full text-[36px] leading-[43px] font-medium tracking-[-0.02em] text-text-primary sm:text-[72px] sm:leading-[84px]">
-            <span className="block">{text('title')}</span>
-            <span className="flex w-full justify-start sm:justify-center">
-              <span className="flex max-w-full items-baseline justify-start sm:inline-flex sm:justify-center">
-                <span className="shrink-0">{text('for')}&nbsp;</span>
-                <span
-                  key={currentCase}
-                  className="landing-hero-dither-character relative flex min-w-0 flex-1 flex-wrap gap-x-[0.25em] sm:inline-flex sm:flex-none sm:flex-nowrap"
-                >
-                  {text(CASES[currentCase]!)
-                    .split(' ')
-                    .map((word, i) => (
-                      <span key={i}>{word}</span>
-                    ))}
-                </span>
-              </span>
-            </span>
-          </h1>
-          <p className="mt-4 max-w-[612px] text-[15px] leading-[21px] font-medium text-pretty text-text-secondary sm:mt-[25px] sm:text-headline-medium">
-            {text('description')}
-          </p>
-          <div className="mt-4 flex w-full flex-row items-center justify-center gap-2.5 px-1 sm:mt-[25px] sm:px-0">
-            <Action href="#install">{text('install')}</Action>
-            <Action secondary asChild leadingIcon={RiLayoutGridLine}>
-              <Link to={DOCS}>{text('components')}</Link>
-            </Action>
-          </div>
-        </section>
-        <section
-          className="relative mx-auto mt-6 w-full max-w-[1200px] px-6 sm:mt-14"
-          aria-label="Bloom UI stack"
-        >
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-body-medium text-text-secondary">
-            {['React', 'React Native', 'Expo', 'TypeScript'].map((name, i) => (
-              <span key={name} className="inline-flex items-center gap-2">
-                <RiCodeSSlashLine width={18} height={18} aria-hidden />
-                {name}
-                {i < 3 && (
-                  <span className="ml-3 opacity-40" aria-hidden>
-                    ·
-                  </span>
-                )}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        <div className="relative mt-4 sm:mt-8">
-          <section className="w-full overflow-x-clip" aria-label={text('interactive')}>
-            <div className="animate-landing-marquee flex w-max">
-              {[0, 1].map((copy) => (
-                <div
-                  className="flex"
-                  key={copy}
-                  aria-hidden={copy === 1 || undefined}
-                  inert={copy === 1 ? true : undefined}
-                >
-                  {(['patient', 'steps', 'sleep', 'days', 'activity', 'alerts'] as const).map(
-                    (name, i) => (
-                      <div
-                        className="landing-reveal mr-[11px] h-[182px] w-[198px] shrink-0 overflow-hidden [contain:layout_style_paint] sm:mr-5 sm:h-[330px] sm:w-[360px]"
-                        style={
-                          {
-                            '--landing-reveal-delay': `${i * 0.1}s`,
-                          } as CSSProperties
-                        }
-                        key={name}
-                      >
-                        <div className="w-[360px] origin-top-left scale-[.55] sm:scale-100">
-                          <BloomPreview name={name} />
-                        </div>
-                      </div>
-                    ),
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-        <section
-          className="relative mt-2 w-full overflow-x-clip sm:mt-5"
-          aria-label={text('interactive')}
-        >
-          <div className="relative mx-auto h-[500px] sm:h-[944px]">
-            <div
-              className="absolute top-0 left-1/2 origin-top -translate-x-1/2 scale-50 [contain:layout] sm:scale-100"
-              style={{ width: 1828, height: 944 }}
-            >
-              <div className="absolute flex w-[342px] flex-col gap-5" style={{ left: -86, top: 0 }}>
-                <div className="landing-reveal rounded-3xl bg-background-secondary-default p-2">
-                  <BloomPreview name="calendar" />
-                </div>
-                <div className="landing-reveal flex w-full items-center gap-3">
-                  <BloomPreview name="controls" />
-                </div>
-                <div className="landing-reveal w-full">
-                  <BloomPreview name="upload" />
-                </div>
-              </div>
-              <div className="absolute flex w-[790px] flex-col gap-5" style={{ left: 276, top: 0 }}>
-                <div className="landing-reveal">
-                  <BloomPreview name="table" />
-                </div>
-                <div className="landing-reveal w-[657px] self-end sm:w-full">
-                  <BloomPreview name="profile" />
-                </div>
-              </div>
-              <div className="absolute flex items-start gap-5" style={{ left: 1086, top: 0 }}>
-                <div className="landing-reveal h-[732px] shrink-0">
-                  <BloomPreview name="sidebar" />
-                </div>
-                <div className="relative h-[944px] w-[626px] shrink-0">
-                  <div className="landing-reveal absolute top-[752px] -left-[246px] w-[341px] sm:top-0 sm:left-0">
-                    <BloomPreview name="progress" />
-                  </div>
-                  <div className="absolute top-0 left-[286px] flex w-[340px] flex-col items-end gap-[22px]">
-                    <div className="landing-reveal w-[265px]">
-                      <BloomPreview name="accounts" />
-                    </div>
-                    <div className="landing-reveal w-full">
-                      <BloomPreview name="auth" />
-                    </div>
-                  </div>
-                  <div className="landing-reveal absolute top-[255px] left-0 w-[266px]">
-                    <BloomPreview name="models" />
-                  </div>
-                  <div className="landing-reveal absolute top-[591px] left-0">
-                    <BloomPreview name="segments" />
-                  </div>
-                  <div className="landing-reveal absolute top-[647px] left-0 w-[180px]">
-                    <BloomPreview name="checks" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <section
           className="mx-auto mt-24 flex w-full max-w-[1276px] flex-col items-center px-3 sm:px-6 xl:px-0"
@@ -909,14 +768,14 @@ export default function BloomPage() {
               <RiCodeSSlashLine width={28} height={28} aria-hidden />
               <h3 className="text-headline-medium">{text('install')}</h3>
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2lg bg-background-primary-default p-3">
-                <code className="text-sm">bun add @oxy.so/bloom</code>
+                <code className="text-sm">{BLOOM_INSTALL_COMMAND}</code>
                 <Button
                   appearance="plain"
                   iconOnly
                   leadingIcon={RiFileCopyLine}
                   accessibilityLabel={copied ? t('docs.copied') : t('common.copyCode')}
                   onPress={() => {
-                    void copy('bun add @oxy.so/bloom');
+                    void copy(BLOOM_INSTALL_COMMAND);
                   }}
                 />
               </div>

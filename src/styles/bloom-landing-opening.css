@@ -1,0 +1,59 @@
+/* Shared by the prerendered and interactive openings. */
+.bloom-landing {
+  font-family: var(--bloom-font-sans);
+  color: var(--foreground);
+}
+.bloom-landing .text-headline-medium,
+.bloom-landing .text-body-medium {
+  font-weight: 500;
+}
+.bloom-preview-placeholder {
+  min-height: 164px;
+  border-radius: 16px;
+  background: var(--background);
+}
+.landing-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  filter: grayscale(1);
+  mask-image: linear-gradient(to bottom, var(--foreground), transparent);
+}
+.landing-glow {
+  background: radial-gradient(ellipse, var(--bloom-opening-glow), transparent 70%);
+  border-radius: 50%;
+  filter: blur(25px);
+  opacity: 0.14;
+}
+.landing-hero-dither-character::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 6px;
+  background:
+    radial-gradient(circle, var(--muted-foreground) 3px, transparent 3.5px) left center / 13px 6px
+    repeat-x;
+  opacity: 0.25;
+}
+
+.bloom-opening-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 36px;
+  padding-inline: 8px;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.bloom-opening-action:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+[data-bloom-opening-static] .landing-reveal {
+  animation: none;
+}

@@ -51,6 +51,7 @@
 @import "./styles/peable-theme.css";
 @import "./styles/slice-theme.css";
 @import "./styles/brand-system.css";
+@import "./styles/bloom-landing-opening.css";
 
 @theme {
   --animate-price-digit: price-digit 350ms cubic-bezier(0.215, 0.61, 0.355, 1) both;

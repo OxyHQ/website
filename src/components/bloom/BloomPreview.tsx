@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ErrorBoundary } from '@oxy.so/bloom/error-boundary';
 import { useTranslation } from '../../lib/i18n';
+import { BloomOpeningPlaceholder } from './BloomLandingOpening';
 
 const BloomDemos = lazy(() => import('./BloomDemos'));
 export type BloomDemoName =
@@ -93,16 +94,14 @@ export default function BloomPreview({
       <ErrorBoundary
         fallback={<p className="bloom-preview-fallback">{t('common.somethingWentWrong')}</p>}
       >
-        <Suspense
-          fallback={<div className="bloom-preview-placeholder" aria-label={t('common.loading')} />}
-        >
+        <Suspense fallback={<BloomOpeningPlaceholder label={t('common.loading')} />}>
           {ready ? (
             <BloomDemos
               name={name}
               active={visible && (!reduce || name === 'loader' || name === 'loader-feature')}
             />
           ) : (
-            <div className="bloom-preview-placeholder" />
+            <BloomOpeningPlaceholder />
           )}
         </Suspense>
       </ErrorBoundary>
