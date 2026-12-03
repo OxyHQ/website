@@ -234,10 +234,7 @@ try {
   await page.getByRole('button', { name: 'Sign in to send', exact: true }).click();
   await alert().getByText('Check these fields before you submit').waitFor();
   assert.equal(await alert().locator('li').count(), 12, 'Every missing field is listed');
-  assert.ok(
-    await page.evaluate(() => document.activeElement?.hasAttribute('data-claim-summary')),
-    'Focus moves to the error summary',
-  );
+  await page.locator('[data-claim-summary]:focus').waitFor({ timeout: 5_000 });
   // The summary links each problem to its field.
   await alert().getByRole('link', { name: 'Enter your postal address' }).click();
   assert.ok(

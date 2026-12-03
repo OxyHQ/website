@@ -18,6 +18,7 @@ export default function NewsroomRouteFallback() {
       mainClassName="flex-1"
     >
       <div
+        data-route-body-loading
         aria-hidden="true"
         className="container grid grid-cols-8 gap-x-2.5 pb-24 pt-20 motion-safe:animate-pulse sm:grid-cols-12 sm:gap-x-5 md:gap-x-6"
       >

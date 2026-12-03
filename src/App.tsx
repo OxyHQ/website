@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion';
 import { useState, useCallback, useEffect, lazy, Suspense } from 'react';
+import { SiteFirstPaintHandoff } from './components/layout/SiteFirstPaintHandoff';
 import { BrowserRouter, Routes, Route, Outlet, parsePath, useLocation } from 'react-router-dom';
 import { Navigate } from './lib/navigation';
 import { RETIRED_PRODUCT_LEGAL_PATHS, TRANSPARENCY_REDIRECTS } from './lib/transparency';
@@ -582,6 +583,7 @@ function AppProviders() {
                     />
                   }
                 >
+                  <SiteFirstPaintHandoff />
                   <Routes>
                     {/* Guarded: /admin/* is a top-level route with no shared
                             layout, so an unhandled render error here would blank the

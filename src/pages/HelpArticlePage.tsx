@@ -71,7 +71,13 @@ export default function HelpArticlePage() {
       }}
     >
       <MDXProvider components={articleMdxComponents}>
-        <Suspense fallback={<p className={`${ARTICLE_BLOCK} text-muted-foreground`}>Loading…</p>}>
+        <Suspense
+          fallback={
+            <p data-route-body-loading className={`${ARTICLE_BLOCK} text-muted-foreground`}>
+              Loading…
+            </p>
+          }
+        >
           {createElement(Component)}
         </Suspense>
       </MDXProvider>

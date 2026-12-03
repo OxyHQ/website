@@ -38,6 +38,7 @@ initTheme();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root not found');
+rootElement.inert = !!rootElement.previousElementSibling?.hasAttribute('data-site-first-paint');
 
 // The Newsroom index and direct article requests carry inert build-time data.
 // Seed it before React's first render so the index does not wait on the list
@@ -52,11 +53,6 @@ if (/^\/(?:[a-z]{2}\/)?newsroom\/[^/]+\/?$/.test(window.location.pathname)) {
     // must not stop the app from attempting its normal render.
   }
 }
-
-// React is ready to replace the prerendered view now. Drop the static SEO at
-// the last possible moment so a slow route chunk never leaves the document
-// without its canonical/article metadata.
-for (const tag of document.head.querySelectorAll('[data-static-seo]')) tag.remove();
 
 createRoot(rootElement).render(
   <StrictMode>

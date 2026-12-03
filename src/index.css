@@ -343,31 +343,80 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* The prerender emits the hero's real leading image before React on home
- * routes. It occupies the same mobile/desktop geometry as HomeHero, then
- * createRoot replaces it with the interactive section without a blank wait. */
+/* Keep the first HTML view in flow while React lays out the real route behind
+ * it. Taking the root out of flow avoids duplicating the document's height. */
+[data-site-first-paint] + #root {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.first-paint-banner,
+.first-paint-header {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 50;
+}
+
+.first-paint-banner {
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--site-header-banner-visible-height);
+  padding-inline: var(--layout-gutter);
+}
+
+.first-paint-header {
+  inset-block-start: var(--site-header-banner-visible-height);
+  background: var(--background);
+}
+
+[data-site-first-paint="home"] .first-paint-header {
+  background: transparent;
+}
+
+/* React's static article renderer can emit an image preload before the main. */
+[data-site-first-paint="page"] .first-paint-header ~ main {
+  padding-block-start: calc(var(--site-header-banner-visible-height) + var(--header-cell-size));
+}
+
+.first-paint-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  min-height: var(--header-cell-size);
+}
+
 .home-prerender-visual {
   display: flex;
+  flex-direction: column;
   min-height: 100svh;
-  align-items: flex-end;
-  background: var(--color-background);
 }
-.home-prerender-visual > img {
-  display: block;
-  width: 100%;
-  height: 32svh;
-  object-fit: cover;
+
+.home-prerender-visual h1 {
+  font-kerning: none;
 }
+
 @media (min-width: 1024px) {
-  .home-prerender-visual {
-    box-sizing: border-box;
-    min-height: 200dvh;
-    align-items: flex-start;
-    padding-top: 60dvh;
+  .first-paint-brand {
+    position: absolute;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
   }
-  .home-prerender-visual > img {
-    width: 70%;
-    height: 100dvh;
+  [dir="rtl"] .first-paint-brand {
+    transform: translateX(50%);
+  }
+  .home-prerender-visual {
+    min-height: 200dvh;
+  }
+  .home-prerender-copy {
+    padding: clamp(1rem, 3.4vw, 3.5rem);
+    font-size: clamp(0.8rem, 1.35vw, 1.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
   }
 }
 

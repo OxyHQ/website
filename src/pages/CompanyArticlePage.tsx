@@ -60,7 +60,13 @@ export default function CompanyArticlePage({ slug, canonicalPath, cta }: Company
       cta={cta}
     >
       <MDXProvider components={articleMdxComponents}>
-        <Suspense fallback={<p className="text-b3 text-muted-foreground">Loading…</p>}>
+        <Suspense
+          fallback={
+            <p data-route-body-loading className="text-b3 text-muted-foreground">
+              Loading…
+            </p>
+          }
+        >
           {createElement(Component)}
         </Suspense>
       </MDXProvider>
