@@ -176,6 +176,63 @@ async function assertNoOverflow(page: Page) {
   );
 }
 
+function openingAppearance(opening: Locator) {
+  return opening.evaluate((section) =>
+    [...section.querySelectorAll('h1, a')].map((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      const styles = getComputedStyle(element);
+      return {
+        text: element.textContent,
+        href: element.getAttribute('href'),
+        geometry: [x, y, width, height],
+        colors: [styles.color, styles.backgroundColor],
+      };
+    }),
+  );
+}
+
+async function verifyOpeningHandoff(page: Page, path: string, mode: string) {
+  const staticOpening = page.locator('[data-bloom-opening-static]');
+  const liveOpening = page.locator('#root [data-bloom-opening]');
+  await page.route('**/*.js', (route) => {
+    blockedByGate.add(route.request());
+    return route.abort();
+  });
+  await page.goto(`${origin}${path}`);
+  await staticOpening.locator('h1').waitFor();
+  const prepaint = await staticOpening.evaluate((node) => getComputedStyle(node).backgroundColor);
+  await page.evaluate(() => document.fonts.ready);
+  const before = await openingAppearance(staticOpening.locator('[data-bloom-opening]'));
+  invariant(
+    (await staticOpening.locator('#install code').textContent()) === 'bun add @oxy.so/bloom',
+    'the first frame Install link has no useful anchor target',
+  );
+
+  await page.unroute('**/*.js');
+  await page.reload();
+  await liveOpening.locator('h1').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const after = await openingAppearance(liveOpening);
+  invariant(before.length === after.length, 'the opening lost an action at the handoff');
+  for (const [index, block] of before.entries()) {
+    const next = after[index];
+    invariant(
+      next &&
+        block.text === next.text &&
+        block.href === next.href &&
+        block.colors.every((color, role) => color === next.colors[role]) &&
+        block.geometry.every(
+          (value, coord) => Math.abs(value - (next.geometry[coord] ?? Infinity)) < 1.5,
+        ),
+      `${mode} ${path} first-frame mismatch: ${JSON.stringify(block)} → ${JSON.stringify(next)}`,
+    );
+  }
+  const background = await page
+    .locator('#root .bloom-landing')
+    .evaluate((node) => getComputedStyle(node).backgroundColor);
+  invariant(background === prepaint, `${mode} ${path} palette changes when React mounts`);
+}
+
 try {
   for (let attempt = 0; attempt < 50; attempt++) {
     try {
@@ -252,6 +309,14 @@ try {
       ),
     );
   }
+  await motionPage.goto(`${origin}/bloom/`);
+  const caseTitle = motionPage.locator('#root [data-bloom-opening] .landing-hero-dither-character');
+  await caseTitle.waitFor();
+  invariant(
+    (await caseTitle.getAttribute('data-bloom-opening-dither')) === null,
+    'Bloom replayed the first title animation after the HTML handoff',
+  );
+  await motionPage.locator('#root [data-bloom-opening-dither]').waitFor();
   await motionContext.close();
 
   for (const mode of ['light', 'dark'] as const) {
@@ -266,36 +331,12 @@ try {
     await context.addInitScript((mode) => localStorage.setItem('theme', mode), mode);
     const page = await context.newPage();
     // Components such as the calendar also render their own level-one heading.
-    const heroHeading = page.locator('.bloom-landing main > section:first-of-type > h1');
+    const liveOpening = page.locator('#root [data-bloom-opening]');
+    const heroHeading = liveOpening.locator('h1');
     observeRendering(page);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    // A generated brand palette must match before and after React starts.
-    await page.route('**/*.js', (route) => {
-      blockedByGate.add(route.request());
-      return route.abort();
-    });
-    await page.goto(`${origin}/bloom/`);
-    // Marketing routes prerender their head. Probe the generated scoped
-    // palette with scripts blocked before comparing the actual React shell.
-    await page.evaluate(() => {
-      const probe = document.createElement('div');
-      probe.className = 'bg-background';
-      probe.id = 'bloom-prepaint-probe';
-      document.querySelector('body')!.appendChild(probe);
-    });
-    const prepaint = await page
-      .locator('#bloom-prepaint-probe')
-      .evaluate((node) => getComputedStyle(node).backgroundColor);
-    await page.unroute('**/*.js');
-    await page.reload();
-    await heroHeading.waitFor();
-    invariant(
-      (await page
-        .locator('.bloom-landing')
-        .evaluate((node) => getComputedStyle(node).backgroundColor)) === prepaint,
-      `${mode} brand palette changes when React mounts`,
-    );
+    await verifyOpeningHandoff(page, '/bloom/', mode);
     invariant(
       (await page.locator('link[rel="canonical"]').getAttribute('href')) ===
         'https://oxy.so/bloom/',
@@ -680,7 +721,13 @@ try {
       firstMobile && secondMobile && secondMobile.y > firstMobile.y,
       'mobile gallery is not one column',
     );
-    await page.goto(`${origin}/es/bloom/`);
+    // Locale readiness comes from the CMS. Its fallback still has to render
+    // the Spanish landing, even when no localized HTML could be emitted.
+    if (await Bun.file(join(ROOT, 'dist', 'es', 'bloom', 'index.html')).exists()) {
+      await verifyOpeningHandoff(page, '/es/bloom/', mode);
+    } else {
+      await page.goto(`${origin}/es/bloom/`);
+    }
     await heroHeading.waitFor();
     invariant(
       !(await heroHeading.innerText()).includes('React Design System'),

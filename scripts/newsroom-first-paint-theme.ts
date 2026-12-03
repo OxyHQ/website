@@ -69,11 +69,11 @@ export function renderNewsroomCardFirstPaintThemes(presets: readonly AppColorNam
 
 // An external SVG cannot inherit the article scope. Use the same public shape
 // inline for this opening frame, with the same fill tokens as the live navbar.
-export const NEWSROOM_FIRST_PAINT_LOGO = readFileSync(
+export const THEMED_FIRST_PAINT_LOGO = readFileSync(
   new URL('../public/logo-mark.svg', import.meta.url),
   'utf8',
 )
   .replace('<svg ', '<svg width="28" height="28" aria-hidden="true" focusable="false" ')
-  .replaceAll('oxy-logo-icon-clip', 'newsroom-first-paint-logo-clip')
+  .replaceAll('oxy-logo-icon-clip', 'site-first-paint-logo-clip')
   .replaceAll('fill="#be69d8"', 'fill="var(--primary)"')
   .replaceAll('fill="#ffffff"', 'fill="var(--logo-letter-color, var(--primary-foreground))"');

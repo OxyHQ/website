@@ -43,6 +43,7 @@ import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { renderToString, renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BLOOM_INSTALL_COMMAND, BloomLandingOpening } from './components/bloom/BloomLandingOpening';
 import { NewsCardTile } from './components/newsroom/NewsCardTile';
 import {
   NewsroomArticleGrid,
@@ -59,6 +60,36 @@ import type { NewsroomPost } from './data/newsroom';
 import { DEFAULT_LOCALE, type Locale } from './lib/i18n/types';
 import { LocaleProvider } from './lib/i18n';
 import type { SeoData } from './lib/seo';
+import { Link } from './lib/navigation';
+
+export function renderBloomLandingOpening(copy: Translations['bloom']): string {
+  return renderToStaticMarkup(
+    <MemoryRouter>
+      <main>
+        <div
+          data-bloom-opening-static
+          className="bloom-landing relative flex flex-col overflow-x-clip bg-background"
+        >
+          <BloomLandingOpening text={(key) => copy[key]} example={copy.chat} />
+          <section
+            id="install"
+            aria-labelledby="bloom-install"
+            className="container relative scroll-mt-24 py-10"
+          >
+            <h2 id="bloom-install" className="text-heading-3">
+              {copy.installTitle}
+            </h2>
+            <p className="mt-4 text-text-secondary">{copy.installDescription}</p>
+            <code className="mt-6 block">{BLOOM_INSTALL_COMMAND}</code>
+            <Link to="/developers/docs/bloom/" className="mt-4 inline-block text-primary underline">
+              {copy.setup}
+            </Link>
+          </section>
+        </div>
+      </main>
+    </MemoryRouter>,
+  );
+}
 
 /**
  * A page's prose, as HTML, for the document the crawler is served.

@@ -204,6 +204,14 @@ sections.push(
 
 for (const surface of BRAND_SURFACES) sections.push(...brandBlocks(surface));
 
+for (const preset of ['blue', 'rose'] as const) {
+  const glow = `[data-bloom-opening-glow="${preset}"]`;
+  sections.push(
+    block(glow, { '--bloom-opening-glow': getPresetVars(preset, 'light')['--primary'] }),
+    block(`.dark ${glow}`, { '--bloom-opening-glow': getPresetVars(preset, 'dark')['--primary'] }),
+  );
+}
+
 // The decorative app replica uses the exact Bloom version pinned by FAIRWallet.
 // Build-time only: no second React provider or hand-maintained app palette.
 sections.push(
