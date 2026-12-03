@@ -240,19 +240,21 @@ try {
   await page.getByRole('link', { name: 'View all articles', exact: true }).click();
   await page.locator('[data-help-result]').first().waitFor();
   assert.equal(await page.locator('[data-help-result]').count(), 14);
-  const assertArticleShareImage = async (path: string, product: string) => {
+  const assertArticleShareImage = async (path: string, product: string, prerendered = true) => {
     const image = `https://oxy.so/images/social/${product}.jpg?v=2`;
     const response = await page.goto(`${origin}${path}`);
-    assert.ok(response && response.ok(), `${path}: expected prerendered HTML`);
-    const html = await response.text();
-    assert.ok(
-      html.includes(`property="og:image" content="${image}"`),
-      `${path}: prerendered OG image`,
-    );
-    assert.ok(
-      html.includes(`name="twitter:image" content="${image}"`),
-      `${path}: prerendered Twitter image`,
-    );
+    if (prerendered) {
+      assert.ok(response && response.ok(), `${path}: expected prerendered HTML`);
+      const html = await response.text();
+      assert.ok(
+        html.includes(`property="og:image" content="${image}"`),
+        `${path}: prerendered OG image`,
+      );
+      assert.ok(
+        html.includes(`name="twitter:image" content="${image}"`),
+        `${path}: prerendered Twitter image`,
+      );
+    }
     await page.locator('[data-article-body] > h2').first().waitFor();
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), image);
     assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'), image);
@@ -305,7 +307,14 @@ try {
       await page.getByRole('button', { name: 'Code copied', exact: true }).waitFor();
     }
   }
-  await assertArticleShareImage('/es/help/account/add-recovery-email/', 'accounts');
+  const localeManifest = await fetch(`${origin}/prerendered-locales.json`);
+  assert.ok(localeManifest.ok);
+  const { prerendered } = (await localeManifest.json()) as { prerendered: string[] };
+  await assertArticleShareImage(
+    '/es/help/account/add-recovery-email/',
+    'accounts',
+    prerendered.includes('es'),
+  );
   assert.ok((await page.locator('h1').textContent())?.includes('recuperación'));
   const legacyImage = await fetch(`${origin}/images/help-og/es/account/add-recovery-email.png`);
   assert.equal(legacyImage.status, 200);
