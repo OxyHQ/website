@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { eq, sql } from 'drizzle-orm';
 import { db } from '../db/postgres.js';
 import { newObjectId } from '../db/schema/columns.js';
@@ -129,6 +131,29 @@ export function hashLegalContent(document: Parameters<typeof contentOf>[0]): {
 
 function headingOf(section: Section | undefined): string | null {
   return typeof section?.heading === 'string' ? section.heading : null;
+}
+
+/**
+ * The spec for `legal:sync --slug <slug> --file <path>`.
+ *
+ * A slug in `LEGAL_PAGES` keeps its pinned count and anchors (`--file` only
+ * says where to read it from). Any other page gets a spec made from the file
+ * itself: its own section count and no pinned anchors, so the only guard is the
+ * published-structure one, which still refuses to drop, rename or reorder
+ * sections the row already has. Pin a page in `LEGAL_PAGES` to guard its anchors.
+ */
+export function resolveLegalSpec(request: { slug?: string; file?: string }): LegalPageSpec {
+  const known = LEGAL_PAGES.find((candidate) => candidate.slug === request.slug);
+  if (!request.file) {
+    if (!known) throw new Error(`unknown slug "${request.slug}": pass --file <path>`);
+    return known;
+  }
+  const file = pathToFileURL(path.resolve(request.file)).href;
+  if (known) return { ...known, file };
+  const document = JSON.parse(readFileSync(new URL(file), 'utf8')) as LegalDocument;
+  const slug = request.slug ?? document.slug;
+  if (typeof slug !== 'string' || !slug) throw new Error(`${request.file} names no slug`);
+  return { slug, file, sectionCount: document.sections.length, anchors: {} };
 }
 
 function readDocument(directory: URL, spec: LegalPageSpec): LegalDocument {

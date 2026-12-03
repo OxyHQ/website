@@ -11,6 +11,7 @@ Check before merging, against a database that holds the current row:
 ```bash
 bun run legal:sync --dry-run   # old and new hash and byte size, what would change; writes nothing
 bun run legal:sync             # the same write the boot step does
+bun run legal:sync --slug legal-x --file path/to/x.cms.json   # one document, even one not in LEGAL_PAGES yet
 ```
 
 ## What it does and does not do
@@ -26,5 +27,7 @@ A document that fails a guard is logged as `[legal-sync] refused …`, left as i
 
 - **Spec** (`LEGAL_PAGES` in `legalPages.ts`): the section count and the headings behind pinned anchors. Section `n` renders as `#section-n`, and those anchors are linked from the Terms, product pages and sent emails (Terms: `#section-12` Paid services, `#section-26` Annex D, `#section-27` Annex C).
 - **Published structure**: every section already in the row keeps its place and heading. A section can be appended; none can be dropped, renamed or reordered.
+
+A page outside `LEGAL_PAGES` synced with `--slug`/`--file` is specced from its own file (its section count, no pinned anchors); the published-structure guard still applies. Add the page to `LEGAL_PAGES` for it to sync at boot and to pin its anchors.
 
 A deliberate structural change updates `LEGAL_PAGES` in the same PR; if it renames or reorders published sections it also needs a one-off edit of the row by the owner, because the sync will not do it.

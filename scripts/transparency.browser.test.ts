@@ -219,7 +219,38 @@ try {
           'Annex C: Model withdrawal form',
         );
         assert.equal(
-          await staticPage.getByText(/^B4\.1A Donations to verified non-profits: 0%\./).count(),
+          await staticPage
+            .getByText(
+              /^A4\.3 Informational boxes\. Mention may show its own informational boxes on certain current topics\. They are editorial content of Oxy Platforms, Inc\./,
+            )
+            .count(),
+          1,
+        );
+        assert.equal(
+          await staticPage
+            .getByText(/Opinions attributed to third parties are theirs, not Mention's\.$/)
+            .count(),
+          1,
+        );
+        // A4.3 is a paragraph of Annex A, not a heading: A5 keeps its place.
+        assert.equal(
+          await staticPage.locator('#section-24-heading-5').textContent(),
+          'A5. Mention Plus',
+        );
+        assert.equal(
+          await staticPage
+            .getByText(
+              /^B4\.1A Donations to verified non-profits: 0%\. Oxy charges no Peable fee on donations made through Peable or Mention to a charity or non-profit that Oxy has verified as a registered non-profit with no sanctions or terrorist-financing listings\. The donation goes straight to the charity's own account; Oxy never holds it\./,
+            )
+            .count(),
+          1,
+        );
+        assert.equal(
+          await staticPage
+            .getByText(
+              /Oxy may remove a charity from this rate, or from Peable, if it no longer meets these conditions\.$/,
+            )
+            .count(),
           1,
         );
         assert.equal(
@@ -229,11 +260,12 @@ try {
         assert.equal(
           await staticPage
             .getByText(
-              /^D6\.3 Business Boost allowance\. Each paid Business plan includes Boost worth US\$50 a month/,
+              /^D6\.3 Business Boost allowance\. Each paid Business plan includes Boost worth US\$50 a month \(or the equivalent shown at checkout in your currency\), which the organisation's Mention accounts can spend on the posts they choose\./,
             )
             .count(),
           1,
         );
+        assert.equal(await staticPage.getByText(/sponsored placement or paid Boost/).count(), 0);
         assert.equal(
           await staticPage.getByText(/Mention does not add a label to boosted posts\./).count(),
           1,

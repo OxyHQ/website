@@ -11,6 +11,7 @@ import { ensureApp } from '../test/app.js';
 import {
   hashLegalContent,
   LEGAL_PAGES,
+  resolveLegalSpec,
   type LegalPageSpec,
   structureProblem,
   syncLegalPages,
@@ -237,4 +238,82 @@ describe('the legal documents in the repository', () => {
       expect(hashLegalContent(content).hash).toHaveLength(64);
     },
   );
+});
+
+describe('resolveLegalSpec', () => {
+  test('a pinned slug keeps its spec, with or without a file', () => {
+    const pinned = LEGAL_PAGES[0];
+    expect(resolveLegalSpec({ slug: pinned.slug })).toBe(pinned);
+    const moved = resolveLegalSpec({ slug: pinned.slug, file: 'elsewhere.json' });
+    expect(moved.sectionCount).toBe(pinned.sectionCount);
+    expect(moved.anchors).toEqual(pinned.anchors);
+    expect(moved.file).toMatch(/^file:\/\/\/.*elsewhere\.json$/);
+  });
+
+  test('another page is specced from its own file and syncs through the same guards', async () => {
+    const file = path.join(folder, 'adhoc.cms.json');
+    writeFileSync(file, JSON.stringify(document({ slug: 'legal-adhoc' })));
+    const adhoc = resolveLegalSpec({ file });
+    expect(adhoc).toMatchObject({ slug: 'legal-adhoc', sectionCount: 3, anchors: {} });
+
+    const log = () => {};
+    expect((await syncLegalPages({ specs: [adhoc], log }))[0].status).toBe('created');
+    expect((await syncLegalPages({ specs: [adhoc], log }))[0].status).toBe('unchanged');
+    expect((await syncLegalPages({ specs: [adhoc], log, dryRun: true }))[0].dryRun).toBe(true);
+  });
+
+  test('an unknown slug without a file is an error', () => {
+    expect(() => resolveLegalSpec({ slug: 'legal-nope' })).toThrow('pass --file');
+  });
+});
+
+describe('the Terms clauses of the unified document', () => {
+  const clause = async (index: number, start: string) => {
+    const terms = (await Bun.file(
+      new URL('../../content/legal/terms.cms.json', import.meta.url),
+    ).json()) as ReturnType<typeof document>;
+    const html = String(terms.sections[index].content);
+    const from = html.indexOf(`<p>${start}`);
+    expect(from).toBeGreaterThan(-1);
+    return html.slice(from, html.indexOf('</p>', from));
+  };
+
+  test('A4.3 sits in Annex A after A4.2, before A5, with no heading of its own', async () => {
+    const annexA = String(
+      (
+        (await Bun.file(new URL('../../content/legal/terms.cms.json', import.meta.url)).json()) as {
+          sections: { content: string }[];
+        }
+      ).sections[23].content,
+    );
+    expect(annexA).toMatch(
+      /<p>A4\.2 .*?<\/p><p>A4\.3 <strong>Informational boxes\.<\/strong> .*?<\/p><h3>A5\. /,
+    );
+    expect(await clause(23, 'A4.3')).toContain(
+      "do not change the visibility or ranking of users' posts",
+    );
+  });
+
+  test('B4.1A sits in Annex B between B4.1 and B4.2', async () => {
+    const annexB = String(
+      (
+        (await Bun.file(new URL('../../content/legal/terms.cms.json', import.meta.url)).json()) as {
+          sections: { content: string }[];
+        }
+      ).sections[24].content,
+    );
+    expect(annexB).toMatch(/<p>B4\.1 .*?<\/p><p>B4\.1A .*?<\/p><p>B4\.2 /);
+    expect(await clause(24, 'B4.1A')).toContain('Oxy never holds it');
+  });
+
+  test('D6.3 follows D6.2 in Annex D and states the allowance', async () => {
+    const text = await clause(25, 'D6.3');
+    expect(text).toContain('Business Boost allowance');
+    expect(text).toContain(
+      "which the organisation's Mention accounts can spend on the posts they choose",
+    );
+    expect(text).toContain('US$50');
+    expect(text).toContain('Mention does not add a label to boosted posts');
+    expect(text).not.toContain('sponsored placement or paid Boost');
+  });
 });
