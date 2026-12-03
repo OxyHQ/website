@@ -17,7 +17,7 @@ import { chromium, type BrowserContext, type Request } from 'playwright';
 import { strict as assert } from 'node:assert';
 import { COUNTER_NOTICE_STATEMENTS } from '@oxy.so/contracts';
 
-const OXY_API = (process.env.VITE_OXY_API || 'https://api.oxy.so').replace(/\/+$/, '');
+const OXY_API = 'https://api.oxy.so';
 const PATH = '/transparency/legal/counter-notice/';
 
 const reserved = Bun.serve({ port: 0, fetch: () => new Response('reserved') });

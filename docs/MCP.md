@@ -151,13 +151,14 @@ admin permission.
   reference. A delete refuses media still referenced unless `force`, withdraws
   the reference (queued in `oxy_file_reference_removals` and swept if Oxy is
   away) and deletes the file once no row uses it.
-- **Diagnostics.** `debug_upload_test` exists only with
-  `MCP_ENABLE_DIAGNOSTICS=true`, and deletes the row it wrote in `finally`.
+- **Diagnostics.** `debug_upload_test` exists only while
+  `DIAGNOSTIC_TOOLS_ENABLED` (`server/mcp/catalog.ts`) is on, which no deploy
+  sets, and deletes the row it wrote in `finally`.
 
 ## Limits, protocol and telemetry
 
 - **Usage limits.** Each account spends cost units per minute (read 1, write 5,
-  upload/bulk/sync 25; `MCP_RATE_LIMIT_PER_MINUTE`, default 600), counted in
+  upload/bulk/sync 25; `config.mcp.rateLimitPerMinute`, 600), counted in
   `mcp_rate_limits` so the limit holds across tasks. Over the limit a call is
   `rate_limited` with `retryAfterSeconds`. Only the account id and a count are
   stored; a counter failure lets the call through rather than failing all traffic.

@@ -9,7 +9,7 @@
 import { chromium, type Request } from 'playwright';
 import { strict as assert } from 'node:assert';
 
-const OXY_API = (process.env.VITE_OXY_API || 'https://api.oxy.so').replace(/\/+$/, '');
+const OXY_API = 'https://api.oxy.so';
 const PATH = '/transparency/legal/report-content/';
 
 const reserved = Bun.serve({ port: 0, fetch: () => new Response('reserved') });

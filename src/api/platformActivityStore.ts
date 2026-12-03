@@ -1,5 +1,6 @@
 import { parseInfrastructureSnapshot } from '../../server/contracts/platformInfrastructure';
 import { io, type Socket } from 'socket.io-client';
+import { OXY_API } from '../lib/oxyApi';
 import type { InfraStatusNode } from './hooks';
 import { activityWindow } from './platformActivityWindow';
 
@@ -29,7 +30,6 @@ interface PlatformActivityState {
   infrastructure: InfraStatusNode[] | null;
 }
 
-const OXY_API = (import.meta.env.VITE_OXY_API as string | undefined) || 'https://api.oxy.so';
 const RECONNECT_DELAY_MS = 500;
 const MAX_RECONNECT_DELAY_MS = 10_000;
 const CONNECTION_TIMEOUT_MS = 10_000;

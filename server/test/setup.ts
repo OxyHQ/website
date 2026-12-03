@@ -47,18 +47,19 @@ async function freePort(): Promise<number> {
 }
 process.env.PORT = String(await freePort());
 process.env.TEST_FAKE_OXY_PORT = String(await freePort());
-process.env.OXY_API_BASE = `http://localhost:${process.env.TEST_FAKE_OXY_PORT}`;
-process.env.MCP_RESOURCE_URL = `http://localhost:${process.env.PORT}/mcp`;
-process.env.CORS_ORIGIN = 'https://site.test';
-process.env.CDN_BASE_URL = 'https://cdn.test';
 // The legacy media store (R2): a local endpoint no test reaches; `services/s3.js` is mocked below.
-process.env.R2_BUCKET ??= 'website-legacy-test';
 process.env.R2_ENDPOINT ??= 'http://127.0.0.1:9000';
 process.env.R2_ACCESS_KEY_ID ??= 'test';
 process.env.R2_SECRET_ACCESS_KEY ??= 'test';
-process.env.OXY_CLOUD_URL = 'https://cloud.test';
 process.env.OXY_FILES_WEBHOOK_SECRET = 'whsec_test';
-process.env.OXY_APPLICATION_ID = 'website-test-app';
+
+// Everything else is a constant in `config`, so the suite overrides the object,
+// before any module that reads it at load time (`oxyService`, `s3`) is imported.
+const { config } = await import('../config.js');
+config.oxyApiBase = `http://localhost:${process.env.TEST_FAKE_OXY_PORT}`;
+config.oxyApplicationId = 'website-test-app';
+config.oxyFiles.cloudUrl = 'https://cloud.test';
+config.s3.cdnBaseUrl = 'https://cdn.test';
 
 // ── Object storage double ──────────────────────────────────────────────────
 

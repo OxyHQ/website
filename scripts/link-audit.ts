@@ -28,7 +28,7 @@ import { isSpaFallbackPath } from '../src/lib/spaFallback';
 
 const ROOT = path.resolve(import.meta.dir, '..');
 const DIST = path.join(ROOT, 'dist');
-const SITE_ORIGIN = process.env.SITE_URL || 'https://oxy.so';
+const SITE_ORIGIN = 'https://oxy.so';
 
 interface Rule {
   from: string;

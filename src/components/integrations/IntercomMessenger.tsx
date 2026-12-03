@@ -65,8 +65,7 @@ function installIntercom(appId: string) {
 export default function IntercomMessenger() {
   const { pathname } = useLocation();
   const { user, isAuthenticated, isAuthResolved, canUsePrivateApi } = useAuth();
-  const appId =
-    (import.meta.env.VITE_INTERCOM_APP_ID as string | undefined)?.trim() || INTERCOM_APP_ID;
+  const appId = INTERCOM_APP_ID;
   const disabled = isFairCoinHost() || pathname === '/admin' || pathname.startsWith('/admin/');
   const [activated, setActivated] = useState(false);
   const [conversation, setConversation] = useState<IntercomConversationRequest | null>(null);

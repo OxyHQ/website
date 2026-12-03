@@ -128,15 +128,13 @@ const SustainPage = lazy(() => import('./pages/SustainPage'));
 const OldHomePage = lazy(() => import('./pages/OldHomePage'));
 const HorizonPage = lazy(() => import('./pages/HorizonPage'));
 
-// Registered Oxy OAuth client id for the public website, read from the site's
-// standard `VITE_*` env convention. The deploy workflow injects the PRODUCTION
-// id from the `VITE_OXY_CLIENT_ID` secret; the committed value below is only a
-// fallback so a local build runs unconfigured. It is deliberately NOT the
-// production id — a fallback that happens to be correct in production hides the
-// case where the env var stops being injected, because nothing then changes.
-const OXY_CLIENT_ID =
-  (import.meta.env.VITE_OXY_CLIENT_ID as string | undefined) ||
-  'oxy_dk_e572a3df046f98c2c29098f1349a7927183751e08ca2b757';
+// Registered Oxy OAuth client ids for the public website. A client id travels
+// inside the bundle, so it is public by construction and lives here, not in the
+// environment. `vite dev` uses the development application; every build uses
+// the production one.
+const OXY_PRODUCTION_CLIENT_ID = 'oxy_dk_f9a8aea3575c7890ef89c906e8f117a2795976b43a37c85f';
+const OXY_DEVELOPMENT_CLIENT_ID = 'oxy_dk_e572a3df046f98c2c29098f1349a7927183751e08ca2b757';
+const OXY_CLIENT_ID = import.meta.env.DEV ? OXY_DEVELOPMENT_CLIENT_ID : OXY_PRODUCTION_CLIENT_ID;
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();

@@ -42006,7 +42006,7 @@
             },
             {
               "slug": "boost",
-              "title": "Paid Boost is disabled",
+              "title": "Paid Boost",
               "file": "mention/main/boost.md",
               "order": 1000,
               "section": "guides"

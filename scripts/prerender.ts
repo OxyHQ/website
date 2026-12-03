@@ -177,7 +177,7 @@ const SEO_API = `${API_BASE}/api/seo`;
 const LOCALES_API = `${API_BASE}/api/locales`;
 
 /** Canonical public origin, used to absolutise OG image URLs. */
-const SITE_URL = process.env.SITE_URL || 'https://oxy.so';
+const SITE_URL = 'https://oxy.so';
 
 /** Per-route SEO contract. Mirrors `<SEO>`'s prop interface. */
 interface SEOProps {
@@ -2062,7 +2062,7 @@ async function main(): Promise<void> {
 
   console.log(`[prerender] rendering ${jobs.length} routes…`);
 
-  const CONCURRENCY = Number(process.env.PRERENDER_CONCURRENCY ?? 16);
+  const CONCURRENCY = 16;
   let cursor = 0;
   let succeeded = 0;
   let failed = 0;

@@ -158,7 +158,7 @@ an invented one is not.
 ### Build-time snapshot and runtime refresh
 
 ```text
-build   OXY_PUBLIC_CATALOG_URL set?  ── yes ─▶ fetch ─▶ validate ─▶ strip internal ─▶ write snapshot
+build   PUBLIC_CATALOG_URL set?     ── yes ─▶ fetch ─▶ validate ─▶ strip internal ─▶ write snapshot
                 │                                            │
                 no                                        failure
                 │                                            │

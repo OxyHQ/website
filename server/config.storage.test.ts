@@ -19,7 +19,6 @@ function storage(env: Record<string, string>) {
 }
 
 const R2 = {
-  R2_BUCKET: 'oxy-website-legacy-media',
   R2_ENDPOINT: 'https://acct.r2.cloudflarestorage.com',
   R2_ACCESS_KEY_ID: 'id',
   R2_SECRET_ACCESS_KEY: 'secret',
@@ -47,6 +46,6 @@ describe('the legacy images store', () => {
   });
 
   it('refuses half an R2 configuration', () => {
-    expect(storage({ R2_BUCKET: 'oxy-website-legacy-media' })).toHaveProperty('error');
+    expect(storage({ R2_ENDPOINT: R2.R2_ENDPOINT })).toHaveProperty('error');
   });
 });

@@ -1,6 +1,3 @@
-import { z } from 'zod';
-import { config } from '../config.js';
-
 /**
  * Priority tiers for the feature board.
  *
@@ -11,9 +8,8 @@ import { config } from '../config.js';
  * vote does not flip its label back and forth, because leaving a tier takes a
  * real retreat rather than one vote.
  *
- * Tiers are configuration, not constants baked into a handler: set
- * `FEATURE_PRIORITY_TIERS` to a JSON array of the same shape to override the
- * table below without a deploy of new code.
+ * The table is `DEFAULT_PRIORITY_TIERS` below; changing it is a reviewed
+ * commit, not an environment variable.
  */
 export interface PriorityTier {
   /** Stable identifier exposed in the API and used by the SPA. */
@@ -62,17 +58,6 @@ const DEFAULT_PRIORITY_TIERS: PriorityTier[] = [
   },
 ];
 
-const tierSchema = z.object({
-  key: z.string().min(1),
-  label: z.string().min(1),
-  color: z.string().regex(/^[0-9a-fA-F]{6}$/, 'color must be six hex digits without a leading #'),
-  description: z.string().min(1),
-  enterAt: z.number().int().positive(),
-  exitAt: z.number().int().nonnegative(),
-});
-
-const tierListSchema = z.array(tierSchema).min(1);
-
 /**
  * A tier table is only usable if every tier can actually be entered and left.
  * Rejecting a bad table at boot beats discovering at reconcile time that two
@@ -104,48 +89,19 @@ function assertUsable(tiers: PriorityTier[]): void {
   }
 }
 
-/**
- * Parse the configured tier table, falling back to the default one.
- *
- * Throws on a malformed override rather than silently reverting to the
- * defaults: a typo in the environment must not quietly relabel every issue in
- * every tracked repo.
- */
-function resolvePriorityTiers(raw: string): PriorityTier[] {
-  if (!raw.trim()) {
-    assertUsable(DEFAULT_PRIORITY_TIERS);
-    return DEFAULT_PRIORITY_TIERS;
-  }
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    throw new Error('FEATURE_PRIORITY_TIERS is not valid JSON');
-  }
-
-  const result = tierListSchema.safeParse(parsed);
-  if (!result.success) {
-    throw new Error(
-      `FEATURE_PRIORITY_TIERS is invalid: ${result.error.issues.map((issue) => `${issue.path.join('.')} ${issue.message}`).join('; ')}`,
-    );
-  }
-
-  const tiers = [...result.data].sort((a, b) => a.enterAt - b.enterAt);
-  assertUsable(tiers);
-  return tiers;
-}
-
 let cachedTiers: PriorityTier[] | null = null;
 
 /**
  * The tier table this process runs with.
  *
- * Parsed once and reused: it is read per issue during a reconcile and per issue
- * again when the board serialises its response. Call it once at boot so a
- * malformed `FEATURE_PRIORITY_TIERS` fails there rather than on a request.
+ * Validated once and reused: it is read per issue during a reconcile and per
+ * issue again when the board serialises its response. Call it once at boot so
+ * an unusable table fails there rather than on a request.
  */
 export function getPriorityTiers(): PriorityTier[] {
-  if (!cachedTiers) cachedTiers = resolvePriorityTiers(config.featureBoard.priorityTiers);
+  if (!cachedTiers) {
+    assertUsable(DEFAULT_PRIORITY_TIERS);
+    cachedTiers = DEFAULT_PRIORITY_TIERS;
+  }
   return cachedTiers;
 }

@@ -32,16 +32,17 @@ hero CTA and existing purchase operations remain unchanged.
 
 ## Intake and approval boundary
 
-Intake defaults to closed. Publishing the code does not open it. Before activation,
-the owner must approve a reviewer, retention period and privacy contact, along
-with the public activation requirements in the issue. Only then configure:
+Intake opens only by a reviewed commit. The owner must approve a reviewer,
+retention period and privacy contact, along with the public activation
+requirements in the issue. Only then change the constants in
+`server/constants/faircoinParticipation.ts`:
 
-- `FAIRCOIN_APPLICATIONS_ENABLED=true`
-- `FAIRCOIN_APPLICATION_REVIEWER`: responsible reviewer, not an authorization grant
-- `FAIRCOIN_APPLICATION_RETENTION_DAYS`: approved integer from 1 to 365
-- `FAIRCOIN_APPLICATION_PRIVACY_CONTACT`: approved email for deletion requests
+- `enabled`
+- `reviewer`: responsible reviewer, not an authorization grant
+- `retentionDays`: approved integer from 1 to 365
+- `privacyContact`: approved email for deletion requests
 
-Configuration is validated before listening. These settings do not change the
+The values are validated before listening. These settings do not change the
 program's `preparation` state, authorize rewards or enable public offers.
 
 The form asks about a project, private contact email, offer, needs, capacity,
