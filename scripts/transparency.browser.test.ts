@@ -201,16 +201,16 @@ try {
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   try {
     const staticPage = await noScript.newPage();
-    for (const [path, title, sections, hash, heading] of [
-      ['terms', 'Terms & Conditions', 27, 'section-25', 'Annex B: Peable'],
-      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable'],
+    for (const [path, title, sections, hash, heading, updated] of [
+      ['terms', 'Terms & Conditions', 28, 'section-25', 'Annex B: Peable', '3 December 2026'],
+      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '2 December 2026'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
       assert.equal(response?.status(), 200);
       assert.equal(await staticPage.locator('main h1').textContent(), title);
       assert.equal(await staticPage.locator('main h2[id^="section-"]').count(), sections);
       assert.equal(await staticPage.locator(`#${hash}`).textContent(), heading);
-      assert.equal(await staticPage.getByText('Last updated 2 December 2026.').count(), 1);
+      assert.equal(await staticPage.getByText(`Last updated ${updated}.`).count(), 1);
       if (path === 'terms') {
         assert.equal(await staticPage.locator('#section-24-heading-6').textContent(), 'A6. Boost');
         assert.equal(
@@ -221,6 +221,10 @@ try {
         assert.equal(
           await staticPage.locator('#section-27').textContent(),
           'Annex C: Model withdrawal form',
+        );
+        assert.equal(
+          await staticPage.locator('#section-28').textContent(),
+          'Annex E: Gemies credits',
         );
         assert.equal(
           await staticPage
