@@ -128,7 +128,8 @@ function vendorChunk(id: string): string | undefined {
   }
   if (inPkg('framer-motion', 'motion-dom', 'motion-utils')) return 'vendor-motion';
   if (inPkg('swiper')) return 'vendor-carousel';
-  if (inPkg('@scalar')) return 'vendor-scalar';
+  // Keep Scalar's default import boundaries. Grouping all of @scalar puts the
+  // REST viewer in the initial chunk through Zod, which public content also uses.
   if (inPkg('react', 'react-dom', 'react-router', 'react-router-dom', 'scheduler')) {
     return 'vendor-react';
   }

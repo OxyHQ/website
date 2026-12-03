@@ -256,6 +256,9 @@ try {
     );
   }
 
+  await openRoute('/developers/docs/api/');
+  await page.getByRole('heading', { name: 'Oxy REST API', exact: true }).waitFor();
+
   await openRoute('/developers/docs/bloom/playground');
   await page.waitForURL(`${origin}/developers/docs/bloom/components/`);
   await page.getByPlaceholder('Search buttons, composers, calendars…').waitFor();
