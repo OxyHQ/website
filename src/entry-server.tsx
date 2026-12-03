@@ -1,8 +1,8 @@
 /**
  * entry-server.tsx — build-time SEO renderer.
  *
- * Vite builds this file into a Node-loadable ESM bundle with two exports, one
- * per half of the document `scripts/prerender.ts` writes:
+ * Vite builds this file into a Node-loadable ESM bundle for the two halves of
+ * the document `scripts/prerender.ts` writes:
  *   - `renderSEO(props)` mounts the `<SEO>` component (the canonical source of
  *     every meta tag the site ships) and returns a `<head>` fragment.
  *   - `renderMarkdownBody(markdown)` renders a page's prose with the same
@@ -28,9 +28,8 @@
  * `src/components/SEO.tsx`, every prerendered page picks it up
  * automatically on the next build.
  *
- * `ArticleMarkdown` is the one page-tree component this file does mount, and it
- * can be because its whole import graph is react-markdown — nothing
- * platform-specific. A marketing page, built from components rather than prose,
+ * This entry also mounts shared article and Newsroom index components whose
+ * imports are safe in Node. A marketing page, built from components rather than prose,
  * still ships the shell: there is no honest text to emit for it, and a heading
  * that merely repeats the page's own `<title>` is not content.
  *
@@ -44,6 +43,14 @@ import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { renderToString, renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { NewsCardTile } from './components/newsroom/NewsCardTile';
+import {
+  NewsroomArticleGrid,
+  NewsroomHeading,
+  NewsroomIndexFrame,
+} from './components/newsroom/NewsroomIndexFrame';
+import type { NewsroomPostSummary } from './data/newsroom';
+import type { Translations } from './lib/i18n/locales/en';
 import SEO from './components/SEO';
 import { serializeStructuredData } from './lib/structuredData';
 import ArticleMarkdown from './components/newsroom/article/ArticleMarkdown';
@@ -99,6 +106,34 @@ export function renderNewsroomBody(
       </main>
     </MemoryRouter>,
   );
+}
+
+export function renderNewsroomIndex(
+  posts: NewsroomPostSummary[],
+  copy: Translations['newsroom'],
+): { body: string; head: string } {
+  const markup = renderToStaticMarkup(
+    <MemoryRouter>
+      <NewsroomIndexFrame heading={<NewsroomHeading>{copy.heading}</NewsroomHeading>}>
+        <NewsroomArticleGrid
+          articles={posts}
+          featuredHeading={copy.featuredHeading}
+          renderCard={(article, featured) => (
+            <NewsCardTile
+              key={article._id ?? article.slug}
+              article={article}
+              featured={featured}
+              staticTheme={article.themePreset}
+            />
+          )}
+        />
+      </NewsroomIndexFrame>
+    </MemoryRouter>,
+  );
+  // React emits the featured image's preload before the main element. Place
+  // that hint in the document head so the browser only parses it once.
+  const main = markup.indexOf('<main');
+  return { head: markup.slice(0, main), body: markup.slice(main) };
 }
 
 /** Serialize route-specific JSON-LD with the same escaping as the client. */
