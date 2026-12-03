@@ -107,9 +107,12 @@ export interface ReconcileReport {
  * visitors see on the site. Site votes alone would ignore everyone who upvoted
  * on GitHub, and reactions alone would ignore everyone who upvoted here.
  */
-export async function reconcileFeaturePriorities(): Promise<ReconcileReport> {
+export async function reconcileFeaturePriorities(
+  options: { dryRun?: boolean } = {},
+): Promise<ReconcileReport> {
   const tiers = getPriorityTiers();
-  const dryRun = config.featureBoard.priorityDryRun;
+  // Computes the label changes and reports them without writing to GitHub.
+  const dryRun = options.dryRun ?? false;
   const report: ReconcileReport = { dryRun, checked: 0, unchanged: 0, changes: [], errors: [] };
 
   const repos = await listFeatureRepos();
@@ -200,11 +203,10 @@ export async function reconcileFeaturePriorities(): Promise<ReconcileReport> {
  *
  * Does nothing without a write token, rather than failing once an hour forever:
  * an install that has not provisioned `FEATURE_BOARD_GITHUB_TOKEN` still serves
- * the board and still counts votes, it just does not write labels. Dry run is
- * the exception, since it never writes anyway.
+ * the board and still counts votes, it just does not write labels.
  */
 export function startFeaturePriorityInterval(): void {
-  if (!config.featureBoard.githubToken && !config.featureBoard.priorityDryRun) {
+  if (!config.featureBoard.githubToken) {
     console.warn('[feature-priority] disabled: FEATURE_BOARD_GITHUB_TOKEN is not set');
     return;
   }
@@ -214,7 +216,7 @@ export function startFeaturePriorityInterval(): void {
       .then((report) => {
         if (report.changes.length > 0 || report.errors.length > 0) {
           console.log(
-            `[feature-priority] reconciled ${report.checked} issues: ${report.changes.length} changed, ${report.errors.length} failed${report.dryRun ? ' (dry run)' : ''}`,
+            `[feature-priority] reconciled ${report.checked} issues: ${report.changes.length} changed, ${report.errors.length} failed`,
           );
         }
       })
@@ -229,6 +231,6 @@ export function startFeaturePriorityInterval(): void {
   interval.unref?.();
 
   console.log(
-    `[feature-priority] background reconcile started (every ${config.featureBoard.priorityReconcileMinutes} min${config.featureBoard.priorityDryRun ? ', dry run' : ''})`,
+    `[feature-priority] background reconcile started (every ${config.featureBoard.priorityReconcileMinutes} min)`,
   );
 }

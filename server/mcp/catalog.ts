@@ -42,19 +42,24 @@ export const WRITE_SCOPE = 'website.write';
  */
 export const OPTIONAL_TOOLS: ReadonlySet<string> = new Set(['debug_upload_test']);
 
+/**
+ * Whether the maintenance tools in `OPTIONAL_TOOLS` are registered. Off in
+ * every environment; turn it on in a branch to run them, never in a deploy.
+ */
+const DIAGNOSTIC_TOOLS_ENABLED = false;
+
 interface CollectedTool extends ToolDefinition {
   domain: string;
 }
 
 function collectTools(): CollectedTool[] {
   const definitions: CollectedTool[] = [];
-  const diagnostics = process.env.MCP_ENABLE_DIAGNOSTICS === 'true';
   for (const [domain, register] of TOOL_DOMAINS) {
     const registrar: ToolRegistrar = {
       tool(name, description, shape, handler, options = {}) {
         if (definitions.some((definition) => definition.name === name))
           throw new Error(`Duplicate MCP tool: ${name}`);
-        if (OPTIONAL_TOOLS.has(name) && !diagnostics) return;
+        if (OPTIONAL_TOOLS.has(name) && !DIAGNOSTIC_TOOLS_ENABLED) return;
         // Every write accepts an idempotency key: that is what the catalog's
         // `idempotency: 'supported'` promises (see idempotency.ts).
         const writes = MCP_TOOL_ACCESS[name]?.kind === 'write';

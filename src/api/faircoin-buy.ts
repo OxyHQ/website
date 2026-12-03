@@ -4,16 +4,12 @@
  * Talks to the bridge orchestrator at https://bridge.fairco.in. The shape
  * mirrors FAIRWallet's native client (src/api/buy.ts) so any change to the
  * backend contract lands in both surfaces in a single pass.
- *
- * The base URL is overridable via a Vite env (`VITE_FAIRCOIN_BRIDGE_URL`) so
- * preview builds can point at staging without a recompile.
  */
-const DEFAULT_BRIDGE_BASE_URL = 'https://bridge.fairco.in';
+const BRIDGE_BASE_URL = 'https://bridge.fairco.in';
 
 /** Bridge origin for every FairCoin bridge caller. Owned here; imported elsewhere. */
 export function getBridgeBaseUrl(): string {
-  const override = (import.meta.env.VITE_FAIRCOIN_BRIDGE_URL as string | undefined) ?? '';
-  return override.length > 0 ? override : DEFAULT_BRIDGE_BASE_URL;
+  return BRIDGE_BASE_URL;
 }
 
 export type PaymentCurrency = 'USDC_BASE' | 'ETH_BASE' | 'ETH_MAINNET' | 'BTC' | 'CARD';

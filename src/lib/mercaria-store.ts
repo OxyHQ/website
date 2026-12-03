@@ -11,9 +11,14 @@ import {
 import { OXY_STORE_ID, OXY_STORE_OWNER_ACCOUNT_ID } from '../data/store-config';
 import type { StoreProduct } from '../data/store';
 
+/**
+ * Development only: set to true in a local branch to browse the mock catalogue
+ * instead of the live store. Never has an effect in a build.
+ */
+const STORE_PREVIEW: boolean = false;
+
 /** Public store identity, never a merchant credential or a mutable handle. */
-export const mercariaStoreId =
-  import.meta.env?.DEV && import.meta.env?.VITE_STORE_PREVIEW === 'true' ? null : OXY_STORE_ID;
+export const mercariaStoreId = import.meta.env?.DEV && STORE_PREVIEW ? null : OXY_STORE_ID;
 export const mercaria = createMercariaClient();
 
 export function belongsToStore(product: MercariaProductSummary, storeId: string) {

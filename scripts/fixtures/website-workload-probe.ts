@@ -12,7 +12,6 @@ process.env.AWS_SECRET_ACCESS_KEY = 'fixture';
 process.env.AWS_SESSION_TOKEN = 'fixture';
 process.env.AWS_CREDENTIAL_EXPIRATION = new Date(Date.now() + 3600000).toISOString();
 process.env.AWS_REGION = 'us-west-2';
-process.env.R2_BUCKET = 'fixture';
 process.env.R2_ENDPOINT = 'http://127.0.0.1:9';
 process.env.R2_ACCESS_KEY_ID = 'fixture';
 process.env.R2_SECRET_ACCESS_KEY = 'fixture';
@@ -86,8 +85,11 @@ await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
 const address = server.address();
 assert.ok(address && typeof address !== 'string');
 const origin = `http://127.0.0.1:${address.port}`;
-process.env.OXY_API_BASE = origin;
-process.env.CLARITY_API_URL = origin;
+// The Oxy and Clarity endpoints are constants in `config`; point them at the fake
+// before `oxyService` and `careers` read them at load time.
+const { config } = await import('../../server/config');
+config.oxyApiBase = origin;
+config.clarity.apiUrl = origin;
 const { oxyService, oxyTransport } = await import('../../server/services/oxyService');
 const { createMcpCatalogRegistration } = await import(
   '../../server/services/mcpCatalogRegistration'

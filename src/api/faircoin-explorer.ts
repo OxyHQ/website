@@ -10,8 +10,7 @@ import { z } from 'zod';
 export const FAIRCOIN_EXPLORER_URL = 'https://explorer.fairco.in';
 
 function getExplorerBase(): string {
-  const override = (import.meta.env?.VITE_FAIRCOIN_EXPLORER_URL as string | undefined) ?? '';
-  return override.length > 0 ? override.replace(/\/$/, '') : FAIRCOIN_EXPLORER_URL;
+  return FAIRCOIN_EXPLORER_URL;
 }
 
 const optionalAmount = z.number().finite().nonnegative().nullable().default(null);

@@ -423,7 +423,7 @@ export function registerMediaTools(server: ToolRegistrar): void {
 
   server.tool(
     'debug_upload_test',
-    "Maintenance only (enabled with MCP_ENABLE_DIAGNOSTICS). Has Oxy Files import an image URL as one of the site's files, writes a media row holding it, then deletes that row again (withdrawing its reference, and deleting the file unless another row uses it), reporting which step failed.",
+    "Maintenance only (registered only while DIAGNOSTIC_TOOLS_ENABLED is on). Has Oxy Files import an image URL as one of the site's files, writes a media row holding it, then deletes that row again (withdrawing its reference, and deleting the file unless another row uses it), reporting which step failed.",
     {
       url: sourceUrlInput.describe('URL of an image to test importing'),
     },

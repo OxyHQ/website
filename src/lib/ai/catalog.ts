@@ -28,6 +28,14 @@ import { AVAILABILITY_STATES, isPubliclyListable } from './availability';
  */
 export const CATALOG_SCHEMA_VERSION = 1;
 
+/**
+ * Where the control plane publishes the public catalogue (OxyHQ/oxy#972).
+ * Unset until it does: the committed snapshot stands, the build and the browser
+ * both keep it, and a public static build never needs a reachable private
+ * service. Set it here, in a reviewed commit, when the endpoint exists.
+ */
+export const PUBLIC_CATALOG_URL: string | undefined = undefined;
+
 /** A decimal amount as written, e.g. `"0.60"`. Never parsed as a float here. */
 const decimalString = z
   .string()
