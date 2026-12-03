@@ -1,6 +1,10 @@
 # Legal page sync
 
-`content/legal/terms.cms.json` and `privacy.cms.json` are the source of the legal pages. The prerendered HTML reads them at build time; browsers that run JavaScript read the CMS rows (`legal-terms`, `legal-privacy`) through `GET /api/pages/:slug`. The sync keeps the two equal, with no token.
+`content/legal/*.cms.json` are the source of the legal pages: `terms` and `privacy`, and the six CrowdSource documents (`crowdsource-terms`, `crowdsource-privacy`, `crowdsource-api`, `crowdsource-integrators`, `crowdsource-catalog`, `crowdsource-council`). The prerendered HTML reads them at build time; browsers that run JavaScript read the CMS rows (`legal-terms`, `legal-privacy`, `legal-crowdsource-terms` and so on) through `GET /api/pages/:slug`. The sync keeps the two equal, with no token.
+
+A new document needs four things in one PR: its `content/legal/<path>.cms.json`, an entry in `LEGAL_DOCUMENTS` (`src/lib/transparency.ts`, which gives it the route `/transparency/legal/<path>/`, the `/legal/<path>` redirect, the sitemap and search entries and the index card), an entry in `LEGAL_PAGES` (`server/services/legalPages.ts`) and a line in `legalPublications` (`scripts/prerender.ts`) so the static page carries the text.
+
+The CrowdSource files are a structural mapping of the texts Legalus finalised (v1.0): the H1 is the first section's heading, each `##` heading is a section heading, each `###` heading an `<h3>` in its section, and the wording is not touched. A change to the wording is a new version from Legalus, replaced in the JSON as a whole.
 
 ## Editing a legal document
 

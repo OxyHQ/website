@@ -47,6 +47,12 @@
       "ref": "main"
     },
     {
+      "name": "CrowdSource",
+      "git": "https://github.com/OxyHQ/CrowdSource.git",
+      "ref": "main",
+      "docsIgnore": ["legal"]
+    },
+    {
       "name": "Homiio",
       "localPath": "/home/nate/Oxy/Homiio",
       "git": "https://github.com/OxyHQ/Homiio.git",

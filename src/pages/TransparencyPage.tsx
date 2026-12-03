@@ -123,6 +123,11 @@ const legalCollection: TransparencyCollectionProps = {
       documents: legalDocuments.filter(({ slug }) => slug === 'llms'),
     },
     {
+      id: 'crowdsource',
+      title: 'CrowdSource',
+      documents: legalDocuments.filter(({ slug }) => slug.startsWith('crowdsource-')),
+    },
+    {
       id: 'report',
       title: 'Report content',
       documents: [

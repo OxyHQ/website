@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T17:39:49.689Z",
+  "generatedAt": "2026-12-03T02:24:21.659Z",
   "packages": [
     {
       "package": "@oxy.so/bloom",
@@ -42428,6 +42428,298 @@
               "slug": "THEMING",
               "title": "Theming",
               "file": "mention/main/THEMING.md",
+              "order": 1000,
+              "section": "guides"
+            }
+          ]
+        }
+      ],
+      "versioned": false,
+      "latestVersion": "main",
+      "deprecatedVersions": []
+    },
+    {
+      "package": "crowdsource",
+      "displayName": "CrowdSource",
+      "shortName": "crowdsource",
+      "repo": "https://github.com/OxyHQ/CrowdSource",
+      "category": "platform",
+      "description": "Participatory moderation infrastructure: universal reports, random juries, structured decisions and webhooks",
+      "defaultVersion": "main",
+      "versions": [
+        {
+          "version": "main",
+          "pages": [
+            {
+              "slug": "agent-rules",
+              "title": "Rules for contributors and agents",
+              "file": "crowdsource/main/agent-rules.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "api/application",
+              "title": "Application API",
+              "file": "crowdsource/main/api/application.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "api/console",
+              "title": "Console API",
+              "file": "crowdsource/main/api/console.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "api/README",
+              "title": "API",
+              "file": "crowdsource/main/api/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "api/reviewer",
+              "title": "Reviewer API",
+              "file": "crowdsource/main/api/reviewer.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "api/webhooks",
+              "title": "Webhooks",
+              "file": "crowdsource/main/api/webhooks.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/0002-the-universal-case-envelope",
+              "title": "ADR 0002 — One universal Case Envelope, versioned, and what it refuses to carry",
+              "file": "crowdsource/main/architecture/0002-the-universal-case-envelope.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/0003-reputation-axes",
+              "title": "ADR 0003 — Five reputation axes, never one number",
+              "file": "crowdsource/main/architecture/0003-reputation-axes.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/account-erasure",
+              "title": "Account erasure",
+              "file": "crowdsource/main/architecture/account-erasure.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/appeals",
+              "title": "ADR: appeals — the choices §9.8 left open",
+              "file": "crowdsource/main/architecture/appeals.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/central-organizations",
+              "title": "Canonical organization identity",
+              "file": "crowdsource/main/architecture/central-organizations.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/community-notes",
+              "title": "ADR: community notes",
+              "file": "crowdsource/main/architecture/community-notes.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/dependency-audit",
+              "title": "Dependency audit boundaries",
+              "file": "crowdsource/main/architecture/dependency-audit.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/engineering-rules",
+              "title": "Engineering rules and the reasoning behind them",
+              "file": "crowdsource/main/architecture/engineering-rules.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/evidence-files",
+              "title": "Evidence files",
+              "file": "crowdsource/main/architecture/evidence-files.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/first-party-authority",
+              "title": "First-party service authority",
+              "file": "crowdsource/main/architecture/first-party-authority.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/README",
+              "title": "Architecture",
+              "file": "crowdsource/main/architecture/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "architecture/threat-model",
+              "title": "Threat model",
+              "file": "crowdsource/main/architecture/threat-model.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-03-final-sdk-frontend/README",
+              "title": "CrowdSource frontend candidate preflight",
+              "file": "crowdsource/main/audits/2026-10-03-final-sdk-frontend/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-03-final-sdk-receiver/README",
+              "title": "CrowdSource receiver candidate verification",
+              "file": "crowdsource/main/audits/2026-10-03-final-sdk-receiver/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-04-event-sha-checkout/README",
+              "title": "Immutable frontend source",
+              "file": "crowdsource/main/audits/2026-10-04-event-sha-checkout/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-04-final-registry-adoption/README",
+              "title": "CrowdSource: published SDK adoption",
+              "file": "crowdsource/main/audits/2026-10-04-final-registry-adoption/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-04-final-tooling-policy/README",
+              "title": "Final registry tooling policy — disabled",
+              "file": "crowdsource/main/audits/2026-10-04-final-tooling-policy/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-04-manual-checkout/README",
+              "title": "Manual checkout provenance",
+              "file": "crowdsource/main/audits/2026-10-04-manual-checkout/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-04-reviewed-image-publisher/README",
+              "title": "ECR publisher classification",
+              "file": "crowdsource/main/audits/2026-10-04-reviewed-image-publisher/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-04-tooling-exception-candidate/README",
+              "title": "Inactive tooling exception candidate",
+              "file": "crowdsource/main/audits/2026-10-04-tooling-exception-candidate/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "audits/2026-10-04-tooling-exception-peer-root/README",
+              "title": "Peer and source-map corrections — inactive",
+              "file": "crowdsource/main/audits/2026-10-04-tooling-exception-peer-root/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "dependencies",
+              "title": "Dependency updates",
+              "file": "crowdsource/main/dependencies.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "ecosystem-activity",
+              "title": "Ecosystem activity",
+              "file": "crowdsource/main/ecosystem-activity.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "integration",
+              "title": "Integrating CrowdSource",
+              "file": "crowdsource/main/integration.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "policies/README",
+              "title": "Policies",
+              "file": "crowdsource/main/policies/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "pre-push-verify",
+              "title": "Pre-push checks",
+              "file": "crowdsource/main/pre-push-verify.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "README",
+              "title": "CrowdSource documentation",
+              "file": "crowdsource/main/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "reputation",
+              "title": "Reputation",
+              "file": "crowdsource/main/reputation.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "runbooks/audit-trails",
+              "title": "Reading the audit trails",
+              "file": "crowdsource/main/runbooks/audit-trails.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "runbooks/case-cannot-empanel",
+              "title": "A case cannot empanel",
+              "file": "crowdsource/main/runbooks/case-cannot-empanel.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "runbooks/outbox-backlog",
+              "title": "The outbox is backing up",
+              "file": "crowdsource/main/runbooks/outbox-backlog.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "runbooks/README",
+              "title": "Runbooks",
+              "file": "crowdsource/main/runbooks/README.md",
+              "order": 1000,
+              "section": "guides"
+            },
+            {
+              "slug": "runbooks/webhook-dead-letters",
+              "title": "Webhook delivery dead-lettered",
+              "file": "crowdsource/main/runbooks/webhook-dead-letters.md",
               "order": 1000,
               "section": "guides"
             }
