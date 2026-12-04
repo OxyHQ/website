@@ -200,11 +200,9 @@ try {
   mode = 'created';
   await submit();
   const received = page.getByRole('heading', { name: 'Report received' });
-  await received.waitFor();
-  assert.ok(
-    await received.evaluate((el) => el === document.activeElement),
-    'Focus moves to the confirmation',
-  );
+  // The page focuses the heading a frame after rendering it, so wait for the
+  // focus itself rather than reading it as soon as the heading exists.
+  await received.and(page.locator(':focus')).waitFor({ timeout: 5_000 });
   const box = await received.boundingBox();
   assert.ok(box && box.y >= 0 && box.y < 1000, 'The confirmation is on screen');
   await page.getByText('Your reference is OXY-CC-7Q2K.').waitFor();
