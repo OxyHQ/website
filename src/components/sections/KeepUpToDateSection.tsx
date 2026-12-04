@@ -3,6 +3,7 @@ import { RiNewspaperLine } from '@oxy.so/bloom/icons/RiNewspaperLine';
 import { keepUpToDateCards } from '../../data/content';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
+import { canonicalHref } from '../../lib/canonicalPath';
 
 function CardIcon({ type }: { type: string }) {
   switch (type) {
@@ -85,7 +86,7 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
           {keepUpToDateCards.map((card, index) => (
             <a
               key={card.title}
-              href={card.href}
+              href={canonicalHref(card.href)}
               className={`group flex min-h-[150px] flex-col justify-between gap-6 rounded-3xl p-6 text-primary-text transition-[filter,transform] duration-300 hover:-translate-y-0.5 hover:brightness-105 ${tones[index % tones.length]}`}
             >
               <div className="flex items-center justify-between">
@@ -129,7 +130,7 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
             {keepUpToDateCards.map((card) => (
               <a
                 key={card.title}
-                href={card.href}
+                href={canonicalHref(card.href)}
                 className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border p-6 pt-5.5 transition-colors duration-400 ease-in-out hover:border-input hover:duration-150"
               >
                 {/* Hover background */}

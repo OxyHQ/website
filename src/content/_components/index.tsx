@@ -9,6 +9,7 @@ import VideoEmbed from './VideoEmbed';
 import Image from './Image';
 import NextPrev from './NextPrev';
 import Badge from './Badge';
+import { canonicalHref } from '../../lib/canonicalPath';
 
 /* ──────────────────────────────────────────────
  * MDX component map for content pages
@@ -76,6 +77,7 @@ export const mdxContentComponents = {
   a: (props: ComponentPropsWithoutRef<'a'>) => (
     <a
       {...props}
+      href={canonicalHref(props.href)}
       className={cn('text-primary underline-offset-4 hover:underline', props.className)}
     />
   ),

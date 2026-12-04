@@ -8,7 +8,7 @@ import {
   resolvePageSeoCopy,
   resolveSeo,
 } from '../lib/seo';
-import { serializeStructuredData } from '../lib/structuredData';
+import { breadcrumbList, serializeStructuredData } from '../lib/structuredData';
 import { useSeo } from '../api/hooks';
 import { buildLocalizedSeoUrl } from '../lib/seoUrl';
 import { hasLocalizedVariants } from '../lib/localizedRoute';
@@ -145,6 +145,13 @@ export default function SEO({
   const hreflangCodes: readonly Locale[] =
     alternateCodes.length > 0 ? [DEFAULT_LOCALE, ...alternateCodes] : [];
 
+  const breadcrumbs =
+    !noIndex && !externalCanonicalUrl && brand === 'oxy'
+      ? breadcrumbList(canonicalPath, normalizeSeoTitle(metaTitle, siteName), (path) =>
+          buildLocalizedUrl(origin, path, locale),
+        )
+      : null;
+
   return (
     <Helmet>
       <html lang={locale} />
@@ -209,6 +216,11 @@ export default function SEO({
       {!noIndex && (
         <script id="site-identity" type="application/ld+json">
           {serializeStructuredData(buildSiteIdentity(host))}
+        </script>
+      )}
+      {breadcrumbs && (
+        <script id="breadcrumbs" type="application/ld+json">
+          {serializeStructuredData(breadcrumbs)}
         </script>
       )}
     </Helmet>

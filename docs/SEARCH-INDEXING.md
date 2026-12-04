@@ -78,7 +78,9 @@ nor claimed by `isSpaFallbackPath` — so the 404 can never quietly swallow a re
 page. `scripts/link-audit.ts` then
 resolves every URL the build publishes — literal `to=`/`href=` in `src/`, every
 `<a href>` in every prerendered document, and every `<loc>` and hreflang in the
-sitemap — against `dist/`, and fails on anything that is not a 200. It is strict
+sitemaps — against `dist/`, and fails on anything that is not a 200. The one
+exception is an app page's "open" button (`data-catalogue-link`), whose target
+comes from the product catalogue: it is reported, not failed. It is strict
 by default, like the prerender; `LINK_AUDIT_STRICT=0` downgrades it to a report
 for the case where the only finding came from upstream prose a docs sync pulled
 in and a deploy should not wait on it.
@@ -105,6 +107,47 @@ Two more locale rules:
   both when no locale qualifies and when the fetch fails, so `_redirects` takes
   `localeReadinessKnown` separately. Reading a timeout as "no locale has pages"
   would 301 every live `/es/…` URL onto its English counterpart.
+
+## What a document carries without JavaScript
+
+Every route's content is inside `#root`. `src/main.tsx` moves it out beside the
+root before React mounts (`createRoot` clears its container, never hydrates) and
+`SiteFirstPaintHandoff` removes it once the route has painted. A browser gate
+that is about the mounted app waits with `scripts/browser-handoff.ts`.
+
+- **Documents** (docs, newsroom posts, company and legal texts) are their
+  markdown through the app's article components.
+- **Every other route** is server-rendered from the app's own tree
+  (`src/entry-pages.tsx`), so its headings and copy cannot drift from the page.
+  `/` is one of them. Public editorial reads the page makes are run at build
+  time (the `BUILD_TIME_QUERIES` allow-list); live or per-visitor data is not,
+  so a page never bakes in a status or a price feed. The navbar keeps its own
+  entries rather than the catalogue's.
+- A component that reads `window`, `document` or storage while rendering breaks
+  the build. Guard it with the default a first visit would get.
+- Page stylesheets are linked by the classes the markup uses
+  (`scripts/page-styles.ts`); Bloom's component CSS comes from
+  `BloomProvider ssrStyles` and leaves with the static view.
+- `/faircoin` and `/faircoin/wallet` carry only `<main>`: fairco.in serves them
+  as its own pages.
+- A page with an opening canvas (`marketingCanvasClass`) animates in from it, so
+  the canvas stays its first screen and the content follows below.
+
+`scripts/seo-dist-guard.ts` asserts the product pages' `<h1>`, word count and
+JSON-LD types against `dist/`.
+
+## Sitemaps and llms-full.txt
+
+`/sitemap.xml` is an index over `sitemap-pages.xml` and `sitemap-docs.xml`
+(`/developers/docs/*`). Every URL has a `lastmod` from the content itself: the
+CMS's or newsroom's `updatedAt`, the MDX file's last commit, the page's content
+modules (`scripts/route-sources.ts`), or, for synced docs, the source
+repository's history (`_synced/lastmod.json`). Checkouts are shallow, so
+`scripts/git-dates.ts` reads history from a blob-less clone under
+`node_modules/.git-history`. Never use the build time.
+
+`/llms-full.txt` is `public/llms.txt` followed by the headings and prose of the
+product pages listed in `scripts/llms-full.ts`, taken from their rendered HTML.
 
 ## Verifying a change here
 
@@ -140,6 +183,11 @@ After a localized request actually returns 404, edge middleware checks that its
 supported default-locale HTML document exists before serving the application
 shell. Existing translated documents pass through untouched, and unknown paths
 retain their 404. English-only collections are excluded by `localizedRoute`.
+
+Nested pages also carry a `BreadcrumbList` from `<SEO>` (data only: the site
+draws no breadcrumb navigation). Product pages add their own JSON-LD through
+`<StructuredData>`; add `FAQPage` only where the questions are on the page.
+There is no `SearchAction`: site search has no URL of its own.
 
 Home artwork is preloaded only in prerendered home documents. Unrelated routes
 and fallback shells must not download it ahead of their own content. Keep the

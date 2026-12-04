@@ -1,4 +1,6 @@
 import FaqSection from '../sections/FaqSection';
+import StructuredData from '../StructuredData';
+import { faqPage } from '../../lib/structuredData';
 
 const MENTION_FAQ_GROUPS = [
   {
@@ -65,10 +67,13 @@ const MENTION_FAQ_GROUPS = [
 
 export default function MentionFAQ() {
   return (
-    <FaqSection
-      title="Frequently asked questions"
-      groups={MENTION_FAQ_GROUPS}
-      className="mention-theme flex min-h-[100svh] items-center bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]"
-    />
+    <>
+      <StructuredData data={faqPage(MENTION_FAQ_GROUPS)} />
+      <FaqSection
+        title="Frequently asked questions"
+        groups={MENTION_FAQ_GROUPS}
+        className="mention-theme flex min-h-[100svh] items-center bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]"
+      />
+    </>
   );
 }

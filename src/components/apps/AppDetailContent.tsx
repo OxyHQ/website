@@ -194,6 +194,9 @@ export default function AppDetailContent() {
                 variant="primary"
                 responsive
                 href={openHref}
+                // The target is whatever the catalogue holds, which no build
+                // can vouch for: the link audit reports it without failing.
+                data-catalogue-link=""
                 className="w-full"
                 {...(opensExternally ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >

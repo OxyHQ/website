@@ -11,10 +11,10 @@
  *
  * Pipeline
  * --------
- *   1. Build the SSR bundle from `src/entry-server.tsx`. The bundle
- *      exports `renderSEO(props)` which mounts the actual `<SEO>` React
- *      component (wrapped in helmet + locale providers) and returns the
- *      serialized `<head>` fragment.
+ *   1. Build the SSR bundle from `src/entry-build.ts`. It exports
+ *      `renderSEO(props)`, which mounts the actual `<SEO>` component and
+ *      returns the serialized `<head>` fragment, and `renderPage(url)`, which
+ *      renders a route with the app's own component tree.
  *   2. Enumerate every prerenderable route:
  *        • Hand-curated static marketing routes (home, pricing, company…)
  *        • Help articles — walked from `src/content/help/**\/*.mdx` with
@@ -30,15 +30,15 @@
  *          description from the synced metadata.
  *   3. For each route, derive per-route SEO props from the data above
  *      (or from i18n dictionaries for static pages), call `renderSEO`,
- *      and write `dist/<path>/index.html` by splicing the helmet output
- *      into the original `dist/index.html` shell.
+ *      and write `dist/<path>/index.html` by splicing the head into the
+ *      original `dist/index.html` shell and the page's content into `#root`:
+ *      its prose where it is a document, its server-rendered tree otherwise.
  *   4. Authenticated and dynamic surfaces (`/admin/*`, `/dashboard`,
  *      `/settings`, `/u/:username`) are deliberately left untouched —
  *      they stay client-rendered behind Cloudflare's SPA fallback.
  *
- * No edge middleware, no HTML rewriting. Every prerendered file is
- * served as-is by Cloudflare Pages, with the SPA taking over after the
- * requested route is ready to paint.
+ * Every prerendered file is served as-is by Cloudflare Pages, with the SPA
+ * taking over after the requested route is ready to paint.
  */
 
 import { readFile, writeFile, mkdir, stat, readdir, rm } from 'node:fs/promises';
@@ -53,10 +53,7 @@ import {
 } from './newsroom-first-paint-theme';
 import { parseFrontmatter, stripFrontmatter } from './mdx-frontmatter';
 import { buildStatementRoutes, readStatementFiles } from './statements-routes';
-import {
-  renderFaircoinParticipation,
-  renderFaircoinPreparationChapter,
-} from './faircoin-participation-prerender';
+import { renderFaircoinParticipation } from './faircoin-participation-prerender';
 import { faircoinParticipationRoute } from '../src/lib/faircoin-participation-routes';
 import { localizedSeoCopy } from './localized-seo';
 import {
@@ -66,7 +63,19 @@ import {
   FILE_BUDGET,
 } from './deployment-file-budget';
 import type { SyncedIndex } from './types.ts';
-import { buildSitemapXml, classifyRoute, toW3CDate, type SitemapEntry } from './sitemap.ts';
+import {
+  buildSitemapIndexXml,
+  buildSitemapXml,
+  classifyRoute,
+  SITEMAP_CHILDREN,
+  toW3CDate,
+  type SitemapEntry,
+} from './sitemap.ts';
+import { createSourceDates } from './route-sources.ts';
+import { splitPageHtml } from './page-html.ts';
+import { loadPageStyles } from './page-styles.ts';
+import { buildLlmsFull, LLMS_PRODUCT_PATHS, type LlmsPage } from './llms-full.ts';
+import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
 import { canonicalHref } from '../src/lib/canonicalPath';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import type { AppColorName } from '@oxy.so/bloom/color-presets';
@@ -87,6 +96,7 @@ import { readLegalPublication, renderLegalPublication } from './legal-prerender'
 import { escapeHtml } from './escape-html';
 import type { SeoData } from '../src/lib/seo';
 import type { SEOLocaleSeed } from '../src/entry-server';
+import type { RenderedPage } from '../src/entry-pages';
 import {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
@@ -95,14 +105,7 @@ import {
   type Locale,
 } from '../src/lib/i18n/types';
 import en, { type Translations } from '../src/lib/i18n/locales/en';
-import {
-  HOME_HERO_NEWS_BACKDROP,
-  HOME_HERO_NEWS_SCRIM,
-  HOME_HERO_POSTER_SIZES,
-  HOME_HERO_POSTER_SRCSET,
-  HOME_HERO_TITLE,
-  HOME_HERO_TITLE_INSET,
-} from '../src/lib/homeFirstPaint';
+import { HOME_HERO_POSTER_SIZES, HOME_HERO_POSTER_SRCSET } from '../src/lib/homeFirstPaint';
 import { HORIZON_SEO } from '../src/data/ecosystem/map';
 import { marketingCanvasClass } from '../src/lib/marketingCanvas';
 import { BLOOM_SEO } from '../src/content/bloom-landing';
@@ -164,6 +167,9 @@ const ACADEMY_EN = en.academy;
 
 const WEBSITE_ROOT = path.resolve(import.meta.dir, '..');
 const DIST_DIR = path.join(WEBSITE_ROOT, 'dist');
+const SOURCE_DATES = createSourceDates(WEBSITE_ROOT);
+const SYNCED_LASTMOD = path.join(WEBSITE_ROOT, 'src', 'content', '_synced', 'lastmod.json');
+const CHANGELOG_INDEX = path.join(WEBSITE_ROOT, 'src', 'content', '_changelog', 'index.json');
 const SSR_DIR = path.join(WEBSITE_ROOT, 'dist-ssr');
 const SYNCED_INDEX = path.join(WEBSITE_ROOT, 'src', 'content', '_synced', 'index.json');
 const SYNCED_DIR = path.join(WEBSITE_ROOT, 'src', 'content', '_synced');
@@ -220,6 +226,7 @@ interface SsrRenderers {
     copy: Translations['newsroom'],
   ) => { body: string; head: string };
   renderStructuredData: RenderStructuredDataFn;
+  renderPage: (url: string, locales?: SEOLocaleSeed[]) => Promise<RenderedPage>;
 }
 
 type RenderSEOFn = (
@@ -240,6 +247,20 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
     configFile: path.join(WEBSITE_ROOT, 'vite.config.ts'),
     logLevel: 'error',
     plugins: [
+      // The synced docs are thousands of MDX modules, and their routes are
+      // written from the markdown itself (`renderMarkdownBody`).
+      {
+        name: 'oxy-prerender-without-docs-pages',
+        enforce: 'pre' as const,
+        resolveId(id: string) {
+          return id === 'virtual:docs-chunks' ? '\0prerender:docs-chunks' : undefined;
+        },
+        load(id: string) {
+          return id === '\0prerender:docs-chunks'
+            ? 'export const fileBuckets = {}; export const pageChunks = {}; export const sourceChunks = {};'
+            : undefined;
+        },
+      },
       // The image optimizer plugin re-processes every public asset whenever
       // it sees a `dist/` outDir. For the SSR build we don't ship any
       // assets — we only need the JS bundle — and the dupe processing
@@ -259,25 +280,27 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
       },
     ],
     build: {
-      ssr: 'src/entry-server.tsx',
+      ssr: 'src/entry-build.ts',
       outDir: SSR_DIR,
       emptyOutDir: true,
       rollupOptions: {
-        output: { format: 'esm', entryFileNames: 'entry-server.js' },
+        output: { format: 'esm', entryFileNames: 'entry-build.js' },
       },
       // Server bundle is throwaway; skip minification + asset duplication.
       minify: false,
       copyPublicDir: false,
     },
+    // Build-time page reads go to the same API the browser bundle was built for.
+    define: { 'import.meta.env.VITE_API_URL': JSON.stringify(API_BASE) },
     ssr: {
-      // Bundle our internal packages so Vite resolves their submodule
-      // re-exports correctly. External packages from Node's resolver
-      // can't follow `@oxy.so/services/dist/.../OxyProvider`-style imports.
-      noExternal: ['@oxy.so/services', '@oxy.so/core', 'react-helmet-async'],
+      // Bundle everything: the page tree is react-native-web code that only
+      // resolves through this config's aliases, platform extensions and
+      // worklet transform, none of which Node's resolver applies.
+      noExternal: true,
     },
   });
 
-  const ssrEntry = path.join(SSR_DIR, 'entry-server.js');
+  const ssrEntry = path.join(SSR_DIR, 'entry-build.js');
   const mod = (await import(`file://${ssrEntry}`)) as Partial<SsrRenderers>;
   if (typeof mod.renderSEO !== 'function') {
     throw new Error('[prerender] SSR bundle did not export renderSEO()');
@@ -294,12 +317,16 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
   if (typeof mod.renderStructuredData !== 'function') {
     throw new Error('[prerender] SSR bundle did not export renderStructuredData()');
   }
+  if (typeof mod.renderPage !== 'function') {
+    throw new Error('[prerender] SSR bundle did not export renderPage()');
+  }
   return {
     renderSEO: mod.renderSEO,
     renderMarkdownBody: mod.renderMarkdownBody,
     renderNewsroomBody: mod.renderNewsroomBody,
     renderNewsroomIndex: mod.renderNewsroomIndex,
     renderStructuredData: mod.renderStructuredData,
+    renderPage: mod.renderPage,
   };
 }
 
@@ -714,9 +741,9 @@ interface NewsroomApiResponse {
   posts: NewsroomApiPost[];
 }
 
-async function fetchNewsroomPosts(): Promise<NewsroomApiPost[]> {
+async function fetchNewsroomPosts(locale?: Locale): Promise<NewsroomApiPost[]> {
   try {
-    const res = await fetchPrerender(NEWSROOM_API);
+    const res = await fetchPrerender(locale ? `${NEWSROOM_API}&locale=${locale}` : NEWSROOM_API);
     if (!res.ok) {
       console.warn(`[prerender] newsroom API returned ${res.status}`);
       return [];
@@ -791,6 +818,7 @@ interface ProductApiEntry {
   tagline?: string;
   description?: string;
   category?: { label?: string } | string | null;
+  updatedAt?: string;
 }
 
 async function fetchProducts(): Promise<ProductApiEntry[]> {
@@ -837,12 +865,13 @@ async function fetchJobs(): Promise<CareerJob[]> {
  */
 async function walkMdxEntries(
   rootDir: string,
-): Promise<Array<{ slug: string; frontmatter: Record<string, unknown> }>> {
+): Promise<Array<{ slug: string; frontmatter: Record<string, unknown>; lastmod: string }>> {
   if (!existsSync(rootDir)) return [];
   const result: Array<{
     slug: string;
     frontmatter: Record<string, unknown>;
     isDefaultLocale: boolean;
+    file: string;
   }> = [];
 
   async function recurse(dir: string, prefix: string): Promise<void> {
@@ -861,7 +890,7 @@ async function walkMdxEntries(
         const slug = prefix ? `${prefix}/${slugBase}` : slugBase;
         const mdxRaw = await readFile(full, 'utf8');
         const frontmatter = parseFrontmatter(mdxRaw);
-        result.push({ slug, frontmatter, isDefaultLocale });
+        result.push({ slug, frontmatter, isDefaultLocale, file: full });
       }
     }
   }
@@ -869,10 +898,17 @@ async function walkMdxEntries(
 
   // Prefer the default-locale entry per slug; only fall back to a
   // localized version when no default exists.
-  const bySlug = new Map<string, { slug: string; frontmatter: Record<string, unknown> }>();
+  const bySlug = new Map<
+    string,
+    { slug: string; frontmatter: Record<string, unknown>; lastmod: string }
+  >();
   for (const e of result) {
     if (e.isDefaultLocale || !bySlug.has(e.slug)) {
-      bySlug.set(e.slug, { slug: e.slug, frontmatter: e.frontmatter });
+      bySlug.set(e.slug, {
+        slug: e.slug,
+        frontmatter: e.frontmatter,
+        lastmod: SOURCE_DATES.file(path.relative(WEBSITE_ROOT, e.file)),
+      });
     }
   }
   return Array.from(bySlug.values());
@@ -900,6 +936,8 @@ async function enumerateDocsRoutes(): Promise<RouteEntry[]> {
   if (!existsSync(SYNCED_INDEX)) return [];
   const raw = await readFile(SYNCED_INDEX, 'utf8');
   const index = JSON.parse(raw) as SyncedIndex;
+  // Written by sync-docs from each source repository's history.
+  const pageDates = JSON.parse(await readFile(SYNCED_LASTMOD, 'utf8')) as Record<string, string>;
   const out = new Map<string, RouteEntry>();
 
   for (const pkg of index.packages) {
@@ -984,8 +1022,22 @@ async function enumerateDocsRoutes(): Promise<RouteEntry[]> {
             canonicalPath,
           },
           body: markdown ? { heading: page.title, meta: pkg.displayName, markdown } : undefined,
+          lastmod: pageDates[page.file],
         });
       }
+    }
+
+    // A package landing with no page of its own, and the unversioned alias of a
+    // versioned one, show what the latest version's first page does.
+    const latest = pkg.versions.find((version) => version.version === pkg.latestVersion);
+    const first = latest?.pages[0] as DocsPageMeta | undefined;
+    const firstUrl = first?.slug ? `${landingUrl}/${first.slug}` : landingUrl;
+    const content = out.get(firstUrl)?.body;
+    for (const url of [landingUrl, `/developers/docs/${pkg.shortName}`]) {
+      const entry = out.get(url);
+      if (!entry || entry.body) continue;
+      entry.body = content;
+      entry.lastmod ??= first ? pageDates[first.file] : undefined;
     }
   }
 
@@ -1031,6 +1083,7 @@ async function enumerateCompanyArticleRoutes(): Promise<RouteEntry[]> {
 
     routes.push({
       url,
+      lastmod: SOURCE_DATES.file(`src/content/company/${slug}.mdx`),
       seo: { ...fallbackSeo, title, description, ogImage },
       body: {
         heading: title,
@@ -1044,9 +1097,9 @@ async function enumerateCompanyArticleRoutes(): Promise<RouteEntry[]> {
   return routes;
 }
 
-async function enumerateHelpRoutes(): Promise<Array<{ url: string; seo: SEOProps }>> {
+async function enumerateHelpRoutes(): Promise<RouteEntry[]> {
   const entries = await walkMdxEntries(HELP_DIR);
-  return entries.map(({ slug, frontmatter }) => {
+  return entries.map(({ slug, frontmatter, lastmod }) => {
     const title = typeof frontmatter.title === 'string' ? frontmatter.title : slug;
     const description =
       typeof frontmatter.description === 'string'
@@ -1054,25 +1107,29 @@ async function enumerateHelpRoutes(): Promise<Array<{ url: string; seo: SEOProps
         : `Help article: ${title}.`;
     return {
       url: `/help/${slug}`,
+      lastmod,
       seo: {
         title,
         description,
         canonicalPath: `/help/${slug}`,
         ogImage: helpSocialImage(frontmatter.category, frontmatter.coverImage),
+        ogType: 'article',
       },
     };
   });
 }
 
-async function enumerateAcademyRoutes(): Promise<Array<{ url: string; seo: SEOProps }>> {
+async function enumerateAcademyRoutes(): Promise<RouteEntry[]> {
   const entries = await walkMdxEntries(ACADEMY_DIR);
-  const courses = new Set<string>();
-  const lessons: Array<{ url: string; seo: SEOProps }> = [];
-  for (const { slug, frontmatter } of entries) {
+  // A course changed when the newest of its lessons did.
+  const courses = new Map<string, string>();
+  const lessons: RouteEntry[] = [];
+  for (const { slug, frontmatter, lastmod } of entries) {
     const slash = slug.indexOf('/');
     if (slash < 0) continue;
     const course = slug.slice(0, slash);
-    courses.add(course);
+    const newest = courses.get(course);
+    if (!newest || Date.parse(lastmod) > Date.parse(newest)) courses.set(course, lastmod);
     const title = typeof frontmatter.title === 'string' ? frontmatter.title : slug;
     const description =
       typeof frontmatter.description === 'string'
@@ -1080,6 +1137,7 @@ async function enumerateAcademyRoutes(): Promise<Array<{ url: string; seo: SEOPr
         : `Academy lesson: ${title}.`;
     lessons.push({
       url: `/academy/${slug}`,
+      lastmod,
       seo: {
         // Mirrors `LessonPage`'s `<SEO title>`; the course title comes from the
         // same `ACADEMY_COURSES` catalog the SPA reads.
@@ -1092,10 +1150,11 @@ async function enumerateAcademyRoutes(): Promise<Array<{ url: string; seo: SEOPr
       },
     });
   }
-  const courseRoutes = Array.from(courses).map<{ url: string; seo: SEOProps }>((course) => {
+  const courseRoutes = Array.from(courses).map<RouteEntry>(([course, lastmod]) => {
     const meta = COURSE_BY_SLUG.get(course);
     return {
       url: `/academy/${course}`,
+      lastmod,
       seo: {
         // `CourseDetailPage` renders the bare `course.title`; match it exactly.
         title: meta?.title ?? prettifySlug(course),
@@ -1230,7 +1289,7 @@ function buildFeatureRoutes(features: FeatureApiEntry[]): Array<{ url: string; s
   }));
 }
 
-function buildAppRoutes(products: ProductApiEntry[]): Array<{ url: string; seo: SEOProps }> {
+function buildAppRoutes(products: ProductApiEntry[]): RouteEntry[] {
   return products.map((product) => {
     const category =
       typeof product.category === 'object' && product.category
@@ -1238,6 +1297,7 @@ function buildAppRoutes(products: ProductApiEntry[]): Array<{ url: string; seo: 
         : '';
     return {
       url: `/apps/${product.productId}`,
+      lastmod: product.updatedAt,
       seo: {
         // Mirrors `AppDetailContent`'s `<SEO>` props verbatim so the
         // prerendered <head> matches the client-rendered one.
@@ -1365,6 +1425,11 @@ async function expandRoutesForLocales(
   );
   for (const locale of locales) {
     const { default: dictionary } = await import(`../src/lib/i18n/locales/${locale}.ts`);
+    // A Newsroom mirror carries the article as the API serves it in this
+    // locale, which is what the mounted page reads too.
+    const posts = new Map(
+      (await fetchNewsroomPosts(locale)).map((post) => [`/newsroom/${post.slug}`, post]),
+    );
     for (const job of mirrorable) {
       if (!hasLocalizedVariants(job.url, locale)) continue;
       const legalSlug = legalSlugOf(job.url);
@@ -1372,10 +1437,18 @@ async function expandRoutesForLocales(
         legalSlug && hasLegalTranslation(legalSlug, locale)
           ? await readLegalPublication(legalSlug, locale)
           : null;
+      const post = posts.get(job.url);
       expanded.push({
-        // No `body`: the markdown behind it is the default locale's text, and a
-        // `/es/` URL serving English prose reads worse to a crawler than one
-        // serving none.
+        // The other prose mirrors are server-rendered, so each shows the
+        // translation the app has.
+        body: post?.content
+          ? {
+              heading: post.title,
+              meta: newsroomDateline(post),
+              standfirst: post.resume,
+              markdown: post.content,
+            }
+          : undefined,
         url: job.url === '/' ? `/${locale}` : `/${locale}${job.url}`,
         seo: {
           ...job.seo,
@@ -1406,6 +1479,10 @@ function buildModelRoutes(): Array<{ url: string; seo: SEOProps }> {
     });
   }
   return routes;
+}
+
+async function readChangelog(): Promise<{ entries: { date?: string }[] }> {
+  return JSON.parse(await readFile(CHANGELOG_INDEX, 'utf8'));
 }
 
 async function enumerateAllRoutes(): Promise<RouteEntry[]> {
@@ -1445,13 +1522,29 @@ async function enumerateAllRoutes(): Promise<RouteEntry[]> {
     );
   }
   for (const entry of buildJobRoutes(jobs)) result.set(entry.url, entry);
-  for (const { url, seo } of buildAppRoutes(apps)) result.set(url, { url, seo });
+  for (const entry of buildAppRoutes(apps)) result.set(entry.url, entry);
   for (const { url, seo } of buildFeatureRoutes(features)) result.set(url, { url, seo });
-  for (const { url, seo } of helpRoutes) result.set(url, { url, seo });
-  for (const { url, seo } of academyRoutes) result.set(url, { url, seo });
+  for (const entry of helpRoutes) result.set(entry.url, entry);
+  for (const entry of academyRoutes) result.set(entry.url, entry);
   for (const entry of companyRoutes) result.set(entry.url, entry);
   for (const entry of docsRoutes) result.set(entry.url, entry);
   for (const entry of statementRoutes) result.set(entry.url, entry);
+  // A listing changed when the newest thing it lists did.
+  const newestOf = (dates: ReadonlyArray<string | undefined>): string | undefined =>
+    dates
+      .filter((date): date is string => Boolean(date))
+      .sort((a, b) => Date.parse(a) - Date.parse(b))
+      .at(-1);
+  const listings: Array<[string, string | undefined]> = [
+    ['/newsroom', newestOf(news.map((post) => post.updatedAt ?? post.publishedAt))],
+    ['/features', newestOf(features.map((feature) => feature.updatedAt))],
+    ['/apps', newestOf(apps.map((app) => app.updatedAt))],
+    ['/changelog', newestOf((await readChangelog()).entries.map((entry) => entry.date))],
+  ];
+  for (const [url, lastmod] of listings) {
+    const entry = result.get(url);
+    if (entry) entry.lastmod = lastmod;
+  }
 
   // The public model catalogue. Every customer-safe entry in the committed
   // snapshot gets a document, so a model page is in the HTML before any
@@ -1538,6 +1631,11 @@ function capProse(markdown: string, url: string): string {
   return boundary > MAX_PROSE_CHARS / 2 ? head.slice(0, boundary) : head;
 }
 
+/**
+ * Put a route's content inside `#root`. `src/main.tsx` lifts the wrapper out
+ * beside the root before React mounts, so the reader keeps it until the route
+ * has painted.
+ */
 function injectFirstPaint(
   shell: string,
   view: string,
@@ -1549,10 +1647,10 @@ function injectFirstPaint(
   const idx = shell.indexOf(root);
   if (idx < 0) throw new Error('[prerender] shell missing an empty #root container');
   const theme = newsroomTheme ? ` data-newsroom-first-paint-theme="${newsroomTheme}"` : '';
-  const firstPaint = view
-    ? `<div data-site-first-paint="${isHome ? 'home' : 'page'}"${theme}>${view}</div>`
-    : '';
-  return `${shell.slice(0, idx)}${firstPaint}${root}${bootstrap}${shell.slice(idx + root.length)}`;
+  // The home marker is also what `HomeHero` and the FairCoin edge rewrite read.
+  const kind = isHome ? 'home" data-home-first-paint="' : 'page';
+  const firstPaint = view ? `<div data-site-first-paint="${kind}"${theme}>${view}</div>` : '';
+  return `${shell.slice(0, idx)}<div id="root">${firstPaint}</div>${bootstrap}${shell.slice(idx + root.length)}`;
 }
 
 function firstPaintHeader(
@@ -1587,40 +1685,14 @@ function legalSlugOf(barePath: string): string | undefined {
 
 const HOME_IMAGE_PRELOAD = `<link rel="preload" as="image" href="/images/landing/hero-bg-800.avif" imagesrcset="${HOME_HERO_POSTER_SRCSET}" imagesizes="${HOME_HERO_POSTER_SIZES}" fetchpriority="high">`;
 
-function renderHomeFirstPaint(copy: Translations['home']): string {
-  const copyLines = [copy.heroPanelSentence1, copy.heroPanelSentence2, copy.heroPanelSentence3]
-    .map((line) => `<p>${escapeHtml(line)}</p>`)
-    .join('');
-  return `<main class="home-prerender-visual bg-background" data-home-first-paint>
-    <div class="flex w-full max-lg:flex-1 max-lg:pt-28 lg:h-[60dvh]">
-      <div class="flex w-full shrink-0 flex-col justify-end lg:w-[70%]">
-        <div class="${HOME_HERO_TITLE_INSET}"><h1 class="${HOME_HERO_TITLE}">${escapeHtml(copy.heroTitleDefault)}</h1></div>
-        <div class="flex flex-col items-start gap-6 px-[var(--layout-gutter)] pb-8 pt-6 lg:hidden">
-          <div class="text-body-lg text-muted-foreground">${copyLines}</div>
-          <p class="font-mono text-label-sm uppercase text-muted-foreground">${escapeHtml(copy.heroNewsroom)}</p>
-        </div>
-      </div>
-      <aside class="home-prerender-copy hidden w-[30%] flex-col justify-end bg-surface lg:flex">${copyLines}</aside>
-    </div>
-    <div class="flex w-full max-lg:h-[32svh] lg:h-[40dvh]">
-      <div class="relative size-full shrink-0 lg:w-[70%]">
-        <img src="/images/landing/hero-bg-800.avif" srcset="${HOME_HERO_POSTER_SRCSET}" sizes="${HOME_HERO_POSTER_SIZES}" alt="" width="1600" height="1200" loading="eager" decoding="async" fetchpriority="high" class="absolute left-0 top-0 h-full w-full object-cover lg:h-dvh">
-      </div>
-      <div class="relative hidden w-[30%] flex-col justify-end overflow-hidden lg:flex">
-        <img src="${HOME_HERO_NEWS_BACKDROP}" alt="" class="absolute inset-0 size-full object-cover">
-        <div class="absolute inset-0 ${HOME_HERO_NEWS_SCRIM}" aria-hidden="true"></div>
-        <p class="relative p-10 font-mono text-label-sm uppercase text-muted-foreground">${escapeHtml(copy.heroNewsroom)}</p>
-      </div>
-    </div>
-  </main>`;
-}
-
 function renderBody(body: PageBody, url: string, renderMarkdownBody: RenderMarkdownFn): string {
   const parts = [
     `<h1 class="text-heading-responsive-lg text-text">${escapeHtml(body.heading)}</h1>`,
     body.meta ? `<p class="mt-4 text-sm text-text-secondary">${escapeHtml(body.meta)}</p>` : '',
     body.standfirst ? `<p class="mt-6 text-lg text-text">${escapeHtml(body.standfirst)}</p>` : '',
-    `<div class="mt-10">${renderMarkdownBody(capProse(body.markdown, url))}</div>`,
+    // The page's title is already the h1; a document that opens by repeating it
+    // as `# …` would ship two.
+    `<div class="mt-10">${renderMarkdownBody(capProse(body.markdown.replace(/^\s*# .*\n/, ''), url))}</div>`,
   ];
   return `<main><article class="mx-auto w-full max-w-[46rem] px-4 py-16">${parts.join('')}</article></main>`;
 }
@@ -1635,10 +1707,12 @@ function markStaticSeo(headHtml: string): string {
   return headHtml.replace(/<(title|meta|link|script)\b/gi, '<$1 data-static-seo');
 }
 
-function injectHead(shell: string, headHtml: string): string {
+/** `assets` stay for the life of the document; only the SEO tags are replaced. */
+function injectHead(shell: string, headHtml: string, assets = ''): string {
   const idx = shell.indexOf('</head>');
   if (idx < 0) throw new Error('[prerender] shell missing </head>');
-  return `${shell.slice(0, idx)}    ${markStaticSeo(headHtml)}\n  ${shell.slice(idx)}`;
+  const head = [markStaticSeo(headHtml), assets].filter(Boolean).join('\n    ');
+  return `${shell.slice(0, idx)}    ${head}\n  ${shell.slice(idx)}`;
 }
 
 function assertSafeRoutePath(routePath: string): string {
@@ -1686,12 +1760,9 @@ function pathToFile(routePath: string): string {
 }
 
 /**
- * The prose a route can put in the document it serves.
- *
- * Only routes whose content IS prose carry one — newsroom posts, long-form
- * company documents and synced documentation. A marketing page is built from
- * components, so there is no honest text to emit for it and it keeps the empty
- * shell rather than gaining a heading that repeats its own `<title>`.
+ * The prose of a route that is a document: newsroom posts, long-form company
+ * documents and synced documentation. Every other route is server-rendered
+ * from its components.
  */
 interface PageBody {
   /** The page's own H1. */
@@ -1717,6 +1788,8 @@ interface RouteEntry {
   newsroomIndexPosts?: NewsroomPostSummary[];
   /** Stable marker read by the Pages middleware before considering an API fallback. */
   prerenderKind?: 'newsroom-post';
+  /** When the content changed, where the route knows better than its component. */
+  lastmod?: string;
 }
 
 interface RenderJob {
@@ -1727,7 +1800,7 @@ interface RenderJob {
   locale?: Locale;
   /** Absent for routes with no markdown of their own. */
   body?: PageBody;
-  /** Omitted from untranslated locale mirrors along with their English prose. */
+  /** Omitted from locale mirrors: it describes the default locale's document. */
   structuredData?: Record<string, unknown>;
   newsroomIndexPosts?: NewsroomPostSummary[];
   prerenderKind?: 'newsroom-post';
@@ -1752,12 +1825,32 @@ async function fetchSeoData(routePath: string): Promise<SeoData | null> {
   }
 }
 
+/**
+ * Docs package routes render MDX the SSR bundle leaves out; they carry their
+ * prose instead.
+ */
+function rendersAsPage(url: string): boolean {
+  return !/^\/developers\/docs\/(?!api(?:\/|$)|bloom\/(?:components|color-system)(?:\/|$))/.test(
+    url,
+  );
+}
+
+/** The FairCoin documents the edge also serves on the fairco.in apex. */
+const APEX_SHARED_PAGES = new Set(['/faircoin', '/faircoin/wallet']);
+
+interface RenderContext {
+  localeSeed: SEOLocaleSeed[];
+  mirroredLocales: readonly Locale[];
+  stylesFor: (markup: string) => string;
+  /** Filled with the product pages `llms-full.txt` expands. */
+  llmsPages: Map<string, LlmsPage>;
+}
+
 async function writeRoute(
   ssr: SsrRenderers,
   shell: string,
   job: RenderJob,
-  localeSeed: SEOLocaleSeed[],
-  mirroredLocales: readonly Locale[],
+  { localeSeed, mirroredLocales, stylesFor, llmsPages }: RenderContext,
 ): Promise<boolean> {
   try {
     // CMS SEO is keyed on the bare canonical path — a locale mirror shares the
@@ -1777,16 +1870,14 @@ async function writeRoute(
       job.locale && job.locale !== DEFAULT_LOCALE
         ? (await import(`../src/lib/i18n/locales/${job.locale}.ts`)).default
         : en;
-    const participationCopy =
-      job.seo.canonicalPath === '/faircoin'
-        ? renderFaircoinPreparationChapter(copy.faircoinParticipation, job.locale)
-        : '';
     const isHome = job.seo.canonicalPath === '/';
     const newsroomTheme = job.body?.newsroomPost
       ? newsroomThemeFor(job.body.newsroomPost)
       : undefined;
     let firstPaint = '';
     let firstPaintHead = '';
+    let pageData = '';
+    let assets = '';
     if (legalSlug) {
       const locale = job.locale ?? DEFAULT_LOCALE;
       firstPaint =
@@ -1814,8 +1905,6 @@ async function writeRoute(
         copy.faircoinParticipation,
         job.locale,
       );
-    } else if (isHome) {
-      firstPaint = firstPaintHeader(copy.navbar) + renderHomeFirstPaint(copy.home);
     } else if (job.newsroomIndexPosts) {
       const initialPosts = job.newsroomIndexPosts
         .slice(0, INITIAL_NEWSROOM_ARTICLE_COUNT)
@@ -1825,8 +1914,38 @@ async function writeRoute(
       firstPaintHead =
         index.head +
         renderNewsroomCardFirstPaintThemes(initialPosts.map((post) => post.themePreset));
-    } else if (marketingCanvas) {
-      firstPaint = `<div data-prerender-canvas class="${marketingCanvas} min-h-screen" aria-hidden="true"></div>${participationCopy}`;
+    } else if (rendersAsPage(job.url)) {
+      const rendered = await ssr.renderPage(withDocumentTrailingSlash(job.url), localeSeed);
+      const page = await splitPageHtml(rendered.html);
+      // fairco.in serves these two documents as its own, so they carry the
+      // page without Oxy's navigation around it, and the edge rewrites their links.
+      const view = APEX_SHARED_PAGES.has(job.seo.canonicalPath)
+        ? `<div data-faircoin-participation>${/<main\b[\s\S]*<\/main>/.exec(page.body)?.[0] ?? ''}</div>`
+        : page.body;
+      // A page with an opening canvas animates in from it, so the canvas stays the
+      // first screen and the content follows below.
+      const canvas = marketingCanvas
+        ? `<div data-prerender-canvas class="${marketingCanvas} min-h-screen" aria-hidden="true"></div>`
+        : '';
+      // The component CSS stays inside the static view, and leaves with it.
+      firstPaint = page.componentStyles + canvas + view;
+      pageData = page.structuredData
+        .map((json) => `<script type="application/ld+json">${json}</script>`)
+        .join('\n    ');
+      assets = [
+        stylesFor(view),
+        `<style id="${rendered.styles.id}">${rendered.styles.textContent}</style>`,
+      ]
+        .filter(Boolean)
+        .join('\n    ');
+      if (!job.locale && (LLMS_PRODUCT_PATHS as readonly string[]).includes(job.url)) {
+        llmsPages.set(job.url, {
+          url: job.url,
+          description: job.seo.description,
+          markup: page.body,
+          structuredData: page.structuredData,
+        });
+      }
     }
     const bootstrap = job.newsroomIndexPosts?.length
       ? renderNewsroomIndexBootstrapTemplate(job.newsroomIndexPosts)
@@ -1847,6 +1966,7 @@ async function writeRoute(
       [
         head,
         structuredData,
+        pageData,
         prerenderMarker,
         newsroomFeed,
         firstPaintHead,
@@ -1855,6 +1975,7 @@ async function writeRoute(
       ]
         .filter(Boolean)
         .join('\n    '),
+      assets,
     );
     const outFile = pathToFile(job.url);
     await mkdir(path.dirname(outFile), { recursive: true });
@@ -1894,7 +2015,8 @@ async function countNonRouteFiles(dir: string): Promise<number> {
  * contain?") without re-querying an API whose answer may have moved since.
  */
 /**
- * Emit `dist/sitemap.xml` from the same route list that was just rendered.
+ * Emit `dist/sitemap.xml` and its children from the same route list that was
+ * just rendered.
  *
  * Written from `baseRoutes` (bare paths) rather than the locale-expanded jobs:
  * each locale is an `xhtml:link` alternate on its canonical `<url>`, not a
@@ -1903,7 +2025,7 @@ async function countNonRouteFiles(dir: string): Promise<number> {
  * error.
  */
 async function writeSitemap(
-  routes: ReadonlyArray<{ url: string; seo: SEOProps }>,
+  routes: readonly RouteEntry[],
   locales: readonly Locale[],
 ): Promise<void> {
   const entries: SitemapEntry[] = routes
@@ -1919,32 +2041,62 @@ async function writeSitemap(
     .filter((route) => !route.seo.canonicalUrl)
     .map((route) => ({
       path: route.url,
-      lastmod: toW3CDate(route.seo.modifiedTime ?? route.seo.publishedTime),
+      lastmod: toW3CDate(
+        route.lastmod ??
+          route.seo.modifiedTime ??
+          route.seo.publishedTime ??
+          SOURCE_DATES.route(route.url),
+      ),
       ...classifyRoute(route.url),
     }))
     .sort((a, b) => b.priority - a.priority || a.path.localeCompare(b.path));
 
-  const xml = buildSitemapXml(entries, {
-    siteUrl: SITE_URL,
-    defaultLocale: DEFAULT_LOCALE,
-    localeCodes: locales,
-  });
-  await writeFile(path.join(DIST_DIR, 'sitemap.xml'), xml, 'utf8');
+  const options = { siteUrl: SITE_URL, defaultLocale: DEFAULT_LOCALE, localeCodes: locales };
+  const children = SITEMAP_CHILDREN.map(({ file, includes }) => ({
+    file,
+    entries: entries.filter((entry) => includes(entry.path)),
+  }));
+  await Promise.all(
+    children.map((child) =>
+      writeFile(path.join(DIST_DIR, child.file), buildSitemapXml(child.entries, options), 'utf8'),
+    ),
+  );
+  await writeFile(
+    path.join(DIST_DIR, 'sitemap.xml'),
+    buildSitemapIndexXml(children, SITE_URL),
+    'utf8',
+  );
   const faircoinEntries = entries
     .filter((entry) => entry.path === '/faircoin' || entry.path.startsWith('/faircoin/'))
     .map((entry) => ({ ...entry, path: entry.path.slice('/faircoin'.length) || '/' }));
   await writeFile(
     path.join(DIST_DIR, 'faircoin-sitemap.xml'),
-    buildSitemapXml(faircoinEntries, {
-      siteUrl: 'https://fairco.in',
-      defaultLocale: DEFAULT_LOCALE,
-      localeCodes: locales,
-    }),
+    buildSitemapXml(faircoinEntries, { ...options, siteUrl: 'https://fairco.in' }),
     'utf8',
   );
   console.log(
-    `[prerender] wrote sitemap.xml (${entries.length} urls, ${locales.length} alternate locales)`,
+    `[prerender] wrote sitemap.xml (${children
+      .map((child) => `${child.file}: ${child.entries.length} urls`)
+      .join(', ')}; ${locales.length} alternate locales)`,
   );
+}
+
+async function writeLlmsFull(pages: ReadonlyMap<string, LlmsPage>): Promise<void> {
+  const missing = LLMS_PRODUCT_PATHS.filter((url) => !pages.has(url));
+  if (missing.length > 0) {
+    throw new Error(`[prerender] llms-full.txt has no rendered page for ${missing.join(', ')}`);
+  }
+  const llms = await readFile(path.join(DIST_DIR, 'llms.txt'), 'utf8');
+  await writeFile(
+    path.join(DIST_DIR, 'llms-full.txt'),
+    await buildLlmsFull(
+      llms,
+      LLMS_PRODUCT_PATHS.flatMap((url) => pages.get(url) ?? []),
+      (url) => `${SITE_URL}${withDocumentTrailingSlash(url)}`,
+    ),
+    'utf8',
+  );
+  console.log(`[prerender] wrote llms-full.txt (${pages.size} product pages)`);
 }
 
 async function writeNewsroomFeed(routes: readonly RouteEntry[]): Promise<void> {
@@ -2098,6 +2250,13 @@ async function main(): Promise<void> {
 
   console.log(`[prerender] rendering ${jobs.length} routes…`);
 
+  const context: RenderContext = {
+    localeSeed: localeInfo.seed,
+    mirroredLocales: localeInfo.locales,
+    stylesFor: await loadPageStyles(DIST_DIR, shell),
+    llmsPages: new Map(),
+  };
+
   const CONCURRENCY = 16;
   let cursor = 0;
   let succeeded = 0;
@@ -2108,7 +2267,7 @@ async function main(): Promise<void> {
       const idx = cursor++;
       const job = jobs[idx];
       if (!job) continue;
-      const ok = await writeRoute(ssr, shell, job, localeInfo.seed, localeInfo.locales);
+      const ok = await writeRoute(ssr, shell, job, context);
       if (ok) succeeded++;
       else failed++;
       if ((idx + 1) % 100 === 0 || idx + 1 === jobs.length) {
@@ -2119,6 +2278,7 @@ async function main(): Promise<void> {
 
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
   process.stdout.write('\n');
+  await writeLlmsFull(context.llmsPages);
 
   // Tidy the SSR bundle so it doesn't ship to Cloudflare.
   await rm(SSR_DIR, { recursive: true, force: true });
@@ -2142,3 +2302,6 @@ async function main(): Promise<void> {
 }
 
 await main();
+// The rendered app holds timers (query cache, session) that would keep this
+// process alive after its work is done.
+process.exit(0);

@@ -1,4 +1,5 @@
 /** Exercise the production Mercaria storefront with deterministic public API fixtures. */
+import { appMounted } from './browser-handoff';
 import { strict as assert } from 'node:assert';
 import { chromium } from 'playwright';
 import { storeFixture, collectionFixture, productFixture } from './mercaria-store.fixtures';
@@ -73,6 +74,7 @@ try {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(`${origin}/store/`);
+  await appMounted(page);
   const productLinks = page.locator('[data-store-product]');
   await productLinks.first().waitFor();
   assert.equal(await productLinks.count(), products.length);
@@ -201,6 +203,7 @@ try {
   await lightbox.waitFor({ state: 'hidden' });
 
   await page.goto(`${origin}/store/p/tee/`);
+  await appMounted(page);
   await saved.waitFor();
   assert.equal(await saved.getAttribute('aria-pressed'), 'true');
   await page.getByRole('button', { name: 'Details', exact: true }).click();
@@ -290,6 +293,7 @@ try {
     'Favorites and shared header must fit mobile',
   );
   await page.reload();
+  await appMounted(page);
   await page.getByRole('heading', { name: 'Favorites [1]', exact: true }).waitFor();
   await productLinks.first().click();
   await page.waitForURL('**/store/p/tee/');
@@ -306,6 +310,7 @@ try {
     .waitFor();
   assert.equal(await productLinks.count(), 0);
   await page.reload();
+  await appMounted(page);
   await page.getByText('You haven’t saved any objects yet.', { exact: true }).waitFor();
   await page
     .getByRole('region', { name: 'Favorites', exact: true })
@@ -318,10 +323,12 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('[data-store-product]').length === 1);
   assert.equal(await productLinks.first().getAttribute('href'), '/store/p/tee/');
   await page.goto(`${origin}/store/p/does-not-exist/`);
+  await appMounted(page);
   await page.locator('meta[name=robots][content*="noindex"]').waitFor({ state: 'attached' });
   assert.equal(await page.locator('[data-store-purchase]').count(), 0);
   catalogUnavailable = true;
   await page.goto(`${origin}/store/`);
+  await appMounted(page);
   await page
     .getByRole('alert')
     .getByText('The collection could not be loaded.', { exact: true })

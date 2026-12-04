@@ -7,6 +7,7 @@ import { useHighlightedLines } from './codeTokens';
 export default function IDEDemoMockup() {
   return (
     <div
+      data-sample-content
       className="flex h-full w-full overflow-hidden rounded-[10px] bg-surface text-sm select-none"
       style={{
         boxShadow:

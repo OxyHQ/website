@@ -7,10 +7,7 @@ import {
 import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import en from '../src/lib/i18n/locales/en';
 import { renderSEO } from '../src/entry-server';
-import {
-  renderFaircoinParticipation,
-  renderFaircoinPreparationChapter,
-} from './faircoin-participation-prerender';
+import { renderFaircoinParticipation } from './faircoin-participation-prerender';
 import { localizedSeoCopy } from './localized-seo';
 
 test('approved routes resolve to the same document on both hosts, retaining locale', () => {
@@ -171,7 +168,7 @@ test('a missing FairCoin locale document probes the real base document before SP
   }
 });
 
-test('FairCoin landing exposes the preparation chapter before JavaScript runs', async () => {
+test('the apex rewrites the links in the server-rendered FairCoin landing', async () => {
   const visited: string[] = [];
   const fetchMock = spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
   try {
@@ -181,19 +178,31 @@ test('FairCoin landing exposes the preparation chapter before JavaScript runs', 
       next: async (request?: Request) => {
         visited.push(request ? new URL(request.url).pathname : '/');
         return new Response(
-          `<html><head><title>FairCoin</title></head><body>${renderFaircoinPreparationChapter(en.faircoinParticipation)}</body></html>`,
+          '<html><head><title>FairCoin</title></head><body><div data-faircoin-participation><main><a href="/faircoin/participate/">Propose</a><a href="/faircoin/pilot/">How</a></main></div></body></html>',
           { headers: { 'Content-Type': 'text/html' } },
         );
       },
     } as unknown as Parameters<typeof onRequest>[0]);
     const html = await result.text();
     expect(visited).toEqual(['/faircoin/']);
-    expect(html).toContain(en.faircoinParticipation.title);
     expect(html).toContain('href="/participate/"');
     expect(html).toContain('href="/pilot/"');
   } finally {
     fetchMock.mockRestore();
   }
+});
+
+test('FairCoin hosts never serve Oxy llms-full.txt', async () => {
+  const visited: string[] = [];
+  await onRequest({
+    request: new Request('https://fairco.in/llms-full.txt'),
+    env: {},
+    next: async (request?: Request) => {
+      visited.push(request ? new URL(request.url).pathname : '/llms-full.txt');
+      return new Response('', { headers: { 'Content-Type': 'text/plain' } });
+    },
+  } as unknown as Parameters<typeof onRequest>[0]);
+  expect(visited).toEqual(['/faircoin-llms.txt']);
 });
 
 test('FairCoin hosts serve their own llms.txt, describing FairCoin', async () => {

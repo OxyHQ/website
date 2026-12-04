@@ -35,6 +35,7 @@ Distinctions that matter when summarising this site:
 
 ## Machine-readable discovery
 
+- [Full text](https://oxy.so/llms-full.txt): This file, followed by what the main product pages say.
 - [Sitemap](https://oxy.so/sitemap.xml): Canonical public URL inventory.
 - [Newsroom RSS](https://oxy.so/newsroom.xml): Latest Newsroom articles.
 - [Robots](https://oxy.so/robots.txt): Crawler directives.

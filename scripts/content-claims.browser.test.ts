@@ -6,6 +6,7 @@
  *
  * Runs in `postbuild`, like the other browser checks.
  */
+import { appMounted } from './browser-handoff';
 import { chromium, type Request } from 'playwright';
 import { strict as assert } from 'node:assert';
 
@@ -118,6 +119,7 @@ const field = (label: string) => page.getByLabel(label, { exact: true }).first()
 
 try {
   await page.goto(`${origin}${PATH}`);
+  await appMounted(page);
   await page.getByRole('heading', { level: 1, name: 'Report content', exact: true }).waitFor();
   assert.equal(await page.locator('h1').count(), 1);
 
@@ -230,6 +232,7 @@ try {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.evaluate(() => localStorage.setItem('theme', 'dark'));
   await page.goto(`${origin}${PATH}`);
+  await appMounted(page);
   await page.getByRole('heading', { level: 1, name: 'Report content', exact: true }).waitFor();
   await page.getByRole('radio', { name: /^Copyright/ }).click();
   await submit();
@@ -243,12 +246,14 @@ try {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.evaluate(() => localStorage.setItem('theme', 'light'));
   await page.reload();
+  await appMounted(page);
   await page.getByRole('radio', { name: /^Copyright/ }).click();
   await page.screenshot({ path: '/tmp/content-claims-desktop.png', fullPage: true });
   console.log('PASS report content: mobile without overflow, dark mode');
 
   // ── Linked from the legal collection ──
   await page.goto(`${origin}/transparency/legal/`);
+  await appMounted(page);
   await page.locator(`#documents a[href="${PATH}"]`).click();
   await page.getByRole('heading', { level: 1, name: 'Report content', exact: true }).waitFor();
   console.log('PASS report content: linked from the legal collection');

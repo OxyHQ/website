@@ -37,13 +37,21 @@ const post = (id: string): MentionPost =>
 /* Building blocks                                                     */
 /* ------------------------------------------------------------------ */
 
-function Display({ children, className = '' }: { children: ReactNode; className?: string }) {
+function Display({
+  children,
+  className = '',
+  as: Heading = 'h2',
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: 'h1' | 'h2';
+}) {
   return (
-    <h2
+    <Heading
       className={`font-display font-semibold uppercase leading-[0.95] tracking-tight text-foreground drop-shadow-lg ${className}`}
     >
       {children}
-    </h2>
+    </Heading>
   );
 }
 
@@ -157,7 +165,7 @@ function HeroCopy({ opacity }: { opacity: MotionValue<number> }) {
               Mention
             </span>
           </div>
-          <Display className="mt-4 text-left text-[clamp(2rem,4.4vw,3.6rem)]">
+          <Display as="h1" className="mt-4 text-left text-[clamp(2rem,4.4vw,3.6rem)]">
             Every one of your posts displayed in an intelligent feed
           </Display>
           <p className="mt-4 max-w-md font-display text-sm font-semibold uppercase tracking-wide text-foreground/85 sm:text-base">
@@ -192,7 +200,7 @@ function FeedExperience() {
   if (reduce) {
     return (
       <section className="relative flex flex-col items-center gap-12 px-6 pb-24 pt-32">
-        <Display className="text-center text-[clamp(2rem,5vw,4rem)]">
+        <Display as="h1" className="text-center text-[clamp(2rem,5vw,4rem)]">
           Every one of your posts displayed in an intelligent feed
         </Display>
         <MentionPhone />
@@ -382,7 +390,10 @@ function UniqueLinkSection() {
 
       <div className="relative mx-auto mt-12 w-full max-w-4xl">
         <div className="mx-auto w-fit max-w-full rounded-full bg-surface px-6 py-5 shadow-xl sm:px-12 sm:py-6">
-          <p className="flex items-baseline justify-center gap-x-[0.08em] font-display text-[clamp(1.5rem,4.5vw,3.25rem)] font-semibold leading-[1.15] tracking-tight">
+          <p
+            data-sample-content
+            className="flex items-baseline justify-center gap-x-[0.08em] font-display text-[clamp(1.5rem,4.5vw,3.25rem)] font-semibold leading-[1.15] tracking-tight"
+          >
             <span className="text-muted-foreground">mention.org/@</span>
             <UsernameRoll />
           </p>

@@ -98,7 +98,10 @@ function SceneText({ children }: { children: ReactNode }) {
 
 function TrustCard({ listing, ok }: { listing: HomiioListing; ok: boolean }) {
   return (
-    <div className="w-[80px] sm:w-[104px] rounded-2xl bg-card p-1.5 shadow-[0_10px_30px_-14px_color-mix(in_srgb,var(--foreground)_40%,transparent)] ring-1 ring-foreground/5">
+    <div
+      data-sample-content
+      className="w-[80px] sm:w-[104px] rounded-2xl bg-card p-1.5 shadow-[0_10px_30px_-14px_color-mix(in_srgb,var(--foreground)_40%,transparent)] ring-1 ring-foreground/5"
+    >
       <div className="relative overflow-hidden rounded-xl">
         <img
           src={listing.imageUrl}

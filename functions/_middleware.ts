@@ -29,6 +29,8 @@ import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 const FAIRCOIN_ROOT_FILES: Readonly<Record<string, string>> = {
   '/sitemap.xml': '/faircoin-sitemap.xml',
   '/llms.txt': '/faircoin-llms.txt',
+  // FairCoin has no expanded copy, and Oxy's would describe another site.
+  '/llms-full.txt': '/faircoin-llms.txt',
 };
 
 /** Website backend origin. A constant: the Pages project carries no runtime variables. */
@@ -247,6 +249,13 @@ const onRequest: PagesFunction = async (context) => {
           el.setInnerContent(serializeStructuredData(buildSiteIdentity(url.hostname)), {
             html: true,
           });
+        },
+      })
+      // The trail names Oxy's sections; on the FairCoin apex it describes
+      // another site.
+      .on('script#breadcrumbs', {
+        element(el) {
+          el.remove();
         },
       })
       .on('link[rel="canonical"]', {

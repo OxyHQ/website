@@ -405,6 +405,7 @@ export default function HomeHero() {
               */}
                 <div
                   ref={panelCopyRef}
+                  data-hero-panel-copy
                   className="relative z-[5] flex origin-bottom-left flex-col items-start justify-end p-20 antialiased will-change-transform"
                 >
                   <div className="hidden w-full justify-center gap-4 lg:flex">

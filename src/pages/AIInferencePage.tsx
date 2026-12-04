@@ -55,6 +55,7 @@ export default function AIInferencePage() {
           name: 'Oxy Inference',
           serviceType: 'Inference API',
           description: t('ai.inference.seoDescription'),
+          url: 'https://oxy.so/ai/inference/',
           provider: { '@type': 'Organization', name: 'Oxy', url: 'https://oxy.so/' },
         }}
       />

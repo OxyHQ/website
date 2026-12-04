@@ -272,7 +272,7 @@ export default function InboxPageContent() {
         </h2>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {[
-            ['Oxy account', 'Use your Oxy account to access Inbox.', '/help/account'],
+            ['Oxy account', 'Use your Oxy account to access Inbox.', '/help'],
             [
               'Built with Bloom',
               'A shared design foundation across the Oxy ecosystem.',

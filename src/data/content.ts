@@ -255,7 +255,7 @@ export const resourcesNavDropdown: NavDropdown = {
   sidePanel: {
     heading: 'Discover',
     links: [
-      { label: 'All products', href: '/products' },
+      { label: 'All products', href: '/apps' },
       { label: 'Open source', href: 'https://github.com/OxyHQ' },
       { label: 'Changelog', href: '/changelog' },
       { label: 'Newsroom', href: '/newsroom' },
@@ -324,7 +324,7 @@ export const technologiesNavFallbackItems: Array<NavDropdownItem & { section: st
   {
     title: 'Clarity',
     description: 'AI-Powered search engine',
-    href: '/clarity',
+    href: 'https://clarity.surf/',
     image: '/images/apps/clarity.png',
     logoColor: '#664100',
     section: 'AI & Research',
@@ -428,9 +428,9 @@ export const technologiesNavFallbackItems: Array<NavDropdownItem & { section: st
 export const technologiesNavSidePanel: NavSidePanel = {
   heading: 'Explore',
   links: [
-    { label: 'All products', href: '/products' },
+    { label: 'All products', href: '/apps' },
     { label: 'Open source', href: 'https://github.com/OxyHQ' },
-    { label: 'Developer platform', href: '/developers/program' },
+    { label: 'Developer platform', href: '/developers' },
     { label: 'Status page', href: '/status' },
   ],
 };

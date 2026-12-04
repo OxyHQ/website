@@ -52,8 +52,11 @@
             <h1>Sitemap</h1>
             <p>This XML sitemap helps search engines discover the public pages available on oxy.so.</p>
             <p class="summary">
-              <strong><xsl:value-of select="count(sitemap:urlset/sitemap:url)"/></strong>
-              <xsl:text> URLs indexed</xsl:text>
+              <strong><xsl:value-of select="count(sitemap:urlset/sitemap:url | sitemap:sitemapindex/sitemap:sitemap)"/></strong>
+              <xsl:choose>
+                <xsl:when test="sitemap:sitemapindex"><xsl:text> sitemaps</xsl:text></xsl:when>
+                <xsl:otherwise><xsl:text> URLs indexed</xsl:text></xsl:otherwise>
+              </xsl:choose>
             </p>
           </header>
 
@@ -63,11 +66,19 @@
                 <tr>
                   <th>URL</th>
                   <th class="optional">Last modified</th>
-                  <th class="optional">Frequency</th>
-                  <th>Priority</th>
+                  <xsl:if test="sitemap:urlset">
+                    <th class="optional">Frequency</th>
+                    <th>Priority</th>
+                  </xsl:if>
                 </tr>
               </thead>
               <tbody>
+                <xsl:for-each select="sitemap:sitemapindex/sitemap:sitemap">
+                  <tr>
+                    <td><a href="{sitemap:loc}"><xsl:value-of select="sitemap:loc"/></a></td>
+                    <td class="meta optional"><xsl:value-of select="sitemap:lastmod"/></td>
+                  </tr>
+                </xsl:for-each>
                 <xsl:for-each select="sitemap:urlset/sitemap:url">
                   <tr>
                     <td><a href="{sitemap:loc}"><xsl:value-of select="sitemap:loc"/></a></td>

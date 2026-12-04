@@ -19,7 +19,9 @@ export function localeFromPath(
 }
 
 function getBrowserLocale(): Locale | null {
-  if (typeof navigator === 'undefined') return null;
+  // A server runtime has a `navigator` too, and its language is the build
+  // machine's: only a document has a reader whose language counts.
+  if (typeof window === 'undefined') return null;
   const candidates = [...(navigator.languages ?? []), navigator.language];
   for (const candidate of candidates) {
     const coerced = coerceLocale(candidate);

@@ -13,6 +13,7 @@
  *
  * Runs in `postbuild`, like the other browser checks.
  */
+import { appMounted } from './browser-handoff';
 import { chromium, type BrowserContext, type Request } from 'playwright';
 import { strict as assert } from 'node:assert';
 import { COUNTER_NOTICE_STATEMENTS } from '@oxy.so/contracts';
@@ -217,6 +218,7 @@ try {
     page.getByRole('heading', { level: 1, name: 'Send a counter-notice', exact: true });
 
   await page.goto(`${origin}${PATH}?reference=oxy-7k3m-9q2d`);
+  await appMounted(page);
   await heading().waitFor();
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(
@@ -246,9 +248,11 @@ try {
 
   // ── Linked from the report form and the legal collection ──
   await page.goto(`${origin}/transparency/legal/report-content/`);
+  await appMounted(page);
   await page.getByRole('link', { name: 'Send a counter-notice', exact: true }).click();
   await heading().waitFor();
   await page.goto(`${origin}/transparency/legal/`);
+  await appMounted(page);
   await page.locator(`#documents a[href="${PATH}"]`).click();
   await heading().waitFor();
   console.log('PASS counter-notice: linked from the report form and the legal collection');
@@ -262,6 +266,7 @@ try {
   page.on('pageerror', (error) => errors.push(error.message));
 
   await page.goto(`${origin}${PATH}?reference=OXY-7K3M-9Q2D`);
+  await appMounted(page);
   await heading().waitFor();
   await page.getByText('Signed in as @ada.', { exact: false }).waitFor({ timeout: 20_000 });
   assert.equal(await field('Full legal name').inputValue(), 'Ada Lovelace', 'Name from session');
@@ -382,6 +387,7 @@ try {
   const esPage = await esContext.newPage();
   esPage.on('pageerror', (error) => errors.push(error.message));
   await esPage.goto(`${origin}${PATH}`);
+  await appMounted(esPage);
   await esPage
     .getByRole('heading', { level: 1, name: 'Enviar una contranotificación', exact: true })
     .waitFor();
@@ -396,6 +402,7 @@ try {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.evaluate(() => localStorage.setItem('theme', 'dark'));
   await page.goto(`${origin}${PATH}`);
+  await appMounted(page);
   await heading().waitFor();
   await page.getByRole('button', { name: 'Send counter-notice', exact: true }).click();
   await alert().getByText('Check these fields before you submit').waitFor();

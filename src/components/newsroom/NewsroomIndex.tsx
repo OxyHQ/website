@@ -86,7 +86,9 @@ export default function NewsroomIndex() {
   const { colors } = useTheme();
   // Keep the heading visible through the handoff from the prerendered page.
   const [hasStaticHeading] = useState(
-    () => !!document.querySelector('[data-site-first-paint] [data-newsroom-heading]'),
+    () =>
+      typeof document !== 'undefined' &&
+      !!document.querySelector('[data-site-first-paint] [data-newsroom-heading]'),
   );
 
   const categoryParam = searchParams.get('category');

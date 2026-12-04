@@ -29,12 +29,3 @@ export function renderFaircoinParticipation(
       : `<section><h2 class="mt-16 text-3xl">${escapeHtml(copy.privacyTitle)}</h2>${paragraph(copy.privacyBody)}${paragraph(copy.noScript)}</section>`;
   return `<main data-faircoin-participation="${page}" data-pagefind-body class="faircoin-editorial min-h-screen bg-card px-4 py-24 text-foreground [font-family:'FairCoin_Editorial',sans-serif]"><article class="mx-auto max-w-5xl">${paragraph(copy.state)}<h1 class="mt-6 text-5xl font-normal">${escapeHtml(copy[`${page}Title`])}</h1>${paragraph(copy.body)}${paragraph(copy.noApproval)}<p class="mt-8"><a class="underline" href="${href(page === 'pilot' ? 'participate' : 'pilot')}">${escapeHtml(page === 'pilot' ? copy.propose : copy.how)}</a></p>${method}</article></main>`;
 }
-
-/** The landing keeps its initial canvas and exposes the new chapter below it. */
-export function renderFaircoinPreparationChapter(
-  copy: typeof en.faircoinParticipation,
-  locale = 'en',
-): string {
-  const prefix = `${locale === 'en' ? '' : `/${locale}`}/faircoin`;
-  return `<section id="participation" data-faircoin-participation="chapter" class="faircoin-editorial-dark bg-primary-foreground px-4 py-24 text-foreground [font-family:'FairCoin_Editorial',sans-serif]"><div class="mx-auto max-w-5xl"><p>${escapeHtml(copy.state)}</p><h2 class="mt-6 text-5xl font-normal">${escapeHtml(copy.title)}</h2><p class="mt-8 text-xl leading-relaxed">${escapeHtml(copy.body)}</p><p class="mt-8"><a class="underline" href="${prefix}/participate/">${escapeHtml(copy.propose)}</a></p><p class="mt-6"><a class="underline" href="${prefix}/pilot/">${escapeHtml(copy.how)}</a></p></div></section>`;
-}
