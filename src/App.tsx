@@ -7,10 +7,11 @@ import { RETIRED_PRODUCT_LEGAL_PATHS, TRANSPARENCY_REDIRECTS } from './lib/trans
 import TransparencyPage from './pages/TransparencyPage';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { OxyProvider, useAccountColor, useOxy } from '@oxy.so/services/ui/client';
-import { BloomThemeProvider, type ThemeMode as BloomThemeMode } from '@oxy.so/bloom/theme';
+import { BloomProvider } from '@oxy.so/bloom/provider';
+import type { ThemeMode as BloomThemeMode } from '@oxy.so/bloom/theme';
 import { ImageResolverProvider } from '@oxy.so/bloom/image-resolver';
 import { BloomScope } from '@oxy.so/bloom/appearance';
-import { AgentAvatarProvider } from '@oxy.so/bloom/agent-avatar';
+import { resolveInitialLocale } from './lib/i18n/locale-preference';
 import { OXY_API } from './lib/oxyApi';
 import {
   getSavedMode,
@@ -205,7 +206,11 @@ function AppSetup({ children }: { children: React.ReactNode }) {
     [oxyServices],
   );
 
-  return <ImageResolverProvider value={resolveImage}>{children}</ImageResolverProvider>;
+  return (
+    <ImageResolverProvider value={resolveImage}>
+      <div className="site-window">{children}</div>
+    </ImageResolverProvider>
+  );
 }
 
 function LocaleLayout() {
@@ -554,14 +559,11 @@ function AppProviders() {
     new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';
   const renderedMode = isDemoIsolationRoute ? requestedMode : mode;
 
-  // BloomThemeProvider must wrap OxyProvider: OxyProvider mounts
-  // OxyAccountDialog + ToastOutlet as siblings of `children`, and those
-  // call useTheme(). Nesting Bloom inside Oxy leaves those overlays
-  // outside the provider and throws "useTheme must be used within a
-  // <BloomThemeProvider>".
+  // Account overlays inherit the same theme as the page.
   return (
     <QueryClientProvider client={queryClient}>
-      <BloomThemeProvider
+      <BloomProvider
+        locale={resolveInitialLocale(location.pathname)}
         mode={renderedMode}
         colorPreset={preset}
         onModeChange={handleModeChange}
@@ -569,73 +571,71 @@ function AppProviders() {
       >
         {/* The one control size for the whole site. A component does not pick
             its own; change it here and every Bloom control moves together. */}
-        <AgentAvatarProvider>
-          <BloomScope size="md">
-            <OxyProvider baseURL={OXY_API} clientId={OXY_CLIENT_ID}>
-              <AppSetup>
-                <ScrollToTop />
-                <IntercomMessenger />
-                <Suspense
-                  fallback={
-                    <div
-                      data-route-loading
-                      className={`min-h-screen ${marketingCanvasClass(location.pathname, isFairCoinHost())}`}
-                    />
-                  }
-                >
-                  <SiteFirstPaintHandoff />
-                  <Routes>
-                    {/* Guarded: /admin/* is a top-level route with no shared
-                            layout, so an unhandled render error here would blank the
-                            whole document instead of a section of a page. */}
-                    <Route
-                      path="/admin/*"
-                      element={
-                        <ErrorBoundary>
-                          <AdminPage />
-                        </ErrorBoundary>
-                      }
-                    />
-                    <Route path="/" element={<LocaleLayout />}>
+        <BloomScope size="md">
+          <OxyProvider baseURL={OXY_API} clientId={OXY_CLIENT_ID}>
+            <AppSetup>
+              <ScrollToTop />
+              <IntercomMessenger />
+              <Suspense
+                fallback={
+                  <div
+                    data-route-loading
+                    className={`min-h-screen ${marketingCanvasClass(location.pathname, isFairCoinHost())}`}
+                  />
+                }
+              >
+                <SiteFirstPaintHandoff />
+                <Routes>
+                  {/* Guarded: /admin/* is a top-level route with no shared
+                          layout, so an unhandled render error here would blank the
+                          whole document instead of a section of a page. */}
+                  <Route
+                    path="/admin/*"
+                    element={
+                      <ErrorBoundary>
+                        <AdminPage />
+                      </ErrorBoundary>
+                    }
+                  />
+                  <Route path="/" element={<LocaleLayout />}>
+                    {PublicRoutes()}
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Route>
+                  {/*
+                        The same route table mounted again under each locale, so
+                        `/es/pricing` resolves without maintaining a parallel list.
+
+                        One STATIC branch per locale, not a single `:locale` param.
+                        A dynamic segment outranks a splat in React Router, so
+                        `/:locale/settings` beat `/admin/*` and `/admin/settings`
+                        matched the locale branch with `locale = "admin"` — which
+                        is not a locale, so it rendered "Page not found". It hit
+                        exactly the admin sub-routes whose name is also a public
+                        route (settings, pricing, products, newsroom, help), and
+                        `/admin` redirects to `settings` on entry, so the whole
+                        admin area was unreachable. Static segments cannot collide
+                        with `/admin/*` this way, and they make the locale valid by
+                        construction — an unknown prefix like `/xx/pricing` now
+                        falls through to the catch-all above.
+                      */}
+                  {LOCALE_PREFIXES.map((code) => (
+                    <Route key={code} path={code} element={<LocaleLayout />}>
                       {PublicRoutes()}
                       <Route path="*" element={<NotFoundPage />} />
                     </Route>
-                    {/*
-                          The same route table mounted again under each locale, so
-                          `/es/pricing` resolves without maintaining a parallel list.
-
-                          One STATIC branch per locale, not a single `:locale` param.
-                          A dynamic segment outranks a splat in React Router, so
-                          `/:locale/settings` beat `/admin/*` and `/admin/settings`
-                          matched the locale branch with `locale = "admin"` — which
-                          is not a locale, so it rendered "Page not found". It hit
-                          exactly the admin sub-routes whose name is also a public
-                          route (settings, pricing, products, newsroom, help), and
-                          `/admin` redirects to `settings` on entry, so the whole
-                          admin area was unreachable. Static segments cannot collide
-                          with `/admin/*` this way, and they make the locale valid by
-                          construction — an unknown prefix like `/xx/pricing` now
-                          falls through to the catch-all above.
-                        */}
-                    {LOCALE_PREFIXES.map((code) => (
-                      <Route key={code} path={code} element={<LocaleLayout />}>
-                        {PublicRoutes()}
-                        <Route path="*" element={<NotFoundPage />} />
-                      </Route>
+                  ))}
+                  <Route path={DEFAULT_LOCALE} element={<LocaleLayout />}>
+                    {RETIRED_PRODUCT_LEGAL_PATHS.map((path) => (
+                      <Route key={path} path={path.slice(1)} element={<NotFoundPage />} />
                     ))}
-                    <Route path={DEFAULT_LOCALE} element={<LocaleLayout />}>
-                      {RETIRED_PRODUCT_LEGAL_PATHS.map((path) => (
-                        <Route key={path} path={path.slice(1)} element={<NotFoundPage />} />
-                      ))}
-                    </Route>
-                    <Route path={`${DEFAULT_LOCALE}/*`} element={<CollapseDefaultLocalePrefix />} />
-                  </Routes>
-                </Suspense>
-              </AppSetup>
-            </OxyProvider>
-          </BloomScope>
-        </AgentAvatarProvider>
-      </BloomThemeProvider>
+                  </Route>
+                  <Route path={`${DEFAULT_LOCALE}/*`} element={<CollapseDefaultLocalePrefix />} />
+                </Routes>
+              </Suspense>
+            </AppSetup>
+          </OxyProvider>
+        </BloomScope>
+      </BloomProvider>
     </QueryClientProvider>
   );
 }
