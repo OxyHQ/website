@@ -16,6 +16,7 @@ import mdxHeadings from './scripts/vite-mdx-headings';
 import statementDrafts from './scripts/vite-statement-drafts';
 import docsChunks from './scripts/vite-docs-chunks';
 import oxyosReleasesFeed from './scripts/vite-oxyos-releases-feed';
+import { scalarLandmarks } from './scripts/vite-scalar-landmarks';
 import reactNativeWeb from 'vite-plugin-react-native-web';
 import { visualizer } from 'rollup-plugin-visualizer';
 
@@ -154,6 +155,7 @@ export default defineConfig(({ mode }) => ({
     // Adds `export const headings` to every MDX module, before the compiler
     // turns the document into JavaScript.
     statementDrafts(),
+    scalarLandmarks(),
     mdxHeadings(),
     mdxExceptRaw({
       remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],

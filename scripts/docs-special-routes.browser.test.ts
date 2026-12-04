@@ -58,10 +58,8 @@ async function assertGlobalChrome(activePage: Page): Promise<void> {
   await footer.waitFor({ state: 'attached' });
   await footer.scrollIntoViewIfNeeded();
   await footer.waitFor({ state: 'visible' });
-  // Scalar ships `<main>` elements of its own inside the shell's landmark, and
-  // they appear whenever its lazy chunk happens to arrive. Count the site's.
   invariant(
-    (await activePage.locator('main:not(.scalar-api-reference main)').count()) === 1,
+    (await activePage.locator('main').count()) === 1,
     `expected one main landmark at ${activePage.url()}`,
   );
   const overflow = await activePage.evaluate(
