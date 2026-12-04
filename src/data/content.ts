@@ -1,5 +1,4 @@
 import { BRAND_MARKS } from './brand-assets';
-import { FAIRCOIN_TODAY_PATH } from './faircoinToday';
 
 export interface Testimonial {
   quote: string;
@@ -715,8 +714,6 @@ export interface FooterLink {
   isNewBadge?: boolean;
   /** Link to the reader's own locale mirror of an internal route. */
   localized?: boolean;
-  /** Dictionary key of the heading the link is named after, in place of `label`. */
-  headingKey?: string;
 }
 
 export interface FooterColumn {
@@ -778,12 +775,6 @@ export const defaultFooterColumns: FooterColumn[] = [
       { label: 'Engineering blog', href: '/company/news' },
       { label: 'Feature board', href: '/features' },
       { label: 'Help center', href: '/help' },
-      {
-        label: 'FairCoin today',
-        href: FAIRCOIN_TODAY_PATH,
-        localized: true,
-        headingKey: 'home.faircoinTitle',
-      },
     ],
   },
   {

@@ -4,6 +4,8 @@ import { useProducts, type ProductRecord } from '../../api/hooks';
 import Button from '../ui/Button';
 import AppCard from './AppCard';
 import BannerCta from '../slices/BannerCta';
+import FairCoinSection from '../sections/FairCoinSection';
+import '../../styles/landing.css';
 
 /* ──────────────────────────────────────────────
  * /apps
@@ -227,6 +229,11 @@ export default function AppsContent() {
             <EditorialCard />
           </div>
         </div>
+      </div>
+
+      {/* The scope the section's links and images are styled in. */}
+      <div className="oxy-landing">
+        <FairCoinSection />
       </div>
 
       {upcoming.length > 0 && (

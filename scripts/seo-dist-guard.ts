@@ -80,8 +80,8 @@ if (!read('sitemap-pages.xml').includes('<loc>https://oxy.so/press/</loc>')) {
   failures.push('sitemap-pages.xml does not list /press/');
 }
 
-// The "FairCoin today" section has a page of its own: not the home page's, not
-// the product page's.
+// The "FairCoin today" section lives on the apps directory: not on the home page
+// and not on the product page.
 for (const [locale, heading] of [
   ['en', 'FairCoin today.'],
   ['es', 'FairCoin hoy.'],
@@ -89,7 +89,7 @@ for (const [locale, heading] of [
   if (locale === 'es' && !mirrored.includes('es')) continue;
   const prefix = locale === 'en' ? '' : locale;
   for (const [route, expected] of [
-    ['faircoin-today', true],
+    ['apps', true],
     ['faircoin', false],
     ['', false],
   ] as const) {
@@ -99,8 +99,8 @@ for (const [locale, heading] of [
     }
   }
 }
-if (!read('sitemap-pages.xml').includes('<loc>https://oxy.so/faircoin-today/</loc>')) {
-  failures.push('sitemap-pages.xml does not list /faircoin-today/');
+if (!read('sitemap-pages.xml').includes('<loc>https://oxy.so/apps/</loc>')) {
+  failures.push('sitemap-pages.xml does not list /apps/');
 }
 
 const index = read('sitemap.xml');

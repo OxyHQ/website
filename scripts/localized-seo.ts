@@ -1,4 +1,3 @@
-import { FAIRCOIN_TODAY_PATH, faircoinTodayTitle } from '../src/data/faircoinToday';
 import type { LocaleDict } from '../src/lib/i18n/types';
 
 /** Only routes whose mounted page reads these same dictionary keys belong here.
@@ -18,15 +17,13 @@ const COPY_KEYS: Record<string, readonly [string, string]> = {
   '/faircoin/pilot': ['faircoinParticipation.pilotTitle', 'faircoinParticipation.pilotDescription'],
   '/help': ['help.seoTitle', 'help.seoDescription'],
   '/press': ['press.title', 'press.description'],
-  [FAIRCOIN_TODAY_PATH]: ['home.faircoinTitle', 'home.faircoinDescription'],
 };
 
 export function localizedSeoCopy(
   canonicalPath: string,
   dictionary: LocaleDict,
 ): { title: string; description: string } | null {
-  const route = canonicalPath.replace(/\/+$/, '') || '/';
-  const keys = COPY_KEYS[route];
+  const keys = COPY_KEYS[canonicalPath.replace(/\/+$/, '') || '/'];
   if (!keys) return null;
   const read = (key: string): string => {
     let value: unknown = dictionary;
@@ -38,9 +35,5 @@ export function localizedSeoCopy(
       throw new Error(`Missing SEO translation: ${key}`);
     return value;
   };
-  const title = read(keys[0]);
-  return {
-    title: route === FAIRCOIN_TODAY_PATH ? faircoinTodayTitle(title) : title,
-    description: read(keys[1]),
-  };
+  return { title: read(keys[0]), description: read(keys[1]) };
 }
