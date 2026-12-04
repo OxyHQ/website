@@ -102,26 +102,21 @@ export interface MentionProfile {
   name: string;
   handle: string;
   bio: string;
-  following: string;
-  followers: string;
   avatar: string;
 }
 
+/** Illustrative profile previews, not live account or audience data. */
 export const MENTION_PROFILES: readonly MentionProfile[] = [
   {
     name: 'Nate Isern Alvarez',
     handle: 'nate',
     bio: 'Entrepreneur, programmer and unfiltered. CEO and Founder of Oxy | Developer | Artificial Intelligence and Innovation for social impact.',
-    following: '1603',
-    followers: '723K',
     avatar: avatarNate,
   },
   {
     name: 'Henry Creel',
     handle: 'vecna',
     bio: 'Formerly Henry Creel. Shaper of worlds. Breaker of illusions. Time tells the truth.',
-    following: '216',
-    followers: '163K',
     avatar: avatarVecna,
   },
 ];
