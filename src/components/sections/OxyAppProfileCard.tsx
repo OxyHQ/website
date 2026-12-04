@@ -12,7 +12,6 @@ export type CommunityProfileCard = {
   theme?:
     | 'mention-theme'
     | 'allo-theme'
-    | 'faircoin-theme'
     | 'homiio-theme'
     | 'mercaria-theme'
     | 'inbox-theme'
@@ -43,16 +42,6 @@ export const APP_PROFILE_CARDS: CommunityProfileCard[] = [
     href: '/apps/allo',
     descriptionClassName: 'text-accent-tertiary',
     theme: 'allo-theme',
-  },
-  {
-    type: 'profile',
-    image: APP_CARD_IMAGES['/apps/faircoin'],
-    cornerIcon: '/images/apps/faircoin-corner.svg',
-    name: 'FairCoin',
-    role: 'A community-run currency for cooperation',
-    href: '/faircoin',
-    descriptionClassName: 'text-accent-tertiary',
-    theme: 'faircoin-theme',
   },
   {
     type: 'profile',

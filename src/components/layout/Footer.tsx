@@ -1,5 +1,5 @@
 import { Link } from '../../lib/navigation';
-import { useTranslation } from '../../lib/i18n';
+import { DEFAULT_LOCALE, useTranslation } from '../../lib/i18n';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { Divider } from '@oxy.so/bloom/divider';
 import { defaultFooterColumns, type FooterLink } from '../../data/content';
@@ -102,6 +102,8 @@ const LINK_CLASS =
   'group -mx-1 flex w-fit items-center rounded-lg p-1 font-normal text-sm text-muted-foreground transition-[background-color,color] duration-150 ease-out hover:bg-primary-subtle hover:text-primary-text focus-visible:text-primary-text active:text-primary-text active:duration-50';
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
+  const { locale } = useTranslation();
+  const prefix = link.localized && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
   const content = (
     <>
       <span className="footer-hover-underline group-hover:duration-150">{link.label}</span>
@@ -119,7 +121,7 @@ function FooterLinkItem({ link }: { link: FooterLink }) {
 
   if (link.href.startsWith('/') && !link.isExternal) {
     return (
-      <Link to={link.href} className={LINK_CLASS}>
+      <Link to={`${prefix}${link.href}`} className={LINK_CLASS}>
         {content}
       </Link>
     );
