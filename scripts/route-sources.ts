@@ -3,9 +3,9 @@
  *
  * Read from the route table itself: the page component `src/App.tsx` mounts for
  * a path, plus the content modules it imports. The shared frame (layout, UI
- * primitives, libraries, dictionaries) is left out on purpose — a navbar edit
- * does not change what a page says, and counting it would give every page the
- * same date.
+ * primitives, navigation and artwork tables, libraries, dictionaries) is left
+ * out on purpose — a navbar edit does not change what a page says, and counting
+ * it would give every page the same date.
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -19,6 +19,13 @@ const SHARED = [
   'src/components/SEO.tsx',
   'src/components/StructuredData.tsx',
   'src/content/_synced/',
+  // Regenerated at build time; `/changelog` is dated by its newest entry.
+  'src/content/_changelog/',
+  // Menus and footer links, and the path → artwork maps.
+  'src/data/content.ts',
+  'src/data/appCardImages.ts',
+  'src/data/appSocialImages.ts',
+  'src/data/helpSocialImages.ts',
 ];
 const EXTENSIONS = ['', '.tsx', '.ts', '.json', '.mdx', '/index.tsx', '/index.ts'];
 

@@ -168,6 +168,7 @@ const WEBSITE_ROOT = path.resolve(import.meta.dir, '..');
 const DIST_DIR = path.join(WEBSITE_ROOT, 'dist');
 const SOURCE_DATES = createSourceDates(WEBSITE_ROOT);
 const SYNCED_LASTMOD = path.join(WEBSITE_ROOT, 'src', 'content', '_synced', 'lastmod.json');
+const CHANGELOG_INDEX = path.join(WEBSITE_ROOT, 'src', 'content', '_changelog', 'index.json');
 const SSR_DIR = path.join(WEBSITE_ROOT, 'dist-ssr');
 const SYNCED_INDEX = path.join(WEBSITE_ROOT, 'src', 'content', '_synced', 'index.json');
 const SYNCED_DIR = path.join(WEBSITE_ROOT, 'src', 'content', '_synced');
@@ -1479,6 +1480,10 @@ function buildModelRoutes(): Array<{ url: string; seo: SEOProps }> {
   return routes;
 }
 
+async function readChangelog(): Promise<{ entries: { date?: string }[] }> {
+  return JSON.parse(await readFile(CHANGELOG_INDEX, 'utf8'));
+}
+
 async function enumerateAllRoutes(): Promise<RouteEntry[]> {
   const result = new Map<string, RouteEntry>();
 
@@ -1533,6 +1538,7 @@ async function enumerateAllRoutes(): Promise<RouteEntry[]> {
     ['/newsroom', newestOf(news.map((post) => post.updatedAt ?? post.publishedAt))],
     ['/features', newestOf(features.map((feature) => feature.updatedAt))],
     ['/apps', newestOf(apps.map((app) => app.updatedAt))],
+    ['/changelog', newestOf((await readChangelog()).entries.map((entry) => entry.date))],
   ];
   for (const [url, lastmod] of listings) {
     const entry = result.get(url);

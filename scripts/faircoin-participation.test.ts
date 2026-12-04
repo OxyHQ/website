@@ -192,6 +192,19 @@ test('the apex rewrites the links in the server-rendered FairCoin landing', asyn
   }
 });
 
+test('FairCoin hosts never serve Oxy llms-full.txt', async () => {
+  const visited: string[] = [];
+  await onRequest({
+    request: new Request('https://fairco.in/llms-full.txt'),
+    env: {},
+    next: async (request?: Request) => {
+      visited.push(request ? new URL(request.url).pathname : '/llms-full.txt');
+      return new Response('', { headers: { 'Content-Type': 'text/plain' } });
+    },
+  } as unknown as Parameters<typeof onRequest>[0]);
+  expect(visited).toEqual(['/faircoin-llms.txt']);
+});
+
 test('FairCoin hosts serve their own llms.txt, describing FairCoin', async () => {
   for (const host of ['fairco.in', 'oxy.so']) {
     const visited: string[] = [];

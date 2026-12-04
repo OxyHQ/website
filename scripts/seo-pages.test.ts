@@ -32,6 +32,7 @@ describe('lastmod comes from the files a page is written in', () => {
     const files = contentFiles(ROOT, 'src/pages/OxyOSPage');
     expect(files).toContain('src/components/oxyos/OxyOSPage.tsx');
     expect(files.filter((file) => file.startsWith('src/components/layout/'))).toEqual([]);
+    expect(files).not.toContain('src/data/appCardImages.ts');
   });
 });
 
