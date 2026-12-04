@@ -532,7 +532,7 @@ function SpotlightSection() {
  * over rows grouped by team, each group's name pinned while its rows scroll.
  */
 function OpenPositionsSection() {
-  const { data: jobs, isPending } = useJobs();
+  const { data: jobs, isPending, isError } = useJobs();
 
   const listings = useMemo<JobListing[]>(
     () =>
@@ -550,7 +550,11 @@ function OpenPositionsSection() {
       <JobBoard
         jobs={listings}
         isPending={isPending}
-        emptyMessage="No open roles right now. Check back soon."
+        emptyMessage={
+          isError && !jobs
+            ? 'Open roles could not be loaded. Please try again shortly.'
+            : 'No open roles right now. Check back soon.'
+        }
       />
     </div>
   );
