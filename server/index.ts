@@ -1,6 +1,6 @@
 import { startEcosystemTraffic } from '@oxy.so/core/server';
 import { createAwsWorkloadCredentialProvider } from '@oxy.so/core/server/aws';
-import { closeCareerJobsClient } from './services/careers.js';
+import { careersFeed, closeCareerJobsClient } from './services/careers.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { and, eq, isNull, sql } from 'drizzle-orm';
@@ -217,6 +217,7 @@ const server = app.listen(config.port, () => {
   console.log(`Server listening on http://localhost:${config.port}`);
   void connectWithRetry();
   void mcpCatalogRegistration?.start();
+  careersFeed.warm();
 });
 
 let shuttingDown = false;
