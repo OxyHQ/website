@@ -1,3 +1,4 @@
+import { appMounted } from './browser-handoff';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Page } from 'playwright';
@@ -50,6 +51,7 @@ async function assertFits(p: Page, path: string) {
 }
 try {
   await page.goto(`${origin}/brand/`);
+  await appMounted(page);
   await page.getByRole('heading', { level: 1, name: 'Technology belongs to people.' }).waitFor();
   await page.evaluate(() => document.fonts.ready);
   await capture('.brand-cover', 'brand-cover-desktop.png');
@@ -116,6 +118,7 @@ try {
   for (const width of [390, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto(`${origin}/brand/`);
+    await appMounted(page);
     await page.getByRole('heading', { level: 1 }).waitFor();
     await assertFits(page, `brand ${width}`);
     if (width === 390) await capture('.brand-cover', 'brand-cover-mobile.png');
@@ -126,6 +129,7 @@ try {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto(`${origin}/homiio/`);
+    await appMounted(page);
     await page.getByRole('heading', { level: 1 }).waitFor();
     await page.evaluate(() => document.fonts.ready);
     await assertFits(page, `homiio ${width}`);
@@ -149,6 +153,7 @@ try {
   }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${origin}/homiio/`);
+  await appMounted(page);
   await page.getByRole('heading', { name: 'Transparent listings', exact: true }).waitFor();
   invariant(errors.length === 0, `Page errors: ${errors.join('; ')}`);
   console.log(
