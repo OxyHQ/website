@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import type { NewsroomPostSummary } from '../../data/newsroom';
 
 export const NEWSROOM_HEADING_CLASS = 'text-heading-responsive-lg text-foreground';
 
@@ -49,14 +48,14 @@ export function NewsroomIndexFrame({
   );
 }
 
-export function NewsroomArticleGrid({
+export function NewsroomArticleGrid<T>({
   articles,
   featuredHeading,
   renderCard,
 }: {
-  articles: NewsroomPostSummary[];
+  articles: T[];
   featuredHeading: string;
-  renderCard: (article: NewsroomPostSummary, featured?: boolean) => ReactNode;
+  renderCard: (article: T, featured?: boolean) => ReactNode;
 }) {
   const [featured, ...remaining] = articles;
   if (!featured) return null;

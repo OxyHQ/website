@@ -27,13 +27,15 @@ import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { renderToString, renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ExternalNewsCard } from './components/newsroom/ExternalNewsCard';
 import { NewsCardTile } from './components/newsroom/NewsCardTile';
 import {
   NewsroomArticleGrid,
   NewsroomHeading,
   NewsroomIndexFrame,
 } from './components/newsroom/NewsroomIndexFrame';
-import type { NewsroomPostSummary } from './data/newsroom';
+import type { NewsroomIndexEntry } from './data/newsroom';
+import { isExternalEntry } from './lib/newsroom-index';
 import type { Translations } from './lib/i18n/locales/en';
 import SEO from './components/SEO';
 import { serializeStructuredData } from './lib/structuredData';
@@ -93,23 +95,27 @@ export function renderNewsroomBody(
 }
 
 export function renderNewsroomIndex(
-  posts: NewsroomPostSummary[],
+  entries: NewsroomIndexEntry[],
   copy: Translations['newsroom'],
 ): { body: string; head: string } {
   const markup = renderToStaticMarkup(
     <MemoryRouter>
       <NewsroomIndexFrame heading={<NewsroomHeading>{copy.heading}</NewsroomHeading>}>
         <NewsroomArticleGrid
-          articles={posts}
+          articles={entries}
           featuredHeading={copy.featuredHeading}
-          renderCard={(article, featured) => (
-            <NewsCardTile
-              key={article._id ?? article.slug}
-              article={article}
-              featured={featured}
-              staticTheme={article.themePreset}
-            />
-          )}
+          renderCard={(entry, featured) =>
+            isExternalEntry(entry) ? (
+              <ExternalNewsCard key={entry.id} entry={entry} featured={featured} />
+            ) : (
+              <NewsCardTile
+                key={entry._id ?? entry.slug}
+                article={entry}
+                featured={featured}
+                staticTheme={entry.themePreset}
+              />
+            )
+          }
         />
       </NewsroomIndexFrame>
     </MemoryRouter>,
