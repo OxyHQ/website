@@ -345,11 +345,9 @@ try {
   mode = 'created';
   await submit();
   const received = page.getByRole('heading', { name: 'Counter-notice received' });
-  await received.waitFor();
-  assert.ok(
-    await received.evaluate((el) => el === document.activeElement),
-    'Focus moves to the confirmation',
-  );
+  // The page focuses the heading a frame after rendering it, so wait for the
+  // focus itself rather than reading it as soon as the heading exists.
+  await received.and(page.locator(':focus')).waitFor({ timeout: 5_000 });
   await page.getByText('It answers the claim OXY-7K3M-9Q2D.').waitFor();
   await page.getByText('It covers 2 removed files.').waitFor();
   await page.getByText('We sent a confirmation to ada@example.com.').waitFor();
