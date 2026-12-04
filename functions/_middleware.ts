@@ -5,7 +5,7 @@ import {
   faircoinParticipationRoute,
 } from '../src/lib/faircoin-participation-routes';
 import { appSocialImage } from '../src/data/appSocialImages';
-import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { serializeStructuredData } from '../src/lib/structuredData';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
@@ -31,6 +31,14 @@ const FAIRCOIN_ROOT_FILES: Readonly<Record<string, string>> = {
   '/llms.txt': '/faircoin-llms.txt',
   // FairCoin has no expanded copy, and Oxy's would describe another site.
   '/llms-full.txt': '/faircoin-llms.txt',
+};
+
+/**
+ * Retired catalogue entries, sent to their successor in the same locale. Here
+ * and not in `_redirects`, of which Pages reads only part.
+ */
+const RETIRED_APP_PATHS: Readonly<Record<string, string>> = {
+  '/apps/agora': '/apps/syra/',
 };
 
 /** Website backend origin. A constant: the Pages project carries no runtime variables. */
@@ -111,6 +119,11 @@ const onRequest: PagesFunction = async (context) => {
   const segments = url.pathname.split('/').filter(Boolean);
   const locale = SUPPORTED_LOCALES.find((code) => code === segments[0]);
   const barePath = `/${(locale ? segments.slice(1) : segments).join('/')}`;
+  const successor = RETIRED_APP_PATHS[barePath];
+  if (successor) {
+    const prefix = locale && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
+    return Response.redirect(new URL(`${prefix}${successor}${url.search}`, url), 301);
+  }
   // Serve the normal 404 before asset lookup can return an old document or locale redirect.
   if (RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {
     const notFound = await next(new Request(new URL('/404', url), request));

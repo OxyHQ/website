@@ -176,3 +176,23 @@ test('FairCoin receives its own metadata and identity before JavaScript runs', a
     fetchMock.mockRestore();
   }
 });
+
+test('the retired Agora app page redirects to Syra in the same locale', async () => {
+  for (const [from, to] of [
+    ['/apps/agora', '/apps/syra/'],
+    ['/apps/agora/', '/apps/syra/'],
+    ['/en/apps/agora/', '/apps/syra/'],
+    ['/es/apps/agora/', '/es/apps/syra/'],
+    ['/ca/apps/agora/?ref=rooms', '/ca/apps/syra/?ref=rooms'],
+  ]) {
+    const result = await onRequest({
+      request: new Request(`https://oxy.so${from}`),
+      env: {},
+      next: async () => {
+        throw new Error('a retired path never reaches the asset lookup');
+      },
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(301);
+    expect(result.headers.get('Location')).toBe(`https://oxy.so${to}`);
+  }
+});
