@@ -113,7 +113,7 @@ describe('careers from Clarity Jobs', () => {
       method: 'POST',
       url: 'https://api.clarity.surf/v1/jobs/search',
       authorization: 'Bearer service-token',
-      body: { employers: ['Oxy'], sourceDomains: ['mention.earth'], limit: 50 },
+      body: { employers: ['Oxy'], sourceDomains: ['mention.org', 'mention.earth'], limit: 50 },
     });
     expect(requests[1].body).toMatchObject({ cursor: 'page-2' });
   });

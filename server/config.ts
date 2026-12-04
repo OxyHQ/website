@@ -30,9 +30,10 @@ export const config = {
     /**
      * Where Oxy publishes its openings. Both filters apply together, so a
      * listing elsewhere that merely calls its employer "Oxy" never lands on
-     * oxy.so.
+     * oxy.so. Mention's openings moved to mention.org; listings Clarity indexed
+     * under the old host stay until it is gone.
      */
-    careersSourceDomains: ['mention.earth'],
+    careersSourceDomains: ['mention.org', 'mention.earth'],
   },
   mcp: {
     /**
