@@ -506,6 +506,17 @@ const es: Translations = {
     useCase8: 'Tecnología ética',
     useCase9: 'Conocimiento personal',
     useCase10: 'Construir para las personas',
+    faircoinTitle: 'FairCoin hoy.',
+    faircoinDescription:
+      'Una moneda construida para la cooperación, no para la especulación: se mina sin una carrera por consumir energía, pertenece a quienes la usan y cualquiera puede auditarla bloque a bloque.',
+    faircoinBuy: 'Comprar',
+    faircoinExplorer: 'Explorador',
+    faircoinLearnMore: 'Más información',
+    faircoinBlocks: 'Bloques actuales',
+    faircoinNetwork: 'Red (KH/s)',
+    faircoinPeers: 'Peers activos',
+    faircoinDifficulty: 'Dificultad',
+    faircoinNewsFallback: 'Impulsando comercios locales con FairCoin',
     aiFeaturesTitle: 'Tecnología con las personas en el centro',
     aiFeaturesDescription:
       'Herramientas abiertas, identidad compartida y tecnología responsable que puedes entender y controlar.',
@@ -1266,6 +1277,8 @@ const es: Translations = {
       'Tu asistente de IA privado, inteligente, útil y con la privacidad por delante.',
     codeaDescription: 'Un editor de código moderno y basado en la web con asistencia de IA.',
     homiioDescription: 'Vivienda asequible accesible a través de tecnología abierta.',
+    faircoinDescription:
+      'Una moneda digital construida para la sostenibilidad y el intercambio justo.',
     mercariaDescription: 'Un mercado abierto para un comercio justo y centrado en las personas.',
     wholesaleDescription: 'Herramientas de comercio mayorista para tiendas y proveedores.',
     tnpDescription:
@@ -1678,16 +1691,6 @@ const es: Translations = {
         signature: 'Escribe tu nombre legal completo como firma',
       },
     },
-  },
-  faircoinStores: {
-    title: 'Impulsando comercios locales con FairCoin',
-    body: 'Una moneda construida para la cooperación, no para la especulación: se mina sin una carrera por consumir energía, pertenece a quienes la usan y cualquiera puede auditarla bloque a bloque.',
-    buy: 'Comprar',
-    explorer: 'Explorador',
-    learnMore: 'Más información',
-    network: 'Red (KH/s)',
-    peers: 'Peers activos',
-    difficulty: 'Dificultad',
   },
   faircoinParticipation: {
     cafeImageAlt: 'Dos personas con delantales delante de una cafetería.',

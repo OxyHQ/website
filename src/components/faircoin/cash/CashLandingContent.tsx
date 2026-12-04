@@ -13,7 +13,6 @@ import { fc } from '../../../lib/faircoin-links';
 import { Link } from '../../../lib/navigation';
 import LandingPhone from './LandingPhone';
 import ExplorerStats from './ExplorerStats';
-import LocalStoresChapter from './LocalStoresChapter';
 import { useLandingMotion } from './useLandingMotion';
 import './fonts.css';
 import ParticipationChapter from '../participation/ParticipationChapter';
@@ -574,7 +573,6 @@ export default function CashLandingContent({
           <ExplorerStats />
         </section>
       </BrandScope>
-      <LocalStoresChapter />
       <ParticipationChapter />
     </div>
   );

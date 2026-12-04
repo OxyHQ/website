@@ -1108,6 +1108,7 @@ const fr: Translations = {
     aliaDescription: 'Votre assistant IA privé, intelligent, utile et axé sur la confidentialité.',
     codeaDescription: "Un éditeur de code moderne basé sur le web avec aide à l'IA.",
     homiioDescription: 'Un logement abordable rendu accessible grâce à la technologie ouverte.',
+    faircoinDescription: 'Une monnaie numérique conçue pour la durabilité et un échange juste.',
     mercariaDescription:
       'Une marketplace ouverte pour un commerce équitable et centré sur l’humain.',
     wholesaleDescription: 'Des outils de commerce de gros pour les magasins et les fournisseurs.',
@@ -1496,16 +1497,6 @@ const fr: Translations = {
         signature: 'Saisissez votre nom légal complet comme signature',
       },
     },
-  },
-  faircoinStores: {
-    title: 'Soutenir les commerces locaux avec FairCoin',
-    body: 'Une monnaie conçue pour la coopération plutôt que pour la spéculation : minée sans course à la consommation d’énergie, détenue par les personnes qui l’utilisent et ouverte à l’audit de tous, bloc après bloc.',
-    buy: 'Acheter',
-    explorer: 'Explorateur',
-    learnMore: 'En savoir plus',
-    network: 'Réseau (KH/s)',
-    peers: 'Pairs actifs',
-    difficulty: 'Difficulté',
   },
   faircoinParticipation: {
     cafeImageAlt: 'Deux personnes portant des tabliers devant un café.',
