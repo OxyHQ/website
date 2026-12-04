@@ -17,6 +17,7 @@ interface HomiioPropertyCardProps {
 export default function HomiioPropertyCard({ listing, className = '' }: HomiioPropertyCardProps) {
   return (
     <a
+      data-sample-content
       href={listing.href}
       target="_blank"
       rel="noopener noreferrer"

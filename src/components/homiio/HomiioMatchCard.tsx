@@ -9,7 +9,10 @@ const TAGS = ['Dog', 'Music', 'TV', 'Clean', 'Yoga'] as const;
  */
 export default function HomiioMatchCard() {
   return (
-    <article className="w-[210px] rounded-3xl bg-card p-3 text-left shadow-[0_20px_50px_-20px_color-mix(in_srgb,var(--foreground)_40%,transparent)] ring-1 ring-foreground/5">
+    <article
+      data-sample-content
+      className="w-[210px] rounded-3xl bg-card p-3 text-left shadow-[0_20px_50px_-20px_color-mix(in_srgb,var(--foreground)_40%,transparent)] ring-1 ring-foreground/5"
+    >
       <div className="relative">
         <img
           src={SANDRA_IMAGE}

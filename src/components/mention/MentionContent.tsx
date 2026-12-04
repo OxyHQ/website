@@ -390,7 +390,10 @@ function UniqueLinkSection() {
 
       <div className="relative mx-auto mt-12 w-full max-w-4xl">
         <div className="mx-auto w-fit max-w-full rounded-full bg-surface px-6 py-5 shadow-xl sm:px-12 sm:py-6">
-          <p className="flex items-baseline justify-center gap-x-[0.08em] font-display text-[clamp(1.5rem,4.5vw,3.25rem)] font-semibold leading-[1.15] tracking-tight">
+          <p
+            data-sample-content
+            className="flex items-baseline justify-center gap-x-[0.08em] font-display text-[clamp(1.5rem,4.5vw,3.25rem)] font-semibold leading-[1.15] tracking-tight"
+          >
             <span className="text-muted-foreground">mention.org/@</span>
             <UsernameRoll />
           </p>

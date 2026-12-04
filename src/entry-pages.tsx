@@ -44,12 +44,8 @@ function isBuildTimeQuery([root, surface]: readonly unknown[]): boolean {
 }
 
 export interface RenderedPage {
-  /** The route's markup. */
-  body: string;
-  /** Bloom's component CSS, as `<style>` elements to serve beside the markup. */
-  componentStyles: string;
-  /** The JSON-LD the page adds to `<SEO>`'s own, serialized. */
-  structuredData: string[];
+  /** The route's markup as React emitted it; `scripts/page-html.ts` divides it. */
+  html: string;
   /** react-native-web's atomic rules, which the markup's class names need. */
   styles: { id: string; textContent: string };
 }
@@ -113,50 +109,6 @@ async function renderWithData(url: string): Promise<string> {
   }
 }
 
-/** The head tags React hoists to the front of a fragment; `renderSEO` owns them. */
-const HOISTED_HEAD_TAG =
-  /^(?:<title>[\s\S]*?<\/title>|<meta\b[^>]*>|<link rel="(?:canonical|alternate)"[^>]*>)/;
-const HOISTED_PRELOAD = /^<link rel="(?:preload|preconnect|dns-prefetch|stylesheet)"[^>]*>/;
-
-function splitPageHtml(
-  html: string,
-): Pick<RenderedPage, 'body' | 'componentStyles' | 'structuredData'> {
-  let rest = html;
-  let preloads = '';
-  for (;;) {
-    const head = HOISTED_HEAD_TAG.exec(rest)?.[0];
-    const preload = head ? undefined : HOISTED_PRELOAD.exec(rest)?.[0];
-    if (!head && !preload) break;
-    preloads += preload ?? '';
-    rest = rest.slice((head ?? preload ?? '').length);
-  }
-  const structuredData: string[] = [];
-  // Every instance of a component renders its sheet; one copy of each is enough.
-  const componentStyles = new Set<string>();
-  const body = rest
-    .replace(/<style data-bloom-server-style="[^"]*"[^>]*>[\s\S]*?<\/style>/g, (style) => {
-      componentStyles.add(style);
-      return '';
-    })
-    .replace(
-      /<script\b([^>]*type="application\/ld\+json"[^>]*)>([\s\S]*?)<\/script>/g,
-      (_script, attributes: string, json: string) => {
-        // `<SEO>`'s own documents reach the head through `renderSEO`, with the
-        // route's resolved title.
-        if (!/\sid="(?:site-identity|breadcrumbs)"/.test(attributes)) structuredData.push(json);
-        return '';
-      },
-    )
-    // A form used before React mounts would submit natively and put what was
-    // typed into the URL.
-    .replace(/<form\b/g, '<form inert=""');
-  return {
-    body: preloads + body,
-    componentStyles: [...componentStyles].join(''),
-    structuredData,
-  };
-}
-
 let renderQueue: Promise<unknown> = Promise.resolve();
 
 /**
@@ -170,7 +122,7 @@ export function renderPage(url: string, locales?: SEOLocaleSeed[]): Promise<Rend
     const sheet = (
       StyleSheet as unknown as { getSheet(): { id: string; textContent: string } }
     ).getSheet();
-    return { ...splitPageHtml(html), styles: sheet };
+    return { html, styles: sheet };
   });
   renderQueue = result.catch(() => undefined);
   return result;

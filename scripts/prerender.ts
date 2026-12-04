@@ -72,6 +72,7 @@ import {
   type SitemapEntry,
 } from './sitemap.ts';
 import { createSourceDates } from './route-sources.ts';
+import { splitPageHtml } from './page-html.ts';
 import { loadPageStyles } from './page-styles.ts';
 import { buildLlmsFull, LLMS_PRODUCT_PATHS, type LlmsPage } from './llms-full.ts';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
@@ -1914,7 +1915,8 @@ async function writeRoute(
         index.head +
         renderNewsroomCardFirstPaintThemes(initialPosts.map((post) => post.themePreset));
     } else if (rendersAsPage(job.url)) {
-      const page = await ssr.renderPage(withDocumentTrailingSlash(job.url), localeSeed);
+      const rendered = await ssr.renderPage(withDocumentTrailingSlash(job.url), localeSeed);
+      const page = await splitPageHtml(rendered.html);
       // fairco.in serves these two documents as its own, so they carry the
       // page without Oxy's navigation around it, and the edge rewrites their links.
       const view = APEX_SHARED_PAGES.has(job.seo.canonicalPath)
@@ -1930,7 +1932,10 @@ async function writeRoute(
       pageData = page.structuredData
         .map((json) => `<script type="application/ld+json">${json}</script>`)
         .join('\n    ');
-      assets = [stylesFor(view), `<style id="${page.styles.id}">${page.styles.textContent}</style>`]
+      assets = [
+        stylesFor(view),
+        `<style id="${rendered.styles.id}">${rendered.styles.textContent}</style>`,
+      ]
         .filter(Boolean)
         .join('\n    ');
       if (!job.locale && (LLMS_PRODUCT_PATHS as readonly string[]).includes(job.url)) {
@@ -2084,7 +2089,7 @@ async function writeLlmsFull(pages: ReadonlyMap<string, LlmsPage>): Promise<void
   const llms = await readFile(path.join(DIST_DIR, 'llms.txt'), 'utf8');
   await writeFile(
     path.join(DIST_DIR, 'llms-full.txt'),
-    buildLlmsFull(
+    await buildLlmsFull(
       llms,
       LLMS_PRODUCT_PATHS.flatMap((url) => pages.get(url) ?? []),
       (url) => `${SITE_URL}${withDocumentTrailingSlash(url)}`,

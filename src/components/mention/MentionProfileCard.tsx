@@ -10,6 +10,7 @@ interface MentionProfileCardProps {
 export default function MentionProfileCard({ profile, className = '' }: MentionProfileCardProps) {
   return (
     <article
+      data-sample-content
       className={`relative w-[270px] rounded-2xl bg-surface p-4 text-left shadow-xl ring-1 ring-border ${className}`}
     >
       <button

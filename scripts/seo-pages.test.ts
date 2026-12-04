@@ -4,6 +4,7 @@ import path from 'node:path';
 import { breadcrumbList, faqPage, softwareApplication } from '../src/lib/structuredData';
 import { parseGitLogDates } from './git-dates';
 import { buildLlmsFull, pageText } from './llms-full';
+import { splitPageHtml } from './page-html';
 import { selectorClasses } from './page-styles';
 import { contentFiles, matchPageRoute, pageRoutes } from './route-sources';
 
@@ -73,12 +74,28 @@ describe('llms-full.txt', () => {
   const markup =
     '<header><p>nav</p></header><main><h1>Title</h1><h2>Part <!-- -->one</h2><p>Oxy&#x27;s own.</p><button><p>Buy</p></button><ul><li>Item</li></ul></main>';
 
-  test('takes the prose of <main> only', () => {
-    expect(pageText(markup)).toBe("### Part one\n\nOxy's own.\n\n- Item");
+  test('reads animated lettering by its accessible name', async () => {
+    const lettering = '<main><h2 aria-label="Hello"><span>H</span><span>i</span></h2></main>';
+    expect(await pageText(lettering)).toBe('### Hello');
   });
 
-  test('follows llms.txt with each page and its questions', () => {
-    const text = buildLlmsFull(
+  test('keeps words apart across wrappers, and punctuation with its link', async () => {
+    const markup = '<main><h2><span>Homiio.</span>Rental</h2><p>See <a>this</a>.</p></main>';
+    expect(await pageText(markup)).toBe('### Homiio. Rental\n\nSee this.');
+  });
+
+  test('leaves out decoration and product mockups, and reads on after them', async () => {
+    const markup =
+      '<main><div aria-hidden="true"><p>+12.5</p></div><article data-sample-content><p>Invented post</p></article><div><img src="/a.png" alt=""><p>Real.</p></div></main>';
+    expect(await pageText(markup)).toBe('Real.');
+  });
+
+  test('takes the prose of <main> only', async () => {
+    expect(await pageText(markup)).toBe("### Part one\n\nOxy's own.\n\n- Item");
+  });
+
+  test('follows llms.txt with each page and its questions', async () => {
+    const text = await buildLlmsFull(
       '# Oxy\n',
       [
         {
@@ -96,6 +113,28 @@ describe('llms-full.txt', () => {
       '# Oxy\n\n# Product pages\n\n## Title\n\nhttps://oxy.so/ai/\n\nAbout.',
     );
     expect(text).toContain('#### Why?\n\nBecause.');
+  });
+});
+
+describe('a rendered page is divided into its document', () => {
+  const sheet = '<style data-bloom-server-style="b">.a>b{content:"<"}</style>';
+  const divided = splitPageHtml(
+    '<link rel="preload" as="image" href="/a.png"/><title>T</title><meta name="x" content="y"/>' +
+      `<main>${sheet}${sheet}<form action="/x"></form>` +
+      '<script type="application/ld+json">{"@type":"FAQPage","a":"<p>"}</script>' +
+      '<script id="breadcrumbs" type="application/ld+json">{}</script><h1>H</h1></main>',
+  );
+
+  test('keeps preloads and leaves the head tags to renderSEO', async () => {
+    expect((await divided).body).toBe(
+      '<link rel="preload" as="image" href="/a.png"/><main><form action="/x" inert=""></form><h1>H</h1></main>',
+    );
+  });
+
+  test('collects each component sheet once and the page own JSON-LD', async () => {
+    const parts = await divided;
+    expect(parts.componentStyles).toBe(sheet);
+    expect(parts.structuredData).toEqual(['{"@type":"FAQPage","a":"<p>"}']);
   });
 });
 

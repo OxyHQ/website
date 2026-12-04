@@ -32,7 +32,10 @@ export default function MentionPostCard({
   const chrome = flat ? 'border-b border-border' : 'rounded-xl shadow-xl ring-1 ring-border';
 
   return (
-    <article className={`w-[300px] bg-background px-3 py-2 text-left ${chrome} ${className}`}>
+    <article
+      data-sample-content
+      className={`w-[300px] bg-background px-3 py-2 text-left ${chrome} ${className}`}
+    >
       <header className="flex items-center gap-1.5">
         <img
           src={post.avatar}
