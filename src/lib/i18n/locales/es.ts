@@ -866,6 +866,12 @@ const es: Translations = {
     listView: 'Vista de lista',
     removeFilter: 'Quitar el filtro {category}',
   },
+  press: {
+    title: 'En la prensa',
+    description: 'Lo que otros medios han publicado sobre Oxy y sus productos.',
+    featuredIn: 'En la prensa',
+    allCoverage: 'Ver toda la prensa',
+  },
   changelog: {
     seoTitle: 'Registro de cambios',
     seoDescription: 'Todos los cambios publicados en el ecosistema Oxy, en un solo lugar.',

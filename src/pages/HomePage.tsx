@@ -15,6 +15,7 @@ import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 import CommonsAppSection from '../components/homepage/CommonsAppSection';
 import HomeHero from '../components/homepage/HomeHero';
+import PressStrip from '../components/press/PressStrip';
 import FairCoinSection from '../components/sections/FairCoinSection';
 import FaqSection from '../components/sections/FaqSection';
 import { usePage, type PageSection } from '../api/hooks';
@@ -358,6 +359,7 @@ export default function HomePage({ archived = false }: { archived?: boolean }) {
       <Navbar transparent transparentOn="light" />
       <main className="oxy-landing">
         <HomeHero />
+        <PressStrip />
         <BuildForEveryoneSection />
         <OxyAppsFeatureGrid />
         <OxyUseCasesRolo />

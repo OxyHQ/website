@@ -702,6 +702,7 @@ const fr: Translations = {
     listView: 'Vue en liste',
     removeFilter: 'Retirer le filtre {category}',
   },
+  press: en.press,
   changelog: {
     seoTitle: 'Journal des modifications',
     seoDescription: "Tous les changements expédiés dans l'écosystème Oxy, au même endroit.",

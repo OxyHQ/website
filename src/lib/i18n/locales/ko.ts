@@ -686,6 +686,7 @@ const ko: Translations = {
     listView: '목록 보기',
     removeFilter: '{category} 필터 제거',
   },
+  press: en.press,
   changelog: {
     seoTitle: '변경 로그',
     seoDescription: 'Oxy 생태계의 모든 출시 변경 사항을 한 곳에서.',

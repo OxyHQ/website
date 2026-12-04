@@ -673,6 +673,7 @@ const zh: Translations = {
     listView: '列表视图',
     removeFilter: '移除筛选条件 {category}',
   },
+  press: en.press,
   changelog: {
     seoTitle: '更新日志',
     seoDescription: 'Oxy 生态系统中发布的每一个变更,集中一处。',

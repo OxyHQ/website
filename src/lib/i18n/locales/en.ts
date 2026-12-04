@@ -894,6 +894,12 @@ const en = {
     listView: 'List view',
     removeFilter: 'Remove {category} filter',
   },
+  press: {
+    title: 'In the press',
+    description: 'What other publications have written about Oxy and its products.',
+    featuredIn: 'Featured in',
+    allCoverage: 'All press coverage',
+  },
   changelog: {
     seoTitle: 'Changelog',
     seoDescription: 'Every shipped change across the Oxy ecosystem, in one place.',

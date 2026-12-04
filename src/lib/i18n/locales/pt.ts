@@ -696,6 +696,7 @@ const pt: Translations = {
     listView: 'Vista em lista',
     removeFilter: 'Remover o filtro {category}',
   },
+  press: en.press,
   changelog: {
     seoTitle: 'Registo de alterações',
     seoDescription: 'Todas as alterações enviadas no ecossistema Oxy, num só lugar.',

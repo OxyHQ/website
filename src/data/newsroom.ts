@@ -1,5 +1,3 @@
-import type { Locale } from '../lib/i18n/types';
-
 export interface NewsroomProductRef {
   _id: string;
   productId: string;
@@ -41,79 +39,6 @@ export interface NewsroomPost extends NewsroomPostSummary {
   createdAt: string;
   updatedAt: string;
 }
-
-/** The text of an external item in one language. */
-export interface NewsroomExternalCopy {
-  /** The article's headline, as its publisher wrote it. */
-  headline: string;
-  /** The article itself, on the publisher's site. */
-  url: string;
-  /** One sentence quoted verbatim from the article. Never more of its text. */
-  quote: string;
-  /** Optional small muted line under the entry. No current entry sets one. */
-  note?: string;
-}
-
-/** An article another publication carries, listed in the newsroom and read on their site. */
-export interface NewsroomExternalItem {
-  id: string;
-  outlet: string;
-  /** The outlet's logo, saved under `public/` — never hotlinked. */
-  logo: string;
-  /** `YYYY-MM-DD`: where the item sorts among the newsroom posts. */
-  publishedAt: string;
-  /** A locale without its own entry reads the English one. */
-  locales: { en: NewsroomExternalCopy } & Partial<Record<Locale, NewsroomExternalCopy>>;
-}
-
-/**
- * External items on `/newsroom/`. They live here rather than in the CMS, which
- * holds articles this site publishes in full.
- *
- * To add one, save the outlet's logo in `public/images/newsroom/` and append an
- * entry: `id`, `outlet`, `logo`, `publishedAt`, and per locale `headline`,
- * `url` and `quote`. `en` is required. A locale may also carry `note`, a small
- * line under the entry; leave it out otherwise. The build prerenders the entry;
- * there is nothing else to register.
- */
-export const newsroomExternalItems: readonly NewsroomExternalItem[] = [
-  {
-    id: 'gwj-mention-fediverse',
-    outlet: 'The Global World Journal',
-    logo: '/images/newsroom/gwj-logo.svg',
-    publishedAt: '2026-12-04',
-    locales: {
-      en: {
-        headline: 'As social media splinters, Mention bets on the fediverse',
-        url: 'https://globalworldjournal.com/article/mention-bets-on-the-fediverse',
-        quote:
-          'Registered accounts on the open social web have risen over the past year while monthly use has not, leaving new entrants to prove that connection can draw an audience.',
-      },
-      es: {
-        headline: 'En unas redes sociales fragmentadas, Mention apuesta por el fediverso',
-        url: 'https://globalworldjournal.com/es/article/mention-apuesta-por-el-fediverso',
-        quote:
-          'Las cuentas registradas en la web social abierta han aumentado en un año, pero el uso mensual no, y los nuevos competidores deben demostrar que la conexión atrae público.',
-      },
-    },
-  },
-];
-
-/** An external item resolved to one language, as the newsroom list renders it. */
-export interface NewsroomExternalEntry extends NewsroomExternalCopy {
-  id: string;
-  outlet: string;
-  logo: string;
-  publishedAt: string;
-  /** The language of the text, which is not the page's where it fell back to English. */
-  lang: Locale;
-  /** Never the editorial lead by flag, and listed under no category filter. */
-  featured: false;
-  categories: readonly string[];
-}
-
-/** One row of the newsroom list. */
-export type NewsroomIndexEntry = NewsroomPostSummary | NewsroomExternalEntry;
 
 export const newsCategories = [
   'Company',

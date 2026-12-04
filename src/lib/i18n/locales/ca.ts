@@ -699,6 +699,7 @@ const ca: Translations = {
     listView: 'Vista de llista',
     removeFilter: 'Treu el filtre {category}',
   },
+  press: en.press,
   changelog: {
     seoTitle: 'Registre de canvis',
     seoDescription: "Tots els canvis publicats a l'ecosistema Oxy, en un sol lloc.",

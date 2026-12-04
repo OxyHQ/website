@@ -78,6 +78,7 @@ const FaqsPage = lazy(() => import('./pages/FaqsPage'));
 const CareerDetailPage = lazy(() => import('./pages/CareerDetailPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const BrandPage = lazy(() => import('./pages/BrandPage'));
+const PressPage = lazy(() => import('./pages/PressPage'));
 const InboxPage = lazy(() => import('./pages/InboxPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const InitiativePage = lazy(() => import('./pages/InitiativePage'));
@@ -451,6 +452,7 @@ function PublicRoutes() {
       <Route path="codea" element={<CodeaPage />} />
       <Route path="codea/extension" element={<CodexExtensionPage />} />
       <Route path="brand" element={<BrandPage />} />
+      <Route path="press" element={<PressPage />} />
       <Route path="inbox" element={<InboxPage />} />
       <Route path="ai" element={<AIPage />} />
       <Route path="ai/inference" element={<AIInferencePage />} />

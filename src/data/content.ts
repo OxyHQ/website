@@ -769,6 +769,7 @@ export const defaultFooterColumns: FooterColumn[] = [
     title: 'Community',
     links: [
       { label: 'Newsroom', href: '/newsroom' },
+      { label: 'Press', href: '/press' },
       { label: 'Engineering blog', href: '/company/news' },
       { label: 'Feature board', href: '/features' },
       { label: 'Help center', href: '/help' },

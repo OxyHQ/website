@@ -6,17 +6,14 @@ import { SegmentedControl, SegmentedControlItem } from '@oxy.so/bloom/segmented-
 import { useTheme } from '@oxy.so/bloom/theme';
 import * as Skeleton from '@oxy.so/bloom/skeleton';
 import { useNewsroomPosts, usePage, type PageSection } from '../../api/hooks';
-import { newsCategories, type NewsCategory, type NewsroomIndexEntry } from '../../data/newsroom';
-import { useCurrentLocale, useTranslation } from '../../lib/i18n';
+import { newsCategories, type NewsCategory, type NewsroomPostSummary } from '../../data/newsroom';
+import { useTranslation } from '../../lib/i18n';
 import {
   INITIAL_NEWSROOM_ARTICLE_COUNT,
-  isExternalEntry,
-  newsroomIndexEntries,
   orderNewsroomSummaries,
   type NewsroomSort,
 } from '../../lib/newsroom-index';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
-import { ExternalNewsCard, ExternalNewsListRow } from './ExternalNewsCard';
 import { NewsCardFeatured, NewsCardGrid, NewsCardListRow } from './NewsCard';
 import {
   NEWSROOM_HEADING_CLASS,
@@ -73,8 +70,8 @@ function parseUI(sections: PageSection[]): NewsroomUI {
   };
 }
 
-function entryKey(entry: NewsroomIndexEntry): string {
-  return isExternalEntry(entry) ? entry.id : (entry._id ?? entry.slug);
+function articleKey(article: NewsroomPostSummary): string {
+  return article._id ?? article.slug;
 }
 
 function isNewsCategory(value: string | null): value is NewsCategory {
@@ -83,7 +80,6 @@ function isNewsCategory(value: string | null): value is NewsCategory {
 
 export default function NewsroomIndex() {
   const { t } = useTranslation();
-  const locale = useCurrentLocale();
   const { data: pageData } = usePage('newsroom');
   const { data, isPending, isError, refetch } = useNewsroomPosts({ limit: 50 });
   const [searchParams, setSearchParams] = useSearchParams();
@@ -111,7 +107,7 @@ export default function NewsroomIndex() {
   const visibleCount =
     pagination.key === paginationKey ? pagination.count : INITIAL_NEWSROOM_ARTICLE_COUNT;
 
-  const posts = newsroomIndexEntries(data?.posts ?? [], locale);
+  const posts = data?.posts ?? [];
   const ui = parseUI(pageData?.sections ?? []);
   const availableCategories = newsCategories.filter(
     (category) => category === 'All' || posts.some((post) => post.categories.includes(category)),
@@ -305,25 +301,16 @@ export default function NewsroomIndex() {
             <NewsroomArticleGrid
               articles={visibleArticles}
               featuredHeading={t('newsroom.featuredHeading')}
-              renderCard={(entry, featured) => {
-                if (isExternalEntry(entry)) {
-                  return (
-                    <ExternalNewsCard key={entryKey(entry)} entry={entry} featured={featured} />
-                  );
-                }
+              renderCard={(article, featured) => {
                 const Card = featured ? NewsCardFeatured : NewsCardGrid;
-                return <Card key={entryKey(entry)} article={entry} />;
+                return <Card key={articleKey(article)} article={article} />;
               }}
             />
           ) : (
             <div className="mt-8 grid w-full grid-cols-1">
-              {visibleArticles.map((entry) =>
-                isExternalEntry(entry) ? (
-                  <ExternalNewsListRow key={entryKey(entry)} entry={entry} />
-                ) : (
-                  <NewsCardListRow key={entryKey(entry)} article={entry} />
-                ),
-              )}
+              {visibleArticles.map((article) => (
+                <NewsCardListRow key={articleKey(article)} article={article} />
+              ))}
             </div>
           )}
 

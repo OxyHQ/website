@@ -704,6 +704,7 @@ const de: Translations = {
     listView: 'Listenansicht',
     removeFilter: 'Filter {category} entfernen',
   },
+  press: en.press,
   changelog: {
     seoTitle: 'Änderungsprotokoll',
     seoDescription: 'Jede ausgelieferte Änderung im Oxy-Ökosystem an einem Ort.',

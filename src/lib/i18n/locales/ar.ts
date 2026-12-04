@@ -682,6 +682,7 @@ const ar: Translations = {
     listView: 'عرض قائمة',
     removeFilter: 'إزالة عامل التصفية {category}',
   },
+  press: en.press,
   changelog: {
     seoTitle: 'سجل التغييرات',
     seoDescription: 'كل تغيير تم إطلاقه في منظومة Oxy، في مكان واحد.',
