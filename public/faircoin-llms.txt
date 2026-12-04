@@ -1,0 +1,28 @@
+# FairCoin
+
+> FairCoin is a community run cryptocurrency: an ethical currency for everyday exchange, local communities and shared projects. Decentralized, fair, free of speculation. Hybrid PoW and PoS, capped at 33M coins.
+
+## Primary pages
+
+- [FairCoin](https://fairco.in/): Overview of the currency and how to take part.
+- [FAIRWallet](https://fairco.in/wallet/): The official non-custodial wallet. Send, receive and manage FairCoin with your own keys on Android, macOS, Windows and Linux.
+- [Buy](https://fairco.in/buy/): Buy native FAIR with USDC on Base; the bridge swaps and delivers FAIR to your FairCoin address.
+- [Bridge](https://fairco.in/bridge/): Technical reference for the WFAIR bridge, 1:1 wrapped FairCoin on Base: contract, source, status, reserves and API endpoints.
+- [Redeem](https://fairco.in/unwrap/): Burn WFAIR on Base and receive native FAIR on the FairCoin chain, 1:1 through the official bridge.
+
+## Exchange pilot
+
+The pilot is in preparation. No public offers are available yet.
+
+- [How the pilot works](https://fairco.in/pilot/): A proposed approach to small, agreed exchanges between independent projects.
+- [Take part](https://fairco.in/participate/): Tell us what your project can offer and what it needs. Applications are private and require human review.
+
+## Network and source
+
+- [Explorer](https://explorer.fairco.in/): FairCoin blockchain explorer.
+- [Source code](https://github.com/FairCoinOfficial): FairCoin node, wallet, explorer and bridge repositories.
+
+## Machine-readable discovery
+
+- [Sitemap](https://fairco.in/sitemap.xml): Canonical public URL inventory.
+- [Robots](https://fairco.in/robots.txt): Crawler directives.
