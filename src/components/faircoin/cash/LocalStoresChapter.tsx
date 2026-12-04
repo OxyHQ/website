@@ -4,8 +4,9 @@ import { useFairCoinStats } from '../../../api/hooks';
 import { FAIRCOIN_EXPLORER_URL } from '../../../api/faircoin-explorer';
 import { isFairCoinHost } from '../../../lib/host';
 import { useTranslation } from '../../../lib/i18n';
+import { Link } from '../../../lib/navigation';
 import { BrandScope } from '../../../theme/BrandScope';
-import { PARTICIPATION_GUTTER } from '../participation/shared';
+import { PARTICIPATION_GUTTER, useParticipationHref } from '../participation/shared';
 
 /** Short forms above a thousand; below it, decimals still mean something. */
 function formatStat(value: number, decimals: number): string {
@@ -20,6 +21,7 @@ function formatStat(value: number, decimals: number): string {
  */
 export default function LocalStoresChapter() {
   const { t } = useTranslation();
+  const href = useParticipationHref();
   // REST plus WebSocket, so the figures move while the page is open. Null until
   // the first answer, and in the prerendered document.
   const stats = useFairCoinStats();
@@ -62,7 +64,7 @@ export default function LocalStoresChapter() {
             </p>
             <div className="flex flex-wrap items-start gap-4">
               <Button asChild appearance="solid" size="lg">
-                <a href="https://buy.fairco.in">{t('faircoinStores.buy')}</a>
+                <Link to={href('/buy/')}>{t('faircoinStores.buy')}</Link>
               </Button>
               <Button asChild appearance="outline" tone="neutral" size="lg">
                 <a href={FAIRCOIN_EXPLORER_URL}>{t('faircoinStores.explorer')}</a>
