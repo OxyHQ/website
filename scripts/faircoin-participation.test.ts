@@ -195,3 +195,20 @@ test('FairCoin landing exposes the preparation chapter before JavaScript runs', 
     fetchMock.mockRestore();
   }
 });
+
+test('FairCoin hosts serve their own llms.txt, describing FairCoin', async () => {
+  for (const host of ['fairco.in', 'oxy.so']) {
+    const visited: string[] = [];
+    await onRequest({
+      request: new Request(`https://${host}/llms.txt`),
+      env: {},
+      next: async (request?: Request) => {
+        visited.push(request ? new URL(request.url).pathname : '/llms.txt');
+        return new Response('', { headers: { 'Content-Type': 'text/plain' } });
+      },
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(visited).toEqual([host === 'fairco.in' ? '/faircoin-llms.txt' : '/llms.txt']);
+  }
+  const llms = await Bun.file(new URL('../public/faircoin-llms.txt', import.meta.url)).text();
+  expect(llms.startsWith('# FairCoin\n\n> ')).toBe(true);
+});

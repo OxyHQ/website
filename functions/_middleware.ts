@@ -25,6 +25,12 @@ import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
  * we fall back to the brand bootstrap meta, so this can never make things worse.
  */
 
+/** Root files the one build keeps a separate FairCoin copy of, by the name asked for. */
+const FAIRCOIN_ROOT_FILES: Readonly<Record<string, string>> = {
+  '/sitemap.xml': '/faircoin-sitemap.xml',
+  '/llms.txt': '/faircoin-llms.txt',
+};
+
 /** Website backend origin. A constant: the Pages project carries no runtime variables. */
 const API_BASE = 'https://website-api.oxy.so';
 
@@ -79,9 +85,8 @@ const onRequest: PagesFunction = async (context) => {
   const { request, next } = context;
   const url = new URL(request.url);
   const faircoinHost = brandForHost(url.hostname) === 'faircoin';
-  if (faircoinHost && url.pathname === '/sitemap.xml') {
-    return next(new Request(new URL('/faircoin-sitemap.xml', url), request));
-  }
+  const faircoinFile = faircoinHost ? FAIRCOIN_ROOT_FILES[url.pathname] : undefined;
+  if (faircoinFile) return next(new Request(new URL(faircoinFile, url), request));
   if (faircoinHost && url.pathname === '/robots.txt') {
     const response = await next();
     const headers = new Headers(response.headers);
