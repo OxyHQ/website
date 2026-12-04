@@ -34,11 +34,12 @@ const FAIRCOIN_ROOT_FILES: Readonly<Record<string, string>> = {
 };
 
 /**
- * Retired catalogue entries, sent to their successor in the same locale. Here
- * and not in `_redirects`, of which Pages reads only part.
+ * Retired pages, sent to their successor in the same locale. Here and not in
+ * `_redirects`, of which Pages reads only part.
  */
-const RETIRED_APP_PATHS: Readonly<Record<string, string>> = {
-  '/apps/agora': '/apps/syra/',
+const RETIRED_PAGE_PATHS: Readonly<Record<string, { to: string; status: 301 | 308 }>> = {
+  '/apps/agora': { to: '/apps/syra/', status: 301 },
+  '/faircoin-today': { to: '/apps/', status: 308 },
 };
 
 /** Website backend origin. A constant: the Pages project carries no runtime variables. */
@@ -119,10 +120,10 @@ const onRequest: PagesFunction = async (context) => {
   const segments = url.pathname.split('/').filter(Boolean);
   const locale = SUPPORTED_LOCALES.find((code) => code === segments[0]);
   const barePath = `/${(locale ? segments.slice(1) : segments).join('/')}`;
-  const successor = RETIRED_APP_PATHS[barePath];
-  if (successor) {
+  const retired = RETIRED_PAGE_PATHS[barePath];
+  if (retired) {
     const prefix = locale && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
-    return Response.redirect(new URL(`${prefix}${successor}${url.search}`, url), 301);
+    return Response.redirect(new URL(`${prefix}${retired.to}${url.search}`, url), retired.status);
   }
   // Serve the normal 404 before asset lookup can return an old document or locale redirect.
   if (RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {

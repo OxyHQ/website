@@ -119,7 +119,6 @@ import { APP_CARD_IMAGES } from '../src/data/appCardImages';
 import { appSocialImage } from '../src/data/appSocialImages';
 import { helpSocialImage } from '../src/data/helpSocialImages';
 import { OXY_STORE_ID } from '../src/data/store-config';
-import { FAIRCOIN_TODAY_PATH, faircoinTodayTitle } from '../src/data/faircoinToday';
 import { createMercariaClient } from '@mercaria.co/sdk';
 import { readMercariaCatalog } from '../src/lib/mercaria-store';
 
@@ -424,11 +423,6 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/homiio']}`,
   },
   '/press': { title: en.press.title, description: en.press.description, canonicalPath: '/press' },
-  [FAIRCOIN_TODAY_PATH]: {
-    title: faircoinTodayTitle(en.home.faircoinTitle),
-    description: en.home.faircoinDescription,
-    canonicalPath: FAIRCOIN_TODAY_PATH,
-  },
   '/brand': {
     title: 'Oxy brand guidelines',
     description:
