@@ -80,7 +80,12 @@ import { canonicalHref } from '../src/lib/canonicalPath';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import type { AppColorName } from '@oxy.so/bloom/color-presets';
 import { newsroomThemeFor } from '../src/lib/newsroom-theme';
-import { INITIAL_NEWSROOM_ARTICLE_COUNT, orderNewsroomSummaries } from '../src/lib/newsroom-index';
+import {
+  INITIAL_NEWSROOM_ARTICLE_COUNT,
+  isExternalEntry,
+  newsroomIndexEntries,
+  orderNewsroomSummaries,
+} from '../src/lib/newsroom-index';
 import { buildRedirectsFile } from './redirects.ts';
 import {
   ACCOUNT_DELETION_PAGE,
@@ -124,7 +129,12 @@ import { readMercariaCatalog } from '../src/lib/mercaria-store';
 
 const storeProducts = (await readMercariaCatalog(createMercariaClient(), OXY_STORE_ID)).products;
 import { brandConfig } from '../src/lib/seo';
-import type { NewsroomPost, NewsroomPostSummary } from '../src/data/newsroom';
+import {
+  newsroomExternalItems,
+  type NewsroomIndexEntry,
+  type NewsroomPost,
+  type NewsroomPostSummary,
+} from '../src/data/newsroom';
 import {
   NEWSROOM_PRERENDER_MARKER,
   renderNewsroomBootstrapTemplate,
@@ -222,7 +232,7 @@ interface SsrRenderers {
   renderMarkdownBody: RenderMarkdownFn;
   renderNewsroomBody: (post: NewsroomPost, markdown: string, locale?: Locale) => string;
   renderNewsroomIndex: (
-    posts: NewsroomPostSummary[],
+    entries: NewsroomIndexEntry[],
     copy: Translations['newsroom'],
   ) => { body: string; head: string };
   renderStructuredData: RenderStructuredDataFn;
@@ -1536,7 +1546,13 @@ async function enumerateAllRoutes(): Promise<RouteEntry[]> {
       .sort((a, b) => Date.parse(a) - Date.parse(b))
       .at(-1);
   const listings: Array<[string, string | undefined]> = [
-    ['/newsroom', newestOf(news.map((post) => post.updatedAt ?? post.publishedAt))],
+    [
+      '/newsroom',
+      newestOf([
+        ...news.map((post) => post.updatedAt ?? post.publishedAt),
+        ...newsroomExternalItems.map((item) => item.publishedAt),
+      ]),
+    ],
     ['/features', newestOf(features.map((feature) => feature.updatedAt))],
     ['/apps', newestOf(apps.map((app) => app.updatedAt))],
     ['/changelog', newestOf((await readChangelog()).entries.map((entry) => entry.date))],
@@ -1906,14 +1922,22 @@ async function writeRoute(
         job.locale,
       );
     } else if (job.newsroomIndexPosts) {
-      const initialPosts = job.newsroomIndexPosts
+      const initialEntries = orderNewsroomSummaries(
+        newsroomIndexEntries(job.newsroomIndexPosts, job.locale ?? DEFAULT_LOCALE),
+      )
         .slice(0, INITIAL_NEWSROOM_ARTICLE_COUNT)
-        .map((post) => ({ ...post, themePreset: newsroomThemeFor(post) }));
-      const index = ssr.renderNewsroomIndex(initialPosts, copy.newsroom);
+        .map((entry) =>
+          isExternalEntry(entry) ? entry : { ...entry, themePreset: newsroomThemeFor(entry) },
+        );
+      const index = ssr.renderNewsroomIndex(initialEntries, copy.newsroom);
       firstPaint = firstPaintHeader(copy.navbar, NEWSROOM_FIRST_PAINT_LOGO) + index.body;
       firstPaintHead =
         index.head +
-        renderNewsroomCardFirstPaintThemes(initialPosts.map((post) => post.themePreset));
+        renderNewsroomCardFirstPaintThemes(
+          initialEntries.flatMap((entry) =>
+            isExternalEntry(entry) ? [] : [newsroomThemeFor(entry)],
+          ),
+        );
     } else if (rendersAsPage(job.url)) {
       const rendered = await ssr.renderPage(withDocumentTrailingSlash(job.url), localeSeed);
       const page = await splitPageHtml(rendered.html);
