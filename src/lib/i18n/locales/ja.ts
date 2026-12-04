@@ -695,6 +695,7 @@ const ja: Translations = {
     listView: 'リスト表示',
     removeFilter: 'フィルター「{category}」を解除',
   },
+  press: en.press,
   changelog: {
     seoTitle: '変更ログ',
     seoDescription: 'Oxyエコシステムで出荷されたすべての変更を1か所で。',

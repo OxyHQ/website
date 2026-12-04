@@ -1,40 +1,12 @@
-import {
-  newsroomExternalItems,
-  type NewsroomExternalEntry,
-  type NewsroomIndexEntry,
-  type NewsroomPostSummary,
-} from '../data/newsroom';
-import { DEFAULT_LOCALE, type Locale } from './i18n/types';
+import type { NewsroomPostSummary } from '../data/newsroom';
 
 export const INITIAL_NEWSROOM_ARTICLE_COUNT = 10;
 export type NewsroomSort = 'newest' | 'oldest';
 
-export function isExternalEntry(entry: NewsroomIndexEntry): entry is NewsroomExternalEntry {
-  return 'outlet' in entry;
-}
-
-/** The newsroom list in one language: the CMS posts and the external items. */
-export function newsroomIndexEntries(
+export function orderNewsroomSummaries(
   posts: NewsroomPostSummary[],
-  locale: Locale,
-): NewsroomIndexEntry[] {
-  const external = newsroomExternalItems.map(({ locales, ...item }): NewsroomExternalEntry => {
-    const translated = locales[locale];
-    return {
-      ...item,
-      ...(translated ?? locales.en),
-      lang: translated ? locale : DEFAULT_LOCALE,
-      featured: false,
-      categories: [],
-    };
-  });
-  return [...posts, ...external];
-}
-
-export function orderNewsroomSummaries<T extends { publishedAt: string; featured: boolean }>(
-  posts: T[],
   sort: NewsroomSort = 'newest',
-): T[] {
+): NewsroomPostSummary[] {
   const ordered = [...posts].sort((left, right) => {
     const leftDate = new Date(left.publishedAt).getTime();
     const rightDate = new Date(right.publishedAt).getTime();

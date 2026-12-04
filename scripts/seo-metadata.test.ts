@@ -3,12 +3,7 @@ import { renderNewsroomIndex, renderSEO } from '../src/entry-server';
 import type { NewsroomPostSummary } from '../src/data/newsroom';
 import { BLOOM_SEO } from '../src/content/bloom-landing';
 import en from '../src/lib/i18n/locales/en';
-import {
-  INITIAL_NEWSROOM_ARTICLE_COUNT,
-  isExternalEntry,
-  newsroomIndexEntries,
-  orderNewsroomSummaries,
-} from '../src/lib/newsroom-index';
+import { INITIAL_NEWSROOM_ARTICLE_COUNT, orderNewsroomSummaries } from '../src/lib/newsroom-index';
 import { renderNewsroomCardFirstPaintThemes } from './newsroom-first-paint-theme';
 import { buildSiteIdentity, type SeoData } from '../src/lib/seo';
 import { localizedSeoCopy } from './localized-seo';
@@ -224,32 +219,6 @@ describe('Newsroom index first paint', () => {
     expect(css).toContain('--color-primary:var(--primary)');
     expect(css).toContain('--color-surface:var(--surface)');
     expect(css).not.toContain('--background');
-  });
-
-  test('renders each external item in its language, linking out to its publisher', () => {
-    const english = renderNewsroomIndex(newsroomIndexEntries([], 'en'), en.newsroom).body;
-    const spanish = renderNewsroomIndex(newsroomIndexEntries([], 'es'), es.newsroom).body;
-    const article = 'https://globalworldjournal.com/article/mention-bets-on-the-fediverse';
-
-    expect(english).toContain(`href="${article}" target="_blank" rel="noopener noreferrer"`);
-    expect(english).toContain('As social media splinters, Mention bets on the fediverse');
-    expect(english).toContain('alt="The Global World Journal"');
-    expect(spanish).toContain(
-      'href="https://globalworldjournal.com/es/article/mention-apuesta-por-el-fediverso"',
-    );
-    expect(spanish).not.toContain(article);
-    // A language the publisher has not written reads the English entry, marked as English.
-    expect(newsroomIndexEntries([], 'ca')).toEqual(newsroomIndexEntries([], 'en'));
-  });
-
-  test('adds an external item note line only where the entry sets one', () => {
-    const [entry] = newsroomIndexEntries([], 'en');
-    if (!entry || !isExternalEntry(entry)) throw new Error('No external newsroom item');
-    const render = (note?: string) => renderNewsroomIndex([{ ...entry, note }], en.newsroom).body;
-    const line = /<span class="text-xs text-muted-foreground">([^<]*)<\/span>/;
-
-    expect(render()).not.toMatch(line);
-    expect(render('A line under the entry').match(line)?.[1]).toBe('A line under the entry');
   });
 
   test('keeps the real heading when publication data is temporarily unavailable', () => {

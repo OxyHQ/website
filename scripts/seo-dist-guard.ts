@@ -2,10 +2,11 @@
 /**
  * What a crawler that runs no JavaScript is served, asserted against the
  * artifact about to be uploaded: the product pages' content and structured
- * data, the sitemap index and `llms-full.txt`.
+ * data, the press coverage, the sitemap index and `llms-full.txt`.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { pressArticlesFor, pressOutletsFor } from '../src/data/press';
 import { SITEMAP_CHILDREN } from './sitemap';
 
 const DIST = path.resolve(import.meta.dir, '..', 'dist');
@@ -57,6 +58,26 @@ for (const [route, types] of Object.entries(PAGES)) {
   for (const type of types) {
     if (!found.includes(type)) failures.push(`${route}: no ${type} JSON-LD (${found.join(', ')})`);
   }
+}
+
+// The press page lists every article; the home page's logo row one per outlet.
+for (const locale of ['en', 'es'] as const) {
+  if (locale === 'es' && !mirrored.includes('es')) continue;
+  const prefix = locale === 'en' ? '' : locale;
+  for (const [route, articles] of [
+    ['press', pressArticlesFor(locale)],
+    ['', pressOutletsFor(locale)],
+  ] as const) {
+    const html = read(path.join(prefix, route, 'index.html'));
+    for (const { url, logo } of articles) {
+      if (!html.includes(`href="${url}"`) || !html.includes(`src="${logo}"`)) {
+        failures.push(`/${path.join(prefix, route)}: no logo and link for ${url}`);
+      }
+    }
+  }
+}
+if (!read('sitemap-pages.xml').includes('<loc>https://oxy.so/press/</loc>')) {
+  failures.push('sitemap-pages.xml does not list /press/');
 }
 
 const index = read('sitemap.xml');

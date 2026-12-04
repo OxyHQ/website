@@ -16,6 +16,7 @@ const COPY_KEYS: Record<string, readonly [string, string]> = {
   ],
   '/faircoin/pilot': ['faircoinParticipation.pilotTitle', 'faircoinParticipation.pilotDescription'],
   '/help': ['help.seoTitle', 'help.seoDescription'],
+  '/press': ['press.title', 'press.description'],
 };
 
 export function localizedSeoCopy(
