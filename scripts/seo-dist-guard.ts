@@ -80,6 +80,29 @@ if (!read('sitemap-pages.xml').includes('<loc>https://oxy.so/press/</loc>')) {
   failures.push('sitemap-pages.xml does not list /press/');
 }
 
+// The "FairCoin today" section has a page of its own: not the home page's, not
+// the product page's.
+for (const [locale, heading] of [
+  ['en', 'FairCoin today.'],
+  ['es', 'FairCoin hoy.'],
+] as const) {
+  if (locale === 'es' && !mirrored.includes('es')) continue;
+  const prefix = locale === 'en' ? '' : locale;
+  for (const [route, expected] of [
+    ['faircoin-today', true],
+    ['faircoin', false],
+    ['', false],
+  ] as const) {
+    const html = read(path.join(prefix, route, 'index.html'));
+    if (html.includes(`>${heading}</h2>`) !== expected) {
+      failures.push(`/${path.join(prefix, route)}: ${expected ? 'lacks' : 'carries'} "${heading}"`);
+    }
+  }
+}
+if (!read('sitemap-pages.xml').includes('<loc>https://oxy.so/faircoin-today/</loc>')) {
+  failures.push('sitemap-pages.xml does not list /faircoin-today/');
+}
+
 const index = read('sitemap.xml');
 for (const { file } of SITEMAP_CHILDREN) {
   if (!index.includes(`<loc>https://oxy.so/${file}</loc>`)) {

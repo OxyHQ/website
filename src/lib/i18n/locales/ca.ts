@@ -1104,6 +1104,8 @@ const ca: Translations = {
       "El teu assistent d'IA privat, intel·ligent, útil i amb la privadesa per davant.",
     codeaDescription: "Un editor de codi modern basat en web amb assistència d'IA.",
     homiioDescription: 'Habitatge assequible fet accessible amb tecnologia oberta.',
+    faircoinDescription:
+      'Una moneda digital construïda per a la sostenibilitat i l’intercanvi just.',
     mercariaDescription: 'Un mercat obert per a un comerç just i centrat en les persones.',
     wholesaleDescription: "Eines de comerç a l'engròs per a botigues i proveïdors.",
     tnpDescription: 'The New Protocol — un sistema de noms alternatiu per a la identitat digital.',
@@ -1490,16 +1492,6 @@ const ca: Translations = {
         signature: 'Escriu el teu nom legal complet com a signatura',
       },
     },
-  },
-  faircoinStores: {
-    title: 'Impulsant els comerços locals amb FairCoin',
-    body: 'Una moneda feta per a la cooperació, no per a l’especulació: es mina sense una cursa per consumir energia, pertany a les persones que la fan servir i qualsevol pot auditar-la bloc a bloc.',
-    buy: 'Compra',
-    explorer: 'Explorador',
-    learnMore: 'Més informació',
-    network: 'Xarxa (KH/s)',
-    peers: 'Nodes actius',
-    difficulty: 'Dificultat',
   },
   faircoinParticipation: {
     cafeImageAlt: 'Dues persones amb davantals davant d’una cafeteria.',
