@@ -225,6 +225,13 @@
       "when": 1794652394968,
       "tag": "0031_daffy_brood",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796363312679,
+      "tag": "0032_rooms_post_syra",
+      "breakpoints": true
     }
   ]
 }
