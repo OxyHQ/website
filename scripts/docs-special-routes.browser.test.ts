@@ -58,8 +58,10 @@ async function assertGlobalChrome(activePage: Page): Promise<void> {
   await footer.waitFor({ state: 'attached' });
   await footer.scrollIntoViewIfNeeded();
   await footer.waitFor({ state: 'visible' });
+  // Scalar ships `<main>` elements of its own inside the shell's landmark, and
+  // they appear whenever its lazy chunk happens to arrive. Count the site's.
   invariant(
-    (await activePage.locator('main').count()) === 1,
+    (await activePage.locator('main:not(.scalar-api-reference main)').count()) === 1,
     `expected one main landmark at ${activePage.url()}`,
   );
   const overflow = await activePage.evaluate(
@@ -260,6 +262,8 @@ try {
 
   await openRoute('/developers/docs/api/');
   await page.getByRole('heading', { name: 'Oxy REST API', exact: true }).waitFor();
+  // Again with the reference loaded, so the gate never depends on who was faster.
+  await assertGlobalDocsChrome(page);
 
   await openRoute('/developers/docs/bloom/playground');
   await page.waitForURL(`${origin}/developers/docs/bloom/components/`);
@@ -295,6 +299,7 @@ try {
     });
     await page.unroute('**/*.js');
     await page.reload();
+    await appMounted(page);
     const cards = page.locator('[data-catalog-card]');
     await cards.first().waitFor();
     invariant((await cards.count()) >= 36, 'catalog omits existing Bloom compositions');
