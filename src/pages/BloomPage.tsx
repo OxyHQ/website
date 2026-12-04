@@ -7,6 +7,8 @@ import {
   type ReactNode,
 } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import StructuredData from '../components/StructuredData';
+import { softwareApplication } from '../lib/structuredData';
 import { Button, type ButtonProps } from '@oxy.so/bloom/button';
 import {
   Accordion,
@@ -421,6 +423,15 @@ export default function BloomPage() {
         className="bloom-landing bg-background"
         mainClassName="relative flex flex-1 flex-col"
       >
+        <StructuredData
+          data={softwareApplication({
+            name: 'Bloom',
+            path: BLOOM_SEO.canonicalPath,
+            description: text('description'),
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Web, iOS, Android',
+          })}
+        />
         <div
           className="landing-grain pointer-events-none absolute inset-x-0 top-0 h-[1900px]"
           aria-hidden

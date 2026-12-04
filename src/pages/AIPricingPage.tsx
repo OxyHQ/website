@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
+import StructuredData from '../components/StructuredData';
 import Button from '../components/ui/Button';
 import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
 import CostEstimator from '../components/ai/platform/CostEstimator';
@@ -61,6 +62,17 @@ export default function AIPricingPage() {
       navbar={<Navbar />}
       mainClassName="flex-1"
     >
+      <StructuredData
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: 'Oxy Inference',
+          serviceType: 'Inference API',
+          description: t('ai.pricing.seoDescription'),
+          url: 'https://oxy.so/ai/pricing/',
+          provider: { '@type': 'Organization', name: 'Oxy', url: 'https://oxy.so/' },
+        }}
+      />
       <section className="container pt-10 pb-8">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-heading-responsive-lg text-balance text-foreground">

@@ -11,7 +11,7 @@
  *      calls to action, which no amount of prerendering will reveal),
  *   2. every `href` in every prerendered document (prose links out of the
  *      newsroom, the docs and the help centre),
- *   3. every `<loc>` and every hreflang `href` in `sitemap.xml`.
+ *   3. every `<loc>` and every hreflang `href` in `sitemap.xml` and its children.
  *
  * A link that answers 301/308 is a finding, not just a 404: a redirect
  * advertised as this site's own idea of where a page lives is what put 725
@@ -23,6 +23,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { SITEMAP_CHILDREN } from './sitemap';
 import { canonicalTo } from '../src/lib/canonicalPath';
 import { isSpaFallbackPath } from '../src/lib/spaFallback';
 
@@ -143,6 +144,10 @@ function main(): void {
     }
   }
 
+  // Targets that come from the product catalogue rather than from this repo.
+  // A bad row there is a CMS fix, and must not block a deploy of the whole site.
+  const catalogue = new Map<string, string>();
+
   // `dist/*-content/` are the build-only stub trees Pagefind indexes; they are
   // deleted later in `postbuild` and never served, so their markup is not a
   // published URL.
@@ -152,17 +157,30 @@ function main(): void {
   for (const file of walk(DIST, (f) => f.endsWith('.html') && !isStubTree(f))) {
     const html = readFileSync(file, 'utf8');
     const rel = path.relative(DIST, file);
-    for (const match of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g))
-      record(match[1] ?? '', `dist/${rel}`);
+    for (const match of html.matchAll(/<a\b[^>]*>/g)) {
+      const href = /\shref="([^"]+)"/.exec(match[0])?.[1];
+      if (!href) continue;
+      if (match[0].includes(' data-catalogue-link')) catalogue.set(href, `dist/${rel}`);
+      else record(href, `dist/${rel}`);
+    }
   }
 
-  const sitemap = path.join(DIST, 'sitemap.xml');
-  if (existsSync(sitemap)) {
-    const xml = readFileSync(sitemap, 'utf8');
+  // The index's own `<loc>`s are files, checked by existing to be read here.
+  for (const { file } of SITEMAP_CHILDREN) {
+    const xml = readFileSync(path.join(DIST, file), 'utf8');
     for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g))
-      record(match[1] ?? '', 'sitemap.xml <loc>');
+      record(match[1] ?? '', `${file} <loc>`);
     for (const match of xml.matchAll(/<xhtml:link[^>]*href="([^"]+)"/g)) {
-      record(match[1] ?? '', 'sitemap.xml hreflang');
+      record(match[1] ?? '', `${file} hreflang`);
+    }
+  }
+
+  for (const [href, source] of catalogue) {
+    const pathname = internalPath(href);
+    if (pathname === null) continue;
+    const { status } = resolve(canonicalTo(pathname) as string, rules);
+    if (status !== 200) {
+      console.warn(`[link-audit] catalogue link ${href} answers ${status} (on ${source})`);
     }
   }
 

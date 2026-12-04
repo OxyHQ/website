@@ -41,12 +41,15 @@ const DEFAULT_MODE: ThemeMode = 'dark';
 /* ── Getters ── */
 
 export function getSavedMode(): ThemeMode {
+  // The build's server render has no visitor, so it paints the defaults.
+  if (typeof window === 'undefined') return DEFAULT_MODE;
   const saved = localStorage.getItem(STORAGE_KEY_MODE);
   return saved === 'light' ? 'light' : DEFAULT_MODE;
 }
 
 export function getSavedPreset(): AppColorName {
   if (isFairCoinHost()) return FAIRCOIN_PRESET;
+  if (typeof window === 'undefined') return DEFAULT_PRESET;
   const saved = localStorage.getItem(STORAGE_KEY_PRESET) as AppColorName | null;
   // The website has no handle/subscription entitlement signal. Keep persisted
   // state aligned with the public picker and its generated prepaint CSS.

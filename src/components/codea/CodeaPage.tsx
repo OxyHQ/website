@@ -8,6 +8,7 @@ import {
   highlights,
 } from '../../data/codea';
 import IDEDemoMockup from './IDEDemoMockup';
+import { canonicalHref } from '../../lib/canonicalPath';
 
 export default function CodeaPage() {
   return (
@@ -84,7 +85,7 @@ export default function CodeaPage() {
               <div className="grid grid-rows-[auto_1fr]">
                 <a
                   className="card card--large card--feature grid-cursor col-span-full row-span-full gap-y-0 max-lg:grid-rows-subgrid"
-                  href={feature.ctaHref}
+                  href={canonicalHref(feature.ctaHref)}
                 >
                   {/* Text column */}
                   <div
@@ -196,7 +197,7 @@ export default function CodeaPage() {
                     <div className="mt-auto pt-v8/12">
                       <a
                         className="btn-tertiary"
-                        href={card.ctaHref}
+                        href={canonicalHref(card.ctaHref)}
                         {...(card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       >
                         {card.cta} {card.external ? '\u2197' : '\u2192'}
@@ -221,7 +222,7 @@ export default function CodeaPage() {
             <div className="gap-g1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
               {changelogEntries.map((entry) => (
                 <article key={entry.title} className="flex flex-col">
-                  <a className="card stack pb-g2 grow-1" href={entry.href}>
+                  <a className="card stack pb-g2 grow-1" href={canonicalHref(entry.href)}>
                     <div className="text-muted-foreground relative left-[-1px] flex items-center">
                       <time className="type-base">{entry.date}</time>
                     </div>
@@ -291,7 +292,7 @@ export default function CodeaPage() {
                     key={h.title}
                     className={`flex grow-1 flex-col${i < highlights.length - 1 ? ' mb-g1' : ''}`}
                   >
-                    <a className="card card--text grow-1" href={h.href}>
+                    <a className="card card--text grow-1" href={canonicalHref(h.href)}>
                       <div className="flex flex-col">
                         <div className="grow-1">
                           <p className="type-base text-foreground text-pretty">{h.title}</p>

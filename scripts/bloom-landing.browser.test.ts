@@ -1,3 +1,4 @@
+import { appMounted } from './browser-handoff';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Locator, type Page, type Request } from 'playwright';
@@ -194,6 +195,7 @@ try {
   const motionPage = await motionContext.newPage();
   observeRendering(motionPage);
   await motionPage.goto(`${origin}/ai/`);
+  await appMounted(motionPage);
   await motionPage.locator('[data-bloom-agent-presets]').scrollIntoViewIfNeeded();
   // Cold custom geometry took 43.8s on a single CPU with bundled Chromium
   // SwiftShader. Allow preparation headroom; subsequent frame checks retain
@@ -289,6 +291,7 @@ try {
       .evaluate((node) => getComputedStyle(node).backgroundColor);
     await page.unroute('**/*.js');
     await page.reload();
+    await appMounted(page);
     await heroHeading.waitFor();
     invariant(
       (await page
@@ -681,6 +684,7 @@ try {
       'mobile gallery is not one column',
     );
     await page.goto(`${origin}/es/bloom/`);
+    await appMounted(page);
     await heroHeading.waitFor();
     invariant(
       !(await heroHeading.innerText()).includes('React Design System'),
@@ -689,6 +693,7 @@ try {
     await assertNoOverflow(page);
     await page.setViewportSize({ width: 1440, height: 1100 });
     await page.goto(`${origin}/ai/`);
+    await appMounted(page);
     await assertNoOverflow(page);
     const presets = page.locator('[data-bloom-agent-presets]');
     await presets.scrollIntoViewIfNeeded();

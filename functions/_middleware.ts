@@ -249,6 +249,13 @@ const onRequest: PagesFunction = async (context) => {
           });
         },
       })
+      // The trail names Oxy's sections; on the FairCoin apex it describes
+      // another site.
+      .on('script#breadcrumbs', {
+        element(el) {
+          el.remove();
+        },
+      })
       .on('link[rel="canonical"]', {
         element(el) {
           el.setAttribute('href', meta.canonical);

@@ -1,3 +1,4 @@
+import { appMounted } from './browser-handoff';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Page } from 'playwright';
@@ -51,6 +52,7 @@ const pageErrors: string[] = [];
 page.on('pageerror', (error) => pageErrors.push(error.message));
 
 async function assertGlobalChrome(activePage: Page): Promise<void> {
+  await appMounted(activePage);
   await activePage.getByRole('banner').locator('nav').waitFor();
   const footer = activePage.locator('footer');
   await footer.waitFor({ state: 'attached' });

@@ -40,9 +40,9 @@ A brand surface is one seed in `src/theme/brands.ts`. Product stylesheets may ho
 </td>
 <td valign="top" width="50%">
 
-### 📄 Prerendered, then hydrated
+### 📄 Prerendered, then mounted
 
-`bun run build` does not stop at a bundle. It builds a search index, prerenders every route through `entry-server.tsx`, runs Pagefind over the output, and generates the CSP headers.
+`bun run build` does not stop at a bundle. It builds a search index, prerenders every route (marketing pages by server-rendering their components), runs Pagefind over the output, and generates the CSP headers.
 
 That means the first paint a visitor sees comes from static HTML, before any JavaScript runs. It is worth remembering when you change anything that renders differently on the server.
 

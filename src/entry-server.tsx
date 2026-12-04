@@ -1,43 +1,27 @@
 /**
- * entry-server.tsx — build-time SEO renderer.
+ * entry-server.tsx — build-time renderer for heads and prose.
  *
- * Vite builds this file into a Node-loadable ESM bundle for the two halves of
- * the document `scripts/prerender.ts` writes:
+ * `scripts/prerender.ts` writes each document with:
  *   - `renderSEO(props)` mounts the `<SEO>` component (the canonical source of
  *     every meta tag the site ships) and returns a `<head>` fragment.
  *   - `renderMarkdownBody(markdown)` renders a page's prose with the same
  *     article components the browser uses, for the routes whose content IS
  *     markdown — newsroom posts, long-form company documents and synced docs.
  *
- * Why this entry does not mount whole pages
- * -----------------------------------------
- * In principle we want to mount each page so its `<SEO>` call inside the
- * page body fires the same way it would at runtime. In practice the page
- * tree pulls in heavy React-Native-flavored libraries (`@oxy.so/bloom`,
- * `react-native-svg`, `react-native-reanimated`, `react-three-fiber`,
- * `wagmi`) whose SSR/Node story is brittle to non-existent. Bundling them
- * just to throw the body away costs minutes and breaks on every dep bump.
+ * Every other route is rendered with the app's own component tree by
+ * `entry-pages.tsx`. That tree is react-native-web code which only loads once
+ * Vite has built it; this module also loads in tests as it is.
  *
- * Instead, the prerender script computes per-route SEO props from the
- * exact same data sources the pages use — `src/content/_synced/index.json`
- * for docs, the live newsroom API, MDX frontmatter for help/academy,
- * the i18n dictionaries for static pages — and feeds them to the actual
- * `<SEO>` component here. The meta tags shipped to crawlers are the
- * literal output of `<SEO>` (with the route's real props), not a forked
- * parallel string table. If the spec for a meta tag changes in
- * `src/components/SEO.tsx`, every prerendered page picks it up
- * automatically on the next build.
- *
- * This entry also mounts shared article and Newsroom index components whose
- * imports are safe in Node. A marketing page, built from components rather than prose,
- * still ships the shell: there is no honest text to emit for it, and a heading
- * that merely repeats the page's own `<title>` is not content.
+ * The meta tags shipped to crawlers are the literal output of `<SEO>` with each
+ * route's props, computed by the prerender from the same data sources the pages
+ * use.
  *
  * Mount safety
  * ------------
- * The app mounts with `createRoot` into an empty container, next to the
- * prerendered HTML. The reader keeps that HTML until the route can replace it
- * in one paint. React never reconciles the visible static prose.
+ * The app mounts with `createRoot`, never `hydrateRoot`. The HTML is inside
+ * `#root`; `src/main.tsx` lifts it out as a sibling before mounting, and the
+ * reader keeps it until the route can replace it in one paint. React never
+ * reconciles it.
  */
 import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { renderToString, renderToStaticMarkup } from 'react-dom/server';

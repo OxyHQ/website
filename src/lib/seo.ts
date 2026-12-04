@@ -126,6 +126,7 @@ export function buildSiteIdentity(host?: string | null): Record<string, unknown>
                 'https://x.com/oxyhqes',
                 'https://www.facebook.com/OxyHQInc',
                 'https://mention.org/@oxy',
+                'https://github.com/OxyHQ',
               ],
             },
             website,

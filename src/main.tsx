@@ -41,7 +41,15 @@ initTheme();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root not found');
-rootElement.inert = !!rootElement.previousElementSibling?.hasAttribute('data-site-first-paint');
+// The build serves the page's content inside #root. React clears its container
+// on the first commit, which may be a loading boundary, so that content steps
+// out beside the root and `SiteFirstPaintHandoff` removes it once the route has
+// painted.
+const firstPaint = rootElement.querySelector(':scope > [data-site-first-paint]');
+if (firstPaint) {
+  rootElement.before(firstPaint);
+  rootElement.inert = true;
+}
 
 const pathname = window.location.pathname;
 const locale = resolveInitialLocale(pathname);

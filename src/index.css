@@ -374,10 +374,6 @@ body {
   background: var(--background);
 }
 
-[data-site-first-paint="home"] .first-paint-header {
-  background: transparent;
-}
-
 /* React's static article renderer can emit an image preload before the main. */
 [data-site-first-paint="page"] .first-paint-header ~ main {
   padding-block-start: calc(var(--site-header-banner-visible-height) + var(--header-cell-size));
@@ -390,17 +386,19 @@ body {
   min-height: var(--header-cell-size);
 }
 
-.home-prerender-visual {
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-}
-
-.home-prerender-visual h1 {
-  font-kerning: none;
-}
-
 @media (min-width: 1024px) {
+  /* GSAP scales the home hero's side copy into its column once the app runs.
+   * Until then it wraps, at a size the column holds, with its icons unrevealed. */
+  [data-home-first-paint] [data-hero-panel-copy] {
+    padding: clamp(1rem, 3.4vw, 3.5rem);
+  }
+  [data-home-first-paint] [data-hero-sentence] {
+    white-space: normal;
+    font-size: clamp(0.8rem, 1.35vw, 1.5rem);
+  }
+  [data-home-first-paint] [data-hero-icon] {
+    visibility: hidden;
+  }
   .first-paint-brand {
     position: absolute;
     inset-inline-start: 50%;
@@ -408,15 +406,6 @@ body {
   }
   [dir="rtl"] .first-paint-brand {
     transform: translateX(50%);
-  }
-  .home-prerender-visual {
-    min-height: 200dvh;
-  }
-  .home-prerender-copy {
-    padding: clamp(1rem, 3.4vw, 3.5rem);
-    font-size: clamp(0.8rem, 1.35vw, 1.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
   }
 }
 

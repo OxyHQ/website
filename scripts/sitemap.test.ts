@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
-import { buildSitemapXml } from './sitemap';
+import { buildSitemapIndexXml, buildSitemapXml, SITEMAP_CHILDREN } from './sitemap';
 
 describe('sitemap presentation', () => {
   test('associates the generated sitemap with its human-readable stylesheet', () => {
@@ -20,11 +20,44 @@ describe('sitemap presentation', () => {
     expect(xml).not.toContain('href="https://oxy.so/pricing"');
   });
 
+  test('indexes the developer docs apart, each child dated by its newest URL', () => {
+    const entry = (path: string, lastmod: string) => ({
+      path,
+      lastmod,
+      changefreq: 'monthly',
+      priority: 0.5,
+    });
+    const entries = [
+      entry('/pricing', '2026-01-02'),
+      entry('/developers/docs', '2026-03-01'),
+      entry('/developers/docs/core/1.0.0', '2026-02-01'),
+    ];
+    const children = SITEMAP_CHILDREN.map(({ file, includes }) => ({
+      file,
+      entries: entries.filter((item) => includes(item.path)),
+    }));
+
+    expect(children.map((child) => child.entries.map((item) => item.path))).toEqual([
+      ['/pricing', '/developers/docs'],
+      ['/developers/docs/core/1.0.0'],
+    ]);
+
+    const index = buildSitemapIndexXml(children, 'https://oxy.so');
+    expect(index).toContain('<sitemapindex');
+    expect(index).toContain(
+      '<loc>https://oxy.so/sitemap-pages.xml</loc>\n    <lastmod>2026-03-01</lastmod>',
+    );
+    expect(index).toContain(
+      '<loc>https://oxy.so/sitemap-docs.xml</loc>\n    <lastmod>2026-02-01</lastmod>',
+    );
+  });
+
   test('ships an XSLT 1.0 view that understands the sitemap namespace', async () => {
     const stylesheet = await readFile(new URL('../public/sitemap.xsl', import.meta.url), 'utf8');
 
     expect(stylesheet).toContain('version="1.0"');
     expect(stylesheet).toContain('xmlns:sitemap="http://www.sitemaps.org/schemas/sitemap/0.9"');
     expect(stylesheet).toContain('select="sitemap:urlset/sitemap:url"');
+    expect(stylesheet).toContain('select="sitemap:sitemapindex/sitemap:sitemap"');
   });
 });

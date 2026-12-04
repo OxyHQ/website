@@ -34,6 +34,7 @@ import {
   rewriteUnpublishedDocsRootLinks,
   unlinkRemovedPageLinks,
 } from './docs-links.ts';
+import { gitDates } from './git-dates.ts';
 import { applyRegistryPin } from './docs-registry-pin.ts';
 import { quoteUnsafeFrontMatterScalars } from './frontmatter-safe.ts';
 import { escapeUnclosedProseTags } from './mdx-literal-tags.ts';
@@ -981,6 +982,29 @@ async function runTypedoc(
   return pages;
 }
 
+/**
+ * Synced file → when its source last changed, for the sitemap. Written beside
+ * the index rather than into it: the app imports the index, and has no use for
+ * several thousand dates.
+ */
+const pageDates: Record<string, string> = {};
+
+function recordPageDates(
+  pages: readonly SyncedPage[],
+  repoRoot: string,
+  commit: string,
+  docsPathInRepo: string,
+  outDir: string,
+): void {
+  const dates = gitDates(repoRoot, commit);
+  for (const page of pages) {
+    const relative = path.relative(outDir, path.join(SYNCED_DIR, page.file)).replace(/\\/g, '/');
+    // A generated API page has no source file of its own; it changed when the
+    // commit it was generated from did.
+    pageDates[page.file] = dates.files.get(path.posix.join(docsPathInRepo, relative)) ?? dates.head;
+  }
+}
+
 async function syncPackage(
   config: DocsConfig,
   rootDir: string,
@@ -1074,6 +1098,12 @@ async function syncPackage(
       const apiPages = await runTypedoc(config, rootDir, repoRoot, outDir, version);
       pages.push(...apiPages);
     }
+    if (sourceCommit) {
+      const docsPathInRepo = path
+        .relative(repoRoot, path.join(rootDir, config.docsPath))
+        .replace(/\\/g, '/');
+      recordPageDates(pages, repoRoot, sourceCommit, docsPathInRepo, outDir);
+    }
     versions.push({ version, pages });
   }
   if (missingTagCount > 0) {
@@ -1157,6 +1187,7 @@ async function main(): Promise<void> {
   const tmpPath = `${indexPath}.tmp`;
   await writeFile(tmpPath, JSON.stringify(index, null, 2));
   await rename(tmpPath, indexPath);
+  await writeFile(path.join(SYNCED_DIR, 'lastmod.json'), JSON.stringify(pageDates));
   console.error(
     `[sync-docs] wrote ${packages.length} packages, ${packages.reduce((n, p) => n + p.versions.reduce((m, v) => m + v.pages.length, 0), 0)} pages.`,
   );

@@ -526,7 +526,12 @@ function PublicRoutes() {
   );
 }
 
-function AppProviders() {
+interface AppContentProps {
+  /** Set by the build's render, which needs Bloom's component CSS in the HTML. */
+  ssrStyles?: 'inline';
+}
+
+function AppProviders({ ssrStyles }: AppContentProps) {
   const location = useLocation();
   const [mode, setThemeMode] = useState<ThemeMode>(getSavedMode);
   // `getSavedPreset()` is host-aware — on the FairCoin apex it always returns
@@ -563,6 +568,7 @@ function AppProviders() {
   return (
     <QueryClientProvider client={queryClient}>
       <BloomProvider
+        ssrStyles={ssrStyles}
         locale={resolveInitialLocale(location.pathname)}
         mode={renderedMode}
         colorPreset={preset}
@@ -640,14 +646,25 @@ function AppProviders() {
   );
 }
 
+/**
+ * Everything below the router. The build renders this same tree under a
+ * `StaticRouter` (`src/entry-pages.tsx`), so a page's HTML and the page a
+ * reader mounts cannot describe different things.
+ */
+export function AppContent(props: AppContentProps) {
+  return (
+    <MotionConfig reducedMotion="user">
+      <AppProviders {...props} />
+    </MotionConfig>
+  );
+}
+
 export default function App() {
   // BrowserRouter sits outside the providers so the single Bloom authority can
   // resolve route-scoped rendering modes before it paints its descendants.
   return (
     <BrowserRouter>
-      <MotionConfig reducedMotion="user">
-        <AppProviders />
-      </MotionConfig>
+      <AppContent />
     </BrowserRouter>
   );
 }

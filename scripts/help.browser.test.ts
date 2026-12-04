@@ -1,3 +1,4 @@
+import { appMounted } from './browser-handoff';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
@@ -72,6 +73,7 @@ try {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(`${origin}/help/`);
+  await appMounted(page);
   await page.locator('[data-help-center]').waitFor();
   assert.equal(await page.locator('main').count(), 1);
   assert.equal(await page.locator('h1').count(), 1);
@@ -199,6 +201,7 @@ try {
   assert.equal((await sentMessages()).length, 3);
 
   await page.goto(`${origin}/help/?q=Bitwarden`);
+  await appMounted(page);
   await page.waitForFunction(() => document.querySelectorAll('[data-help-result]').length === 2);
   assert.ok(
     (await page.locator('[data-help-result]').allTextContents()).some((text) =>
@@ -215,6 +218,7 @@ try {
   await feedback.getByText('Thanks for your feedback.').waitFor();
   assert.equal(feedbackRequests.length, 1);
   await page.reload();
+  await appMounted(page);
   await feedback.getByText('Thanks for your feedback.').waitFor();
   assert.equal(
     await feedback.getByRole('button', { name: 'Yes', exact: true }).getAttribute('aria-pressed'),
@@ -243,6 +247,7 @@ try {
   const assertArticleShareImage = async (path: string, product: string, prerendered = true) => {
     const image = `https://oxy.so/images/social/${product}.jpg?v=2`;
     const response = await page.goto(`${origin}${path}`);
+    await appMounted(page);
     if (prerendered) {
       assert.ok(response && response.ok(), `${path}: expected prerendered HTML`);
       const html = await response.text();
@@ -320,11 +325,13 @@ try {
   assert.equal(legacyImage.status, 200);
   assert.equal(legacyImage.headers.get('content-type'), 'image/png');
   await page.goto(`${origin}/help/no-such-article/`);
+  await appMounted(page);
   await page.getByRole('heading', { name: '404 — Page not found', exact: true }).waitFor();
   assert.ok(
     (await page.locator('meta[name="robots"]').getAttribute('content'))?.includes('noindex'),
   );
   await page.goto(`${origin}/help/`);
+  await appMounted(page);
   await page.locator('[data-help-topic="inbox"]').click();
   await page.locator('[data-help-result]').first().waitFor();
   assert.equal(await page.locator('[data-help-result]').count(), 3);
@@ -337,9 +344,11 @@ try {
   );
   await page.getByRole('link', { name: 'Clear filters' }).click();
   await page.goto(`${origin}/help/?q=no-such-help-article-98765`);
+  await appMounted(page);
   await page.getByText('No articles found. Try another search or clear the filters.').waitFor();
   await page.getByRole('link', { name: 'Clear filters' }).click();
   await page.goto(`${origin}/es/help/?q=recuperacion`);
+  await appMounted(page);
   await page.locator('[data-help-result]').first().waitFor();
   assert.ok(
     (await page.locator('[data-help-result]').allTextContents()).some((text) =>
@@ -349,6 +358,7 @@ try {
   for (const theme of ['light', 'dark']) {
     await page.addInitScript((mode) => localStorage.setItem('theme', mode), theme);
     await page.goto(`${origin}/help/`);
+    await appMounted(page);
     await page.locator('[data-help-center]').waitFor();
     for (const width of [390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });

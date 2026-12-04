@@ -1,8 +1,8 @@
 /**
  * sitemap.xml, built from the exact route list the prerender emits.
  *
- * There is deliberately only one sitemap, and it is generated at build time
- * from `enumerateAllRoutes()`. A second, runtime-generated sitemap used to live
+ * There is deliberately only one sitemap — an index over a child per section —
+ * and it is generated at build time from `enumerateAllRoutes()`. A second, runtime-generated sitemap used to live
  * in the backend, which produced two problems:
  *
  *  1. `robots.txt` advertises `https://oxy.so/sitemap.xml`, but the backend runs
@@ -44,6 +44,41 @@ function escapeXml(value: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+/**
+ * The child sitemaps `/sitemap.xml` indexes. The synced developer docs are
+ * thousands of URLs that move on their own schedule, so they have their own.
+ */
+export const SITEMAP_CHILDREN = [
+  { file: 'sitemap-pages.xml', includes: (path: string) => !isDocsPath(path) },
+  { file: 'sitemap-docs.xml', includes: isDocsPath },
+] as const;
+
+function isDocsPath(path: string): boolean {
+  return path.startsWith('/developers/docs/');
+}
+
+/** Each child's `lastmod` is that of the newest URL inside it. */
+export function buildSitemapIndexXml(
+  children: readonly { file: string; entries: readonly SitemapEntry[] }[],
+  siteUrl: string,
+): string {
+  const nodes = children.map(({ file, entries }) => {
+    const newest = entries
+      .map((entry) => entry.lastmod)
+      .filter((lastmod): lastmod is string => Boolean(lastmod))
+      .sort()
+      .at(-1);
+    const lastmod = newest ? `\n    <lastmod>${newest}</lastmod>` : '';
+    return `  <sitemap>\n    <loc>${escapeXml(`${siteUrl}/${file}`)}</loc>${lastmod}\n  </sitemap>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${nodes.join('\n')}
+</sitemapindex>
+`;
 }
 
 /** W3C `YYYY-MM-DD`, or undefined for an unparseable input. */

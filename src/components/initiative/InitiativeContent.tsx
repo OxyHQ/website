@@ -15,6 +15,7 @@ import { RiFloodLine } from '@oxy.so/bloom/icons/RiFloodLine';
 import PhotoCardCarousel, { type PhotoCard } from '../sections/PhotoCardCarousel';
 import CtaBlock from '../slices/CtaBlock';
 import PageHero from '../slices/PageHero';
+import { canonicalHref } from '../../lib/canonicalPath';
 
 const pillarVisuals = [RiShakeHandsLine, RiPlantLine, RiDropLine, RiFloodLine];
 
@@ -65,7 +66,7 @@ export default function InitiativeContent() {
           <a
             key={link.label}
             className="text-b1 text-alt-gray-e1 hover:text-gray-a1 transition-colors duration-200 ease-impulse"
-            href={link.href}
+            href={canonicalHref(link.href)}
           >
             {link.label}
           </a>
