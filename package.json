@@ -83,7 +83,7 @@
     "@oxy.so/contracts": "7.5.0",
     "@oxy.so/core": "7.51.0",
     "@oxy.so/db": "1.5.0",
-    "@oxy.so/mcp": "1.4.3",
+    "@oxy.so/mcp": "1.5.1",
     "@oxy.so/services": "15.0.0",
     "@oxy.so/telemetry": "2.2.0",
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -188,7 +188,7 @@
     "d3-color": ">=3.1.0",
     "@oxy.so/core": "7.51.0",
     "@oxy.so/services": "15.0.0",
-    "@oxy.so/mcp": "1.4.3",
+    "@oxy.so/mcp": "1.5.1",
     "@oxy.so/bloom": "23.9.1",
     "@oxy.so/contracts": "7.5.0",
     "@oxy.so/telemetry": "2.2.0"
