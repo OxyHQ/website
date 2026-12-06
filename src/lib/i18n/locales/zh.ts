@@ -1134,6 +1134,7 @@ const zh: Translations = {
     title: '为更多可能留出空间。',
     description:
       '为日常应用选择订阅，为额外 AI 用量购买积分，为开发项目使用推理服务。找到适合你的选项。',
+    priceLine: '从 $0 起 · Go $15 · Pro $29.99 · Max $99 · Ultra $400/月，含增值税',
     oneAudience: '适合个人、家庭和团队',
     oneBody: '一个订阅，尽享常用应用的更多功能。',
     oneDetail: '比较 Personal、Creator 和 Business 套餐包含的应用订阅、存储空间和 AI 用量。',
@@ -1157,6 +1158,8 @@ const zh: Translations = {
     faqAdsQuestion: '可以付费投放广告或获得更多曝光吗？',
     faqAdsAnswer:
       'Oxy 完全无广告，Free 套餐也不例外：我们不出售广告、赞助展示位置或你的数据。在 Mention 上，任何人都可以付费使用 Boost，它会让一条帖子在推荐中获得更高权重；你可以在设置中隐藏被加速的推荐。订阅和 Boost 永远无法购买认证、声誉或优先审核。现有的免费工具、安全功能和数据导出仍然免费。',
+    faqAliaPlansQuestion: '独立 Alia 计划在哪里？',
+    faqAliaPlansAnswer: 'Alia 计划包含在 Oxy One 中：Go、Pro、Max 和 Ultra。',
     faqTitle: '了解得更清楚。',
     faqPlanQuestion: '使用 Oxy 需要 Oxy One 吗？',
     faqPlanAnswer:

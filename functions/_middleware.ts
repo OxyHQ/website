@@ -85,6 +85,30 @@ async function newsroomPostExists(
   }
 }
 
+/**
+ * Check whether an app slug resolves to a real product. Returns `true` when
+ * the product exists, `false` when it does not, and `null` on backend failure.
+ */
+async function appExists(
+  apiBase: string,
+  slug: string,
+): Promise<boolean | null> {
+  try {
+    const url = new URL(`${apiBase}/api/products`);
+    url.searchParams.set('id', slug);
+    const res = await fetch(url.toString(), {
+      cf: { cacheTtl: 60, cacheEverything: true },
+    } as RequestInit);
+    if (!res.ok) return null;
+    const data = (await res.json()) as { products?: { productId: string }[] };
+    const found = (data.products ?? []).some((p) => p.productId === slug);
+    return found;
+  } catch (err) {
+    console.error('[app-status] product probe failed:', err);
+    return null;
+  }
+}
+
 function asNotFound(response: Response, body: BodyInit | null): Response {
   const headers = new Headers(response.headers);
   headers.set('Cache-Control', 'public, max-age=60, must-revalidate');
@@ -182,6 +206,16 @@ const onRequest: PagesFunction = async (context) => {
       const exists = await newsroomPostExists(API_BASE, newsroomPath.slug, newsroomPath.locale);
       if (exists === false) return asNotFound(response, html);
     }
+  }
+
+  // Unknown app slugs are not real pages: the SPA renders an "App not found"
+  // banner under a 200 status, which crawlers treat as a soft 404. Ask the API
+  // and upgrade to a real 404 when the product does not exist. A backend outage
+  // stays 200 so the cataloged routes keep working.
+  const appMatch = url.pathname.match(/^\/apps\/([^/]+)$/);
+  if (appMatch && response.status === 200) {
+    const exists = await appExists(API_BASE, appMatch[1]);
+    if (exists === false) return asNotFound(response, null);
   }
 
   // Oxy is the prerendered default — only FairCoin needs host-specific meta.

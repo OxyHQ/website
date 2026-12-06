@@ -69,6 +69,9 @@ export default function PricingPage() {
             {t('pricingHub.description')}
           </p>
         </div>
+        <p className="mt-8 text-sm text-muted-foreground">
+          {t('pricingHub.priceLine')}
+        </p>
       </section>
 
       <section className="container pb-16 sm:pb-24" aria-label={t('navbar.pricing')}>

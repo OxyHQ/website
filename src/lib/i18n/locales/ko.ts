@@ -1158,6 +1158,7 @@ const ko: Translations = {
     title: '더 많은 가능성을 위해.',
     description:
       '일상 앱을 위한 구독. 추가 AI 사용을 위한 크레딧. 개발을 위한 추론. 나에게 맞는 옵션을 찾아보세요.',
+    priceLine: '0 USD부터 · Go 15 USD · Pro 29.99 USD · Max 99 USD · Ultra 400 USD/월, 부가세 포함',
     oneAudience: '개인, 가족 및 팀용',
     oneBody: '즐겨 쓰는 앱의 더 많은 기능을 하나의 구독으로.',
     oneDetail:
@@ -1184,6 +1185,8 @@ const ko: Translations = {
     faqAdsQuestion: '광고나 더 많은 노출을 비용을 내고 이용할 수 있나요?',
     faqAdsAnswer:
       'Oxy는 Free 플랜을 포함해 100% 광고가 없습니다. 광고, 후원 노출 위치, 사용자 데이터를 판매하지 않습니다. Mention에서는 누구나 Boost를 결제할 수 있으며, Boost는 추천에서 게시물에 더 큰 비중을 부여합니다. 부스트된 추천은 설정에서 숨길 수 있습니다. 구독과 Boost로는 인증, 평판, 우선적 모더레이션을 구매할 수 없습니다. 기존 무료 도구, 보안, 데이터 내보내기는 계속 무료입니다.',
+    faqAliaPlansQuestion: '독립적인 Alia 계획은 어디에 있나요?',
+    faqAliaPlansAnswer: 'Alia 계획은 Oxy One에 포함되어 있습니다: Go, Pro, Max, Ultra.',
     faqTitle: '더 자세히 알아보세요.',
     faqPlanQuestion: 'Oxy를 사용하려면 Oxy One이 필요한가요?',
     faqPlanAnswer:

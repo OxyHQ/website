@@ -1174,6 +1174,7 @@ const it: Translations = {
     title: 'Fai spazio a qualcosa in più.',
     description:
       'Un abbonamento per le app di ogni giorno. Crediti per più utilizzo dell’IA. Inferenza per ciò che crei. Trova l’opzione adatta a te.',
+    priceLine: 'Da $0 · Go $15 · Pro $29,99 · Max $99 · Ultra $400 al mese, IVA inclusa',
     oneAudience: 'Per persone, famiglie e team',
     oneBody: 'Di più dalle app che ami, insieme in un solo abbonamento.',
     oneDetail:
@@ -1200,6 +1201,8 @@ const it: Translations = {
     faqAdsQuestion: 'Si possono pagare pubblicità o più visibilità?',
     faqAdsAnswer:
       'Oxy è senza pubblicità al 100%, anche su Free: non vendiamo pubblicità, posizionamenti sponsorizzati né i tuoi dati. Su Mention chiunque può pagare Boost, che dà più peso a un post nei consigli; puoi nascondere i consigli potenziati in Impostazioni. Gli abbonamenti e Boost non comprano mai verifica, reputazione o moderazione preferenziale. Gli strumenti gratuiti esistenti, la sicurezza e l’esportazione dei dati restano gratuiti.',
+    faqAliaPlansQuestion: 'Dove sono i piani Alia autonomi?',
+    faqAliaPlansAnswer: 'I piani Alia sono inclusi in Oxy One: Go, Pro, Max e Ultra.',
     faqTitle: 'Un po’ più di chiarezza.',
     faqPlanQuestion: 'Serve Oxy One per usare Oxy?',
     faqPlanAnswer:

@@ -1181,6 +1181,7 @@ const ca: Translations = {
       'Una subscripció per a les teves apps de cada dia. Crèdits per a més ús d’IA. Inferència per al que crees. Troba l’opció que encaixa amb tu.',
     oneAudience: 'Per a persones, famílies i equips',
     oneBody: 'Més de les apps que t’agraden, en una sola subscripció.',
+    priceLine: 'Des de $0 · Go $15 · Pro $29,99 · Max $99 · Ultra $400 al mes, IVA inclòs',
     oneDetail:
       'Compara les subscripcions d’apps, l’emmagatzematge i l’ús d’IA inclosos als plans Personal, Creator i Business.',
     oneCta: 'Explora Oxy One',
@@ -1205,6 +1206,8 @@ const ca: Translations = {
     faqAdsQuestion: 'Es poden pagar anuncis o més visibilitat?',
     faqAdsAnswer:
       'Oxy no té anuncis, tampoc a Free: no venem anuncis, posicionament patrocinat ni les teves dades. A Mention, qualsevol pot pagar Boost, que dona més pes a una publicació a les recomanacions; pots amagar les recomanacions impulsades a Configuració. Les subscripcions i Boost mai compren verificació, reputació ni moderació preferent. Les eines gratuïtes existents, la seguretat i l’exportació de dades continuen sent gratuïtes.',
+    faqAliaPlansQuestion: "On són els plans independents d'Alia?",
+    faqAliaPlansAnswer: "Els plans d'Alia van inclosos a Oxy One: Go, Pro, Max i Ultra.",
     faqTitle: 'Tot una mica més clar.',
     faqPlanQuestion: 'Necessito Oxy One per fer servir Oxy?',
     faqPlanAnswer:

@@ -32,6 +32,8 @@ const es: Translations = {
     credits: 'créditos',
     title: 'Oxy One',
     lead: 'Disfruta de más funciones e IA integrada en las apps que te gustan para crear, conectar y destacar, todo con Oxy One.',
+    seoDescription:
+      'Compara los planes de Oxy One desde Free hasta Ultra: suscripciones de apps, almacenamiento compartido y una asignación mensual de créditos. Los precios incluyen IVA. La verificación nunca está a la venta.',
     unavailable:
       'Oxy One aún no está disponible para comprar. Los beneficios y límites aparecerán aquí cuando se configure un plan.',
     error: 'No se pudieron cargar los planes. Inténtalo más tarde.',
@@ -1377,6 +1379,7 @@ const es: Translations = {
     title: 'Haz espacio para más.',
     description:
       'Una suscripción para tus apps de cada día. Créditos para más uso de IA. Inferencia para lo que creas. Encuentra la opción que encaja contigo.',
+    priceLine: 'Desde $0 · Go $15 · Pro $29,99 · Max $99 · Ultra $400 al mes, IVA incluido',
     oneAudience: 'Para personas, familias y equipos',
     oneBody: 'Más de las apps que te gustan, en una sola suscripción.',
     oneDetail:
@@ -1403,6 +1406,8 @@ const es: Translations = {
     faqAdsQuestion: '¿Se pueden pagar anuncios o más visibilidad?',
     faqAdsAnswer:
       'Oxy no tiene anuncios, tampoco en Free: no vendemos anuncios, posicionamiento patrocinado ni tus datos. En Mention, cualquiera puede pagar Boost, que da más peso a una publicación en las recomendaciones; puedes ocultar las recomendaciones impulsadas en Ajustes. Las suscripciones y Boost nunca compran verificación, reputación ni moderación preferente. Las herramientas gratuitas existentes, la seguridad y la exportación de datos siguen siendo gratuitas.',
+    faqAliaPlansQuestion: '¿Dónde están los planes independientes de Alia?',
+    faqAliaPlansAnswer: 'Los planes de Alia van incluidos en Oxy One: Go, Pro, Max y Ultra.',
     faqTitle: 'Todo un poco más claro.',
     faqPlanQuestion: '¿Necesito Oxy One para usar Oxy?',
     faqPlanAnswer:

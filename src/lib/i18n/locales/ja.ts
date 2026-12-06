@@ -1174,6 +1174,7 @@ const ja: Translations = {
     title: 'もっとできる毎日へ。',
     description:
       '日常のアプリにはサブスクリプション。AIの追加利用にはクレジット。開発には推論サービス。自分に合う選択肢を見つけましょう。',
+    priceLine: '$0〜 · Go $15 · Pro $29.99 · Max $99 · Ultra $400/月、消費税込',
     oneAudience: '個人・家族・チーム向け',
     oneBody: 'お気に入りのアプリを、ひとつのサブスクリプションでもっと便利に。',
     oneDetail:
@@ -1200,6 +1201,8 @@ const ja: Translations = {
     faqAdsQuestion: '広告やより高い露出を購入できますか？',
     faqAdsAnswer:
       'Oxyは100%広告なしで、Freeでも同様です。広告、スポンサー枠、お客様のデータは販売しません。Mentionでは、誰でもBoostを購入でき、おすすめの中で投稿の重みが増します。ブーストされたおすすめは設定で非表示にできます。サブスクリプションとBoostで、認証、評判、優先的なモデレーションを購入することはできません。既存の無料ツール、セキュリティ、データエクスポートは引き続き無料です。',
+    faqAliaPlansQuestion: 'スタンドアロンのAliaプランはどこ?',
+    faqAliaPlansAnswer: 'AliaプランはOxy Oneに含まれています: Go、Pro、Max、Ultra。',
     faqTitle: 'もう少し詳しく。',
     faqPlanQuestion: 'Oxyの利用にOxy Oneは必要ですか？',
     faqPlanAnswer:

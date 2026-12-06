@@ -97,8 +97,7 @@ export default function AIPricingPage() {
             title={t('ai.pricing.aliaHandoffTitle')}
             body={t('ai.pricing.aliaHandoffBody')}
             cta={t('ai.pricing.aliaHandoffCta')}
-            href="https://alia.onl/pricing"
-            external
+            href="/one/"
           />
           <Handoff
             title={t('ai.pricing.ecosystemHandoffTitle')}
@@ -230,8 +229,7 @@ export default function AIPricingPage() {
             title={t('ai.pricing.pathAlia')}
             body={t('ai.pricing.pathAliaBody')}
             cta={t('ai.pricing.aliaHandoffCta')}
-            href="https://alia.onl/pricing"
-            external
+            href="/one/"
           />
           <PathCard
             title={t('ai.pricing.pathEcosystem')}

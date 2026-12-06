@@ -32,6 +32,10 @@ const LOCALIZED_FAQ_ITEMS = {
     question: 'pricingHub.faqAdsQuestion',
     answer: 'pricingHub.faqAdsAnswer',
   },
+  [en.pricingHub.faqAliaPlansQuestion]: {
+    question: 'pricingHub.faqAliaPlansQuestion',
+    answer: 'pricingHub.faqAliaPlansAnswer',
+  },
 } as const;
 
 /** Returns the groups with the verification and ads items in the active locale. */
@@ -288,19 +292,7 @@ export const PRICING_FAQ_GROUPS = [
       },
       {
         question: 'Where are standalone Alia plans?',
-        answer: (
-          <>
-            Standalone Alia subscriptions are listed on{' '}
-            <Link
-              className="text-primary-text underline underline-offset-4 hover:text-foreground"
-              to="https://alia.onl/pricing"
-            >
-              Alia’s pricing page
-            </Link>
-            . If you are considering Alia as part of Oxy One, compare the Alia benefits in the One
-            offer before choosing.
-          </>
-        ),
+        answer: 'pricingHub.faqAliaPlansAnswer',
       },
       {
         question: 'What if my organisation needs dedicated inference capacity?',
