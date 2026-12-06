@@ -220,23 +220,26 @@ test('the retired FairCoin today page redirects to the apps directory in the sam
 
 test('unknown app slugs return HTTP 404 with noindex (plain array response)', async () => {
   // The /api/products endpoint returns a plain JSON array, not { products: [...] }.
-  const fetchMock = spyOn(globalThis, 'fetch').mockImplementation(() =>
-    Promise.resolve(
-      new Response(
-        JSON.stringify([
-          { productId: 'known-app', name: 'Known' },
-          { productId: 'another-app', name: 'Another' },
-        ]),
-        { headers: { 'Content-Type': 'application/json' } },
-      ),
-    ),
+  const fetchMock = spyOn(globalThis, 'fetch').mockImplementation(
+    // preconnect is part of the modern fetch type but not needed for tests
+    (() => {
+      return Promise.resolve(
+        new Response(
+          JSON.stringify([
+            { productId: 'known-app', name: 'Known' },
+            { productId: 'another-app', name: 'Another' },
+          ]),
+          { headers: { 'Content-Type': 'application/json' } },
+        ),
+      );
+    }) as unknown as typeof fetch,
   );
   try {
     // Unknown slug without trailing slash
     const result1 = await onRequest({
       request: new Request('https://oxy.so/apps/nonexistent/'),
       env: {},
-      next: async (request?: Request) =>
+      next: async (_request?: Request) =>
         new Response('<html><body>App not found</body></html>', {
           status: 200,
           headers: { 'Content-Type': 'text/html' },
@@ -249,7 +252,7 @@ test('unknown app slugs return HTTP 404 with noindex (plain array response)', as
     const result2 = await onRequest({
       request: new Request('https://oxy.so/apps/unknown-app'),
       env: {},
-      next: async (request?: Request) =>
+      next: async (_request?: Request) =>
         new Response('<html><body>App not found</body></html>', {
           status: 200,
           headers: { 'Content-Type': 'text/html' },
@@ -261,7 +264,7 @@ test('unknown app slugs return HTTP 404 with noindex (plain array response)', as
     const result3 = await onRequest({
       request: new Request('https://oxy.so/apps/known-app/'),
       env: {},
-      next: async (request?: Request) =>
+      next: async (_request?: Request) =>
         new Response('<html><body>Known app</body></html>', {
           status: 200,
           headers: { 'Content-Type': 'text/html' },
@@ -279,7 +282,7 @@ test('unknown app slug returns 200 when the API is unreachable', async () => {
     const result = await onRequest({
       request: new Request('https://oxy.so/apps/nonexistent/'),
       env: {},
-      next: async (request?: Request) =>
+      next: async (_request?: Request) =>
         new Response('<html><body>App not found</body></html>', {
           status: 200,
           headers: { 'Content-Type': 'text/html' },

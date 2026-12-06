@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const zh: Translations = {
+const zh = {
   oxyosDownloads: {
     title: '下载',
     description: '下载最新版本的 OxyOS',
@@ -161,7 +161,6 @@ const zh: Translations = {
       done: '已完成',
     },
     seoTitle: 'Bloom UI，面向所有平台的 React 设计系统',
-    pricingPageSeoTitle: 'Oxy 定价：Oxy One、积分和推理 | Oxy',
     eyebrow: '为所有平台而生',
     title: 'React 设计系统',
     for: '适用于',

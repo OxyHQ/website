@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const ja: Translations = {
+const ja = {
   oxyosDownloads: {
     title: 'ダウンロード',
     description: 'OxyOS の最新バージョンをダウンロード',
@@ -165,7 +165,6 @@ const ja: Translations = {
       done: '完了',
     },
     seoTitle: 'Bloom UI、あらゆるプラットフォーム向けのReactデザインシステム',
-    pricingPageSeoTitle: 'Oxyの料金：Oxy One、クレジット、推論 | Oxy',
     eyebrow: 'あらゆるプラットフォームに',
     title: 'Reactデザインシステム',
     for: '用途：',

@@ -1439,7 +1439,6 @@ const en = {
     title: 'Make room for more.',
     description:
       'A subscription for your everyday apps. Credits for extra AI usage. Inference for what you build. Find the option that fits you.',
-    priceLine: null,
     oneAudience: 'For people, families & teams',
     oneBody: 'More from the apps you love, together in one subscription.',
     oneDetail:

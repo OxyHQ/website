@@ -14,7 +14,6 @@ import {
   OXY_ONE_PERSONAL_PLANS,
   type PersonalPlanMode,
 } from '../data/pricing';
-import { withDocumentTrailingSlash } from '../lib/seoUrl';
 
 export default function OnePage() {
   const { t } = useTranslation();
@@ -126,7 +125,10 @@ export default function OnePage() {
                 ...['Go', 'Pro', 'Max', 'Ultra'].map((plan) => ({
                   '@type': 'Offer',
                   name: `Oxy One ${plan}`,
-                  price: (OXY_ONE_PERSONAL_PLANS[plan as keyof typeof OXY_ONE_PERSONAL_PLANS].monthlyPrice / 100).toString(),
+                  price: (
+                    OXY_ONE_PERSONAL_PLANS[plan as keyof typeof OXY_ONE_PERSONAL_PLANS]
+                      .monthlyPrice / 100
+                  ).toString(),
                   priceCurrency: 'USD',
                   availability: 'https://schema.org/InStock',
                   url: `https://oxy.so/one/#${plan.toLowerCase()}`,

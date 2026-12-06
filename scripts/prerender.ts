@@ -370,7 +370,11 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
       },
     ]),
   ),
-  '/one': { title: en.pricing.oneSeoTitle, description: en.one.seoDescription, canonicalPath: '/one' },
+  '/one': {
+    title: en.pricing.oneSeoTitle,
+    description: en.one.seoDescription,
+    canonicalPath: '/one',
+  },
   '/apps': {
     title: 'Apps',
     description:

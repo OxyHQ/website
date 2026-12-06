@@ -191,7 +191,6 @@ const id: Translations = {
       done: 'Selesai',
     },
     seoTitle: 'Bloom UI, sistem desain React untuk semua platform',
-    pricingPageSeoTitle: 'Harga Oxy: Oxy One, kredit dan inference | Oxy',
     eyebrow: 'Untuk semua platform',
     title: 'Sistem desain React',
     for: 'untuk',
@@ -740,6 +739,7 @@ const id: Translations = {
     seoLessonTitle: '{lesson}, {course}',
   },
   pricingHub: {
+    ...en.pricingHub,
     seoTitle: 'Harga sesuai cara Anda menggunakan Oxy',
     title: 'Ruang untuk lebih banyak.',
     description:

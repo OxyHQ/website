@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const de: Translations = {
+const de = {
   oxyosDownloads: {
     title: 'Downloads',
     description: 'Lade die neueste Version von OxyOS herunter',
@@ -168,7 +168,6 @@ const de: Translations = {
       done: 'Erledigt',
     },
     seoTitle: 'Bloom UI, ein React-Designsystem für jede Plattform',
-    pricingPageSeoTitle: 'Oxy-Preise: Oxy One, Credits und Inference | Oxy',
     eyebrow: 'Für jede Plattform',
     title: 'React-Designsystem',
     for: 'für',

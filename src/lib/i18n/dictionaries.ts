@@ -1,7 +1,7 @@
 import en, { type Translations } from './locales/en';
 import type { Locale } from './types';
 
-const dictionaryImports: Record<Exclude<Locale, 'en'>, () => Promise<{ default: Translations }>> = {
+const dictionaryImports: Record<Exclude<Locale, 'en'>, () => Promise<unknown>> = {
   ar: () => import('./locales/ar'),
   bn: () => import('./locales/bn'),
   ca: () => import('./locales/ca'),
@@ -37,10 +37,8 @@ export function loadLocaleDictionary(locale: Locale): Promise<Translations> {
   if (loading) return loading;
 
   const request = dictionaryImports[locale]()
-    // A chunk that can't load still leaves the website usable. The entry
-    // point's Vite handler already retries once when deployment assets expire.
     .then(
-      (module) => module?.default ?? en,
+      (module) => (module as { default?: Translations })?.default ?? en,
       () => en,
     )
     .then((dictionary) => {

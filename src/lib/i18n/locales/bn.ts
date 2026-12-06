@@ -185,7 +185,6 @@ const bn: Translations = {
       done: 'সম্পন্ন',
     },
     seoTitle: 'Bloom UI, প্রতিটি প্ল্যাটফর্মের জন্য React ডিজাইন সিস্টেম',
-    pricingPageSeoTitle: 'Oxy মূল্য: Oxy One, ক্রেডিট এবং ইনফারেন্স | Oxy',
     eyebrow: 'প্রতিটি প্ল্যাটফর্মের জন্য',
     title: 'React ডিজাইন সিস্টেম',
     for: 'এর জন্য',
@@ -722,6 +721,7 @@ const bn: Translations = {
     seoLessonTitle: '{lesson} — {course}',
   },
   pricingHub: {
+    ...en.pricingHub,
     seoTitle: 'আপনার Oxy ব্যবহারের উপযোগী মূল্য',
     title: 'আরও সম্ভাবনার জন্য জায়গা করুন।',
     description:

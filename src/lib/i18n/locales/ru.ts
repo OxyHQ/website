@@ -194,7 +194,6 @@ const ru: Translations = {
       done: 'Готово',
     },
     seoTitle: 'Bloom UI, дизайн-система React для любой платформы',
-    pricingPageSeoTitle: 'Цены Oxy: Oxy One, кредиты и инференс | Oxy',
     eyebrow: 'Для любой платформы',
     title: 'Дизайн-система React',
     for: 'для',
@@ -740,6 +739,7 @@ const ru: Translations = {
     seoLessonTitle: '{lesson} — {course}',
   },
   pricingHub: {
+    ...en.pricingHub,
     seoTitle: 'Цены с учётом того, как вы используете Oxy',
     title: 'Больше возможностей.',
     description:

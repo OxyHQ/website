@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const ko: Translations = {
+const ko = {
   oxyosDownloads: {
     title: '다운로드',
     description: 'OxyOS 최신 버전을 다운로드하세요',
@@ -163,7 +163,6 @@ const ko: Translations = {
       done: '완료',
     },
     seoTitle: 'Bloom UI, 모든 플랫폼을 위한 React 디자인 시스템',
-    pricingPageSeoTitle: 'Oxy 요금: Oxy One, 크레딧 및 추론 | Oxy',
     eyebrow: '모든 플랫폼을 위해',
     title: 'React 디자인 시스템',
     for: '용도:',

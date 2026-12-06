@@ -92,10 +92,7 @@ async function newsroomPostExists(
  * The /api/products endpoint returns a plain JSON array (optionally keyed by
  * `productId` for a single-product query), so we accept both shapes defensively.
  */
-async function appExists(
-  apiBase: string,
-  slug: string,
-): Promise<boolean | null> {
+async function appExists(apiBase: string, slug: string): Promise<boolean | null> {
   try {
     const url = new URL(`${apiBase}/api/products`);
     url.searchParams.set('id', slug);
@@ -105,8 +102,11 @@ async function appExists(
     if (!res.ok) return null;
     const data = await res.json();
     // The API returns a plain array; some wrappers may expose { products: [...] }.
-    const items: { productId: string }[] =
-      Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
+    const items: { productId: string }[] = Array.isArray(data)
+      ? data
+      : Array.isArray(data.products)
+        ? data.products
+        : [];
     if (items.length === 0) return null;
     return items.some((p) => p.productId === slug);
   } catch (err) {
