@@ -863,7 +863,7 @@ const en = {
       'The principles that guide everything we do — from the features we ship to how we show up every day.',
     openRolesHeading: 'Open roles',
     openRolesSubheading:
-      "We are a global, remote-first team building source-available technology that matters.",
+      'We are a global, remote-first team building source-available technology that matters.',
     openRolesCount: 'We have {count} open positions',
     viewOpenRoles: 'View open roles',
     latestNews: 'Latest news',

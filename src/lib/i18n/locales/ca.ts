@@ -440,7 +440,7 @@ const ca = {
   },
   footer: {
     description:
-      "Un ecosistema de tecnologia ètica. La major part del nostre codi és de codi públic sota la Llicència Breathe 1.0.",
+      'Un ecosistema de tecnologia ètica. La major part del nostre codi és de codi públic sota la Llicència Breathe 1.0.',
     copyright: 'Fet amb 💚 al 🌎 per Oxy.',
     legal: 'Legal',
     privacyPolicy: 'Política de privadesa',

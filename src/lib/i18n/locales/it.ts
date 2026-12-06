@@ -438,7 +438,7 @@ const it = {
   },
   footer: {
     description:
-      "Un ecosistema di tecnologia etica. La maggior parte del nostro codice è accessibile sotto la licenza Breathe 1.0.",
+      'Un ecosistema di tecnologia etica. La maggior parte del nostro codice è accessibile sotto la licenza Breathe 1.0.',
     copyright: 'Fatto con 💚 nel 🌎 da Oxy.',
     legal: 'Legale',
     privacyPolicy: 'Informativa sulla privacy',

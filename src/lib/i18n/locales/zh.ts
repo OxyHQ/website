@@ -422,8 +422,7 @@ const zh = {
     bannerDefault: '认识 Bloom，Oxy 的设计系统。',
   },
   footer: {
-    description:
-      '一个道德技术生态系统。我们的代码大多在 Breathe 许可 1.0 下可获取。',
+    description: '一个道德技术生态系统。我们的代码大多在 Breathe 许可 1.0 下可获取。',
     copyright: '由 Oxy 在 🌎 上用 💚 制作。',
     legal: '法律',
     privacyPolicy: '隐私政策',

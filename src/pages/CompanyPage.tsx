@@ -604,7 +604,10 @@ const MORE_GROUPS = [
     links: MORE_LINKS.filter(({ kind }) => kind === 'Team' || kind === 'Community'),
   },
   { title: 'News & updates', links: MORE_LINKS.filter(({ kind }) => kind === 'Updates') },
-  { title: 'Source available', links: MORE_LINKS.filter(({ kind }) => kind === 'Source available') },
+  {
+    title: 'Source available',
+    links: MORE_LINKS.filter(({ kind }) => kind === 'Source available'),
+  },
 ];
 
 function MoreSection() {

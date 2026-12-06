@@ -442,7 +442,7 @@ const fr = {
   },
   footer: {
     description:
-      "Un écosystème de technologie éthique. La majeure partie de notre code est accessible sous la licence Breathe 1.0.",
+      'Un écosystème de technologie éthique. La majeure partie de notre code est accessible sous la licence Breathe 1.0.',
     copyright: 'Fait avec 💚 sur la 🌎 par Oxy.',
     legal: 'Mentions légales',
     privacyPolicy: 'Politique de confidentialité',

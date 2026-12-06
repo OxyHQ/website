@@ -19,7 +19,7 @@ const MENTION_FAQ_GROUPS = [
       {
         question: 'Is Mention open source?',
         answer:
-          'No. Mention\'s code is public under the Breathe License 1.0, which is source-available, not open source.',
+          "No. Mention's code is public under the Breathe License 1.0, which is source-available, not open source.",
       },
     ],
   },

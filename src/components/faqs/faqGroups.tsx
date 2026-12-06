@@ -26,8 +26,8 @@ export const faqGroups: FaqGroup[] = [
               session, one set of primitives across all of it.
             </FaqParagraph>
             <FaqParagraph>
-              Most of our code is source-available and built to work without us in the middle — you can read
-              the code, run the pieces yourself, or build on them.
+              Most of our code is source-available and built to work without us in the middle — you
+              can read the code, run the pieces yourself, or build on them.
             </FaqParagraph>
           </>
         ),
@@ -99,7 +99,8 @@ export const faqGroups: FaqGroup[] = [
         question: 'Is the code really source-available?',
         answer: (
           <FaqParagraph>
-            Most of our code is public under the Breathe License 1.0, and you can read it, fork it, or run your own instance.
+            Most of our code is public under the Breathe License 1.0, and you can read it, fork it,
+            or run your own instance.
           </FaqParagraph>
         ),
       },
