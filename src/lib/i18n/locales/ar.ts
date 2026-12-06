@@ -161,6 +161,7 @@ const ar: Translations = {
       done: 'مكتمل',
     },
     seoTitle: 'Bloom UI، نظام تصميم React لكل المنصات',
+    pricingPageSeoTitle: 'أسعار Oxy: Oxy One والائتمانات والاستدلال | Oxy',
     eyebrow: 'لكل المنصات',
     title: 'نظام تصميم React',
     for: 'لـ',
@@ -1148,7 +1149,6 @@ const ar: Translations = {
     title: 'مساحة لمزيد من الإمكانات.',
     description:
       'اشتراك لتطبيقاتك اليومية. أرصدة لاستخدام إضافي للذكاء الاصطناعي. واستدلال لما تطوّره. ابحث عن الخيار المناسب لك.',
-    priceLine: 'من $0 · Go $15 · Pro $29.99 · Max $99 · Ultra $400 شهريًا، شامل الضريبة',
     oneAudience: 'للأفراد والعائلات والفرق',
     oneBody: 'مزايا أكثر من تطبيقاتك المفضلة في اشتراك واحد.',
     oneDetail:

@@ -191,6 +191,7 @@ const id: Translations = {
       done: 'Selesai',
     },
     seoTitle: 'Bloom UI, sistem desain React untuk semua platform',
+    pricingPageSeoTitle: 'Harga Oxy: Oxy One, kredit dan inference | Oxy',
     eyebrow: 'Untuk semua platform',
     title: 'Sistem desain React',
     for: 'untuk',
@@ -743,7 +744,6 @@ const id: Translations = {
     title: 'Ruang untuk lebih banyak.',
     description:
       'Langganan untuk aplikasi sehari-hari. Kredit untuk penggunaan AI tambahan. Inferensi untuk proyek Anda. Temukan pilihan yang tepat.',
-    priceLine: 'Mulai $0 · Go $15 · Pro $29,99 · Max $99 · Ultra $400 per bulan, termasuk PPN',
     oneAudience: 'Untuk individu, keluarga, dan tim',
     oneBody: 'Lebih banyak dari aplikasi favorit, dalam satu langganan.',
     oneDetail:

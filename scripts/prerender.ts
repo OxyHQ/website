@@ -354,7 +354,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     noIndex: true,
   },
   '/pricing': {
-    title: en.pricingHub.seoTitle,
+    title: en.pricingHub.pricingPageSeoTitle,
     description: en.pricingHub.description,
     canonicalPath: '/pricing',
   },
@@ -370,7 +370,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
       },
     ]),
   ),
-  '/one': { title: en.pricing.seoTitle, description: en.one.lead, canonicalPath: '/one' },
+  '/one': { title: en.pricing.oneSeoTitle, description: en.one.seoDescription, canonicalPath: '/one' },
   '/apps': {
     title: 'Apps',
     description:

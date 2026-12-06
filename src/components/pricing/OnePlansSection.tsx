@@ -871,7 +871,11 @@ function PlanPrice({
                     }
                   >
                     {'0123456789'.split('').map((digit) => (
-                      <span key={digit} className="h-[1.2em] shrink-0 text-center">
+                      <span
+                        key={digit}
+                        className="h-[1.2em] shrink-0 text-center"
+                        data-nosnippet
+                      >
                         {digit}
                       </span>
                     ))}

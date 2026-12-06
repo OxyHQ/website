@@ -168,6 +168,7 @@ const fr: Translations = {
       done: 'Terminé',
     },
     seoTitle: 'Bloom UI, un système de design React pour toutes les plateformes',
+    pricingPageSeoTitle: 'Tarifs Oxy : Oxy One, crédits et inférence | Oxy',
     eyebrow: 'Pour toutes les plateformes',
     title: 'Système de design React',
     for: 'pour',
@@ -1182,7 +1183,6 @@ const fr: Translations = {
     title: 'Faites place à plus.',
     description:
       'Un abonnement pour vos apps du quotidien. Des crédits pour plus d’IA. De l’inférence pour vos projets. Trouvez l’option qui vous convient.',
-    priceLine: 'À partir de $0 · Go $15 · Pro $29,99 · Max $99 · Ultra $400 par mois, TVA incluse',
     oneAudience: 'Pour les particuliers, familles et équipes',
     oneBody: 'Profitez davantage de vos apps préférées avec un seul abonnement.',
     oneDetail:

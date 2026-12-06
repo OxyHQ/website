@@ -8,6 +8,7 @@ import { AnimatedTitle } from '../components/ui/AnimatedTitle';
 import Button from '../components/ui/Button';
 import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
 import { OXY_INFERENCE_AVAILABILITY, consoleLinks } from '../data/ai/taxonomy';
+import { buildPricingLine } from '../data/pricing';
 import { Link } from '../lib/navigation';
 import { useTranslation } from '../lib/i18n';
 
@@ -15,6 +16,7 @@ import { useTranslation } from '../lib/i18n';
 export default function PricingPage() {
   const { t } = useTranslation();
   const { isDark } = useTheme();
+  const priceLine = buildPricingLine();
   const paths = [
     {
       id: 'one',
@@ -48,7 +50,7 @@ export default function PricingPage() {
   return (
     <PageShell
       seo={{
-        title: t('pricingHub.seoTitle'),
+        title: 'Oxy pricing: Oxy One, credits and inference | Oxy',
         description: t('pricingHub.description'),
         canonicalPath: '/pricing/',
       }}
@@ -63,14 +65,14 @@ export default function PricingPage() {
             as="h1"
             className="max-w-3xl text-[clamp(3.5rem,7vw,7rem)] leading-[1.02] tracking-tight"
           >
-            {t('pricingHub.title')}
+            Oxy pricing
           </AnimatedTitle>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl lg:pb-1">
             {t('pricingHub.description')}
           </p>
         </div>
         <p className="mt-8 text-sm text-muted-foreground">
-          {t('pricingHub.priceLine')}
+          {`${priceLine}, VAT included`}
         </p>
       </section>
 

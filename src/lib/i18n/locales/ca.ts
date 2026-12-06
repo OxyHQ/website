@@ -1176,12 +1176,13 @@ const ca: Translations = {
   },
   pricingHub: {
     seoTitle: 'Preus segons com fas servir Oxy',
+    pricingPageSeoTitle: 'Preus d\'Oxy: Oxy One, crèdits i inferència | Oxy',
     title: 'Fes espai per a més.',
     description:
       'Una subscripció per a les teves apps de cada dia. Crèdits per a més ús d’IA. Inferència per al que crees. Troba l’opció que encaixa amb tu.',
     oneAudience: 'Per a persones, famílies i equips',
     oneBody: 'Més de les apps que t’agraden, en una sola subscripció.',
-    priceLine: 'Des de $0 · Go $15 · Pro $29,99 · Max $99 · Ultra $400 al mes, IVA inclòs',
+    priceLine: null,
     oneDetail:
       'Compara les subscripcions d’apps, l’emmagatzematge i l’ús d’IA inclosos als plans Personal, Creator i Business.',
     oneCta: 'Explora Oxy One',

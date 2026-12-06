@@ -217,3 +217,77 @@ test('the retired FairCoin today page redirects to the apps directory in the sam
     expect(result.headers.get('Location')).toBe(`https://oxy.so${to}`);
   }
 });
+
+test('unknown app slugs return HTTP 404 with noindex (plain array response)', async () => {
+  // The /api/products endpoint returns a plain JSON array, not { products: [...] }.
+  const fetchMock = spyOn(globalThis, 'fetch').mockImplementation(() =>
+    Promise.resolve(
+      new Response(
+        JSON.stringify([
+          { productId: 'known-app', name: 'Known' },
+          { productId: 'another-app', name: 'Another' },
+        ]),
+        { headers: { 'Content-Type': 'application/json' } },
+      ),
+    ),
+  );
+  try {
+    // Unknown slug without trailing slash
+    const result1 = await onRequest({
+      request: new Request('https://oxy.so/apps/nonexistent/'),
+      env: {},
+      next: async (request?: Request) =>
+        new Response('<html><body>App not found</body></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        }),
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result1.status).toBe(404);
+    expect(result1.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+
+    // Unknown slug with trailing slash
+    const result2 = await onRequest({
+      request: new Request('https://oxy.so/apps/unknown-app'),
+      env: {},
+      next: async (request?: Request) =>
+        new Response('<html><body>App not found</body></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        }),
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result2.status).toBe(404);
+
+    // Known slug — stays 200
+    const result3 = await onRequest({
+      request: new Request('https://oxy.so/apps/known-app/'),
+      env: {},
+      next: async (request?: Request) =>
+        new Response('<html><body>Known app</body></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        }),
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result3.status).toBe(200);
+  } finally {
+    fetchMock.mockRestore();
+  }
+});
+
+test('unknown app slug returns 200 when the API is unreachable', async () => {
+  const fetchMock = spyOn(globalThis, 'fetch').mockRejectedValue(new Error('network'));
+  try {
+    const result = await onRequest({
+      request: new Request('https://oxy.so/apps/nonexistent/'),
+      env: {},
+      next: async (request?: Request) =>
+        new Response('<html><body>App not found</body></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        }),
+    } as unknown as Parameters<typeof onRequest>[0]);
+    // API failure must not de-index a real app — keep 200.
+    expect(result.status).toBe(200);
+  } finally {
+    fetchMock.mockRestore();
+  }
+});

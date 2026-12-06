@@ -4,8 +4,8 @@ import type { LocaleDict } from '../src/lib/i18n/types';
  * Keep CMS product data and untranslated editorial pages out of this mapping. */
 const COPY_KEYS: Record<string, readonly [string, string]> = {
   '/': ['home.seoTitle', 'home.seoDescription'],
-  '/pricing': ['pricingHub.seoTitle', 'pricingHub.description'],
-  '/one': ['pricing.seoTitle', 'one.lead'],
+  '/pricing': ['pricingHub.pricingPageSeoTitle', 'pricingHub.description'],
+  '/one': ['pricing.oneSeoTitle', 'one.seoDescription'],
   '/store': ['store.title', 'store.description'],
   '/bloom': ['bloom.seoTitle', 'bloom.description'],
   '/company': ['company.seoTitle', 'company.seoDescription'],

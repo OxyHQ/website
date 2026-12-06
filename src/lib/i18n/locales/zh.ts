@@ -161,6 +161,7 @@ const zh: Translations = {
       done: '已完成',
     },
     seoTitle: 'Bloom UI，面向所有平台的 React 设计系统',
+    pricingPageSeoTitle: 'Oxy 定价：Oxy One、积分和推理 | Oxy',
     eyebrow: '为所有平台而生',
     title: 'React 设计系统',
     for: '适用于',
@@ -1134,7 +1135,6 @@ const zh: Translations = {
     title: '为更多可能留出空间。',
     description:
       '为日常应用选择订阅，为额外 AI 用量购买积分，为开发项目使用推理服务。找到适合你的选项。',
-    priceLine: '从 $0 起 · Go $15 · Pro $29.99 · Max $99 · Ultra $400/月，含增值税',
     oneAudience: '适合个人、家庭和团队',
     oneBody: '一个订阅，尽享常用应用的更多功能。',
     oneDetail: '比较 Personal、Creator 和 Business 套餐包含的应用订阅、存储空间和 AI 用量。',

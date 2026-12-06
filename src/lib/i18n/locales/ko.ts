@@ -163,6 +163,7 @@ const ko: Translations = {
       done: '완료',
     },
     seoTitle: 'Bloom UI, 모든 플랫폼을 위한 React 디자인 시스템',
+    pricingPageSeoTitle: 'Oxy 요금: Oxy One, 크레딧 및 추론 | Oxy',
     eyebrow: '모든 플랫폼을 위해',
     title: 'React 디자인 시스템',
     for: '용도:',
@@ -1158,7 +1159,6 @@ const ko: Translations = {
     title: '더 많은 가능성을 위해.',
     description:
       '일상 앱을 위한 구독. 추가 AI 사용을 위한 크레딧. 개발을 위한 추론. 나에게 맞는 옵션을 찾아보세요.',
-    priceLine: '0 USD부터 · Go 15 USD · Pro 29.99 USD · Max 99 USD · Ultra 400 USD/월, 부가세 포함',
     oneAudience: '개인, 가족 및 팀용',
     oneBody: '즐겨 쓰는 앱의 더 많은 기능을 하나의 구독으로.',
     oneDetail:

@@ -1435,10 +1435,11 @@ const en = {
   },
   pricingHub: {
     seoTitle: 'Pricing for the way you use Oxy',
+    pricingPageSeoTitle: 'Oxy pricing: Oxy One, credits and inference | Oxy',
     title: 'Make room for more.',
     description:
       'A subscription for your everyday apps. Credits for extra AI usage. Inference for what you build. Find the option that fits you.',
-    priceLine: 'From $0 · Go $15 · Pro $29.99 · Max $99 · Ultra $400 per month, VAT included',
+    priceLine: null,
     oneAudience: 'For people, families & teams',
     oneBody: 'More from the apps you love, together in one subscription.',
     oneDetail:

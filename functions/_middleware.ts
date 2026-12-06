@@ -88,6 +88,9 @@ async function newsroomPostExists(
 /**
  * Check whether an app slug resolves to a real product. Returns `true` when
  * the product exists, `false` when it does not, and `null` on backend failure.
+ *
+ * The /api/products endpoint returns a plain JSON array (optionally keyed by
+ * `productId` for a single-product query), so we accept both shapes defensively.
  */
 async function appExists(
   apiBase: string,
@@ -100,9 +103,12 @@ async function appExists(
       cf: { cacheTtl: 60, cacheEverything: true },
     } as RequestInit);
     if (!res.ok) return null;
-    const data = (await res.json()) as { products?: { productId: string }[] };
-    const found = (data.products ?? []).some((p) => p.productId === slug);
-    return found;
+    const data = await res.json();
+    // The API returns a plain array; some wrappers may expose { products: [...] }.
+    const items: { productId: string }[] =
+      Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
+    if (items.length === 0) return null;
+    return items.some((p) => p.productId === slug);
   } catch (err) {
     console.error('[app-status] product probe failed:', err);
     return null;
@@ -212,9 +218,10 @@ const onRequest: PagesFunction = async (context) => {
   // banner under a 200 status, which crawlers treat as a soft 404. Ask the API
   // and upgrade to a real 404 when the product does not exist. A backend outage
   // stays 200 so the cataloged routes keep working.
-  const appMatch = url.pathname.match(/^\/apps\/([^/]+)$/);
+  const appMatch = url.pathname.replace(/\/+$/, '').match(/^\/apps\/(.+)$/);
   if (appMatch && response.status === 200) {
-    const exists = await appExists(API_BASE, appMatch[1]);
+    const slug = decodeURIComponent(appMatch[1]);
+    const exists = await appExists(API_BASE, slug);
     if (exists === false) return asNotFound(response, null);
   }
 

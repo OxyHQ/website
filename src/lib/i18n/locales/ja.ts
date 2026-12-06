@@ -165,6 +165,7 @@ const ja: Translations = {
       done: '完了',
     },
     seoTitle: 'Bloom UI、あらゆるプラットフォーム向けのReactデザインシステム',
+    pricingPageSeoTitle: 'Oxyの料金：Oxy One、クレジット、推論 | Oxy',
     eyebrow: 'あらゆるプラットフォームに',
     title: 'Reactデザインシステム',
     for: '用途：',
@@ -1174,7 +1175,6 @@ const ja: Translations = {
     title: 'もっとできる毎日へ。',
     description:
       '日常のアプリにはサブスクリプション。AIの追加利用にはクレジット。開発には推論サービス。自分に合う選択肢を見つけましょう。',
-    priceLine: '$0〜 · Go $15 · Pro $29.99 · Max $99 · Ultra $400/月、消費税込',
     oneAudience: '個人・家族・チーム向け',
     oneBody: 'お気に入りのアプリを、ひとつのサブスクリプションでもっと便利に。',
     oneDetail:
