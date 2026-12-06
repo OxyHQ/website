@@ -31,6 +31,7 @@ const es = {
       'Composición propuesta del paquete. Algunas suscripciones y ventajas compartidas siguen en desarrollo. Solo se pueden contratar las ofertas disponibles en la facturación de tu cuenta.',
     credits: 'créditos',
     title: 'Oxy One',
+    oneH1: 'Planes y precios de Oxy One',
     lead: 'Disfruta de más funciones e IA integrada en las apps que te gustan para crear, conectar y destacar, todo con Oxy One.',
     seoDescription:
       'Compara los planes de Oxy One desde Free hasta Ultra: suscripciones de apps, almacenamiento compartido y una asignación mensual de créditos. Los precios incluyen IVA. La verificación nunca está a la venta.',
@@ -684,6 +685,7 @@ const es = {
     seoTitle: 'Precios',
     seoDescription:
       'Precios de Oxy. Las apps de Oxy son gratuitas y de código público (source-available). Los planes añaden créditos mensuales para el uso de la API en tu cuenta Oxy: empieza con 1.000 créditos gratis.',
+    oneSeoTitle: 'Precios de Oxy One: planes Go, Pro, Max y Ultra | Oxy',
     heading: 'Precios que crecen contigo.',
     subheading:
       'La mayor parte de Oxy es gratis y de código público (source-available). Los planes de pago añaden alojamiento, soporte y funciones para equipos.',
@@ -1376,6 +1378,9 @@ const es = {
   },
   pricingHub: {
     seoTitle: 'Precios según cómo uses Oxy',
+    pricingPageSeoTitle: 'Precios de Oxy: Oxy One, créditos e inferencia | Oxy',
+    pricingH1: 'Precios de Oxy',
+    vatIncludedLabel: 'IVA incluido',
     title: 'Haz espacio para más.',
     description:
       'Una suscripción para tus apps de cada día. Créditos para más uso de IA. Inferencia para lo que creas. Encuentra la opción que encaja contigo.',

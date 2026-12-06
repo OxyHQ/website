@@ -276,6 +276,28 @@ test('unknown app slugs return HTTP 404 with noindex (plain array response)', as
   }
 });
 
+test('malformed percent-encoding in app slug skips the probe and keeps 200', async () => {
+  // %E0%A4%A is invalid UTF-8 percent-encoding; decodeURIComponent throws URIError.
+  // We must never turn a crawlable URL into a 500 — skip the probe and keep 200.
+  const fetchMock = spyOn(globalThis, 'fetch');
+  try {
+    const result = await onRequest({
+      request: new Request('https://oxy.so/apps/%E0%A4%A'),
+      env: {},
+      next: async (_request?: Request) =>
+        new Response('<html><body>App not found</body></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        }),
+    } as unknown as Parameters<typeof onRequest>[0]);
+    // The fetch probe must NOT be called — the malformed URL short-circuits.
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(result.status).toBe(200);
+  } finally {
+    fetchMock.mockRestore();
+  }
+});
+
 test('unknown app slug returns 200 when the API is unreachable', async () => {
   const fetchMock = spyOn(globalThis, 'fetch').mockRejectedValue(new Error('network'));
   try {

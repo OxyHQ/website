@@ -220,7 +220,15 @@ const onRequest: PagesFunction = async (context) => {
   // stays 200 so the cataloged routes keep working.
   const appMatch = url.pathname.replace(/\/+$/, '').match(/^\/apps\/(.+)$/);
   if (appMatch && response.status === 200) {
-    const slug = decodeURIComponent(appMatch[1]);
+    let slug: string;
+    try {
+      slug = decodeURIComponent(appMatch[1]);
+    } catch {
+      // Malformed percent-encoding (e.g. /apps/%E0%A4%A) would throw;
+      // treat as unknown slug so the SPA can show "app not found" (200)
+      // rather than turning the request into a 500.
+      return response;
+    }
     const exists = await appExists(API_BASE, slug);
     if (exists === false) return asNotFound(response, null);
   }

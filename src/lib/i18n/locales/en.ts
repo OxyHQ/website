@@ -47,6 +47,7 @@ const en = {
       'Proposed bundle composition. Some app subscriptions and shared benefits are still in development. Only offers available in account billing can be purchased.',
     credits: 'credits',
     title: 'Oxy One',
+    oneH1: 'Oxy One plans and pricing',
     lead: 'Get more features and AI built into the apps you love, so you can create, connect and stand out, all with Oxy One.',
     seoDescription:
       'Compare Oxy One plans from Free to Ultra: app subscriptions, shared storage and a monthly credit allowance. Prices include VAT. Verification is never for sale.',
@@ -1436,6 +1437,8 @@ const en = {
   pricingHub: {
     seoTitle: 'Pricing for the way you use Oxy',
     pricingPageSeoTitle: 'Oxy pricing: Oxy One, credits and inference | Oxy',
+    pricingH1: 'Oxy pricing',
+    vatIncludedLabel: 'VAT included',
     title: 'Make room for more.',
     description:
       'A subscription for your everyday apps. Credits for extra AI usage. Inference for what you build. Find the option that fits you.',

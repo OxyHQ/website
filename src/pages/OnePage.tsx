@@ -67,11 +67,12 @@ export default function OnePage() {
               as="h1"
               className="text-[clamp(3rem,6vw,6rem)] leading-[1.04] tracking-tight"
             >
-              {t('one.heroTitle')}
+              {t('one.oneH1')}
             </AnimatedTitle>
             <p className="mt-6 max-w-xl text-pretty text-xl leading-relaxed sm:text-2xl">
-              {t('one.lead')}
+              {t('one.heroTitle')}
             </p>
+            <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t('one.lead')}</p>
           </div>
         </div>
       </section>
