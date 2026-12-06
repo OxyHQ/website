@@ -36,7 +36,7 @@ describe('shared SEO output', () => {
       }
     }
     expect(localizedSeoCopy('/pricing/', es)).toEqual({
-      title: es.pricingHub.seoTitle,
+      title: es.pricingHub.pricingPageSeoTitle,
       description: es.pricingHub.description,
     });
     expect(localizedSeoCopy('/apps/mention', es)).toBeNull();
