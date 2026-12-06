@@ -445,7 +445,7 @@ const es = {
   },
   footer: {
     description:
-      'Un ecosistema de tecnología ética. La mayor parte de nuestro código es de acceso libre bajo la Licencia Breathe 1.0.',
+      'Un ecosistema de tecnología ética. La mayor parte de nuestro código está disponible bajo la Licencia Breathe 1.0.',
     copyright: 'Hecho con 💚 en el 🌎 por Oxy.',
     legal: 'Legal',
     privacyPolicy: 'Política de privacidad',
@@ -469,7 +469,7 @@ const es = {
     allInOneHeadingLine1: 'Construido para todos,',
     allInOneHeadingLine2: 'no solo para ti.',
     allInOneBody:
-      'Oxy existe porque creemos que la tecnología debe servir a la humanidad, no explotarla. A través de proyectos comunitarios y herramientas de acceso libre, demostramos que ayudar a las personas y construir sistemas sostenibles no son objetivos opuestos.',
+      'Oxy existe porque creemos que la tecnología debe servir a la humanidad, no explotarla. A través de proyectos comunitarios y herramientas de código disponible, demostramos que ayudar a las personas y construir sistemas sostenibles no son objetivos opuestos.',
     heroPanelSentence1: 'Alternativas prácticas a',
     heroPanelSentence2: 'sistemas basados en la extracción.',
     heroPanelSentence3: 'La tecnología es nuestro punto de partida.',
@@ -494,14 +494,14 @@ const es = {
       'Cada producto que lanzamos busca impulsar la justicia, la inclusión o la sostenibilidad. Si no mejora lo que importa, no lo construimos.',
     valueOpenTitle: 'Abierto por defecto.',
     valueOpenDescription:
-      'La mayor parte del código de Oxy es de acceso libre. La transparencia no es opcional: es la forma de ganarse la confianza. Inspecciona el código, haz un fork y mejóralo.',
+      'La mayor parte del código de Oxy está disponible bajo la Licencia Breathe 1.0. La transparencia no es opcional: es la forma de ganarse la confianza. Inspecciona el código, haz un fork y mejóralo.',
     valuePeopleTitle: 'Las personas marcan la diferencia.',
     valuePeopleDescription:
       'La tecnología importa cuando da a las personas más autonomía, conexión y espacio para crecer juntas.',
     useCasesHeading: 'La gente usa Oxy para',
     useCase1: 'Investigar y descubrir',
     useCase2: 'Conversaciones privadas',
-    useCase3: 'Colaboración de acceso libre',
+    useCase3: 'Colaboración de código disponible',
     useCase4: 'Flujos de trabajo con IA',
     useCase5: 'Identidad compartida',
     useCase6: 'Pagos cotidianos',
@@ -553,7 +553,7 @@ const es = {
     tickerImage1: 'Construir tecnología con las personas, no alrededor de ellas.',
     tickerRoleMention: 'Una red social abierta para conexiones reales',
     tickerQuote1:
-      'El código de acceso libre da a las personas el derecho a entender, mejorar y abandonar la tecnología que usan.',
+      'El código disponible da a las personas el derecho a entender, mejorar y abandonar la tecnología que usan.',
     tickerCommunity: 'La comunidad de Oxy',
     tickerBuilders: 'Creadores, colaboradores y soñadores',
     tickerRoleAllo: 'Conversaciones privadas, construidas juntas',
@@ -580,7 +580,7 @@ const es = {
     partnershipTitle: 'Ayuda a dar forma a lo que viene',
     partnershipDescription:
       'Si programas, diseñas, organizas o simplemente te importa una tecnología mejor, hay un lugar para ti en Oxy.',
-    partnershipContribute: 'Contribuir a proyectos de acceso libre',
+    partnershipContribute: 'Contribuir a proyectos de código disponible',
     partnershipCommunity: 'Unirte a nuestra comunidad de desarrolladores',
     partnershipBugs: 'Informar de errores y proponer funciones',
     partnershipTranslate: 'Traducir Oxy a tu idioma',
@@ -592,8 +592,8 @@ const es = {
     commonsDescription:
       'Una identidad bajo tu control para todo Oxy. Tus claves nunca salen de tu teléfono, así que ninguna empresa puede bloquearte, rastrearte ni vender tus datos.',
     commonsDetails:
-      'Conecta todas tus herramientas, accede a IA de acceso libre y únete a una comunidad global que construye tecnología para el bien. Cada producto que creamos está pensado para servir a las personas, no para explotarlas.',
-    commonsFree: 'Gratis y de acceso libre.',
+      'Conecta todas tus herramientas, accede a IA de código disponible y únete a una comunidad global que construye tecnología para el bien. Cada producto que creamos está pensado para servir a las personas, no para explotarlas.',
+    commonsFree: 'Gratis y con código disponible.',
     appStore: 'Descargar en App Store',
     googlePlay: 'Disponible en Google Play',
     commonsIosSoonTitle: 'Muy pronto en iOS',
@@ -603,7 +603,7 @@ const es = {
     faqHeading: 'Preguntas frecuentes.',
     faq1Question: '¿Qué es Oxy?',
     faq1Answer:
-      'Un ecosistema de tecnología ética: una identidad que conservas en tu propio dispositivo y una familia de apps construidas sobre ella. La mayor parte de nuestro código es de acceso libre bajo la Licencia Breathe 1.0.',
+      'Un ecosistema de tecnología ética: una identidad que conservas en tu propio dispositivo y una familia de apps construidas sobre ella. La mayor parte de nuestro código está disponible bajo la Licencia Breathe 1.0.',
     faq2Question: '¿Cómo gana dinero Oxy si no hay anuncios?',
     faq2Answer:
       'Planes de pago opcionales, alojamiento gestionado, soporte, planes institucionales y comisiones de transacción comunicadas con claridad. Nunca vendiendo tu atención ni tus datos personales.',
@@ -612,7 +612,7 @@ const es = {
       'No. Un servicio gratuito debe ser realmente útil, no una vista previa que retire funciones esenciales cuando ya dependes de él. Los planes de pago añaden capacidad y herramientas con costes operativos reales.',
     faq4Question: '¿Es el código realmente de acceso libre?',
     faq4Answer:
-      'La mayor parte de nuestro código es de acceso libre bajo la Licencia Breathe 1.0. Está en GitHub para que lo leas, inspecciones y construyas sobre él, según los términos de la licencia.',
+      'La mayor parte de nuestro código está disponible bajo la Licencia Breathe 1.0. Está en GitHub para que lo leas, inspecciones y construyas sobre él, según los términos de la licencia.',
     faq5Question: '¿Qué pasa con mis datos si me voy?',
     faq5Answer:
       'Se van contigo. Oxy apuesta por protocolos abiertos, interoperabilidad y portabilidad, porque el derecho a marcharse es lo que convierte quedarse en una elección.',
@@ -645,10 +645,10 @@ const es = {
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Todo esto está a tu alcance.',
     tagsBody:
-      'Identidad, privacidad, pagos, redes sociales, IA, investigación: la mayor parte de nuestro código es de acceso libre bajo la Licencia Breathe 1.0, y está hecha para funcionar con las demás. Dale un empujón a alguna.',
+      'Identidad, privacidad, pagos, redes sociales, IA, investigación: la mayor parte de nuestro código está disponible bajo la Licencia Breathe 1.0, y está hecha para funcionar con las demás. Dale un empujón a alguna.',
     tagsRegionLabel: 'Las piezas del ecosistema Oxy',
     tagPrivacy: 'Privacidad',
-    tagOpenSource: 'Acceso libre',
+    tagOpenSource: 'Código disponible',
     tagIdentity: 'Identidad',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -1273,7 +1273,7 @@ const es = {
     errorSummaryTitle: 'Hay un problema con este formulario',
   },
   products: {
-    mentionDescription: 'Red social de acceso libre. Federada, sin anuncios y tuya.',
+    mentionDescription: 'Red social de código disponible. Federada, sin anuncios y tuya.',
     alloDescription:
       'Mensajería cifrada de extremo a extremo con chats grupales, voz y multimedia.',
     inboxDescription: 'Todas tus conversaciones en un solo lugar, en todos los productos Oxy.',

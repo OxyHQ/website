@@ -436,7 +436,7 @@ const pt = {
   },
   footer: {
     description:
-      'Um ecossistema de tecnologia ética. A maior parte do nosso código é de acesso livre sob a Licença Breathe 1.0.',
+      'Um ecossistema de tecnologia ética. A maior parte do nosso código está disponível sob a Licença Breathe 1.0.',
     copyright: 'Feito com 💚 no 🌎 pela Oxy.',
     legal: 'Legal',
     privacyPolicy: 'Política de privacidade',
@@ -471,10 +471,10 @@ const pt = {
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Está tudo aqui, ao seu alcance.',
     tagsBody:
-      'Identidade, privacidade, pagamentos, redes sociais, IA, investigação: a maior parte do nosso código é de acesso livre sob a Licença Breathe 1.0, e foi feita para funcionar com as restantes. Dê um empurrão a uma delas.',
+      'Identidade, privacidade, pagamentos, redes sociais, IA, investigação: a maior parte do nosso código está disponível sob a Licença Breathe 1.0, e foi feita para funcionar com as restantes. Dê um empurrão a uma delas.',
     tagsRegionLabel: 'As peças do ecossistema Oxy',
     tagPrivacy: 'Privacidade',
-    tagOpenSource: 'Acesso livre',
+    tagOpenSource: 'Código disponível',
     tagIdentity: 'Identidade',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',

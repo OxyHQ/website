@@ -309,7 +309,7 @@ try {
     'Account access is not a paid differentiator',
   );
   assert(
-    (await pricingOne.getByText('Free and source-available apps', { exact: true }).count()) === 0,
+    (await pricingOne.getByText('Free and open-source apps', { exact: true }).count()) === 0,
     'Free apps must not be listed as a paid benefit',
   );
   assert(

@@ -438,7 +438,7 @@ const it = {
   },
   footer: {
     description:
-      'Un ecosistema di tecnologia etica. La maggior parte del nostro codice è accessibile sotto la licenza Breathe 1.0.',
+      'Un ecosistema di tecnologia etica. La maggior parte del nostro codice è disponibile sotto la licenza Breathe 1.0.',
     copyright: 'Fatto con 💚 nel 🌎 da Oxy.',
     legal: 'Legale',
     privacyPolicy: 'Informativa sulla privacy',
@@ -473,10 +473,10 @@ const it = {
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Qui c’è tutto, a portata di mano.',
     tagsBody:
-      'Identità, privacy, pagamenti, social, IA, ricerca: la maggior parte del nostro codice è accessibile sotto la licenza Breathe 1.0, ed è fatta per funzionare con gli altri. Dai una spinta a uno di loro.',
+      'Identità, privacy, pagamenti, social, IA, ricerca: la maggior parte del nostro codice è disponibile sotto la licenza Breathe 1.0, ed è fatta per funzionare con gli altri. Dai una spinta a uno di loro.',
     tagsRegionLabel: 'I pezzi dell’ecosistema Oxy',
     tagPrivacy: 'Privacy',
-    tagOpenSource: 'Accessibile',
+    tagOpenSource: 'Codice disponibile',
     tagIdentity: 'Identità',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -665,7 +665,7 @@ const it = {
       'I principi che guidano tutto ciò che facciamo — dalle funzionalità che rilasciamo a come ci presentiamo ogni giorno.',
     openRolesHeading: 'Posizioni aperte',
     openRolesSubheading:
-      'Siamo un team globale, remote-first, che costruisce tecnologia accessibile che conta.',
+      'Siamo un team globale, remote-first, che costruisce tecnologia con codice disponibile che conta.',
     openRolesCount: 'Abbiamo {count} posizioni aperte',
     viewOpenRoles: 'Vedi le posizioni aperte',
     latestNews: 'Ultime notizie',
@@ -1095,7 +1095,7 @@ const it = {
     errorSummaryTitle: "C'è un problema con questo modulo",
   },
   products: {
-    mentionDescription: 'Rete sociale accessibile. Federata, senza pubblicità e tua.',
+    mentionDescription: 'Rete sociale con codice disponibile. Federata, senza pubblicità e tua.',
     alloDescription: 'Messaggistica end-to-end crittografata con chat di gruppo, voce e media.',
     inboxDescription: 'Tutte le tue conversazioni in un solo posto, in ogni prodotto Oxy.',
     aliaDescription: 'Il tuo assistente IA privato, intelligente, utile e attento alla privacy.',
