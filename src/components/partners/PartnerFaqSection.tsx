@@ -7,7 +7,7 @@ const PARTNER_FAQ_GROUPS: readonly FaqGroup[] = [
       {
         question: 'Which partner program is right for my team?',
         answer:
-          'Open source is for maintainers and builders extending Oxy. Community is for people growing spaces around open technology. Education is for classrooms and learning programs. Early product teams can apply to the Startup Program.',
+          'Source availability is for maintainers and builders extending Oxy. Community is for people growing spaces around source-available technology. Education is for classrooms and learning programs. Early product teams can apply to the Startup Program.',
       },
       {
         question: 'Can a project apply to more than one program?',

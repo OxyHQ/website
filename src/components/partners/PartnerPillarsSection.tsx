@@ -13,7 +13,7 @@ const PILLARS: readonly PhotoCard[] = [
     ),
     title: 'Open by default',
     description:
-      'Every Oxy product ships with open-source code, public APIs, and self-host instructions. Build on top without lock-in.',
+      'Every Oxy product ships with source-available code, public APIs, and self-host instructions. Build on top without lock-in.',
   },
   {
     visual: (

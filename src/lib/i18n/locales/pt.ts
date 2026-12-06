@@ -436,7 +436,7 @@ const pt = {
   },
   footer: {
     description:
-      'A Oxy é um ecossistema tecnológico de código aberto que constrói ferramentas éticas e centradas na privacidade ao serviço da humanidade. Das redes sociais à IA, das mensagens à habitação — tecnologia com propósito.',
+      'Um ecossistema de tecnologia ética. A maior parte do nosso código é de acesso livre sob a Licença Breathe 1.0.',
     copyright: 'Feito com 💚 no 🌎 pela Oxy.',
     legal: 'Legal',
     privacyPolicy: 'Política de privacidade',
@@ -466,15 +466,15 @@ const pt = {
     allInOneHeadingLine1: 'Construído para todos,',
     allInOneHeadingLine2: 'não apenas para si.',
     allInOneBody:
-      'A Oxy existe porque acreditamos que a tecnologia deve servir a humanidade, não explorá-la. Através de projetos comunitários e ferramentas de código aberto, provamos que ajudar pessoas e construir sistemas sustentáveis não são objetivos concorrentes.',
+      'A Oxy existe porque acreditamos que a tecnologia deve servir a humanidade, não explorá-la. Através de projetos comunitários e ferramentas de acesso livre, provamos que ajudar pessoas e construir sistemas sustentáveis não são objetivos concorrentes.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Está tudo aqui, ao seu alcance.',
     tagsBody:
-      'Identidade, privacidade, pagamentos, redes sociais, IA, investigação: cada peça do Oxy é open source e foi feita para funcionar com as restantes. Dê um empurrão a uma delas.',
+      'Identidade, privacidade, pagamentos, redes sociais, IA, investigação: a maior parte do nosso código é de acesso livre sob a Licença Breathe 1.0, e foi feita para funcionar com as restantes. Dê um empurrão a uma delas.',
     tagsRegionLabel: 'As peças do ecossistema Oxy',
     tagPrivacy: 'Privacidade',
-    tagOpenSource: 'Open source',
+    tagOpenSource: 'Acesso livre',
     tagIdentity: 'Identidade',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -665,7 +665,7 @@ const pt = {
       'Os princípios que orientam tudo o que fazemos — das funcionalidades que enviamos à forma como nos apresentamos todos os dias.',
     openRolesHeading: 'Vagas abertas',
     openRolesSubheading:
-      'Somos uma equipa global, remote-first, que constrói tecnologia de código aberto que importa.',
+      'Somos uma equipa global, remote-first, que constrói tecnologia de acesso livre que importa.',
     openRolesCount: 'Temos {count} vagas abertas',
     viewOpenRoles: 'Ver vagas abertas',
     latestNews: 'Últimas notícias',
@@ -1095,7 +1095,7 @@ const pt = {
     errorSummaryTitle: 'Há um problema com este formulário',
   },
   products: {
-    mentionDescription: 'Rede social de código aberto. Federada, sem anúncios e sua.',
+    mentionDescription: 'Rede social de acesso livre. Federada, sem anúncios e sua.',
     alloDescription:
       'Mensagens com encriptação ponto a ponto, conversas de grupo, voz e multimédia.',
     inboxDescription: 'Todas as suas conversas num só lugar, em todos os produtos Oxy.',

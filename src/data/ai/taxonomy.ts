@@ -136,7 +136,7 @@ export const aiServices: AiService[] = [
     key: 'codea',
     name: 'Codea',
     summary:
-      'The coding and agent product: an open-source editor and a VS Code extension that read and write real repositories.',
+      'The coding and agent product: a source-available editor and a VS Code extension that read and write real repositories.',
     audience: 'people',
     audienceLabel: 'For developers writing code',
     availability: 'available',

@@ -9,7 +9,7 @@ export default function CodexExtensionPage() {
       seo={{
         title: 'Codea for VS Code',
         description:
-          "Bring Codea's open-source assistant into the editor you already use: reviews, refactors and completions, free to inspect and extend.",
+          "Bring Codea's source-available assistant into the editor you already use: reviews, refactors and completions, free to inspect and extend.",
         canonicalPath: '/codea/extension',
       }}
       className="bg-background"

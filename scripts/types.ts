@@ -1,5 +1,5 @@
 /**
- * Schema for a repo-level `docs.config.json`. Each open-source Oxy repo
+ * Schema for a repo-level `docs.config.json`. Each source-available Oxy repo
  * carries one of these at its root. The website's sync-docs script reads
  * the global registry, pulls each config, and assembles the docs site.
  */

@@ -461,7 +461,7 @@ const en = {
   // ── Footer ────────────────────────────────────────────────
   footer: {
     description:
-      'Oxy is an open-source technology ecosystem building ethical, privacy-first tools that serve humanity. From social networking to AI, messaging to housing — technology with purpose.',
+      'An ecosystem of ethical technology. Most of our code is source-available under the Breathe License 1.0.',
     copyright: 'Made with 💚 in the 🌎 by Oxy.',
     legal: 'Legal',
     privacyPolicy: 'Privacy Policy',
@@ -486,7 +486,7 @@ const en = {
     allInOneHeadingLine1: 'Build for everyone,',
     allInOneHeadingLine2: 'not just yourself.',
     allInOneBody:
-      'Oxy exists because we believe technology should serve humanity, not exploit it. Through community-driven projects and open-source tools, we prove that helping people and building sustainable systems aren’t competing goals.',
+      'Oxy exists because we believe technology should serve humanity, not exploit it. Through community-driven projects and source-available tools, we prove that helping people and building sustainable systems are not competing goals.',
 
     // ── Current homepage sections ──────────────────────────
     heroPanelSentence1: 'Practical alternatives to',
@@ -513,14 +513,14 @@ const en = {
       'Every product we ship is built to advance justice, inclusion, or sustainability. If it doesn’t move the needle on what matters, we don’t build it.',
     valueOpenTitle: 'Open by default.',
     valueOpenDescription:
-      'Every Oxy tool is open source. We believe transparency isn’t optional, it’s how you earn trust. Inspect the code, fork it, improve it.',
+      'Most of our code is source-available under the Breathe License 1.0. We believe transparency is not optional, it is how you earn trust. Inspect the code, fork it, improve it.',
     valuePeopleTitle: 'People make the difference.',
     valuePeopleDescription:
       'Technology matters most when it gives people more agency, connection, and room to grow together.',
     useCasesHeading: 'People use Oxy for',
     useCase1: 'Research and discovery',
     useCase2: 'Private conversations',
-    useCase3: 'Open-source collaboration',
+    useCase3: 'Source-available collaboration',
     useCase4: 'AI-powered workflows',
     useCase5: 'Shared identity',
     useCase6: 'Everyday payments',
@@ -572,7 +572,7 @@ const en = {
     tickerImage1: 'Build technology with people, not around them.',
     tickerRoleMention: 'An open social network for genuine connection',
     tickerQuote1:
-      'Open source gives people the right to understand, improve, and leave the technology they use.',
+      'Source-available code gives people the right to understand, improve, and leave the technology they use.',
     tickerCommunity: 'The Oxy community',
     tickerBuilders: 'Builders, contributors, and dreamers',
     tickerRoleAllo: 'Private conversations, built together',
@@ -598,7 +598,7 @@ const en = {
     partnershipTitle: 'Help shape what comes next',
     partnershipDescription:
       'Whether you code, design, organize, or simply care about better technology, there is a place for you in Oxy.',
-    partnershipContribute: 'Contribute to open-source projects',
+    partnershipContribute: 'Contribute to source-available projects',
     partnershipCommunity: 'Join our developer community',
     partnershipBugs: 'Report bugs and suggest features',
     partnershipTranslate: 'Translate Oxy for your language',
@@ -610,8 +610,8 @@ const en = {
     commonsDescription:
       'Self-custody identity for everything Oxy. Your keys never leave your phone, so no company can lock you out, track you, or sell your data.',
     commonsDetails:
-      'Connect all your tools, access open-source AI, and join a global community building technology for good. Every product we create is designed to serve people, not exploit them.',
-    commonsFree: 'Free and open source.',
+      'Connect all your tools, access source-available AI, and join a global community building technology for good. Every product we create is designed to serve people, not exploit them.',
+    commonsFree: 'Free and source-available.',
     appStore: 'Download on the App Store',
     googlePlay: 'Get it on Google Play',
     commonsIosSoonTitle: 'Coming soon on iOS',
@@ -621,16 +621,16 @@ const en = {
     faqHeading: 'Frequently asked questions.',
     faq1Question: 'What is Oxy?',
     faq1Answer:
-      'An open-source ecosystem: one identity you hold on your own device, and a family of apps built on it. Social, messaging, housing, payments, AI and an operating system, run by one independent company rather than assembled from other people’s platforms.',
+      'An ecosystem of ethical technology: one identity you hold on your own device, and a family of apps built on it. Most of our code is source-available under the Breathe License 1.0.',
     faq2Question: 'How does Oxy make money if there are no ads?',
     faq2Answer:
       'Optional paid plans, managed hosting, support, institutional plans and clearly disclosed transaction fees. Never by selling access to your attention, and never by selling personal data.',
     faq3Question: 'Is the free tier a trial?',
     faq3Answer:
       'No. A free service should be genuinely useful rather than a preview that removes essential functions once you depend on it. Paid plans add capacity and tools that carry real operating costs.',
-    faq4Question: 'Is it really open source?',
+    faq4Question: 'Is the code really open?',
     faq4Answer:
-      'Core code that affects the public interest is open by default, as far as privacy, security and law allow. Reading it is how you check that Oxy does what it says, rather than taking our word for it.',
+      'Most of our code is source-available under the Breathe License 1.0. It is public on GitHub so you can read it, inspect it, and build on it under the terms of the license.',
     faq5Question: 'What happens to my data if I leave?',
     faq5Answer:
       'It comes with you. Oxy favours open protocols, interoperability and portability, because the right to leave is what makes staying a choice.',
@@ -662,10 +662,10 @@ const en = {
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Everything here is yours to pick up.',
     tagsBody:
-      'Identity, privacy, payments, social, AI, research — every piece of Oxy is open source and built to work with the rest. Give one a nudge.',
+      'Identity, privacy, payments, social, AI, research — most of our code is source-available under the Breathe License 1.0, and built to work with the rest. Give one a nudge.',
     tagsRegionLabel: 'The pieces of the Oxy ecosystem',
     tagPrivacy: 'Privacy',
-    tagOpenSource: 'Open source',
+    tagOpenSource: 'Source available',
     tagIdentity: 'Identity',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -863,7 +863,7 @@ const en = {
       'The principles that guide everything we do — from the features we ship to how we show up every day.',
     openRolesHeading: 'Open roles',
     openRolesSubheading:
-      "We're a global, remote-first team building open-source technology that matters.",
+      "We are a global, remote-first team building source-available technology that matters.",
     openRolesCount: 'We have {count} open positions',
     viewOpenRoles: 'View open roles',
     latestNews: 'Latest news',
@@ -1331,7 +1331,7 @@ const en = {
 
   // ── Common product card / link surfaces ───────────────────
   products: {
-    mentionDescription: 'Open-source social network. Federated, ad-free, and yours to own.',
+    mentionDescription: 'A source-available social network. Federated, ad-free, and yours to own.',
     alloDescription: 'End-to-end encrypted messaging with group chats, voice, and media.',
     inboxDescription: 'All your conversations in one place, across every Oxy product.',
     aliaDescription: 'Your private AI assistant, intelligent, helpful, and privacy first.',

@@ -279,7 +279,7 @@ export default function InboxPageContent() {
               '/developers/docs/bloom/components',
             ],
             [
-              'Open source',
+              'Source-available',
               'Explore the client, follow development and contribute.',
               'https://github.com/OxyHQ/inbox',
             ],
@@ -319,7 +319,7 @@ export default function InboxPageContent() {
               {
                 question: 'Where can I follow development?',
                 answer:
-                  'The Inbox client is open source at github.com/OxyHQ/inbox. You can explore the code and follow changes there.',
+                  'The Inbox client is source-available at github.com/OxyHQ/inbox. You can explore the code and follow changes there.',
               },
             ],
           },

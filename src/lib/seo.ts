@@ -48,9 +48,9 @@ const BRANDS: Record<SeoBrand, BrandIdentity> = {
     origin: 'https://oxy.so',
     siteName: 'Oxy',
     fallbackOgImage: socialCoverPath('oxy'),
-    fallbackTitle: 'Oxy, an open-source ecosystem of ethical technology',
+    fallbackTitle: 'Oxy, an ecosystem of ethical technology',
     fallbackDescription:
-      'Oxy is an independent, open-source ecosystem of ethical technology built to empower people, not exploit them. Apps, AI, an operating system, a browser, identity and more. Mention, Allo, Inbox, Codea, Oxy AI, OxyOS, Astro, TNP, FairCoin and Homiio.',
+      'Oxy, an ecosystem of ethical technology. Most of our code is source-available under the Breathe License 1.0. Mention, Allo, Inbox, Codea, Oxy AI, OxyOS, Astro, TNP, FairCoin and Homiio.',
   },
   faircoin: {
     origin: 'https://fairco.in',

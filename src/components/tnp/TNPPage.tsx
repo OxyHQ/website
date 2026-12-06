@@ -64,7 +64,7 @@ const features = [
   {
     title: 'Open by design',
     description:
-      'The TNP client is open source. The infrastructure is transparent. You can see exactly what it does.',
+      'The TNP client is source-available. The infrastructure is transparent. You can see exactly what it does.',
   },
   {
     title: 'DNS only, nothing else',

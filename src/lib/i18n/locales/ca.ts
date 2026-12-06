@@ -440,7 +440,7 @@ const ca = {
   },
   footer: {
     description:
-      "Oxy és un ecosistema tecnològic de codi obert que construeix eines ètiques i centrades en la privadesa al servei de la humanitat. De les xarxes socials a la IA, de la missatgeria a l'habitatge — tecnologia amb propòsit.",
+      "Un ecosistema de tecnologia ètica. La major part del nostre codi és de codi públic sota la Llicència Breathe 1.0.",
     copyright: 'Fet amb 💚 al 🌎 per Oxy.',
     legal: 'Legal',
     privacyPolicy: 'Política de privadesa',
@@ -470,15 +470,15 @@ const ca = {
     allInOneHeadingLine1: 'Construït per a tothom,',
     allInOneHeadingLine2: 'no només per a tu.',
     allInOneBody:
-      'Oxy existeix perquè creiem que la tecnologia ha de servir la humanitat, no explotar-la. A través de projectes comunitaris i eines de codi obert, demostrem que ajudar les persones i construir sistemes sostenibles no són objectius oposats.',
+      'Oxy existeix perquè creiem que la tecnologia ha de servir la humanitat, no explotar-la. A través de projectes comunitaris i eines de codi públic, demostrem que ajudar les persones i construir sistemes sostenibles no són objectius oposats.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Tot això és al teu abast.',
     tagsBody:
-      'Identitat, privadesa, pagaments, xarxes socials, IA, recerca: cada peça d’Oxy és de codi obert i està feta per funcionar amb la resta. Fes-ne moure alguna.',
+      'Identitat, privadesa, pagaments, xarxes socials, IA, recerca: la major part del nostre codi és de codi públic sota la Llicència Breathe 1.0, i està feta per funcionar amb la resta. Fes-ne moure alguna.',
     tagsRegionLabel: 'Les peces de l’ecosistema Oxy',
     tagPrivacy: 'Privadesa',
-    tagOpenSource: 'Codi obert',
+    tagOpenSource: 'Codi públic',
     tagIdentity: 'Identitat',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -670,7 +670,7 @@ const ca = {
       'Els principis que guien tot el que fem — des de les funcions que llancem fins a com ens presentem cada dia.',
     openRolesHeading: 'Posicions obertes',
     openRolesSubheading:
-      'Som un equip global, remote-first, que construeix tecnologia de codi obert que importa.',
+      'Som un equip global, remote-first, que construeix tecnologia de codi públic que importa.',
     openRolesCount: 'Tenim {count} posicions obertes',
     viewOpenRoles: 'Veure posicions obertes',
     latestNews: 'Últimes notícies',
@@ -1099,7 +1099,7 @@ const ca = {
     errorSummaryTitle: 'Hi ha un problema amb aquest formulari',
   },
   products: {
-    mentionDescription: 'Xarxa social de codi obert. Federada, sense anuncis i teva.',
+    mentionDescription: 'Xarxa social de codi públic. Federada, sense anuncis i teva.',
     alloDescription: 'Missatgeria xifrada d’extrem a extrem amb xats de grup, veu i multimèdia.',
     inboxDescription: 'Totes les teves converses en un sol lloc, a tots els productes Oxy.',
     aliaDescription:

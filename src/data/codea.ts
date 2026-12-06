@@ -8,7 +8,7 @@ export interface CodeaFeature {
 }
 
 export const heroTitle =
-  'The open-source AI code editor that runs anywhere — in your browser, on your machine, on your terms.';
+  'The source-available AI code editor that runs anywhere — in your browser, on your machine, on your terms.';
 
 export const logoCompanies: string[] = [];
 
@@ -30,9 +30,9 @@ export const features: CodeaFeature[] = [
     layout: 'left',
   },
   {
-    title: 'Open source, open development',
+    title: 'Source-available, open development',
     description:
-      'Codea is fully open source. Inspect the code, contribute features, run it on your own infrastructure, or extend it with plugins — the editor is yours.',
+      'Codea is fully source-available under the Breathe License 1.0. Inspect the code, contribute features, run it on your own infrastructure, or extend it with plugins — the editor is yours.',
     cta: 'View the source on GitHub \u2192',
     ctaHref: 'https://github.com/OxyHQ/Codea',
     layout: 'right',
@@ -58,7 +58,7 @@ export interface FrontierCard {
 
 export const frontierCards: FrontierCard[] = [
   {
-    title: 'Open source from day one',
+    title: 'Source-available from day one',
     description:
       'Codea is built in the open. Read every line of code, audit the AI integration, self-host on your own servers, and contribute back to the project.',
     cta: 'View on GitHub',

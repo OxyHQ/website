@@ -1,7 +1,7 @@
 {
   "name": "Oxy",
   "short_name": "Oxy",
-  "description": "Open-source ecosystem of AI agents and apps.",
+  "description": "An ecosystem of ethical technology. Most of our code is source-available under the Breathe License 1.0.",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
   "theme_color": "#0a0a0b",
   "background_color": "#0a0a0b",

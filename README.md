@@ -136,7 +136,7 @@ bun run seed                      # seed the database
 
 ## Conventions
 
-- Oxy is not a CRM. Oxy CRM is one product in the ecosystem, and the parent brand is an open source ecosystem of AI agents and apps.
+- Oxy is not a CRM. Oxy CRM is one product in the ecosystem, and the parent brand is a source-available ecosystem of AI agents and apps.
 - Team, blog, changelog, job and testimonial content comes from the CMS through hooks such as `useTeamMembers`, `useNewsroomPosts` and `useJobs`. The static fallbacks under `src/data/` stay empty or generic.
 - No hardcoded customer logos or testimonials. They stay behind `FEATURES.SHOW_TRUSTED_LOGOS` and `FEATURES.SHOW_TESTIMONIALS` until real, verified ones exist.
 - Never hand write a palette. Change the seed, regenerate, and check the result in a browser with JavaScript blocked as well as with it on. Every page here is prerendered, so a token that only resolves after hydration is a token the visitor saw wrong first.

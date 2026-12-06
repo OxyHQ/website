@@ -215,7 +215,7 @@ const BELIEFS = [
     tab: 'Open by default',
     title: 'Open by default.',
     summary:
-      'Core code that affects the public interest is open when privacy, security and law allow. Open source is both an invitation to participate and a form of accountability.',
+      'Core code that affects the public interest is open when privacy, security and law allow. Source availability is both an invitation to participate and a form of accountability.',
     points: [
       {
         lead: 'You can read what we ship.',

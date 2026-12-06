@@ -196,7 +196,7 @@ async function seed() {
           section: 'Build',
         },
         {
-          title: 'Open source',
+          title: 'Source available',
           description: 'Read and run what we ship',
           href: 'https://github.com/OxyHQ',
           icon: 'github',
@@ -275,7 +275,7 @@ async function seed() {
         heading: 'Explore',
         links: [
           { label: 'All technologies', href: '/technologies' },
-          { label: 'Open source', href: 'https://github.com/OxyHQ' },
+          { label: 'Source available', href: 'https://github.com/OxyHQ' },
           { label: 'Developer platform', href: '/developers/docs' },
           { label: 'Status page', href: '/status' },
         ],
@@ -321,7 +321,7 @@ async function seed() {
           { label: 'FAQs', href: '/faqs' },
           { label: 'Developer docs', href: '/developers/docs' },
           { label: 'API reference', href: '/developers/docs/api' },
-          { label: 'Open source', href: 'https://github.com/OxyHQ', isExternal: true },
+          { label: 'Source available', href: 'https://github.com/OxyHQ', isExternal: true },
         ],
       },
       {
@@ -743,7 +743,7 @@ async function seed() {
     {
       productId: 'codea',
       name: 'Codea',
-      tagline: 'Open-source code editor',
+      tagline: 'Source-available code editor',
       description:
         'A professional AI code editor that runs in your browser, on your machine, or self-hosted. Write, review and ship — on your terms.',
       href: '/codea',
@@ -910,7 +910,7 @@ async function seed() {
       name: 'Codex Extension',
       tagline: 'Codea, everywhere you code',
       description:
-        'Bring Codea\u2019s open-source AI assistant into the editor you already use. Reviews, refactors and completions — free to inspect, free to extend.',
+        'Bring Codea\u2019s source-available AI assistant into the editor you already use. Reviews, refactors and completions — free to inspect, free to extend.',
       href: '/codea/extension',
       landingUrl: '/codea/extension',
       external: false,

@@ -19,7 +19,7 @@ const MENTION_FAQ_GROUPS = [
       {
         question: 'Is Mention open source?',
         answer:
-          'Mention is part of the open Oxy ecosystem. The project is designed to be inspectable, interoperable and shaped with its community.',
+          'No. Mention\'s code is public under the Breathe License 1.0, which is source-available, not open source.',
       },
     ],
   },

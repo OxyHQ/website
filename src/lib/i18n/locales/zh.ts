@@ -423,7 +423,7 @@ const zh = {
   },
   footer: {
     description:
-      'Oxy 是一个开源技术生态系统,致力于打造服务人类的道德的、以隐私为先的工具。从社交网络到 AI、从消息传递到住房——有目的的技术。',
+      '一个道德技术生态系统。我们的代码大多在 Breathe 许可 1.0 下可获取。',
     copyright: '由 Oxy 在 🌎 上用 💚 制作。',
     legal: '法律',
     privacyPolicy: '隐私政策',
@@ -450,15 +450,15 @@ const zh = {
     allInOneHeadingLine1: '为所有人构建,',
     allInOneHeadingLine2: '不仅仅是为你自己。',
     allInOneBody:
-      'Oxy 之所以存在,是因为我们相信技术应服务于人类,而不是剥削人类。通过社区驱动的项目和开源工具,我们证明了帮助人们和建立可持续系统并非互相竞争的目标。',
+      'Oxy 之所以存在,是因为我们相信技术应服务于人类,而不是剥削人类。通过社区驱动的项目和可获取的工具,我们证明了帮助人们和建立可持续系统并非互相竞争的目标。',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: '这里的一切，都属于你。',
     tagsBody:
-      '身份、隐私、支付、社交、AI、研究——Oxy 的每一块都是开源的，也都是为彼此协作而生。轻轻推一下试试。',
+      '身份、隐私、支付、社交、AI、研究——我们的代码大多在 Breathe 许可 1.0 下可获取,也都是为彼此协作而生。轻轻推一下试试。',
     tagsRegionLabel: 'Oxy 生态的组成部分',
     tagPrivacy: '隐私',
-    tagOpenSource: '开源',
+    tagOpenSource: '可获取',
     tagIdentity: '身份',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -642,7 +642,7 @@ const zh = {
     valuesHeading: '我们的价值观',
     valuesDescription: '指引我们所做一切的原则——从我们发布的功能到我们每天的呈现方式。',
     openRolesHeading: '开放职位',
-    openRolesSubheading: '我们是一个全球性的、远程优先的团队,致力于构建真正重要的开源技术。',
+    openRolesSubheading: '我们是一个全球性的、远程优先的团队,致力于构建真正重要的可获取技术。',
     openRolesCount: '我们有 {count} 个开放职位',
     viewOpenRoles: '查看开放职位',
     latestNews: '最新动态',
@@ -1056,7 +1056,7 @@ const zh = {
     errorSummaryTitle: '这个表单有问题',
   },
   products: {
-    mentionDescription: '开源社交网络。联邦化、无广告,真正属于你。',
+    mentionDescription: '可获取的社交网络。联邦化、无广告,真正属于你。',
     alloDescription: '端到端加密的消息传递,带有群聊、语音和媒体功能。',
     inboxDescription: '所有对话集中一处,横跨所有 Oxy 产品。',
     aliaDescription: '你的私人 AI 助手，智能、有用且重视隐私。',

@@ -10,7 +10,7 @@ export default function CodeaPage() {
   return (
     <PageShell
       seo={{
-        title: 'Codea, an open-source AI code editor',
+        title: 'Codea, a source-available AI code editor',
         description: DESCRIPTION,
         canonicalPath: '/codea',
       }}

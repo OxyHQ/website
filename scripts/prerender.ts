@@ -436,7 +436,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/inbox': {
     title: 'Inbox, email with room to think',
     description:
-      'Inbox by Oxy. Read, organise and reply to your email in a familiar, open-source client.',
+      'Inbox by Oxy. Read, organise and reply to your email in a familiar, source-available client.',
     canonicalPath: '/inbox',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/inbox']}`,
   },
@@ -515,7 +515,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/mercaria']}`,
   },
   '/codea': {
-    title: 'Codea, an open-source AI code editor',
+    title: 'Codea, a source-available AI code editor',
     description:
       'Write, review and ship in the browser, on your machine or self-hosted. A professional AI editor you can read the source of.',
     canonicalPath: '/codea',
@@ -523,7 +523,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/codea/extension': {
     title: 'Codea for VS Code',
     description:
-      "Bring Codea's open-source assistant into the editor you already use: reviews, refactors and completions, free to inspect and extend.",
+      "Bring Codea's source-available assistant into the editor you already use: reviews, refactors and completions, free to inspect and extend.",
     canonicalPath: '/codea/extension',
   },
   '/tnp': {
@@ -559,7 +559,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/initiative': {
     title: 'The Oxy Initiative',
     description:
-      'The community work Oxy funds and supports: open source, digital rights, education and the people building alternatives.',
+      'The community work Oxy funds and supports: source-available technology, digital rights, education and the people building alternatives.',
     canonicalPath: '/initiative',
   },
   '/sustain': {
@@ -2123,7 +2123,7 @@ async function writeNewsroomFeed(routes: readonly RouteEntry[]): Promise<void> {
  * one Cloudflare serves with a real 404.
  *
  * Until now `_redirects` answered every unmatched path with `/index.html` — the
- * *homepage document*, complete with `<title>Oxy, an open-source ecosystem…`
+ * *homepage document*, complete with `<title>Oxy, an ecosystem of ethical technology`
  * and `<link rel="canonical" href="https://oxy.so/">`, at HTTP 200. So
  * `/anything-at-all/` was a byte-identical copy of the home page claiming the
  * home page's canonical, which is what Search Console was reporting as "Soft
@@ -2152,7 +2152,7 @@ async function writeFallbackDocuments(shell: string): Promise<void> {
     bare,
     [
       '<title>Oxy</title>',
-      '<meta name="description" content="Oxy, an open-source ecosystem of ethical technology.">',
+      '<meta name="description" content="Oxy, an ecosystem of ethical technology.">',
     ].join('\n    '),
   );
   await writeFile(path.join(DIST_DIR, 'app-shell.html'), appShell, 'utf8');

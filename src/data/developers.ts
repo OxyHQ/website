@@ -11,7 +11,7 @@ import type { DocsCategory } from '../../scripts/types';
 export const heroEyebrow = 'Developers';
 export const heroTitle = 'Build on Oxy.';
 export const heroDescription =
-  'TypeScript SDKs, React hooks, React Native components, and a fully documented REST API — everything open source, no vendor lock-in.';
+  'TypeScript SDKs, React hooks, React Native components, and a fully documented REST API — everything source-available, no vendor lock-in.';
 export const heroPrimaryCta = { label: 'Read the docs', href: '/developers/docs' };
 export const heroSecondaryCta = { label: 'Browse the API', href: '/developers/docs/api' };
 
@@ -48,7 +48,7 @@ export const sdkCategories: CategoryConfig[] = [
 
 export const sdksHeading = 'Pick your stack';
 export const sdksDescription =
-  'Every Oxy package ships with full TypeScript types, generated API references, and is open source on GitHub.';
+  'Every Oxy package ships with full TypeScript types, generated API references, and is source-available on GitHub.';
 
 /* ── Quick start ── */
 

@@ -6,7 +6,7 @@
  *     /*  /index.html  200
  *
  * `dist/index.html` is not a neutral shell, though: it is the prerendered HOME
- * PAGE, carrying `<title>Oxy, an open-source ecosystem…</title>` and
+ * PAGE, carrying `<title>Oxy, an ecosystem of ethical technology…</title>` and
  * `<link rel="canonical" href="https://oxy.so/">`. So every misspelling, every
  * stale inbound link and every retired URL answered HTTP 200 with a byte-exact
  * copy of the home page that claimed the home page's canonical. Search Console

@@ -592,7 +592,7 @@ const MORE_LINKS = [
   {
     href: 'https://github.com/OxyHQ',
     label: 'Every repository on GitHub',
-    kind: 'Open source',
+    kind: 'Source available',
     external: true,
   },
 ];
@@ -604,7 +604,7 @@ const MORE_GROUPS = [
     links: MORE_LINKS.filter(({ kind }) => kind === 'Team' || kind === 'Community'),
   },
   { title: 'News & updates', links: MORE_LINKS.filter(({ kind }) => kind === 'Updates') },
-  { title: 'Open source', links: MORE_LINKS.filter(({ kind }) => kind === 'Open source') },
+  { title: 'Source available', links: MORE_LINKS.filter(({ kind }) => kind === 'Source available') },
 ];
 
 function MoreSection() {

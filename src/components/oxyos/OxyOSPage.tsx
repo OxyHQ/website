@@ -238,7 +238,7 @@ export default function OxyOSContent() {
       {/* ── 2. Foundations ── */}
       <section className="section bg-background text-foreground pb-v1.5 pt-0" id="logo-garden">
         <div className="stack container text-center">
-          <h2 className="type-sm mb-v1">Built on open-source foundations</h2>
+          <h2 className="type-sm mb-v1">Built on source-available foundations</h2>
           <div className="logo-garden-responsive-8">
             {foundations.map((name) => (
               <div key={name} className="relative flex items-center justify-center">

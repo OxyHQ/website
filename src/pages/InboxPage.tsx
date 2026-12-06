@@ -8,7 +8,7 @@ export default function InboxPage() {
       seo={{
         title: 'Inbox, email with room to think',
         description:
-          'Inbox by Oxy. Read, organise and reply to your email in a familiar, open-source client.',
+          'Inbox by Oxy. Read, organise and reply to your email in a familiar, source-available client.',
         canonicalPath: '/inbox',
         ogImage: APP_CARD_IMAGES['/inbox'],
       }}
