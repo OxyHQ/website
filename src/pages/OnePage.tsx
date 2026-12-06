@@ -2,13 +2,18 @@ import { useTheme } from '@oxy.so/bloom/theme';
 import { useState } from 'react';
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
+import StructuredData from '../components/StructuredData';
 import PricingFaqSection from '../components/pricing/PricingFaqSection';
 import PricingPathsSection from '../components/pricing/PricingPathsSection';
 import OnePlansSection, { type PlanAudience } from '../components/pricing/OnePlansSection';
 import PricingSubNav from '../components/pricing/PricingSubNav';
 import { AnimatedTitle } from '../components/ui/AnimatedTitle';
 import { useTranslation } from '../lib/i18n';
-import { OXY_ONE_AUDIENCE_THEMES, type PersonalPlanMode } from '../data/pricing';
+import {
+  OXY_ONE_AUDIENCE_THEMES,
+  OXY_ONE_PERSONAL_PLANS,
+  type PersonalPlanMode,
+} from '../data/pricing';
 
 export default function OnePage() {
   const { t } = useTranslation();
@@ -29,7 +34,11 @@ export default function OnePage() {
 
   return (
     <PageShell
-      seo={{ title: t('pricing.seoTitle'), description: t('one.lead'), canonicalPath: '/one/' }}
+      seo={{
+        title: t('pricing.oneSeoTitle'),
+        description: t('one.seoDescription'),
+        canonicalPath: '/one/',
+      }}
       className={`group/pricing ${OXY_ONE_AUDIENCE_THEMES[audience]} bg-background text-foreground [timeline-scope:--pricing-hero]`}
       mainClassName="bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]"
       navbar={
@@ -58,11 +67,12 @@ export default function OnePage() {
               as="h1"
               className="text-[clamp(3rem,6vw,6rem)] leading-[1.04] tracking-tight"
             >
-              {t('one.heroTitle')}
+              {t('one.oneH1')}
             </AnimatedTitle>
             <p className="mt-6 max-w-xl text-pretty text-xl leading-relaxed sm:text-2xl">
-              {t('one.lead')}
+              {t('one.heroTitle')}
             </p>
+            <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t('one.lead')}</p>
           </div>
         </div>
       </section>
@@ -81,6 +91,54 @@ export default function OnePage() {
         <PricingFaqSection audience={audience} personalMode={personalMode} />
         <PricingPathsSection audience={audience} />
       </div>
+
+      {/* Structured data: BreadcrumbList, Product with monthly Offers, FAQPage */}
+      <StructuredData
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Oxy', item: 'https://oxy.so/' },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Pricing',
+                  item: 'https://oxy.so/pricing/',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: 'Oxy One',
+                  item: 'https://oxy.so/one/',
+                },
+              ],
+            } satisfies Record<string, unknown>,
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Product',
+              name: 'Oxy One',
+              description: t('one.seoDescription'),
+              url: 'https://oxy.so/one/',
+              offers: [
+                ...['Go', 'Pro', 'Max', 'Ultra'].map((plan) => ({
+                  '@type': 'Offer',
+                  name: `Oxy One ${plan}`,
+                  price: (
+                    OXY_ONE_PERSONAL_PLANS[plan as keyof typeof OXY_ONE_PERSONAL_PLANS]
+                      .monthlyPrice / 100
+                  ).toString(),
+                  priceCurrency: 'USD',
+                  availability: 'https://schema.org/InStock',
+                  url: `https://oxy.so/one/#${plan.toLowerCase()}`,
+                })),
+              ],
+            } satisfies Record<string, unknown>,
+          ],
+        }}
+      />
     </PageShell>
   );
 }

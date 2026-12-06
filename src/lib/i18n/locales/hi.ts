@@ -722,6 +722,7 @@ const hi: Translations = {
     seoLessonTitle: '{lesson} — {course}',
   },
   pricingHub: {
+    ...en.pricingHub,
     seoTitle: 'Oxy के आपके इस्तेमाल के अनुरूप कीमतें',
     title: 'और संभावनाओं के लिए जगह बनाएँ।',
     description:
@@ -752,6 +753,8 @@ const hi: Translations = {
     faqAdsQuestion: 'क्या कोई विज्ञापन या अधिक दृश्यता के लिए भुगतान कर सकता है?',
     faqAdsAnswer:
       'Oxy 100% विज्ञापन-मुक्त है, Free में भी: हम विज्ञापन, प्रायोजित प्लेसमेंट या आपका डेटा नहीं बेचते। Mention पर कोई भी Boost के लिए भुगतान कर सकता है, जो सिफ़ारिशों में किसी पोस्ट को अधिक महत्व देता है; आप सेटिंग्स में बूस्ट की गई सिफ़ारिशें छिपा सकते हैं। सदस्यताएँ और Boost कभी सत्यापन, प्रतिष्ठा या वरीयता वाला मॉडरेशन नहीं खरीदते। मौजूदा मुफ़्त टूल, सुरक्षा और डेटा एक्सपोर्ट मुफ़्त रहेंगे।',
+    faqAliaPlansQuestion: 'स्टैंडअलोन Alia प्लान कहाँ हैं?',
+    faqAliaPlansAnswer: 'Alia प्लान Oxy One में शामिल हैं: Go, Pro, Max और Ultra.',
     faqTitle: 'कुछ और स्पष्टता।',
     faqPlanQuestion: 'क्या Oxy इस्तेमाल करने के लिए Oxy One चाहिए?',
     faqPlanAnswer:

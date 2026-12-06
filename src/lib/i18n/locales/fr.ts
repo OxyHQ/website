@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const fr: Translations = {
+const fr = {
   oxyosDownloads: {
     title: 'Téléchargements',
     description: 'Téléchargez la dernière version d’OxyOS',
@@ -1208,6 +1208,8 @@ const fr: Translations = {
     faqAdsQuestion: 'Peut-on payer pour des publicités ou plus de visibilité ?',
     faqAdsAnswer:
       'Oxy est 100 % sans publicité, y compris sur Free : nous ne vendons ni publicités, ni placement sponsorisé, ni vos données. Sur Mention, chacun peut payer pour Boost, qui donne plus de poids à une publication dans les recommandations ; vous pouvez masquer les recommandations boostées dans les Paramètres. Les abonnements et Boost n’achètent jamais la vérification, la réputation ni une modération préférentielle. Les outils gratuits existants, la sécurité et l’export des données restent gratuits.',
+    faqAliaPlansQuestion: 'Où sont les plans Alia autonomes ?',
+    faqAliaPlansAnswer: 'Les plans Alia sont inclus dans Oxy One : Go, Pro, Max et Ultra.',
     faqTitle: 'Quelques précisions.',
     faqPlanQuestion: 'Faut-il Oxy One pour utiliser Oxy ?',
     faqPlanAnswer:

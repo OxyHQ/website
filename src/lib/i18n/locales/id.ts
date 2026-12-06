@@ -739,6 +739,7 @@ const id: Translations = {
     seoLessonTitle: '{lesson}, {course}',
   },
   pricingHub: {
+    ...en.pricingHub,
     seoTitle: 'Harga sesuai cara Anda menggunakan Oxy',
     title: 'Ruang untuk lebih banyak.',
     description:
@@ -769,6 +770,8 @@ const id: Translations = {
     faqAdsQuestion: 'Bisakah siapa pun membayar untuk iklan atau visibilitas lebih besar?',
     faqAdsAnswer:
       'Oxy 100% bebas iklan, termasuk di Free: kami tidak menjual iklan, penempatan bersponsor, atau data Anda. Di Mention, siapa pun dapat membayar Boost, yang memberi bobot lebih pada sebuah postingan dalam rekomendasi; Anda dapat menyembunyikan rekomendasi yang di-boost di Pengaturan. Langganan dan Boost tidak pernah membeli verifikasi, reputasi, atau moderasi istimewa. Alat gratis yang ada, keamanan, dan ekspor data tetap gratis.',
+    faqAliaPlansQuestion: 'Di mana rencana Alia mandiri?',
+    faqAliaPlansAnswer: 'Rencana Alia termasuk dalam Oxy One: Go, Pro, Max dan Ultra.',
     faqTitle: 'Penjelasan lebih lanjut.',
     faqPlanQuestion: 'Apakah Oxy One diperlukan untuk menggunakan Oxy?',
     faqPlanAnswer:

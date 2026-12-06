@@ -739,6 +739,7 @@ const ru: Translations = {
     seoLessonTitle: '{lesson} — {course}',
   },
   pricingHub: {
+    ...en.pricingHub,
     seoTitle: 'Цены с учётом того, как вы используете Oxy',
     title: 'Больше возможностей.',
     description:
@@ -769,6 +770,8 @@ const ru: Translations = {
     faqAdsQuestion: 'Можно ли заплатить за рекламу или больший охват?',
     faqAdsAnswer:
       'В Oxy 100% нет рекламы, в том числе на тарифе Free: мы не продаём рекламу, спонсорское размещение и ваши данные. В Mention любой может оплатить Boost, который повышает вес публикации в рекомендациях; продвигаемые рекомендации можно скрыть в настройках. Подписки и Boost никогда не покупают верификацию, репутацию или приоритетную модерацию. Существующие бесплатные инструменты, безопасность и экспорт данных остаются бесплатными.',
+    faqAliaPlansQuestion: 'Где находятся отдельные планы Alia?',
+    faqAliaPlansAnswer: 'Планы Alia включены в Oxy One: Go, Pro, Max и Ultra.',
     faqTitle: 'Больше ясности.',
     faqPlanQuestion: 'Нужен ли Oxy One для использования Oxy?',
     faqPlanAnswer:

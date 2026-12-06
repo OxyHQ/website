@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const zh: Translations = {
+const zh = {
   oxyosDownloads: {
     title: '下载',
     description: '下载最新版本的 OxyOS',
@@ -1157,6 +1157,8 @@ const zh: Translations = {
     faqAdsQuestion: '可以付费投放广告或获得更多曝光吗？',
     faqAdsAnswer:
       'Oxy 完全无广告，Free 套餐也不例外：我们不出售广告、赞助展示位置或你的数据。在 Mention 上，任何人都可以付费使用 Boost，它会让一条帖子在推荐中获得更高权重；你可以在设置中隐藏被加速的推荐。订阅和 Boost 永远无法购买认证、声誉或优先审核。现有的免费工具、安全功能和数据导出仍然免费。',
+    faqAliaPlansQuestion: '独立 Alia 计划在哪里？',
+    faqAliaPlansAnswer: 'Alia 计划包含在 Oxy One 中：Go、Pro、Max 和 Ultra。',
     faqTitle: '了解得更清楚。',
     faqPlanQuestion: '使用 Oxy 需要 Oxy One 吗？',
     faqPlanAnswer:

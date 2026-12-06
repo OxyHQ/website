@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const ja: Translations = {
+const ja = {
   oxyosDownloads: {
     title: 'ダウンロード',
     description: 'OxyOS の最新バージョンをダウンロード',
@@ -1200,6 +1200,8 @@ const ja: Translations = {
     faqAdsQuestion: '広告やより高い露出を購入できますか？',
     faqAdsAnswer:
       'Oxyは100%広告なしで、Freeでも同様です。広告、スポンサー枠、お客様のデータは販売しません。Mentionでは、誰でもBoostを購入でき、おすすめの中で投稿の重みが増します。ブーストされたおすすめは設定で非表示にできます。サブスクリプションとBoostで、認証、評判、優先的なモデレーションを購入することはできません。既存の無料ツール、セキュリティ、データエクスポートは引き続き無料です。',
+    faqAliaPlansQuestion: 'スタンドアロンのAliaプランはどこ?',
+    faqAliaPlansAnswer: 'AliaプランはOxy Oneに含まれています: Go、Pro、Max、Ultra。',
     faqTitle: 'もう少し詳しく。',
     faqPlanQuestion: 'Oxyの利用にOxy Oneは必要ですか？',
     faqPlanAnswer:

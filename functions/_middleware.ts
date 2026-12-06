@@ -85,6 +85,36 @@ async function newsroomPostExists(
   }
 }
 
+/**
+ * Check whether an app slug resolves to a real product. Returns `true` when
+ * the product exists, `false` when it does not, and `null` on backend failure.
+ *
+ * The /api/products endpoint returns a plain JSON array (optionally keyed by
+ * `productId` for a single-product query), so we accept both shapes defensively.
+ */
+async function appExists(apiBase: string, slug: string): Promise<boolean | null> {
+  try {
+    const url = new URL(`${apiBase}/api/products`);
+    url.searchParams.set('id', slug);
+    const res = await fetch(url.toString(), {
+      cf: { cacheTtl: 60, cacheEverything: true },
+    } as RequestInit);
+    if (!res.ok) return null;
+    const data = await res.json();
+    // The API returns a plain array; some wrappers may expose { products: [...] }.
+    const items: { productId: string }[] = Array.isArray(data)
+      ? data
+      : Array.isArray(data.products)
+        ? data.products
+        : [];
+    if (items.length === 0) return null;
+    return items.some((p) => p.productId === slug);
+  } catch (err) {
+    console.error('[app-status] product probe failed:', err);
+    return null;
+  }
+}
+
 function asNotFound(response: Response, body: BodyInit | null): Response {
   const headers = new Headers(response.headers);
   headers.set('Cache-Control', 'public, max-age=60, must-revalidate');
@@ -182,6 +212,25 @@ const onRequest: PagesFunction = async (context) => {
       const exists = await newsroomPostExists(API_BASE, newsroomPath.slug, newsroomPath.locale);
       if (exists === false) return asNotFound(response, html);
     }
+  }
+
+  // Unknown app slugs are not real pages: the SPA renders an "App not found"
+  // banner under a 200 status, which crawlers treat as a soft 404. Ask the API
+  // and upgrade to a real 404 when the product does not exist. A backend outage
+  // stays 200 so the cataloged routes keep working.
+  const appMatch = url.pathname.replace(/\/+$/, '').match(/^\/apps\/(.+)$/);
+  if (appMatch && response.status === 200) {
+    let slug: string;
+    try {
+      slug = decodeURIComponent(appMatch[1]);
+    } catch {
+      // Malformed percent-encoding (e.g. /apps/%E0%A4%A) would throw;
+      // treat as unknown slug so the SPA can show "app not found" (200)
+      // rather than turning the request into a 500.
+      return response;
+    }
+    const exists = await appExists(API_BASE, slug);
+    if (exists === false) return asNotFound(response, null);
   }
 
   // Oxy is the prerendered default — only FairCoin needs host-specific meta.

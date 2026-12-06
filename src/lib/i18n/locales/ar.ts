@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const ar: Translations = {
+const ar = {
   oxyosDownloads: {
     title: 'التنزيلات',
     description: 'نزّل أحدث إصدار من OxyOS',
@@ -1173,6 +1173,8 @@ const ar: Translations = {
     faqAdsQuestion: 'هل يمكن لأي شخص دفع المال مقابل الإعلانات أو مزيد من الظهور؟',
     faqAdsAnswer:
       'Oxy خالٍ من الإعلانات بنسبة 100٪، بما في ذلك في خطة Free: لا نبيع الإعلانات ولا المواضع الممولة ولا بياناتك. في Mention، يمكن لأي شخص دفع ثمن Boost، الذي يمنح المنشور وزنًا أكبر في التوصيات؛ ويمكنك إخفاء التوصيات المعزَّزة من الإعدادات. لا تشتري الاشتراكات ولا Boost التوثيق أو السمعة أو الإشراف التفضيلي أبدًا. تبقى الأدوات المجانية الحالية والأمان وتصدير البيانات مجانية.',
+    faqAliaPlansQuestion: 'أين توجد خطط Alia المستقلة؟',
+    faqAliaPlansAnswer: 'تضمّن خطط Alia ضمن Oxy One: Go و Pro و Max و Ultra.',
     faqTitle: 'مزيد من الوضوح.',
     faqPlanQuestion: 'هل أحتاج إلى Oxy One لاستخدام Oxy؟',
     faqPlanAnswer:

@@ -1,6 +1,6 @@
-import en, { type Translations } from './en';
+import en from './en';
 
-const ca: Translations = {
+const ca = {
   oxyosDownloads: {
     title: 'Baixades',
     description: 'Baixa la versió més recent d’OxyOS',
@@ -31,6 +31,7 @@ const ca: Translations = {
       'Composició proposada del paquet. Algunes subscripcions i avantatges compartits encara estan en desenvolupament. Només es poden contractar les ofertes disponibles a la facturació del teu compte.',
     credits: 'crèdits',
     title: 'Oxy One',
+    oneH1: "Plans i preus d'Oxy One",
     lead: 'Gaudeix de més funcions i IA integrada a les apps que t’agraden per crear, connectar i destacar, tot amb Oxy One.',
     unavailable:
       'Oxy One encara no es pot comprar. Els beneficis i els límits apareixeran aquí quan es configuri un pla.',
@@ -514,6 +515,7 @@ const ca: Translations = {
     seoTitle: 'Preus',
     seoDescription:
       "Preus d'Oxy. Les apps d'Oxy són gratuïtes i de codi públic (source-available). Els plans afegeixen crèdits mensuals per a l'ús de l'API al teu compte Oxy: comença amb 1.000 crèdits gratuïts.",
+    oneSeoTitle: "Preus d'Oxy One: plans Go, Pro, Max i Ultra | Oxy",
     heading: 'Preus que creixen amb tu.',
     subheading:
       "La major part d'Oxy és gratis i de codi públic (source-available). Els plans de pagament afegeixen allotjament, suport i funcions d'equip.",
@@ -1176,6 +1178,9 @@ const ca: Translations = {
   },
   pricingHub: {
     seoTitle: 'Preus segons com fas servir Oxy',
+    pricingPageSeoTitle: "Preus d'Oxy: Oxy One, crèdits i inferència | Oxy",
+    pricingH1: "Preus d'Oxy",
+    vatIncludedLabel: 'IVA inclòs',
     title: 'Fes espai per a més.',
     description:
       'Una subscripció per a les teves apps de cada dia. Crèdits per a més ús d’IA. Inferència per al que crees. Troba l’opció que encaixa amb tu.',
@@ -1205,6 +1210,8 @@ const ca: Translations = {
     faqAdsQuestion: 'Es poden pagar anuncis o més visibilitat?',
     faqAdsAnswer:
       'Oxy no té anuncis, tampoc a Free: no venem anuncis, posicionament patrocinat ni les teves dades. A Mention, qualsevol pot pagar Boost, que dona més pes a una publicació a les recomanacions; pots amagar les recomanacions impulsades a Configuració. Les subscripcions i Boost mai compren verificació, reputació ni moderació preferent. Les eines gratuïtes existents, la seguretat i l’exportació de dades continuen sent gratuïtes.',
+    faqAliaPlansQuestion: "On són els plans independents d'Alia?",
+    faqAliaPlansAnswer: "Els plans d'Alia van inclosos a Oxy One: Go, Pro, Max i Ultra.",
     faqTitle: 'Tot una mica més clar.',
     faqPlanQuestion: 'Necessito Oxy One per fer servir Oxy?',
     faqPlanAnswer:

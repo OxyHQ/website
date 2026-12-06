@@ -47,7 +47,10 @@ const en = {
       'Proposed bundle composition. Some app subscriptions and shared benefits are still in development. Only offers available in account billing can be purchased.',
     credits: 'credits',
     title: 'Oxy One',
+    oneH1: 'Oxy One plans and pricing',
     lead: 'Get more features and AI built into the apps you love, so you can create, connect and stand out, all with Oxy One.',
+    seoDescription:
+      'Compare Oxy One plans from Free to Ultra: app subscriptions, shared storage and a monthly credit allowance. Prices include VAT. Verification is never for sale.',
     unavailable:
       'Oxy One is not available to purchase yet. Benefits and limits will appear here when a plan is configured.',
     error: 'Plans could not be loaded. Please try again later.',
@@ -701,6 +704,7 @@ const en = {
     seoTitle: 'Pricing',
     seoDescription:
       'Pricing for Oxy. The Oxy apps are free and source-available (public code). Plans add monthly credits for API usage on your Oxy account: start with 1,000 free credits.',
+    oneSeoTitle: 'Oxy One pricing: Go, Pro, Max and Ultra plans | Oxy',
     heading: 'Pricing that grows with you.',
     subheading:
       'Most of Oxy is free and source-available (public code). Paid plans add hosting, support, and team features.',
@@ -1432,6 +1436,9 @@ const en = {
   },
   pricingHub: {
     seoTitle: 'Pricing for the way you use Oxy',
+    pricingPageSeoTitle: 'Oxy pricing: Oxy One, credits and inference | Oxy',
+    pricingH1: 'Oxy pricing',
+    vatIncludedLabel: 'VAT included',
     title: 'Make room for more.',
     description:
       'A subscription for your everyday apps. Credits for extra AI usage. Inference for what you build. Find the option that fits you.',
@@ -1461,6 +1468,8 @@ const en = {
     faqAdsQuestion: 'Can anyone pay for ads or more visibility?',
     faqAdsAnswer:
       'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, reputation or preferential moderation. Existing free tools, security and data export stay free.',
+    faqAliaPlansQuestion: 'Where are standalone Alia plans?',
+    faqAliaPlansAnswer: 'Alia plans are included in Oxy One: Go, Pro, Max and Ultra.',
     faqTitle: 'A little more clarity.',
     faqPlanQuestion: 'Do I need Oxy One to use Oxy?',
     faqPlanAnswer:

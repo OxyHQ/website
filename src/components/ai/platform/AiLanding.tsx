@@ -247,13 +247,9 @@ export default function AiLanding() {
           <Button href="/ai/pricing" variant="outline">
             {t('ai.cta.viewPricing')}
           </Button>
-          <a
-            className="inline-flex h-9 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-            href="https://alia.onl/pricing"
-            rel="noreferrer"
-          >
+          <Button href="/one/" variant="ghost">
             {t('ai.pricing.aliaHandoffCta')}
-          </a>
+          </Button>
         </div>
       </AiSection>
 

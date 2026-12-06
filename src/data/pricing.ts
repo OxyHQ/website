@@ -199,3 +199,24 @@ export function onePlanQuote(
  * does not expose publicly.
  */
 export const FREE_PLAN_CREDITS = 1000;
+
+/** Plan display order for the pricing line. */
+export const PRICING_LINE_PLANS: readonly (keyof typeof OXY_ONE_PERSONAL_PLANS)[] = [
+  'Free',
+  'Go',
+  'Pro',
+  'Max',
+  'Ultra',
+];
+
+/**
+ * Build the one-line price summary from the catalogue.
+ * Example output: "From $0 · Go $15 · Pro $29.99 · Max $99 · Ultra $400"
+ */
+export function buildPricingLine(): string {
+  return PRICING_LINE_PLANS.map((name) => {
+    const plan = OXY_ONE_PERSONAL_PLANS[name];
+    if (name === 'Free') return `${name} $0`;
+    return `${name} $${(plan.monthlyPrice / 100).toFixed(plan.monthlyPrice % 100 === 0 ? 0 : 2)}`;
+  }).join(' · ');
+}
