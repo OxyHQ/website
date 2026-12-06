@@ -610,7 +610,7 @@ const es = {
     faq3Question: '¿El nivel gratuito es una prueba?',
     faq3Answer:
       'No. Un servicio gratuito debe ser realmente útil, no una vista previa que retire funciones esenciales cuando ya dependes de él. Los planes de pago añaden capacidad y herramientas con costes operativos reales.',
-    faq4Question: '¿Es el código realmente de acceso libre?',
+    faq4Question: '¿Está realmente disponible el código?',
     faq4Answer:
       'La mayor parte de nuestro código está disponible bajo la Licencia Breathe 1.0. Está en GitHub para que lo leas, inspecciones y construyas sobre él, según los términos de la licencia.',
     faq5Question: '¿Qué pasa con mis datos si me voy?',
