@@ -13,6 +13,11 @@ on:
         type: string
   push:
     branches: [main]
+  # The docs of every repo in docs-registry.json are cloned during this build,
+  # and a merge in one of those repos triggers nothing here. Rebuild on a clock
+  # so it reaches oxy.so without a website merge.
+  schedule:
+    - cron: '41 */6 * * *'
 
 # One Pages deploy at a time, and never one abandoned half-way: two merges in
 # quick succession each held a ~20-minute runner slot side by side, and the
