@@ -6,7 +6,7 @@ import { AnimatedTitle } from '../ui/AnimatedTitle';
 const DEFAULT_HERO_BADGE = 'Partner programs';
 const DEFAULT_HERO_TITLE = 'Build the open, ethical web with us.';
 const DEFAULT_HERO_SUBTITLE =
-  'Oxy is an open-source ecosystem for social, AI, identity, and everyday tools. We work with developers, communities, and educators who want to ship privacy-first products people can actually trust.';
+  'Oxy is an ecosystem of ethical technology for social, AI, identity, and everyday tools. We work with developers, communities, and educators who want to ship privacy-first products people can actually trust.';
 
 function sectionValue(
   sections: PageSection[],

@@ -43,7 +43,8 @@ export default function TeamPage() {
                   The people behind Oxy
                 </AnimatedTitle>
                 <p className="mt-4 max-w-xl text-balance text-lg text-foreground lg:text-xl">
-                  A global, remote-first team building ethical technology and open-source tools.
+                  A global, remote-first team building ethical technology and source-available
+                  tools.
                 </p>
                 <div className="mt-7">
                   <Button variant="outline" responsive href="/company/careers">

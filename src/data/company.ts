@@ -15,7 +15,7 @@ export const companyFAQ: FAQItem[] = [
   {
     question: 'Can I contribute to Oxy without being an employee?',
     answer:
-      'Absolutely. Oxy is open source and community-driven. You can contribute code, report bugs, write documentation, or join discussions on our GitHub and community channels.',
+      'Absolutely. Oxy is source-available and community-driven. You can contribute code, report bugs, write documentation, or join discussions on our GitHub and community channels.',
   },
   {
     question: 'How do I stay in the loop on what Oxy is building?',

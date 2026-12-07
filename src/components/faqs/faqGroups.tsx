@@ -21,13 +21,13 @@ export const faqGroups: FaqGroup[] = [
         answer: (
           <>
             <FaqParagraph>
-              An open-source ecosystem of apps and infrastructure: social, messaging, mail, AI,
+              A source-available ecosystem of apps and infrastructure: social, messaging, mail, AI,
               identity, payments and the developer tooling underneath them. One account, one
               session, one set of primitives across all of it.
             </FaqParagraph>
             <FaqParagraph>
-              Everything is open source and built to work without us in the middle — you can read
-              the code, run the pieces yourself, or build on them.
+              Most of our code is source-available and built to work without us in the middle — you
+              can read the code, run the pieces yourself, or build on them.
             </FaqParagraph>
           </>
         ),
@@ -96,14 +96,11 @@ export const faqGroups: FaqGroup[] = [
         ),
       },
       {
-        question: 'Is everything really open source?',
+        question: 'Is the code really source-available?',
         answer: (
           <FaqParagraph>
-            The apps, the SDK, the UI library and the infrastructure are public on{' '}
-            <UnderlineLink href="https://github.com/OxyHQ" external>
-              GitHub
-            </UnderlineLink>
-            . You can read it, fork it, or run your own instance.
+            Most of our code is public under the Breathe License 1.0, and you can read it, fork it,
+            or run your own instance.
           </FaqParagraph>
         ),
       },

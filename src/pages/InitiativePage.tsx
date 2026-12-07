@@ -7,7 +7,7 @@ export default function InitiativePage() {
       seo={{
         title: 'The Oxy Initiative',
         description:
-          'The community work Oxy funds and supports: open source, digital rights, education and the people building alternatives.',
+          'The community work Oxy funds and supports: source-available technology, digital rights, education and the people building alternatives.',
         canonicalPath: '/initiative',
       }}
       className="slice-theme bg-background"

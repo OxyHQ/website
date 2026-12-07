@@ -428,7 +428,7 @@ const ko = {
   },
   footer: {
     description:
-      'Oxy는 인류에 봉사하는 윤리적이고 프라이버시 중심의 도구를 만드는 오픈소스 기술 생태계입니다. 소셜 네트워크부터 AI까지, 메시징부터 주거까지 — 목적이 있는 기술.',
+      'Oxy는 인류에 봉사하는 윤리적이고 프라이버시 중심의 도구를 만드는 기술 생태계입니다. 대부분의 코드는 Breathe 라이선스 1.0에 따라 이용 가능합니다.',
     copyright: '🌎에서 💚을 담아 Oxy가 만들었습니다.',
     legal: '법적 고지',
     privacyPolicy: '개인정보 처리방침',
@@ -458,15 +458,15 @@ const ko = {
     allInOneHeadingLine1: '자신만이 아니라,',
     allInOneHeadingLine2: '모두를 위해 만듭니다.',
     allInOneBody:
-      'Oxy는 기술이 인류를 착취하는 것이 아니라 봉사해야 한다고 믿기 때문에 존재합니다. 커뮤니티 주도의 프로젝트와 오픈소스 도구를 통해, 사람들을 돕는 것과 지속 가능한 시스템을 구축하는 것이 경쟁하는 목표가 아님을 증명합니다.',
+      'Oxy는 기술이 인류를 착취하는 것이 아니라 봉사해야 한다고 믿기 때문에 존재합니다. 커뮤니티 주도의 프로젝트와 이용 가능한 도구를 통해, 사람들을 돕는 것과 지속 가능한 시스템을 구축하는 것이 경쟁하는 목표가 아님을 증명합니다.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: '여기 있는 모든 것이 당신의 것입니다.',
     tagsBody:
-      '아이덴티티, 프라이버시, 결제, 소셜, AI, 리서치. Oxy의 모든 조각은 오픈소스이며 서로 맞물려 작동하도록 만들어졌습니다. 하나를 툭 건드려 보세요.',
+      '아이덴티티, 프라이버시, 결제, 소셜, AI, 리서치. 대부분의 코드는 Breathe 라이선스 1.0에 따라 이용 가능하며, 서로 맞물려 작동하도록 만들어졌습니다. 하나를 툭 건드려 보세요.',
     tagsRegionLabel: 'Oxy 생태계를 이루는 조각들',
     tagPrivacy: '프라이버시',
-    tagOpenSource: '오픈소스',
+    tagOpenSource: '이용 가능',
     tagIdentity: '아이덴티티',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -655,7 +655,7 @@ const ko = {
       '우리가 하는 모든 일을 이끄는 원칙 — 출시하는 기능부터 매일 모습을 드러내는 방식까지.',
     openRolesHeading: '채용 중인 포지션',
     openRolesSubheading:
-      '우리는 진정으로 의미 있는 오픈소스 기술을 만드는 글로벌, 리모트 우선 팀입니다.',
+      '우리는 진정으로 의미 있는 이용 가능한 기술을 만드는 글로벌, 리모트 우선 팀입니다.',
     openRolesCount: '{count}개의 채용 공고가 있습니다',
     viewOpenRoles: '채용 중인 포지션 보기',
     latestNews: '최신 뉴스',
@@ -1079,7 +1079,7 @@ const ko = {
     errorSummaryTitle: '이 양식에 문제가 있습니다',
   },
   products: {
-    mentionDescription: '오픈소스 소셜 네트워크. 연합형, 광고 없음, 당신의 것.',
+    mentionDescription: '이용 가능한 소셜 네트워크. 연합형, 광고 없음, 당신의 것.',
     alloDescription: '그룹 채팅, 음성, 미디어를 지원하는 종단 간 암호화 메시징.',
     inboxDescription: '모든 Oxy 제품의 대화를 한곳에서.',
     aliaDescription: '당신의 비공개 AI 어시스턴트, 지능적이고 유용하며 프라이버시를 우선합니다.',

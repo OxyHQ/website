@@ -442,7 +442,7 @@ const fr = {
   },
   footer: {
     description:
-      "Oxy est un écosystème technologique open source qui construit des outils éthiques et axés sur la confidentialité au service de l'humanité. Des réseaux sociaux à l'IA, de la messagerie au logement — une technologie avec un but.",
+      'Un écosystème de technologie éthique. La majeure partie de notre code source est disponible sous la licence Breathe 1.0.',
     copyright: 'Fait avec 💚 sur la 🌎 par Oxy.',
     legal: 'Mentions légales',
     privacyPolicy: 'Politique de confidentialité',
@@ -472,15 +472,15 @@ const fr = {
     allInOneHeadingLine1: 'Construit pour tous,',
     allInOneHeadingLine2: 'pas seulement pour vous.',
     allInOneBody:
-      "Oxy existe parce que nous croyons que la technologie doit servir l'humanité, pas l'exploiter. À travers des projets communautaires et des outils open source, nous prouvons qu'aider les personnes et construire des systèmes durables ne sont pas des objectifs concurrents.",
+      "Oxy existe parce que nous croyons que la technologie doit servir l'humanité, pas l'exploiter. À travers des projets communautaires et des outils dont le code source est disponible, nous prouvons qu'aider les personnes et construire des systèmes durables ne sont pas des objectifs concurrents.",
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Tout est là, à portée de main.',
     tagsBody:
-      'Identité, confidentialité, paiements, réseaux sociaux, IA, recherche : chaque brique d’Oxy est open source et conçue pour fonctionner avec les autres. Faites-en bouger une.',
+      'Identité, confidentialité, paiements, réseaux sociaux, IA, recherche : la majeure partie de notre code source est disponible sous la licence Breathe 1.0, et conçue pour fonctionner avec les autres. Faites-en bouger une.',
     tagsRegionLabel: 'Les briques de l’écosystème Oxy',
     tagPrivacy: 'Confidentialité',
-    tagOpenSource: 'Open source',
+    tagOpenSource: 'Code source disponible',
     tagIdentity: 'Identité',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -671,7 +671,7 @@ const fr = {
       'Les principes qui guident tout ce que nous faisons — des fonctionnalités que nous livrons à la façon dont nous nous présentons chaque jour.',
     openRolesHeading: 'Postes ouverts',
     openRolesSubheading:
-      'Nous sommes une équipe mondiale, remote-first, qui construit une technologie open source qui compte.',
+      'Nous sommes une équipe mondiale, remote-first, qui construit une technologie dont le code source est disponible qui compte.',
     openRolesCount: 'Nous avons {count} postes ouverts',
     viewOpenRoles: 'Voir les postes ouverts',
     latestNews: 'Dernières actualités',
@@ -1101,7 +1101,8 @@ const fr = {
     errorSummaryTitle: 'Il y a un problème avec ce formulaire',
   },
   products: {
-    mentionDescription: 'Réseau social open source. Fédéré, sans publicité et à vous.',
+    mentionDescription:
+      'Réseau social dont le code source est disponible. Fédéré, sans publicité et à vous.',
     alloDescription:
       'Messagerie chiffrée de bout en bout avec discussions de groupe, voix et multimédia.',
     inboxDescription: 'Toutes vos conversations en un seul endroit, sur tous les produits Oxy.',

@@ -1,6 +1,6 @@
 # Oxy
 
-> Oxy is an independent, open-source ecosystem of ethical technology built to empower people, not exploit them.
+> Oxy is an ecosystem of ethical technology. Most of our code is source-available under the Breathe License 1.0.
 
 ## Primary pages
 

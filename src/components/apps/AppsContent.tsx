@@ -185,7 +185,7 @@ function ClosingSection() {
   return (
     <BannerCta
       title="Build on Oxy"
-      body="Every part of the ecosystem is open source, and the SDK is yours to use."
+      body="Every part of the ecosystem is source-available under the Breathe License 1.0, and the SDK is yours to use."
       primary={{ label: 'Get started building', href: '/developers/docs' }}
       secondary={{ label: 'Read the API reference', href: '/developers/docs/api' }}
       background={{ image: '/images/commons/crowd-poster.jpg', video: '/videos/commons-crowd.mp4' }}

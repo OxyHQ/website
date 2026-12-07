@@ -442,7 +442,7 @@ const de = {
   },
   footer: {
     description:
-      'Oxy ist ein Open-Source-Technologie-Ökosystem, das ethische, datenschutzfreundliche Werkzeuge im Dienst der Menschheit baut. Von sozialen Netzwerken bis KI, von Messaging bis Wohnen — Technologie mit Sinn.',
+      'Ein Ökosystem ethischer Technologie. Der größte Teil unseres Quellcodes ist unter der Breathe-Lizenz 1.0 quellzugänglich.',
     copyright: 'Mit 💚 auf der 🌎 von Oxy gemacht.',
     legal: 'Rechtliches',
     privacyPolicy: 'Datenschutzerklärung',
@@ -472,15 +472,15 @@ const de = {
     allInOneHeadingLine1: 'Gebaut für alle,',
     allInOneHeadingLine2: 'nicht nur für dich.',
     allInOneBody:
-      'Oxy existiert, weil wir glauben, dass Technologie der Menschheit dienen soll und sie nicht ausbeuten. Durch gemeinschaftsgetriebene Projekte und Open-Source-Werkzeuge zeigen wir, dass Menschen zu helfen und nachhaltige Systeme zu bauen keine konkurrierenden Ziele sind.',
+      'Oxy existiert, weil wir glauben, dass Technologie der Menschheit dienen soll und sie nicht ausbeuten. Durch gemeinschaftsgetriebene Projekte und quellzugängliche Werkzeuge zeigen wir, dass Menschen zu helfen und nachhaltige Systeme zu bauen keine konkurrierenden Ziele sind.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Alles hier gehört dir.',
     tagsBody:
-      'Identität, Privatsphäre, Zahlungen, soziale Netzwerke, KI, Forschung – jeder Teil von Oxy ist Open Source und dafür gemacht, mit den anderen zusammenzuspielen. Stoß einen davon an.',
+      'Identität, Privatsphäre, Zahlungen, soziale Netzwerke, KI, Forschung – der größte Teil unseres Codes ist unter der Breathe-Lizenz 1.0 quellzugänglich und dafür gemacht, mit den anderen zusammenzuspielen. Stoß einen davon an.',
     tagsRegionLabel: 'Die Bausteine des Oxy-Ökosystems',
     tagPrivacy: 'Privatsphäre',
-    tagOpenSource: 'Open Source',
+    tagOpenSource: 'Quellzugänglich',
     tagIdentity: 'Identität',
     tagAi: 'Oxy AI',
     tagFairCoin: 'FairCoin',
@@ -673,7 +673,7 @@ const de = {
       'Die Prinzipien, die alles leiten, was wir tun — von den Funktionen, die wir ausliefern, bis dazu, wie wir jeden Tag auftreten.',
     openRolesHeading: 'Offene Stellen',
     openRolesSubheading:
-      'Wir sind ein globales, remote-first Team, das Open-Source-Technologie baut, die zählt.',
+      'Wir sind ein globales, remote-first Team, das quellzugängliche Technologie baut, die zählt.',
     openRolesCount: 'Wir haben {count} offene Stellen',
     viewOpenRoles: 'Offene Stellen ansehen',
     latestNews: 'Neueste Nachrichten',
@@ -1103,7 +1103,7 @@ const de = {
     errorSummaryTitle: 'Mit diesem Formular stimmt etwas nicht',
   },
   products: {
-    mentionDescription: 'Open-Source-Soziales-Netzwerk. Föderiert, werbefrei und ganz dir.',
+    mentionDescription: 'Quellzugängliches soziales Netzwerk. Föderiert, werbefrei und ganz dir.',
     alloDescription: 'Ende-zu-Ende-verschlüsseltes Messaging mit Gruppenchats, Stimme und Medien.',
     inboxDescription: 'Alle deine Gespräche an einem Ort, über jedes Oxy-Produkt hinweg.',
     aliaDescription:

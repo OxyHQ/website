@@ -123,7 +123,7 @@ export const productNavDropdown: NavDropdown = {
       },
       {
         href: 'https://github.com/OxyHQ',
-        title: 'Open source',
+        title: 'Source available',
         description: 'Read, run and challenge the code behind the claims',
         icon: 'github',
       },
@@ -244,7 +244,7 @@ export const resourcesNavDropdown: NavDropdown = {
           image: '/images/apps/status.svg',
         },
         {
-          title: 'Open source',
+          title: 'Source available',
           description: 'Read and run what we ship',
           href: 'https://github.com/OxyHQ',
           icon: 'github',
@@ -256,7 +256,7 @@ export const resourcesNavDropdown: NavDropdown = {
     heading: 'Discover',
     links: [
       { label: 'All products', href: '/apps' },
-      { label: 'Open source', href: 'https://github.com/OxyHQ' },
+      { label: 'Source available', href: 'https://github.com/OxyHQ' },
       { label: 'Changelog', href: '/changelog' },
       { label: 'Newsroom', href: '/newsroom' },
     ],
@@ -429,7 +429,7 @@ export const technologiesNavSidePanel: NavSidePanel = {
   heading: 'Explore',
   links: [
     { label: 'All products', href: '/apps' },
-    { label: 'Open source', href: 'https://github.com/OxyHQ' },
+    { label: 'Source available', href: 'https://github.com/OxyHQ' },
     { label: 'Developer platform', href: '/developers' },
     { label: 'Status page', href: '/status' },
   ],
@@ -784,7 +784,7 @@ export const defaultFooterColumns: FooterColumn[] = [
       { label: 'API reference', href: '/developers/docs/api' },
       { label: 'Academy', href: '/academy' },
       { label: 'Bloom components', href: '/developers/docs/bloom/components/' },
-      { label: 'Open source', href: 'https://github.com/OxyHQ', isExternal: true },
+      { label: 'Source available', href: 'https://github.com/OxyHQ', isExternal: true },
     ],
   },
   {

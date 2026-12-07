@@ -7,10 +7,10 @@ import StartupProgramDialog from './StartupProgramDialog';
 const PROGRAM_CARDS: readonly PhotoCard[] = [
   {
     image: '/partners/ton.avif',
-    title: 'Open source partners',
+    title: 'Source-available partners',
     description:
-      'Build and maintain open-source projects that extend the Oxy ecosystem, from SDKs and integrations to self-hosted deployments.',
-    link: { label: 'Become an open source partner', href: '#become-a-partner' },
+      'Build and maintain source-available projects that extend the Oxy ecosystem, from SDKs and integrations to self-hosted deployments.',
+    link: { label: 'Become a source-available partner', href: '#become-a-partner' },
   },
   {
     image: '/partners/alejandra.avif',
@@ -23,7 +23,7 @@ const PROGRAM_CARDS: readonly PhotoCard[] = [
     image: '/partners/desiree.avif',
     title: 'Education partners',
     description:
-      'Bring open-source tools, digital literacy, and the Oxy ecosystem into classrooms, workshops, and university programs.',
+      'Source-available tools, digital literacy, and the Oxy ecosystem in classrooms, workshops, and university programs.',
     link: { label: 'Become an education partner', href: '#become-a-partner' },
   },
   {
