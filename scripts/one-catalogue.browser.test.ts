@@ -1044,8 +1044,105 @@ try {
     (await pricingOne.getByTestId('one-price').count()) === 0,
     'Pricing must not invent an unconfigured One price',
   );
+  // The price schedule the Terms (25.2.1) point at: all four tables, in every audience tab,
+  // in the prerendered HTML and in the running app, in English, Spanish and Catalan.
+  const schedules = [
+    {
+      path: '/one/',
+      heading: 'Plan prices and features',
+      figures: ['US$5.99', 'US$57.50', 'US$2.99', 'US$1,622.40', 'US$5,750.40', '200,000 + 15,000'],
+      terms: '/transparency/legal/terms/#section-24-heading-6',
+      boost: 'section 23.6',
+    },
+    {
+      path: '/es/one/',
+      heading: 'Precios y funciones de los planes',
+      figures: [
+        '5,99 US$',
+        '57,50 US$',
+        '2,99 US$',
+        '1.622,40 US$',
+        '5.750,40 US$',
+        '200.000 + 15.000',
+      ],
+      terms: '/es/transparency/legal/terms/#section-24-heading-6',
+      boost: 'la sección 23.6',
+    },
+    {
+      path: '/ca/one/',
+      heading: 'Preus i funcions dels plans',
+      figures: [
+        '5,99 US$',
+        '57,50 US$',
+        '2,99 US$',
+        '1.622,40 US$',
+        '5.750,40 US$',
+        '200.000 + 15.000',
+      ],
+      terms: '/ca/transparency/legal/terms/#section-24-heading-6',
+      boost: 'la secció 23.6',
+    },
+  ];
+  for (const schedule of schedules) {
+    const html = await (await fetch(`${origin}${schedule.path}`)).text();
+    assert(
+      html.includes('id="price-schedule"') && html.includes(schedule.heading),
+      `${schedule.path} must prerender the price schedule`,
+    );
+    for (const figure of schedule.figures)
+      assert(html.includes(figure), `${schedule.path} must prerender ${figure}`);
+    await page.goto(`${origin}${schedule.path}`, { waitUntil: 'networkidle' });
+    const section = page.locator('#price-schedule');
+    await section.waitFor();
+    assert(
+      (await section.getByRole('heading', { name: schedule.heading, exact: true }).count()) === 1,
+      `${schedule.path} schedule heading missing`,
+    );
+    assert(
+      (await section.locator('[data-price-schedule-table]').count()) === 4 &&
+        (await section.getByRole('table').count()) === 4,
+      `${schedule.path} must show all four plan tables`,
+    );
+    const text = await section.innerText();
+    for (const figure of schedule.figures)
+      assert(text.includes(figure), `${schedule.path} must show ${figure}`);
+    assert(
+      !/\bA6\b|old [A-F]\d|\b[A-F][1-9]\.\d\b|removed from the Terms/.test(text),
+      `${schedule.path} must not publish the Terms extract's editorial markers`,
+    );
+    assert(
+      (await section
+        .getByRole('link', { name: schedule.boost, exact: true })
+        .getAttribute('href')) === schedule.terms,
+      `${schedule.path} Boost allowance must link the Terms section`,
+    );
+    // The same tables whichever audience tab is selected above.
+    await page
+      .getByRole('tab', { name: /Business|Empresa|Empreses|Negocio/ })
+      .first()
+      .click();
+    assert(
+      (await section.getByRole('table').count()) === 4,
+      `${schedule.path} schedule must not depend on the audience tab`,
+    );
+    assert(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `${schedule.path} schedule overflows the desktop viewport`,
+    );
+  }
+  // A link to #price-schedule (Terms 25.2.1) lands on the schedule.
+  await page.goto(`${origin}/one/#price-schedule`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => {
+    const top = document.getElementById('price-schedule')?.getBoundingClientRect().top;
+    return top !== undefined && top < innerHeight / 2;
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    'The price schedule overflows the mobile viewport',
+  );
   console.log(
-    '[one-catalogue] passed: production route, SDK fixtures, disabled checkout, SDK final tax-inclusive monthly price, bundle subscriptions and shared storage, monthly/annual availability, desktop/mobile limits',
+    '[one-catalogue] passed: production route, SDK fixtures, disabled checkout, SDK final tax-inclusive monthly price, bundle subscriptions and shared storage, monthly/annual availability, the EN/ES/CA price schedule, desktop/mobile limits',
   );
 } finally {
   await browser?.close();

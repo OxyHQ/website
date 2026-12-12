@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
 import PricingFaqSection from '../components/pricing/PricingFaqSection';
+import PriceScheduleSection from '../components/pricing/PriceScheduleSection';
 import PricingPathsSection from '../components/pricing/PricingPathsSection';
 import OnePlansSection, { type PlanAudience } from '../components/pricing/OnePlansSection';
 import PricingSubNav from '../components/pricing/PricingSubNav';
@@ -91,6 +92,7 @@ export default function OnePage() {
         <PricingFaqSection audience={audience} personalMode={personalMode} />
         <PricingPathsSection audience={audience} />
       </div>
+      <PriceScheduleSection />
 
       {/* Structured data: BreadcrumbList, Product with monthly Offers, FAQPage */}
       <StructuredData
