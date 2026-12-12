@@ -46,7 +46,7 @@ bun run legal:sync --slug legal-x --file path/to/x.cms.json   # one document, ev
 
 A document that fails a guard is logged as `[legal-sync] refused …`, left as it is, and the boot goes on; the deploy is green and the row stays old, so read the log (`bun run legal:sync --dry-run` prints the same reason and exits 1).
 
-- **Spec** (`LEGAL_PAGES` in `legalPages.ts`): the section count and the headings behind pinned anchors. Section `n` renders as `#section-n`, and those anchors are linked from the Terms, product pages and sent emails (Terms: `#section-12` Paid services, `#section-26` Annex D, `#section-27` Annex C, `#section-28` Annex E).
+- **Spec** (`LEGAL_PAGES` in `legalPages.ts`): the section count and the headings behind pinned anchors. Section `n` renders as `#section-n`, and those anchors are linked from the Terms, product pages and sent emails (Terms: `#section-12` Paid services, `#section-24` Federation, recommendations, badges and paid promotion, `#section-25` Payments for merchants and wallets, `#section-26` Bundles, credits and storage, `#section-27` Model withdrawal form).
 - **Published structure**: every section already in the row keeps its place and heading. A section can be appended; none can be dropped, renamed or reordered.
 - **Translation**: its section count differs from the English, or its `sourceHash` is not that English. A refused English document leaves its translations untouched.
 
@@ -54,4 +54,4 @@ A page outside `LEGAL_PAGES` synced with `--slug`/`--file` is specced from its o
 
 ### A deliberate restructure
 
-A change that drops, renames or reorders published sections updates `LEGAL_PAGES` and sets `restructuredFrom` to the exact headings published now. The sync replaces a row showing those headings and keeps refusing any other. Anchors that disappear from a page but are linked from outside go in `retiredLegalAnchor` (`src/lib/transparency.ts`), which sends readers to where the text moved: `#section-29` of the Terms, once the Spanish Annex E, now opens `/es/transparency/legal/terms/#section-28`.
+A change that drops, renames or reorders published sections updates `LEGAL_PAGES` and sets `restructuredFrom` to the exact headings published now. The sync replaces a row showing those headings and keeps refusing any other. Anchors that disappear from a page but are linked from outside go in `retiredLegalAnchor` (`src/lib/transparency.ts`), which sends readers to where the text moved, in the language they are reading: `#section-29` of the Terms (once Annex F) now opens `#section-12`, and `#section-28` (once Annex E) opens `#section-26-heading-4`.

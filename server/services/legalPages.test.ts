@@ -488,7 +488,7 @@ describe('resolveLegalSpec', () => {
   });
 });
 
-describe('the Terms clauses of the unified document', () => {
+describe('the Terms clauses of the generic document', () => {
   const clause = async (index: number, start: string) => {
     const terms = (await Bun.file(
       new URL('../../content/legal/terms.cms.json', import.meta.url),
@@ -499,42 +499,40 @@ describe('the Terms clauses of the unified document', () => {
     return html.slice(from, html.indexOf('</p>', from));
   };
 
-  test('A4.3 sits in Annex A after A4.2, before A5, with no heading of its own', async () => {
-    const annexA = String(
+  test('23.4.3 sits in section 23 after 23.4.2, before 23.5, with no heading of its own', async () => {
+    const section = String(
       (
         (await Bun.file(new URL('../../content/legal/terms.cms.json', import.meta.url)).json()) as {
           sections: { content: string }[];
         }
       ).sections[23].content,
     );
-    expect(annexA).toMatch(
-      /<p>A4\.2 .*?<\/p><p>A4\.3 <strong>Informational boxes\.<\/strong> .*?<\/p><h3>A5\. /,
+    expect(section).toMatch(
+      /<p>23\.4\.2 .*?<\/p><p>23\.4\.3 <strong>Informational boxes\.<\/strong> .*?<\/p><h3>23\.5 /,
     );
-    expect(await clause(23, 'A4.3')).toContain(
+    expect(await clause(23, '23.4.3')).toContain(
       "do not change the visibility or ranking of users' posts",
     );
   });
 
-  test('B4.1A sits in Annex B between B4.1 and B4.2', async () => {
-    const annexB = String(
+  test('24.4.1A sits in section 24 between 24.4.1 and 24.4.2', async () => {
+    const section = String(
       (
         (await Bun.file(new URL('../../content/legal/terms.cms.json', import.meta.url)).json()) as {
           sections: { content: string }[];
         }
       ).sections[24].content,
     );
-    expect(annexB).toMatch(/<p>B4\.1 .*?<\/p><p>B4\.1A .*?<\/p><p>B4\.2 /);
-    expect(await clause(24, 'B4.1A')).toContain('Oxy never holds it');
+    expect(section).toMatch(/<p>24\.4\.1 .*?<\/p><p>24\.4\.1A .*?<\/p><p>24\.4\.2 /);
+    expect(await clause(24, '24.4.1A')).toContain('Oxy never holds it');
   });
 
-  test('D6.3 follows D6.2 in Annex D and states the allowance', async () => {
-    const text = await clause(25, 'D6.3');
-    expect(text).toContain('Business Boost allowance');
-    expect(text).toContain(
-      "which the organisation's Mention accounts can spend on the posts they choose",
-    );
-    expect(text).toContain('US$50');
-    expect(text).toContain('Mention does not add a label to boosted posts');
+  test('25.6.3 follows 25.6.2 in section 25 and states the allowance', async () => {
+    const text = await clause(25, '25.6.3');
+    expect(text).toContain('Promotion allowance');
+    expect(text).toContain("which the organisation's accounts can spend on the posts they choose");
+    expect(text).toContain('amount shown at checkout');
+    expect(text).toContain('adds no label of its own to boosted posts');
     expect(text).not.toContain('sponsored placement or paid Boost');
   });
 });

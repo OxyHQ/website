@@ -214,7 +214,14 @@ try {
   try {
     const staticPage = await noScript.newPage();
     for (const [path, title, sections, hash, heading, updated] of [
-      ['terms', 'Terms & Conditions', 29, 'section-25', 'Annex B: Peable', '12 December 2026'],
+      [
+        'terms',
+        'Terms & Conditions',
+        27,
+        'section-25',
+        '24. Payments for merchants and wallets',
+        '12 December 2026',
+      ],
       ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '12 December 2026'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
@@ -224,47 +231,50 @@ try {
       assert.equal(await staticPage.locator(`#${hash}`).textContent(), heading);
       assert.equal(await staticPage.getByText(`Last updated ${updated}.`).count(), 1);
       if (path === 'terms') {
-        assert.equal(await staticPage.locator('#section-24-heading-6').textContent(), 'A6. Boost');
+        assert.equal(
+          await staticPage.locator('#section-24-heading-6').textContent(),
+          '23.6 Boost (paid promotion)',
+        );
         assert.equal(
           await staticPage.locator('#section-24-heading-7').textContent(),
-          'A7. Verified check',
+          '23.7 Verified check',
         );
-        assert.equal(await staticPage.locator('#section-26').textContent(), 'Annex D: Oxy One');
+        assert.equal(
+          await staticPage.locator('#section-26').textContent(),
+          '25. Bundles, credits and storage',
+        );
         assert.equal(
           await staticPage.locator('#section-27').textContent(),
-          'Annex C: Model withdrawal form',
+          'Model withdrawal form',
         );
-        assert.equal(
-          await staticPage.locator('#section-28').textContent(),
-          'Annex E: Gemies credits',
-        );
-        // Annex F (Allo Plus) is section 29, which reuses the retired Spanish anchor.
-        assert.equal(await staticPage.locator('#section-29').textContent(), 'Annex F: Allo Plus');
+        // The per-product annexes (sections 28 and 29) are gone: their anchors are retired.
+        assert.equal(await staticPage.locator('#section-28').count(), 0);
+        assert.equal(await staticPage.locator('#section-29').count(), 0);
         assert.equal(await staticPage.getByText('Créditos de Gemies').count(), 0);
         assert.equal(await staticPage.getByText(/traducción de conveniencia/).count(), 0);
         assert.equal(
           await staticPage
             .getByText(
-              /^A4\.3 Informational boxes\. Mention may show its own informational boxes on certain current topics\. They are editorial content of Oxy Platforms, Inc\./,
+              /^23\.4\.3 Informational boxes\. A Service may show its own informational boxes on certain current topics\. They are editorial content of Oxy Platforms, Inc\./,
             )
             .count(),
           1,
         );
         assert.equal(
           await staticPage
-            .getByText(/Opinions attributed to third parties are theirs, not Mention's\.$/)
+            .getByText(/Opinions attributed to third parties are theirs, not the Service's\.$/)
             .count(),
           1,
         );
-        // A4.3 is a paragraph of Annex A, not a heading: A5 keeps its place.
+        // 23.4.3 is a paragraph of section 23, not a heading: 23.5 keeps its place.
         assert.equal(
           await staticPage.locator('#section-24-heading-5').textContent(),
-          'A5. Mention Plus',
+          '23.5 Paid plans never buy reputation or reach',
         );
         assert.equal(
           await staticPage
             .getByText(
-              /^B4\.1A Donations to verified non-profits: 0%\. Oxy charges no Peable fee on donations made through Peable or Mention to a charity or non-profit that Oxy has verified as a registered non-profit with no sanctions or terrorist-financing listings\. The donation goes straight to the charity's own account; Oxy never holds it\./,
+              /^24\.4\.1A Donations to verified non-profits: 0%\. Oxy charges no Peable fee on donations made through Peable or a Service that uses it to a charity or non-profit that Oxy has verified as a registered non-profit with no sanctions or terrorist-financing listings\. The donation goes straight to the charity's own account; Oxy never holds it\./,
             )
             .count(),
           1,
@@ -279,25 +289,27 @@ try {
         );
         assert.equal(
           await staticPage.locator('#section-26-heading-6').textContent(),
-          'D6. Mention Plus, the check, and Boost',
+          '25.6 Paid promotion and reputation in bundles',
         );
         assert.equal(
           await staticPage
             .getByText(
-              /^D6\.3 Business Boost allowance\. Each paid Business plan includes Boost worth US\$50 a month \(or the equivalent shown at checkout in your currency\), which the organisation's Mention accounts can spend on the posts they choose\./,
+              /^25\.6\.3 Promotion allowance\. Each paid Business plan includes a monthly Boost allowance, in the amount shown at checkout in your currency, which the organisation's accounts can spend on the posts they choose\./,
             )
             .count(),
           1,
         );
         assert.equal(await staticPage.getByText(/sponsored placement or paid Boost/).count(), 0);
         assert.equal(
-          await staticPage.getByText(/Mention does not add a label to boosted posts\./).count(),
+          await staticPage
+            .getByText(/The Service adds no label of its own to boosted posts\./)
+            .count(),
           1,
         );
         assert.equal(
           await staticPage
             .getByText(
-              'B5.13 Records. Peable logs each measure taken under this section, with its reason.',
+              '24.5.13 Records. Peable logs each measure taken under this section, with its reason.',
               { exact: true },
             )
             .count(),
@@ -307,14 +319,14 @@ try {
     }
     // Locale documents exist when the build could read which locales are ready.
     if (existsSync(new URL('../dist/es/transparency/legal/terms/index.html', import.meta.url))) {
-      const response = await staticPage.goto(`${origin}/es/transparency/legal/terms/#section-28`);
+      const response = await staticPage.goto(`${origin}/es/transparency/legal/terms/#section-26`);
       assert.equal(response?.status(), 200);
       assert.equal(await staticPage.locator('html').getAttribute('lang'), 'es');
       assert.equal(await staticPage.locator('main h1').textContent(), 'Términos y condiciones');
-      assert.equal(await staticPage.locator('main h2[id^="section-"]').count(), 29);
+      assert.equal(await staticPage.locator('main h2[id^="section-"]').count(), 27);
       assert.equal(
-        await staticPage.locator('#section-28').textContent(),
-        'Anexo E: Créditos de Gemies',
+        await staticPage.locator('#section-26').textContent(),
+        '25. Paquetes, créditos y almacenamiento',
       );
       assert.equal(await staticPage.locator('[data-legal-translation-notice]').count(), 1);
       assert.equal(
@@ -330,16 +342,18 @@ try {
     await noScript.close();
   }
 
-  // #section-29 is Annex F (Allo Plus) now, so an old link to it stays on the English Terms.
+  // #section-29 was Annex F (Allo Plus): the anchor is retired and opens the paid services section in the same language.
   await page.goto(`${origin}/transparency/legal/terms/#section-29`);
   await page.getByRole('heading', { level: 1, name: 'Terms & Conditions' }).waitFor();
-  await page.getByRole('heading', { name: 'Annex F: Allo Plus' }).waitFor();
+  await page.getByRole('heading', { name: '11. Paid services' }).waitFor();
+  await page.waitForURL((url) => url.hash === '#section-12');
   assert.equal(new URL(page.url()).pathname, '/transparency/legal/terms/');
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-  // A Spanish reader of the Spanish Terms can switch back to English.
+  // #section-28 was Annex E (Gemies credits): it opens Credits, in Spanish for a Spanish reader.
   await page.goto(`${origin}/es/transparency/legal/terms/#section-28`);
   await page.getByRole('heading', { level: 1, name: 'Términos y condiciones' }).waitFor();
-  await page.getByRole('heading', { name: 'Anexo E: Créditos de Gemies' }).waitFor();
+  await page.getByRole('heading', { name: '25. Paquetes, créditos y almacenamiento' }).waitFor();
+  await page.waitForURL((url) => url.hash === '#section-26-heading-4');
   await page.locator('[data-legal-translation-notice]').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'), 'es');
   await page.getByRole('navigation', { name: 'Índice' }).waitFor();
@@ -351,10 +365,15 @@ try {
   await page.getByRole('link', { name: 'Leer la versión en inglés' }).click();
   await page.waitForURL((url) => url.pathname === '/transparency/legal/terms/');
   await page.getByRole('heading', { level: 1, name: 'Terms & Conditions' }).waitFor();
-  await page.getByRole('heading', { name: 'Annex E: Gemies credits' }).waitFor();
+  await page.getByRole('heading', { name: '25. Bundles, credits and storage' }).waitFor();
   assert.equal(await page.locator('[data-legal-translation-notice]').count(), 0);
-  assert.equal(await page.getByRole('heading', { name: 'Anexo E: Créditos de Gemies' }).count(), 0);
-  console.log('PASS legal locales: Annex F anchor, Spanish reader and the way back to English');
+  assert.equal(
+    await page.getByRole('heading', { name: '25. Paquetes, créditos y almacenamiento' }).count(),
+    0,
+  );
+  console.log(
+    'PASS legal locales: retired Annex anchors, Spanish reader and the way back to English',
+  );
 
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const picker = page.getByRole('dialog', { name: 'Settings', exact: true });

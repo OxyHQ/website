@@ -5,7 +5,6 @@ import { usePage } from '../api/hooks';
 import { sanitizeCmsHtml } from '../lib/sanitizeCmsHtml';
 import { canonicalHref } from '../lib/canonicalPath';
 import { DEFAULT_LOCALE, useTranslation } from '../lib/i18n';
-import { localeFromPath } from '../lib/i18n/locale-preference';
 import { useNavigate } from '../lib/navigation';
 import {
   hasLegalTranslation,
@@ -86,12 +85,8 @@ function LegalDocument({ document }: { document: (typeof LEGAL_DOCUMENTS)[number
     }
     const moved = retiredLegalAnchor(document.slug, id);
     if (!moved) return;
-    const pathLocale = localeFromPath(location.pathname);
-    const next =
-      pathLocale && hasLegalTranslation(document.slug, pathLocale) ? pathLocale : moved.locale;
-    navigate(`/${next}/transparency/legal/${document.slug}${location.search}#${moved.anchor}`, {
-      replace: true,
-    });
+    // Same page, same language: only the anchor moved.
+    navigate(`${location.pathname}${location.search}#${moved.anchor}`, { replace: true });
   }, [sections, document.slug, location.pathname, location.search, navigate]);
   // A 404 means the CMS holds no page for this document yet (not published),
   // which is a state of its own; only other failures are a load error.
