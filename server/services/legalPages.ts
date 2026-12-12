@@ -67,19 +67,23 @@ export interface LegalPageSpec {
 }
 
 /**
- * `restructuredFrom` below is the structure published before the documents moved
- * from same-page second-language blocks to translated copies (3 December 2026).
+ * `restructuredFrom` of the Terms below is the structure published until
+ * 12 December 2026, with one annex per product (Annex A to F), before the Terms
+ * became one generic document with sections 23 to 25 and a model withdrawal form.
+ * The other documents' lists are older structures (3 December 2026: documents
+ * moved from same-page second-language blocks to translated copies).
  */
 export const LEGAL_PAGES: readonly LegalPageSpec[] = [
   {
     file: 'terms.cms.json',
     slug: 'legal-terms',
-    sectionCount: 29,
+    sectionCount: 27,
     anchors: {
       12: '11. Paid services',
-      26: 'Annex D: Oxy One',
-      27: 'Annex C: Model withdrawal form',
-      28: 'Annex E: Gemies credits',
+      24: '23. Federation, recommendations, badges and paid promotion',
+      25: '24. Payments for merchants and wallets',
+      26: '25. Bundles, credits and storage',
+      27: 'Model withdrawal form',
     },
     translations: LEGAL_TRANSLATION_LOCALES,
     restructuredFrom: [
@@ -111,7 +115,7 @@ export const LEGAL_PAGES: readonly LegalPageSpec[] = [
       'Annex D: Oxy One',
       'Annex C: Model withdrawal form',
       'Annex E: Gemies credits',
-      'Anexo E: Créditos de Gemies',
+      'Annex F: Allo Plus',
     ],
   },
   {

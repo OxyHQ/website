@@ -59,9 +59,9 @@ describe('transparency document migration', () => {
   });
   test('retired legal pages fall through and the unified CMS sections stay anchored', () => {
     for (const [slug, document, index, heading] of [
-      ['mention-terms', terms, 24, 'Annex A: Mention'],
+      ['mention-terms', terms, 24, '23. Federation, recommendations, badges and paid promotion'],
       ['mention-privacy', privacy, 11, '10. Mention'],
-      ['peable-terms', terms, 25, 'Annex B: Peable'],
+      ['peable-terms', terms, 25, '24. Payments for merchants and wallets'],
       ['peable-privacy', privacy, 12, '11. Peable'],
     ] as const) {
       expect(LEGAL_DOCUMENTS.some((document) => document.slug.startsWith(slug))).toBe(false);
@@ -76,11 +76,9 @@ describe('transparency document migration', () => {
         }
       }
     }
-    expect(terms.sections).toHaveLength(29);
-    expect(terms.sections[25]?.heading).toBe('Annex D: Oxy One');
-    expect(terms.sections[26]?.heading).toBe('Annex C: Model withdrawal form');
-    expect(terms.sections[27]?.heading).toBe('Annex E: Gemies credits');
-    expect(terms.sections[28]?.heading).toBe('Annex F: Allo Plus');
+    expect(terms.sections).toHaveLength(27);
+    expect(terms.sections[25]?.heading).toBe('25. Bundles, credits and storage');
+    expect(terms.sections[26]?.heading).toBe('Model withdrawal form');
     expect(privacy.sections).toHaveLength(22);
   });
   test('the CrowdSource legal documents are listed, redirected from /legal and published from their CMS files', () => {
@@ -101,14 +99,43 @@ describe('transparency document migration', () => {
     expect(crowdsourceCouncil.description).toContain('template');
     expect(crowdsourceApi.description).toContain('template');
   });
-  test('Annex A lists the paid Mention tools without a theme perk', () => {
-    const annex = String(terms.sections[23].content);
-    const benefits = annex.match(/<p>A5\.3 .*?<\/p>/)?.[0];
-    expect(benefits).toContain('advanced insights');
-    expect(benefits).toContain('scheduled posts');
-    expect(benefits).toContain('editing posts');
-    expect(benefits).toContain('longer videos');
-    expect(benefits).not.toMatch(/theme|monochrome/i);
+  test('the Terms are one generic document: no per-product annex and every cross-reference resolves', () => {
+    const text = terms.sections.map((section) => String(section.content)).join('\n');
+    expect(text).not.toMatch(/\bAnnex\b/);
+    expect(text).not.toMatch(
+      /\b(?:Mention Plus|Allo Plus|Gemies credits|Oxy One|Mercaria)\b.*\bAnnex\b/,
+    );
+    const ids = new Set<string>();
+    for (const section of terms.sections) {
+      for (const match of String(section.content).matchAll(/<(?:p|h3)>(\d+(?:\.\d+)+A?)\s/g))
+        ids.add(match[1]);
+    }
+    const sections = new Set(
+      terms.sections
+        .map((section) => /^(\d+)\./.exec(String(section.heading))?.[1])
+        .filter(Boolean),
+    );
+    const plain = text.replace(/<[^>]+>/g, ' ');
+    for (const match of plain.matchAll(
+      /\bsections?\s+(\d+(?:\.\d+){0,2}A?(?:(?:,\s*|\s+and\s+|\s+to\s+)\d+(?:\.\d+){0,2}A?)*)/g,
+    )) {
+      for (const reference of match[1].match(/\d+(?:\.\d+){0,2}A?/g) ?? []) {
+        expect(reference.includes('.') ? ids.has(reference) : sections.has(reference)).toBe(true);
+      }
+    }
+  });
+  test('the Terms keep the non-negotiable paid-feature protections in section 11', () => {
+    const paid = String(terms.sections[11].content);
+    expect(String(terms.sections[11].heading)).toBe('11. Paid services');
+    for (const phrase of [
+      'Cancel in one click',
+      'Right of withdrawal (14 days)',
+      'Immediate access',
+      'I request immediate access to the credits and I acknowledge that I lose my 14-day right of withdrawal',
+      'Paid plans never buy safety or reputation',
+    ]) {
+      expect(paid).toContain(phrase);
+    }
   });
   test('company marketing routes and unknown documents are not redirected', () => {
     for (const path of [
@@ -224,13 +251,13 @@ describe('translated legal documents', () => {
       expect(text).not.toMatch(/ \/ (Proveedor|Responsable|Reglas|Catálogo|Contenido)/);
     }
   });
-  test('Annex E is English on the English Terms and Spanish on the Spanish ones', async () => {
+  test('Bundles, credits and storage is English on the English Terms and Spanish on the Spanish ones', async () => {
     const english = await readLegalPublication('terms', 'en');
     const spanish = await readLegalPublication('terms', 'es');
-    expect(english.sections[27]?.heading).toBe('Annex E: Gemies credits');
-    expect(english.sections[27]?.content).not.toContain('section-29');
-    expect(spanish.sections[27]?.heading).toBe('Anexo E: Créditos de Gemies');
-    expect(spanish.sections[27]?.content).toContain(
+    expect(english.sections[25]?.heading).toBe('25. Bundles, credits and storage');
+    expect(english.sections[25]?.content).not.toContain('section-29');
+    expect(spanish.sections[25]?.heading).toBe('25. Paquetes, créditos y almacenamiento');
+    expect(spanish.sections[11]?.content).toContain(
       'Solicito el acceso inmediato a los créditos y reconozco que perderé mi derecho de desistimiento de 14 días',
     );
   });
@@ -244,12 +271,12 @@ describe('translated legal documents', () => {
         copy: (locale === 'es' ? es : en).legalDocument,
       });
     const english = await render('terms', 'en');
-    expect(english).not.toContain('Créditos de Gemies');
+    expect(english).not.toContain('Paquetes, créditos y almacenamiento');
     expect(english).not.toContain('data-legal-translation-notice');
     expect(english).toContain('href="/es/transparency/legal/terms/" hreflang="es"');
     expect(english).toContain('href="/transparency/legal/privacy/"');
     const spanish = await render('terms', 'es');
-    expect(spanish).toContain('Anexo E: Créditos de Gemies');
+    expect(spanish).toContain('25. Paquetes, créditos y almacenamiento');
     expect(spanish).toContain(es.legalDocument.englishPrevails);
     expect(spanish).toContain('href="/es/transparency/legal/privacy/"');
     // The policies without a translation keep their English address.
@@ -261,7 +288,7 @@ describe('translated legal documents', () => {
       'data-legal-translation-notice',
     );
   });
-  test('notices, links and the retired Spanish anchor', () => {
+  test('notices, links and the retired Terms anchors', () => {
     expect(legalTranslationNotice('terms', 'es')).toBe('englishPrevails');
     expect(legalTranslationNotice('terms', 'en')).toBeNull();
     // French readers are shown the English text itself.
@@ -274,14 +301,22 @@ describe('translated legal documents', () => {
     expect(localizeLegalHref('/transparency/legal/terms/', 'en')).toBe(
       '/transparency/legal/terms/',
     );
-    expect(retiredLegalAnchor('terms', 'section-29')).toEqual({
-      locale: 'es',
-      anchor: 'section-28',
-    });
-    expect(retiredLegalAnchor('terms', 'section-29-heading-3')?.anchor).toBe(
-      'section-28-heading-3',
-    );
-    expect(retiredLegalAnchor('terms', 'section-28')).toBeNull();
+    // Annex F (Allo Plus) and the old Spanish-only Annex E go to the paid services section.
+    expect(retiredLegalAnchor('terms', 'section-29')).toEqual({ anchor: 'section-12' });
+    expect(retiredLegalAnchor('terms', 'section-29-heading-3')?.anchor).toBe('section-12');
+    // Annex E (Gemies credits) goes to Credits; A8 goes to Our software.
+    expect(retiredLegalAnchor('terms', 'section-28')).toEqual({ anchor: 'section-26-heading-4' });
+    expect(retiredLegalAnchor('terms', 'section-24-heading-8')?.anchor).toBe('section-16');
+    // Anchors that kept their place are never retired.
+    for (const kept of [
+      'section-12',
+      'section-24',
+      'section-25-heading-2',
+      'section-26',
+      'section-27',
+    ]) {
+      expect(retiredLegalAnchor('terms', kept)).toBeNull();
+    }
     expect(retiredLegalAnchor('privacy', 'section-29')).toBeNull();
   });
 });

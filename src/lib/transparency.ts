@@ -114,16 +114,29 @@ export function localizeLegalHref(href: string, locale: string): string {
 }
 
 /**
- * Anchors that left their page but are still linked from outside. The Spanish
- * Annex E was section 29 of the English Terms until it became section 28 of the
- * Spanish ones. Returns where `anchor` (and its sub-headings) lives now.
+ * Anchors of the Terms that left the page when the per-product annexes became
+ * one generic document (12 December 2026) and are still linked from outside.
+ * Each rule applies only when the anchor no longer exists on the page, so the
+ * anchors that kept their place (sections 12, 24, 25, 26 and 27, and their
+ * sub-headings) never reach it.
  */
-export function retiredLegalAnchor(
-  slug: string,
-  anchor: string,
-): { locale: string; anchor: string } | null {
-  if (slug !== 'terms' || !/^section-29(?:$|-)/.test(anchor)) return null;
-  return { locale: 'es', anchor: anchor.replace('section-29', 'section-28') };
+const RETIRED_TERMS_ANCHORS: ReadonlyArray<readonly [RegExp, string]> = [
+  // Annex F (Allo Plus) and the old Spanish-only Annex E: paid plans are section 11.
+  [/^section-29(?:$|-)/, 'section-12'],
+  // Annex E (Gemies credits): credits are section 25.4.
+  [/^section-28(?:$|-)/, 'section-26-heading-4'],
+  // A8 (Mention's software): our software is section 15.
+  [/^section-24-heading-8$/, 'section-16'],
+];
+
+/**
+ * Where a retired anchor of `slug` lives now, in the same language the reader
+ * is reading, or null when the anchor was never retired.
+ */
+export function retiredLegalAnchor(slug: string, anchor: string): { anchor: string } | null {
+  if (slug !== 'terms') return null;
+  const moved = RETIRED_TERMS_ANCHORS.find(([pattern]) => pattern.test(anchor));
+  return moved ? { anchor: moved[1] } : null;
 }
 
 /**
