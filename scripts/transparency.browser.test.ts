@@ -215,7 +215,7 @@ try {
     const staticPage = await noScript.newPage();
     for (const [path, title, sections, hash, heading, updated] of [
       ['terms', 'Terms & Conditions', 29, 'section-25', 'Annex B: Peable', '12 December 2026'],
-      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '2 December 2026'],
+      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '12 December 2026'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
       assert.equal(response?.status(), 200);
