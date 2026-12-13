@@ -8,6 +8,7 @@ import {
 import {
   buildNewsroomArticleStructuredData,
   buildNewsroomCollectionStructuredData,
+  newsroomSeoCopy,
   normalizeNewsroomSeoTitle,
 } from '../src/lib/newsroomSeo';
 
@@ -180,4 +181,13 @@ describe('Newsroom prerender bootstrap', () => {
     expect(template).toContain('A faster &lt;Newsroom&gt;');
     expect(template).not.toContain('<script');
   });
+});
+
+test('a translated article supplies its own head copy', () => {
+  expect(
+    newsroomSeoCopy(
+      { title: 'Titular en español | Oxy', resume: 'Entradilla', description: '' },
+      'Oxy',
+    ),
+  ).toEqual({ title: 'Titular en español', description: 'Entradilla' });
 });

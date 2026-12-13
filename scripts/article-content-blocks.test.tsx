@@ -53,6 +53,23 @@ describe('typed article fences', () => {
     });
   }
 
+  test('a media caption links its source and licence', () => {
+    const parsed = parseArticleFence(
+      'article-media',
+      JSON.stringify({
+        type: 'image',
+        src: '/images/example.webp',
+        caption:
+          'A still. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Bad](javascript:alert(1))',
+      }),
+    );
+    if (!parsed?.ok) throw new Error('caption fence did not parse');
+    const html = renderToStaticMarkup(<ArticleCustomBlock block={parsed.block} />);
+    expect(html).toContain('href="https://creativecommons.org/licenses/by/3.0/"');
+    expect(html).not.toContain('javascript:');
+    expect(html).not.toContain('<p');
+  });
+
   test('rejects unsafe media URLs', () => {
     const parsed = parseArticleFence(
       'article-media',
