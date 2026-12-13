@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { renderSEO, renderStructuredData } from '../src/entry-server';
 import {
   NEWSROOM_PRERENDER_MARKER,
+  buildNewsroomRoutes,
   renderNewsroomBootstrapTemplate,
   renderNewsroomIndexBootstrapTemplate,
 } from './newsroom-prerender';
@@ -190,4 +191,65 @@ test('a translated article supplies its own head copy', () => {
       'Oxy',
     ),
   ).toEqual({ title: 'Titular en español', description: 'Entradilla' });
+});
+
+describe('translated Newsroom articles', () => {
+  const served = {
+    ...post,
+    title: 'Una redacción más rápida',
+    resume: 'Cómo la redacción se hizo más rápida.',
+    content: 'Cuerpo del artículo.',
+    tags: [...post.tags],
+    products: [],
+    featured: false,
+    status: 'published' as const,
+    createdAt: post.publishedAt,
+  };
+  const articleOf = (data: Record<string, unknown>) => {
+    const graph = data['@graph'] as Array<Record<string, unknown>>;
+    const article = graph.find((entry) => entry['@type'] === 'NewsArticle');
+    if (!article) throw new Error('no NewsArticle');
+    return article;
+  };
+
+  test.each(['es', 'ca'] as const)('%s declares its own canonical and language', (locale) => {
+    const [english] = buildNewsroomRoutes([served]);
+    const [route] = buildNewsroomRoutes([served], locale);
+    const url = `https://oxy.so/${locale}/newsroom/a-faster-newsroom/`;
+    const article = articleOf(route.structuredData);
+
+    expect(article).toEqual({
+      ...articleOf(english.structuredData),
+      '@id': `${url}#article`,
+      inLanguage: locale,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    });
+    expect(article).toMatchObject({ headline: served.title, description: served.resume });
+    // The prefix belongs to `<SEO>` and the render job, never to the route.
+    expect(route.url).toBe('/newsroom/a-faster-newsroom');
+    expect(route.body?.newsroomPost.coverImage).toBe(served.coverImage);
+    const crumbs = (route.structuredData['@graph'] as Array<Record<string, unknown>>)[1];
+    expect(crumbs.itemListElement).toMatchObject([
+      { item: `https://oxy.so/${locale}/` },
+      { item: `https://oxy.so/${locale}/newsroom/` },
+      { item: url },
+    ]);
+  });
+
+  test('the English document declares no language and keeps the bare canonical', () => {
+    const [route] = buildNewsroomRoutes([served]);
+    const json = renderStructuredData(route.structuredData);
+
+    expect(json).not.toContain('inLanguage');
+    expect(json).toContain('"@id":"https://oxy.so/newsroom/a-faster-newsroom/#article"');
+  });
+
+  test('the bootstrap seeds the query for the language it carries', () => {
+    const [route] = buildNewsroomRoutes([served], 'es');
+    if (!route.body) throw new Error('no body');
+
+    expect(renderNewsroomBootstrapTemplate(route.body.newsroomPost, 'es')).toContain(
+      '&quot;locale&quot;:&quot;es&quot;',
+    );
+  });
 });

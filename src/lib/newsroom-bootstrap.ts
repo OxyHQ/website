@@ -104,8 +104,12 @@ export function seedNewsroomBootstrap(
   return null;
 }
 
-export function newsroomBootstrapPayload(post: NewsroomPost): NewsroomBootstrapPayload {
-  return { locale: DEFAULT_LOCALE, post };
+/** `locale` keys the seeded query, so it must be the language `post` is in. */
+export function newsroomBootstrapPayload(
+  post: NewsroomPost,
+  locale: Locale = DEFAULT_LOCALE,
+): NewsroomBootstrapPayload {
+  return { locale, post };
 }
 
 export function newsroomIndexBootstrapPayload(

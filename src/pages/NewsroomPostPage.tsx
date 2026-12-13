@@ -18,6 +18,7 @@ import ArticleAuthors from '../components/social/ArticleAuthor';
 import StructuredData from '../components/StructuredData';
 import { newsroomThemeFor } from '../lib/newsroom-theme';
 import { brandConfig } from '../lib/seo';
+import { useCurrentLocale } from '../lib/i18n';
 import { buildNewsroomArticleStructuredData, newsroomSeoCopy } from '../lib/newsroomSeo';
 import { markNewsroomArticleReady } from '../lib/newsroom-performance';
 import BackToNewsroomButton from '../components/newsroom/article/BackToNewsroomButton';
@@ -35,6 +36,7 @@ export default function NewsroomPostPage() {
   const { origin, siteName, ogImage } = brandConfig(
     typeof window === 'undefined' ? undefined : window.location.hostname,
   );
+  const locale = useCurrentLocale();
   const { data: post, error, isLoading, isFetching, refetch } = useNewsroomPost(slug);
   const headings = useMemo(() => extractHeadings(post?.content ?? ''), [post?.content]);
 
@@ -99,7 +101,7 @@ export default function NewsroomPostPage() {
         mainClassName="flex-1"
       >
         <StructuredData
-          data={buildNewsroomArticleStructuredData(post, { origin, siteName, ogImage })}
+          data={buildNewsroomArticleStructuredData(post, { origin, siteName, ogImage }, locale)}
         />
 
         <article className="mt-10 flex flex-col gap-12 bg-background md:gap-16">

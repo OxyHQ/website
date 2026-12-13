@@ -127,16 +127,14 @@ import { brandConfig } from '../src/lib/seo';
 import type { NewsroomPost, NewsroomPostSummary } from '../src/data/newsroom';
 import {
   NEWSROOM_PRERENDER_MARKER,
+  type NewsroomApiPost,
+  buildNewsroomRoutes,
+  normalizeNewsroomPost,
   renderNewsroomBootstrapTemplate,
   renderNewsroomIndexBootstrapTemplate,
 } from './newsroom-prerender';
 import { buildNewsroomRss } from './newsroom-feed';
-import { resolveResponsiveImage } from '../src/lib/responsiveImage';
-import {
-  buildNewsroomArticleStructuredData,
-  buildNewsroomCollectionStructuredData,
-  newsroomSeoCopy,
-} from '../src/lib/newsroomSeo';
+import { buildNewsroomCollectionStructuredData } from '../src/lib/newsroomSeo';
 import {
   careerEmploymentLabel,
   careerJobMarkdown,
@@ -730,18 +728,6 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
 
 /* ── Dynamic route resolvers ──────────────────────────────────────── */
 
-type NewsroomApiPost = Omit<NewsroomPost, 'coverImage' | 'ogImage'> & {
-  /** The post's body, in markdown. The list endpoint already returns it. */
-  ogImage?:
-    | string
-    | { url?: string; thumbnails?: { sm?: string; md?: string; lg?: string } }
-    | null;
-  coverImage?:
-    | string
-    | { url?: string; thumbnails?: { sm?: string; md?: string; lg?: string } }
-    | null;
-};
-
 interface NewsroomApiResponse {
   posts: NewsroomApiPost[];
 }
@@ -1183,39 +1169,6 @@ function prettifySlug(slug: string): string {
     .join(' ');
 }
 
-function newsroomMediaUrl(field: unknown, preferThumbnail = false): string | undefined {
-  if (typeof field === 'string' && field.length > 0) return field;
-  if (!field || typeof field !== 'object') return undefined;
-
-  const media = field as {
-    url?: unknown;
-    thumbnails?: { sm?: unknown; md?: unknown; lg?: unknown };
-  };
-  const thumbnails = [media.thumbnails?.lg, media.thumbnails?.md, media.thumbnails?.sm];
-  const candidates = preferThumbnail ? [...thumbnails, media.url] : [media.url, ...thumbnails];
-  for (const candidate of candidates) {
-    if (typeof candidate === 'string' && candidate.length > 0) return candidate;
-  }
-  return undefined;
-}
-
-function newsroomImage(post: NewsroomApiPost): string | undefined {
-  return newsroomMediaUrl(post.ogImage) ?? newsroomMediaUrl(post.coverImage);
-}
-
-function normalizeNewsroomPost(post: NewsroomApiPost): NewsroomPost {
-  const cover = resolveResponsiveImage(post.coverImage);
-  return {
-    ...post,
-    // The cover is an in-page visual, so use the generated 800px variant when
-    // available. The original remains the social image below, where crawlers
-    // need the largest asset. This avoids bootstrapping multi-megabyte PNGs.
-    coverImage: cover.src,
-    coverImageSrcSet: cover.srcSet,
-    ogImage: newsroomMediaUrl(post.ogImage),
-  };
-}
-
 function newsroomSummary(post: NewsroomApiPost): NewsroomPostSummary {
   const normalized = normalizeNewsroomPost(post);
   return {
@@ -1231,49 +1184,6 @@ function newsroomSummary(post: NewsroomApiPost): NewsroomPostSummary {
     themePreset: normalized.themePreset,
     publishedAt: normalized.publishedAt,
   };
-}
-
-function newsroomDateline(post: NewsroomApiPost): string | undefined {
-  const published = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      })
-    : undefined;
-  return [post.categories?.[0], published].filter(Boolean).join(' · ') || undefined;
-}
-
-function buildNewsroomRoutes(posts: NewsroomApiPost[]): RouteEntry[] {
-  const brand = brandConfig();
-
-  return posts.map((post) => {
-    const image = newsroomImage(post);
-    const normalizedPost = normalizeNewsroomPost(post);
-    return {
-      url: `/newsroom/${post.slug}`,
-      body: post.content
-        ? {
-            heading: post.title,
-            meta: newsroomDateline(post),
-            standfirst: post.resume,
-            markdown: post.content,
-            newsroomPost: normalizedPost,
-          }
-        : undefined,
-      seo: {
-        ...newsroomSeoCopy(post, brand.siteName),
-        canonicalPath: `/newsroom/${post.slug}`,
-        ogImage: image,
-        ogType: 'article',
-        publishedTime: post.publishedAt,
-        modifiedTime: post.updatedAt,
-        author: post.authorUsername,
-      },
-      structuredData: buildNewsroomArticleStructuredData(normalizedPost, brand),
-      prerenderKind: 'newsroom-post' as const,
-    };
-  });
 }
 
 function buildFeatureRoutes(features: FeatureApiEntry[]): Array<{ url: string; seo: SEOProps }> {
@@ -1431,8 +1341,11 @@ async function expandRoutesForLocales(
     const { default: dictionary } = await import(`../src/lib/i18n/locales/${locale}.ts`);
     // A Newsroom mirror carries the article as the API serves it in this
     // locale, which is what the mounted page reads too.
-    const posts = new Map(
-      (await fetchNewsroomPosts(locale)).map((post) => [`/newsroom/${post.slug}`, post]),
+    const articles = new Map(
+      buildNewsroomRoutes(await fetchNewsroomPosts(locale), locale).map((route) => [
+        route.url,
+        route,
+      ]),
     );
     for (const job of mirrorable) {
       if (!hasLocalizedVariants(job.url, locale)) continue;
@@ -1441,24 +1354,16 @@ async function expandRoutesForLocales(
         legalSlug && hasLegalTranslation(legalSlug, locale)
           ? await readLegalPublication(legalSlug, locale)
           : null;
-      const post = posts.get(job.url);
+      const article = articles.get(job.url);
       expanded.push({
-        // The other prose mirrors are server-rendered, so each shows the
-        // translation the app has.
-        body: post?.content
-          ? {
-              heading: post.title,
-              meta: newsroomDateline(post),
-              standfirst: post.resume,
-              markdown: post.content,
-            }
-          : undefined,
+        body: article?.body,
+        structuredData: article?.structuredData,
         url: job.url === '/' ? `/${locale}` : `/${locale}${job.url}`,
         seo: {
           ...job.seo,
           ...localizedSeoCopy(job.seo.canonicalPath, dictionary),
           ...(legal && { title: legal.title, description: legal.description }),
-          ...(post && newsroomSeoCopy(post, brandConfig().siteName)),
+          ...article?.seo,
         },
         locale,
         prerenderKind: job.prerenderKind,
@@ -1805,7 +1710,7 @@ interface RenderJob {
   locale?: Locale;
   /** Absent for routes with no markdown of their own. */
   body?: PageBody;
-  /** Omitted from locale mirrors: it describes the default locale's document. */
+  /** On a locale mirror, only what was built for that locale. */
   structuredData?: Record<string, unknown>;
   newsroomIndexPosts?: NewsroomPostSummary[];
   prerenderKind?: 'newsroom-post';
@@ -1955,7 +1860,7 @@ async function writeRoute(
     const bootstrap = job.newsroomIndexPosts?.length
       ? renderNewsroomIndexBootstrapTemplate(job.newsroomIndexPosts)
       : job.body?.newsroomPost
-        ? renderNewsroomBootstrapTemplate(job.body.newsroomPost)
+        ? renderNewsroomBootstrapTemplate(job.body.newsroomPost, job.locale)
         : '';
     const stripped = stripExistingMeta(
       injectFirstPaint(localized, firstPaint, bootstrap, isHome, newsroomTheme),
