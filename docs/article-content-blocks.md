@@ -40,7 +40,8 @@ notice rather than executable or partially trusted markup.
 ```
 ````
 
-`type` is `image`, `video`, or `embed`. Video supports `poster`; embed requires
+A caption takes inline Markdown — links, emphasis — so a source or a licence can
+be linked from it. `type` is `image`, `video`, or `embed`. Video supports `poster`; embed requires
 a `title` for accessibility and runs in a sandbox without same-origin access.
 `aspect` is `video`, `square`, or `auto`.
 

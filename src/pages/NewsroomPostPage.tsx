@@ -18,7 +18,7 @@ import ArticleAuthors from '../components/social/ArticleAuthor';
 import StructuredData from '../components/StructuredData';
 import { newsroomThemeFor } from '../lib/newsroom-theme';
 import { brandConfig } from '../lib/seo';
-import { buildNewsroomArticleStructuredData, normalizeNewsroomSeoTitle } from '../lib/newsroomSeo';
+import { buildNewsroomArticleStructuredData, newsroomSeoCopy } from '../lib/newsroomSeo';
 import { markNewsroomArticleReady } from '../lib/newsroom-performance';
 import BackToNewsroomButton from '../components/newsroom/article/BackToNewsroomButton';
 import DeferredMount from '../components/ui/DeferredMount';
@@ -87,8 +87,7 @@ export default function NewsroomPostPage() {
     <BloomColorScope colorPreset={newsroomThemeFor(post)}>
       <PageShell
         seo={{
-          title: normalizeNewsroomSeoTitle(post.metaTitle || post.title, siteName),
-          description: post.metaDescription || post.description || post.resume,
+          ...newsroomSeoCopy(post, siteName),
           canonicalPath: `/newsroom/${post.slug}`,
           ogImage: post.ogImage || post.coverImage,
           ogType: 'article',

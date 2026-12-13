@@ -38,6 +38,24 @@ export function normalizeNewsroomSeoTitle(title: string, siteName: string): stri
   return normalizeSeoTitle(title, siteName);
 }
 
+/**
+ * An article's own `<title>` and description, in whichever language the API
+ * served it. The browser page and every prerendered mirror read this, so a
+ * translated article's initial head is translated too.
+ */
+export function newsroomSeoCopy(
+  post: Pick<NewsroomSeoPost, 'title' | 'resume' | 'description'> & {
+    metaTitle?: string;
+    metaDescription?: string;
+  },
+  siteName: string,
+): { title: string; description: string } {
+  return {
+    title: normalizeNewsroomSeoTitle(post.metaTitle || post.title, siteName),
+    description: post.metaDescription || post.description || post.resume || post.title,
+  };
+}
+
 function absoluteUrl(origin: string, value: string): string {
   if (/^https?:\/\//i.test(value)) return value;
   return `${origin}${value.startsWith('/') ? '' : '/'}${value}`;

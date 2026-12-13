@@ -135,7 +135,7 @@ import { resolveResponsiveImage } from '../src/lib/responsiveImage';
 import {
   buildNewsroomArticleStructuredData,
   buildNewsroomCollectionStructuredData,
-  normalizeNewsroomSeoTitle,
+  newsroomSeoCopy,
 } from '../src/lib/newsroomSeo';
 import {
   careerEmploymentLabel,
@@ -1262,8 +1262,7 @@ function buildNewsroomRoutes(posts: NewsroomApiPost[]): RouteEntry[] {
           }
         : undefined,
       seo: {
-        title: normalizeNewsroomSeoTitle(post.metaTitle || post.title, brand.siteName),
-        description: post.metaDescription || post.description || post.resume || post.title,
+        ...newsroomSeoCopy(post, brand.siteName),
         canonicalPath: `/newsroom/${post.slug}`,
         ogImage: image,
         ogType: 'article',
@@ -1459,6 +1458,7 @@ async function expandRoutesForLocales(
           ...job.seo,
           ...localizedSeoCopy(job.seo.canonicalPath, dictionary),
           ...(legal && { title: legal.title, description: legal.description }),
+          ...(post && newsroomSeoCopy(post, brandConfig().siteName)),
         },
         locale,
         prerenderKind: job.prerenderKind,

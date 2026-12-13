@@ -14,6 +14,7 @@ import type {
   ParsedArticleFence,
 } from './schema';
 import { isSafeArticleUrl } from './schema';
+import { canonicalHref } from '../../../lib/canonicalPath';
 
 /*
  * Remix Icon glyphs, drawn inline. This module is rendered by the prerender's
@@ -64,6 +65,31 @@ function placement(width: ArticleWidth = 'wide'): string {
 
 function collisionProps(width: ArticleWidth = 'wide') {
   return width === 'prose' ? {} : { 'data-toc-collision-target': true };
+}
+
+/** A caption is one line that may link to its source or licence: inline Markdown only. */
+function CaptionText({ children }: { children: string }) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      allowedElements={['a', 'em', 'strong']}
+      unwrapDisallowed
+      components={{
+        a: ({ href, children: value }) => (
+          <a
+            href={canonicalHref(href)}
+            target={href?.startsWith('http') ? '_blank' : undefined}
+            rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
+            className="font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+          >
+            {value}
+          </a>
+        ),
+      }}
+    >
+      {children}
+    </ReactMarkdown>
+  );
 }
 
 /** Small, safe Markdown subset for text nested inside a typed article block. */
@@ -153,7 +179,9 @@ export function ArticleMedia({
         />
       )}
       {caption && (
-        <figcaption className="mt-3 text-body-sm text-muted-foreground">{caption}</figcaption>
+        <figcaption className="mt-3 text-body-sm text-muted-foreground">
+          <CaptionText>{caption}</CaptionText>
+        </figcaption>
       )}
     </figure>
   );
