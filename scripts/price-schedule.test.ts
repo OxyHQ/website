@@ -109,19 +109,13 @@ describe('the published price schedule', () => {
     expect(figures('ca')).toEqual(figures('en'));
   });
 
-  test('matches the /one catalogue in src/data/pricing.ts except the three credit allowances reported in the PR', () => {
+  test('matches the /one catalogue in src/data/pricing.ts', () => {
     const catalogue: Record<string, Record<string, OnePlan>> = {
       'Personal (individual)': named(OXY_ONE_PERSONAL_PLANS),
       'Personal (Family)': named(OXY_ONE_FAMILY_PLANS),
       Creator: named(OXY_ONE_CREATOR_PLANS),
       Business: named(OXY_ONE_BUSINESS_PLANS),
     };
-    // Schedule 4,000 / 10,000 / 50,000 against catalogue 5,000 / 13,000 / 63,000.
-    const knownCreditDifferences = new Set([
-      'Personal (individual) Go',
-      'Personal (individual) Pro',
-      'Personal (individual) Max',
-    ]);
     for (const language of LANGUAGES) {
       for (const table of tables(language)) {
         for (const row of table.rows) {
@@ -139,9 +133,7 @@ describe('the published price schedule', () => {
           expect(baseStorage).toBe(plan.storageGB);
           expect(seatStorage ?? plan.storagePerSeatGB).toBe(plan.storagePerSeatGB ?? seatStorage);
           const [baseCredits, seatCredits] = row[4]!.split(' + ').map((v) => count(v, language));
-          if (!knownCreditDifferences.has(`${table.label} ${row[0]}`)) {
-            expect(baseCredits ?? 0).toBe(plan.monthlyCredits);
-          }
+          expect(baseCredits ?? 0).toBe(plan.monthlyCredits);
           if (business) expect(seatCredits).toBe(plan.creditsPerSeat!);
           expect(Number.parseInt(row[5]!, 10)).toBe(plan.creditDiscount);
         }

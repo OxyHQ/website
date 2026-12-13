@@ -285,9 +285,9 @@ try {
     'Paid personal tiers must explain their included credits',
   );
   for (const [name, credits] of [
-    ['Go', '5,000'],
-    ['Pro', '13,000'],
-    ['Max', '63,000'],
+    ['Go', '4,000'],
+    ['Pro', '10,000'],
+    ['Max', '50,000'],
     ['Ultra', '200,000'],
   ]) {
     await tierCards
