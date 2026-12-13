@@ -6,6 +6,7 @@
  * the client-rendered head.
  */
 
+import { DEFAULT_LOCALE, type Locale } from './i18n/types';
 import { normalizeSeoTitle } from './seo';
 import { buildLocalizedSeoUrl } from './seoUrl';
 
@@ -61,8 +62,8 @@ function absoluteUrl(origin: string, value: string): string {
   return `${origin}${value.startsWith('/') ? '' : '/'}${value}`;
 }
 
-function newsroomPostUrl(origin: string, slug: string): string {
-  return buildLocalizedSeoUrl(origin, `/newsroom/${slug}`, 'en', 'en');
+function newsroomPostUrl(origin: string, slug: string, locale: Locale = DEFAULT_LOCALE): string {
+  return buildLocalizedSeoUrl(origin, `/newsroom/${slug}`, locale, DEFAULT_LOCALE);
 }
 
 function publisher(brand: NewsroomSeoBrand): Record<string, unknown> {
@@ -74,11 +75,19 @@ function publisher(brand: NewsroomSeoBrand): Record<string, unknown> {
   };
 }
 
+/**
+ * `post` is the article as the API serves it in `locale`. A translated mirror
+ * names its own canonical and language; the default locale's document declares
+ * neither a prefix nor `inLanguage`.
+ */
 export function buildNewsroomArticleStructuredData(
   post: NewsroomSeoPost,
   brand: NewsroomSeoBrand,
+  locale: Locale = DEFAULT_LOCALE,
 ): Record<string, unknown> {
-  const url = newsroomPostUrl(brand.origin, post.slug);
+  const url = newsroomPostUrl(brand.origin, post.slug, locale);
+  const localizedUrl = (path: string) =>
+    buildLocalizedSeoUrl(brand.origin, path, locale, DEFAULT_LOCALE);
   const description = post.description || post.resume || post.title;
   const image = absoluteUrl(brand.origin, post.ogImage || post.coverImage || brand.ogImage);
   const author = post.authorUsername
@@ -99,6 +108,7 @@ export function buildNewsroomArticleStructuredData(
         '@id': `${url}#article`,
         headline: post.title,
         description,
+        inLanguage: locale === DEFAULT_LOCALE ? undefined : locale,
         image,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt || post.publishedAt,
@@ -116,13 +126,13 @@ export function buildNewsroomArticleStructuredData(
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: `${brand.origin}/`,
+            item: localizedUrl('/'),
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Newsroom',
-            item: buildLocalizedSeoUrl(brand.origin, '/newsroom', 'en', 'en'),
+            item: localizedUrl('/newsroom'),
           },
           {
             '@type': 'ListItem',
