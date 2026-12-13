@@ -66,9 +66,9 @@ describe('Oxy One approved bundle pricing', () => {
     const personal = getOnePlans('personal');
     expect(personal.map((p) => [p.name, p.monthlyCredits])).toEqual([
       ['Free', 0],
-      ['Go', 5000],
-      ['Pro', 13000],
-      ['Max', 63000],
+      ['Go', 4000],
+      ['Pro', 10000],
+      ['Max', 50000],
       ['Ultra', 200000],
     ]);
     expect(personal.slice(1).map((p) => onePlanQuote(p, 'annual', undefined).totalAnnual)).toEqual([
