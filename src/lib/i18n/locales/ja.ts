@@ -457,6 +457,7 @@ const ja = {
     legal: '法的情報',
     privacyPolicy: 'プライバシーポリシー',
     cookiePolicy: 'クッキーポリシー',
+    healthPrivacy: '消費者健康データのプライバシー',
     accessibility: 'アクセシビリティ',
     termsAndConditions: '利用規約',
     llms: 'LLM',

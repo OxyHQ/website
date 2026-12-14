@@ -459,6 +459,7 @@ const it = {
     legal: 'Legale',
     privacyPolicy: 'Informativa sulla privacy',
     cookiePolicy: 'Informativa sui cookie',
+    healthPrivacy: 'Privacy dei dati sanitari',
     accessibility: 'Accessibilità',
     termsAndConditions: 'Termini e condizioni',
     llms: 'LLM',

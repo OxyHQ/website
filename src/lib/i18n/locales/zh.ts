@@ -443,6 +443,7 @@ const zh = {
     legal: '法律',
     privacyPolicy: '隐私政策',
     cookiePolicy: 'Cookie 政策',
+    healthPrivacy: '消费者健康数据隐私',
     accessibility: '无障碍',
     termsAndConditions: '条款和条件',
     llms: 'LLM',
