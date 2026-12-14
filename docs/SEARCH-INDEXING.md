@@ -161,6 +161,16 @@ repository's history (`_synced/lastmod.json`). Checkouts are shallow, so
 `/llms-full.txt` is `public/llms.txt` followed by the headings and prose of the
 product pages listed in `scripts/llms-full.ts`, taken from their rendered HTML.
 
+## IndexNow
+
+`public/28623fff449c5d0363fb217935ea4663.txt` is the site's IndexNow key: a
+public file whose content is its own name, which the IndexNow engines fetch to
+check that a submission comes from the owner. It is not a secret and there is no
+variable for it. Nothing in this repository submits URLs: the site is static,
+the deploy workflow is owner-only, and the engines find changes through the
+sitemap. A submission step would go after the Pages deploy, posting the changed
+URLs to `https://api.indexnow.org/indexnow` with this key.
+
 ## Verifying a change here
 
 `bun run build` covers it: `prebuild` runs the link and SEO-contract tests,

@@ -70,7 +70,7 @@ export function AnimatedTitle({
   const play = useCallback(
     (root: HTMLDivElement | null) => {
       if (!root) return;
-      const title = root.querySelector('p');
+      const title = root.firstElementChild as HTMLElement | null;
       if (!title || noMotion || reducedMotion) return;
 
       /*
@@ -210,15 +210,15 @@ export function AnimatedTitle({
   return (
     <div ref={play} className={className}>
       {/*
-        `sr-only`, not `hidden`: the paragraph below is `aria-hidden`, so a
-        `display: none` heading would leave the page with no headline at all in
-        the accessibility tree.
+        The one heading, and the one copy of the text. A second, visually hidden
+        heading beside an `aria-hidden` paragraph meant two nodes for every
+        title, with the real heading invisible. `SplitText` labels the heading
+        for assistive technology while its characters are split, and gives the
+        text back when it is done.
       */}
-      <Heading className="sr-only">{children}</Heading>
-
-      <p aria-hidden="true" className="block" style={{ fontKerning: 'none' }}>
+      <Heading className="block" style={{ fontKerning: 'none' }}>
         {children}
-      </p>
+      </Heading>
     </div>
   );
 }

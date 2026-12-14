@@ -447,6 +447,15 @@ const es = {
     description:
       'Un ecosistema de tecnología ética. La mayor parte de nuestro código está disponible bajo la Licencia Breathe 1.0.',
     copyright: 'Hecho con 💚 en el 🌎 por Oxy.',
+    columns: {
+      platform: 'Plataforma',
+      ai: 'IA',
+      company: 'Empresa',
+      community: 'Comunidad',
+      developers: 'Desarrolladores',
+      products: 'Productos',
+      apps: 'Apps',
+    },
     legal: 'Legal',
     privacyPolicy: 'Política de privacidad',
     cookiePolicy: 'Política de cookies',
@@ -490,7 +499,7 @@ const es = {
       'Diseñamos herramientas que dan poder a las personas, no que las manipulan. Cada decisión empieza con una pregunta: ¿esto sirve al usuario?',
     valueDataTitle: 'Tus datos siguen siendo tuyos.',
     valueDataDescription:
-      'Sin anuncios, intermediarios de datos ni monetización oculta. La privacidad no es una función añadida después: es la base de todo.',
+      'Sin intermediarios de datos ni monetización oculta. La privacidad no es una función añadida después: es la base de todo.',
     valuePurposeTitle: 'IA con propósito.',
     valuePurposeDescription:
       'Cada producto que lanzamos busca impulsar la justicia, la inclusión o la sostenibilidad. Si no mejora lo que importa, no lo construimos.',
@@ -606,7 +615,7 @@ const es = {
     faq1Question: '¿Qué es Oxy?',
     faq1Answer:
       'Un ecosistema de tecnología ética: una identidad que conservas en tu propio dispositivo y una familia de apps construidas sobre ella. La mayor parte de nuestro código está disponible bajo la Licencia Breathe 1.0.',
-    faq2Question: '¿Cómo gana dinero Oxy si no hay anuncios?',
+    faq2Question: '¿Cómo gana dinero Oxy?',
     faq2Answer:
       'Planes de pago opcionales, alojamiento gestionado, soporte, planes institucionales y comisiones de transacción comunicadas con claridad. Nunca vendiendo tu atención ni tus datos personales.',
     faq3Question: '¿El nivel gratuito es una prueba?',
@@ -659,7 +668,6 @@ const es = {
     tagMention: 'Mention',
     tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
-    tagNoAds: 'Sin anuncios',
     tagSustainability: 'Sostenibilidad',
     tagCollaboration: 'Colaboración',
     tagSelfCustody: 'Autocustodia',
@@ -1275,7 +1283,7 @@ const es = {
     errorSummaryTitle: 'Hay un problema con este formulario',
   },
   products: {
-    mentionDescription: 'Red social de código disponible. Federada, sin anuncios y tuya.',
+    mentionDescription: 'Red social de código disponible. Federada y tuya.',
     alloDescription:
       'Mensajería cifrada de extremo a extremo con chats grupales, voz y multimedia.',
     inboxDescription: 'Todas tus conversaciones en un solo lugar, en todos los productos Oxy.',
@@ -1405,13 +1413,13 @@ const es = {
     inferenceCta: 'Ver precios de inferencia',
     freeTitle: 'Empieza con lo gratuito.',
     freeBody:
-      'Tu cuenta de Oxy y las apps gratuitas y de código público (source-available) son para todos. Las suscripciones añaden herramientas y capacidad. Oxy no tiene anuncios y la verificación nunca está a la venta.',
+      'Tu cuenta de Oxy y las apps gratuitas y de código público (source-available) son para todos. Las suscripciones añaden herramientas y capacidad, y la verificación nunca está a la venta.',
     faqVerificationQuestion: '¿Puedo pagar por una insignia de verificación?',
     faqVerificationAnswer:
       'La verificación no se vende ni viene en ningún plan: se gana con tu Ethos de Oxy. Si una cuenta ya verificada paga Mention Plus, su check pasa a dorado ("Verificado por Ethos · suscriptor Plus"). Si deja de pagar, vuelve al color normal, y si pierde la verificación, pierde el check aunque pague.',
-    faqAdsQuestion: '¿Se pueden pagar anuncios o más visibilidad?',
+    faqAdsQuestion: '¿Se puede pagar por más visibilidad?',
     faqAdsAnswer:
-      'Oxy no tiene anuncios, tampoco en Free: no vendemos anuncios, posicionamiento patrocinado ni tus datos. En Mention, cualquiera puede pagar Boost, que da más peso a una publicación en las recomendaciones; puedes ocultar las recomendaciones impulsadas en Ajustes. Las suscripciones y Boost nunca compran verificación, Ethos ni moderación preferente. Las herramientas gratuitas existentes, la seguridad y la exportación de datos siguen siendo gratuitas.',
+      'En Mention, cualquiera puede pagar Boost, que da más peso a una publicación en las recomendaciones; puedes ocultar las recomendaciones impulsadas en Ajustes. Las suscripciones y Boost nunca compran verificación, Ethos ni moderación preferente. Las herramientas gratuitas existentes, la seguridad y la exportación de datos siguen siendo gratuitas.',
     faqAliaPlansQuestion: '¿Dónde están los planes independientes de Alia?',
     faqAliaPlansAnswer: 'Los planes de Alia van incluidos en Oxy One: Go, Pro, Max y Ultra.',
     faqTitle: 'Todo un poco más claro.',

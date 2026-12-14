@@ -444,6 +444,15 @@ const fr = {
     description:
       'Un écosystème de technologie éthique. La majeure partie de notre code source est disponible sous la licence Breathe 1.0.',
     copyright: 'Fait avec 💚 sur la 🌎 par Oxy.',
+    columns: {
+      platform: 'Plateforme',
+      ai: 'IA',
+      company: 'Entreprise',
+      community: 'Communauté',
+      developers: 'Développeurs',
+      products: 'Produits',
+      apps: 'Apps',
+    },
     legal: 'Mentions légales',
     privacyPolicy: 'Politique de confidentialité',
     cookiePolicy: 'Politique relative aux cookies',
@@ -491,7 +500,6 @@ const fr = {
     tagMention: 'Mention',
     tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
-    tagNoAds: 'Sans publicité',
     tagSustainability: 'Durabilité',
     tagCollaboration: 'Collaboration',
     tagSelfCustody: 'Auto-conservation',
@@ -1103,8 +1111,7 @@ const fr = {
     errorSummaryTitle: 'Il y a un problème avec ce formulaire',
   },
   products: {
-    mentionDescription:
-      'Réseau social dont le code source est disponible. Fédéré, sans publicité et à vous.',
+    mentionDescription: 'Réseau social dont le code source est disponible. Fédéré et à vous.',
     alloDescription:
       'Messagerie chiffrée de bout en bout avec discussions de groupe, voix et multimédia.',
     inboxDescription: 'Toutes vos conversations en un seul endroit, sur tous les produits Oxy.',
@@ -1204,13 +1211,13 @@ const fr = {
     inferenceCta: 'Voir les tarifs d’inférence',
     freeTitle: 'Commencez gratuitement.',
     freeBody:
-      'Votre compte Oxy et les apps gratuites et source-available (code public) sont accessibles à tous. Les abonnements ajoutent des outils et de la capacité. Oxy est sans publicité et la vérification ne s’achète jamais.',
+      'Votre compte Oxy et les apps gratuites et source-available (code public) sont accessibles à tous. Les abonnements ajoutent des outils et de la capacité, et la vérification ne s’achète jamais.',
     faqVerificationQuestion: 'Puis-je payer pour un badge de vérification ?',
     faqVerificationAnswer:
       'La vérification ne se vend pas et n’est incluse dans aucune offre : elle se gagne grâce à Ethos by Oxy. Si un compte déjà vérifié paie Mention Plus, sa coche devient dorée (« Vérifié par Ethos · abonné à Plus »). S’il cesse de payer, elle reprend la couleur habituelle, et s’il perd sa vérification, il perd la coche même en continuant de payer.',
-    faqAdsQuestion: 'Peut-on payer pour des publicités ou plus de visibilité ?',
+    faqAdsQuestion: 'Peut-on payer pour plus de visibilité ?',
     faqAdsAnswer:
-      'Oxy est 100 % sans publicité, y compris sur Free : nous ne vendons ni publicités, ni placement sponsorisé, ni vos données. Sur Mention, chacun peut payer pour Boost, qui donne plus de poids à une publication dans les recommandations ; vous pouvez masquer les recommandations boostées dans les Paramètres. Les abonnements et Boost n’achètent jamais la vérification, Ethos ni une modération préférentielle. Les outils gratuits existants, la sécurité et l’export des données restent gratuits.',
+      'Sur Mention, chacun peut payer pour Boost, qui donne plus de poids à une publication dans les recommandations ; vous pouvez masquer les recommandations boostées dans les Paramètres. Les abonnements et Boost n’achètent jamais la vérification, Ethos ni une modération préférentielle. Les outils gratuits existants, la sécurité et l’export des données restent gratuits.',
     faqAliaPlansQuestion: 'Où sont les plans Alia autonomes ?',
     faqAliaPlansAnswer: 'Les plans Alia sont inclus dans Oxy One : Go, Pro, Max et Ultra.',
     faqTitle: 'Quelques précisions.',

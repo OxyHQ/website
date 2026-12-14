@@ -152,6 +152,7 @@ export interface FooterBrand {
 /** A single footer column. Product pages can still provide their own variant. */
 export interface FooterColumnConfig {
   title: string;
+  titleKey?: string;
   links: readonly FooterLink[];
 }
 
@@ -179,8 +180,7 @@ export default function Footer({
   hideTopDivider = false,
 }: FooterProps = {}) {
   const { t } = useTranslation();
-  const footerColumns: readonly { title: string; links: readonly FooterLink[] }[] =
-    columns ?? defaultFooterColumns;
+  const footerColumns: readonly FooterColumnConfig[] = columns ?? defaultFooterColumns;
   const defaultSocial: readonly SocialLink[] = [
     { label: t('footer.socialLinkedIn'), icon: LinkedInIcon, href: SOCIAL_URLS.linkedIn },
     { label: t('footer.socialX'), icon: XIcon, href: SOCIAL_URLS.x },
@@ -219,7 +219,9 @@ export default function Footer({
             <div className="grid grid-cols-7 gap-x-6 gap-y-10 max-xl:grid-cols-3 max-md:grid-cols-2 max-[480px]:grid-cols-1">
               {footerColumns.map((column) => (
                 <div key={column.title} className="min-w-0">
-                  <h2 className="py-1 text-sm font-medium text-primary-text">{column.title}</h2>
+                  <h2 className="py-1 text-sm font-medium text-primary-text">
+                    {column.titleKey ? t(column.titleKey) : column.title}
+                  </h2>
                   <ul className="flex flex-col">
                     {column.links.map((link: FooterLink) => (
                       <li key={link.label}>

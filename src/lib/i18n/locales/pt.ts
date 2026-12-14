@@ -438,6 +438,15 @@ const pt = {
     description:
       'Um ecossistema de tecnologia ética. A maior parte do nosso código está disponível sob a Licença Breathe 1.0.',
     copyright: 'Feito com 💚 no 🌎 pela Oxy.',
+    columns: {
+      platform: 'Plataforma',
+      ai: 'IA',
+      company: 'Empresa',
+      community: 'Comunidade',
+      developers: 'Desenvolvedores',
+      products: 'Produtos',
+      apps: 'Apps',
+    },
     legal: 'Legal',
     privacyPolicy: 'Política de privacidade',
     cookiePolicy: 'Política de cookies',
@@ -485,7 +494,6 @@ const pt = {
     tagMention: 'Mention',
     tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
-    tagNoAds: 'Sem anúncios',
     tagSustainability: 'Sustentabilidade',
     tagCollaboration: 'Colaboração',
     tagSelfCustody: 'Autocustódia',
@@ -1097,7 +1105,7 @@ const pt = {
     errorSummaryTitle: 'Há um problema com este formulário',
   },
   products: {
-    mentionDescription: 'Rede social com código disponível. Federada, sem anúncios e sua.',
+    mentionDescription: 'Rede social com código disponível. Federada e sua.',
     alloDescription:
       'Mensagens com encriptação ponto a ponto, conversas de grupo, voz e multimédia.',
     inboxDescription: 'Todas as suas conversas num só lugar, em todos os produtos Oxy.',
@@ -1198,13 +1206,13 @@ const pt = {
     inferenceCta: 'Ver preços de inferência',
     freeTitle: 'Comece pelo gratuito.',
     freeBody:
-      'Sua conta Oxy e os apps gratuitos e source-available (código público) são para todos. As assinaturas adicionam ferramentas e capacidade. Oxy não tem anúncios, e a verificação nunca está à venda.',
+      'Sua conta Oxy e os apps gratuitos e source-available (código público) são para todos. As assinaturas adicionam ferramentas e capacidade, e a verificação nunca está à venda.',
     faqVerificationQuestion: 'Posso pagar por um selo de verificação?',
     faqVerificationAnswer:
       'A verificação não é vendida nem está incluída em nenhum plano: ela é conquistada com Ethos by Oxy. Se uma conta já verificada pagar o Mention Plus, o seu selo fica dourado (“Verificado por Ethos · assinante Plus”). Se deixar de pagar, ele volta à cor padrão e, se perder a verificação, perde o selo mesmo continuando a pagar.',
-    faqAdsQuestion: 'É possível pagar por anúncios ou mais visibilidade?',
+    faqAdsQuestion: 'É possível pagar por mais visibilidade?',
     faqAdsAnswer:
-      'Oxy é 100% sem anúncios, inclusive no Free: não vendemos anúncios, posicionamento patrocinado nem os seus dados. No Mention, qualquer pessoa pode pagar pelo Boost, que dá mais peso a uma publicação nas recomendações; você pode ocultar as recomendações impulsionadas em Configurações. As assinaturas e o Boost nunca compram verificação, Ethos nem moderação preferencial. As ferramentas gratuitas existentes, a segurança e a exportação de dados continuam gratuitas.',
+      'No Mention, qualquer pessoa pode pagar pelo Boost, que dá mais peso a uma publicação nas recomendações; você pode ocultar as recomendações impulsionadas em Configurações. As assinaturas e o Boost nunca compram verificação, Ethos nem moderação preferencial. As ferramentas gratuitas existentes, a segurança e a exportação de dados continuam gratuitas.',
     faqAliaPlansQuestion: 'Onde estão os planos Alia independentes?',
     faqAliaPlansAnswer: 'Os planos Alia estão incluídos no Oxy One: Go, Pro, Max e Ultra.',
     faqTitle: 'Um pouco mais de clareza.',

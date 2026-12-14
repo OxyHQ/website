@@ -424,6 +424,15 @@ const zh = {
   footer: {
     description: '一个道德技术生态系统。我们的代码大多在 Breathe 许可 1.0 下可获取。',
     copyright: '由 Oxy 在 🌎 上用 💚 制作。',
+    columns: {
+      platform: '平台',
+      ai: 'AI',
+      company: '公司',
+      community: '社区',
+      developers: '开发者',
+      products: '产品',
+      apps: '应用',
+    },
     legal: '法律',
     privacyPolicy: '隐私政策',
     cookiePolicy: 'Cookie 政策',
@@ -468,7 +477,6 @@ const zh = {
     tagMention: 'Mention',
     tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
-    tagNoAds: '没有广告',
     tagSustainability: '可持续',
     tagCollaboration: '协作',
     tagSelfCustody: '自我保管',
@@ -1057,7 +1065,7 @@ const zh = {
     errorSummaryTitle: '这个表单有问题',
   },
   products: {
-    mentionDescription: '可获取的社交网络。联邦化、无广告,真正属于你。',
+    mentionDescription: '可获取的社交网络。联邦化，真正属于你。',
     alloDescription: '端到端加密的消息传递,带有群聊、语音和媒体功能。',
     inboxDescription: '所有对话集中一处,横跨所有 Oxy 产品。',
     aliaDescription: '你的私人 AI 助手，智能、有用且重视隐私。',
@@ -1151,13 +1159,13 @@ const zh = {
     inferenceCta: '查看推理价格',
     freeTitle: '从免费开始。',
     freeBody:
-      'Oxy 账户和免费的 source-available（公开代码）应用面向所有人。订阅增加工具和容量。Oxy 完全无广告，认证绝不出售。',
+      'Oxy 账户和免费的 source-available（公开代码）应用面向所有人。订阅增加工具和容量，认证绝不出售。',
     faqVerificationQuestion: '可以付费购买认证标识吗？',
     faqVerificationAnswer:
       '认证不出售，也不包含在任何套餐中：它通过 Ethos by Oxy 获得。如果已认证的账户订阅 Mention Plus，其认证标记会变为金色（“凭 Ethos 获得认证 · Plus 订阅者”）。如果停止付费，标记会恢复为标准颜色；如果失去认证，即使仍在付费，也会失去该标记。',
-    faqAdsQuestion: '可以付费投放广告或获得更多曝光吗？',
+    faqAdsQuestion: '可以付费获得更多曝光吗？',
     faqAdsAnswer:
-      'Oxy 完全无广告，Free 套餐也不例外：我们不出售广告、赞助展示位置或你的数据。在 Mention 上，任何人都可以付费使用 Boost，它会让一条帖子在推荐中获得更高权重；你可以在设置中隐藏被加速的推荐。订阅和 Boost 永远无法购买认证、Ethos 或优先审核。现有的免费工具、安全功能和数据导出仍然免费。',
+      '在 Mention 上，任何人都可以付费使用 Boost，它会让一条帖子在推荐中获得更高权重；你可以在设置中隐藏被加速的推荐。订阅和 Boost 永远无法购买认证、Ethos 或优先审核。现有的免费工具、安全功能和数据导出仍然免费。',
     faqAliaPlansQuestion: '独立 Alia 计划在哪里？',
     faqAliaPlansAnswer: 'Alia 计划包含在 Oxy One 中：Go、Pro、Max 和 Ultra。',
     faqTitle: '了解得更清楚。',

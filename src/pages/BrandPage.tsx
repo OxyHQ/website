@@ -40,7 +40,7 @@ const recipes: AppColorName[] = ['orange', 'cobalt', 'grove', 'pink', 'yellow', 
 const voices = {
   Principles: {
     headline: 'Your attention belongs to you.',
-    body: 'Mention has no ads. Your feed is a place for the people and conversations you choose.',
+    body: 'Your feed is a place for the people and conversations you choose.',
     rule: 'Connect a belief to a product decision. Let people judge the decision for themselves.',
     avoid: 'The world’s most ethical social platform.',
   },

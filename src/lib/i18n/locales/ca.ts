@@ -442,6 +442,15 @@ const ca = {
     description:
       'Un ecosistema de tecnologia ètica. La major part del nostre codi és de codi públic sota la Llicència Breathe 1.0.',
     copyright: 'Fet amb 💚 al 🌎 per Oxy.',
+    columns: {
+      platform: 'Plataforma',
+      ai: 'IA',
+      company: 'Empresa',
+      community: 'Comunitat',
+      developers: 'Desenvolupadors',
+      products: 'Productes',
+      apps: 'Apps',
+    },
     legal: 'Legal',
     privacyPolicy: 'Política de privadesa',
     cookiePolicy: 'Política de cookies',
@@ -456,6 +465,169 @@ const ca = {
   },
   home: {
     ...en.home,
+    heroPanelSentence1: 'Alternatives pràctiques als',
+    heroPanelSentence2: 'sistemes basats en l’extracció.',
+    heroPanelSentence3: 'Comencem per la tecnologia.',
+    heroIconHandshake: 'Encaixada de mans',
+    heroIconSeedling: 'Plançó',
+    heroIconGlobe: 'Globus terraqüi amb les Amèriques',
+    heroNewsroom: 'Sala de premsa',
+    heroScrollCta: 'Construir per a tothom',
+    buildLinkNewsroom: 'Sala de premsa d’Oxy',
+    buildLinkDocs: 'Cerca a la documentació',
+    buildLinkCode: 'Explora el codi',
+    buildLinkTeam: 'Coneix l’equip d’Oxy',
+    valuesHeading: 'El que defensem.',
+    valueHumanTitle: 'Disseny centrat en les persones.',
+    valueHumanDescription:
+      'Dissenyem eines que empoderen les persones, no que les manipulen. Cada decisió comença amb una pregunta: serveix això a qui l’utilitza?',
+    valueDataTitle: 'Les teves dades són teves.',
+    valueDataDescription:
+      'Sense intermediaris de dades ni monetització oculta. La privadesa no és una funció que afegim després: és la base de tot.',
+    valuePurposeTitle: 'IA amb un propòsit.',
+    valuePurposeDescription:
+      'Cada producte que llancem està pensat per fer avançar la justícia, la inclusió o la sostenibilitat. Si no mou la balança en el que importa, no el construïm.',
+    valueOpenTitle: 'Obert per defecte.',
+    valueOpenDescription:
+      'La major part del nostre codi està disponible sota la Llicència Breathe 1.0. Creiem que la transparència no és opcional: és la manera de guanyar-se la confiança. Inspecciona el codi, fes-ne un fork i millora’l.',
+    useCasesHeading: 'Les persones fan servir Oxy per a',
+    useCase1: 'Recerca i descobriment',
+    useCase2: 'Converses privades',
+    useCase3: 'Col·laboració en codi públic',
+    useCase4: 'Fluxos de treball amb IA',
+    useCase5: 'Identitat compartida',
+    useCase6: 'Pagaments quotidians',
+    useCase7: 'Construir comunitat',
+    useCase8: 'Tecnologia ètica',
+    useCase9: 'Coneixement personal',
+    useCase10: 'Construir per a les persones',
+    faircoinTitle: 'FairCoin avui.',
+    faircoinDescription:
+      'Una moneda pensada per a la cooperació i no per a l’especulació: es mina sense una cursa per cremar energia, la tenen les persones que l’utilitzen i qualsevol pot auditar-la bloc a bloc.',
+    faircoinBuy: 'Comprar',
+    faircoinExplorer: 'Explorador',
+    faircoinLearnMore: 'Més informació',
+    faircoinBlocks: 'Blocs actuals',
+    faircoinNetwork: 'Xarxa (KH/s)',
+    faircoinPeers: 'Nodes actius',
+    faircoinDifficulty: 'Dificultat',
+    faircoinNewsFallback: 'Donar força als comerços locals amb FairCoin',
+    aiFeaturesTitle: 'Tecnologia amb les persones al centre',
+    aiFeaturesDescription:
+      'Eines obertes, identitat compartida i tecnologia responsable que pots entendre i controlar.',
+    aiFeature1Title: 'Oxy AI, pensada per a millors respostes',
+    aiFeature1Description:
+      'Oxy AI reuneix models potents i eines de recerca transparents perquè les persones puguin explorar idees amb més context i control.',
+    aiFeature2Title: 'Un món més obert i ètic',
+    aiFeature2Description:
+      'Oxy creu que la tecnologia ha de ser oberta, ètica i respondre davant de les persones que l’utilitzen, perquè el futur continuï sent nostre per donar-li forma junts.',
+    aiFeature3Title: 'Mention, fet per a les persones',
+    aiFeature3Description:
+      'Mention és una xarxa social oberta pensada per a la connexió genuïna, les converses respectuoses i una comunitat que deixa el control a les persones.',
+    aiFeature4Title: 'FairCoin, pensada per a la cooperació',
+    aiFeature4Description:
+      'FairCoin dona a l’ecosistema una moneda oberta i gestionada per la comunitat per als intercanvis quotidians, amb una xarxa que les persones poden inspeccionar i fer servir directament.',
+    aiFeature5Title: 'Molts models, una sola capa reflexiva',
+    aiFeature5Description:
+      'Oxy treballa amb els principals models externs alhora que construeix els seus, i combina capacitats diferents amb claredat, cura i control per a l’usuari.',
+    aiFeature6Title: 'Obert per disseny',
+    aiFeature6Description:
+      'De la identitat a la infraestructura, Oxy fa lloc a una tecnologia inspeccionable, col·laborativa i pensada per servir les persones abans que les plataformes.',
+    researchTitle: 'IA per a la recerca',
+    researchParagraph:
+      'A Oxy combinem models externs de proveïdors com OpenAI, Anthropic i Meta amb el desenvolupament dels nostres propis models. Amb {highlight} treballem per fer avançar la recerca científica, la salut i la comprensió humana amb una tecnologia oberta, transparent i ètica, que deixa el control a les persones.',
+    researchCta: 'Més informació',
+    researchImageAlt: 'Visualització de recerca amb IA',
+    tickerImage1: 'Construeix tecnologia amb les persones, no al seu voltant.',
+    tickerRoleMention: 'Una xarxa social oberta per a la connexió genuïna',
+    tickerQuote1:
+      'El codi públic dona a les persones el dret d’entendre, millorar i deixar la tecnologia que fan servir.',
+    tickerCommunity: 'La comunitat d’Oxy',
+    tickerBuilders: 'Creadors, col·laboradors i somiadors',
+    tickerRoleAllo: 'Converses privades, construïdes en comú',
+    tickerOpen: 'Obert',
+    tickerByDesign: 'per disseny',
+    tickerImage2: 'Eines útils, identitat compartida i uns fonaments que pots inspeccionar.',
+    tickerRoleFairCoin:
+      'Una moneda oberta i gestionada per la comunitat per a un intercanvi quotidià just',
+    tickerQuote2:
+      'La tecnologia ha de deixar les persones amb més capacitat de decisió, no amb menys.',
+    tickerValues: 'Els valors d’Oxy',
+    tickerHumanFirst: 'Les persones primer',
+    tickerQuote3: 'La transparència és el principi de la confiança.',
+    tickerOpenDefault: 'Obert per defecte',
+    tickerRoleHomiio: 'Habitatge just',
+    tickerHuman: 'Les persones',
+    tickerAtCenter: 'al centre',
+    tickerQuote4:
+      'Una sola identitat pot connectar moltes eines sense convertir les persones en producte.',
+    tickerEcosystem: 'L’ecosistema Oxy',
+    tickerOneAccount: 'Un compte que és teu',
+    tickerImage3: 'Una identitat, moltes maneres de viure, crear i connectar.',
+    tickerPause: 'Atura el desplaçament automàtic',
+    tickerPlay: 'Reprèn el desplaçament automàtic',
+    partnershipEyebrow: 'Uneix-te a la missió',
+    partnershipTitle: 'Ajuda a donar forma al que ve',
+    partnershipDescription:
+      'Tant si programes, dissenyes, t’organitzes o simplement t’importa una tecnologia millor, a Oxy hi ha un lloc per a tu.',
+    partnershipContribute: 'Contribueix a projectes de codi públic',
+    partnershipCommunity: 'Uneix-te a la nostra comunitat de desenvolupadors',
+    partnershipBugs: 'Informa d’errors i proposa funcions',
+    partnershipTranslate: 'Tradueix Oxy a la teva llengua',
+    partnershipDocs: 'Escriu documentació i tutorials',
+    partnershipVolunteer: 'Fes voluntariat en iniciatives comunitàries',
+    partnershipSpread: 'Difon-ho',
+    partnershipCta: 'Participa-hi',
+    commonsTitle: 'L’app Commons d’Oxy',
+    commonsDescription:
+      'Identitat de custòdia pròpia per a tot Oxy. Les teves claus no surten mai del telèfon, de manera que cap empresa et pot bloquejar l’accés, rastrejar-te ni vendre les teves dades.',
+    commonsDetails:
+      'Connecta totes les teves eines, accedeix a IA de codi públic i uneix-te a una comunitat global que construeix tecnologia per al bé comú. Cada producte que creem està pensat per servir les persones, no per explotar-les.',
+    commonsFree: 'Gratuïta i de codi públic.',
+    appStore: 'Descarrega-la a l’App Store',
+    googlePlay: 'Disponible a Google Play',
+    commonsImageAlt: 'Identitat de custòdia pròpia d’Oxy a iOS',
+    faqHeading: 'Preguntes freqüents.',
+    faq1Question: 'Què és Oxy?',
+    faq1Answer:
+      'Un ecosistema de tecnologia ètica: una identitat que tens al teu propi dispositiu i una família d’apps construïdes a sobre. La major part del nostre codi és de codi públic sota la Llicència Breathe 1.0.',
+    faq2Question: 'Com guanya diners Oxy?',
+    faq2Answer:
+      'Amb plans de pagament opcionals, allotjament gestionat, suport, plans institucionals i comissions de transacció declarades amb claredat. Mai venent l’accés a la teva atenció, i mai venent dades personals.',
+    faq3Question: 'El nivell gratuït és una prova?',
+    faq3Answer:
+      'No. Un servei gratuït ha de ser realment útil, no una vista prèvia que treu funcions essencials quan ja en depens. Els plans de pagament afegeixen capacitat i eines que tenen costos operatius reals.',
+    faq4Question: 'El codi és realment públic?',
+    faq4Answer:
+      'La major part del nostre codi està disponible sota la Llicència Breathe 1.0. És públic a GitHub perquè el puguis llegir, inspeccionar i fer-hi servir de base, segons els termes de la llicència.',
+    faq5Question: 'Què passa amb les meves dades si me’n vaig?',
+    faq5Answer:
+      'Se’n vénen amb tu. Oxy prioritza els protocols oberts, la interoperabilitat i la portabilitat, perquè el dret a marxar és el que fa que quedar-se sigui una decisió.',
+    faq6Question: 'Per on començo?',
+    faq6Answer:
+      'Crea un compte d’Oxy i t’iniciarà la sessió a totes les apps de l’ecosistema. Tria la que et resolgui alguna cosa avui; les altres hi seran quan les vulguis.',
+    faq7Question: 'Què significa custòdia pròpia a Oxy?',
+    faq7Answer:
+      'La teva identitat i les teves claus viuen en dispositius que controles tu. Els serveis d’Oxy s’hi connecten sense apropiar-se’n.',
+    faq8Question: 'Puc fer servir Oxy sense renunciar al control de la meva identitat?',
+    faq8Answer:
+      'Sí. Els serveis d’Oxy es connecten a una identitat que és teva, en lloc de guardar-la per tu.',
+    faq9Question: 'Quins productes formen part de l’ecosistema Oxy?',
+    faq9Answer:
+      'Commons és el punt de partida, amb apps de comunicació, habitatge, pagaments, IA, desenvolupament i més.',
+    faq10Question: 'Oxy funciona amb altres plataformes?',
+    faq10Answer:
+      'Oxy es construeix al voltant de protocols oberts i dades portables, de manera que la interoperabilitat és un requisit del producte i no una idea d’última hora.',
+    faq11Question: 'Com puc contribuir-hi?',
+    faq11Answer:
+      'El codi, la documentació, les traduccions, les proves, les idees i la feina comunitària ajuden a donar forma a Oxy.',
+    faq12Question: 'On puc trobar ajuda?',
+    faq12Answer:
+      'Comença pel Centre d’ajuda o uneix-te a la comunitat; cada projecte té la seva pròpia documentació i maneres de participar-hi.',
+    faqGroupAbout: 'Sobre Oxy',
+    faqGroupControl: 'Les teves dades i el control',
+    faqGroupProducts: 'Productes i accés',
+    faqGroupCommunity: 'Comunitat i contribució',
     seoTitle: 'Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies i altres apps',
     seoDescription:
       'Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo i altres apps que comparteixen un sol compte d’Oxy. La major part del codi està disponible sota la Llicència Breathe 1.0.',
@@ -492,7 +664,6 @@ const ca = {
     tagMention: 'Mention',
     tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
-    tagNoAds: 'Sense anuncis',
     tagSustainability: 'Sostenibilitat',
     tagCollaboration: 'Col·laboració',
     tagSelfCustody: 'Autocustòdia',
@@ -706,7 +877,12 @@ const ca = {
     listView: 'Vista de llista',
     removeFilter: 'Treu el filtre {category}',
   },
-  press: en.press,
+  press: {
+    title: 'A la premsa',
+    description: 'El que altres mitjans han publicat sobre Oxy i els seus productes.',
+    featuredIn: 'A la premsa',
+    allCoverage: 'Veure tota la premsa',
+  },
   changelog: {
     seoTitle: 'Registre de canvis',
     seoDescription: "Tots els canvis publicats a l'ecosistema Oxy, en un sol lloc.",
@@ -1104,7 +1280,7 @@ const ca = {
     errorSummaryTitle: 'Hi ha un problema amb aquest formulari',
   },
   products: {
-    mentionDescription: 'Xarxa social de codi públic. Federada, sense anuncis i teva.',
+    mentionDescription: 'Xarxa social de codi públic. Federada i teva.',
     alloDescription: 'Missatgeria xifrada d’extrem a extrem amb xats de grup, veu i multimèdia.',
     inboxDescription: 'Totes les teves converses en un sol lloc, a tots els productes Oxy.',
     aliaDescription:
@@ -1208,13 +1384,13 @@ const ca = {
     inferenceCta: 'Veure preus d’inferència',
     freeTitle: 'Comença amb el que és gratuït.',
     freeBody:
-      'El compte d’Oxy i les apps gratuïtes i de codi públic (source-available) són per a tothom. Les subscripcions afegeixen eines i capacitat. Oxy no té anuncis i la verificació mai no està a la venda.',
+      'El compte d’Oxy i les apps gratuïtes i de codi públic (source-available) són per a tothom. Les subscripcions afegeixen eines i capacitat, i la verificació mai no està a la venda.',
     faqVerificationQuestion: 'Puc pagar per una insígnia de verificació?',
     faqVerificationAnswer:
       'La verificació no es ven ni ve inclosa en cap pla: es guanya amb el teu Ethos d’Oxy. Si un compte ja verificat paga Mention Plus, el seu check passa a daurat ("Verificat per Ethos · subscriptor de Plus"). Si deixa de pagar, torna al color normal, i si perd la verificació, perd el check encara que pagui.',
-    faqAdsQuestion: 'Es poden pagar anuncis o més visibilitat?',
+    faqAdsQuestion: 'Es pot pagar per tenir més visibilitat?',
     faqAdsAnswer:
-      'Oxy no té anuncis, tampoc a Free: no venem anuncis, posicionament patrocinat ni les teves dades. A Mention, qualsevol pot pagar Boost, que dona més pes a una publicació a les recomanacions; pots amagar les recomanacions impulsades a Configuració. Les subscripcions i Boost mai compren verificació, Ethos ni moderació preferent. Les eines gratuïtes existents, la seguretat i l’exportació de dades continuen sent gratuïtes.',
+      'A Mention, qualsevol pot pagar Boost, que dona més pes a una publicació a les recomanacions; pots amagar les recomanacions impulsades a Configuració. Les subscripcions i Boost mai compren verificació, Ethos ni moderació preferent. Les eines gratuïtes existents, la seguretat i l’exportació de dades continuen sent gratuïtes.',
     faqAliaPlansQuestion: "On són els plans independents d'Alia?",
     faqAliaPlansAnswer: "Els plans d'Alia van inclosos a Oxy One: Go, Pro, Max i Ultra.",
     faqTitle: 'Tot una mica més clar.',
