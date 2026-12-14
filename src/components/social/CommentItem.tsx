@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from '../../lib/navigation';
+import { profilePath } from '../../lib/username';
 import { Button } from '@oxy.so/bloom/button';
 import { Textarea } from '@oxy.so/bloom/textarea';
 import { RiCheckLine } from '@oxy.so/bloom/icons/RiCheckLine';
@@ -111,7 +112,7 @@ export default function CommentItem({ comment, onReply, targetType, targetId }: 
         {/* Header */}
         <div className="flex items-center gap-2 text-sm">
           <Link
-            to={`/u/${comment.username}`}
+            to={profilePath(comment.username)}
             className="font-medium text-foreground hover:underline"
           >
             @{comment.username}

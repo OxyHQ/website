@@ -61,6 +61,7 @@ import { RiArrowRightSLine } from '@oxy.so/bloom/icons/RiArrowRightSLine';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { NavBarButton, type NavBarInk } from './NavBarButton';
 import { useAdminAccess } from '../../hooks/useAdminAccess';
+import { profilePath } from '../../lib/username';
 
 const WebsiteSettingsDialog = lazy(() => import('../settings/WebsiteSettingsDialog'));
 
@@ -1012,7 +1013,7 @@ export default function Navbar({
           );
           const userResults: SearchResult[] = nativeUsers.map((user) => ({
             id: `user:${user.id}`,
-            url: `/u/${user.username}`,
+            url: profilePath(user.username),
             title: user.name.displayName?.trim() || user.username,
             group: 'users',
             subtitle: `@${user.username}`,

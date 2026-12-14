@@ -358,3 +358,38 @@ test('unknown app slug returns 200 when the API is unreachable', async () => {
     fetchMock.mockRestore();
   }
 });
+
+const profileCases: ReadonlyArray<readonly [from: string, to: string]> = [
+  ['/u/Nate', '/u/nate'],
+  ['/u/NATE/', '/u/nate/'],
+  ['/u/Nate/followers', '/u/nate/followers'],
+  ['/u/Nate/following/?tab=1&Ref=Abc', '/u/nate/following/?tab=1&Ref=Abc'],
+  ['/es/u/Nate/', '/es/u/nate/'],
+];
+
+for (const [from, to] of profileCases) {
+  test(`a mixed-case profile URL gets one permanent redirect to lowercase: ${from}`, async () => {
+    let reachedOrigin = false;
+    const result = await onRequest({
+      request: new Request(`https://oxy.so${from}`),
+      env: {},
+      next: async () => {
+        reachedOrigin = true;
+        return new Response('document', { headers: { 'Content-Type': 'text/html' } });
+      },
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(301);
+    expect(result.headers.get('Location')).toBe(`https://oxy.so${to}`);
+    expect(reachedOrigin).toBe(false);
+  });
+}
+
+test('a lowercase profile URL is not redirected', async () => {
+  const result = await onRequest({
+    request: new Request('https://oxy.so/u/nate/followers'),
+    env: {},
+    next: async () =>
+      new Response('shell', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+  } as unknown as Parameters<typeof onRequest>[0]);
+  expect(result.status).toBe(200);
+});

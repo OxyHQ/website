@@ -10,6 +10,7 @@ import { serializeStructuredData } from '../src/lib/structuredData';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
+import { lowercaseProfilePath } from '../src/lib/username';
 
 /**
  * Cloudflare Pages edge middleware: per-host SEO at request time.
@@ -150,6 +151,13 @@ const onRequest: PagesFunction = async (context) => {
   const participation = faircoinHost ? faircoinParticipationRoute(url.pathname) : null;
   if (participation && url.pathname !== participation.apex) {
     return Response.redirect(new URL(participation.apex + url.search, url), 308);
+  }
+  // Usernames are all-lowercase, so a profile URL in any other case is the same
+  // page under a second URL. One permanent hop, by rule, before any lookup.
+  // Only the username segment changes; locale, sub-page, slash and query stay.
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const lowercased = lowercaseProfilePath(url.pathname);
+    if (lowercased) return Response.redirect(new URL(`${lowercased}${url.search}`, url), 301);
   }
   // The approved apex routes reuse their real static document, including its
   // translated prose. Never send these public explanations through app-shell.
