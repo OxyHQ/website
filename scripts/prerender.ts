@@ -56,6 +56,7 @@ import { buildStatementRoutes, readStatementFiles } from './statements-routes';
 import { renderFaircoinParticipation } from './faircoin-participation-prerender';
 import { faircoinParticipationRoute } from '../src/lib/faircoin-participation-routes';
 import { localizedSeoCopy } from './localized-seo';
+import { appSeoDescription, PRODUCT_SITES } from '../src/data/productSites';
 import {
   assertDeploymentFileBudget,
   countDeploymentFiles,
@@ -432,9 +433,9 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/brand',
   },
   '/inbox': {
-    title: 'Inbox, email with room to think',
+    title: 'Inbosh, email with room to think',
     description:
-      'Inbox by Oxy. Read, organise and reply to your email in a familiar, source-available client.',
+      'Inbosh by Oxy. Read, organise and reply to your email in a familiar, source-available client.',
     canonicalPath: '/inbox',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/inbox']}`,
   },
@@ -1216,7 +1217,7 @@ function buildAppRoutes(products: ProductApiEntry[]): RouteEntry[] {
         // Mirrors `AppDetailContent`'s `<SEO>` props verbatim so the
         // prerendered <head> matches the client-rendered one.
         title: `${product.name}, ${category || 'Oxy'}`,
-        description: product.tagline || product.description || '',
+        description: appSeoDescription(product),
         canonicalPath: `/apps/${product.productId}`,
         ogImage: APP_CARD_IMAGES[`/apps/${product.productId}`]
           ? `${SITE_URL}${APP_CARD_IMAGES[`/apps/${product.productId}`]}`
@@ -1587,6 +1588,17 @@ function firstPaintHeader(
     </header>`;
 }
 
+/**
+ * The footer's product links, for the documents whose static view is prose and
+ * not the page's component tree (which carries the whole footer).
+ */
+function firstPaintFooter(): string {
+  const links = PRODUCT_SITES.map(
+    ({ name, url }) => `<li><a href="${url}">${escapeHtml(name)}</a></li>`,
+  ).join('');
+  return `<footer class="container py-10 text-sm text-muted-foreground"><h2 class="pb-2 font-medium text-primary-text">Products</h2><ul class="flex flex-wrap gap-x-4 gap-y-2">${links}</ul></footer>`;
+}
+
 /** The slug of a legal document with a source in `content/legal/`, from its bare path. */
 function legalSlugOf(barePath: string): string | undefined {
   const slug = /^\/transparency\/legal\/([^/]+)\/?$/.exec(barePath)?.[1];
@@ -1798,7 +1810,8 @@ async function writeRoute(
           locale,
           mirroredLocales,
           copy: copy.legalDocument,
-        });
+        }) +
+        firstPaintFooter();
     } else if (job.body) {
       firstPaint =
         firstPaintHeader(copy.navbar, newsroomTheme ? NEWSROOM_FIRST_PAINT_LOGO : undefined) +
@@ -1808,7 +1821,8 @@ async function writeRoute(
               capProse(job.body.markdown, job.url),
               job.locale,
             )
-          : renderBody(job.body, job.url, ssr.renderMarkdownBody));
+          : renderBody(job.body, job.url, ssr.renderMarkdownBody)) +
+        firstPaintFooter();
     } else if (participation) {
       firstPaint = renderFaircoinParticipation(
         participation.page,
@@ -1820,7 +1834,8 @@ async function writeRoute(
         .slice(0, INITIAL_NEWSROOM_ARTICLE_COUNT)
         .map((post) => ({ ...post, themePreset: newsroomThemeFor(post) }));
       const index = ssr.renderNewsroomIndex(initialPosts, copy.newsroom);
-      firstPaint = firstPaintHeader(copy.navbar, NEWSROOM_FIRST_PAINT_LOGO) + index.body;
+      firstPaint =
+        firstPaintHeader(copy.navbar, NEWSROOM_FIRST_PAINT_LOGO) + index.body + firstPaintFooter();
       firstPaintHead =
         index.head +
         renderNewsroomCardFirstPaintThemes(initialPosts.map((post) => post.themePreset));

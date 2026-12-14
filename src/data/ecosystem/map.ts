@@ -256,8 +256,8 @@ export const ecosystemDomains: EcosystemDomain[] = [
             href: 'https://allo.you/',
           },
           {
-            name: 'Inbox',
-            productId: 'i', // Inbox's CMS row
+            name: 'Inbosh',
+            productId: 'i', // Inbosh's CMS row
             description: 'A calmer way to handle email.',
             href: '/inbox/',
           },

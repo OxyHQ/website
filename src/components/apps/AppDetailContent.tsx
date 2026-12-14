@@ -12,7 +12,9 @@ import { getStaticChangelog } from '../../content/changelog-loader';
 import Button from '../ui/Button';
 import SEO from '../SEO';
 import { APP_CARD_IMAGES } from '../../data/appCardImages';
+import { appActions, appSeoDescription } from '../../data/productSites';
 import StructuredData from '../StructuredData';
+import { OXY_ORGANIZATION_REF } from '../../lib/structuredData';
 import AppCard, { AppIcon, categoryLabel } from './AppCard';
 
 /* ──────────────────────────────────────────────
@@ -51,6 +53,11 @@ function findRepo(product: ProductRecord): { owner: string; name: string } | nul
 /** Repos carry their owner; fall back to the org when one is missing. */
 function repoOwner(owner: string): string {
   return owner || 'OxyHQ';
+}
+
+/** Another site opens beside this one. */
+function newTab(href: string) {
+  return href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 }
 
 function MetaRow({ label, children }: { label: string; children: React.ReactNode }) {
@@ -120,15 +127,13 @@ export default function AppDetailContent() {
   const category = categoryLabel(product);
   const repo = findRepo(product);
   const shots = SCREENSHOTS[product.productId] ?? [];
-  const landing = product.landingUrl && product.landingUrl.length > 0 ? product.landingUrl : null;
-  const openHref = landing ?? product.href;
-  const opensExternally = openHref.startsWith('http');
+  const actions = appActions(product);
 
   return (
     <div className="container my-space-xl md:my-space-2xl lg:my-space-3xl">
       <SEO
         title={`${product.name}, ${category || 'Oxy'}`}
-        description={product.tagline || product.description}
+        description={appSeoDescription(product)}
         canonicalPath={`/apps/${product.productId}`}
         ogImage={APP_CARD_IMAGES[`/apps/${product.productId}`]}
       />
@@ -140,7 +145,7 @@ export default function AppDetailContent() {
           description: product.description || product.tagline,
           applicationCategory: category || undefined,
           url: `https://oxy.so/apps/${product.productId}/`,
-          publisher: { '@type': 'Organization', name: 'Oxy', sameAs: 'https://oxy.so/' },
+          publisher: OXY_ORGANIZATION_REF,
         }}
       />
 
@@ -189,19 +194,31 @@ export default function AppDetailContent() {
               </dl>
             </div>
 
-            <div className="shrink-0">
+            <div className="flex shrink-0 flex-col gap-space-sm">
               <Button
                 variant="primary"
                 responsive
-                href={openHref}
+                href={actions.primary.href}
                 // The target is whatever the catalogue holds, which no build
                 // can vouch for: the link audit reports it without failing.
                 data-catalogue-link=""
                 className="w-full"
-                {...(opensExternally ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                {...newTab(actions.primary.href)}
               >
-                {product.cta || 'Open'}
+                {actions.primary.label}
               </Button>
+              {actions.secondary && (
+                <Button
+                  variant="outline"
+                  responsive
+                  href={actions.secondary.href}
+                  data-catalogue-link=""
+                  className="w-full"
+                  {...newTab(actions.secondary.href)}
+                >
+                  {actions.secondary.label}
+                </Button>
+              )}
             </div>
           </section>
         </div>
@@ -229,7 +246,7 @@ export default function AppDetailContent() {
           )}
 
           <div className="mb-space-2xl flex flex-col gap-space-lg">
-            <h2 className="text-pretty text-heading-lg">{product.tagline}</h2>
+            {product.tagline && <h2 className="text-pretty text-heading-lg">{product.tagline}</h2>}
             {product.description && (
               <p className="text-body-md text-muted-foreground">{product.description}</p>
             )}

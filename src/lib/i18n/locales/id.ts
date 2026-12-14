@@ -92,7 +92,7 @@ const id: Translations = {
     personal: 'Pribadi',
     personalPlansTitle: 'Paket bundel pribadi dan harga',
     personalPlansDescription:
-      'Oxy One menawarkan fitur eksklusif untuk terhubung dan lebih banyak penggunaan AI untuk membuat serta mengedit konten di Mention, Inbox, dan Homiio, ditambah pembuatan gambar dan video dengan Alia AI. Semuanya dalam satu langganan.',
+      'Oxy One menawarkan fitur eksklusif untuk terhubung dan lebih banyak penggunaan AI untuk membuat serta mengedit konten di Mention, Inbosh, dan Homiio, ditambah pembuatan gambar dan video dengan Alia AI. Semuanya dalam satu langganan.',
     businessPlansTitle: 'Paket bisnis dan harga',
     businessPlansDescription:
       'Oxy One menyatukan alat dan AI untuk membantu Anda terhubung dengan pelanggan, membuat konten, dan mengembangkan bisnis. Semuanya dalam satu langganan yang sesuai dengan cara Anda bekerja.',
@@ -460,6 +460,8 @@ const id: Translations = {
   },
   home: {
     ...en.home,
+    heroCompanyParagraph:
+      'Oxy adalah perusahaan di balik Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, dan Syra. Satu akun Oxy bisa dipakai untuk masuk ke semuanya.',
     commonsIosSoonTitle: 'Segera hadir di iOS',
     commonsIosSoonBody:
       'Commons belum tersedia di App Store. Aplikasinya sudah ada di Google Play dan versi iOS segera menyusul.',

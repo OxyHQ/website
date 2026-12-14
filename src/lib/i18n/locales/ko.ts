@@ -65,7 +65,7 @@ const ko = {
     personal: '개인용',
     personalPlansTitle: '개인 번들 요금제 및 가격',
     personalPlansDescription:
-      'Oxy One은 사람들과 연결되는 전용 기능과 Mention, Inbox, Homiio에서 콘텐츠를 만들고 편집할 수 있는 더 많은 AI 사용량을 제공합니다. Alia AI로 이미지와 동영상도 생성하세요. 모두 하나의 구독으로 이용할 수 있습니다.',
+      'Oxy One은 사람들과 연결되는 전용 기능과 Mention, Inbosh, Homiio에서 콘텐츠를 만들고 편집할 수 있는 더 많은 AI 사용량을 제공합니다. Alia AI로 이미지와 동영상도 생성하세요. 모두 하나의 구독으로 이용할 수 있습니다.',
     businessPlansTitle: '비즈니스 요금제 및 가격',
     businessPlansDescription:
       'Oxy One은 고객과 소통하고 콘텐츠를 만들며 비즈니스를 성장시키는 도구와 AI를 한데 모았습니다. 업무 방식에 맞춘 하나의 구독으로 이용하세요.',
@@ -444,6 +444,8 @@ const ko = {
   },
   home: {
     ...en.home,
+    heroCompanyParagraph:
+      'Oxy는 Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, Syra를 만드는 회사입니다. Oxy 계정 하나로 모두 로그인할 수 있습니다.',
     commonsIosSoonTitle: 'iOS 버전 출시 예정',
     commonsIosSoonBody:
       'Commons는 아직 App Store에 없습니다. Google Play에서는 이용할 수 있으며 iOS 버전도 곧 출시됩니다.',
@@ -473,7 +475,7 @@ const ko = {
     tagCommunity: '커뮤니티',
     tagResearch: '리서치',
     tagMention: 'Mention',
-    tagInbox: 'Inbox',
+    tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
     tagNoAds: '광고 없음',
     tagSustainability: '지속가능성',

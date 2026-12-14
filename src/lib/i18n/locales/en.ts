@@ -12,7 +12,7 @@
  * dedicated content loaders.
  *
  * Brand terms (Oxy, FairCoin, Mention, Allo, Bloom,
- * Codea, Astro, Alia, OxyOS, Homiio, TNP, Inbox)
+ * Codea, Astro, Alia, OxyOS, Homiio, TNP, Inbosh)
  * are never translated.
  * ──────────────────────────────────────────── */
 
@@ -85,7 +85,7 @@ const en = {
     personal: 'Personal',
     personalPlansTitle: 'Personal bundle plans and pricing',
     personalPlansDescription:
-      'Oxy One gives you exclusive features to connect and more AI usage to create and edit content across Mention, Inbox and Homiio, plus image and video generation with Alia AI. All in one subscription.',
+      'Oxy One gives you exclusive features to connect and more AI usage to create and edit content across Mention, Inbosh and Homiio, plus image and video generation with Alia AI. All in one subscription.',
     businessPlansTitle: 'Business plans and pricing',
     businessPlansDescription:
       'Oxy One brings together tools and AI to help you connect with customers, create content and grow your business. All in one subscription, built around the way you work.',
@@ -478,11 +478,13 @@ const en = {
 
   // ── Homepage ──────────────────────────────────────────────
   home: {
-    seoTitle: 'Oxy — Technology that empowers people',
+    seoTitle: 'Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies and other apps',
     seoDescription:
-      'An open ecosystem of technology built to serve people, protect their data, and give communities more control.',
+      'Oxy Platforms, Inc. builds Mention, Peable, Gemies, Homiio, Inbosh, Nilo and other apps that share one Oxy account. Most of the code is source-available under the Breathe License 1.0.',
     heroTitleDefault:
       'Creating a future where technology empowers individuals\nto live connected, fulfilling, and sustainable lives.',
+    heroCompanyParagraph:
+      'Oxy is the company behind Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria and Syra. One Oxy account signs you in to all of them.',
     allInOneHeadingLine1: 'Build for everyone,',
     allInOneHeadingLine2: 'not just yourself.',
     allInOneBody:
@@ -672,7 +674,7 @@ const en = {
     tagCommunity: 'Community',
     tagResearch: 'Research',
     tagMention: 'Mention',
-    tagInbox: 'Inbox',
+    tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
     tagNoAds: 'No ads',
     tagSustainability: 'Sustainability',

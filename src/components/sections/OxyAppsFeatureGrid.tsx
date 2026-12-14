@@ -57,7 +57,7 @@ export default function OxyAppsFeatureGrid({
     {
       type: 'profile',
       image: APP_CARD_IMAGES['/inbox'],
-      name: 'Inbox',
+      name: 'Inbosh',
       role: t('products.inboxDescription'),
       href: '/inbox',
       theme: 'inbox-theme',

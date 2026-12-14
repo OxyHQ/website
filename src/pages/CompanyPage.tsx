@@ -45,7 +45,7 @@ const HERO_APPS = [
   { name: 'Allo', icon: '/images/apps/allo.png', size: 120, y: -25, rotate: 12, z: 20 },
   { name: 'Oxy OS', icon: '/images/apps/oxyos.png', size: 220, y: -10, rotate: -4, z: 6 },
   { name: 'Astro', icon: '/images/apps/astro.svg', size: 140, y: -10, rotate: -12, z: 3 },
-  { name: 'Oxy Inbox', icon: '/images/apps/inbox.png', size: 160, y: -8, rotate: 3, z: 9 },
+  { name: 'Inbosh by Oxy', icon: '/images/apps/inbox.png', size: 160, y: -8, rotate: 3, z: 9 },
   { name: 'Accounts', icon: '/images/apps/accounts.png', size: 70, y: -30, rotate: 10, z: 20 },
   { name: 'Auth', icon: '/images/apps/auth.svg', size: 130, y: -3, rotate: 7, z: 5 },
   { name: 'Clarity', icon: '/images/apps/clarity.png', size: 90, y: 5, rotate: -6, z: 4 },

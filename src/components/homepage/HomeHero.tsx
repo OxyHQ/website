@@ -368,6 +368,9 @@ export default function HomeHero() {
                   >
                     {title}
                   </AnimatedTitle>
+                  <p className="mt-5 max-w-[620px] text-pretty text-body-md text-muted-foreground">
+                    {t('home.heroCompanyParagraph')}
+                  </p>
                 </div>
 
                 {/*

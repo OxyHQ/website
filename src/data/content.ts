@@ -1,4 +1,5 @@
 import { BRAND_MARKS } from './brand-assets';
+import { PRODUCT_SITES } from './productSites';
 
 export interface Testimonial {
   quote: string;
@@ -285,7 +286,7 @@ export const technologiesNavFallbackItems: Array<NavDropdownItem & { section: st
     section: 'Social & Communication',
   },
   {
-    title: 'Inbox by Oxy',
+    title: 'Inbosh by Oxy',
     description: 'A calmer way to handle email',
     href: '/inbox',
     image: BRAND_MARKS.inbox,
@@ -319,6 +320,12 @@ export const technologiesNavFallbackItems: Array<NavDropdownItem & { section: st
     image: '/images/apps/alia-dropdown.svg',
     logoColor: '#fab8ff',
     preserveImageColors: true,
+    section: 'AI & Research',
+  },
+  {
+    title: 'Gemies',
+    description: 'AI teammates you shape',
+    href: 'https://gemies.ai/',
     section: 'AI & Research',
   },
   {
@@ -460,6 +467,7 @@ const technologyNavProductSections: Record<string, string> = {
   alia: 'AI & Research',
   c: 'AI & Research',
   clarity: 'AI & Research',
+  gemies: 'AI & Research',
   i: 'Tools',
   inbox: 'Tools',
   noted: 'Tools',
@@ -485,8 +493,7 @@ const technologyNavProductOrder: Record<string, number> = {
   Alia: 0,
   'Alia AI': 0,
   Mention: 0,
-  'Inbox by Oxy': 1,
-  'Oxy Inbox': 1,
+  'Inbosh by Oxy': 1,
   Noted: 1,
   Nilo: 2,
   Atlas: 3,
@@ -788,18 +795,19 @@ export const defaultFooterColumns: FooterColumn[] = [
     ],
   },
   {
+    title: 'Products',
+    links: PRODUCT_SITES.map(({ name, url }) => ({ label: name, href: url })),
+  },
+  {
     title: 'Apps',
     links: [
       { label: 'OxyOS', href: '/os' },
       { label: 'Mention', href: '/mention' },
-      { label: 'Inbox', href: '/inbox' },
+      { label: 'Inbosh', href: '/inbox' },
       { label: 'Noted', href: 'https://noted.oxy.so', isExternal: true },
       { label: 'Atlas', href: 'https://atlas.oxy.so', isExternal: true },
-      { label: 'Alia', href: 'https://alia.onl/', isExternal: true },
-      { label: 'Kaana', href: 'https://kaana.ai', isExternal: true },
       { label: 'Astro', href: '/astro' },
       { label: 'Allo', href: 'https://allo.you/', isExternal: true },
-      { label: 'FairCoin', href: 'https://fairco.in', isExternal: true },
       { label: 'FAIRWallet', href: 'https://fairco.in/wallet', isExternal: true },
       { label: 'Marketplace', href: '/mercaria' },
       { label: 'Wholesale by Mercaria', href: 'https://dashboard.mercaria.co', isExternal: true },

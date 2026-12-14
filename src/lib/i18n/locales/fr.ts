@@ -69,7 +69,7 @@ const fr = {
     personal: 'Personnel',
     personalPlansTitle: 'Formules personnelles et tarifs',
     personalPlansDescription:
-      'Oxy One vous offre des fonctionnalités exclusives pour échanger et davantage d’IA pour créer et modifier du contenu sur Mention, Inbox et Homiio, ainsi que la génération d’images et de vidéos avec Alia AI. Le tout dans un seul abonnement.',
+      'Oxy One vous offre des fonctionnalités exclusives pour échanger et davantage d’IA pour créer et modifier du contenu sur Mention, Inbosh et Homiio, ainsi que la génération d’images et de vidéos avec Alia AI. Le tout dans un seul abonnement.',
     businessPlansTitle: 'Formules et tarifs pour les entreprises',
     businessPlansDescription:
       'Oxy One réunit des outils et de l’IA pour vous aider à échanger avec vos clients, créer du contenu et développer votre activité. Un abonnement adapté à votre façon de travailler.',
@@ -458,6 +458,8 @@ const fr = {
   },
   home: {
     ...en.home,
+    heroCompanyParagraph:
+      'Oxy est l’entreprise à l’origine de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria et Syra. Un seul compte Oxy vous connecte à toutes ces applications.',
     commonsIosSoonTitle: 'Bientôt sur iOS',
     commonsIosSoonBody:
       'Commons n’est pas encore sur l’App Store. L’application est déjà disponible sur Google Play et la version iOS arrive bientôt.',
@@ -487,7 +489,7 @@ const fr = {
     tagCommunity: 'Communauté',
     tagResearch: 'Recherche',
     tagMention: 'Mention',
-    tagInbox: 'Inbox',
+    tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
     tagNoAds: 'Sans publicité',
     tagSustainability: 'Durabilité',

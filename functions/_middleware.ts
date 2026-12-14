@@ -31,6 +31,8 @@ const FAIRCOIN_ROOT_FILES: Readonly<Record<string, string>> = {
   '/llms.txt': '/faircoin-llms.txt',
   // FairCoin has no expanded copy, and Oxy's would describe another site.
   '/llms-full.txt': '/faircoin-llms.txt',
+  // Oxy's content signals and crawler list are Oxy's policy, not FairCoin's.
+  '/robots.txt': '/faircoin-robots.txt',
 };
 
 /**
@@ -145,19 +147,6 @@ const onRequest: PagesFunction = async (context) => {
   const faircoinHost = brandForHost(url.hostname) === 'faircoin';
   const faircoinFile = faircoinHost ? FAIRCOIN_ROOT_FILES[url.pathname] : undefined;
   if (faircoinFile) return next(new Request(new URL(faircoinFile, url), request));
-  if (faircoinHost && url.pathname === '/robots.txt') {
-    const response = await next();
-    const headers = new Headers(response.headers);
-    headers.delete('content-length');
-    headers.delete('etag');
-    return new Response(
-      (await response.text()).replace(
-        'https://oxy.so/sitemap.xml',
-        'https://fairco.in/sitemap.xml',
-      ),
-      { status: response.status, headers },
-    );
-  }
   const participation = faircoinHost ? faircoinParticipationRoute(url.pathname) : null;
   if (participation && url.pathname !== participation.apex) {
     return Response.redirect(new URL(participation.apex + url.search, url), 308);

@@ -50,7 +50,7 @@ const BRANDS: Record<SeoBrand, BrandIdentity> = {
     fallbackOgImage: socialCoverPath('oxy'),
     fallbackTitle: 'Oxy, an ecosystem of ethical technology',
     fallbackDescription:
-      'Oxy, an ecosystem of ethical technology. Most of our code is source-available under the Breathe License 1.0. Mention, Allo, Inbox, Codea, Oxy AI, OxyOS, Astro, TNP, FairCoin and Homiio.',
+      'Oxy, an ecosystem of ethical technology. Most of our code is source-available under the Breathe License 1.0. Mention, Allo, Inbosh, Codea, Oxy AI, OxyOS, Astro, TNP, FairCoin and Homiio.',
   },
   faircoin: {
     origin: 'https://fairco.in',
@@ -95,6 +95,45 @@ export function resolvePageSeoCopy(
   };
 }
 
+/** The sites Oxy runs as brands of their own; each declares this node as its parent. */
+const OXY_BRAND_ORIGINS = [
+  'https://mention.org',
+  'https://gemies.ai',
+  'https://peable.to',
+  'https://homiio.com',
+  'https://inbo.sh',
+  'https://nilo.so',
+  'https://kaana.ai',
+  'https://alia.onl',
+  'https://mercaria.co',
+  'https://syra.fm',
+];
+
+/** The hub node every Oxy product refers to by `@id`. */
+const OXY_ORGANIZATION = {
+  '@type': 'Organization',
+  '@id': 'https://oxy.so/#organization',
+  name: 'Oxy',
+  legalName: 'Oxy Platforms, Inc.',
+  alternateName: ['Oxy Platforms', 'OxyHQ'],
+  url: 'https://oxy.so/',
+  logo: {
+    '@type': 'ImageObject',
+    url: 'https://oxy.so/images/oxy-logo-512.png',
+    width: 512,
+    height: 512,
+  },
+  sameAs: [
+    'https://github.com/OxyHQ',
+    'https://x.com/oxyhqinc',
+    'https://x.com/oxyhqes',
+    'https://www.linkedin.com/company/oxyhq/',
+    'https://www.facebook.com/OxyHQ',
+    'https://mention.org/@oxy',
+  ],
+  subOrganization: OXY_BRAND_ORIGINS.map((origin) => ({ '@id': `${origin}/#organization` })),
+};
+
 /** Shared by the prerender, React, and host rewriting at the edge. */
 export function buildSiteIdentity(host?: string | null): Record<string, unknown> {
   const brand = brandForHost(host);
@@ -111,27 +150,7 @@ export function buildSiteIdentity(host?: string | null): Record<string, unknown>
   // or inherit Oxy's social accounts just because both hosts share a build.
   return {
     '@context': 'https://schema.org',
-    '@graph':
-      brand === 'oxy'
-        ? [
-            {
-              '@type': 'Organization',
-              '@id': `${url}#organization`,
-              name: siteName,
-              url,
-              logo: `${origin}/favicon.svg`,
-              sameAs: [
-                'https://www.linkedin.com/company/oxyhq/',
-                'https://x.com/oxyhqinc',
-                'https://x.com/oxyhqes',
-                'https://www.facebook.com/OxyHQInc',
-                'https://mention.org/@oxy',
-                'https://github.com/OxyHQ',
-              ],
-            },
-            website,
-          ]
-        : [website],
+    '@graph': brand === 'oxy' ? [OXY_ORGANIZATION, website] : [website],
   };
 }
 

@@ -6,9 +6,9 @@ export default function InboxPage() {
   return (
     <PageShell
       seo={{
-        title: 'Inbox, email with room to think',
+        title: 'Inbosh, email with room to think',
         description:
-          'Inbox by Oxy. Read, organise and reply to your email in a familiar, source-available client.',
+          'Inbosh by Oxy. Read, organise and reply to your email in a familiar, source-available client.',
         canonicalPath: '/inbox',
         ogImage: APP_CARD_IMAGES['/inbox'],
       }}

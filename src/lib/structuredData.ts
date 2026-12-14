@@ -15,6 +15,9 @@ export function serializeStructuredData(data: Record<string, unknown>): string {
 
 const SITE_ORIGIN = 'https://oxy.so';
 
+/** Oxy, as everything it publishes refers to it: the node `buildSiteIdentity` declares. */
+export const OXY_ORGANIZATION_REF = { '@id': `${SITE_ORIGIN}/#organization` };
+
 interface SoftwareApplicationInput {
   name: string;
   /** The product page's path on oxy.so. */

@@ -46,7 +46,7 @@ const voices = {
   },
   Product: {
     headline: 'One account. Your Oxy apps.',
-    body: 'Use your Oxy account to sign in to Mention, Inbox and the other Oxy apps you use.',
+    body: 'Use your Oxy account to sign in to Mention, Inbosh and the other Oxy apps you use.',
     rule: 'Explain what someone can do. Name the product and the practical benefit.',
     avoid: 'Experience a revolutionary, seamless ecosystem.',
   },

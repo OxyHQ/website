@@ -68,7 +68,7 @@ export const HELP_CATEGORIES: HelpCategoryMeta[] = [
   },
   {
     id: 'inbox',
-    label: 'Inbox',
+    label: 'Inbosh',
     description: 'End-to-end encrypted email — compose, encrypt, organize.',
     icon: 'inbox',
     order: 30,

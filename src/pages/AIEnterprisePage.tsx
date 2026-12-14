@@ -1,6 +1,7 @@
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
+import { OXY_ORGANIZATION_REF } from '../lib/structuredData';
 import Button from '../components/ui/Button';
 import AiSection from '../components/ai/platform/AiSection';
 import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
@@ -37,7 +38,7 @@ export default function AIEnterprisePage() {
           name: 'Oxy AI for organizations',
           serviceType: 'Managed and dedicated inference',
           description: t('ai.enterprise.seoDescription'),
-          provider: { '@type': 'Organization', name: 'Oxy', url: 'https://oxy.so/' },
+          provider: OXY_ORGANIZATION_REF,
           // No `offers`: managed and dedicated capacity is priced per agreement,
           // and an offer node here would advertise a price that does not exist.
         }}

@@ -382,7 +382,7 @@ export function getAudienceFaqGroups(
               {
                 question: 'Does Business include both Mercaria and Homiio?',
                 answer:
-                  'Business combines Alia, Mention and Inbox with one app for your business: choose Mercaria for selling products or Homiio for housing. One choice is included for the team, not both. The plan grid shows both options together; subscription activation is managed in Oxy Accounts.',
+                  'Business combines Alia, Mention and Inbosh with one app for your business: choose Mercaria for selling products or Homiio for housing. One choice is included for the team, not both. The plan grid shows both options together; subscription activation is managed in Oxy Accounts.',
               },
               {
                 question: 'How do the base fee and seats work?',
