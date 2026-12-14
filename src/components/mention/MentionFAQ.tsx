@@ -1,6 +1,7 @@
 import FaqSection from '../sections/FaqSection';
 import StructuredData from '../StructuredData';
 import { faqPage } from '../../lib/structuredData';
+import { MENTION_SENTENCE } from './copy';
 
 const MENTION_FAQ_GROUPS = [
   {
@@ -8,13 +9,12 @@ const MENTION_FAQ_GROUPS = [
     items: [
       {
         question: 'What is Mention?',
-        answer:
-          'Mention is an open social network for posts, communities, feeds, photos, polls, streams, questions, videos and chat.',
+        answer: `${MENTION_SENTENCE}. You can follow people, share posts, photos, videos and polls, and join conversations on the web and on Android.`,
       },
       {
         question: 'How is Mention different from other social networks?',
         answer:
-          'Mention is built around open technology, portable identity and healthier communities instead of advertising-driven attention loops.',
+          'Mention is a social network connected to the Fediverse and Bluesky, so your conversations reach beyond Mention itself. You sign in with your Oxy account, and your feed shows the people and topics you choose.',
       },
       {
         question: "Is Mention's code public?",
@@ -59,7 +59,7 @@ const MENTION_FAQ_GROUPS = [
       {
         question: 'Can I connect Mention with other services?',
         answer:
-          'Mention is being built around open integrations, so your social identity can connect with more of the tools and communities you already use.',
+          'Yes. Mention is connected to the Fediverse over ActivityPub, so you can follow and reply to people on Mastodon and other Fediverse servers, and Bluesky posts and profiles are bridged in too.',
       },
     ],
   },

@@ -78,7 +78,7 @@ import { loadPageStyles } from './page-styles.ts';
 import { buildLlmsFull, LLMS_PRODUCT_PATHS, type LlmsPage } from './llms-full.ts';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
 import { canonicalHref } from '../src/lib/canonicalPath';
-import { MENTION_DESCRIPTION } from '../src/components/mention/copy';
+import { MENTION_DESCRIPTION, MENTION_TITLE } from '../src/components/mention/copy';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import type { AppColorName } from '@oxy.so/bloom/color-presets';
 import { newsroomThemeFor } from '../src/lib/newsroom-theme';
@@ -413,7 +413,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/peable/payments/',
   },
   '/mention': {
-    title: 'Mention, an open social network',
+    title: MENTION_TITLE,
     description: MENTION_DESCRIPTION,
     canonicalPath: '/mention',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/mention']}`,
