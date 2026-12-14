@@ -1,5 +1,7 @@
 import type { NavDropdownCard } from '../../data/content';
 import { Link } from '../../lib/navigation';
+import { navText } from '../../data/navCopy';
+import { useTranslation } from '../../lib/i18n';
 /* ─── Promo card ─── */
 
 /**
@@ -17,13 +19,14 @@ export function NavCard({
   className?: string;
   loadImage?: boolean;
 }) {
+  const { t } = useTranslation();
   const inner = (
     <>
       <span className="block h-40 w-full overflow-hidden rounded-md bg-surface">
         {loadImage ? (
           <img
             src={card.image}
-            alt={card.alt ?? ''}
+            alt={card.alt ? navText(card.alt, t) : ''}
             loading="lazy"
             decoding="async"
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -31,9 +34,9 @@ export function NavCard({
         ) : null}
       </span>
       <span className="flex flex-col gap-space-3xs">
-        <span className="text-body-md font-medium text-foreground">{card.title}</span>
+        <span className="text-body-md font-medium text-foreground">{navText(card.title, t)}</span>
         <span className="text-body-xs text-muted-foreground transition-colors duration-150 group-hover:text-foreground/80">
-          {card.description}
+          {navText(card.description, t)}
         </span>
       </span>
     </>

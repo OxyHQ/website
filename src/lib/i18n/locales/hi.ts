@@ -446,6 +446,11 @@ const hi: Translations = {
     resources: 'संसाधन',
     bannerDefault: 'मिलिए Bloom से, Oxy का डिज़ाइन सिस्टम।',
   },
+  sustain: en.sustain,
+  nav: {
+    ...en.nav,
+    pricing: 'मूल्य',
+  },
   footer: {
     ...en.footer,
     columns: {

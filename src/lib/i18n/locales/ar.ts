@@ -424,6 +424,13 @@ const ar = {
     resources: 'الموارد',
     bannerDefault: 'اكتشف Bloom، نظام التصميم من Oxy.',
   },
+  sustain: en.sustain,
+  nav: {
+    ...en.nav,
+    platform: 'المنصة',
+    newsroom: 'غرفة الأخبار',
+    pricing: 'الأسعار',
+  },
   footer: {
     description: 'منظومة تقنية أخلاقية. الغالبية العظمى من أكوادنا متاحة تحت ترخيص Breathe 1.0.',
     copyright: 'صُنع بـ 💚 في 🌎 بواسطة Oxy.',

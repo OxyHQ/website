@@ -3,6 +3,8 @@ import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
 import { Link } from '../../lib/navigation';
 import type { NavDropdownItem as NavDropdownItemType } from '../../data/content';
 import type { CSSProperties } from 'react';
+import { navText } from '../../data/navCopy';
+import { useTranslation } from '../../lib/i18n';
 
 function resolveImageUrl(image: NavDropdownItemType['image']): string {
   if (!image) return '';
@@ -185,14 +187,17 @@ function ItemIcon({ item, loadImage }: { item: NavDropdownItemType; loadImage: b
 }
 
 function ItemRow({ item, loadImage }: { item: NavDropdownItemType; loadImage: boolean }) {
+  const { t } = useTranslation();
   return (
     <Item
       style={itemStyle}
       leading={<ItemIcon item={item} loadImage={loadImage} />}
-      title={<span className="text-body-md font-medium text-foreground">{item.title}</span>}
+      title={
+        <span className="text-body-md font-medium text-foreground">{navText(item.title, t)}</span>
+      }
       subtitle={
         <span className="mt-space-3xs text-body-xs text-muted-foreground transition-colors duration-150 group-hover:text-foreground/80">
-          {item.description}
+          {navText(item.description, t)}
         </span>
       }
       trailing={isExternalItem(item) ? <ExternalLinkMark /> : undefined}

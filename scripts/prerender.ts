@@ -57,6 +57,7 @@ import { renderFaircoinParticipation } from './faircoin-participation-prerender'
 import { faircoinParticipationRoute } from '../src/lib/faircoin-participation-routes';
 import { localizedSeoCopy } from './localized-seo';
 import { appSeoDescription, PRODUCT_SITES } from '../src/data/productSites';
+import { navTextFrom } from '../src/data/navCopy';
 import {
   assertDeploymentFileBudget,
   countDeploymentFiles,
@@ -562,9 +563,8 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/initiative',
   },
   '/sustain': {
-    title: 'Sustain Oxy',
-    description:
-      'How to support the work: sponsorship, contribution and the programs that keep open infrastructure maintained.',
+    title: en.sustain.seoTitle,
+    description: en.sustain.seoDescription,
     canonicalPath: '/sustain',
   },
   '/horizon': HORIZON_SEO,
@@ -1565,24 +1565,27 @@ function injectFirstPaint(
 }
 
 function firstPaintHeader(
-  copy: Translations['navbar'],
+  copy: Translations,
   logo = '<img src="/logo-mark.svg" width="28" height="28" alt="">',
 ): string {
   const links = (
     [
       ['About', '/company'],
-      [copy.platform, '/apps'],
+      ['Platform', '/apps'],
       ['AI', '/ai'],
       ['Resources', '/developers'],
-      [copy.newsroom, '/newsroom'],
+      ['Newsroom', '/newsroom'],
     ] as const
   )
-    .map(([label, to]) => `<li><a href="${canonicalHref(to)}">${escapeHtml(label)}</a></li>`)
+    .map(
+      ([label, to]) =>
+        `<li><a href="${canonicalHref(to)}">${escapeHtml(navTextFrom(copy.nav, label))}</a></li>`,
+    )
     .join('');
-  return `<div class="first-paint-banner bg-primary text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.bannerDefault)} <span aria-hidden="true">→</span></a></div>
+  return `<div class="first-paint-banner bg-primary text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.navbar.bannerDefault)} <span aria-hidden="true">→</span></a></div>
     <header class="first-paint-header">
       <nav class="container relative flex min-h-12 items-center">
-        <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.homepage)}">${logo}</a>
+        <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.navbar.homepage)}">${logo}</a>
         <ul class="first-paint-nav hidden items-center gap-1 lg:flex">${links}</ul>
       </nav>
     </header>`;
@@ -1592,11 +1595,11 @@ function firstPaintHeader(
  * The footer's product links, for the documents whose static view is prose and
  * not the page's component tree (which carries the whole footer).
  */
-function firstPaintFooter(): string {
+function firstPaintFooter(copy: Translations): string {
   const links = PRODUCT_SITES.map(
     ({ name, url }) => `<li><a href="${url}">${escapeHtml(name)}</a></li>`,
   ).join('');
-  return `<footer class="container py-10 text-sm text-muted-foreground"><h2 class="pb-2 font-medium text-primary-text">Products</h2><ul class="flex flex-wrap gap-x-4 gap-y-2">${links}</ul></footer>`;
+  return `<footer class="container py-10 text-sm text-muted-foreground"><h2 class="pb-2 font-medium text-primary-text">${escapeHtml(copy.footer.columns.products)}</h2><ul class="flex flex-wrap gap-x-4 gap-y-2">${links}</ul></footer>`;
 }
 
 /** The slug of a legal document with a source in `content/legal/`, from its bare path. */
@@ -1803,7 +1806,7 @@ async function writeRoute(
     if (legalSlug) {
       const locale = job.locale ?? DEFAULT_LOCALE;
       firstPaint =
-        firstPaintHeader(copy.navbar) +
+        firstPaintHeader(copy) +
         renderLegalPublication({
           publication: await readLegalPublication(legalSlug, locale),
           slug: legalSlug,
@@ -1811,10 +1814,10 @@ async function writeRoute(
           mirroredLocales,
           copy: copy.legalDocument,
         }) +
-        firstPaintFooter();
+        firstPaintFooter(copy);
     } else if (job.body) {
       firstPaint =
-        firstPaintHeader(copy.navbar, newsroomTheme ? NEWSROOM_FIRST_PAINT_LOGO : undefined) +
+        firstPaintHeader(copy, newsroomTheme ? NEWSROOM_FIRST_PAINT_LOGO : undefined) +
         (job.body.newsroomPost
           ? ssr.renderNewsroomBody(
               job.body.newsroomPost,
@@ -1822,7 +1825,7 @@ async function writeRoute(
               job.locale,
             )
           : renderBody(job.body, job.url, ssr.renderMarkdownBody)) +
-        firstPaintFooter();
+        firstPaintFooter(copy);
     } else if (participation) {
       firstPaint = renderFaircoinParticipation(
         participation.page,
@@ -1835,7 +1838,7 @@ async function writeRoute(
         .map((post) => ({ ...post, themePreset: newsroomThemeFor(post) }));
       const index = ssr.renderNewsroomIndex(initialPosts, copy.newsroom);
       firstPaint =
-        firstPaintHeader(copy.navbar, NEWSROOM_FIRST_PAINT_LOGO) + index.body + firstPaintFooter();
+        firstPaintHeader(copy, NEWSROOM_FIRST_PAINT_LOGO) + index.body + firstPaintFooter(copy);
       firstPaintHead =
         index.head +
         renderNewsroomCardFirstPaintThemes(initialPosts.map((post) => post.themePreset));

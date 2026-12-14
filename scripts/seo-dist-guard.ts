@@ -125,8 +125,14 @@ for (const locale of ['en', 'es', 'ca'] as const) {
 const AD_CLAIM =
   /ad-free|no ads|sin anuncios|sense anuncis|werbefrei|sans publicit|senza pubblicit/i;
 for (const locale of ['', ...mirrored.filter((code) => code !== 'en')]) {
-  const html = read(path.join(locale, 'index.html'));
-  if (AD_CLAIM.test(html)) failures.push(`/${locale}: promises something about ads`);
+  // The Transparency Center is not mirrored: its business page is the English one.
+  const routes = locale ? ['', 'sustain'] : ['', 'sustain', 'transparency/business'];
+  for (const route of routes) {
+    const file = path.join(locale, route, 'index.html');
+    if (AD_CLAIM.test(read(file))) {
+      failures.push(`/${path.join(locale, route)}: promises something about ads`);
+    }
+  }
 }
 
 // The press page lists every article; the home page's logo row one per outlet.

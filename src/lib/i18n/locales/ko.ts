@@ -426,6 +426,13 @@ const ko = {
     resources: '리소스',
     bannerDefault: 'Oxy의 디자인 시스템, Bloom을 만나보세요.',
   },
+  sustain: en.sustain,
+  nav: {
+    ...en.nav,
+    platform: '플랫폼',
+    newsroom: '뉴스룸',
+    pricing: '요금제',
+  },
   footer: {
     description:
       'Oxy는 인류에 봉사하는 윤리적이고 프라이버시 중심의 도구를 만드는 기술 생태계입니다. 대부분의 코드는 Breathe 라이선스 1.0에 따라 이용 가능합니다.',

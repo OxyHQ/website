@@ -446,6 +446,11 @@ const bn: Translations = {
     resources: 'রিসোর্স',
     bannerDefault: 'পরিচয় হোক Bloom-এর সঙ্গে, Oxy-এর ডিজাইন সিস্টেম।',
   },
+  sustain: en.sustain,
+  nav: {
+    ...en.nav,
+    pricing: 'মূল্য',
+  },
   footer: {
     ...en.footer,
     columns: {

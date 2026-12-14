@@ -440,6 +440,13 @@ const fr = {
     resources: 'Ressources',
     bannerDefault: 'Découvrez Bloom, le système de design d’Oxy.',
   },
+  sustain: en.sustain,
+  nav: {
+    ...en.nav,
+    platform: 'Plateforme',
+    newsroom: 'Salle de presse',
+    pricing: 'Tarifs',
+  },
   footer: {
     description:
       'Un écosystème de technologie éthique. La majeure partie de notre code source est disponible sous la licence Breathe 1.0.',
