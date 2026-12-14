@@ -33,10 +33,7 @@ export interface NumberPlaygroundProp {
 }
 
 export type PlaygroundProp =
-  | SelectPlaygroundProp
-  | BooleanPlaygroundProp
-  | TextPlaygroundProp
-  | NumberPlaygroundProp;
+  SelectPlaygroundProp | BooleanPlaygroundProp | TextPlaygroundProp | NumberPlaygroundProp;
 
 /** Value type each knob produces. */
 export type PlaygroundValue = string | number | boolean;

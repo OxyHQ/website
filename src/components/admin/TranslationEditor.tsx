@@ -16,13 +16,7 @@ export interface TranslationFieldMap {
   [key: string]: TranslationFieldValue;
 }
 export type TranslationFieldValue =
-  | string
-  | number
-  | boolean
-  | null
-  | undefined
-  | TranslationFieldValue[]
-  | TranslationFieldMap;
+  string | number | boolean | null | undefined | TranslationFieldValue[] | TranslationFieldMap;
 
 /**
  * A translation is a partial, recursively-optional override of a source

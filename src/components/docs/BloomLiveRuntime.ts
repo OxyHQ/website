@@ -28,8 +28,7 @@ import { SNIPPET_MODULES } from './BloomLiveScope.generated';
 
 /** A compiled snippet, or why it did not compile. */
 export type BloomLiveResult =
-  | { ok: true; Component: ComponentType }
-  | { ok: false; message: string };
+  { ok: true; Component: ComponentType } | { ok: false; message: string };
 
 /**
  * Sucrase is 45.16 kB gzipped and only a reader who opens this page needs it,

@@ -180,8 +180,7 @@ export type ParsedArticleFence = {
 }[ArticleFenceName];
 
 export type ArticleFenceParseResult =
-  | { ok: true; block: ParsedArticleFence }
-  | { ok: false; message: string };
+  { ok: true; block: ParsedArticleFence } | { ok: false; message: string };
 
 function isArticleFenceName(value: string): value is ArticleFenceName {
   return value in ARTICLE_FENCE_SCHEMAS;
