@@ -269,7 +269,7 @@ try {
         // 23.4.3 is a paragraph of section 23, not a heading: 23.5 keeps its place.
         assert.equal(
           await staticPage.locator('#section-24-heading-5').textContent(),
-          '23.5 Paid plans never buy reputation or reach',
+          '23.5 Paid plans never buy Ethos or reach',
         );
         assert.equal(
           await staticPage
@@ -289,7 +289,7 @@ try {
         );
         assert.equal(
           await staticPage.locator('#section-26-heading-6').textContent(),
-          '25.6 Paid promotion and reputation in bundles',
+          '25.6 Paid promotion and Ethos in bundles',
         );
         assert.equal(
           await staticPage

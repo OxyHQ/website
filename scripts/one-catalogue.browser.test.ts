@@ -988,7 +988,7 @@ try {
   await verification.click();
   await page
     .getByText(
-      'Verification is never sold or included in any plan: it is earned through your Oxy Ethos. If an already-verified account pays for Mention Plus, its check turns gold ("Verified by Ethos · Plus subscriber"). If it stops paying, the check goes back to the standard color, and if it loses verification, it loses the check even while paying.',
+      'Verification is never sold or included in any plan: it is earned through Ethos by Oxy. If an already-verified account pays for Mention Plus, its check turns gold ("Verified by Ethos · Plus subscriber"). If it stops paying, the check goes back to the standard color, and if it loses verification, it loses the check even while paying.',
       { exact: true },
     )
     .waitFor();

@@ -66,7 +66,7 @@ export const HOMIIO_FAQS: readonly HomiioFaq[] = [
   {
     question: 'Who can use Homiio?',
     answer:
-      'Anyone with an Oxy account. Renters, room-seekers, and ethical landlords share one identity layer across the whole Oxy ecosystem, so your Oxy Ethos and history travel with you.',
+      'Anyone with an Oxy account. Renters, room-seekers, and ethical landlords share one identity layer across the whole Oxy ecosystem, so your Ethos by Oxy and your history travel with you.',
   },
 ];
 

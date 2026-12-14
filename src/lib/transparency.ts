@@ -40,7 +40,7 @@ export const LEGAL_DOCUMENTS = [
   {
     slug: 'crowdsource-privacy',
     title: 'CrowdSource Privacy Notice',
-    description: 'How Oxy handles personal data in Oxy Ethos, CrowdSource juries and appeals.',
+    description: 'How Oxy handles personal data in Ethos by Oxy, CrowdSource juries and appeals.',
   },
   {
     slug: 'crowdsource-api',
@@ -50,9 +50,9 @@ export const LEGAL_DOCUMENTS = [
   },
   {
     slug: 'crowdsource-integrators',
-    title: 'CrowdSource reputation — legal rules for integrators',
+    title: 'Ethos by Oxy — legal rules for CrowdSource integrators',
     description:
-      'The binding legal rules for apps, sites and services that send events to CrowdSource or read Oxy Ethos.',
+      'The binding legal rules for apps, sites and services that send events to CrowdSource or read Ethos by Oxy.',
   },
   {
     slug: 'crowdsource-catalog',

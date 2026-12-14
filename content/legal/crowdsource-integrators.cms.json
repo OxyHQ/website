@@ -1,19 +1,19 @@
 {
  "slug": "legal-crowdsource-integrators",
- "title": "CrowdSource reputation — legal rules for integrators",
- "description": "The binding legal rules for apps, sites and services that send events to CrowdSource or read Oxy reputation.",
+ "title": "Ethos by Oxy — legal rules for CrowdSource integrators",
+ "description": "The binding legal rules for apps, sites and services that send events to CrowdSource or read Ethos by Oxy.",
  "sections": [
   {
    "type": "text",
    "order": 0,
-   "content": "<p><strong>Version 1.0</strong> — 3 December 2026 (Europe/Madrid). This page summarises the binding legal rules for apps, sites and other services that send events to CrowdSource or read Oxy reputation. The full texts are the CrowdSource Terms, the CrowdSource Privacy Notice, the API Terms and DPA, and the Points Catalog legal rules, published by <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
-   "heading": "CrowdSource reputation — legal rules for integrators"
+   "content": "<p><strong>Version 1.0</strong> — 14 December 2026 (Europe/Madrid). This page summarises the binding legal rules for apps, sites and other services that send events to CrowdSource or read Ethos by Oxy. The full texts are the CrowdSource Terms, the CrowdSource Privacy Notice, the API Terms and DPA, and the Points Catalog legal rules, published by <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
+   "heading": "Ethos by Oxy — legal rules for CrowdSource integrators"
   },
   {
    "type": "text",
    "order": 1,
-   "content": "<p>Reputation is computed and stored only in the CrowdSource backend. Your app does not add, subtract or keep Oxy points. You send a <strong>generic action type</strong> from the public Catalog, plus evidence, through the official SDK (<code>@crowdsource.you/core</code> or the successor Oxy publishes). Decisions come back on a <strong>signed webhook</strong>, which you must verify.</p>",
-   "heading": "1. Where reputation lives"
+   "content": "<p>Ethos is computed and stored only in the CrowdSource backend. Your app does not add, subtract or keep Oxy points. You send a <strong>generic action type</strong> from the public Catalog, plus evidence, through the official SDK (<code>@crowdsource.you/core</code> or the successor Oxy publishes). Decisions come back on a <strong>signed webhook</strong>, which you must verify.</p>",
+   "heading": "1. Where Ethos lives"
   },
   {
    "type": "text",
@@ -24,7 +24,7 @@
   {
    "type": "text",
    "order": 3,
-   "content": "<ul><li>Scoring a person on a third-party service requires that person to <strong>sign in with an Oxy account</strong> and accept the standard consent screen (do not alter it).</li><li><strong>No Oxy account means no Oxy reputation.</strong> You may still moderate inside your own service (for example, hide a comment).</li><li>You may <strong>read</strong> a user's reputation only with that user's permission, for the purpose you stated. There is no anonymous public look-up. Do not resell reputation or build a shadow profile.</li></ul>",
+   "content": "<ul><li>Scoring a person on a third-party service requires that person to <strong>sign in with an Oxy account</strong> and accept the standard consent screen (do not alter it).</li><li><strong>No Oxy account means no Ethos.</strong> You may still moderate inside your own service (for example, hide a comment).</li><li>You may <strong>read</strong> a user's Ethos only with that user's permission, for the purpose you stated. There is no anonymous public look-up. Do not resell Ethos or build a shadow profile.</li></ul>",
    "heading": "3. Users and consent"
   },
   {
@@ -54,7 +54,7 @@
   {
    "type": "text",
    "order": 8,
-   "content": "<p>You <strong>must not</strong> use Oxy reputation to make or inform decisions about <strong>credit, employment, insurance, access to housing, immigration or policing</strong>. This is a material term. Oxy's own services may take reputation into account only with human or jury review and a right to contest (GDPR art. 22).</p><p>Do not request a weight boost, a private Catalog value, or scoring of anything listed as \"never scored\" in the Catalog legal rules (protected grounds, opinions, health, payments, Plus, disputed debts, council debts or sanctions, use of public services, exercise of rights, or being reported).</p>",
+   "content": "<p>You <strong>must not</strong> use Ethos by Oxy to make or inform decisions about <strong>credit, employment, insurance, access to housing, immigration or policing</strong>. This is a material term. Oxy's own services may take Ethos into account only with human or jury review and a right to contest (GDPR art. 22).</p><p>Do not request a weight boost, a private Catalog value, or scoring of anything listed as \"never scored\" in the Catalog legal rules (protected grounds, opinions, health, payments, Plus, disputed debts, council debts or sanctions, use of public services, exercise of rights, or being reported).</p>",
    "heading": "8. Prohibited use"
   },
   {

@@ -768,7 +768,7 @@ const id: Translations = {
       'Akun Oxy dan aplikasi gratis source-available (kode publik) tersedia untuk semua orang. Langganan menambah alat dan kapasitas. Oxy bebas iklan dan verifikasi tidak pernah dijual.',
     faqVerificationQuestion: 'Bisakah saya membayar untuk lencana verifikasi?',
     faqVerificationAnswer:
-      'Verifikasi tidak dijual dan tidak termasuk dalam paket mana pun: verifikasi diperoleh melalui Ethos Oxy Anda. Jika akun yang sudah terverifikasi membayar Mention Plus, centangnya berubah menjadi emas (“Terverifikasi berdasarkan Ethos · pelanggan Plus”). Jika berhenti membayar, centang kembali ke warna standar, dan jika kehilangan verifikasi, centang hilang meskipun tetap membayar.',
+      'Verifikasi tidak dijual dan tidak termasuk dalam paket mana pun: verifikasi diperoleh melalui Ethos dari Oxy. Jika akun yang sudah terverifikasi membayar Mention Plus, centangnya berubah menjadi emas (“Terverifikasi berdasarkan Ethos · pelanggan Plus”). Jika berhenti membayar, centang kembali ke warna standar, dan jika kehilangan verifikasi, centang hilang meskipun tetap membayar.',
     faqAdsQuestion: 'Bisakah siapa pun membayar untuk iklan atau visibilitas lebih besar?',
     faqAdsAnswer:
       'Oxy 100% bebas iklan, termasuk di Free: kami tidak menjual iklan, penempatan bersponsor, atau data Anda. Di Mention, siapa pun dapat membayar Boost, yang memberi bobot lebih pada sebuah postingan dalam rekomendasi; Anda dapat menyembunyikan rekomendasi yang di-boost di Pengaturan. Langganan dan Boost tidak pernah membeli verifikasi, Ethos, atau moderasi istimewa. Alat gratis yang ada, keamanan, dan ekspor data tetap gratis.',
