@@ -15,6 +15,7 @@ import { isNewsroomThemePreset, newsroomThemeForSlug } from '../constants/newsro
 import {
   attachProducts,
   attachSummaryCoverImages,
+  attachTranslatedLocales,
   NEWSROOM_REFS,
   NEWSROOM_SUMMARY_COLUMNS,
   toNewsroomSummary,
@@ -153,6 +154,8 @@ router.get('/', localeMiddleware, optionalAuth, async (req, res) => {
     await attachSummaryCoverImages(rows);
   }
   const localized = await localizeMany(req, 'newsroom', rows);
+  // The build and the page need to know which locales are really translated.
+  if (fullResponse) await attachTranslatedLocales(localized);
   // Translation rows contain the full editorial document. Project once more
   // after localization so translated summaries cannot reintroduce `content`.
   const result = fullResponse ? localized : localized.map(toNewsroomSummary);
@@ -180,7 +183,9 @@ router.get('/:slug', localeMiddleware, optionalAuth, async (req, res) => {
   }
   const [withProducts] = await attachProducts([post]);
   setNewsroomReadCache(req, res, preview === 'true' || post.status !== 'published');
-  res.json(await localizeOne(req, 'newsroom', withProducts));
+  const localized = await localizeOne(req, 'newsroom', withProducts);
+  await attachTranslatedLocales([localized]);
+  res.json(localized);
 });
 
 router.post('/', requireAuth, adminOnly, async (req, res) => {

@@ -32,6 +32,15 @@ export interface SEOProps {
    * canonical and suppresses hreflang: the page speaks for no locale set.
    */
   canonicalUrl?: string;
+  /**
+   * For a document whose translations are data rather than code (a Newsroom
+   * article): the locales it really has a translation in. A `/<code>/…` URL for
+   * any other locale shows the default-language text, so it names the default
+   * URL as its canonical and joins no hreflang set; the translated ones are the
+   * only alternates the default URL advertises. Omit it for a route whose
+   * translation is decided by `hasLocalizedVariants`.
+   */
+  translatedLocales?: readonly string[];
 }
 
 /**
@@ -85,6 +94,7 @@ export default function SEO({
   modifiedTime,
   author,
   canonicalUrl: externalCanonicalUrl,
+  translatedLocales,
 }: SEOProps) {
   const { locale, locales } = useLocaleContext();
   const { pathname } = useLocation();
@@ -98,9 +108,16 @@ export default function SEO({
   // The canonical URL names the document at this address. The active locale can
   // come from the reader's browser or a stored preference; the URL decides.
   const urlLocale = localeFromPath(pathname) ?? DEFAULT_LOCALE;
-  const canonicalLocale = hasLocalizedVariants(canonicalPath, urlLocale)
-    ? urlLocale
-    : DEFAULT_LOCALE;
+  // A document with data-driven translations is "translated here" only where a
+  // translation exists; until the data is known (`undefined`) it is assumed to be.
+  const untranslatedHere =
+    translatedLocales !== undefined &&
+    urlLocale !== DEFAULT_LOCALE &&
+    !translatedLocales.includes(urlLocale);
+  const canonicalLocale =
+    hasLocalizedVariants(canonicalPath, urlLocale) && !untranslatedHere
+      ? urlLocale
+      : DEFAULT_LOCALE;
 
   // A CMS entry for THIS route is editorial intent and wins. The brand-wide
   // `*` entry is only a floor: it fills in for a page that states nothing of
@@ -143,10 +160,16 @@ export default function SEO({
   // set whose members serve the same English bytes tells Google the URLs are
   // equivalent translations when they are plain duplicates, and it answers by
   // picking its own canonical.
-  const localized = !noIndex && !externalCanonicalUrl && hasLocalizedVariants(canonicalPath);
+  const localized =
+    !noIndex && !externalCanonicalUrl && !untranslatedHere && hasLocalizedVariants(canonicalPath);
   const alternateCodes: readonly Locale[] = localized
     ? locales
-        .filter((l) => l.translationReady && hasLocalizedVariants(canonicalPath, l.code))
+        .filter(
+          (l) =>
+            l.translationReady &&
+            hasLocalizedVariants(canonicalPath, l.code) &&
+            (translatedLocales === undefined || translatedLocales.includes(l.code)),
+        )
         .map((l) => l.code)
     : [];
   // hreflang is reciprocal: every page in the set must list the whole set,

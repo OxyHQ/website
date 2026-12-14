@@ -58,6 +58,21 @@ export function newsroomSeoCopy(
   };
 }
 
+/**
+ * The language of the document at `/<locale>/newsroom/<slug>`. A post with no
+ * translation in `locale` is served there in the default language, so its
+ * structured data names the default URL and claims no other language — the same
+ * answer `<SEO>` gives for its canonical. `translatedLocales` is the API's list;
+ * absent, the locale is taken at its word.
+ */
+export function newsroomDocumentLocale(
+  post: { translatedLocales?: readonly string[] },
+  locale: Locale = DEFAULT_LOCALE,
+): Locale {
+  if (locale === DEFAULT_LOCALE || post.translatedLocales === undefined) return locale;
+  return post.translatedLocales.includes(locale) ? locale : DEFAULT_LOCALE;
+}
+
 function absoluteUrl(origin: string, value: string): string {
   if (/^https?:\/\//i.test(value)) return value;
   return `${origin}${value.startsWith('/') ? '' : '/'}${value}`;

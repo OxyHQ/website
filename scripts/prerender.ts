@@ -212,6 +212,8 @@ interface SEOProps {
   noIndex?: boolean;
   /** Absolute canonical for a page whose content is published on another site. */
   canonicalUrl?: string;
+  /** The locales a Newsroom article is really translated into; see `<SEO>`. */
+  translatedLocales?: readonly string[];
 }
 
 /** Renders a page's markdown with the app's own article components. */
@@ -1975,6 +1977,7 @@ async function writeSitemap(
           route.seo.publishedTime ??
           SOURCE_DATES.route(route.url),
       ),
+      translatedLocales: route.seo.translatedLocales,
       ...classifyRoute(route.url),
     }))
     .sort((a, b) => b.priority - a.priority || a.path.localeCompare(b.path));

@@ -147,6 +147,47 @@ describe('shared SEO output', () => {
     for (const text of strings(ca)) expect(text).not.toMatch(/D[’']on ve els/i);
   });
 
+  test('a Newsroom article is canonical in a locale only where it is translated', () => {
+    const locales = [
+      { code: 'es', translationReady: true },
+      { code: 'ca', translationReady: true },
+    ];
+    const article = {
+      title: 'Mention se vuelve más inteligente',
+      description: 'Un resumen.',
+      canonicalPath: '/newsroom/a-post',
+    };
+    const head = (locale: string | undefined, translatedLocales?: string[]) =>
+      renderSEO({ ...article, translatedLocales }, null, { locale, locales }).head;
+
+    // Translated into Spanish only.
+    const es = head('es', ['es']);
+    expect(es).toContain('rel="canonical" href="https://oxy.so/es/newsroom/a-post/"');
+    expect(es).toContain('hreflang="en" href="https://oxy.so/newsroom/a-post/"');
+    expect(es).toContain('hreflang="es" href="https://oxy.so/es/newsroom/a-post/"');
+    expect(es).toContain('hreflang="x-default" href="https://oxy.so/newsroom/a-post/"');
+    expect(es).not.toContain('hreflang="ca"');
+
+    const en = head(undefined, ['es']);
+    expect(en).toContain('rel="canonical" href="https://oxy.so/newsroom/a-post/"');
+    expect(en).toContain('hreflang="es"');
+    expect(en).not.toContain('hreflang="ca"');
+
+    // The Catalan URL shows the English text: it defers to the English URL and
+    // joins no hreflang set.
+    const ca = head('ca', ['es']);
+    expect(ca).toContain('rel="canonical" href="https://oxy.so/newsroom/a-post/"');
+    expect(ca).toContain('property="og:url" content="https://oxy.so/newsroom/a-post/"');
+    expect(ca).not.toContain('hreflang=');
+
+    // Nothing translated: the default URL advertises no alternates either.
+    expect(head(undefined, [])).not.toContain('hreflang=');
+    expect(head('es', [])).toContain('rel="canonical" href="https://oxy.so/newsroom/a-post/"');
+
+    // Translation data not known: behave as every other route does.
+    expect(head('ca')).toContain('rel="canonical" href="https://oxy.so/ca/newsroom/a-post/"');
+  });
+
   test('Bloom uses a bare route for enumeration and localized document URLs in the head', () => {
     expect(BLOOM_SEO.canonicalPath).toBe('/bloom');
 

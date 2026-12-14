@@ -19,7 +19,11 @@ import StructuredData from '../components/StructuredData';
 import { newsroomThemeFor } from '../lib/newsroom-theme';
 import { brandConfig } from '../lib/seo';
 import { useCurrentLocale } from '../lib/i18n';
-import { buildNewsroomArticleStructuredData, newsroomSeoCopy } from '../lib/newsroomSeo';
+import {
+  buildNewsroomArticleStructuredData,
+  newsroomDocumentLocale,
+  newsroomSeoCopy,
+} from '../lib/newsroomSeo';
 import { markNewsroomArticleReady } from '../lib/newsroom-performance';
 import BackToNewsroomButton from '../components/newsroom/article/BackToNewsroomButton';
 import DeferredMount from '../components/ui/DeferredMount';
@@ -91,6 +95,7 @@ export default function NewsroomPostPage() {
         seo={{
           ...newsroomSeoCopy(post, siteName),
           canonicalPath: `/newsroom/${post.slug}`,
+          translatedLocales: post.translatedLocales,
           ogImage: post.ogImage || post.coverImage,
           ogType: 'article',
           publishedTime: post.publishedAt,
@@ -101,7 +106,11 @@ export default function NewsroomPostPage() {
         mainClassName="flex-1"
       >
         <StructuredData
-          data={buildNewsroomArticleStructuredData(post, { origin, siteName, ogImage }, locale)}
+          data={buildNewsroomArticleStructuredData(
+            post,
+            { origin, siteName, ogImage },
+            newsroomDocumentLocale(post, locale),
+          )}
         />
 
         <article className="mt-10 flex flex-col gap-12 bg-background md:gap-16">
