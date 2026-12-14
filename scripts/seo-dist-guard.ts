@@ -70,6 +70,7 @@ for (const route of ['mention', 'es/mention']) {
   for (const expected of [
     '"@id":"https://mention.org/#organization"',
     'connected to the Fediverse and Bluesky.',
+    '>Mention: a social network connected to the Fediverse and Bluesky | Oxy</title>',
   ]) {
     if (!html.includes(expected)) failures.push(`/${route}: lacks ${expected}`);
   }
