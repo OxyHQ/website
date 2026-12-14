@@ -9,6 +9,7 @@ import { buildSiteIdentity, type SeoData } from '../src/lib/seo';
 import { localizedSeoCopy } from './localized-seo';
 import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import es from '../src/lib/i18n/locales/es';
+import ca from '../src/lib/i18n/locales/ca';
 
 const cms: SeoData = {
   oxy: {
@@ -41,6 +42,29 @@ describe('shared SEO output', () => {
     });
     expect(localizedSeoCopy('/apps/mention', es)).toBeNull();
     expect(localizedSeoCopy('/developers/docs', es)).toBeNull();
+  });
+  test('the Mention page is titled and described in the language of its URL', () => {
+    expect(localizedSeoCopy('/mention', en)?.title).toBe(
+      'Mention: a social network connected to the Fediverse and Bluesky',
+    );
+    expect(localizedSeoCopy('/mention', es)?.title).toBe(
+      'Mention: una red social conectada al Fediverso y a Bluesky',
+    );
+    expect(localizedSeoCopy('/mention', ca)?.title).toBe(
+      'Mention: una xarxa social connectada al Fedivers i a Bluesky',
+    );
+    expect(es.mentionPage.sentence).toBe(
+      'Mention es la red social de Oxy, conectada al Fediverso y a Bluesky',
+    );
+    expect(ca.mentionPage.sentence).toBe(
+      "Mention és la xarxa social d'Oxy, connectada al Fedivers i a Bluesky",
+    );
+    const forbidden =
+      /open[- ]source|ad-free|no ads|sin anuncios|sense anuncis|open social network|red social abierta|xarxa social oberta/i;
+    for (const dictionary of [en, es, ca]) {
+      expect(Object.keys(dictionary.mentionPage).length).toBe(Object.keys(en.mentionPage).length);
+      for (const text of Object.values(dictionary.mentionPage)) expect(text).not.toMatch(forbidden);
+    }
   });
   test('Bloom uses a bare route for enumeration and localized document URLs in the head', () => {
     expect(BLOOM_SEO.canonicalPath).toBe('/bloom');

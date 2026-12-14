@@ -24,6 +24,7 @@ const PAGES: Record<string, readonly string[]> = {
   '/codea': ['SoftwareApplication'],
   '/mention': ['SoftwareApplication', 'FAQPage'],
   '/es/mention': ['SoftwareApplication', 'FAQPage'],
+  '/ca/mention': ['SoftwareApplication', 'FAQPage'],
 };
 
 const failures: string[] = [];
@@ -46,7 +47,7 @@ const mirrored = (JSON.parse(read('prerendered-locales.json')) as { prerendered:
 
 for (const [route, types] of Object.entries(PAGES)) {
   const locale = route.split('/')[1];
-  if (locale === 'es' && !mirrored.includes('es')) continue;
+  if ((locale === 'es' || locale === 'ca') && !mirrored.includes(locale)) continue;
   const html = read(path.join(route.slice(1), 'index.html'));
   const body = html.slice(html.indexOf('<div id="root">'), html.lastIndexOf('</body>'));
   const text = body.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, ' ');
@@ -63,18 +64,58 @@ for (const [route, types] of Object.entries(PAGES)) {
   }
 }
 
-// The Mention page names Mention's own entity, says what it is and links to it.
-for (const route of ['mention', 'es/mention']) {
-  if (route.startsWith('es/') && !mirrored.includes('es')) continue;
-  const html = read(path.join(route, 'index.html'));
+// The Mention page names Mention's own entity, says what it is and links to it,
+// and says it in the language of the URL: the title, the meta description, the
+// social titles, the entity sentence and every FAQ question and answer.
+const plain = (html: string) =>
+  html
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+const FORBIDDEN_MENTION_CLAIMS =
+  /open[- ]source|ad-free|no ads|sin anuncios|sense anuncis|open social network|red social abierta|xarxa social oberta/i;
+for (const locale of ['en', 'es', 'ca'] as const) {
+  if (locale !== 'en' && !mirrored.includes(locale)) continue;
+  const route = locale === 'en' ? 'mention' : `${locale}/mention`;
+  const copy = (
+    (await import(`../src/lib/i18n/locales/${locale}.ts`)) as {
+      default: { mentionPage: Record<string, string> };
+    }
+  ).default.mentionPage;
+  const raw = read(path.join(route, 'index.html'));
+  const html = plain(raw);
+  const faq = Array.from({ length: 9 }, (_, i) => [
+    copy[`faq${i + 1}Question`],
+    copy[`faq${i + 1}Answer`],
+  ]).flat();
   for (const expected of [
     '"@id":"https://mention.org/#organization"',
-    'connected to the Fediverse and Bluesky.',
-    '>Mention: a social network connected to the Fediverse and Bluesky | Oxy</title>',
+    `>${copy.title} | Oxy</title>`,
+    `name="description" content="${copy.description}"`,
+    `property="og:title" content="${copy.title} | Oxy"`,
+    `property="og:description" content="${copy.description}"`,
+    `name="twitter:title" content="${copy.title} | Oxy"`,
+    `${copy.sentence}.`,
+    ...faq,
   ]) {
     if (!html.includes(expected)) failures.push(`/${route}: lacks ${expected}`);
   }
-  if (!/<a\b[^>]*href="https:\/\/mention\.org\/"[^>]*>Mention<\/a>/.test(html)) {
+  if (locale !== 'en') {
+    const english = (await import('../src/lib/i18n/locales/en.ts')).default.mentionPage;
+    for (const leaked of [
+      english.title,
+      english.sentence,
+      english.faqTitle,
+      english.faq1Question,
+    ]) {
+      if (html.includes(leaked)) failures.push(`/${route}: still carries English "${leaked}"`);
+    }
+  }
+  const claim = FORBIDDEN_MENTION_CLAIMS.exec(raw.slice(raw.indexOf('<div id="root">')));
+  if (claim) failures.push(`/${route}: makes the claim "${claim[0]}"`);
+  if (!/<a\b[^>]*href="https:\/\/mention\.org\/"[^>]*>Mention<\/a>/.test(raw)) {
     failures.push(`/${route}: no "Mention" link to mention.org`);
   }
 }

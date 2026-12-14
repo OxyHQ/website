@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { RiFlashlightLine } from '@oxy.so/bloom/icons/RiFlashlightLine';
 import { RiPencilLine } from '@oxy.so/bloom/icons/RiPencilLine';
@@ -19,7 +19,8 @@ import devLogo from '../../assets/mention/integrations/devdotto.svg';
 import mediumLogo from '../../assets/mention/integrations/medium.svg';
 import MentionPhone from './MentionPhone';
 import MentionFAQ from './MentionFAQ';
-import { MENTION_SENTENCE, MENTION_URL } from './copy';
+import { useTranslation } from '../../lib/i18n';
+import { MENTION_URL } from './copy';
 
 /** Handles the username slot rolls through in the "your unique link" section. */
 const MENTION_HANDLES: readonly string[] = [
@@ -76,6 +77,7 @@ function GiantM({ className = '' }: { className?: string }) {
 /* ------------------------------------------------------------------ */
 
 function HeroSection() {
+  const { t } = useTranslation();
   return (
     <section className="relative overflow-hidden px-6 pb-[8vh] pt-32">
       <GiantM className="pointer-events-none absolute left-1/2 top-1/2 h-[104%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-40" />
@@ -88,10 +90,10 @@ function HeroSection() {
             </span>
           </div>
           <Display as="h1" className="mt-4 text-left text-[clamp(2rem,4.4vw,3.6rem)]">
-            Every one of your posts displayed in an intelligent feed
+            {t('mentionPage.heroTitle')}
           </Display>
           <p className="mt-5 max-w-md text-lg font-semibold text-foreground sm:text-xl">
-            {MENTION_SENTENCE}.
+            {t('mentionPage.sentence')}.
           </p>
           <a href={MENTION_URL} className={`mt-6 inline-block ${PILL}`}>
             Mention
@@ -101,7 +103,7 @@ function HeroSection() {
           loading="eager"
           screenshot={{
             src: screenshotFeed,
-            alt: "Mention's own profile feed, with posts about the Home tabs and the Google Play launch",
+            alt: t('mentionPage.altFeed'),
           }}
         />
       </div>
@@ -110,24 +112,25 @@ function HeroSection() {
 }
 
 function ScreensSection() {
+  const { t } = useTranslation();
   return (
     <section className="relative px-6 py-[8vh] text-center">
       <Display className="text-[clamp(2rem,5vw,4rem)]">
-        Your profile.
+        {t('mentionPage.screensLine1')}
         <br />
-        Your content.
+        {t('mentionPage.screensLine2')}
       </Display>
       <div className="mx-auto mt-12 flex max-w-3xl flex-wrap items-start justify-center gap-10">
         <MentionPhone
           screenshot={{
             src: screenshotPosts,
-            alt: 'Posts on Mention announcing Mention Watch and a feed of the people you follow',
+            alt: t('mentionPage.altPosts'),
           }}
         />
         <MentionPhone
           screenshot={{
             src: screenshotWatch,
-            alt: 'Mention Watch, with films and documentaries to play inside Mention',
+            alt: t('mentionPage.altWatch'),
           }}
         />
       </div>
@@ -140,13 +143,14 @@ function ScreensSection() {
 /* ------------------------------------------------------------------ */
 
 function TypographySection() {
+  const { t } = useTranslation();
   return (
     <section className="relative px-6 py-[12vh] text-center">
       <Display className="mx-auto max-w-5xl text-[clamp(2.2rem,6.5vw,5.5rem)]">
-        Posts. Communities. Feeds. Photos. Polls. Streams. Questions. Videos. Chat.
+        {t('mentionPage.typographyList')}
       </Display>
       <Display className="mx-auto mt-10 max-w-3xl text-[clamp(1.4rem,3.2vw,2.4rem)]">
-        All your things are in Mention.
+        {t('mentionPage.typographyClosing')}
       </Display>
     </section>
   );
@@ -164,10 +168,11 @@ const INTEGRATIONS = [
 ] as const;
 
 function IntegrationsSection() {
+  const { t } = useTranslation();
   return (
     <section className="relative px-6 py-[8vh] text-center">
       <p className="font-display text-lg font-semibold text-foreground/90">
-        Integrations coming soon…
+        {t('mentionPage.integrationsSoon')}
       </p>
       <div className="mx-auto mt-6 flex max-w-2xl flex-wrap items-center justify-center gap-4">
         {INTEGRATIONS.map(({ src, name }, i) => (
@@ -245,12 +250,15 @@ function UsernameRoll() {
 }
 
 function UniqueLinkSection() {
+  const { t } = useTranslation();
   return (
     <section className="relative px-6 py-[12vh]">
       <div className="text-center">
-        <Display className="text-[clamp(1.8rem,4.5vw,3.4rem)]">Your unique link.</Display>
+        <Display className="text-[clamp(1.8rem,4.5vw,3.4rem)]">
+          {t('mentionPage.uniqueLinkTitle')}
+        </Display>
         <p className="mx-auto mt-3 font-display text-sm font-semibold uppercase tracking-wide text-foreground/85">
-          And btw, the good ones are still free.
+          {t('mentionPage.uniqueLinkNote')}
         </p>
       </div>
 
@@ -270,6 +278,7 @@ function UniqueLinkSection() {
 }
 
 function JoinSection() {
+  const { t } = useTranslation();
   return (
     <section className="relative flex min-h-[60vh] flex-col items-center justify-center gap-6 px-6 pb-[12vh] pt-[6vh]">
       <div className="flex items-center gap-4 text-foreground/80 sm:gap-6">
@@ -280,7 +289,7 @@ function JoinSection() {
           <RiPencilLine width={28} height={28} fill="currentColor" />
         </span>
         <a href={MENTION_URL} className={PILL}>
-          Join Mention
+          {t('mentionPage.join')}
         </a>
         <span aria-hidden="true" className="hidden -scale-x-100 sm:flex">
           <RiPencilLine width={28} height={28} fill="currentColor" />

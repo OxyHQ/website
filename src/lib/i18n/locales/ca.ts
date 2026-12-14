@@ -1609,6 +1609,59 @@ const ca = {
     readSpanish: 'Llegeix l’original en castellà',
     languages: 'Idiomes del document',
   },
+  // ── Mention page: meta tags, headings and FAQ ──
+  mentionPage: {
+    title: 'Mention: una xarxa social connectada al Fedivers i a Bluesky',
+    sentence: "Mention és la xarxa social d'Oxy, connectada al Fedivers i a Bluesky",
+    description:
+      "Mention és la xarxa social d'Oxy, connectada al Fedivers i a Bluesky. Segueix persones, comparteix publicacions i participa en converses al web i a Android.",
+    heroTitle: 'Totes les teves publicacions, en un feed intel·ligent',
+    screensLine1: 'El teu perfil.',
+    screensLine2: 'El teu contingut.',
+    typographyList:
+      'Publicacions. Comunitats. Feeds. Fotos. Enquestes. Directes. Preguntes. Vídeos. Xat.',
+    typographyClosing: 'Totes les teves coses són a Mention.',
+    integrationsSoon: 'Aviat, més integracions…',
+    uniqueLinkTitle: 'El teu enllaç únic.',
+    uniqueLinkNote: 'Per cert, els bons encara són lliures.',
+    join: 'Uneix-te a Mention',
+    altFeed:
+      "El perfil de Mention a Mention, amb publicacions sobre les pestanyes d'Inici i el llançament a Google Play",
+    altPosts:
+      'Publicacions a Mention que anuncien Mention Watch i un feed amb les persones que segueixes',
+    altWatch: 'Mention Watch, amb pel·lícules i documentals per reproduir dins de Mention',
+    faqTitle: 'Preguntes freqüents',
+    faqAboutTitle: 'Sobre Mention',
+    faqIdentityTitle: 'Identitat i control',
+    faqCommunityTitle: 'Comunitat i accés',
+    faq1Question: 'Què és Mention?',
+    faq1Answer:
+      "Mention és la xarxa social d'Oxy, connectada al Fedivers i a Bluesky. Pots seguir persones, compartir publicacions, fotos, vídeos i enquestes, i participar en converses al web i a Android.",
+    faq2Question: "En què es diferencia Mention d'altres xarxes socials?",
+    faq2Answer:
+      "Mention és una xarxa social connectada al Fedivers i a Bluesky, de manera que les teves converses arriben més enllà de la mateixa Mention. Inicies la sessió amb el teu compte d'Oxy i el teu feed mostra les persones i els temes que tries.",
+    faq3Question: 'El codi de Mention és públic?',
+    faq3Answer:
+      'Sí. El codi de Mention és públic sota la Llicència Breathe 1.0, una llicència de codi disponible.',
+    faq4Question: 'Sóc propietari de la meva identitat a Mention?',
+    faq4Answer:
+      "Sí. Mention fa servir la identitat d'Oxy, de manera que el teu compte és teu i pot connectar-se amb tot l'ecosistema sense quedar lligat a una sola plataforma.",
+    faq5Question: 'Puc triar el meu propi enllaç de Mention?',
+    faq5Answer:
+      'Sí. Reclama un enllaç únic de mention.org i fes-lo servir com a adreça portàtil de la teva presència pública.',
+    faq6Question: 'Puc marxar de Mention amb les meves dades?',
+    faq6Answer:
+      'Oxy afavoreix els protocols oberts i la portabilitat, així que marxar no hauria de significar perdre la identitat ni les relacions que has construït.',
+    faq7Question: "Com m'uneixo a Mention?",
+    faq7Answer:
+      "Crea el teu compte d'Oxy o fes servir el que ja tens i comença des de l'experiència de Mention. Podràs participar en converses, seguir persones i compartir les teves pròpies publicacions.",
+    faq8Question: 'Com gestiona Mention la moderació?',
+    faq8Answer:
+      'Mention està pensada per a la participació dirigida per la comunitat, amb normes clares i eines que ajuden les persones a donar forma als espais que comparteixen.',
+    faq9Question: 'Puc connectar Mention amb altres serveis?',
+    faq9Answer:
+      'Sí. Mention està connectada al Fedivers mitjançant ActivityPub, de manera que pots seguir i respondre persones a Mastodon i a altres servidors del Fedivers, i les publicacions i els perfils de Bluesky també hi arriben mitjançant un pont.',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Índex',

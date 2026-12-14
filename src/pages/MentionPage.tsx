@@ -1,17 +1,19 @@
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import MentionContent from '../components/mention/MentionContent';
-import { MENTION_DESCRIPTION, MENTION_TITLE } from '../components/mention/copy';
+import { useTranslation } from '../lib/i18n';
 import { APP_CARD_IMAGES } from '../data/appCardImages';
 import StructuredData from '../components/StructuredData';
 import { mentionEntity } from '../lib/structuredData';
 
 export default function MentionPage() {
+  const { t } = useTranslation();
+  const description = t('mentionPage.description');
   return (
     <PageShell
       seo={{
-        title: MENTION_TITLE,
-        description: MENTION_DESCRIPTION,
+        title: t('mentionPage.title'),
+        description,
         canonicalPath: '/mention',
         ogImage: APP_CARD_IMAGES['/mention'],
       }}
@@ -19,7 +21,7 @@ export default function MentionPage() {
       navbar={<Navbar transparent />}
       mainClassName="flex-1"
     >
-      <StructuredData data={mentionEntity(MENTION_DESCRIPTION)} />
+      <StructuredData data={mentionEntity(description)} />
       <MentionContent />
     </PageShell>
   );

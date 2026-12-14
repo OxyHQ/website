@@ -1807,6 +1807,59 @@ const es = {
     readSpanish: 'Leer el original en español',
     languages: 'Idiomas del documento',
   },
+  // ── Mention page: meta tags, headings and FAQ ──
+  mentionPage: {
+    title: 'Mention: una red social conectada al Fediverso y a Bluesky',
+    sentence: 'Mention es la red social de Oxy, conectada al Fediverso y a Bluesky',
+    description:
+      'Mention es la red social de Oxy, conectada al Fediverso y a Bluesky. Sigue a personas, comparte publicaciones y participa en conversaciones en la web y en Android.',
+    heroTitle: 'Todas tus publicaciones, en un feed inteligente',
+    screensLine1: 'Tu perfil.',
+    screensLine2: 'Tu contenido.',
+    typographyList:
+      'Publicaciones. Comunidades. Feeds. Fotos. Encuestas. Directos. Preguntas. Vídeos. Chat.',
+    typographyClosing: 'Todas tus cosas están en Mention.',
+    integrationsSoon: 'Próximamente, más integraciones…',
+    uniqueLinkTitle: 'Tu enlace único.',
+    uniqueLinkNote: 'Por cierto, los buenos todavía están libres.',
+    join: 'Únete a Mention',
+    altFeed:
+      'El propio perfil de Mention, con publicaciones sobre las pestañas de Inicio y el lanzamiento en Google Play',
+    altPosts:
+      'Publicaciones en Mention que anuncian Mention Watch y un feed con las personas a las que sigues',
+    altWatch: 'Mention Watch, con películas y documentales para reproducir dentro de Mention',
+    faqTitle: 'Preguntas frecuentes',
+    faqAboutTitle: 'Sobre Mention',
+    faqIdentityTitle: 'Identidad y control',
+    faqCommunityTitle: 'Comunidad y acceso',
+    faq1Question: '¿Qué es Mention?',
+    faq1Answer:
+      'Mention es la red social de Oxy, conectada al Fediverso y a Bluesky. Puedes seguir a personas, compartir publicaciones, fotos, vídeos y encuestas, y participar en conversaciones en la web y en Android.',
+    faq2Question: '¿En qué se diferencia Mention de otras redes sociales?',
+    faq2Answer:
+      'Mention es una red social conectada al Fediverso y a Bluesky, así que tus conversaciones llegan más allá de la propia Mention. Inicias sesión con tu cuenta de Oxy y tu feed muestra a las personas y los temas que eliges.',
+    faq3Question: '¿El código de Mention es público?',
+    faq3Answer:
+      'Sí. El código de Mention es público bajo la Licencia Breathe 1.0, una licencia de código disponible.',
+    faq4Question: '¿Soy dueño de mi identidad en Mention?',
+    faq4Answer:
+      'Sí. Mention usa la identidad de Oxy, así que tu cuenta te pertenece y puede conectarse con todo el ecosistema sin quedar atada a una sola plataforma.',
+    faq5Question: '¿Puedo elegir mi propio enlace de Mention?',
+    faq5Answer:
+      'Sí. Reclama un enlace único de mention.org y úsalo como dirección portátil de tu presencia pública.',
+    faq6Question: '¿Puedo irme de Mention con mis datos?',
+    faq6Answer:
+      'Oxy prefiere los protocolos abiertos y la portabilidad, así que irte no debería significar perder la identidad ni las relaciones que has construido.',
+    faq7Question: '¿Cómo me uno a Mention?',
+    faq7Answer:
+      'Crea tu cuenta de Oxy o usa la que ya tienes y empieza desde la experiencia de Mention. Podrás participar en conversaciones, seguir a personas y compartir tus propias publicaciones.',
+    faq8Question: '¿Cómo gestiona Mention la moderación?',
+    faq8Answer:
+      'Mention está pensada para la participación dirigida por la comunidad, con normas claras y herramientas que ayudan a las personas a dar forma a los espacios que comparten.',
+    faq9Question: '¿Puedo conectar Mention con otros servicios?',
+    faq9Answer:
+      'Sí. Mention está conectada al Fediverso mediante ActivityPub, así que puedes seguir y responder a personas en Mastodon y otros servidores del Fediverso, y las publicaciones y los perfiles de Bluesky también llegan a Mention mediante un puente.',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Índice',
