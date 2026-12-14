@@ -993,11 +993,11 @@ try {
     )
     .waitFor();
   await page
-    .getByRole('button', { name: 'Can anyone pay for ads or more visibility?', exact: true })
+    .getByRole('button', { name: 'Can anyone pay for more visibility?', exact: true })
     .click();
   await page
     .getByText(
-      'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, Ethos or preferential moderation. Existing free tools, security and data export stay free.',
+      'On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, Ethos or preferential moderation. Existing free tools, security and data export stay free.',
       { exact: true },
     )
     .waitFor();
