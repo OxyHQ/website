@@ -33,7 +33,7 @@ const PILLARS: readonly PhotoCard[] = [
     ),
     title: 'A real ecosystem',
     description:
-      'Plug into Mention, Inbox, Oxy AI, Homiio, and the rest of the stack through one identity layer and one contract.',
+      'Plug into Mention, Inbosh, Oxy AI, Homiio, and the rest of the stack through one identity layer and one contract.',
   },
   {
     visual: (

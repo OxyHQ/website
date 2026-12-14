@@ -89,7 +89,7 @@ const hi: Translations = {
     personal: 'व्यक्तिगत',
     personalPlansTitle: 'व्यक्तिगत बंडल प्लान और कीमतें',
     personalPlansDescription:
-      'Oxy One आपको जुड़ने के लिए खास सुविधाएँ और Mention, Inbox व Homiio पर कॉन्टेंट बनाने और संपादित करने के लिए अधिक AI उपयोग देता है। साथ ही Alia AI से इमेज और वीडियो भी बनाएँ। सब कुछ एक ही सब्सक्रिप्शन में।',
+      'Oxy One आपको जुड़ने के लिए खास सुविधाएँ और Mention, Inbosh व Homiio पर कॉन्टेंट बनाने और संपादित करने के लिए अधिक AI उपयोग देता है। साथ ही Alia AI से इमेज और वीडियो भी बनाएँ। सब कुछ एक ही सब्सक्रिप्शन में।',
     businessPlansTitle: 'बिज़नेस प्लान और कीमतें',
     businessPlansDescription:
       'Oxy One टूल और AI को एक साथ लाता है, ताकि आप ग्राहकों से जुड़ सकें, कॉन्टेंट बना सकें और अपना व्यवसाय बढ़ा सकें। आपके काम करने के तरीके के अनुरूप, सब कुछ एक सब्सक्रिप्शन में।',
@@ -448,6 +448,8 @@ const hi: Translations = {
   },
   home: {
     ...en.home,
+    heroCompanyParagraph:
+      'Oxy वह कंपनी है जो Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria और Syra बनाती है। एक Oxy अकाउंट से आप इन सभी में साइन इन कर सकते हैं।',
     commonsIosSoonTitle: 'iOS पर जल्द आ रहा है',
     commonsIosSoonBody:
       'Commons अभी App Store पर नहीं है। यह Google Play पर उपलब्ध है और iOS संस्करण जल्द आ रहा है।',

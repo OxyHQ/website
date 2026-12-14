@@ -150,7 +150,7 @@ export const OXY_ONE_APP_SUBSCRIPTIONS = {
     tiers: { Free: null, Go: null, Pro: 'Plus', Max: 'Plus', Ultra: 'Plus' },
   },
   inbox: {
-    name: 'Inbox',
+    name: 'Inbosh',
     tiers: { Free: null, Go: null, Pro: 'Plus', Max: 'Plus', Ultra: 'Plus' },
   },
   homiio: {

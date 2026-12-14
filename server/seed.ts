@@ -330,7 +330,7 @@ async function seed() {
           { label: 'Commons', href: '/commons' },
           { label: 'Accounts', href: 'https://accounts.oxy.so/', isExternal: true },
           { label: 'Mention', href: '/mention' },
-          { label: 'Oxy Inbox', href: '/inbox' },
+          { label: 'Inbosh by Oxy', href: '/inbox' },
           { label: 'Allo', href: 'https://allo.you/', isExternal: true },
           { label: 'Alia', href: 'https://alia.onl/', isExternal: true },
           { label: 'Homiio', href: '/homiio' },
@@ -479,14 +479,14 @@ async function seed() {
     {
       productId: 'inbox',
       logo: appIcon('inbox'),
-      name: 'Oxy Inbox',
+      name: 'Inbosh by Oxy',
       tagline: 'Unified messaging',
       description:
         'All your email, chat and federated messages in one calm place. Smart triage surfaces what matters, end-to-end encrypted by default.',
       href: 'https://inbox.oxy.so',
       landingUrl: '/inbox',
       external: false,
-      cta: 'Explore Inbox',
+      cta: 'Explore Inbosh',
       brand: '#1e40af',
       mark: 'I',
       category: categoryRef('social-communication'),
@@ -1421,7 +1421,7 @@ async function seed() {
       slug: 'federated-messaging-with-mention',
       title: 'Federated messaging with Mention',
       summary:
-        'Publish, subscribe, and moderate across the open fediverse using Mention and the Oxy Inbox API.',
+        'Publish, subscribe, and moderate across the open fediverse using Mention and the Inbosh API.',
       description:
         'Mention speaks ActivityPub, and so can your app. This advanced course covers the federation story end-to-end — delivery, signatures, moderation, and the pragmatic trade-offs we made along the way.',
       coverImage: academyCoverImages[2],

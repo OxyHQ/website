@@ -504,11 +504,11 @@ try {
     'Every paid personal bundle must include Homiio Plus',
   );
   assert(
-    (await comparison.getByText('Inbox Plus', { exact: true }).count()) === 3,
-    'Inbox Plus starts at Pro and keeps its own name in Max and Ultra',
+    (await comparison.getByText('Inbosh Plus', { exact: true }).count()) === 3,
+    'Inbosh Plus starts at Pro and keeps its own name in Max and Ultra',
   );
   assert(
-    (await comparison.getByText('Inbox', { exact: true }).count()) === 0,
+    (await comparison.getByText('Inbosh', { exact: true }).count()) === 0,
     'Do not advertise free Inbox access as an included subscription',
   );
   assert(

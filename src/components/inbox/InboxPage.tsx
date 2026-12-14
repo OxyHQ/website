@@ -75,7 +75,7 @@ function InboxExample() {
       <div className="flex items-center justify-between gap-3 border-b border-border p-5">
         <div className="flex items-center gap-3">
           <img src="/images/apps/inbox.png" alt="" className="size-8 object-contain" />
-          <span className="font-display text-xl">Inbox</span>
+          <span className="font-display text-xl">Inbosh</span>
         </div>
         <span className="text-xs text-muted-foreground">Interactive illustration</span>
       </div>
@@ -198,7 +198,7 @@ export default function InboxPageContent() {
       <PageSection spacing="lg" className="inbox-theme bg-background text-foreground">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="oxy-eyebrow mb-8">Inbox by Oxy</p>
+            <p className="oxy-eyebrow mb-8">Inbosh by Oxy</p>
             <h1 className="oxy-display">
               Email.
               <br />
@@ -212,7 +212,7 @@ export default function InboxPageContent() {
                 href="https://inbox.oxy.so"
                 className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-7 py-3 text-primary-foreground"
               >
-                Open Inbox <RiArrowRightLine width={20} height={20} fill="currentColor" />
+                Open Inbosh <RiArrowRightLine width={20} height={20} fill="currentColor" />
               </a>
               <a className="oxy-link" href="#inbox-story">
                 Take a closer look
@@ -272,7 +272,7 @@ export default function InboxPageContent() {
         </h2>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {[
-            ['Oxy account', 'Use your Oxy account to access Inbox.', '/help'],
+            ['Oxy account', 'Use your Oxy account to access Inbosh.', '/help'],
             [
               'Built with Bloom',
               'A shared design foundation across the Oxy ecosystem.',
@@ -304,12 +304,12 @@ export default function InboxPageContent() {
         title="A few things to know."
         groups={[
           {
-            title: 'Inbox',
+            title: 'Inbosh',
             items: [
               {
-                question: 'What is Inbox?',
+                question: 'What is Inbosh?',
                 answer:
-                  'Inbox is the email client in the Oxy ecosystem. Open the web app to access your account and see the available features.',
+                  'Inbosh is the email client in the Oxy ecosystem. Open the web app to access your account and see the available features.',
               },
               {
                 question: 'Is the example connected to my email?',
@@ -319,7 +319,7 @@ export default function InboxPageContent() {
               {
                 question: 'Where can I follow development?',
                 answer:
-                  'The Inbox client is source-available at github.com/OxyHQ/inbox. You can explore the code and follow changes there.',
+                  'The Inbosh client is source-available at github.com/OxyHQ/inbox. You can explore the code and follow changes there.',
               },
             ],
           },
@@ -333,7 +333,7 @@ export default function InboxPageContent() {
           your next conversation.
         </h2>
         <a href="https://inbox.oxy.so" className="oxy-link mt-8 text-xl">
-          Open Inbox <RiArrowRightLine width={24} height={24} fill="currentColor" />
+          Open Inbosh <RiArrowRightLine width={24} height={24} fill="currentColor" />
         </a>
       </PageSection>
     </>

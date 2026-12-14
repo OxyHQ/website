@@ -1,6 +1,7 @@
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
+import { OXY_ORGANIZATION_REF } from '../lib/structuredData';
 import AiLanding from '../components/ai/platform/AiLanding';
 import { useTranslation } from '../lib/i18n';
 import { aiServices } from '../data/ai/taxonomy';
@@ -37,7 +38,7 @@ export default function AIPage() {
           name: 'Oxy AI',
           serviceType: 'AI platform',
           description: t('ai.seoDescription'),
-          provider: { '@type': 'Organization', name: 'Oxy', url: 'https://oxy.so/' },
+          provider: OXY_ORGANIZATION_REF,
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: 'Oxy AI',

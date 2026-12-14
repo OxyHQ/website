@@ -1,6 +1,7 @@
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
+import { OXY_ORGANIZATION_REF } from '../lib/structuredData';
 import Button from '../components/ui/Button';
 import AiSection from '../components/ai/platform/AiSection';
 import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
@@ -56,7 +57,7 @@ export default function AIInferencePage() {
           serviceType: 'Inference API',
           description: t('ai.inference.seoDescription'),
           url: 'https://oxy.so/ai/inference/',
-          provider: { '@type': 'Organization', name: 'Oxy', url: 'https://oxy.so/' },
+          provider: OXY_ORGANIZATION_REF,
         }}
       />
       <section className="container pt-10 pb-8">

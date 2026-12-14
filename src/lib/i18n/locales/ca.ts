@@ -69,7 +69,7 @@ const ca = {
     personal: 'Personal',
     personalPlansTitle: 'Plans i preus de paquets personals',
     personalPlansDescription:
-      'Oxy One t’ofereix funcions exclusives per connectar i més ús d’IA per crear i editar contingut a Mention, Inbox i Homiio, a més de generar imatges i vídeos amb Alia AI. Tot en una sola subscripció.',
+      'Oxy One t’ofereix funcions exclusives per connectar i més ús d’IA per crear i editar contingut a Mention, Inbosh i Homiio, a més de generar imatges i vídeos amb Alia AI. Tot en una sola subscripció.',
     businessPlansTitle: 'Plans i preus per a empreses',
     businessPlansDescription:
       'Oxy One reuneix eines i IA per ajudar-te a connectar amb clients, crear contingut i fer créixer el teu negoci. Tot en una subscripció adaptada a la teva manera de treballar.',
@@ -456,6 +456,11 @@ const ca = {
   },
   home: {
     ...en.home,
+    seoTitle: 'Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies i altres apps',
+    seoDescription:
+      'Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo i altres apps que comparteixen un sol compte d’Oxy. La major part del codi està disponible sota la Llicència Breathe 1.0.',
+    heroCompanyParagraph:
+      'Oxy és l’empresa que hi ha darrere de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria i Syra. Amb un sol compte d’Oxy inicies la sessió a totes.',
     commonsIosSoonTitle: 'Molt aviat a iOS',
     commonsIosSoonBody:
       'Commons encara no és a l’App Store. Ja el pots descarregar a Google Play i la versió per a iOS arribarà aviat.',
@@ -485,7 +490,7 @@ const ca = {
     tagCommunity: 'Comunitat',
     tagResearch: 'Recerca',
     tagMention: 'Mention',
-    tagInbox: 'Inbox',
+    tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
     tagNoAds: 'Sense anuncis',
     tagSustainability: 'Sostenibilitat',

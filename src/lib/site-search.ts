@@ -100,7 +100,7 @@ const SITE_PAGES: Array<{ url: string; title: string; group?: string }> = [
   { url: appSearchDestination('faircoin'), title: 'FairCoin', group: 'apps' },
   { url: '/faircoin/participate/', title: en.faircoinParticipation.participateTitle },
   { url: '/faircoin/pilot/', title: en.faircoinParticipation.pilotTitle },
-  { url: '/inbox', title: 'Inbox', group: 'apps' },
+  { url: '/inbox', title: 'Inbosh', group: 'apps' },
   { url: '/astro', title: 'Astro', group: 'apps' },
   { url: '/os', title: 'OxyOS', group: 'apps' },
   { url: appSearchDestination('allo'), title: 'Allo', group: 'apps' },

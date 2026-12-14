@@ -92,7 +92,7 @@ const ru: Translations = {
     personal: 'Личный',
     personalPlansTitle: 'Личные пакеты и цены',
     personalPlansDescription:
-      'Oxy One предлагает эксклюзивные функции для общения и больше возможностей ИИ для создания и редактирования контента в Mention, Inbox и Homiio, а также генерацию изображений и видео с Alia AI. Всё в одной подписке.',
+      'Oxy One предлагает эксклюзивные функции для общения и больше возможностей ИИ для создания и редактирования контента в Mention, Inbosh и Homiio, а также генерацию изображений и видео с Alia AI. Всё в одной подписке.',
     businessPlansTitle: 'Тарифы и цены для бизнеса',
     businessPlansDescription:
       'Oxy One объединяет инструменты и ИИ, которые помогают общаться с клиентами, создавать контент и развивать бизнес. Всё в одной подписке, созданной для вашего стиля работы.',
@@ -461,6 +461,8 @@ const ru: Translations = {
   },
   home: {
     ...en.home,
+    heroCompanyParagraph:
+      'Oxy — это компания, стоящая за Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria и Syra. Один аккаунт Oxy открывает вход во все эти приложения.',
     commonsIosSoonTitle: 'Скоро на iOS',
     commonsIosSoonBody:
       'Commons пока нет в App Store. Приложение уже доступно в Google Play, версия для iOS появится скоро.',

@@ -127,7 +127,7 @@ const en: PriceSchedule = {
           '**Price and tax.** At the date of these Terms the standard prices below are in US dollars and **include VAT and other taxes that apply**, as section 11.2 explains. The amount that applies to you is the total shown at checkout. There is no free trial. You can pay monthly or annually. Annual billing is 20% less than twelve monthly payments, rounded to the nearest cent.',
         ),
         p(
-          '**Personal (individual).** Go includes Alia Go, Mention Plus, Noted+ and Homiio Plus. Pro, Max and Ultra also include Inbox Plus and Clarity Plus, and include Alia Pro, Alia Max or Alia Ultra respectively. Free includes none of those subscriptions.',
+          '**Personal (individual).** Go includes Alia Go, Mention Plus, Noted+ and Homiio Plus. Pro, Max and Ultra also include Inbosh Plus and Clarity Plus, and include Alia Pro, Alia Max or Alia Ultra respectively. Free includes none of those subscriptions.',
         ),
         table(
           'Personal (individual)',
@@ -154,7 +154,7 @@ const en: PriceSchedule = {
           ],
         ),
         p(
-          '**Creator.** Creator plans include Alia (Go, Pro, Max or Ultra, matching the plan name), Mention Plus, Noted+ and Mercaria Creator. Pro, Max and Ultra also include Inbox Plus and Clarity Plus. They do not include Homiio Plus.',
+          '**Creator.** Creator plans include Alia (Go, Pro, Max or Ultra, matching the plan name), Mention Plus, Noted+ and Mercaria Creator. Pro, Max and Ultra also include Inbosh Plus and Clarity Plus. They do not include Homiio Plus.',
         ),
         table(
           'Creator',
@@ -167,7 +167,7 @@ const en: PriceSchedule = {
           ],
         ),
         p(
-          '**Business.** A Business plan is billed to an organisation: one base fee plus a paid seat for each member (at least one). Storage and the monthly credit allowance are a team pool (the base amount plus the per-seat amount for each paid seat). Included app subscriptions are Alia (matching the plan name), Mention Plus, Noted+, and, on Pro, Max and Ultra, Inbox Plus and Clarity Plus. The organisation also chooses one of Mercaria or Homiio Plus. On Go the Mercaria option is Mercaria Go; on Pro and Max it is Mercaria Plus; on Ultra it is Mercaria Ultra. Homiio Plus is offered on every paid Business plan.',
+          '**Business.** A Business plan is billed to an organisation: one base fee plus a paid seat for each member (at least one). Storage and the monthly credit allowance are a team pool (the base amount plus the per-seat amount for each paid seat). Included app subscriptions are Alia (matching the plan name), Mention Plus, Noted+, and, on Pro, Max and Ultra, Inbosh Plus and Clarity Plus. The organisation also chooses one of Mercaria or Homiio Plus. On Go the Mercaria option is Mercaria Go; on Pro and Max it is Mercaria Plus; on Ultra it is Mercaria Ultra. Homiio Plus is offered on every paid Business plan.',
         ),
         table(
           'Business',
@@ -236,7 +236,7 @@ const es: PriceSchedule = {
           '**Precio e impuestos.** En la fecha de estos Términos, los precios estándar que figuran a continuación están en dólares estadounidenses e **incluyen el IVA y los demás impuestos que correspondan**, como explica la sección 11.2. El importe que se te aplica es el total que se muestra al pagar. No hay prueba gratuita. Puedes pagar mensual o anualmente. La facturación anual cuesta un 20 % menos que doce pagos mensuales, redondeado al céntimo más próximo.',
         ),
         p(
-          '**Personal (individual).** Go incluye Alia Go, Mention Plus, Noted+ y Homiio Plus. Pro, Max y Ultra incluyen además Inbox Plus y Clarity Plus, e incluyen Alia Pro, Alia Max o Alia Ultra respectivamente. Free no incluye ninguna de esas suscripciones.',
+          '**Personal (individual).** Go incluye Alia Go, Mention Plus, Noted+ y Homiio Plus. Pro, Max y Ultra incluyen además Inbosh Plus y Clarity Plus, e incluyen Alia Pro, Alia Max o Alia Ultra respectivamente. Free no incluye ninguna de esas suscripciones.',
         ),
         table(
           'Personal (individual)',
@@ -277,7 +277,7 @@ const es: PriceSchedule = {
           ],
         ),
         p(
-          '**Creator.** Los planes Creator incluyen Alia (Go, Pro, Max o Ultra, según el nombre del plan), Mention Plus, Noted+ y Mercaria Creator. Pro, Max y Ultra incluyen además Inbox Plus y Clarity Plus. No incluyen Homiio Plus.',
+          '**Creator.** Los planes Creator incluyen Alia (Go, Pro, Max o Ultra, según el nombre del plan), Mention Plus, Noted+ y Mercaria Creator. Pro, Max y Ultra incluyen además Inbosh Plus y Clarity Plus. No incluyen Homiio Plus.',
         ),
         table(
           'Creator',
@@ -297,7 +297,7 @@ const es: PriceSchedule = {
           ],
         ),
         p(
-          '**Business.** Un plan Business se factura a una organización: una cuota base más un puesto de pago por cada miembro (al menos uno). El almacenamiento y la asignación mensual de créditos son un fondo del equipo (la cantidad base más la cantidad por puesto por cada puesto de pago). Las suscripciones de aplicaciones incluidas son Alia (según el nombre del plan), Mention Plus, Noted+ y, en Pro, Max y Ultra, Inbox Plus y Clarity Plus. La organización elige además una de las dos opciones, Mercaria o Homiio Plus. En Go, la opción de Mercaria es Mercaria Go; en Pro y Max es Mercaria Plus; en Ultra es Mercaria Ultra. Homiio Plus se ofrece en todos los planes Business de pago.',
+          '**Business.** Un plan Business se factura a una organización: una cuota base más un puesto de pago por cada miembro (al menos uno). El almacenamiento y la asignación mensual de créditos son un fondo del equipo (la cantidad base más la cantidad por puesto por cada puesto de pago). Las suscripciones de aplicaciones incluidas son Alia (según el nombre del plan), Mention Plus, Noted+ y, en Pro, Max y Ultra, Inbosh Plus y Clarity Plus. La organización elige además una de las dos opciones, Mercaria o Homiio Plus. En Go, la opción de Mercaria es Mercaria Go; en Pro y Max es Mercaria Plus; en Ultra es Mercaria Ultra. Homiio Plus se ofrece en todos los planes Business de pago.',
         ),
         table(
           'Business',
@@ -366,7 +366,7 @@ const ca: PriceSchedule = {
           "**Preu i impostos.** En la data d'aquests Termes, els preus estàndard següents són en dòlars dels Estats Units i **inclouen l'IVA i els altres impostos que s'apliquin**, tal com explica la secció 11.2. L'import que se t'aplica és el total que es mostra en el moment del pagament. No hi ha prova gratuïta. Pots pagar mensualment o anualment. La facturació anual és un 20% inferior a dotze pagaments mensuals, arrodonida al cèntim més proper.",
         ),
         p(
-          "**Personal (individual).** Go inclou Alia Go, Mention Plus, Noted+ i Homiio Plus. Pro, Max i Ultra també inclouen Inbox Plus i Clarity Plus, i inclouen Alia Pro, Alia Max o Alia Ultra respectivament. Free no inclou cap d'aquestes subscripcions.",
+          "**Personal (individual).** Go inclou Alia Go, Mention Plus, Noted+ i Homiio Plus. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus, i inclouen Alia Pro, Alia Max o Alia Ultra respectivament. Free no inclou cap d'aquestes subscripcions.",
         ),
         table(
           'Personal (individual)',
@@ -407,7 +407,7 @@ const ca: PriceSchedule = {
           ],
         ),
         p(
-          '**Creator.** Els plans Creator inclouen Alia (Go, Pro, Max o Ultra, segons el nom del pla), Mention Plus, Noted+ i Mercaria Creator. Pro, Max i Ultra també inclouen Inbox Plus i Clarity Plus. No inclouen Homiio Plus.',
+          '**Creator.** Els plans Creator inclouen Alia (Go, Pro, Max o Ultra, segons el nom del pla), Mention Plus, Noted+ i Mercaria Creator. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus. No inclouen Homiio Plus.',
         ),
         table(
           'Creator',
@@ -427,7 +427,7 @@ const ca: PriceSchedule = {
           ],
         ),
         p(
-          "**Business.** Un pla Business es factura a una organització: una quota base més una plaça de pagament per a cada membre (com a mínim una). L'emmagatzematge i l'assignació mensual de crèdits són un fons de l'equip (l'import base més l'import per plaça per cada plaça de pagament). Les subscripcions a aplicacions incloses són Alia (segons el nom del pla), Mention Plus, Noted+ i, a Pro, Max i Ultra, Inbox Plus i Clarity Plus. L'organització també tria una de les dues opcions, Mercaria o Homiio Plus. A Go, l'opció de Mercaria és Mercaria Go; a Pro i Max és Mercaria Plus; a Ultra és Mercaria Ultra. Homiio Plus s'ofereix en tots els plans Business de pagament.",
+          "**Business.** Un pla Business es factura a una organització: una quota base més una plaça de pagament per a cada membre (com a mínim una). L'emmagatzematge i l'assignació mensual de crèdits són un fons de l'equip (l'import base més l'import per plaça per cada plaça de pagament). Les subscripcions a aplicacions incloses són Alia (segons el nom del pla), Mention Plus, Noted+ i, a Pro, Max i Ultra, Inbosh Plus i Clarity Plus. L'organització també tria una de les dues opcions, Mercaria o Homiio Plus. A Go, l'opció de Mercaria és Mercaria Go; a Pro i Max és Mercaria Plus; a Ultra és Mercaria Ultra. Homiio Plus s'ofereix en tots els plans Business de pagament.",
         ),
         table(
           'Business',

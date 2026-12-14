@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, spyOn, test } from 'bun:test';
 import { onRequest } from '../functions/_middleware';
 import {
@@ -133,16 +134,19 @@ for (const path of ['/pilot', '/participate', '/faircoin/pilot/', '/es/faircoin/
   });
 }
 
-test('FairCoin robots advertises its own sitemap', async () => {
-  const result = await onRequest({
+test('FairCoin robots is its own file and advertises its own sitemap', async () => {
+  const served: string[] = [];
+  await onRequest({
     request: new Request('https://fairco.in/robots.txt'),
     env: {},
-    next: async () =>
-      new Response('User-agent: *\nAllow: /\nSitemap: https://oxy.so/sitemap.xml', {
-        headers: { 'Content-Type': 'text/plain' },
-      }),
+    next: async (request?: Request) => {
+      served.push(new URL(request?.url ?? 'https://fairco.in/robots.txt').pathname);
+      return new Response('');
+    },
   } as unknown as Parameters<typeof onRequest>[0]);
-  expect(await result.text()).toContain('Sitemap: https://fairco.in/sitemap.xml');
+  expect(served).toEqual(['/faircoin-robots.txt']);
+  const robots = await readFile(new URL('../public/faircoin-robots.txt', import.meta.url), 'utf8');
+  expect(robots).toContain('Sitemap: https://fairco.in/sitemap.xml');
 });
 
 test('a missing FairCoin locale document probes the real base document before SPA fallback', async () => {

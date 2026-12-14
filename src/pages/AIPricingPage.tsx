@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
+import { OXY_ORGANIZATION_REF } from '../lib/structuredData';
 import Button from '../components/ui/Button';
 import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
 import CostEstimator from '../components/ai/platform/CostEstimator';
@@ -70,7 +71,7 @@ export default function AIPricingPage() {
           serviceType: 'Inference API',
           description: t('ai.pricing.seoDescription'),
           url: 'https://oxy.so/ai/pricing/',
-          provider: { '@type': 'Organization', name: 'Oxy', url: 'https://oxy.so/' },
+          provider: OXY_ORGANIZATION_REF,
         }}
       />
       <section className="container pt-10 pb-8">

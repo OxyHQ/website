@@ -175,7 +175,7 @@ export default function CommonsContent() {
               Still you.
             </h2>
             <p>
-              Mention, Allo, Inbox and the rest of Oxy. Scan a sign-in code, check what the app is
+              Mention, Allo, Inbosh and the rest of Oxy. Scan a sign-in code, check what the app is
               asking for, and choose whether to approve.
             </p>
             <a href="#commons-sign-in" className="commons-text-link">

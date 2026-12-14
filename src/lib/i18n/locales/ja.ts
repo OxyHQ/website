@@ -66,7 +66,7 @@ const ja = {
     personal: '個人向け',
     personalPlansTitle: '個人向けバンドルプランと料金',
     personalPlansDescription:
-      'Oxy Oneなら、つながりを広げる限定機能と、Mention、Inbox、Homiioでのコンテンツ作成・編集に使えるより多くのAI利用枠に加え、Alia AIによる画像・動画生成も利用できます。すべてを1つのサブスクリプションで。',
+      'Oxy Oneなら、つながりを広げる限定機能と、Mention、Inbosh、Homiioでのコンテンツ作成・編集に使えるより多くのAI利用枠に加え、Alia AIによる画像・動画生成も利用できます。すべてを1つのサブスクリプションで。',
     businessPlansTitle: 'ビジネス向けプランと料金',
     businessPlansDescription:
       'Oxy Oneは、顧客とつながり、コンテンツを作成し、ビジネスを成長させるためのツールとAIをまとめて提供します。あなたの働き方に合う、1つのサブスクリプションです。',
@@ -452,6 +452,8 @@ const ja = {
   },
   home: {
     ...en.home,
+    heroCompanyParagraph:
+      'Oxyは、Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria、Syraを手がける会社です。1つのOxyアカウントですべてにサインインできます。',
     commonsIosSoonTitle: 'iOS版は近日公開',
     commonsIosSoonBody:
       'Commons はまだ App Store にありません。Google Play では公開中で、iOS 版も近日中に登場します。',
@@ -481,7 +483,7 @@ const ja = {
     tagCommunity: 'コミュニティ',
     tagResearch: 'リサーチ',
     tagMention: 'Mention',
-    tagInbox: 'Inbox',
+    tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
     tagNoAds: '広告なし',
     tagSustainability: 'サステナビリティ',

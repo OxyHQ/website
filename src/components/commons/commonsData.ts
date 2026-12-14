@@ -2,7 +2,7 @@
 export const COMMONS_APPS = [
   { name: 'Mention', image: '/images/apps/mention.png' },
   { name: 'Allo', image: '/images/apps/allo.png' },
-  { name: 'Inbox', image: '/images/apps/inbox.png' },
+  { name: 'Inbosh', image: '/images/apps/inbox.png' },
   { name: 'Alia', image: '/images/apps/alia.svg' },
   { name: 'Accounts', image: '/images/apps/accounts.png' },
   { name: 'Astro', image: '/images/apps/astro.svg' },

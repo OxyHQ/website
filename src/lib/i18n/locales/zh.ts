@@ -64,7 +64,7 @@ const zh = {
     personal: '个人',
     personalPlansTitle: '个人组合套餐与价格',
     personalPlansDescription:
-      'Oxy One 提供专属社交功能和更多 AI 使用额度，让你在 Mention、Inbox 和 Homiio 中创作和编辑内容，还能使用 Alia AI 生成图像与视频。一次订阅，全部享有。',
+      'Oxy One 提供专属社交功能和更多 AI 使用额度，让你在 Mention、Inbosh 和 Homiio 中创作和编辑内容，还能使用 Alia AI 生成图像与视频。一次订阅，全部享有。',
     businessPlansTitle: '企业套餐与价格',
     businessPlansDescription:
       'Oxy One 汇集工具与 AI，帮助你联系客户、创作内容并发展业务。一次订阅，贴合你的工作方式。',
@@ -438,6 +438,8 @@ const zh = {
   },
   home: {
     ...en.home,
+    heroCompanyParagraph:
+      'Oxy 是 Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria 和 Syra 背后的公司。一个 Oxy 账户即可登录所有这些应用。',
     commonsIosSoonTitle: 'iOS 版即将推出',
     commonsIosSoonBody: 'Commons 尚未上架 App Store。目前可在 Google Play 下载，iOS 版本即将推出。',
     appsFeaturesTitle: '以人为本的应用',
@@ -464,7 +466,7 @@ const zh = {
     tagCommunity: '社区',
     tagResearch: '研究',
     tagMention: 'Mention',
-    tagInbox: 'Inbox',
+    tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
     tagNoAds: '没有广告',
     tagSustainability: '可持续',

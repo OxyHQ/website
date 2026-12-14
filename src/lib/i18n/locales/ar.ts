@@ -441,6 +441,8 @@ const ar = {
   },
   home: {
     ...en.home,
+    heroCompanyParagraph:
+      '‏Oxy هي الشركة التي تقف وراء Mention وPeable وGemies وHomiio وInbosh وNilo وKaana وAlia وMercaria وSyra. حساب Oxy واحد يتيح لك تسجيل الدخول إليها جميعًا.',
     commonsIosSoonTitle: 'قريبًا على iOS',
     commonsIosSoonBody:
       'لم يصل Commons إلى App Store بعد. التطبيق متاح الآن على Google Play، وإصدار iOS في الطريق.',
@@ -470,7 +472,7 @@ const ar = {
     tagCommunity: 'المجتمع',
     tagResearch: 'البحث',
     tagMention: 'Mention',
-    tagInbox: 'Inbox',
+    tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
     tagNoAds: 'بلا إعلانات',
     tagSustainability: 'الاستدامة',

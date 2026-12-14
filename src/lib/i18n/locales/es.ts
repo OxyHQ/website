@@ -70,7 +70,7 @@ const es = {
     personal: 'Personal',
     personalPlansTitle: 'Planes y precios de paquetes personales',
     personalPlansDescription:
-      'Oxy One te ofrece funciones exclusivas para conectar y más uso de IA para crear y editar contenido en Mention, Inbox y Homiio, además de generar imágenes y vídeos con Alia AI. Todo en una sola suscripción.',
+      'Oxy One te ofrece funciones exclusivas para conectar y más uso de IA para crear y editar contenido en Mention, Inbosh y Homiio, además de generar imágenes y vídeos con Alia AI. Todo en una sola suscripción.',
     businessPlansTitle: 'Planes y precios para empresas',
     businessPlansDescription:
       'Oxy One reúne herramientas e IA para ayudarte a conectar con clientes, crear contenido y hacer crecer tu negocio. Todo en una suscripción que se adapta a tu forma de trabajar.',
@@ -461,9 +461,11 @@ const es = {
   },
   home: {
     ...en.home,
-    seoTitle: 'Oxy — Tecnología que empodera a las personas',
+    heroCompanyParagraph:
+      'Oxy es la empresa que está detrás de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria y Syra. Con una sola cuenta de Oxy inicias sesión en todas.',
+    seoTitle: 'Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies y otras apps',
     seoDescription:
-      'Un ecosistema tecnológico abierto creado para servir a las personas, proteger sus datos y dar más control a las comunidades.',
+      'Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo y otras apps que comparten una sola cuenta de Oxy. La mayor parte del código está disponible bajo la Licencia Breathe 1.0.',
     heroTitleDefault:
       'Creando un futuro donde la tecnología empodera a las personas\npara vivir vidas conectadas, plenas y sostenibles.',
     allInOneHeadingLine1: 'Construido para todos,',
@@ -655,7 +657,7 @@ const es = {
     tagCommunity: 'Comunidad',
     tagResearch: 'Investigación',
     tagMention: 'Mention',
-    tagInbox: 'Inbox',
+    tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
     tagNoAds: 'Sin anuncios',
     tagSustainability: 'Sostenibilidad',
