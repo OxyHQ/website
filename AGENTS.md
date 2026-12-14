@@ -65,6 +65,8 @@ One topic per PR against `main`; imperative subject. A change to `AGENTS.md` sta
 
 Runtime secrets live in SSM under `/oxy/website-api/` and are the only copy; GitHub holds none. `.env.example` lists local names. Never print `DATABASE_URL` or any token.
 
+A secret lives only in the environment, SSM or GitHub secrets: never in a file, script, doc, test or example (a test that needs a key-shaped value builds it at runtime). `scripts/check-secret-scan.mjs` refuses one on push and in CI, and GitHub push protection on the server; never bypass either. If one leaks, rotate it first, then clean up.
+
 ## Links
 
 - [Oxy engineering standards](https://github.com/OxyHQ/oxy/blob/main/docs/engineering/standards.md), [lint and format](https://github.com/OxyHQ/oxy/blob/main/docs/engineering/lint-and-format.md), [gate writing](https://github.com/OxyHQ/oxy/blob/main/docs/engineering/gate-writing.md)
