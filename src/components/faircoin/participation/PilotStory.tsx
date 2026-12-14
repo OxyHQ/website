@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from '../../../lib/navigation';
 import { useTranslation } from '../../../lib/i18n';
-import { useParticipationHref } from './shared';
+import { useFairCoinHref } from '../copy';
 import './pilot-story.css';
 
 /** The wrapper remains stationary so transformed content cannot affect scroll progress. */
@@ -128,7 +128,7 @@ function Chapter({
 /** Public narrative; no application data or intake API is requested here. */
 export default function PilotStory({ onToneChange }: { onToneChange: (dark: boolean) => void }) {
   const { t } = useTranslation();
-  const href = useParticipationHref();
+  const href = useFairCoinHref();
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   useEffect(() => {

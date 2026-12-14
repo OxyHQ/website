@@ -1,17 +1,13 @@
 import { Button } from '@oxy.so/bloom/button';
 import { Link } from '../../../lib/navigation';
 import { useTranslation } from '../../../lib/i18n';
-import {
-  PARTICIPATION_COPY,
-  PARTICIPATION_GUTTER,
-  PARTICIPATION_TITLE,
-  useParticipationHref,
-} from './shared';
+import { PARTICIPATION_COPY, PARTICIPATION_GUTTER, PARTICIPATION_TITLE } from './shared';
+import { useFairCoinHref } from '../copy';
 
 /** Public prose only: safe to prerender and index, with no intake request. */
 export function ParticipationExplanation({ page }: { page: 'participate' | 'pilot' }) {
   const { t } = useTranslation();
-  const href = useParticipationHref();
+  const href = useFairCoinHref();
   if (page === 'participate') {
     return (
       <section className="mx-auto mb-7 max-w-[800px] px-5 text-center lg:mb-10">

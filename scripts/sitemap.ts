@@ -35,6 +35,16 @@ export interface SitemapOptions {
   defaultLocale: string;
   /** Translation-ready locales only — never advertise a locale with no pages. */
   localeCodes: readonly string[];
+  /**
+   * The app route behind a published path, for a host that serves a subtree at
+   * its root: translations are recorded against the app route.
+   */
+  appRoute?: (path: string) => string;
+  /**
+   * Give each translation its own `<url>`, carrying the same alternates, in
+   * addition to the default-language one.
+   */
+  listTranslations?: boolean;
 }
 
 function escapeXml(value: string): string {
@@ -104,11 +114,16 @@ function localizedUrl(path: string, locale: string, opts: SitemapOptions): strin
  * rather than one `<url>` per locale — the form Google documents, and the one
  * that keeps the file from multiplying by locale count.
  */
-function buildAlternates(path: string, opts: SitemapOptions): string {
+function translatedCodes(path: string, opts: SitemapOptions): string[] {
   // An alternate for a mirror nobody writes would point at a URL that does not
   // exist. `hasLocalizedVariants` is the same authority the prerender and
   // `<SEO>` read, so the three cannot disagree.
-  const translated = opts.localeCodes.filter((code) => hasLocalizedVariants(path, code));
+  const route = opts.appRoute?.(path) ?? path;
+  return opts.localeCodes.filter((code) => hasLocalizedVariants(route, code));
+}
+
+function buildAlternates(path: string, opts: SitemapOptions): string {
+  const translated = translatedCodes(path, opts);
   if (translated.length === 0) return '';
   const codes = [opts.defaultLocale, ...translated];
   const links = codes.map(
@@ -121,20 +136,25 @@ function buildAlternates(path: string, opts: SitemapOptions): string {
   return links.join('');
 }
 
-function buildUrlNode(entry: SitemapEntry, opts: SitemapOptions): string {
+function buildUrlNode(entry: SitemapEntry, locale: string, opts: SitemapOptions): string {
   const lastmod = entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : '';
   return `  <url>
-    <loc>${escapeXml(localizedUrl(entry.path, opts.defaultLocale, opts))}</loc>${lastmod}${buildAlternates(entry.path, opts)}
+    <loc>${escapeXml(localizedUrl(entry.path, locale, opts))}</loc>${lastmod}${buildAlternates(entry.path, opts)}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority.toFixed(1)}</priority>
   </url>`;
 }
 
 export function buildSitemapXml(entries: readonly SitemapEntry[], opts: SitemapOptions): string {
+  const nodes = entries.flatMap((entry) =>
+    [opts.defaultLocale, ...(opts.listTranslations ? translatedCodes(entry.path, opts) : [])].map(
+      (locale) => buildUrlNode(entry, locale, opts),
+    ),
+  );
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entries.map((entry) => buildUrlNode(entry, opts)).join('\n')}
+${nodes.join('\n')}
 </urlset>
 `;
 }

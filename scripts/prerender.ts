@@ -1362,7 +1362,7 @@ async function expandRoutesForLocales(
         url: job.url === '/' ? `/${locale}` : `/${locale}${job.url}`,
         seo: {
           ...job.seo,
-          ...localizedSeoCopy(job.seo.canonicalPath, dictionary),
+          ...localizedSeoCopy(job.seo.canonicalPath, dictionary, locale),
           ...(legal && { title: legal.title, description: legal.description }),
           ...article?.seo,
         },
@@ -1996,7 +1996,12 @@ async function writeSitemap(
     .map((entry) => ({ ...entry, path: entry.path.slice('/faircoin'.length) || '/' }));
   await writeFile(
     path.join(DIST_DIR, 'faircoin-sitemap.xml'),
-    buildSitemapXml(faircoinEntries, { ...options, siteUrl: 'https://fairco.in' }),
+    buildSitemapXml(faircoinEntries, {
+      ...options,
+      siteUrl: 'https://fairco.in',
+      appRoute: (route) => (route === '/' ? '/faircoin' : `/faircoin${route}`),
+      listTranslations: true,
+    }),
     'utf8',
   );
   console.log(

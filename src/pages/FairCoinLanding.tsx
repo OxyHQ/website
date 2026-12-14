@@ -6,6 +6,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 import { isFairCoinHost } from '../lib/host';
+import { useFairCoinCopy } from '../components/faircoin/copy';
 import {
   useFairCoinDropdowns,
   useFairCoinFooterBrand,
@@ -16,10 +17,6 @@ import {
   useFairCoinNavbarBrand,
   useFairCoinSimpleNavLinks,
 } from '../lib/faircoin-chrome';
-
-const SEO_TITLE = 'FairCoin — ethical, community-run currency';
-const SEO_DESCRIPTION =
-  'An ethical currency for everyday exchange, local communities and shared projects. Explore FairCoin and manage your own coins with FAIRWallet.';
 
 export default function FairCoinLanding() {
   const [darkHeader, setDarkHeader] = useState(false);
@@ -40,6 +37,7 @@ export default function FairCoinLanding() {
   const footerColumns = useFairCoinFooterColumns();
   const footerLegalLinks = useFairCoinFooterLegalLinks();
   const footerCopyright = useFairCoinFooterCopyright();
+  const { seo } = useFairCoinCopy();
 
   // The FairCoin landing page owns its visual identity on both hosts. The
   // chrome changes on fairco.in, but the content surface always follows the
@@ -50,7 +48,11 @@ export default function FairCoinLanding() {
   return (
     <BrandScope className={rootClass}>
       <div className={rootClass}>
-        <SEO title={SEO_TITLE} description={SEO_DESCRIPTION} canonicalPath="/faircoin" />
+        <SEO
+          title={seo.landingTitle}
+          description={seo.landingDescription}
+          canonicalPath="/faircoin"
+        />
         <div inert={introActive}>
           <Navbar
             transparent

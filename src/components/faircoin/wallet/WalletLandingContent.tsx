@@ -5,7 +5,7 @@ import { RiArrowUpLine } from '@oxy.so/bloom/icons/RiArrowUpLine';
 import { RiQrCodeLine } from '@oxy.so/bloom/icons/RiQrCodeLine';
 import { RiShieldCheckLine } from '@oxy.so/bloom/icons/RiShieldCheckLine';
 import { RiWallet3Line } from '@oxy.so/bloom/icons/RiWallet3Line';
-import { fc } from '../../../lib/faircoin-links';
+import { useFairCoinCopy, useFairCoinHref } from '../copy';
 import { Link } from '../../../lib/navigation';
 import { Button } from '@oxy.so/bloom/button';
 import ExplorerStats from '../cash/ExplorerStats';
@@ -19,68 +19,13 @@ const GUTTER = 'px-[5px] lg:px-5';
 const INNER = 'mx-auto w-full lg:w-[calc(75%_-_.175vw)]';
 const HEADING =
   'text-[calc(var(--wallet-type)*2)] leading-[1.1] tracking-[-.02em] lg:text-[calc(var(--wallet-type)*2.43)]';
-const FEATURES: { title: string; copy: string; scene: WalletScene }[] = [
-  {
-    title: 'DIRECT PAYMENTS',
-    copy: 'Send FairCoin directly to another wallet. Review the details, then send.',
-    scene: 'send',
-  },
-  {
-    title: 'ACTIVITY TRACKING',
-    copy: 'Keep track of exactly how much FairCoin you have sent and received, all in one place.',
-    scene: 'activity',
-  },
-  {
-    title: 'RECEIVE WITH FAIRWALLET',
-    copy: 'Share your wallet address or QR code to receive FairCoin from friends and family.',
-    scene: 'receive',
-  },
-  {
-    title: 'POCKETS',
-    copy: 'Keep your everyday money and future plans in their own pockets, inside your wallet.',
-    scene: 'pockets',
-  },
-  {
-    title: 'SECURITY LOCK',
-    copy: 'Protect your wallet with a PIN and enable biometric unlock on supported devices.',
-    scene: 'lock',
-  },
-];
-const FAQS = [
-  [
-    'How do I send FairCoin with FAIRWallet?',
-    'Open your wallet and choose Send. Enter the recipient’s FairCoin address or scan their QR code, choose the amount, then review the address and network fee before confirming.',
-  ],
-  [
-    'How much FairCoin can I send?',
-    'You can send up to your available, spendable balance, leaving enough to cover the network fee. Pending transactions and funds committed to staking may affect the amount available to send.',
-  ],
-  [
-    'Do I need a balance before I can send FairCoin?',
-    'Yes. Your wallet needs enough native FAIR to cover both the amount you want to send and the network fee. You can receive FAIR at your wallet address first.',
-  ],
-  [
-    'Is there a fee to send FairCoin?',
-    'A network fee applies to on-chain transactions. Review the fee shown by FAIRWallet before confirming your payment.',
-  ],
-  [
-    'Where can I download FAIRWallet?',
-    'Get the latest release using the download button on this page. Android, macOS, Windows and Linux packages are available on GitHub. Check the release notes for the supported version and architecture.',
-  ],
-  [
-    'Can I send FairCoin to someone who doesn’t use FAIRWallet?',
-    'Yes, if they have a compatible native FairCoin wallet. Ask for their FairCoin mainnet address. Wrapped FAIR on Base uses a different network and must not be sent directly to a native FairCoin address.',
-  ],
-  [
-    'How does FAIRWallet protect my wallet?',
-    'FAIRWallet is a self-custody wallet: you control your keys. Use a strong PIN, enable biometrics where supported, and keep your recovery phrase private and safely backed up offline. Anyone with that phrase can access your coins.',
-  ],
-];
+const FEATURES: WalletScene[] = ['send', 'activity', 'receive', 'pockets', 'lock'];
 
 function WalletFaq() {
   const [open, setOpen] = useState<number | null>(null);
   const id = useId();
   const reduce = usePrefersReducedMotion();
+  const { walletPage: copy } = useFairCoinCopy();
   return (
     <section
       id="wallet-questions"
@@ -88,10 +33,10 @@ function WalletFaq() {
       aria-labelledby={`${id}-title`}
     >
       <h2 id={`${id}-title`} className={`${HEADING} mb-6 lg:mb-8`}>
-        Common questions
+        {copy.faqTitle}
       </h2>
       <div className="border-t border-border">
-        {FAQS.map(([question, answer], index) => (
+        {copy.faq.map(([question, answer], index) => (
           <div key={question} className="border-b border-border">
             <h3>
               <Button asChild appearance="plain" tone="neutral">
@@ -145,6 +90,8 @@ export default function WalletLandingContent({
   onToneChange: (dark: boolean) => void;
 }) {
   const finalSection = useRef<HTMLElement>(null);
+  const { walletPage: copy, closingTitle } = useFairCoinCopy();
+  const href = useFairCoinHref();
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -173,21 +120,19 @@ export default function WalletLandingContent({
           id="wallet-title"
           className="mb-6 text-balance text-[calc(var(--wallet-type)*2.57143)] leading-[1.08] tracking-[-.015em] min-[760px]:mb-8 lg:mb-[clamp(32px,3vw,56px)] lg:max-w-[calc(62.5%_-_.2625vw)] lg:text-[calc(var(--wallet-type)*3.25)]"
         >
-          Send FairCoin with <br className="hidden lg:block" />
-          FAIRWallet
+          {copy.title[0]} <br className="hidden lg:block" />
+          {copy.title[1]}
         </h1>
         <img
           src="/faircoin/wallet/send-hero.webp"
-          alt="FAIRWallet on a titanium phone with a green motion trail"
+          alt={copy.heroAlt}
           fetchPriority="high"
           width={1774}
           height={887}
           className="aspect-[.7616] w-full rounded-[calc(var(--wallet-type)*.75)] object-cover object-[72%_center] lg:aspect-[2.0467] lg:rounded-[clamp(18px,var(--wallet-type),22px)] lg:object-center"
         />
         <p className="mt-2 max-w-[700px] lg:absolute lg:top-full lg:max-w-[calc(50%_-_20px)] text-[calc(var(--wallet-type)*.85)] leading-[1.2] tracking-[-.02em] text-muted-foreground lg:text-[calc(var(--wallet-type)*.75)]">
-          FAIRWallet is a self-custody wallet for FairCoin. Network fees apply to on-chain payments.
-          App screens and balances shown are illustrative. Download the latest release for Android,
-          macOS, Windows or Linux.
+          {copy.note}
         </p>
       </section>
       <div className={GUTTER}>
@@ -196,23 +141,14 @@ export default function WalletLandingContent({
           aria-labelledby="wallet-quick-hits"
         >
           <h2 id="wallet-quick-hits" className={`${HEADING} mb-6 text-balance`}>
-            Send and receive FairCoin with family and friends
+            {copy.quickTitle}
           </h2>
           <div className="grid gap-[calc(17.1429px+2.14286vw)] rounded-[12px] border border-border px-[calc(16px+1.25vw)] py-[calc(5.71429px+4.46429vw)] min-[760px]:grid-cols-2 lg:rounded-[20px]">
             {[
-              {
-                icon: RiArrowUpLine,
-                text: 'Enter a FairCoin address to send directly to another wallet',
-              },
-              { icon: RiQrCodeLine, text: 'Share your QR code to receive from friends and family' },
-              {
-                icon: RiShieldCheckLine,
-                text: 'Review the amount, address and network fee before you send',
-              },
-              {
-                icon: RiWallet3Line,
-                text: 'Keep your coins in your own wallet, with your own keys',
-              },
+              { icon: RiArrowUpLine, text: copy.quick.send },
+              { icon: RiQrCodeLine, text: copy.quick.receive },
+              { icon: RiShieldCheckLine, text: copy.quick.review },
+              { icon: RiWallet3Line, text: copy.quick.keys },
             ].map(({ icon: Icon, text }) => (
               <div
                 key={text}
@@ -227,7 +163,7 @@ export default function WalletLandingContent({
           </div>
         </section>
         <div className={`${INNER} space-y-[15vw] lg:space-y-[50px]`}>
-          {FEATURES.map(({ title, copy, scene }, i) => (
+          {FEATURES.map((scene, i) => (
             <section
               key={scene}
               data-wallet-feature={scene}
@@ -237,23 +173,23 @@ export default function WalletLandingContent({
                 className={i % 2 ? 'lg:col-start-5 lg:col-span-2 lg:row-start-1' : 'lg:col-span-2'}
               >
                 <h2 className="mb-[calc(.571429px+1.07143vw)] text-[length:var(--wallet-type)] leading-[1.2] text-muted-foreground lg:text-[calc(var(--wallet-type)*.75)]">
-                  {title}
+                  {copy.features[scene as keyof typeof copy.features].title}
                 </h2>
                 <p className="text-[calc(var(--wallet-type)*1.28571)] leading-[1.1] tracking-[-.02em]">
-                  {copy}
+                  {copy.features[scene as keyof typeof copy.features].body}
                 </p>
                 {scene === 'pockets' && (
                   <>
                     <Button asChild appearance="solid" size="lg">
                       <a href="#wallet-download" className="mt-6 hidden lg:inline-flex">
-                        Explore pockets
+                        {copy.explorePockets}
                       </a>
                     </Button>
                     <a
                       href="#wallet-download"
                       className="mt-2 block text-sm font-semibold lg:hidden"
                     >
-                      Explore pockets →
+                      {copy.explorePockets} →
                     </a>
                   </>
                 )}
@@ -282,23 +218,23 @@ export default function WalletLandingContent({
               id="wallet-security-title"
               className="text-[calc(var(--wallet-type)*1.57143)] leading-[1.1] tracking-[-.02em] lg:max-w-[290px] lg:text-[calc(var(--wallet-type)*2.43)]"
             >
-              FAIRWallet is
-              <br className="hidden lg:block" /> built for
-              <br className="hidden lg:block" /> security
+              {copy.securityTitle[0]}
+              <br className="hidden lg:block" /> {copy.securityTitle[1]}
+              <br className="hidden lg:block" /> {copy.securityTitle[2]}
             </h2>
             <Button asChild appearance="solid" size="lg">
               <a href="#wallet-questions" className="hidden lg:mt-6 lg:inline-flex">
-                Learn about security
+                {copy.learnSecurity}
               </a>
             </Button>
             <a href="#wallet-questions" className="mt-2 mb-2 block text-sm font-semibold lg:hidden">
-              Learn about security →
+              {copy.learnSecurity} →
             </a>
           </div>
           {[
-            { scene: 'review' as const, label: 'Review every payment' },
-            { scene: 'recovery' as const, label: 'Your keys stay with you' },
-            { scene: 'unlock' as const, label: 'PIN and biometric unlock' },
+            { scene: 'review' as const, label: copy.review },
+            { scene: 'recovery' as const, label: copy.recovery },
+            { scene: 'unlock' as const, label: copy.unlock },
           ].map(({ scene, label }) => (
             <div key={scene} className="grid grid-cols-[40%_1fr] items-start gap-2 lg:block">
               <WalletScenes scene={scene} square />
@@ -319,28 +255,13 @@ export default function WalletLandingContent({
             id="wallet-explore-title"
             className="mb-4 text-[calc(var(--wallet-type)*1.57143)] leading-[1.1] tracking-[-.02em] lg:mb-6 lg:text-[calc(var(--wallet-type)*2.43)]"
           >
-            Explore more
+            {copy.exploreTitle}
           </h2>
           <div className="grid gap-[10px] lg:grid-cols-3">
             {[
-              {
-                href: fc('/'),
-                label: 'Ethical money for everyday life',
-                cta: 'Explore FairCoin',
-                art: 'wallet',
-              },
-              {
-                href: fc('/buy/'),
-                label: 'Get FairCoin for your next payment',
-                cta: 'Get FairCoin',
-                art: 'coin',
-              },
-              {
-                href: fc('/bridge/'),
-                label: 'Move between FairCoin and Base',
-                cta: 'Explore the bridge',
-                art: 'bridge',
-              },
+              { href: href('/'), ...copy.explore.home, art: 'wallet' },
+              { href: href('/buy/'), ...copy.explore.buy, art: 'coin' },
+              { href: href('/bridge/'), ...copy.explore.bridge, art: 'bridge' },
             ].map(({ href, label, cta, art }) => (
               <div key={art} className="grid grid-cols-[40%_1fr] items-start gap-x-2 lg:block">
                 <div className="faircoin-editorial-dark relative block row-span-2 aspect-square overflow-hidden rounded-[12px] bg-primary-foreground text-foreground lg:rounded-[20px]">
@@ -375,17 +296,17 @@ export default function WalletLandingContent({
           className={`faircoin-editorial-dark ${GUTTER} bg-primary-foreground pb-20 pt-[100px] text-foreground lg:pt-[180px]`}
         >
           <h2 className="mb-[100px] text-[calc(var(--wallet-type)*2.57143)] leading-[.95] tracking-[-.03em] lg:mb-[200px] lg:text-[calc(var(--wallet-type)*2.75)]">
-            FairCoin makes
+            {closingTitle[0]}
             <br />
-            money meaningful.
+            {closingTitle[1]}
           </h2>
-          <ExplorerStats ctaHref={DOWNLOAD} ctaLabel="Get FAIRWallet" />
+          <ExplorerStats ctaHref={DOWNLOAD} ctaLabel={copy.getWallet} />
         </section>
       </BrandScope>
       <div className="faircoin-editorial fixed inset-x-0 bottom-0 z-30 flex justify-center bg-card px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-6 lg:hidden">
         <span>
           <Button asChild appearance="solid" size="lg">
-            <a href={DOWNLOAD}>Download FAIRWallet</a>
+            <a href={DOWNLOAD}>{copy.download}</a>
           </Button>
         </span>
       </div>
