@@ -30,12 +30,7 @@ export type Availability = (typeof AVAILABILITY_STATES)[number];
  * no call to action rather than a plausible-looking one.
  */
 export type CtaIntent =
-  | 'start_building'
-  | 'try_beta'
-  | 'request_access'
-  | 'join_waitlist'
-  | 'see_replacement'
-  | 'none';
+  'start_building' | 'try_beta' | 'request_access' | 'join_waitlist' | 'see_replacement' | 'none';
 
 const CTA_BY_STATE: Record<Availability, CtaIntent> = {
   available: 'start_building',

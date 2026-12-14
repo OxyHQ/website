@@ -52,11 +52,7 @@ export const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_ERROR_MESSAGE_LENGTH = 200;
 
 export type McpCatalogRegistrationState =
-  | 'pending'
-  | 'registered'
-  | 'retrying'
-  | 'refused'
-  | 'disabled';
+  'pending' | 'registered' | 'retrying' | 'refused' | 'disabled';
 
 export interface McpCatalogRegistrationStatus {
   state: McpCatalogRegistrationState;

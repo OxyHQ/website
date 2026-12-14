@@ -78,6 +78,20 @@ async function expectFailure(name, overrides, pattern) {
   );
 }
 
+/** The gate must pass with a warning whose text matches `pattern`. */
+async function expectWarning(name, overrides, pattern) {
+  const { result, error } = await runAgainst(overrides);
+  report(
+    name,
+    !error && result.failures.length === 0 && result.warnings.some((w) => pattern.test(w)),
+    error
+      ? error.message
+      : result.failures.length
+        ? result.failures.join('; ')
+        : `warnings: ${result.warnings.join('; ') || 'none'}`,
+  );
+}
+
 async function expectPass(name, overrides) {
   const { result, error } = await runAgainst(overrides);
   report(
@@ -112,15 +126,38 @@ await expectFailure(
 );
 
 // --- the image --------------------------------------------------------------
-await expectFailure(
-  'an image on another bun fails',
+await expectWarning(
+  'an image a patch behind the pin passes with a warning',
   { Dockerfile: 'FROM oven/bun:1.4.2-alpine\n' },
-  /Dockerfile:1 uses oven\/bun:1\.4\.2-alpine, but package\.json pins bun@1\.4\.3/,
+  /Dockerfile:1 uses oven\/bun:1\.4\.2-alpine, a patch behind package\.json's bun@1\.4\.3/,
+);
+await expectWarning(
+  'packageManager moved a patch and the image did not: a warning',
+  { 'package.json': manifest('bun@1.4.5') },
+  /oven\/bun:1\.4\.3-alpine, a patch behind package\.json's bun@1\.4\.5/,
 );
 await expectFailure(
-  'packageManager moved but the image did not',
-  { 'package.json': manifest('bun@1.4.4') },
-  /oven\/bun:1\.4\.3-alpine, but package\.json pins bun@1\.4\.4/,
+  'an image newer than the pin fails',
+  { Dockerfile: 'FROM oven/bun:1.4.4-alpine\n' },
+  /Dockerfile:1 uses oven\/bun:1\.4\.4-alpine, but package\.json pins bun@1\.4\.3/,
+);
+await expectFailure(
+  'packageManager moved a minor and the image did not',
+  { 'package.json': manifest('bun@1.5.0') },
+  /oven\/bun:1\.4\.3-alpine, but package\.json pins bun@1\.5\.0/,
+);
+await expectFailure(
+  'an image on an older minor fails',
+  { Dockerfile: 'FROM oven/bun:1.3.14-alpine\n' },
+  /oven\/bun:1\.3\.14-alpine, but package\.json pins bun@1\.4\.3/,
+);
+await expectFailure(
+  'stages that disagree fail even when each trails by a patch',
+  {
+    'package.json': manifest('bun@1.4.5'),
+    Dockerfile: 'FROM oven/bun:1.4.3-alpine AS a\nFROM oven/bun:1.4.4-alpine\n',
+  },
+  /the Dockerfiles disagree on bun: 1\.4\.3 \(Dockerfile:1\), 1\.4\.4 \(Dockerfile:2\)/,
 );
 await expectFailure(
   'an untagged image fails',
@@ -139,14 +176,14 @@ await expectFailure(
 );
 await expectFailure(
   'COPY --from another bun fails',
-  { Dockerfile: 'FROM node:22\nCOPY --from=oven/bun:1.4.2-alpine /usr/local/bin/bun /b\n' },
-  /oven\/bun:1\.4\.2-alpine/,
+  { Dockerfile: 'FROM node:22\nCOPY --from=oven/bun:1.4.4-alpine /usr/local/bin/bun /b\n' },
+  /oven\/bun:1\.4\.4-alpine, but/,
 );
 await expectFailure(
   'ARG BUN_VERSION at another bun fails',
   // biome-ignore lint/suspicious/noTemplateCurlyInString: a literal Dockerfile/workflow placeholder, not a template
-  { Dockerfile: 'ARG BUN_VERSION=1.4.2\nFROM oven/bun:${BUN_VERSION}-alpine\n' },
-  /ARG BUN_VERSION=1\.4\.2/,
+  { Dockerfile: 'ARG BUN_VERSION=1.4.4\nFROM oven/bun:${BUN_VERSION}-alpine\n' },
+  /ARG BUN_VERSION=1\.4\.4, but/,
 );
 await expectFailure(
   'floor: no oven/bun image at all fails',

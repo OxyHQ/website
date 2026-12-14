@@ -53,6 +53,29 @@ function regionOf(code: string): string | null {
   return REGION_BY_LANGUAGE[language] ?? null;
 }
 
+function Entry({
+  entry,
+  href,
+  current,
+  onClose,
+}: {
+  entry: { code: Locale; nativeName: string };
+  href: string;
+  current: boolean;
+  onClose: () => void;
+}) {
+  return (
+    <Link
+      className="flex w-full items-center justify-start whitespace-nowrap rounded-lg py-1 text-start text-b3 outline-none transition duration-300 ease-in-out hover:opacity-60"
+      to={href}
+      onClick={onClose}
+    >
+      {entry.nativeName}
+      {current && <SliceIcon name="check" className="ms-1 size-5" />}
+    </Link>
+  );
+}
+
 export default function LanguageDialog({ open, onClose }: LanguageDialogProps) {
   const { locale, locales } = useLocaleContext();
   const { pathname } = useLocation();
@@ -73,17 +96,6 @@ export default function LanguageDialog({ open, onClose }: LanguageDialogProps) {
     entries: locales.filter((entry) => regionOf(entry.code) === region),
   })).filter((group) => group.entries.length > 0);
 
-  const Entry = ({ entry }: { entry: { code: Locale; nativeName: string } }) => (
-    <Link
-      className="flex w-full items-center justify-start whitespace-nowrap rounded-lg py-1 text-start text-b3 outline-none transition duration-300 ease-in-out hover:opacity-60"
-      to={hrefFor(entry.code)}
-      onClick={onClose}
-    >
-      {entry.nativeName}
-      {entry.code === locale && <SliceIcon name="check" className="ms-1 size-5" />}
-    </Link>
-  );
-
   return (
     <Dialog open={open} onClose={onClose} maxWidth={420}>
       {/* Bloom's dialog centres its children; this list reads as a directory, so
@@ -93,7 +105,13 @@ export default function LanguageDialog({ open, onClose }: LanguageDialogProps) {
         <div className="mt-4">
           <div className="grid grid-cols-2 justify-items-start gap-x-4 gap-y-1">
             {ungrouped.map((entry) => (
-              <Entry key={entry.code} entry={entry} />
+              <Entry
+                key={entry.code}
+                entry={entry}
+                href={hrefFor(entry.code)}
+                current={entry.code === locale}
+                onClose={onClose}
+              />
             ))}
           </div>
         </div>
@@ -104,7 +122,13 @@ export default function LanguageDialog({ open, onClose }: LanguageDialogProps) {
             </h3>
             <div className="grid grid-cols-2 justify-items-start gap-x-4 gap-y-1">
               {group.entries.map((entry) => (
-                <Entry key={entry.code} entry={entry} />
+                <Entry
+                  key={entry.code}
+                  entry={entry}
+                  href={hrefFor(entry.code)}
+                  current={entry.code === locale}
+                  onClose={onClose}
+                />
               ))}
             </div>
           </div>

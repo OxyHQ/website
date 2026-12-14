@@ -58,13 +58,7 @@ if (preview) {
 }
 
 type Mode =
-  | 'created'
-  | 'invalid'
-  | 'ambiguous'
-  | 'not_found'
-  | 'exists'
-  | 'rate_limited'
-  | 'failed';
+  'created' | 'invalid' | 'ambiguous' | 'not_found' | 'exists' | 'rate_limited' | 'failed';
 let mode: Mode = 'failed';
 const notices: Request[] = [];
 

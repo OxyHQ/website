@@ -20,7 +20,13 @@
  *   1. `packageManager` is not `bun@<x.y.z>`;
  *   2. any tracked Dockerfile's `FROM oven/bun:<tag>`, `COPY --from=oven/bun:<tag>`
  *      or `ARG BUN_VERSION=<v>` names another version, or no tag at all
- *      (`latest` is whatever bun shipped last);
+ *      (`latest` is whatever bun shipped last). One exception, a warning and not
+ *      a failure: the image may trail the pin by patch releases of the same
+ *      major.minor, because moving the production image is a deploy change of
+ *      its own (oxy docs/engineering/standards.md: one Bun in `packageManager`
+ *      for every repository, container images keep their own digest-pinned
+ *      tag). An image NEWER than the pin, on another minor or major, or image
+ *      references that disagree with each other still fail;
  *   3. a workflow's `setup-bun` step names a literal `bun-version` (or a
  *      `BUN_VERSION` env) that disagrees, names an expression this cannot
  *      evaluate, or names nothing (setup-bun then installs the newest bun).
@@ -120,18 +126,32 @@ export async function checkBunPin({ root } = {}) {
     .split('\0')
     .filter(Boolean);
 
+  const warnings = [];
+  const imageVersions = new Map();
   let imageRefs = 0;
   for (const path of tracked.filter((p) => DOCKERFILE.test(p))) {
     const refs = bunImageReferences(await readFile(resolve(repositoryRoot, path), 'utf8'));
     imageRefs += refs.length;
     for (const ref of refs) {
-      if (ref.version === pinned) continue;
       const named =
         ref.kind === 'oven/bun' ? `oven/bun:${ref.tag}` : `ARG BUN_VERSION=${ref.version}`;
+      if (!imageVersions.has(ref.version)) imageVersions.set(ref.version, `${path}:${ref.line}`);
+      if (ref.version === pinned) continue;
+      if (trailsByPatch(ref.version, pinned)) {
+        warnings.push(
+          `${path}:${ref.line} uses ${named}, a patch behind package.json's bun@${pinned}. Allowed: the production image moves in a deploy change of its own.`,
+        );
+        continue;
+      }
       failures.push(
-        `${path}:${ref.line} uses ${named}, but package.json pins bun@${pinned}. The image must run the bun that wrote bun.lock and that CI tests with.`,
+        `${path}:${ref.line} uses ${named}, but package.json pins bun@${pinned}. The image must run the bun that wrote bun.lock and that CI tests with, or trail it only by a patch release of the same major.minor.`,
       );
     }
+  }
+  if (imageVersions.size > 1) {
+    failures.push(
+      `the Dockerfiles disagree on bun: ${[...imageVersions].map(([version, at]) => `${version} (${at})`).join(', ')}. Every image reference names one version.`,
+    );
   }
   if (imageRefs === 0) {
     throw new Error(
@@ -176,20 +196,32 @@ export async function checkBunPin({ root } = {}) {
     );
   }
 
-  return { pinned, imageRefs, setupSteps, failures };
+  return { pinned, imageRefs, setupSteps, failures, warnings };
+}
+
+/** `1.4.3` trails `1.4.5`: same major.minor, an older patch. */
+export function trailsByPatch(version, pinned) {
+  const image = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  const pin = /^(\d+)\.(\d+)\.(\d+)$/.exec(pinned);
+  if (!image || !pin) return false;
+  return image[1] === pin[1] && image[2] === pin[2] && Number(image[3]) < Number(pin[3]);
 }
 
 if (import.meta.main) {
-  const { pinned, imageRefs, setupSteps, failures } = await checkBunPin().catch((error) => {
-    console.error(`bun pin check FAILED: ${error.message}`);
-    process.exit(1);
-  });
+  const { pinned, imageRefs, setupSteps, failures, warnings } = await checkBunPin().catch(
+    (error) => {
+      console.error(`bun pin check FAILED: ${error.message}`);
+      process.exit(1);
+    },
+  );
+  // `::warning::` is a GitHub Actions annotation; a terminal shows it as text.
+  for (const warning of warnings) console.log(`::warning::${warning}`);
   if (failures.length > 0) {
     console.error('bun pin check FAILED:\n');
     for (const failure of failures) console.error(`  - ${failure}`);
     process.exit(1);
   }
   console.log(
-    `bun pin check passed: package.json pins bun@${pinned}; ${imageRefs} oven/bun image reference(s) and ${setupSteps} setup-bun step(s) agree.`,
+    `bun pin check passed: package.json pins bun@${pinned}; ${imageRefs} oven/bun image reference(s) and ${setupSteps} setup-bun step(s) agree${warnings.length > 0 ? `, ${warnings.length} image reference(s) a patch behind` : ''}.`,
   );
 }

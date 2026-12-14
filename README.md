@@ -76,7 +76,10 @@ bun run dev
 
 ```bash
 bun run build      # type check, bundle, index, prerender, pagefind, CSP headers
-bun run lint       # Biome lint + format check (bun run lint:fix / bun run format to apply)
+bun run lint       # Biome, then ESLint; read-only (bun run lint:fix / bun run format to apply)
+bun run typecheck  # tsc -b over every project
+bun run test       # transport and server suites (needs TEST_DATABASE_URL)
+bun run check      # what CI runs: validators, lint, typecheck and test
 bun run preview    # serve the built output
 bun run server     # Express only
 ```

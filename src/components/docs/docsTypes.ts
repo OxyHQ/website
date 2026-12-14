@@ -124,7 +124,4 @@ export type DocsRouteParams = Record<string, string | undefined> & {
  *   to ourselves causes an infinite render loop.
  */
 export type ResolveResult =
-  | PackageRoute
-  | { kind: 'empty'; pkg: SyncedPackage; version: SyncedVersion }
-  | null
-  | 'redirect';
+  PackageRoute | { kind: 'empty'; pkg: SyncedPackage; version: SyncedVersion } | null | 'redirect';

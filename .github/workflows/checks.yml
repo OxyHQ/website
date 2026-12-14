@@ -25,6 +25,11 @@ name: Checks
 # that need no dependencies run BEFORE the install, so they still answer in
 # seconds.
 #
+# `bun run check` (package.json) is this gate run locally: the `checks` job
+# runs its validators, `lint` and `typecheck`, and the `server` job, which
+# needs a PostgreSQL service, runs its `test`. The `review` build and the
+# image smoke are builds, not part of `check`.
+#
 # main lands through a merge queue whose one required check is `CI complete`.
 # The backend suite, the frontend review build and the API image smoke live here
 # too, gated by the paths they cover on a pull request or a push; a queued merge
@@ -246,7 +251,9 @@ jobs:
       # The API image's `FROM oven/bun:<tag>` is a literal Docker cannot read
       # from package.json, and no pull-request workflow builds the image (only
       # the post-merge deploy does). A bump that misses it ships production on a
-      # bun nobody tested. Runs the gate and its mutation self-test; needs no
+      # bun nobody tested. The image may trail the pin by a patch release of
+      # the same minor, with a warning (moving it is a deploy change); anything
+      # else fails. Runs the gate and its mutation self-test; needs no
       # dependencies.
       - name: Hold every bun install to the packageManager pin
         run: bun run validate:bun-pin
@@ -258,19 +265,16 @@ jobs:
       # main undeployable. Standard library Python, no dependencies. The
       # fixture tests run first so a green check means the gate can fail, not
       # that it stopped looking.
-      - name: Prove the reviewed-image gate can fail
-        run: python3 -B -m unittest discover -s .github/scripts -p test_reviewed_image.py
-      # The weekly base-image digest bump (bump-base-digests.yml), on fixtures.
-      - name: Prove the base-image digest bump works on fixtures
-        run: python3 -B -m unittest discover -s .github/scripts -p test_bump_base_digests.py
+      # The weekly base-image digest bump (bump-base-digests.yml) is proven on
+      # fixtures in the same script.
       - name: Verify the production image's build inputs are reviewed
-        run: python3 -B .github/scripts/reviewed-image.py check
+        run: bun run validate:reviewed-image
       # The predicate the push run uses to skip the suite (job `provenance`),
       # on fixtures: only a green merge_group run of this workflow, for this
       # exact SHA, with a green `CI complete`, may vouch for a commit, and an
       # API failure is never read as a yes.
       - name: Prove the merge-queue provenance predicate can refuse
-        run: bash .github/scripts/test-merge-queue-verified.sh
+        run: bun run validate:merge-queue
 
       # `--frozen-lockfile` so the Bloom catalog below is checked against the
       # Bloom version the lockfile pins, not whatever resolves today.
@@ -282,24 +286,21 @@ jobs:
       # @fairwallet/bloom alias counts as a separate copy.
       - name: Verify Oxy dependency health
         run: bun run doctor:oxy
-      - name: Lint and format (Biome)
-        run: bunx biome ci .
+      # Biome (format and lint), then only what Biome cannot check: the React
+      # Compiler rules from eslint-plugin-react-hooks (the SPA is built with the
+      # compiler) and a few core rules with no Biome counterpart. See
+      # eslint.config.js.
+      - name: Lint (Biome, then ESLint)
+        run: bun run lint
       # No issued credential material (provider keys, Atlas URIs with a password,
       # `whsec_` secrets, private keys) and no tracked `.env` in the tree:
       # scripts/check-secret-scan.mjs, a copy of OxyHQ/oxy's. The fixture tests run
       # first, so a green scan means it can still fail. The pre-push hook runs the
       # same scan; GitHub push protection is the server-side half.
       - name: Secret scan
-        run: |
-          bun scripts/test-check-secret-scan.mjs
-          bun scripts/check-secret-scan.mjs
-      # Only what Biome cannot check: the React Compiler rules from
-      # eslint-plugin-react-hooks (the SPA is built with the compiler) and a
-      # few core rules with no Biome counterpart. See eslint.config.js.
-      - name: React Compiler and core rules (ESLint)
-        run: bun run lint:eslint
+        run: bun run validate:secrets
       - name: Typecheck every project (app, scripts, node, server)
-        run: bunx tsc -b
+        run: bun run typecheck
       # Every Oxy app shares one Postgres: a new migration may not hold a lock
       # that stalls a hot table (NOT VALID constraints validated later, hot-table
       # DDL alone in its migration). The rules are @oxy.so/db's; the baseline and
@@ -395,10 +396,10 @@ jobs:
         run: bun run typecheck:server
       - name: Lint the server
         run: bunx biome ci server
-      - name: Shared session and workload transports (real HTTP)
-        run: bun test scripts/website-session-transport.test.ts scripts/website-workload-transport.test.ts
-      - name: Server and MCP integration suite (real PostgreSQL)
-        run: bun run test:server
+      # `bun run test`: the shared session and workload transports (real
+      # HTTP), then the server and MCP integration suite (real PostgreSQL).
+      - name: Tests (transports, server and MCP on PostgreSQL)
+        run: bun run test
 
   # server's hosted twin in the Seldon race: the same name, services and steps.
   server-hosted:
