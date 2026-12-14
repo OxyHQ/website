@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# Every dotenv file: secrets live in SSM / GitHub secrets, never in git.
+# Only the `.example` form (keys, no values) is tracked.
+.env*
+!.env.example
 .worktrees/
 
 # Editor directories and files

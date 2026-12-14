@@ -284,6 +284,15 @@ jobs:
         run: bun run doctor:oxy
       - name: Lint and format (Biome)
         run: bunx biome ci .
+      # No issued credential material (provider keys, Atlas URIs with a password,
+      # `whsec_` secrets, private keys) and no tracked `.env` in the tree:
+      # scripts/check-secret-scan.mjs, a copy of OxyHQ/oxy's. The fixture tests run
+      # first, so a green scan means it can still fail. The pre-push hook runs the
+      # same scan; GitHub push protection is the server-side half.
+      - name: Secret scan
+        run: |
+          bun scripts/test-check-secret-scan.mjs
+          bun scripts/check-secret-scan.mjs
       # Only what Biome cannot check: the React Compiler rules from
       # eslint-plugin-react-hooks (the SPA is built with the compiler) and a
       # few core rules with no Biome counterpart. See eslint.config.js.
