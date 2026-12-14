@@ -10,6 +10,7 @@ import { serializeStructuredData } from '../src/lib/structuredData';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
+import { lowercaseProfilePath } from '../src/lib/profilePath';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 
@@ -170,6 +171,14 @@ const onRequest: PagesFunction = async (context) => {
     const [from, to] = renamed;
     const target = `${to}${barePath.slice(from.length)}/`;
     return Response.redirect(new URL(`${target}${url.search}`, url), 301);
+  }
+  // A profile URL with a capital letter is the same profile at a non-canonical address
+  // (Oxy ADR 0074: every username is lowercase): one hop to the lowercase one, in the
+  // locale it was asked in, before the app shell or the API is involved.
+  const lowercaseProfile = lowercaseProfilePath(barePath);
+  if (lowercaseProfile) {
+    const prefix = locale && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
+    return Response.redirect(new URL(`${prefix}${lowercaseProfile}${url.search}`, url), 301);
   }
   // Serve the normal 404 before asset lookup can return an old document or locale redirect.
   if (RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {

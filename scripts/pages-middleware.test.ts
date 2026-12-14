@@ -358,3 +358,42 @@ test('unknown app slug returns 200 when the API is unreachable', async () => {
     fetchMock.mockRestore();
   }
 });
+
+for (const [asked, location] of [
+  ['/u/Nate', '/u/nate/'],
+  ['/u/LuisSantos/', '/u/luissantos/'],
+  ['/u/DENNYDAMARA3598/followers', '/u/dennydamara3598/followers/'],
+  ['/u/Pawelo/following/', '/u/pawelo/following/'],
+  ['/es/u/Nate/', '/es/u/nate/'],
+  ['/u/Nate/?tab=likes', '/u/nate/?tab=likes'],
+] as const) {
+  test(`a profile URL with a capital is a 301 to the lowercase one: ${asked}`, async () => {
+    const visited: string[] = [];
+    const result = await onRequest({
+      request: new Request(`https://oxy.so${asked}`),
+      env: {},
+      next: async (request?: Request) => {
+        visited.push(request ? new URL(request.url).pathname : asked);
+        return new Response('shell', { headers: { 'Content-Type': 'text/html' } });
+      },
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(301);
+    expect(
+      new URL(result.headers.get('Location') ?? '').pathname +
+        new URL(result.headers.get('Location') ?? '').search,
+    ).toBe(location);
+    // Answered at the edge, before any document or API is asked.
+    expect(visited).toEqual([]);
+  });
+}
+
+for (const pathname of ['/u/nate', '/u/nate/', '/es/u/nate/followers/', '/pricing/']) {
+  test(`a lowercase profile URL, or a path that is not one, is not redirected: ${pathname}`, async () => {
+    const result = await onRequest({
+      request: new Request(`https://oxy.so${pathname}`),
+      env: {},
+      next: async () => new Response('shell', { headers: { 'Content-Type': 'text/html' } }),
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(200);
+  });
+}
