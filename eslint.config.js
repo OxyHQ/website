@@ -1,5 +1,5 @@
 // ESLint runs ONLY the rules Biome has no equivalent for. Formatting and every
-// other lint rule belong to Biome (`biome.json`); do not grow this file into a
+// other lint rule belong to Biome (`biome.jsonc`); do not grow this file into a
 // second general-purpose linter.
 //
 // 1. The React Compiler rules from `eslint-plugin-react-hooks` v7. The app is
