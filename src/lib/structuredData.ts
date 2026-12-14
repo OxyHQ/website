@@ -38,6 +38,44 @@ export function softwareApplication({
   };
 }
 
+/**
+ * Who Mention is, for `/mention`. The `@id`s are the ones mention.org publishes
+ * about itself, so both sites describe one entity, owned by the Oxy
+ * organization the site identity declares.
+ */
+export function mentionEntity(description: string): Record<string, unknown> {
+  const url = 'https://mention.org/';
+  const page = `${SITE_ORIGIN}/mention/`;
+  const organization = { '@id': `${url}#organization` };
+  const oxy = { '@id': `${SITE_ORIGIN}/#organization` };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['Organization', 'Brand'],
+        ...organization,
+        name: 'Mention',
+        url,
+        logo: `${url}icons/icon-512.png`,
+        parentOrganization: oxy,
+        sameAs: ['https://github.com/OxyHQ/Mention', 'https://x.com/MentionbyOxy', page],
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${url}#webapp`,
+        name: 'Mention',
+        url,
+        description,
+        applicationCategory: 'SocialNetworkingApplication',
+        operatingSystem: 'Web, Android',
+        installUrl: 'https://play.google.com/store/apps/details?id=org.mention.app',
+        publisher: organization,
+        mainEntityOfPage: page,
+      },
+    ],
+  };
+}
+
 /** The questions a page shows its reader, in the order it shows them. */
 export function faqPage(
   groups: readonly { items: readonly { question: string; answer: string }[] }[],

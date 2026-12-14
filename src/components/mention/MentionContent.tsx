@@ -1,37 +1,43 @@
-import { useRef, useState, type ReactNode } from 'react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useMotionValueEvent,
-  useReducedMotion,
-  type MotionValue,
-} from 'framer-motion';
+import { type ReactNode } from 'react';
+import { motion } from 'framer-motion';
 import { RiFlashlightLine } from '@oxy.so/bloom/icons/RiFlashlightLine';
 import { RiPencilLine } from '@oxy.so/bloom/icons/RiPencilLine';
 import { RiCloudLine } from '@oxy.so/bloom/icons/RiCloudLine';
-import { Link } from '../../lib/navigation';
 import mBrushSvg from '../../assets/mention/m-brush.svg?raw';
 import sky from '../../assets/mention/sky.jpg';
 import logo from '../../assets/mention/logo.png';
-import phoneFrame from '../../assets/mention/phone.png';
+import screenshotFeed from '../../assets/mention/screenshot-feed.webp';
+import screenshotPosts from '../../assets/mention/screenshot-posts.webp';
+import screenshotWatch from '../../assets/mention/screenshot-watch.webp';
 import pinterestLogo from '../../assets/mention/integrations/pinterest.svg';
 import discordLogo from '../../assets/mention/integrations/discord.svg';
 import behanceLogo from '../../assets/mention/integrations/behance.svg';
 import facebookLogo from '../../assets/mention/integrations/facebook.svg';
 import threadsLogo from '../../assets/mention/integrations/threads.svg';
-import mastodonLogo from '../../assets/mention/integrations/mastodon.svg';
 import instagramLogo from '../../assets/mention/integrations/instagram.svg';
 import devLogo from '../../assets/mention/integrations/devdotto.svg';
 import mediumLogo from '../../assets/mention/integrations/medium.svg';
-import MentionPostCard from './MentionPostCard';
-import MentionProfileCard from './MentionProfileCard';
 import MentionPhone from './MentionPhone';
 import MentionFAQ from './MentionFAQ';
-import { MENTION_POSTS, MENTION_PROFILES, MENTION_HANDLES, type MentionPost } from './data';
+import { MENTION_SENTENCE, MENTION_URL } from './copy';
 
-const post = (id: string): MentionPost =>
-  MENTION_POSTS.find((p) => p.id === id) ?? MENTION_POSTS[0];
+/** Handles the username slot rolls through in the "your unique link" section. */
+const MENTION_HANDLES: readonly string[] = [
+  'aina',
+  'loak',
+  'zoe',
+  'eike',
+  'nate',
+  'gabriela',
+  'clara',
+  'athina',
+  'joan',
+  'enric',
+  'niko',
+];
+
+const PILL =
+  'rounded-full bg-card px-7 py-3 font-display text-base font-semibold uppercase tracking-tight text-foreground shadow-xl transition-transform hover:scale-105';
 
 /* ------------------------------------------------------------------ */
 /* Building blocks                                                     */
@@ -55,33 +61,6 @@ function Display({
   );
 }
 
-function Reveal({
-  children,
-  className = '',
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={`absolute ${className}`}
-      initial={reduce ? false : { opacity: 0, y: 24, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: reduce ? 0 : 0.6,
-        delay: reduce ? 0 : delay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 function GiantM({ className = '' }: { className?: string }) {
   return (
     <span
@@ -93,71 +72,14 @@ function GiantM({ className = '' }: { className?: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Pinned hero: scattered cards converge into the sticky phone feed    */
+/* Hero and screenshots                                                */
 /* ------------------------------------------------------------------ */
 
-interface FlyIn {
-  /** Hero scatter offset relative to this post's resting slot in the feed. */
-  x: number;
-  y: number;
-  rot: number;
-  enter: number;
-}
-
-interface FeedSpec {
-  id: string;
-  /** Hero scatter start — every card flies in from one. */
-  fly: FlyIn;
-}
-
-/**
- * The phone feed is a real flex column (so posts are always back-to-back, no
- * gaps). Every card is scattered across the hero and flies in to its slot —
- * fly.y is the scatter offset measured from each card's resting slot, so they
- * start at the hero ring positions even though the feed is a column.
- */
-const FEED: readonly FeedSpec[] = [
-  { id: 'vecna-1', fly: { x: 300, y: -39, rot: 5, enter: 0.44 } },
-  { id: 'athina-1', fly: { x: -390, y: -127, rot: -6, enter: 0.42 } },
-  { id: 'nate-3', fly: { x: -90, y: -329, rot: 4, enter: 0.46 } },
-  { id: 'oxy-1', fly: { x: 480, y: -181, rot: 6, enter: 0.45 } },
-  { id: 'oxy-2', fly: { x: 150, y: 71, rot: 7, enter: 0.43 } },
-  { id: 'joan-1', fly: { x: -250, y: -10, rot: -5, enter: 0.45 } },
-  { id: 'nate-1', fly: { x: 370, y: -211, rot: -3, enter: 0.47 } },
-  { id: 'vecna-2', fly: { x: -470, y: -279, rot: -2, enter: 0.43 } },
-];
-
-/** One feed post; flies in from the hero scatter to its flex slot. */
-function FeedPost({
-  spec,
-  progress,
-  flat,
-}: {
-  spec: FeedSpec;
-  progress: MotionValue<number>;
-  flat: boolean;
-}) {
-  const { fly } = spec;
-  const range: [number, number] = [0.26, fly.enter];
-  const x = useTransform(progress, range, [fly.x, 0]);
-  const y = useTransform(progress, range, [fly.y, 0]);
-  // Hero cards are bigger; in the feed they sit at full (compact, flat) size.
-  const scale = useTransform(progress, range, [1.28, 1]);
-  const rotate = useTransform(progress, range, [fly.rot, 0]);
+function HeroSection() {
   return (
-    <motion.div style={{ x, y, scale, rotate }} className="w-full shrink-0">
-      <MentionPostCard post={post(spec.id)} flat={flat} className="w-full" />
-    </motion.div>
-  );
-}
-
-function HeroCopy({ opacity }: { opacity: MotionValue<number> }) {
-  return (
-    <motion.div
-      style={{ opacity }}
-      className="pointer-events-none absolute inset-0 z-30 flex items-center"
-    >
-      <div className="container">
+    <section className="relative overflow-hidden px-6 pb-[8vh] pt-32">
+      <GiantM className="pointer-events-none absolute left-1/2 top-1/2 h-[104%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-40" />
+      <div className="container relative flex flex-col items-center gap-12 lg:flex-row lg:justify-between">
         <div className="max-w-[600px]">
           <div className="flex items-center gap-3">
             <img src={logo} alt="" className="size-12 rounded-full object-cover sm:size-14" />
@@ -168,101 +90,46 @@ function HeroCopy({ opacity }: { opacity: MotionValue<number> }) {
           <Display as="h1" className="mt-4 text-left text-[clamp(2rem,4.4vw,3.6rem)]">
             Every one of your posts displayed in an intelligent feed
           </Display>
-          <p className="mt-4 max-w-md font-display text-sm font-semibold uppercase tracking-wide text-foreground/85 sm:text-base">
-            All your posts to loved ones and peers all around
+          <p className="mt-5 max-w-md text-lg font-semibold text-foreground sm:text-xl">
+            {MENTION_SENTENCE}.
           </p>
+          <a href={MENTION_URL} className={`mt-6 inline-block ${PILL}`}>
+            Mention
+          </a>
         </div>
+        <MentionPhone
+          loading="eager"
+          screenshot={{
+            src: screenshotFeed,
+            alt: "Mention's own profile feed, with posts about the Home tabs and the Google Play launch",
+          }}
+        />
       </div>
-    </motion.div>
+    </section>
   );
 }
 
-/** Phone-box width; the feed sits in a box of the same size so it lines up. */
-const PHONE_W = 270;
-/** Screen clip, as insets of the phone box — measured from phone.png's screen
- *  (thin bezel: ~1.2% sides, ~0.2% top, ~2.8% bottom). */
-const PHONE_SCREEN_CLIP = 'inset(0.4% 1.3% 2.8% 1.3% round 40px)';
-
-function FeedExperience() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const [clipped, setClipped] = useState(false);
-  useMotionValueEvent(scrollYProgress, 'change', (v) => setClipped(v >= 0.47));
-
-  const heroCopyOpacity = useTransform(scrollYProgress, [0, 0.1, 0.22], [1, 1, 0]);
-  const subHeadingOpacity = useTransform(scrollYProgress, [0.16, 0.24, 0.34, 0.42], [0, 1, 1, 0]);
-  const frameScale = useTransform(scrollYProgress, [0.1, 0.24], [0.85, 1]);
-  const frameOpacity = useTransform(scrollYProgress, [0.12, 0.22], [0, 1]);
-  // Once the cards have landed, the whole feed scrolls up — a normal app scroll.
-  const feedScroll = useTransform(scrollYProgress, [0.5, 1], [0, -660]);
-
-  if (reduce) {
-    return (
-      <section className="relative flex flex-col items-center gap-12 px-6 pb-24 pt-32">
-        <Display as="h1" className="text-center text-[clamp(2rem,5vw,4rem)]">
-          Every one of your posts displayed in an intelligent feed
-        </Display>
-        <MentionPhone />
-      </section>
-    );
-  }
-
+function ScreensSection() {
   return (
-    <section ref={ref} className="relative h-[360vh]">
-      <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
-        <GiantM className="pointer-events-none absolute left-1/2 top-1/2 h-[104vh] w-auto -translate-x-1/2 -translate-y-1/2 opacity-40" />
-
-        <HeroCopy opacity={heroCopyOpacity} />
-
-        <motion.div
-          style={{ opacity: subHeadingOpacity }}
-          className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
-        >
-          <Display className="text-center text-[clamp(2rem,5vw,4rem)]">
-            Your profile.
-            <br />
-            Your content.
-          </Display>
-        </motion.div>
-
-        {/* Screen background — the feed sits on it; follows the theme (white in
-            light mode, near-black in dark mode). */}
-        <motion.div
-          style={{
-            scale: frameScale,
-            opacity: frameOpacity,
-            width: PHONE_W,
-            clipPath: PHONE_SCREEN_CLIP,
+    <section className="relative px-6 py-[8vh] text-center">
+      <Display className="text-[clamp(2rem,5vw,4rem)]">
+        Your profile.
+        <br />
+        Your content.
+      </Display>
+      <div className="mx-auto mt-12 flex max-w-3xl flex-wrap items-start justify-center gap-10">
+        <MentionPhone
+          screenshot={{
+            src: screenshotPosts,
+            alt: 'Posts on Mention announcing Mention Watch and a feed of the people you follow',
           }}
-          className="pointer-events-none absolute left-1/2 top-1/2 z-0 aspect-[500/1046] -translate-x-1/2 -translate-y-1/2 bg-background"
         />
-
-        {/* The feed lives in a box the exact size + position of the phone, so the
-            screen clip lines up perfectly. Cards fly in, land as posts, then the
-            whole feed scrolls up like the app. */}
-        <div
-          style={{ width: PHONE_W, clipPath: clipped ? PHONE_SCREEN_CLIP : undefined }}
-          className="absolute left-1/2 top-1/2 z-10 aspect-[500/1046] -translate-x-1/2 -translate-y-1/2"
-        >
-          <motion.div
-            className="absolute inset-x-[4%] top-[7.5%] flex flex-col"
-            style={{ y: feedScroll }}
-          >
-            {FEED.map((spec) => (
-              <FeedPost key={spec.id} spec={spec} progress={scrollYProgress} flat={clipped} />
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Phone frame (transparent screen) — in front of the feed, so the bezel
-            and dynamic island sit over it like a real device. */}
-        <motion.div
-          style={{ scale: frameScale, opacity: frameOpacity, width: PHONE_W }}
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 drop-shadow-lg"
-        >
-          <img src={phoneFrame} alt="" draggable={false} className="w-full select-none" />
-        </motion.div>
+        <MentionPhone
+          screenshot={{
+            src: screenshotWatch,
+            alt: 'Mention Watch, with films and documentaries to play inside Mention',
+          }}
+        />
       </div>
     </section>
   );
@@ -291,7 +158,6 @@ const INTEGRATIONS = [
   { src: behanceLogo, name: 'Behance' },
   { src: facebookLogo, name: 'Facebook' },
   { src: threadsLogo, name: 'Threads' },
-  { src: mastodonLogo, name: 'Mastodon' },
   { src: instagramLogo, name: 'Instagram' },
   { src: devLogo, name: 'DEV' },
   { src: mediumLogo, name: 'Medium' },
@@ -398,12 +264,6 @@ function UniqueLinkSection() {
             <UsernameRoll />
           </p>
         </div>
-        <Reveal className="hidden -left-2 -top-10 sm:block sm:-left-10 lg:-left-24" delay={0.1}>
-          <MentionProfileCard profile={MENTION_PROFILES[0]} className="rotate-[-5deg]" />
-        </Reveal>
-        <Reveal className="hidden -right-2 top-1/2 sm:block sm:-right-10 lg:-right-24" delay={0.2}>
-          <MentionProfileCard profile={MENTION_PROFILES[1]} className="rotate-[5deg]" />
-        </Reveal>
       </div>
     </section>
   );
@@ -419,12 +279,9 @@ function JoinSection() {
         <span aria-hidden="true" className="hidden sm:flex">
           <RiPencilLine width={28} height={28} fill="currentColor" />
         </span>
-        <Link
-          to="/inbox"
-          className="rounded-full bg-card px-7 py-3 font-display text-base font-semibold uppercase tracking-tight text-foreground shadow-xl transition-transform hover:scale-105"
-        >
+        <a href={MENTION_URL} className={PILL}>
           Join Mention
-        </Link>
+        </a>
         <span aria-hidden="true" className="hidden -scale-x-100 sm:flex">
           <RiPencilLine width={28} height={28} fill="currentColor" />
         </span>
@@ -432,9 +289,6 @@ function JoinSection() {
           <RiCloudLine width={28} height={28} fill="currentColor" />
         </span>
       </div>
-      <Reveal className="bottom-0 left-[14%]" delay={0.1}>
-        <MentionPostCard post={post('nate-1')} className="w-[240px] rotate-[-5deg]" />
-      </Reveal>
     </section>
   );
 }
@@ -457,8 +311,9 @@ export default function MentionContent() {
       <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-b from-background/40 to-background/70 dark:block" />
 
       <div className="relative">
-        <FeedExperience />
+        <HeroSection />
         <TypographySection />
+        <ScreensSection />
         <IntegrationsSection />
         <UniqueLinkSection />
         <MentionFAQ />

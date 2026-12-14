@@ -32,8 +32,11 @@ const read = (file: string) => readFileSync(path.join(DIST, file), 'utf8');
 function structuredTypes(html: string): string[] {
   return [...html.matchAll(/<script\b[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap(
     (match) => {
-      const data = JSON.parse(match[1]) as { '@type'?: string; '@graph'?: { '@type': string }[] };
-      return data['@graph']?.map((node) => node['@type']) ?? [data['@type'] ?? ''];
+      const data = JSON.parse(match[1]) as {
+        '@type'?: string;
+        '@graph'?: { '@type': string | string[] }[];
+      };
+      return data['@graph']?.flatMap((node) => node['@type']) ?? [data['@type'] ?? ''];
     },
   );
 }
@@ -57,6 +60,21 @@ for (const [route, types] of Object.entries(PAGES)) {
   const found = structuredTypes(html);
   for (const type of types) {
     if (!found.includes(type)) failures.push(`${route}: no ${type} JSON-LD (${found.join(', ')})`);
+  }
+}
+
+// The Mention page names Mention's own entity, says what it is and links to it.
+for (const route of ['mention', 'es/mention']) {
+  if (route.startsWith('es/') && !mirrored.includes('es')) continue;
+  const html = read(path.join(route, 'index.html'));
+  for (const expected of [
+    '"@id":"https://mention.org/#organization"',
+    'connected to the Fediverse and Bluesky.',
+  ]) {
+    if (!html.includes(expected)) failures.push(`/${route}: lacks ${expected}`);
+  }
+  if (!/<a\b[^>]*href="https:\/\/mention\.org\/"[^>]*>Mention<\/a>/.test(html)) {
+    failures.push(`/${route}: no "Mention" link to mention.org`);
   }
 }
 

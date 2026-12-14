@@ -17,9 +17,9 @@ const MENTION_FAQ_GROUPS = [
           'Mention is built around open technology, portable identity and healthier communities instead of advertising-driven attention loops.',
       },
       {
-        question: 'Is Mention open source?',
+        question: "Is Mention's code public?",
         answer:
-          "No. Mention's code is public under the Breathe License 1.0, which is source-available, not open source.",
+          "Yes. Mention's code is public under the Breathe License 1.0, a source-available license.",
       },
     ],
   },

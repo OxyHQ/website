@@ -77,6 +77,7 @@ import { loadPageStyles } from './page-styles.ts';
 import { buildLlmsFull, LLMS_PRODUCT_PATHS, type LlmsPage } from './llms-full.ts';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
 import { canonicalHref } from '../src/lib/canonicalPath';
+import { MENTION_DESCRIPTION } from '../src/components/mention/copy';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import type { AppColorName } from '@oxy.so/bloom/color-presets';
 import { newsroomThemeFor } from '../src/lib/newsroom-theme';
@@ -412,8 +413,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   },
   '/mention': {
     title: 'Mention, an open social network',
-    description:
-      'A social network on the fediverse, without engagement-maxxing algorithms or surveillance ads. Your posts travel through ActivityPub.',
+    description: MENTION_DESCRIPTION,
     canonicalPath: '/mention',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/mention']}`,
   },
