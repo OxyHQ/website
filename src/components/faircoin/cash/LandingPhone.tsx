@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { useTranslation } from '../../../lib/i18n';
 import { WalletGlyph } from './FairWalletGlyph';
 import {
   WalletHome,
@@ -26,6 +27,7 @@ export default function LandingPhone({
   phoneRef?: Ref<HTMLDivElement>;
   paused?: boolean;
 }) {
+  const { t } = useTranslation();
   const inner = useRef<HTMLDivElement>(null);
   const visible = useInView(inner, { amount: 0.65 });
   const reduce = useReducedMotion();
@@ -64,7 +66,10 @@ export default function LandingPhone({
         >
           <div className="relative flex h-11 shrink-0 items-center justify-between px-7 text-[13px] font-semibold">
             <span>
-              9:41 <span className="ml-1 text-[9px] font-medium text-muted-foreground">DEMO</span>
+              9:41{' '}
+              <span className="ml-1 text-[9px] font-medium text-muted-foreground">
+                {t('faircoinDemo.demoBadge')}
+              </span>
             </span>
             <span className="absolute left-1/2 top-3 h-[18px] w-[96px] -translate-x-1/2 rounded-full bg-foreground/10" />
             <span className="flex items-center gap-1">

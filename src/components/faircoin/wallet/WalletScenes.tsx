@@ -17,6 +17,7 @@ import { RiKey2Line } from '@oxy.so/bloom/icons/RiKey2Line';
 import { RiPauseFill } from '@oxy.so/bloom/icons/RiPauseFill';
 import { RiPlayFill } from '@oxy.so/bloom/icons/RiPlayFill';
 import { usePrefersReducedMotion } from '@oxy.so/bloom/hooks';
+import { useTranslation } from '../../../lib/i18n';
 import { FILL_BOX } from '../../ui/iconBox';
 
 export type WalletScene =
@@ -31,12 +32,13 @@ export type WalletScene =
   | 'balance'
   | 'bridge';
 
+/** Sample people; the note and day are dictionary keys under `faircoinDemo`. */
 const FRIENDS = [
-  ['Alex Morgan', 'For lunch', '− 12.50', 'Today'],
-  ['Jamie Chen', 'Community garden', '+ 31.21', 'Today'],
-  ['Noah Rivera', 'For rent', '− 83.81', 'Yesterday'],
-  ['Maya Brooks', 'For groceries', '+ 35.00', 'Yesterday'],
-  ['Lou Williams', 'Weekend plans', '+ 49.41', 'Monday'],
+  ['Alex Morgan', 'noteLunch', '− 12.50', 'today'],
+  ['Jamie Chen', 'noteGarden', '+ 31.21', 'today'],
+  ['Noah Rivera', 'noteRent', '− 83.81', 'yesterday'],
+  ['Maya Brooks', 'noteGroceries', '+ 35.00', 'yesterday'],
+  ['Lou Williams', 'notePlans', '+ 49.41', 'monday'],
 ] as const;
 
 function Avatar({ person = 0, className = '' }: { person?: number; className?: string }) {
@@ -138,7 +140,9 @@ function PocketPortrait({ time, index }: { time: MotionValue<number>; index: num
  * A second copy covers the cropped top/bottom while a card wraps; both faces stay continuous.
  */
 function BridgeCard({ time, index }: { time: MotionValue<number>; index: number }) {
+  const { t } = useTranslation();
   const design = index % 4;
+  const network = t(design % 2 ? 'faircoinDemo.wrappedNetwork' : 'faircoinDemo.mainnet');
   const position = useTransform(time, (t) => {
     const wrapped = ((((design * 31.25 - t * 25 + 62.5) % 125) + 125) % 125) - 62.5;
     return index < 4 ? wrapped : wrapped + (wrapped >= 0 ? -125 : 125);
@@ -169,9 +173,7 @@ function BridgeCard({ time, index }: { time: MotionValue<number>; index: number 
           <span className="text-[4.5cqw] font-semibold">{design % 2 ? 'WFAIR' : 'FAIR'}</span>
           <CoinMark className="size-[6cqw]" />
         </div>
-        <p className="relative mt-[24%] text-[3cqw]">
-          {design % 2 ? 'Wrapped FAIR · Base' : 'FairCoin · Mainnet'}
-        </p>
+        <p className="relative mt-[24%] text-[3cqw]">{network}</p>
       </div>
       <div
         data-bridge-back
@@ -179,8 +181,10 @@ function BridgeCard({ time, index }: { time: MotionValue<number>; index: number 
       >
         <div className="mt-[8%] h-[20%] bg-primary/85" />
         <div className="px-[7%] pt-[8%] text-right text-[2.8cqw]">
-          <p>{design % 2 ? 'Wrapped FAIR · Base' : 'FairCoin · Mainnet'}</p>
-          <p className="mt-[5%] text-[2.3cqw] text-muted-foreground">Your money. Your keys.</p>
+          <p>{network}</p>
+          <p className="mt-[5%] text-[2.3cqw] text-muted-foreground">
+            {t('faircoinDemo.yourKeys')}
+          </p>
         </div>
         <CoinMark className="absolute bottom-[9%] left-[7%] size-[6cqw]" />
       </div>
@@ -189,6 +193,7 @@ function BridgeCard({ time, index }: { time: MotionValue<number>; index: number 
 }
 
 function PaymentNotice({ time, index }: { time: MotionValue<number>; index: number }) {
+  const { t } = useTranslation();
   // Four arrivals per source clip: hold, advance the stack, then hold again.
   // The outgoing card fades below the stack; it never makes the foreground translucent.
   const frame = useTransform(time, (t) => {
@@ -236,9 +241,9 @@ function PaymentNotice({ time, index }: { time: MotionValue<number>; index: numb
         !
       </span>
       <span className="text-[4.7cqw] font-semibold leading-tight">
-        Review your payment
+        {t('faircoinDemo.reviewNotice')}
         <span className="mt-[1%] block text-[4.2cqw] font-normal text-muted-foreground">
-          Send ⊜{['12.50', '65.00', '31.21', '20.00'][index]}
+          {t('faircoinDemo.sendAmount', { amount: ['12.50', '65.00', '31.21', '20.00'][index] })}
         </span>
       </span>
     </motion.div>
@@ -255,6 +260,7 @@ export default function WalletScenes({
   scene: WalletScene;
   square?: boolean;
 }) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref, { amount: 0.25 });
   const reduce = usePrefersReducedMotion();
@@ -353,8 +359,12 @@ export default function WalletScenes({
               ))}
             </div>
             <div className="mt-[15%] flex gap-[2%] px-[4%] text-center text-[4.3cqw]">
-              <span className="flex-1 rounded-full bg-primary-foreground/10 py-[5%]">Receive</span>
-              <span className="flex-1 rounded-full bg-primary-foreground/10 py-[5%]">Send</span>
+              <span className="flex-1 rounded-full bg-primary-foreground/10 py-[5%]">
+                {t('faircoinDemo.receive')}
+              </span>
+              <span className="flex-1 rounded-full bg-primary-foreground/10 py-[5%]">
+                {t('faircoinDemo.send')}
+              </span>
             </div>
             <div className="mt-[7%] flex justify-around text-[6cqw]">
               <span>⌂</span>
@@ -368,10 +378,11 @@ export default function WalletScenes({
               <div className="mx-auto h-[1.5cqw] w-[9cqw] rounded-full bg-muted-foreground/50" />
               <span className="mt-[6%] block text-[8cqw]">×</span>
               <p className="mt-[6%] text-[8cqw] font-semibold">
-                Send ⊜65 <span className="text-muted-foreground">to</span>
+                {t('faircoinDemo.sendAmount', { amount: 65 })}{' '}
+                <span className="text-muted-foreground">{t('faircoinDemo.sendAmountTo')}</span>
               </p>
               <div className="mt-[5%] rounded-full bg-background px-[5%] py-[5%] text-[4cqw] text-muted-foreground">
-                ⌕ Name or FairCoin address
+                ⌕ {t('faircoinDemo.nameOrAddress')}
               </div>
               {FRIENDS.slice(0, 3).map(([name], i) => (
                 <div key={name} className="mt-[8%] flex items-center gap-[5%]">
@@ -379,7 +390,7 @@ export default function WalletScenes({
                   <span className="text-[4.8cqw] font-medium">
                     {name}
                     <span className="block text-[3.5cqw] font-normal text-muted-foreground">
-                      Saved contact
+                      {t('faircoinDemo.savedContact')}
                     </span>
                   </span>
                 </div>
@@ -389,15 +400,17 @@ export default function WalletScenes({
                 className="absolute inset-0 flex flex-col items-center rounded-t-[10cqw] bg-card px-[7%] pt-[13%]"
               >
                 <Avatar person={0} className="size-[26cqw]" />
-                <p className="mt-[8%] text-[6cqw]">To Alex Morgan</p>
+                <p className="mt-[8%] text-[6cqw]">{t('faircoinDemo.toPerson')}</p>
                 <p className="mt-[5%] text-[19cqw] tracking-tight">⊜65.00</p>
-                <p className="mt-[4%] text-[4cqw] text-muted-foreground">FairCoin · Mainnet</p>
+                <p className="mt-[4%] text-[4cqw] text-muted-foreground">
+                  {t('faircoinDemo.mainnet')}
+                </p>
                 <div className="mt-[10%] flex w-full justify-between text-[4cqw]">
-                  <span>Network fee</span>
-                  <span>Normal</span>
+                  <span>{t('faircoinDemo.networkFee')}</span>
+                  <span>{t('faircoinDemo.feeNormal')}</span>
                 </div>
                 <span className="mt-auto mb-[8%] w-full rounded-full bg-primary py-[6%] text-center text-[5cqw] text-primary-foreground">
-                  Review payment
+                  {t('faircoinDemo.reviewPayment')}
                 </span>
               </motion.div>
               <motion.div
@@ -408,15 +421,17 @@ export default function WalletScenes({
                 <span className="faircoin-editorial-green flex size-[25cqw] items-center justify-center rounded-full bg-ring text-[16cqw] text-primary-foreground">
                   <RiCheckLine fill="currentColor" />
                 </span>
-                <p className="mt-[9%] text-[8cqw] font-semibold">Payment sent</p>
-                <p className="mt-[5%] text-[5cqw] text-muted-foreground">⊜65.00 to Alex Morgan</p>
+                <p className="mt-[9%] text-[8cqw] font-semibold">{t('faircoinDemo.paymentSent')}</p>
+                <p className="mt-[5%] text-[5cqw] text-muted-foreground">
+                  {t('faircoinDemo.sentTo')}
+                </p>
               </motion.div>
             </motion.div>
           </div>
         )}
         {scene === 'activity' && (
           <div className="absolute left-1/2 top-[10.2%] w-[77%] -translate-x-1/2 space-y-[1cqw] lg:w-[58.6%]">
-            {FRIENDS.map(([name, note, value, date], i) => (
+            {FRIENDS.map(([name, note, value, day], i) => (
               <div
                 key={name}
                 className="faircoin-editorial flex h-[20cqw] items-start gap-[3cqw] rounded-[3cqw] bg-card px-[2cqw] py-[1.8cqw] text-foreground lg:h-[15cqw]"
@@ -425,9 +440,11 @@ export default function WalletScenes({
                 <div className="min-w-0 flex-1 text-[3.9cqw] leading-[1.35] lg:text-[3cqw]">
                   <p className="whitespace-nowrap font-semibold">{name}</p>
                   <p className="mt-[.4cqw] whitespace-nowrap text-[3.2cqw] text-muted-foreground lg:text-[2.5cqw]">
-                    {note}
+                    {t(`faircoinDemo.${note}`)}
                   </p>
-                  <p className="text-[3.2cqw] text-muted-foreground lg:text-[2.5cqw]">{date}</p>
+                  <p className="text-[3.2cqw] text-muted-foreground lg:text-[2.5cqw]">
+                    {t(`faircoinDemo.${day}`)}
+                  </p>
                 </div>
                 <span className="pt-[.2cqw] text-right text-[3.5cqw] font-semibold leading-tight lg:text-[2.9cqw]">
                   {value}
@@ -447,9 +464,11 @@ export default function WalletScenes({
               <span>?</span>
             </div>
             <div className="px-[7%]">
-              <p className="mt-[14%] text-[8cqw] font-semibold leading-tight">Receive FairCoin</p>
+              <p className="mt-[14%] text-[8cqw] font-semibold leading-tight">
+                {t('faircoinDemo.receiveTitle')}
+              </p>
               <p className="mt-[5%] text-[4.5cqw] text-muted-foreground">
-                Your wallet. Your address.
+                {t('faircoinDemo.receiveSubtitle')}
               </p>
               <QRCodeSVG
                 value="FAIRWallet illustrative preview — not a payment address"
@@ -457,11 +476,13 @@ export default function WalletScenes({
                 fgColor="var(--foreground)"
                 className="mx-auto my-[18%] h-auto w-[88%]"
               />
-              <p className="text-center text-[4.5cqw] text-muted-foreground">F7a…k2v · Preview</p>
+              <p className="text-center text-[4.5cqw] text-muted-foreground">
+                {t('faircoinDemo.preview')}
+              </p>
               <div className="mt-[16%] rounded-full bg-primary py-[7%] text-center text-[5cqw] text-primary-foreground">
-                Copy address
+                {t('faircoinDemo.copyAddress')}
               </div>
-              <p className="mt-[7%] text-center text-[4.8cqw]">Share payment request</p>
+              <p className="mt-[7%] text-center text-[4.8cqw]">{t('faircoinDemo.sharePayment')}</p>
             </div>
             <div className="absolute bottom-[1.5%] left-[34%] h-[1cqw] w-[32%] rounded-full bg-primary" />
           </div>
@@ -509,7 +530,7 @@ export default function WalletScenes({
                   {amountText}
                 </motion.span>
                 <span className="mt-[4%] text-[4.8cqw] text-muted-foreground lg:text-[3.5cqw]">
-                  in your pocket
+                  {t('faircoinDemo.inPocket')}
                 </span>
               </div>
             </motion.div>
@@ -570,15 +591,15 @@ export default function WalletScenes({
                 <RiKey2Line fill="currentColor" />
               </span>
               <p className="mt-[4%] text-[5.5cqw] font-semibold leading-tight">
-                Your keys stay
+                {t('faircoinDemo.keysStay')}
                 <br />
-                with you
+                {t('faircoinDemo.keysStayLine2')}
               </p>
               <div className="mt-[13%] space-y-[3cqw] text-[2.9cqw]">
-                <p>◉ Self-custody wallet</p>
-                <p>⌁ Back up your recovery phrase</p>
-                <p>⌘ Keep your backup offline</p>
-                <p>⌕ Never share your private keys</p>
+                <p>◉ {t('faircoinDemo.selfCustody')}</p>
+                <p>⌁ {t('faircoinDemo.backupPhrase')}</p>
+                <p>⌘ {t('faircoinDemo.backupOffline')}</p>
+                <p>⌕ {t('faircoinDemo.neverShare')}</p>
               </div>
             </div>
           </>
@@ -593,25 +614,29 @@ export default function WalletScenes({
                 <RiLockLine fill="currentColor" />
               </motion.div>
             </div>
-            <span className="mt-[4%] text-[6.7cqw]">Wallet lock</span>
+            <span className="mt-[4%] text-[6.7cqw]">{t('faircoinDemo.walletLock')}</span>
           </div>
         )}
         {scene === 'balance' && (
           <div className="absolute inset-x-[13.5%] top-[17%]">
             <div className="faircoin-editorial-green absolute -top-[13%] inset-x-0 h-[45%] overflow-hidden rounded-[4cqw] bg-ring text-primary-foreground">
               <div className="absolute inset-0 opacity-40 bg-[repeating-radial-gradient(ellipse_at_10%_10%,transparent_0_8%,var(--primary-foreground)_9%_10%,transparent_11%_15%)]" />
-              <p className="relative px-[8%] pt-[8%] text-[3cqw]">FAIR · My wallet</p>
+              <p className="relative px-[8%] pt-[8%] text-[3cqw]">
+                {t('faircoinDemo.myWalletTitle')}
+              </p>
             </div>
             <div className="faircoin-editorial relative mt-[15%] rounded-[4cqw] bg-card px-[5%] pb-[5%] pt-[11%] text-foreground">
-              <p className="text-center text-[3.4cqw] font-semibold">FAIR balance</p>
+              <p className="text-center text-[3.4cqw] font-semibold">
+                {t('faircoinDemo.balanceTitle')}
+              </p>
               <p className="text-center text-[10.5cqw] font-semibold tracking-[-.05em]">⊜512.70</p>
               <div className="mt-[10%] flex gap-[3%] text-center text-[3cqw]">
-                {['Send', 'Receive'].map((label) => (
+                {(['send', 'receive'] as const).map((action) => (
                   <span
-                    key={label}
+                    key={action}
                     className="flex-1 rounded-full bg-primary py-[4%] text-primary-foreground"
                   >
-                    {label}
+                    {t(`faircoinDemo.${action}`)}
                   </span>
                 ))}
               </div>
@@ -620,7 +645,7 @@ export default function WalletScenes({
                   <span className="faircoin-editorial-green flex text-ring">
                     <RiCheckLine fill="currentColor" />
                   </span>{' '}
-                  My wallet
+                  {t('faircoinDemo.myWallet')}
                 </span>
                 <span className="text-muted-foreground">FairCoin ›</span>
               </div>
@@ -639,7 +664,7 @@ export default function WalletScenes({
         <Button asChild appearance="outline" tone="neutral" iconOnly size="sm">
           <button
             type="button"
-            aria-label={`${paused ? 'Play' : 'Pause'} ${scene} animation`}
+            aria-label={t(paused ? 'faircoinDemo.playScene' : 'faircoinDemo.pauseScene')}
             aria-pressed={paused}
             onClick={() => setPaused(!paused)}
             className="absolute bottom-[2.5%] left-[2%] z-10"
