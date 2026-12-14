@@ -58,11 +58,7 @@ export function mentionEntity(description: string): Record<string, unknown> {
         url,
         logo: `${url}icons/icon-512.png`,
         parentOrganization: oxy,
-        sameAs: [
-          'https://github.com/OxyHQ/Mention',
-          'https://x.com/MentionbyOxy',
-          page,
-        ],
+        sameAs: ['https://github.com/OxyHQ/Mention', 'https://x.com/MentionbyOxy', page],
       },
       {
         '@type': 'SoftwareApplication',
