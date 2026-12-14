@@ -9,6 +9,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 import { useUserProfile } from '../api/hooks';
+import { normalizeUsername, profilePath } from '../lib/username';
 
 type TabType = 'followers' | 'following';
 
@@ -22,7 +23,7 @@ function UserRow({ user }: { user: User }) {
     user.name.displayName?.trim() || getNormalizedUserHandle(user) || user.username;
   return (
     <Link
-      to={`/u/${user.username}`}
+      to={profilePath(user.username)}
       className="block border-b border-border px-1 py-4 transition-colors hover:bg-surface/50"
     >
       <div className="flex items-start gap-3">
@@ -63,7 +64,8 @@ function ListSkeleton() {
 }
 
 export default function UserFollowersPage() {
-  const { username = '' } = useParams<{ username: string }>();
+  const { username: rawUsername = '' } = useParams<{ username: string }>();
+  const username = normalizeUsername(rawUsername);
   const { pathname } = useLocation();
   // The route is the single source of truth for the tab: `/u/:username/following`
   // vs `/u/:username/followers`. Deriving it here (instead of mirroring it into
@@ -103,7 +105,7 @@ export default function UserFollowersPage() {
       <SEO
         title={`${tabLabel} · ${displayName} (@${username})`}
         description={`${tabLabel} of ${displayName} on Oxy`}
-        canonicalPath={`/u/${username}/${activeTab}`}
+        canonicalPath={profilePath(username, activeTab)}
       />
       <Navbar />
 
@@ -111,7 +113,7 @@ export default function UserFollowersPage() {
         <div className="container">
           <div className="mx-auto w-full max-w-[720px] px-[var(--layout-gutter)] py-12">
             {/* Owner header */}
-            <Link to={`/u/${username}`} className="mb-5 flex items-center gap-3">
+            <Link to={profilePath(username)} className="mb-5 flex items-center gap-3">
               {profile && (
                 <div className="shrink-0">
                   <Avatar
@@ -133,7 +135,7 @@ export default function UserFollowersPage() {
               {TABS.map((tab) => (
                 <Link
                   key={tab.value}
-                  to={`/u/${username}/${tab.value}`}
+                  to={profilePath(username, tab.value)}
                   className="relative flex-1 py-3.5 text-center text-sm font-medium transition-colors hover:bg-surface/50"
                 >
                   <span

@@ -10,6 +10,7 @@ import ProfileHeader from '../components/profile/ProfileHeader';
 import ProfileActivity from '../components/profile/ProfileActivity';
 import ProfileEditForm from '../components/profile/ProfileEditForm';
 import { useUserProfile } from '../api/hooks';
+import { normalizeUsername, profilePath } from '../lib/username';
 
 function ProfileSkeleton() {
   return (
@@ -73,7 +74,8 @@ function ProfileNotFound({ username }: { username: string }) {
 }
 
 export default function UserProfilePage() {
-  const { username = '' } = useParams<{ username: string }>();
+  const { username: rawUsername = '' } = useParams<{ username: string }>();
+  const username = normalizeUsername(rawUsername);
   const { user: authUser } = useAuth();
   const { data: profile, isLoading, isError } = useUserProfile(username);
   const [isEditing, setIsEditing] = useState(false);
@@ -91,7 +93,7 @@ export default function UserProfilePage() {
       <SEO
         title={`${displayName} (@${username})`}
         description={profile?.bio || `View ${displayName}'s profile on Oxy`}
-        canonicalPath={`/u/${username}`}
+        canonicalPath={profilePath(username)}
       />
       <Navbar />
 

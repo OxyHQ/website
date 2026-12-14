@@ -9,6 +9,7 @@
 import { DEFAULT_LOCALE, type Locale } from './i18n/types';
 import { normalizeSeoTitle } from './seo';
 import { buildLocalizedSeoUrl } from './seoUrl';
+import { profilePath } from './username';
 
 export interface NewsroomSeoBrand {
   origin: string;
@@ -96,7 +97,7 @@ export function buildNewsroomArticleStructuredData(
         name: post.authorUsername,
         // Trailing slash for the same reason as every other URL this file
         // publishes: the bare form is a 308.
-        url: `${brand.origin}/u/${encodeURIComponent(post.authorUsername)}/`,
+        url: `${brand.origin}${profilePath(post.authorUsername)}/`,
       }
     : publisher(brand);
 

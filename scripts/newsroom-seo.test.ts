@@ -109,6 +109,13 @@ describe('Newsroom structured data', () => {
     expect(breadcrumbs?.itemListElement).toHaveLength(3);
   });
 
+  test('links a mixed-case author handle to the lowercase profile', () => {
+    const data = buildNewsroomArticleStructuredData({ ...post, authorUsername: 'Nate' }, brand);
+    const graph = data['@graph'] as Array<Record<string, unknown>>;
+    const article = graph.find((entry) => entry['@type'] === 'NewsArticle');
+    expect(article?.author).toMatchObject({ url: 'https://oxy.so/u/nate/' });
+  });
+
   test('adds a real ItemList to the Newsroom collection', () => {
     const data = buildNewsroomCollectionStructuredData(
       [post],

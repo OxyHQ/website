@@ -1,4 +1,5 @@
 import { Link } from '../../lib/navigation';
+import { profilePath } from '../../lib/username';
 import { Avatar } from '@oxy.so/bloom/avatar';
 import { getNormalizedUserHandle } from '@oxy.so/core';
 import { useUserById } from '../../api/hooks';
@@ -19,7 +20,7 @@ function AuthorChip({ userId }: { userId: string }) {
 
   return (
     <Link
-      to={`/u/${user.username}`}
+      to={profilePath(user.username)}
       className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
     >
       <Avatar source={user.avatar} size={20} variant="thumb" placeholderColor={user.color} />

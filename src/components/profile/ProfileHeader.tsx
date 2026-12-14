@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { Link } from '../../lib/navigation';
+import { profilePath } from '../../lib/username';
 import { RiCalendarLine } from '@oxy.so/bloom/icons/RiCalendarLine';
 import { useAuth, useOxy } from '@oxy.so/services/ui/client';
 import { getNormalizedUserHandle } from '@oxy.so/core';
@@ -75,11 +76,11 @@ export default function ProfileHeader({ profile, isOwnProfile, onEditBio }: Prof
       {/* Stats row - Twitter style */}
       {stats && (
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-body-md">
-          <Link to={`/u/${user.username}/following`} className="hover:underline">
+          <Link to={profilePath(user.username, 'following')} className="hover:underline">
             <span className="font-bold text-foreground">{stats.following}</span>{' '}
             <span className="text-muted-foreground">Following</span>
           </Link>
-          <Link to={`/u/${user.username}/followers`} className="hover:underline">
+          <Link to={profilePath(user.username, 'followers')} className="hover:underline">
             <span className="font-bold text-foreground">{stats.followers}</span>{' '}
             <span className="text-muted-foreground">Followers</span>
           </Link>
