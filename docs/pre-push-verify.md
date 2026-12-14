@@ -20,6 +20,11 @@ against the default branch for a new one): Biome on the changed files; then this
 `scripts/check-secret-scan.mjs` when the repo has it. Seconds, no network, no database.
 `bun run verify` runs the same checks by hand.
 
+It is a cheaper subset of `bun run check` (the CI gate) on purpose: `check` needs a
+PostgreSQL for `test`, the network for `doctor:oxy`, and minutes for `tsc -b` and ESLint
+over the whole tree, which a push should not wait for. Run `bun run check` yourself
+before asking for review.
+
 - It fails closed only when a check fails. A missing tool, no base to compare with or an
   unexpected error lets the push through with a warning.
 - The checks read the working tree, so they speak only for the commit that is checked out.
