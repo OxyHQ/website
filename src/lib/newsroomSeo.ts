@@ -152,8 +152,13 @@ export function buildNewsroomCollectionStructuredData(
   brand: NewsroomSeoBrand,
   title: string,
   description: string,
+  locale: Locale = DEFAULT_LOCALE,
 ): Record<string, unknown> {
-  const url = buildLocalizedSeoUrl(brand.origin, '/newsroom', 'en', 'en');
+  // The collection is the document it is published on: a translated mirror
+  // names its own canonical and language. Its items stay on the default
+  // locale's article URLs, which exist for every post, where a translated
+  // article's mirror exists only for the posts that have a translation.
+  const url = buildLocalizedSeoUrl(brand.origin, '/newsroom', locale, DEFAULT_LOCALE);
   const items = posts.map((post, index) => ({
     '@type': 'ListItem',
     position: index + 1,
@@ -170,6 +175,7 @@ export function buildNewsroomCollectionStructuredData(
         name: title,
         description,
         url,
+        inLanguage: locale === DEFAULT_LOCALE ? undefined : locale,
         isPartOf: { '@type': 'WebSite', name: brand.siteName, url: `${brand.origin}/` },
         publisher: publisher(brand),
         mainEntity: { '@id': `${url}#articles` },

@@ -704,7 +704,8 @@ const de = {
   },
   newsroom: {
     seoTitle: 'Newsroom',
-    seoDescription: 'Neueste Nachrichten, Ankündigungen und Geschichten aus dem Oxy-Team.',
+    seoDescription:
+      'Ankündigungen, Produkt-Updates und Engineering-Beiträge aus dem gesamten Oxy-Ökosystem.',
     heading: 'Newsroom',
     recentNewsHeading: 'Aktuelle Neuigkeiten',
     subheading: 'Ankündigungen, Meilensteine und Geschichten aus dem gesamten Oxy-Ökosystem.',
@@ -721,6 +722,25 @@ const de = {
     gridView: 'Rasteransicht',
     listView: 'Listenansicht',
     removeFilter: 'Filter {category} entfernen',
+    categoriesLabel: 'Nachrichtenkategorien',
+    filter: 'Filtern',
+    sort: 'Sortieren',
+    newest: 'Neueste',
+    oldest: 'Älteste',
+    loadMore: 'Mehr laden',
+    clearAll: 'Alle löschen',
+    noResults: 'Keine Artikel passen zu den Filtern',
+    clearFilters: 'Filter zurücksetzen',
+    categories: {
+      All: 'Alle',
+      Company: 'Unternehmen',
+      Research: 'Forschung',
+      Product: 'Produkt',
+      Safety: 'Sicherheit',
+      Engineering: 'Engineering',
+      Security: 'IT-Sicherheit',
+      Tips: 'Tipps',
+    },
   },
   press: en.press,
   changelog: {
@@ -1638,6 +1658,28 @@ const de = {
     listenUnavailable: 'Vorlesen ist in diesem Browser nicht verfügbar',
     share: 'Teilen',
     copied: 'Kopiert',
+  },
+  keepUpToDate: {
+    heading: 'Bleib auf dem Laufenden.',
+    subheading: 'Erfahre das Neueste über das, woran wir bauen.',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: 'Bleib auf dem Laufenden, woran das Team baut.',
+      },
+      x: {
+        title: 'X',
+        description: 'Bleib informiert, woran wir arbeiten.',
+      },
+      blog: {
+        title: 'Blog',
+        description: 'Sei der Erste, der Neuigkeiten von Oxy erfährt.',
+      },
+      changelog: {
+        title: 'Änderungsprotokoll',
+        description: 'Behalte alle Releases und neuen Funktionen im Blick.',
+      },
+    },
   },
 };
 

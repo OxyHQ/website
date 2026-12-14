@@ -17,11 +17,13 @@ import { RiCheckLine } from '@oxy.so/bloom/icons/RiCheckLine';
 import { RiEqualizerLine } from '@oxy.so/bloom/icons/RiEqualizerLine';
 import { useTheme } from '@oxy.so/bloom/theme';
 import { useTranslation } from '../../lib/i18n';
+import { useNewsroomCategoryLabel } from './useNewsroomCategoryLabel';
 
 /*
  * The article-list toolbar pieces shared by /newsroom (NewsroomIndex) and the
  * category-scoped grid on /company/news (ArticleGridSection). Labels come in
  * from the caller because both read them from the `newsroom` CMS page.
+ * Category names are shown in the active language (`useNewsroomCategoryLabel`).
  */
 
 export function NewsroomFilterMenu<T extends string>({
@@ -40,6 +42,7 @@ export function NewsroomFilterMenu<T extends string>({
   onClear: () => void;
 }) {
   const { colors } = useTheme();
+  const categoryLabel = useNewsroomCategoryLabel();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild label={label}>
@@ -67,7 +70,7 @@ export function NewsroomFilterMenu<T extends string>({
             indicatorPosition="trailing"
             keepOpen
           >
-            {category}
+            {categoryLabel(category)}
           </DropdownMenuCheckboxItem>
         ))}
         {active.length > 0 && (
@@ -142,6 +145,7 @@ export function NewsroomActiveFilters<T extends string>({
   className?: string;
 }) {
   const { t } = useTranslation();
+  const categoryLabel = useNewsroomCategoryLabel();
   if (active.length === 0) return null;
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
@@ -149,9 +153,9 @@ export function NewsroomActiveFilters<T extends string>({
         <Chip
           key={category}
           onClose={() => onRemove(category)}
-          closeLabel={t('newsroom.removeFilter', { category })}
+          closeLabel={t('newsroom.removeFilter', { category: categoryLabel(category) })}
         >
-          {category}
+          {categoryLabel(category)}
         </Chip>
       ))}
       <Button appearance="plain" tone="neutral" onPress={onClear}>

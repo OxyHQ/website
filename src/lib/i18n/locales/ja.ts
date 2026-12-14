@@ -695,7 +695,7 @@ const ja = {
   },
   newsroom: {
     seoTitle: 'ニュースルーム',
-    seoDescription: 'Oxyチームからの最新ニュース、お知らせ、ストーリー。',
+    seoDescription: 'Oxyエコシステム全体からのお知らせ、製品アップデート、エンジニアリング記事。',
     heading: 'ニュースルーム',
     recentNewsHeading: '最新ニュース',
     subheading: 'Oxyエコシステム全体からのお知らせ、節目、ストーリー。',
@@ -712,6 +712,25 @@ const ja = {
     gridView: 'グリッド表示',
     listView: 'リスト表示',
     removeFilter: 'フィルター「{category}」を解除',
+    categoriesLabel: 'ニュースのカテゴリ',
+    filter: 'フィルター',
+    sort: '並べ替え',
+    newest: '新しい順',
+    oldest: '古い順',
+    loadMore: 'さらに読み込む',
+    clearAll: 'すべてクリア',
+    noResults: '条件に一致する記事はありません',
+    clearFilters: 'フィルターをクリア',
+    categories: {
+      All: 'すべて',
+      Company: '会社',
+      Research: '研究',
+      Product: 'プロダクト',
+      Safety: '安全性',
+      Engineering: 'エンジニアリング',
+      Security: 'セキュリティ',
+      Tips: 'ヒント',
+    },
   },
   press: en.press,
   changelog: {
@@ -1605,6 +1624,28 @@ const ja = {
     listenUnavailable: 'このブラウザーでは記事の読み上げを利用できません',
     share: '共有',
     copied: 'コピーしました',
+  },
+  keepUpToDate: {
+    heading: '最新情報をチェック。',
+    subheading: '私たちが開発中のものの最新情報をお届けします。',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: 'チームが開発しているものの最新情報をチェック。',
+      },
+      x: {
+        title: 'X',
+        description: '私たちが取り組んでいることをいち早くチェック。',
+      },
+      blog: {
+        title: 'ブログ',
+        description: 'Oxyの最新情報をいち早くお届けします。',
+      },
+      changelog: {
+        title: '変更ログ',
+        description: 'すべてのリリースと新機能を見逃さずチェック。',
+      },
+    },
   },
 };
 

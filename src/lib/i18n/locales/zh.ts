@@ -672,7 +672,7 @@ const zh = {
   },
   newsroom: {
     seoTitle: '新闻中心',
-    seoDescription: '来自 Oxy 团队的最新新闻、公告和故事。',
+    seoDescription: '来自整个 Oxy 生态系统的公告、产品更新和工程文章。',
     heading: '新闻中心',
     recentNewsHeading: '最新消息',
     subheading: '来自整个 Oxy 生态系统的公告、里程碑和故事。',
@@ -689,6 +689,25 @@ const zh = {
     gridView: '网格视图',
     listView: '列表视图',
     removeFilter: '移除筛选条件 {category}',
+    categoriesLabel: '新闻分类',
+    filter: '筛选',
+    sort: '排序',
+    newest: '最新',
+    oldest: '最早',
+    loadMore: '加载更多',
+    clearAll: '全部清除',
+    noResults: '没有符合筛选条件的文章',
+    clearFilters: '清除筛选',
+    categories: {
+      All: '全部',
+      Company: '公司',
+      Research: '研究',
+      Product: '产品',
+      Safety: '安全',
+      Engineering: '工程',
+      Security: '网络安全',
+      Tips: '技巧',
+    },
   },
   press: en.press,
   changelog: {
@@ -1528,6 +1547,28 @@ const zh = {
     listenUnavailable: '此浏览器不支持收听文章',
     share: '分享',
     copied: '已复制',
+  },
+  keepUpToDate: {
+    heading: '随时了解最新动态。',
+    subheading: '获取我们正在构建内容的最新动态。',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: '随时了解团队正在构建的内容。',
+      },
+      x: {
+        title: 'X',
+        description: '了解我们正在做的事情。',
+      },
+      blog: {
+        title: '博客',
+        description: '第一时间获取 Oxy 的最新动态。',
+      },
+      changelog: {
+        title: '更新日志',
+        description: '随时掌握所有版本发布和新功能。',
+      },
+    },
   },
 };
 

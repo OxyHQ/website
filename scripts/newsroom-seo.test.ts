@@ -139,6 +139,27 @@ describe('Newsroom structured data', () => {
     ]);
   });
 
+  test('a translated Newsroom collection names its own URL and language', () => {
+    const data = buildNewsroomCollectionStructuredData(
+      [post],
+      brand,
+      'Sala de premsa',
+      'Anuncis i novetats.',
+      'ca',
+    );
+    const graph = data['@graph'] as Array<Record<string, unknown>>;
+    const collection = graph.find((entry) => entry['@type'] === 'CollectionPage');
+
+    expect(collection).toMatchObject({
+      '@id': 'https://oxy.so/ca/newsroom/#collection',
+      name: 'Sala de premsa',
+      description: 'Anuncis i novetats.',
+      url: 'https://oxy.so/ca/newsroom/',
+      inLanguage: 'ca',
+    });
+    expect(collection?.mainEntity).toEqual({ '@id': 'https://oxy.so/ca/newsroom/#articles' });
+  });
+
   test('serializes CMS text without allowing a script breakout', () => {
     const html = renderStructuredData({
       '@context': 'https://schema.org',

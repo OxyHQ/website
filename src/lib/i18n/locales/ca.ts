@@ -507,7 +507,7 @@ const ca = {
     foundingCharter: 'Carta fundacional',
     foundingCharterDesc: 'Els compromisos amb els quals volem que ens jutgin mentre creixem',
     howBusinessWorks: 'Com funciona el nostre negoci',
-    howBusinessWorksDesc: 'D’on ve els diners i què ens neguem a guanyar',
+    howBusinessWorksDesc: 'D’on venen els diners i què ens neguem a guanyar',
     transparencyCenter: 'Centre de transparència',
     transparencyCenterDesc: 'Decisions, tractament de dades i com en retem comptes',
     initiative: 'La Iniciativa',
@@ -1061,7 +1061,8 @@ const ca = {
   },
   newsroom: {
     seoTitle: 'Sala de premsa',
-    seoDescription: "Últimes notícies, anuncis i històries de l'equip d'Oxy.",
+    seoDescription:
+      "Anuncis, novetats de producte i articles d'enginyeria de tot l'ecosistema Oxy.",
     heading: 'Sala de premsa',
     recentNewsHeading: 'Notícies recents',
     subheading: "Anuncis, fites i històries de tot l'ecosistema Oxy.",
@@ -1078,6 +1079,25 @@ const ca = {
     gridView: 'Vista de quadrícula',
     listView: 'Vista de llista',
     removeFilter: 'Treu el filtre {category}',
+    categoriesLabel: 'Categories de notícies',
+    filter: 'Filtra',
+    sort: 'Ordena',
+    newest: 'Més recents',
+    oldest: 'Més antics',
+    loadMore: "Carrega'n més",
+    clearAll: 'Esborra-ho tot',
+    noResults: 'Cap article coincideix amb els filtres',
+    clearFilters: 'Esborra els filtres',
+    categories: {
+      All: 'Tot',
+      Company: 'Empresa',
+      Research: 'Recerca',
+      Product: 'Producte',
+      Safety: 'Seguretat',
+      Engineering: 'Enginyeria',
+      Security: 'Ciberseguretat',
+      Tips: 'Consells',
+    },
   },
   press: {
     title: 'A la premsa',
@@ -2138,6 +2158,28 @@ const ca = {
     listenUnavailable: 'La lectura en veu alta no està disponible en aquest navegador',
     share: 'Comparteix',
     copied: 'Copiat',
+  },
+  keepUpToDate: {
+    heading: 'Estigues al dia.',
+    subheading: 'Rep les últimes novetats del que estem construint.',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: "Estigues al dia del que construeix l'equip.",
+      },
+      x: {
+        title: 'X',
+        description: 'Segueix de prop en què treballem.',
+      },
+      blog: {
+        title: 'Blog',
+        description: "Sigues el primer a saber les novetats d'Oxy.",
+      },
+      changelog: {
+        title: 'Registre de canvis',
+        description: 'Estigues al corrent de totes les versions i funcions noves.',
+      },
+    },
   },
 };
 

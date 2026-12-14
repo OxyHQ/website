@@ -686,7 +686,7 @@ const ko = {
   },
   newsroom: {
     seoTitle: '뉴스룸',
-    seoDescription: 'Oxy 팀의 최신 뉴스, 발표, 이야기.',
+    seoDescription: 'Oxy 생태계 전반의 발표, 제품 업데이트, 엔지니어링 게시물.',
     heading: '뉴스룸',
     recentNewsHeading: '최신 뉴스',
     subheading: 'Oxy 생태계 전반의 발표, 이정표, 이야기.',
@@ -703,6 +703,25 @@ const ko = {
     gridView: '그리드 보기',
     listView: '목록 보기',
     removeFilter: '{category} 필터 제거',
+    categoriesLabel: '뉴스 카테고리',
+    filter: '필터',
+    sort: '정렬',
+    newest: '최신순',
+    oldest: '오래된순',
+    loadMore: '더 보기',
+    clearAll: '모두 지우기',
+    noResults: '필터와 일치하는 글이 없습니다',
+    clearFilters: '필터 지우기',
+    categories: {
+      All: '전체',
+      Company: '회사',
+      Research: '연구',
+      Product: '제품',
+      Safety: '안전',
+      Engineering: '엔지니어링',
+      Security: '보안',
+      Tips: '팁',
+    },
   },
   press: en.press,
   changelog: {
@@ -1585,6 +1604,28 @@ const ko = {
     listenUnavailable: '이 브라우저에서는 기사 듣기를 사용할 수 없습니다',
     share: '공유',
     copied: '복사됨',
+  },
+  keepUpToDate: {
+    heading: '최신 소식을 확인하세요.',
+    subheading: '우리가 만들고 있는 것에 대한 최신 소식을 받아보세요.',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: '팀이 만들고 있는 것을 계속 확인하세요.',
+      },
+      x: {
+        title: 'X',
+        description: '우리가 작업 중인 내용을 놓치지 마세요.',
+      },
+      blog: {
+        title: '블로그',
+        description: 'Oxy의 새로운 소식을 가장 먼저 받아보세요.',
+      },
+      changelog: {
+        title: '변경 로그',
+        description: '모든 릴리스와 새로운 기능을 놓치지 마세요.',
+      },
+    },
   },
 };
 

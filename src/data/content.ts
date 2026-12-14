@@ -829,37 +829,17 @@ export const defaultFooterColumns: FooterColumn[] = [
 
 export const simpleNavLinks: NavItem[] = [{ label: 'Newsroom', href: '/newsroom' }];
 
-// Keep Up To Date Cards
+// Keep Up To Date Cards. The visible copy lives in the `keepUpToDate.cards`
+// dictionary entries, keyed by `id`, so every locale reads its own wording.
 export interface KeepUpToDateCard {
-  title: string;
-  description: string;
+  /** Names both the card's icon and its `keepUpToDate.cards.<id>` copy. */
+  id: 'linkedin' | 'x' | 'blog' | 'changelog';
   href: string;
-  iconType: 'linkedin' | 'x' | 'blog' | 'changelog';
 }
 
 export const keepUpToDateCards: KeepUpToDateCard[] = [
-  {
-    title: 'LinkedIn',
-    description: 'Keep up to date with what the team is building.',
-    href: 'https://www.linkedin.com/company/oxyhq/',
-    iconType: 'linkedin',
-  },
-  {
-    title: 'X',
-    description: "Stay in the loop with what we're working on.",
-    href: 'https://x.com/oxyhqinc',
-    iconType: 'x',
-  },
-  {
-    title: 'Blog',
-    description: 'Be the first to get new Oxy updates.',
-    href: '/company/news',
-    iconType: 'blog',
-  },
-  {
-    title: 'Changelog',
-    description: 'Stay on top of all releases and new features.',
-    href: '/changelog',
-    iconType: 'changelog',
-  },
+  { id: 'linkedin', href: 'https://www.linkedin.com/company/oxyhq/' },
+  { id: 'x', href: 'https://x.com/oxyhqinc' },
+  { id: 'blog', href: '/company/news' },
+  { id: 'changelog', href: '/changelog' },
 ];

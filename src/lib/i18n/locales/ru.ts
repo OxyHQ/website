@@ -495,6 +495,26 @@ const ru: Translations = {
     gridView: 'Сетка',
     listView: 'Список',
     removeFilter: 'Убрать фильтр «{category}»',
+    seoDescription: 'Анонсы, обновления продуктов и инженерные публикации со всей экосистемы Oxy.',
+    categoriesLabel: 'Категории новостей',
+    filter: 'Фильтр',
+    sort: 'Сортировка',
+    newest: 'Сначала новые',
+    oldest: 'Сначала старые',
+    loadMore: 'Показать ещё',
+    clearAll: 'Сбросить всё',
+    noResults: 'Нет статей, подходящих под фильтры',
+    clearFilters: 'Сбросить фильтры',
+    categories: {
+      All: 'Все',
+      Company: 'Компания',
+      Research: 'Исследования',
+      Product: 'Продукт',
+      Safety: 'Безопасность',
+      Engineering: 'Инженерия',
+      Security: 'Информационная безопасность',
+      Tips: 'Советы',
+    },
   },
   dashboard: {
     ...en.dashboard,
@@ -1191,6 +1211,28 @@ const ru: Translations = {
     listenUnavailable: 'Прослушивание статьи недоступно в этом браузере',
     share: 'Поделиться',
     copied: 'Скопировано',
+  },
+  keepUpToDate: {
+    heading: 'Будьте в курсе.',
+    subheading: 'Узнавайте новости о том, что мы создаём.',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: 'Следите за тем, что создаёт команда.',
+      },
+      x: {
+        title: 'X',
+        description: 'Будьте в курсе того, над чем мы работаем.',
+      },
+      blog: {
+        title: 'Блог',
+        description: 'Узнавайте о новостях Oxy первыми.',
+      },
+      changelog: {
+        title: 'Журнал изменений',
+        description: 'Следите за всеми релизами и новыми функциями.',
+      },
+    },
   },
 };
 
