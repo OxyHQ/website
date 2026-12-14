@@ -438,6 +438,15 @@ const ja = {
     description:
       'Oxyは、人間性に基づいた倫理的なテクノロジーのエコシステムです。大半のコードはBreatheライセンス1.0の下で利用可能です。',
     copyright: '🌎で、💚を込めて、Oxyが作りました。',
+    columns: {
+      platform: 'プラットフォーム',
+      ai: 'AI',
+      company: '会社情報',
+      community: 'コミュニティ',
+      developers: '開発者',
+      products: 'プロダクト',
+      apps: 'アプリ',
+    },
     legal: '法的情報',
     privacyPolicy: 'プライバシーポリシー',
     cookiePolicy: 'クッキーポリシー',
@@ -485,7 +494,6 @@ const ja = {
     tagMention: 'Mention',
     tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
-    tagNoAds: '広告なし',
     tagSustainability: 'サステナビリティ',
     tagCollaboration: 'コラボレーション',
     tagSelfCustody: '自己管理',
@@ -1094,7 +1102,7 @@ const ja = {
     errorSummaryTitle: 'このフォームに問題があります',
   },
   products: {
-    mentionDescription: '利用可能なソーシャルネットワーク。連合型、広告なし、あなたのもの。',
+    mentionDescription: '利用可能なソーシャルネットワーク。連合型で、あなたのもの。',
     alloDescription:
       'グループチャット、音声、メディアを備えた、エンドツーエンド暗号化メッセージング。',
     inboxDescription: 'すべてのOxy製品の会話を、ひとつの場所に。',
@@ -1195,13 +1203,13 @@ const ja = {
     inferenceCta: '推論料金を見る',
     freeTitle: '無料から始めましょう。',
     freeBody:
-      'Oxyアカウントと無料のsource-available（コード公開）アプリは誰でも利用できます。サブスクリプションでツールや容量が追加されます。Oxyに広告はなく、認証を販売することもありません。',
+      'Oxyアカウントと無料のsource-available（コード公開）アプリは誰でも利用できます。サブスクリプションでツールや容量が追加されます。認証を販売することもありません。',
     faqVerificationQuestion: '認証バッジは購入できますか？',
     faqVerificationAnswer:
       '認証は販売されることも、どのプランに含まれることもありません。認証はEthos by Oxyによって獲得されるものです。すでに認証されているアカウントがMention Plusを支払うと、そのチェックマークは金色になります（「Ethos に基づく認証済み · Plus 加入者」）。支払いをやめると標準の色に戻り、認証を失った場合は、支払いを続けていてもチェックマークを失います。',
-    faqAdsQuestion: '広告やより高い露出を購入できますか？',
+    faqAdsQuestion: 'より高い露出を購入できますか？',
     faqAdsAnswer:
-      'Oxyは100%広告なしで、Freeでも同様です。広告、スポンサー枠、お客様のデータは販売しません。Mentionでは、誰でもBoostを購入でき、おすすめの中で投稿の重みが増します。ブーストされたおすすめは設定で非表示にできます。サブスクリプションとBoostで、認証、Ethos、優先的なモデレーションを購入することはできません。既存の無料ツール、セキュリティ、データエクスポートは引き続き無料です。',
+      'Mentionでは、誰でもBoostを購入でき、おすすめの中で投稿の重みが増します。ブーストされたおすすめは設定で非表示にできます。サブスクリプションとBoostで、認証、Ethos、優先的なモデレーションを購入することはできません。既存の無料ツール、セキュリティ、データエクスポートは引き続き無料です。',
     faqAliaPlansQuestion: 'スタンドアロンのAliaプランはどこ?',
     faqAliaPlansAnswer: 'AliaプランはOxy Oneに含まれています: Go、Pro、Max、Ultra。',
     faqTitle: 'もう少し詳しく。',

@@ -113,7 +113,7 @@ function EditorialCard() {
         <div>
           <p className="pb-space-xs text-heading-md">The Founding Charter</p>
           <h3 className="text-balance text-heading-xl">
-            What every app here promises: no ads, no data sales, and the right to leave.
+            What every app here promises: no data sales, and the right to leave.
           </h3>
         </div>
         <div className="pt-space-lg md:pt-space-xl lg:pt-space-2xl xl:pt-space-3xl">

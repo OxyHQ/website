@@ -57,6 +57,7 @@ for (const [route, types] of Object.entries(PAGES)) {
     .split(/\s+/)
     .filter(Boolean).length;
   if (headings !== 1) failures.push(`${route}: ${headings} <h1> inside #root`);
+  if (/<h1\b[^>]*\bsr-only/.test(body)) failures.push(`${route}: the <h1> is screen-reader only`);
   if (words < MINIMUM_WORDS) failures.push(`${route}: ${words} words inside #root`);
   const found = structuredTypes(html);
   for (const type of types) {
@@ -118,6 +119,14 @@ for (const locale of ['en', 'es', 'ca'] as const) {
   if (!/<a\b[^>]*href="https:\/\/mention\.org\/"[^>]*>Mention<\/a>/.test(raw)) {
     failures.push(`/${route}: no "Mention" link to mention.org`);
   }
+}
+
+// The home page makes no promise about ads, in any locale the site mirrors.
+const AD_CLAIM =
+  /ad-free|no ads|sin anuncios|sense anuncis|werbefrei|sans publicit|senza pubblicit/i;
+for (const locale of ['', ...mirrored.filter((code) => code !== 'en')]) {
+  const html = read(path.join(locale, 'index.html'));
+  if (AD_CLAIM.test(html)) failures.push(`/${locale}: promises something about ads`);
 }
 
 // The press page lists every article; the home page's logo row one per outlet.

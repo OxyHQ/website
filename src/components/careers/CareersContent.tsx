@@ -186,7 +186,7 @@ const BELIEFS = [
       'Oxy does not finance its core services by selling access to human attention, and it does not build engagement systems whose purpose is to keep people present for advertisers.',
     points: [
       {
-        lead: 'No ads, no data sales, ever.',
+        lead: 'No data sales, ever.',
         body: 'That constraint decides the roadmap, the pricing and which investors are welcome.',
       },
       {

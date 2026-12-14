@@ -140,7 +140,7 @@ function MissionSection() {
   const { repos } = getStaticChangelog();
 
   const stats = [
-    { value: '0', label: 'Ads served, ever' },
+    { value: '0', label: 'Personal data sold, ever' },
     { value: String(products.length || 18), label: 'Apps, one account' },
     { value: String(repos.length), label: 'Repositories you can read' },
     { value: String(jobs.length), label: 'Open roles' },

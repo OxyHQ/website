@@ -725,6 +725,8 @@ export interface FooterLink {
 
 export interface FooterColumn {
   title: string;
+  /** The `footer.columns` key that translates `title`; product footers omit it. */
+  titleKey?: string;
   links: FooterLink[];
 }
 
@@ -736,6 +738,7 @@ export interface FooterColumn {
 export const defaultFooterColumns: FooterColumn[] = [
   {
     title: 'Platform',
+    titleKey: 'footer.columns.platform',
     links: [
       { label: 'Commons', href: '/commons' },
       { label: 'Bloom UI', href: '/bloom/' },
@@ -746,6 +749,7 @@ export const defaultFooterColumns: FooterColumn[] = [
   },
   {
     title: 'AI',
+    titleKey: 'footer.columns.ai',
     links: [
       { label: 'Oxy AI', href: '/ai' },
       { label: 'Oxy Inference', href: '/ai/inference' },
@@ -759,6 +763,7 @@ export const defaultFooterColumns: FooterColumn[] = [
   },
   {
     title: 'Company',
+    titleKey: 'footer.columns.company',
     links: [
       { label: 'About us', href: '/company' },
       { label: 'For organizations', href: '/enterprise' },
@@ -776,6 +781,7 @@ export const defaultFooterColumns: FooterColumn[] = [
   },
   {
     title: 'Community',
+    titleKey: 'footer.columns.community',
     links: [
       { label: 'Newsroom', href: '/newsroom' },
       { label: 'Press', href: '/press' },
@@ -786,6 +792,7 @@ export const defaultFooterColumns: FooterColumn[] = [
   },
   {
     title: 'Developers',
+    titleKey: 'footer.columns.developers',
     links: [
       { label: 'Documentation', href: '/developers/docs' },
       { label: 'API reference', href: '/developers/docs/api' },
@@ -796,10 +803,12 @@ export const defaultFooterColumns: FooterColumn[] = [
   },
   {
     title: 'Products',
+    titleKey: 'footer.columns.products',
     links: PRODUCT_SITES.map(({ name, url }) => ({ label: name, href: url })),
   },
   {
     title: 'Apps',
+    titleKey: 'footer.columns.apps',
     links: [
       { label: 'OxyOS', href: '/os' },
       { label: 'Mention', href: '/mention' },

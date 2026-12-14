@@ -430,6 +430,15 @@ const ko = {
     description:
       'Oxy는 인류에 봉사하는 윤리적이고 프라이버시 중심의 도구를 만드는 기술 생태계입니다. 대부분의 코드는 Breathe 라이선스 1.0에 따라 이용 가능합니다.',
     copyright: '🌎에서 💚을 담아 Oxy가 만들었습니다.',
+    columns: {
+      platform: '플랫폼',
+      ai: 'AI',
+      company: '회사',
+      community: '커뮤니티',
+      developers: '개발자',
+      products: '제품',
+      apps: '앱',
+    },
     legal: '법적 고지',
     privacyPolicy: '개인정보 처리방침',
     cookiePolicy: '쿠키 정책',
@@ -477,7 +486,6 @@ const ko = {
     tagMention: 'Mention',
     tagInbox: 'Inbosh',
     tagHomiio: 'Homiio',
-    tagNoAds: '광고 없음',
     tagSustainability: '지속가능성',
     tagCollaboration: '협업',
     tagSelfCustody: '자기 수탁',
@@ -1081,7 +1089,7 @@ const ko = {
     errorSummaryTitle: '이 양식에 문제가 있습니다',
   },
   products: {
-    mentionDescription: '이용 가능한 소셜 네트워크. 연합형, 광고 없음, 당신의 것.',
+    mentionDescription: '이용 가능한 소셜 네트워크. 연합형이며 당신의 것.',
     alloDescription: '그룹 채팅, 음성, 미디어를 지원하는 종단 간 암호화 메시징.',
     inboxDescription: '모든 Oxy 제품의 대화를 한곳에서.',
     aliaDescription: '당신의 비공개 AI 어시스턴트, 지능적이고 유용하며 프라이버시를 우선합니다.',
@@ -1179,13 +1187,13 @@ const ko = {
     inferenceCta: '추론 요금 보기',
     freeTitle: '무료로 시작하세요.',
     freeBody:
-      'Oxy 계정과 무료 source-available(공개 코드) 앱은 누구나 이용할 수 있습니다. 구독은 도구와 용량을 추가합니다. Oxy에는 광고가 없으며 인증은 판매하지 않습니다.',
+      'Oxy 계정과 무료 source-available(공개 코드) 앱은 누구나 이용할 수 있습니다. 구독은 도구와 용량을 추가하며, 인증은 판매하지 않습니다.',
     faqVerificationQuestion: '인증 배지를 구매할 수 있나요?',
     faqVerificationAnswer:
       '인증은 판매되지 않으며 어떤 요금제에도 포함되지 않습니다. 인증은 Ethos by Oxy를 통해 얻는 것입니다. 이미 인증된 계정이 Mention Plus를 결제하면 체크 표시가 금색으로 바뀝니다("Ethos로 인증됨 · Plus 구독자"). 결제를 중단하면 표준 색상으로 돌아가며, 인증을 잃으면 결제 중이더라도 체크 표시를 잃습니다.',
-    faqAdsQuestion: '광고나 더 많은 노출을 비용을 내고 이용할 수 있나요?',
+    faqAdsQuestion: '더 많은 노출을 비용을 내고 이용할 수 있나요?',
     faqAdsAnswer:
-      'Oxy는 Free 플랜을 포함해 100% 광고가 없습니다. 광고, 후원 노출 위치, 사용자 데이터를 판매하지 않습니다. Mention에서는 누구나 Boost를 결제할 수 있으며, Boost는 추천에서 게시물에 더 큰 비중을 부여합니다. 부스트된 추천은 설정에서 숨길 수 있습니다. 구독과 Boost로는 인증, Ethos, 우선적 모더레이션을 구매할 수 없습니다. 기존 무료 도구, 보안, 데이터 내보내기는 계속 무료입니다.',
+      'Mention에서는 누구나 Boost를 결제할 수 있으며, Boost는 추천에서 게시물에 더 큰 비중을 부여합니다. 부스트된 추천은 설정에서 숨길 수 있습니다. 구독과 Boost로는 인증, Ethos, 우선적 모더레이션을 구매할 수 없습니다. 기존 무료 도구, 보안, 데이터 내보내기는 계속 무료입니다.',
     faqAliaPlansQuestion: '독립적인 Alia 계획은 어디에 있나요?',
     faqAliaPlansAnswer: 'Alia 계획은 Oxy One에 포함되어 있습니다: Go, Pro, Max, Ultra.',
     faqTitle: '더 자세히 알아보세요.',
