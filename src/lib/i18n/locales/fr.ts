@@ -1207,7 +1207,7 @@ const fr = {
       'Votre compte Oxy et les apps gratuites et source-available (code public) sont accessibles à tous. Les abonnements ajoutent des outils et de la capacité. Oxy est sans publicité et la vérification ne s’achète jamais.',
     faqVerificationQuestion: 'Puis-je payer pour un badge de vérification ?',
     faqVerificationAnswer:
-      'La vérification ne se vend pas et n’est incluse dans aucune offre : elle se gagne grâce à Ethos d’Oxy. Si un compte déjà vérifié paie Mention Plus, sa coche devient dorée (« Vérifié par Ethos · abonné à Plus »). S’il cesse de payer, elle reprend la couleur habituelle, et s’il perd sa vérification, il perd la coche même en continuant de payer.',
+      'La vérification ne se vend pas et n’est incluse dans aucune offre : elle se gagne grâce à Ethos by Oxy. Si un compte déjà vérifié paie Mention Plus, sa coche devient dorée (« Vérifié par Ethos · abonné à Plus »). S’il cesse de payer, elle reprend la couleur habituelle, et s’il perd sa vérification, il perd la coche même en continuant de payer.',
     faqAdsQuestion: 'Peut-on payer pour des publicités ou plus de visibilité ?',
     faqAdsAnswer:
       'Oxy est 100 % sans publicité, y compris sur Free : nous ne vendons ni publicités, ni placement sponsorisé, ni vos données. Sur Mention, chacun peut payer pour Boost, qui donne plus de poids à une publication dans les recommandations ; vous pouvez masquer les recommandations boostées dans les Paramètres. Les abonnements et Boost n’achètent jamais la vérification, Ethos ni une modération préférentielle. Les outils gratuits existants, la sécurité et l’export des données restent gratuits.',
