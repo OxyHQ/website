@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { DEFAULT_LOCALE, useTranslation } from './i18n';
+import { useFairCoinCopy, useFairCoinHref } from '../components/faircoin/copy';
+import { useTranslation } from './i18n';
 import Button from '../components/ui/Button';
 import { fc } from './faircoin-links';
 import { isFairCoinHost } from './host';
@@ -33,12 +34,13 @@ const BRIDGE_SOURCE_URL = 'https://github.com/FairCoinOfficial/faircoin-bridge';
 
 export function useFairCoinNavbarBrand(): NavbarBrand | undefined {
   const onFairCoinHost = isFairCoinHost();
+  const { chrome } = useFairCoinCopy();
   return useMemo(
     () =>
       onFairCoinHost
         ? {
             homeHref: fc('/'),
-            ariaLabel: 'FairCoin homepage',
+            ariaLabel: chrome.homeLabel,
             logo: (
               <img
                 src="/images/faircoin/header-logo.jpg"
@@ -51,18 +53,19 @@ export function useFairCoinNavbarBrand(): NavbarBrand | undefined {
             ),
           }
         : undefined,
-    [onFairCoinHost],
+    [onFairCoinHost, chrome],
   );
 }
 
 export function useFairCoinFooterBrand(): FooterBrand | undefined {
   const onFairCoinHost = isFairCoinHost();
+  const { chrome } = useFairCoinCopy();
   return useMemo(
     () =>
       onFairCoinHost
         ? {
             homeHref: fc('/'),
-            ariaLabel: 'FairCoin homepage',
+            ariaLabel: chrome.homeLabel,
             logo: (
               <span className="flex items-center gap-2">
                 <img
@@ -76,11 +79,10 @@ export function useFairCoinFooterBrand(): FooterBrand | undefined {
                 <span className="text-lg font-semibold text-foreground">{FAIRCOIN_NAME}</span>
               </span>
             ),
-            description:
-              'A community-run cryptocurrency. Decentralized, fair, free of speculation. Maintained by volunteers since 2014.',
+            description: chrome.brandDescription,
           }
         : undefined,
-    [onFairCoinHost],
+    [onFairCoinHost, chrome],
   );
 }
 
@@ -97,37 +99,39 @@ export function useFairCoinFooterBrand(): FooterBrand | undefined {
  */
 export function useFairCoinDropdowns(): readonly NavDropdown[] | undefined {
   const onFairCoinHost = isFairCoinHost();
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
+  const { chrome } = useFairCoinCopy();
+  const href = useFairCoinHref();
   return useMemo(() => {
     if (!onFairCoinHost) return undefined;
 
     const getFair: NavDropdown = {
-      label: 'Get FAIR',
+      label: chrome.getFair,
       sections: [
         {
-          heading: 'Get FAIR',
+          heading: chrome.getFair,
           items: [
             {
-              title: 'Buy with USDC',
-              description: 'Pay USDC on Base, receive FAIR on the FairCoin chain.',
-              href: fc('/buy'),
+              title: chrome.items.buyUsdc.title,
+              description: chrome.items.buyUsdc.body,
+              href: href('/buy'),
               icon: 'coins',
             },
             {
-              title: 'Redeem WFAIR',
-              description: 'Burn WFAIR on Base for native FAIR.',
-              href: fc('/unwrap'),
+              title: chrome.items.redeem.title,
+              description: chrome.items.redeem.body,
+              href: href('/unwrap'),
               icon: 'swap',
             },
             {
-              title: 'Get a wallet',
-              description: 'FAIRWallet — Android, iOS, desktop.',
-              href: fc('/wallet'),
+              title: chrome.items.wallet.title,
+              description: chrome.items.wallet.body,
+              href: href('/wallet'),
               icon: 'wallet',
             },
             {
-              title: 'Run a masternode',
-              description: 'Stake 5,000 FAIR and earn block rewards.',
+              title: chrome.items.masternode.title,
+              description: chrome.items.masternode.body,
               href: 'https://github.com/FairCoinOfficial/FairCoin#masternodes',
               icon: 'masternode',
             },
@@ -137,61 +141,61 @@ export function useFairCoinDropdowns(): readonly NavDropdown[] | undefined {
     };
 
     const network: NavDropdown = {
-      label: 'Network',
+      label: chrome.network,
       sections: [
         {
-          heading: 'Explore',
+          heading: chrome.explore,
           items: [
             {
-              title: 'Block explorer',
-              description: 'Browse blocks, transactions, addresses.',
+              title: chrome.items.blockExplorer.title,
+              description: chrome.items.blockExplorer.body,
               href: 'https://explorer.fairco.in',
               icon: 'explorer',
             },
             {
-              title: 'Live stats',
-              description: 'Hashrate, supply, mempool, peers.',
+              title: chrome.items.liveStats.title,
+              description: chrome.items.liveStats.body,
               href: 'https://explorer.fairco.in/stats',
               icon: 'chart',
             },
             {
-              title: 'Masternodes',
-              description: 'Active masternode list and rewards.',
+              title: chrome.items.masternodes.title,
+              description: chrome.items.masternodes.body,
               href: 'https://explorer.fairco.in/masternodes',
               icon: 'network',
             },
             {
-              title: 'WFAIR contract',
-              description: 'Verified on Base mainnet.',
+              title: chrome.items.contract.title,
+              description: chrome.items.contract.body,
               href: 'https://basescan.org/address/0xF2853CedDF47A05Fee0B4b24DFf2925d59737fb3',
               icon: 'contract',
             },
           ],
         },
         {
-          heading: 'Run',
+          heading: chrome.run,
           items: [
             {
-              title: 'FAIRWallet',
-              description: 'Self-custody wallet for every platform.',
-              href: fc('/wallet'),
+              title: chrome.items.fairwallet.title,
+              description: chrome.items.fairwallet.body,
+              href: href('/wallet'),
               icon: 'wallet',
             },
             {
-              title: 'FAIRNode',
-              description: 'Desktop full node with one-click setup.',
+              title: chrome.items.fairnode.title,
+              description: chrome.items.fairnode.body,
               href: 'https://github.com/FairCoinOfficial/FAIRNode/releases',
               icon: 'masternode',
             },
             {
-              title: 'FairCoin Core',
-              description: 'Reference daemon, build from source.',
+              title: chrome.items.core.title,
+              description: chrome.items.core.body,
               href: 'https://github.com/FairCoinOfficial/FairCoin',
               icon: 'developers',
             },
             {
-              title: 'Uniswap pool',
-              description: 'WFAIR/USDC v3 pool on Base.',
+              title: chrome.items.pool.title,
+              description: chrome.items.pool.body,
               href: 'https://app.uniswap.org/explore/tokens/base/0xf2853ceddf47a05fee0b4b24dff2925d59737fb3',
               icon: 'pool',
             },
@@ -201,38 +205,38 @@ export function useFairCoinDropdowns(): readonly NavDropdown[] | undefined {
     };
 
     const developers: NavDropdown = {
-      label: 'Developers',
+      label: chrome.developers,
       sections: [
         {
-          heading: 'Developers',
+          heading: chrome.developers,
           items: [
             {
-              title: 'GitHub org',
-              description: 'All FairCoin source — chain, wallets, bridge.',
+              title: chrome.items.github.title,
+              description: chrome.items.github.body,
               href: 'https://github.com/FairCoinOfficial',
               icon: 'github',
             },
             {
-              title: 'WFAIR bridge',
-              description: 'API reference and reserve dashboard.',
-              href: fc('/bridge'),
+              title: chrome.items.bridgeApi.title,
+              description: chrome.items.bridgeApi.body,
+              href: href('/bridge'),
               icon: 'bridge',
             },
             {
-              title: 'Bridge source',
-              description: 'faircoin-bridge service + smart contracts.',
+              title: chrome.items.bridgeSource.title,
+              description: chrome.items.bridgeSource.body,
               href: BRIDGE_SOURCE_URL,
               icon: 'developers',
             },
             {
-              title: 'Token list',
-              description: 'Standard token list — import WFAIR into wallets.',
+              title: chrome.items.tokenList.title,
+              description: chrome.items.tokenList.body,
               href: 'https://fairco.in/tokenlist.json',
               icon: 'package',
             },
             {
-              title: 'FairCoin Core',
-              description: 'Reference daemon source.',
+              title: chrome.items.coreSource.title,
+              description: chrome.items.coreSource.body,
               href: 'https://github.com/FairCoinOfficial/FairCoin',
               icon: 'masternode',
             },
@@ -242,38 +246,38 @@ export function useFairCoinDropdowns(): readonly NavDropdown[] | undefined {
     };
 
     const community: NavDropdown = {
-      label: 'Community',
+      label: chrome.community,
       sections: [
         {
-          heading: 'Community',
+          heading: chrome.community,
           items: [
             {
               title: t('faircoinParticipation.propose'),
               description: t('faircoinParticipation.state'),
-              href: `${locale === DEFAULT_LOCALE ? '' : `/${locale}`}${fc('/participate/')}`,
+              href: href('/participate/'),
               icon: 'chat',
             },
             {
               title: t('faircoinParticipation.how'),
               description: t('faircoinParticipation.pilotDescription'),
-              href: `${locale === DEFAULT_LOCALE ? '' : `/${locale}`}${fc('/pilot/')}`,
+              href: href('/pilot/'),
               icon: 'network',
             },
             {
-              title: 'Reddit',
-              description: 'r/FairCoinOfficial — discussions and AMAs.',
+              title: chrome.items.reddit.title,
+              description: chrome.items.reddit.body,
               href: 'https://reddit.com/r/FairCoinOfficial',
               icon: 'chat',
             },
             {
-              title: 'Telegram',
-              description: 'Day-to-day chat with maintainers.',
+              title: chrome.items.telegram.title,
+              description: chrome.items.telegram.body,
               href: 'https://t.me/FairCoin_',
               icon: 'send',
             },
             {
-              title: 'Twitter',
-              description: 'Announcements and short updates.',
+              title: chrome.items.twitter.title,
+              description: chrome.items.twitter.body,
               href: 'https://twitter.com/FairCoin_',
               icon: 'twitter',
             },
@@ -283,7 +287,7 @@ export function useFairCoinDropdowns(): readonly NavDropdown[] | undefined {
     };
 
     return [getFair, network, developers, community];
-  }, [onFairCoinHost, t, locale]);
+  }, [onFairCoinHost, t, chrome, href]);
 }
 
 /**
@@ -293,36 +297,41 @@ export function useFairCoinDropdowns(): readonly NavDropdown[] | undefined {
  */
 export function useFairCoinSimpleNavLinks(): readonly NavItem[] | undefined {
   const onFairCoinHost = isFairCoinHost();
+  const { chrome } = useFairCoinCopy();
   const buyHref = useMemo(() => fc('/buy'), []);
   return useMemo(
-    () => (onFairCoinHost ? [{ label: 'Buy', href: buyHref }] : undefined),
-    [onFairCoinHost, buyHref],
+    () => (onFairCoinHost ? [{ label: chrome.buy, href: buyHref }] : undefined),
+    [onFairCoinHost, chrome, buyHref],
   );
 }
 
 export function useFairCoinNavCtaButtons(): React.ReactNode {
   const onFairCoinHost = isFairCoinHost();
-  const buyHref = useMemo(() => fc('/buy'), []);
-  const walletHref = useMemo(() => fc('/wallet'), []);
+  const { chrome } = useFairCoinCopy();
+  const href = useFairCoinHref();
+  const buyHref = href('/buy');
+  const walletHref = href('/wallet');
   return useMemo(
     () =>
       onFairCoinHost ? (
         <>
           <Button variant="outline" href={walletHref}>
-            Get a wallet
+            {chrome.getWallet}
           </Button>
           <Button variant="primary" href={buyHref}>
-            Buy FairCoin
+            {chrome.buyFairCoin}
           </Button>
         </>
       ) : undefined,
-    [onFairCoinHost, buyHref, walletHref],
+    [onFairCoinHost, chrome, buyHref, walletHref],
   );
 }
 
 export function useFairCoinFooterColumns(): readonly FooterColumnConfig[] | undefined {
   const onFairCoinHost = isFairCoinHost();
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
+  const { chrome } = useFairCoinCopy();
+  const href = useFairCoinHref();
   return useMemo(
     () =>
       onFairCoinHost
@@ -330,50 +339,50 @@ export function useFairCoinFooterColumns(): readonly FooterColumnConfig[] | unde
             {
               title: 'FairCoin',
               links: [
-                { label: 'About', href: 'https://fairco.in/about', isExternal: true },
-                { label: 'Explorer', href: 'https://explorer.fairco.in', isExternal: true },
+                { label: chrome.about, href: 'https://fairco.in/about', isExternal: true },
+                { label: chrome.explorer, href: 'https://explorer.fairco.in', isExternal: true },
                 {
-                  label: 'Source',
+                  label: chrome.source,
                   href: 'https://github.com/FairCoinOfficial/FairCoin',
                   isExternal: true,
                 },
               ],
             },
             {
-              title: 'Get FAIR',
+              title: chrome.getFair,
               links: [
-                { label: 'Buy FairCoin', href: fc('/buy') },
-                { label: 'FAIRWallet', href: fc('/wallet') },
+                { label: chrome.buyFairCoin, href: href('/buy') },
+                { label: 'FAIRWallet', href: href('/wallet') },
                 {
                   label: 'FAIRNode',
                   href: 'https://github.com/FairCoinOfficial/FAIRNode/releases',
                   isExternal: true,
                 },
                 {
-                  label: 'Run a masternode',
+                  label: chrome.runMasternode,
                   href: 'https://github.com/FairCoinOfficial/FairCoin#masternodes',
                   isExternal: true,
                 },
               ],
             },
             {
-              title: 'Advanced',
+              title: chrome.advanced,
               links: [
-                { label: 'WFAIR bridge', href: fc('/bridge') },
-                { label: 'Bridge source', href: BRIDGE_SOURCE_URL, isExternal: true },
-                { label: 'Token list', href: '/tokenlist.json', isExternal: true },
+                { label: chrome.bridge, href: href('/bridge') },
+                { label: chrome.bridgeSource, href: BRIDGE_SOURCE_URL, isExternal: true },
+                { label: chrome.tokenList, href: '/tokenlist.json', isExternal: true },
               ],
             },
             {
-              title: 'Community',
+              title: chrome.community,
               links: [
                 {
                   label: t('faircoinParticipation.propose'),
-                  href: `${locale === DEFAULT_LOCALE ? '' : `/${locale}`}${fc('/participate/')}`,
+                  href: href('/participate/'),
                 },
                 {
                   label: t('faircoinParticipation.how'),
-                  href: `${locale === DEFAULT_LOCALE ? '' : `/${locale}`}${fc('/pilot/')}`,
+                  href: href('/pilot/'),
                 },
                 {
                   label: 'Reddit',
@@ -387,7 +396,7 @@ export function useFairCoinFooterColumns(): readonly FooterColumnConfig[] | unde
             },
           ]
         : undefined,
-    [onFairCoinHost, t, locale],
+    [onFairCoinHost, t, chrome, href],
   );
 }
 
@@ -409,7 +418,6 @@ export function useFairCoinFooterLegalLinks() {
 }
 
 export function useFairCoinFooterCopyright(): string | undefined {
-  return isFairCoinHost()
-    ? 'fairco.in — community-maintained. WFAIR is experimental. No investment advice.'
-    : undefined;
+  const { chrome } = useFairCoinCopy();
+  return isFairCoinHost() ? chrome.copyright : undefined;
 }

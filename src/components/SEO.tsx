@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 import { appSocialImage } from '../data/appSocialImages';
 import { useLocaleContext, DEFAULT_LOCALE, type Locale } from '../lib/i18n';
 import {
@@ -12,6 +13,8 @@ import { breadcrumbList, serializeStructuredData } from '../lib/structuredData';
 import { useSeo } from '../api/hooks';
 import { buildLocalizedSeoUrl } from '../lib/seoUrl';
 import { hasLocalizedVariants } from '../lib/localizedRoute';
+import { faircoinApexPath } from '../lib/faircoin-locales';
+import { localeFromPath } from '../lib/i18n/locale-preference';
 
 export interface SEOProps {
   title: string;
@@ -84,10 +87,20 @@ export default function SEO({
   canonicalUrl: externalCanonicalUrl,
 }: SEOProps) {
   const { locale, locales } = useLocaleContext();
+  const { pathname } = useLocation();
   const host = typeof window === 'undefined' ? undefined : window.location.hostname;
   const { brand, origin, siteName, ogImage: defaultOgImage } = brandConfig(host);
-  const { data: seoData } = useSeo(canonicalPath, brand);
-  const cms = resolveSeo(seoData ?? null, canonicalPath, host);
+  // fairco.in mounts the `/faircoin/*` pages at its root, so their public
+  // address there carries no prefix.
+  const publicPath = brand === 'faircoin' ? faircoinApexPath(canonicalPath) : canonicalPath;
+  const { data: seoData } = useSeo(publicPath, brand);
+  const cms = resolveSeo(seoData ?? null, publicPath, host);
+  // The canonical URL names the document at this address. The active locale can
+  // come from the reader's browser or a stored preference; the URL decides.
+  const urlLocale = localeFromPath(pathname) ?? DEFAULT_LOCALE;
+  const canonicalLocale = hasLocalizedVariants(canonicalPath, urlLocale)
+    ? urlLocale
+    : DEFAULT_LOCALE;
 
   // A CMS entry for THIS route is editorial intent and wins. The brand-wide
   // `*` entry is only a floor: it fills in for a page that states nothing of
@@ -101,7 +114,7 @@ export default function SEO({
   );
   // App pages use share art dedicated to their product. Other pages can still
   // supply site-relative or external artwork through their props or the CMS.
-  const productImage = appSocialImage(canonicalPath, brand);
+  const productImage = appSocialImage(publicPath, brand);
   const pageImage = productImage ?? cmsRoute?.ogImage ?? ogImage ?? cms?.ogImage;
   const image = pageImage
     ? pageImage.startsWith('/')
@@ -111,8 +124,9 @@ export default function SEO({
   const hasSocialCover = productImage !== undefined || image === defaultOgImage;
 
   const fullTitle =
-    canonicalPath === '/' ? metaTitle : `${normalizeSeoTitle(metaTitle, siteName)} | ${siteName}`;
-  const canonicalUrl = externalCanonicalUrl ?? buildLocalizedUrl(origin, canonicalPath, locale);
+    publicPath === '/' ? metaTitle : `${normalizeSeoTitle(metaTitle, siteName)} | ${siteName}`;
+  const canonicalUrl =
+    externalCanonicalUrl ?? buildLocalizedUrl(origin, publicPath, canonicalLocale);
   // Advertise only locales that actually have translations. `enabled` is an
   // editorial "show in the picker" toggle that defaults to true, so it says
   // nothing about whether `/<code>/…` would render anything but an English
@@ -148,7 +162,7 @@ export default function SEO({
   const breadcrumbs =
     !noIndex && !externalCanonicalUrl && brand === 'oxy'
       ? breadcrumbList(canonicalPath, normalizeSeoTitle(metaTitle, siteName), (path) =>
-          buildLocalizedUrl(origin, path, locale),
+          buildLocalizedUrl(origin, path, canonicalLocale),
         )
       : null;
 
@@ -171,14 +185,14 @@ export default function SEO({
           key={`hreflang-${code}`}
           rel="alternate"
           hrefLang={code}
-          href={buildLocalizedUrl(origin, canonicalPath, code)}
+          href={buildLocalizedUrl(origin, publicPath, code)}
         />
       ))}
       {hreflangCodes.length > 0 && (
         <link
           rel="alternate"
           hrefLang="x-default"
-          href={buildLocalizedUrl(origin, canonicalPath, DEFAULT_LOCALE)}
+          href={buildLocalizedUrl(origin, publicPath, DEFAULT_LOCALE)}
         />
       )}
 

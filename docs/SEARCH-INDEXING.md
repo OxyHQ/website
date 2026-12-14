@@ -96,6 +96,18 @@ served a byte-identical copy of the English page. At 2,087 of 2,217 routes,
 mirrored across two locales, that was ~4,200 duplicate URLs competing for the
 crawl budget the real pages were waiting for.
 
+FairCoin is its own language set. Its landing and wallet copy lives in
+`src/components/faircoin/copy/`, not in the site dictionaries, so
+`src/lib/faircoin-locales.ts` says which languages those pages and the
+participation pages are written in (English, Spanish, Catalan). Every other
+FairCoin URL under a locale prefix 301s to English from
+`functions/_middleware.ts`: fairco.in serves these pages at its root, where a
+`_redirects` rule for `/faircoin/*` cannot reach. A document keeps its own
+translated head at the edge; CMS SEO text is default-language only.
+
+The canonical URL follows the address, never the reader's language preference,
+and on fairco.in it never carries `/faircoin`.
+
 Two more locale rules:
 
 - **hreflang is reciprocal.** Every page in the set must list the whole set,

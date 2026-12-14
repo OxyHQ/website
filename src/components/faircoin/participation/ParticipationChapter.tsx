@@ -2,7 +2,8 @@ import { Button } from '@oxy.so/bloom/button';
 import { BrandScope } from '../../../theme/BrandScope';
 import { Link } from '../../../lib/navigation';
 import { useTranslation } from '../../../lib/i18n';
-import { PARTICIPATION_GUTTER, useParticipationHref } from './shared';
+import { useFairCoinHref } from '../copy';
+import { PARTICIPATION_GUTTER } from './shared';
 
 /**
  * Continue the final dark chapter in normal document flow. Deliberately outside
@@ -10,7 +11,7 @@ import { PARTICIPATION_GUTTER, useParticipationHref } from './shared';
  */
 export default function ParticipationChapter() {
   const { t } = useTranslation();
-  const href = useParticipationHref();
+  const href = useFairCoinHref();
   const className = `faircoin-editorial-dark ${PARTICIPATION_GUTTER} relative bg-primary-foreground py-20 text-foreground lg:py-32`;
   return (
     <BrandScope className={className}>

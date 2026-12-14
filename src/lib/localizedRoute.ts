@@ -1,5 +1,6 @@
 import { hasLegalTranslation, LEGAL_TRANSLATION_LOCALES } from './transparency';
 import { DEFAULT_LOCALE } from './i18n/types';
+import { hasFaircoinTranslation } from './faircoin-locales';
 
 /**
  * Which routes exist in a locale other than the default — the single authority
@@ -47,6 +48,7 @@ export const UNTRANSLATED_PREFIXES: readonly string[] = [
  */
 export function hasLocalizedVariants(path: string, locale?: string): boolean {
   const normalized = path.replace(/\/+$/, '') || '/';
+  if (/^\/faircoin(?=\/|$)/.test(normalized)) return hasFaircoinTranslation(normalized, locale);
   const legalSlug = /^\/transparency\/legal\/([^/]+)$/.exec(normalized)?.[1];
   if (legalSlug && hasLegalTranslation(legalSlug, LEGAL_TRANSLATION_LOCALES[0]!)) {
     return (

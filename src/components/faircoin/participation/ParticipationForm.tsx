@@ -16,7 +16,7 @@ import {
 } from '../../../../server/contracts/faircoinApplication';
 import { BrandScope } from '../../../theme/BrandScope';
 import { Link } from '../../../lib/navigation';
-import { useParticipationHref } from './shared';
+import { useFairCoinHref } from '../copy';
 
 type FormState = {
   projectName: string;
@@ -72,7 +72,7 @@ const EMPTY_FORM: FormState = {
  */
 export default function ParticipationForm() {
   const { t } = useTranslation();
-  const href = useParticipationHref();
+  const href = useFairCoinHref();
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const {
     data: status,
