@@ -415,7 +415,7 @@ describe('the CrowdSource legal documents', () => {
     },
     {
       slug: 'crowdsource-integrators',
-      title: 'CrowdSource reputation — legal rules for integrators',
+      title: 'Ethos by Oxy — legal rules for CrowdSource integrators',
     },
     { slug: 'crowdsource-catalog', title: 'Points Catalog — Legal Rules' },
     { slug: 'crowdsource-council', title: 'Council Collaboration Agreement (Template)' },

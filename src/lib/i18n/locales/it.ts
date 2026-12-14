@@ -1198,7 +1198,7 @@ const it = {
       'Il tuo account Oxy e le app gratuite e source-available (codice pubblico) sono per tutti. Gli abbonamenti aggiungono strumenti e capacità. Oxy è senza pubblicità e la verifica non è mai in vendita.',
     faqVerificationQuestion: 'Posso pagare per un badge di verifica?',
     faqVerificationAnswer:
-      'La verifica non si vende e non è inclusa in nessun piano: si guadagna con il tuo Ethos di Oxy. Se un account già verificato paga Mention Plus, il suo segno di spunta diventa dorato («Verificato per Ethos · abbonato a Plus»). Se smette di pagare, torna al colore standard e, se perde la verifica, perde il segno di spunta anche continuando a pagare.',
+      'La verifica non si vende e non è inclusa in nessun piano: si guadagna con Ethos by Oxy. Se un account già verificato paga Mention Plus, il suo segno di spunta diventa dorato («Verificato per Ethos · abbonato a Plus»). Se smette di pagare, torna al colore standard e, se perde la verifica, perde il segno di spunta anche continuando a pagare.',
     faqAdsQuestion: 'Si possono pagare pubblicità o più visibilità?',
     faqAdsAnswer:
       'Oxy è senza pubblicità al 100%, anche su Free: non vendiamo pubblicità, posizionamenti sponsorizzati né i tuoi dati. Su Mention chiunque può pagare Boost, che dà più peso a un post nei consigli; puoi nascondere i consigli potenziati in Impostazioni. Gli abbonamenti e Boost non comprano mai verifica, Ethos o moderazione preferenziale. Gli strumenti gratuiti esistenti, la sicurezza e l’esportazione dei dati restano gratuiti.',

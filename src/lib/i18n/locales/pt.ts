@@ -1201,7 +1201,7 @@ const pt = {
       'Sua conta Oxy e os apps gratuitos e source-available (código público) são para todos. As assinaturas adicionam ferramentas e capacidade. Oxy não tem anúncios, e a verificação nunca está à venda.',
     faqVerificationQuestion: 'Posso pagar por um selo de verificação?',
     faqVerificationAnswer:
-      'A verificação não é vendida nem está incluída em nenhum plano: ela é conquistada com o seu Oxy Ethos. Se uma conta já verificada pagar o Mention Plus, o seu selo fica dourado (“Verificado por Ethos · assinante Plus”). Se deixar de pagar, ele volta à cor padrão e, se perder a verificação, perde o selo mesmo continuando a pagar.',
+      'A verificação não é vendida nem está incluída em nenhum plano: ela é conquistada com Ethos by Oxy. Se uma conta já verificada pagar o Mention Plus, o seu selo fica dourado (“Verificado por Ethos · assinante Plus”). Se deixar de pagar, ele volta à cor padrão e, se perder a verificação, perde o selo mesmo continuando a pagar.',
     faqAdsQuestion: 'É possível pagar por anúncios ou mais visibilidade?',
     faqAdsAnswer:
       'Oxy é 100% sem anúncios, inclusive no Free: não vendemos anúncios, posicionamento patrocinado nem os seus dados. No Mention, qualquer pessoa pode pagar pelo Boost, que dá mais peso a uma publicação nas recomendações; você pode ocultar as recomendações impulsionadas em Configurações. As assinaturas e o Boost nunca compram verificação, Ethos nem moderação preferencial. As ferramentas gratuitas existentes, a segurança e a exportação de dados continuam gratuitas.',

@@ -168,6 +168,22 @@ export const LEGAL_PAGES: readonly LegalPageSpec[] = [
     sectionCount: 12,
     anchors: {},
     translations: LEGAL_TRANSLATION_LOCALES,
+    // The headings published until 14 December 2026, before "Reputation" was
+    // renamed to Ethos in the title and in section 1.
+    restructuredFrom: [
+      'CrowdSource reputation — legal rules for integrators',
+      '1. Where reputation lives',
+      '2. Before you get a key',
+      '3. Users and consent',
+      '4. What you may send',
+      '5. How points are calculated',
+      '6. Juries, appeals and notices',
+      '7. Anti-collusion (you must enforce the evidence side)',
+      '8. Prohibited use',
+      '9. Councils',
+      '10. Mentions of the gold check',
+      '11. Contact',
+    ],
   },
   {
     file: 'crowdsource-catalog.cms.json',

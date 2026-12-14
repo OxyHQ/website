@@ -132,7 +132,7 @@ describe('transparency document migration', () => {
       'Right of withdrawal (14 days)',
       'Immediate access',
       'I request immediate access to the credits and I acknowledge that I lose my 14-day right of withdrawal',
-      'Paid plans never buy safety or reputation',
+      'Paid plans never buy safety or Ethos',
     ]) {
       expect(paid).toContain(phrase);
     }

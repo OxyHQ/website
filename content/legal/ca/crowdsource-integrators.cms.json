@@ -1,21 +1,21 @@
 {
   "slug": "legal-crowdsource-integrators",
   "locale": "ca",
-  "sourceHash": "41840bf753315606405c4997f4852e720e1ac28d1c26c1dd9659f1ae60cb25a8",
-  "title": "Reputació de CrowdSource — regles legals per a integradors",
-  "description": "Les regles legals vinculants per a les aplicacions, els llocs web i els serveis que envien esdeveniments a CrowdSource o llegeixen la reputació d'Oxy.",
+  "sourceHash": "18b51bc99d3effec6a48b02d5426b45eaec989aa5f56147ffade4f29b407d71b",
+  "title": "Ethos d'Oxy — regles legals per a integradors de CrowdSource",
+  "description": "Les regles legals vinculants per a les aplicacions, els llocs web i els serveis que envien esdeveniments a CrowdSource o llegeixen Ethos d'Oxy.",
   "sections": [
     {
       "type": "text",
       "order": 0,
-      "content": "<p><strong>Versió 1.0</strong> — 3 de desembre de 2026 (Europe/Madrid). Aquesta pàgina resumeix les regles legals vinculants per a les aplicacions, els llocs web i altres serveis que envien esdeveniments a CrowdSource o llegeixen la reputació d'Oxy. Els textos complets són els Termes de CrowdSource, l'Avís de privadesa de CrowdSource, els Termes de l'API i el DPA, i les regles legals del Catàleg de punts, publicats per <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
-      "heading": "Reputació de CrowdSource — regles legals per a integradors"
+      "content": "<p><strong>Versió 1.0</strong> — 14 de desembre de 2026 (Europe/Madrid). Aquesta pàgina resumeix les regles legals vinculants per a les aplicacions, els llocs web i altres serveis que envien esdeveniments a CrowdSource o llegeixen Ethos d'Oxy. Els textos complets són els Termes de CrowdSource, l'Avís de privadesa de CrowdSource, els Termes de l'API i el DPA, i les regles legals del Catàleg de punts, publicats per <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
+      "heading": "Ethos d'Oxy — regles legals per a integradors de CrowdSource"
     },
     {
       "type": "text",
       "order": 1,
-      "content": "<p>La reputació es calcula i s'emmagatzema només al backend de CrowdSource. La teva aplicació no suma, resta ni guarda punts d'Oxy. Envies un <strong>tipus d'acció genèric</strong> del Catàleg públic, juntament amb les proves, mitjançant l'SDK oficial (<code>@crowdsource.you/core</code> o el successor que Oxy publiqui). Les decisions tornen en un <strong>webhook signat</strong>, que has de verificar.</p>",
-      "heading": "1. On resideix la reputació"
+      "content": "<p>Ethos es calcula i s'emmagatzema només al backend de CrowdSource. La teva aplicació no suma, resta ni guarda punts d'Oxy. Envies un <strong>tipus d'acció genèric</strong> del Catàleg públic, juntament amb les proves, mitjançant l'SDK oficial (<code>@crowdsource.you/core</code> o el successor que Oxy publiqui). Les decisions tornen en un <strong>webhook signat</strong>, que has de verificar.</p>",
+      "heading": "1. On resideix Ethos"
     },
     {
       "type": "text",
@@ -26,7 +26,7 @@
     {
       "type": "text",
       "order": 3,
-      "content": "<ul><li>Puntuar una persona en un servei de tercers requereix que aquesta persona <strong>iniciï sessió amb un compte d'Oxy</strong> i accepti la pantalla de consentiment estàndard (no l'alteris).</li><li><strong>Sense compte d'Oxy no hi ha reputació d'Oxy.</strong> Pots continuar moderant dins del teu propi servei (per exemple, amagar un comentari).</li><li>Només pots <strong>llegir</strong> la reputació d'un usuari amb el seu permís, per a la finalitat que has declarat. No hi ha cap consulta pública anònima. No revenguis la reputació ni creïs perfils a l'ombra.</li></ul>",
+      "content": "<ul><li>Puntuar una persona en un servei de tercers requereix que aquesta persona <strong>iniciï sessió amb un compte d'Oxy</strong> i accepti la pantalla de consentiment estàndard (no l'alteris).</li><li><strong>Sense compte d'Oxy no hi ha Ethos.</strong> Pots continuar moderant dins del teu propi servei (per exemple, amagar un comentari).</li><li>Només pots <strong>llegir</strong> l'Ethos d'un usuari amb el seu permís, per a la finalitat que has declarat. No hi ha cap consulta pública anònima. No revenguis Ethos ni creïs perfils a l'ombra.</li></ul>",
       "heading": "3. Usuaris i consentiment"
     },
     {
@@ -56,7 +56,7 @@
     {
       "type": "text",
       "order": 8,
-      "content": "<p><strong>No has</strong> d'utilitzar la reputació d'Oxy per prendre o fonamentar decisions sobre <strong>crèdit, ocupació, assegurances, accés a l'habitatge, immigració o actuació policial</strong>. És una condició essencial. Els serveis propis d'Oxy només poden tenir en compte la reputació amb revisió humana o d'un jurat i un dret d'impugnació (art. 22 del RGPD).</p><p>No demanis un augment del pes, un valor privat del Catàleg ni la puntuació de res del que figura com a \"mai no puntuat\" a les regles legals del Catàleg (motius protegits, opinions, salut, pagaments, Plus, deutes controvertits, deutes o sancions municipals, ús de serveis públics, exercici de drets o el fet de ser denunciat).</p>",
+      "content": "<p><strong>No has</strong> d'utilitzar Ethos d'Oxy per prendre o fonamentar decisions sobre <strong>crèdit, ocupació, assegurances, accés a l'habitatge, immigració o actuació policial</strong>. És una condició essencial. Els serveis propis d'Oxy només poden tenir en compte Ethos amb revisió humana o d'un jurat i un dret d'impugnació (art. 22 del RGPD).</p><p>No demanis un augment del pes, un valor privat del Catàleg ni la puntuació de res del que figura com a \"mai no puntuat\" a les regles legals del Catàleg (motius protegits, opinions, salut, pagaments, Plus, deutes controvertits, deutes o sancions municipals, ús de serveis públics, exercici de drets o el fet de ser denunciat).</p>",
       "heading": "8. Ús prohibit"
     },
     {

@@ -220,9 +220,9 @@ try {
         27,
         'section-25',
         '24. Payments for merchants and wallets',
-        '12 December 2026',
+        '14 December 2026',
       ],
-      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '12 December 2026'],
+      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '14 December 2026'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
       assert.equal(response?.status(), 200);
@@ -269,7 +269,7 @@ try {
         // 23.4.3 is a paragraph of section 23, not a heading: 23.5 keeps its place.
         assert.equal(
           await staticPage.locator('#section-24-heading-5').textContent(),
-          '23.5 Paid plans never buy reputation or reach',
+          '23.5 Paid plans never buy Ethos or reach',
         );
         assert.equal(
           await staticPage
@@ -289,7 +289,7 @@ try {
         );
         assert.equal(
           await staticPage.locator('#section-26-heading-6').textContent(),
-          '25.6 Paid promotion and reputation in bundles',
+          '25.6 Paid promotion and Ethos in bundles',
         );
         assert.equal(
           await staticPage

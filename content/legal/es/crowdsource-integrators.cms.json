@@ -1,21 +1,21 @@
 {
   "slug": "legal-crowdsource-integrators",
   "locale": "es",
-  "sourceHash": "41840bf753315606405c4997f4852e720e1ac28d1c26c1dd9659f1ae60cb25a8",
-  "title": "Reputación de CrowdSource — reglas legales para integradores",
-  "description": "Las reglas legales vinculantes para las apps, sitios y servicios que envían eventos a CrowdSource o leen la reputación de Oxy.",
+  "sourceHash": "18b51bc99d3effec6a48b02d5426b45eaec989aa5f56147ffade4f29b407d71b",
+  "title": "Ethos de Oxy — reglas legales para integradores de CrowdSource",
+  "description": "Las reglas legales vinculantes para las apps, sitios y servicios que envían eventos a CrowdSource o leen Ethos de Oxy.",
   "sections": [
     {
       "type": "text",
       "order": 0,
-      "content": "<p><strong>Versión 1.0</strong> — 3 de diciembre de 2026 (Europe/Madrid). Esta página resume las reglas legales vinculantes para las apps, sitios y otros servicios que envían eventos a CrowdSource o leen la reputación de Oxy. Los textos completos son los Términos de CrowdSource, el Aviso de privacidad de CrowdSource, los Términos de API y el Encargo de tratamiento, y las reglas legales del Catálogo de puntos, publicados por <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
-      "heading": "Reputación de CrowdSource — reglas legales para integradores"
+      "content": "<p><strong>Versión 1.0</strong> — 14 de diciembre de 2026 (Europe/Madrid). Esta página resume las reglas legales vinculantes para las apps, sitios y otros servicios que envían eventos a CrowdSource o leen Ethos de Oxy. Los textos completos son los Términos de CrowdSource, el Aviso de privacidad de CrowdSource, los Términos de API y el Encargo de tratamiento, y las reglas legales del Catálogo de puntos, publicados por <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
+      "heading": "Ethos de Oxy — reglas legales para integradores de CrowdSource"
     },
     {
       "type": "text",
       "order": 1,
-      "content": "<p>La reputación se calcula y se guarda únicamente en el backend de CrowdSource. Tu app no suma, resta ni conserva puntos de Oxy. Tú envías un <strong>tipo de acción genérico</strong> del Catálogo público, más la evidencia, a través del SDK oficial (<code>@crowdsource.you/core</code> o el sucesor que Oxy publique). Las decisiones vuelven en un <strong>webhook firmado</strong>, que debes verificar.</p>",
-      "heading": "1. Dónde reside la reputación"
+      "content": "<p>Ethos se calcula y se guarda únicamente en el backend de CrowdSource. Tu app no suma, resta ni conserva puntos de Oxy. Tú envías un <strong>tipo de acción genérico</strong> del Catálogo público, más la evidencia, a través del SDK oficial (<code>@crowdsource.you/core</code> o el sucesor que Oxy publique). Las decisiones vuelven en un <strong>webhook firmado</strong>, que debes verificar.</p>",
+      "heading": "1. Dónde reside Ethos"
     },
     {
       "type": "text",
@@ -26,7 +26,7 @@
     {
       "type": "text",
       "order": 3,
-      "content": "<ul><li>Para puntuar a una persona en un servicio de un tercero, esa persona debe <strong>iniciar sesión con una cuenta Oxy</strong> y aceptar la pantalla de consentimiento estándar (no la alteres).</li><li><strong>Sin cuenta Oxy no hay reputación de Oxy.</strong> Puedes seguir moderando dentro de tu propio servicio (por ejemplo, ocultar un comentario).</li><li>Puedes <strong>leer</strong> la reputación de un usuario solo con el permiso de ese usuario, para la finalidad que indicaste. No hay consulta pública anónima. No revendas la reputación ni crees un perfil en la sombra.</li></ul>",
+      "content": "<ul><li>Para puntuar a una persona en un servicio de un tercero, esa persona debe <strong>iniciar sesión con una cuenta Oxy</strong> y aceptar la pantalla de consentimiento estándar (no la alteres).</li><li><strong>Sin cuenta Oxy no hay Ethos.</strong> Puedes seguir moderando dentro de tu propio servicio (por ejemplo, ocultar un comentario).</li><li>Puedes <strong>leer</strong> el Ethos de un usuario solo con el permiso de ese usuario, para la finalidad que indicaste. No hay consulta pública anónima. No revendas Ethos ni crees un perfil en la sombra.</li></ul>",
       "heading": "3. Usuarios y consentimiento"
     },
     {
@@ -56,7 +56,7 @@
     {
       "type": "text",
       "order": 8,
-      "content": "<p><strong>No debes</strong> usar la reputación de Oxy para adoptar o fundamentar decisiones sobre <strong>crédito, empleo, seguros, acceso a vivienda, inmigración o policía</strong>. Esta es una cláusula esencial. Los propios servicios de Oxy solo pueden tener en cuenta la reputación con revisión humana o del jurado y derecho a impugnar (RGPD art. 22).</p><p>No solicites un aumento de peso, un valor privado en el Catálogo ni la puntuación de nada que figure como «nunca se puntúa» en las reglas legales del Catálogo (motivos protegidos, opiniones, salud, pagos, Plus, deudas discutidas, deudas o sanciones municipales, uso de servicios públicos, ejercicio de derechos o haber sido reportado).</p>",
+      "content": "<p><strong>No debes</strong> usar Ethos de Oxy para adoptar o fundamentar decisiones sobre <strong>crédito, empleo, seguros, acceso a vivienda, inmigración o policía</strong>. Esta es una cláusula esencial. Los propios servicios de Oxy solo pueden tener en cuenta Ethos con revisión humana o del jurado y derecho a impugnar (RGPD art. 22).</p><p>No solicites un aumento de peso, un valor privado en el Catálogo ni la puntuación de nada que figure como «nunca se puntúa» en las reglas legales del Catálogo (motivos protegidos, opiniones, salud, pagos, Plus, deudas discutidas, deudas o sanciones municipales, uso de servicios públicos, ejercicio de derechos o haber sido reportado).</p>",
       "heading": "8. Uso prohibido"
     },
     {

@@ -196,7 +196,7 @@ function TrustScene({ deck }: { deck: readonly HomiioListing[] }) {
       <div className="text-center sm:max-w-[230px] sm:text-left">
         <SceneHeading>Trusted Score system</SceneHeading>
         <SceneText>
-          Powered by Oxy Ethos, Homiio highlights trustworthy users and properties, and reveals
+          With Ethos by Oxy, Homiio highlights trustworthy users and properties, and reveals
           unethical behavior.
         </SceneText>
       </div>
