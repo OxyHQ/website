@@ -438,6 +438,63 @@ const ca = {
     resources: 'Recursos',
     bannerDefault: 'Descobreix Bloom, el sistema de disseny d’Oxy.',
   },
+  sustain: {
+    seoTitle: 'Dona suport a Oxy',
+    seoDescription:
+      'Com donar suport a la feina: patrocini, contribucions i els programes que mantenen la infraestructura oberta.',
+    heroBadge: 'Finançar Oxy',
+    heroTitle: "Com es finança Oxy. T'ho expliquem.",
+    heroSubtitle:
+      'La majoria de plataformes venen la teva atenció a anunciants. Nosaltres venem un producte pel qual val la pena pagar. Aquesta pàgina explica com les subscripcions i les donacions mantenen Oxy en marxa sense comprometre la teva privadesa.',
+    subscribeToPlan: 'Subscriu-te a un pla',
+    makeDonation: 'Fes una donació',
+    whyHeading: 'Per què existeix aquesta pàgina',
+    whyP1:
+      'Mantenir una plataforma que respecta la teva privadesa costa diners de veritat: servidors, ample de banda, enginyeria, auditories de seguretat, compliment legal. Moltes empreses ho paguen venent les dades i l’atenció de les persones. Nosaltres triem un altre camí.',
+    whyP2:
+      'En lloc d’això, demanem a qui fa servir Oxy que el financi directament. Subscripcions, donacions i col·laboracions: diners sense condicions i sense cap incentiu per espiar ningú.',
+    whyP3:
+      "L'objectiu és senzill: arribar a la sostenibilitat plena perquè Oxy pugui funcionar indefinidament amb el que paguen les persones que el fan servir.",
+    commitmentHeading: 'El nostre compromís.',
+    commitmentSubheading:
+      'Sis promeses que defineixen com finançam Oxy i el que mai no posarem en risc.',
+    commitment1Title: 'Finançat per qui el fa servir',
+    commitment1Body:
+      'Oxy obté els ingressos de subscripcions, donacions i col·laboracions. Les teves dades mai són el producte, i ningú ens paga per posar-te res al davant.',
+    commitment2Title: 'Sense venda de dades',
+    commitment2Body:
+      'Les teves dades mai es venen, es comparteixen ni s’usen per elaborar perfils. Ni ara, ni si tenim dificultats, ni si ens ho proposa un comprador. No és negociable.',
+    commitment3Title: 'Transparència total',
+    commitment3Body:
+      'Diem amb claredat com es finança Oxy i quines coses no el financen mai. Sense floritures i sense cap xifra que no puguem defensar.',
+    commitment4Title: 'Finançat per la comunitat',
+    commitment4Body:
+      'Cada subscriptor i donant manté Oxy independent. Sense pressió d’inversors per monetitzar l’atenció.',
+    commitment5Title: 'Full de ruta obert',
+    commitment5Body:
+      'Qui ens dona suport influeix en el que construïm després. Les persones que financen Oxy tenen veu en el seu rumb, no els anunciants ni els inversors.',
+    commitment6Title: 'Sostenible per disseny',
+    commitment6Body:
+      'Optimitzem per a dècades, no per a trimestres. Operacions àgils, infraestructura avorrida i res de créixer a qualsevol preu. Oxy hauria de sobreviure als seus fundadors.',
+    helpHeading: 'Com pots ajudar',
+    helpContent:
+      'Cada subscripció compta. Si fas servir Oxy i et resulta valuós, un pla de pagament és el que més ajuda. Si un pla no és per a tu, una donació puntual també ajuda. I si els diners no són una opció, fer servir Oxy i parlar-ne a altres persones importa més del que et penses.',
+    subscribeTitle: 'Subscriu-te',
+    subscribeBody:
+      'Tria el pla que t’encaixi. Cada subscriptor finança directament el desenvolupament i la infraestructura.',
+    viewPlans: 'Veure plans',
+    donateTitle: 'Dona',
+    donateBody: 'Puntual o recurrent. Cada donació manté Oxy independent.',
+    donateNow: 'Dona ara',
+    spreadTitle: 'Difon-ho',
+    spreadBody:
+      'Explica-ho a un amic, escriu sobre nosaltres o simplement continua fent servir Oxy. Oxy creix gràcies a les persones.',
+    referralProgram: 'Programa de referits',
+    ctaHeading: 'Mantén Oxy independent.',
+    ctaSubheading: 'Subscriu-te, dona o difon-ho. Cada gest ens ajuda a seguir sent independents.',
+    subscribe: 'Subscriu-me',
+    donate: 'Dona',
+  },
   nav: {
     about: 'Sobre Oxy',
     ai: 'IA',

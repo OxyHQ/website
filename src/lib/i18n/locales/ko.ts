@@ -426,6 +426,7 @@ const ko = {
     resources: '리소스',
     bannerDefault: 'Oxy의 디자인 시스템, Bloom을 만나보세요.',
   },
+  sustain: en.sustain,
   nav: {
     ...en.nav,
     platform: '플랫폼',

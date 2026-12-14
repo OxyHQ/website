@@ -421,6 +421,7 @@ const zh = {
     resources: '资源',
     bannerDefault: '认识 Bloom，Oxy 的设计系统。',
   },
+  sustain: en.sustain,
   nav: {
     ...en.nav,
     platform: '平台',

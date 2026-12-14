@@ -10,12 +10,13 @@ import KeepUpToDateSection from '../components/sections/KeepUpToDateSection';
 import { usePage, type PageSection } from '../api/hooks';
 import { sectionContent, sectionHeading, sectionSubheading } from '../lib/cmsSections';
 import { AnimatedTitle } from '../components/ui/AnimatedTitle';
+import { useTranslation, DEFAULT_LOCALE } from '../lib/i18n';
 import { DashedHLine, DashedVLines } from '../components/ui/GridDecoration';
 
 /* ──────────────────────────────────────────────
  * /sustain
  *
- * Public "we will never ship ads" commitment page. Backed by the CMS
+ * Public page on how Oxy is funded. Backed by the CMS
  * `pages/sustain` document. Every section falls back to constant
  * copy when the CMS document is missing or the relevant section
  * hasn't been populated, so the page renders identically on fresh
@@ -26,70 +27,19 @@ import { DashedHLine, DashedVLines } from '../components/ui/GridDecoration';
  * Dashed rule helpers match CompanyPage.
  * ──────────────────────────────────────────── */
 
-/* ── Fallback copy ── */
-
-const DEFAULT_HERO_BADGE = 'Funding Oxy';
-const DEFAULT_HERO_TITLE = "We will never ship ads. Here's how.";
-const DEFAULT_HERO_SUBTITLE =
-  'Most platforms sell your attention to advertisers. We sell a product worth paying for. This page explains how subscriptions and donations keep Oxy running without compromising your privacy.';
-
-const DEFAULT_WHY_HEADING = 'Why this page exists';
-const DEFAULT_WHY_CONTENT =
-  'Running a platform that respects your privacy costs real money — servers, bandwidth, engineering, security audits, legal compliance. Most companies cover those costs by selling ads, which means selling your data and your attention. We refuse.\n\nInstead, we ask the people who use Oxy to fund it directly. Subscriptions, donations, and partnerships — money that comes with no strings attached and no incentive to spy on anyone. The goal is simple: reach full sustainability so Oxy can run indefinitely without ever needing ads.';
-
-const DEFAULT_COMMITMENT_HEADING = 'Our commitment';
-const DEFAULT_COMMITMENT_SUBHEADING =
-  "Six promises that define how we fund Oxy — and what we'll never compromise.";
-
 interface Commitment {
   title: string;
   description: string;
 }
 
-const DEFAULT_COMMITMENTS: Commitment[] = [
-  {
-    title: 'No ads, ever',
-    description:
-      'We will never show ads in any Oxy product. Not "privacy-friendly" ads, not "contextual" ads, not sponsored content disguised as features. Zero.',
-  },
-  {
-    title: 'No data sales',
-    description:
-      "Your data is never sold, shared, or used for profiling. Not now, not if we're struggling, not if an acquirer offers. This is non-negotiable.",
-  },
-  {
-    title: 'Full transparency',
-    description:
-      'We say plainly how Oxy is funded and what it is never funded by. No spin, and no figure we cannot stand behind.',
-  },
-  {
-    title: 'Community-funded',
-    description:
-      'Every subscriber and donor keeps Oxy independent. No VC pressure to monetize attention, no board pushing for ad revenue.',
-  },
-  {
-    title: 'Open roadmap',
-    description:
-      'Supporters shape what we build next. The people who fund Oxy get a voice in its direction, not advertisers and not investors.',
-  },
-  {
-    title: 'Sustainable by design',
-    description:
-      'We optimize for decades, not quarters. Lean operations, boring infrastructure, no growth-at-all-costs. Oxy should outlive its founders.',
-  },
-];
-
-const DEFAULT_HELP_HEADING = 'How you can help';
-const DEFAULT_HELP_CONTENT =
-  "Every subscription counts. If you use Oxy and find it valuable, a paid plan is the single most impactful thing you can do. If a plan isn't right for you, a one-time donation helps too. And if money isn't an option, just using Oxy and telling others about it matters more than you think.";
-
-const DEFAULT_CTA_HEADING = 'Keep Oxy ad-free.';
-const DEFAULT_CTA_SUBHEADING =
-  'Subscribe, donate, or spread the word. Every bit helps us stay independent.';
-
 const DONATE_URL = 'https://opencollective.com/oxy';
 
 /* ── CMS helpers (mirrors CompanyArticlePage) ── */
+
+/** A heading ends in one full stop, whether or not its text already has it. */
+function withFullStop(heading: string): string {
+  return /[.!?]$/.test(heading) ? heading : `${heading}.`;
+}
 
 /**
  * Parse a "commitment" section's items into strongly-typed Commitment objects.
@@ -113,43 +63,57 @@ function parseCommitments(sections: PageSection[], fallback: Commitment[]): Comm
 /* ── Page ── */
 
 export default function SustainPage() {
+  const { t, locale } = useTranslation();
   const { data: pageData } = usePage('sustain');
-  const sections = pageData?.sections ?? [];
+  // The CMS document is English: another locale reads its own dictionary.
+  const sections = locale === DEFAULT_LOCALE ? (pageData?.sections ?? []) : [];
 
-  const heroBadge = sectionContent(sections, 'hero', DEFAULT_HERO_BADGE);
-  const heroTitle = sectionHeading(sections, 'hero', DEFAULT_HERO_TITLE);
-  const heroSubtitle = sectionSubheading(sections, 'hero', DEFAULT_HERO_SUBTITLE);
+  const heroBadge = sectionContent(sections, 'hero', t('sustain.heroBadge'));
+  const heroTitle = sectionHeading(sections, 'hero', t('sustain.heroTitle'));
+  const heroSubtitle = sectionSubheading(sections, 'hero', t('sustain.heroSubtitle'));
 
-  const commitmentHeading = sectionHeading(sections, 'commitment', DEFAULT_COMMITMENT_HEADING);
+  const commitmentHeading = withFullStop(
+    sectionHeading(sections, 'commitment', t('sustain.commitmentHeading')),
+  );
   const commitmentSubheading = sectionSubheading(
     sections,
     'commitment',
-    DEFAULT_COMMITMENT_SUBHEADING,
+    t('sustain.commitmentSubheading'),
   );
-  const commitments = parseCommitments(sections, DEFAULT_COMMITMENTS);
+  const commitments = parseCommitments(
+    sections,
+    [1, 2, 3, 4, 5, 6].map((n) => ({
+      title: t(`sustain.commitment${n}Title`),
+      description: t(`sustain.commitment${n}Body`),
+    })),
+  );
 
-  const whyHeading = sectionHeading(sections, 'why', DEFAULT_WHY_HEADING);
-  const whyContent = sectionContent(sections, 'why', DEFAULT_WHY_CONTENT);
+  const whyHeading = sectionHeading(sections, 'why', t('sustain.whyHeading'));
+  const whyContent = sectionContent(
+    sections,
+    'why',
+    [t('sustain.whyP1'), t('sustain.whyP2'), t('sustain.whyP3')].join('\n\n'),
+  );
   const whyParagraphs = whyContent
     .split(/\n{2,}/)
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const helpHeading = sectionHeading(sections, 'help', DEFAULT_HELP_HEADING);
-  const helpContent = sectionContent(sections, 'help', DEFAULT_HELP_CONTENT);
+  const helpHeading = sectionHeading(sections, 'help', t('sustain.helpHeading'));
+  const helpContent = sectionContent(sections, 'help', t('sustain.helpContent'));
   const helpParagraphs = helpContent
     .split(/\n{2,}/)
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const ctaHeading = sectionHeading(sections, 'cta', DEFAULT_CTA_HEADING);
-  const ctaSubheading = sectionSubheading(sections, 'cta', DEFAULT_CTA_SUBHEADING);
+  const ctaHeading = withFullStop(sectionHeading(sections, 'cta', t('sustain.ctaHeading')));
+  const ctaSubheading = sectionSubheading(sections, 'cta', t('sustain.ctaSubheading'));
 
   return (
     <div className="flex min-h-screen max-w-screen flex-col overflow-x-clip bg-background">
       <SEO
-        title="Sustain Oxy"
-        description="How to support the work: sponsorship, contribution and the programs that keep open infrastructure maintained."
+        title={t('sustain.seoTitle')}
+        description={t('sustain.seoDescription')}
         canonicalPath="/sustain"
       />
       <Navbar />
@@ -175,7 +139,7 @@ export default function SustainPage() {
                   </p>
                   <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                     <Button variant="primary" responsive href="/one">
-                      Subscribe to a plan
+                      {t('sustain.subscribeToPlan')}
                     </Button>
                     <Button
                       variant="outline"
@@ -184,7 +148,7 @@ export default function SustainPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Make a donation
+                      {t('sustain.makeDonation')}
                     </Button>
                   </div>
                 </div>
@@ -222,7 +186,7 @@ export default function SustainPage() {
 
             <header className="grid grid-cols-12 pt-20 pb-12 max-lg:pt-16 max-lg:pb-10 justify-items-start">
               <div className="col-span-full max-w-[24em] text-pretty text-heading-responsive-sm text-start mix-blend-multiply dark:mix-blend-screen">
-                <h2 className="text-pretty inline">{commitmentHeading}.</h2>{' '}
+                <h2 className="text-pretty inline">{commitmentHeading}</h2>{' '}
                 <p className="inline text-pretty font-medium text-muted-foreground">
                   {commitmentSubheading}
                 </p>
@@ -282,14 +246,15 @@ export default function SustainPage() {
                     <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                       <RiSparklingLine width={24} height={24} fill="currentColor" aria-hidden />
                     </span>
-                    <h3 className="mt-6 text-lg font-medium text-foreground">Subscribe</h3>
+                    <h3 className="mt-6 text-lg font-medium text-foreground">
+                      {t('sustain.subscribeTitle')}
+                    </h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      Choose a plan that fits. Every subscriber directly funds development and
-                      infrastructure.
+                      {t('sustain.subscribeBody')}
                     </p>
                     <span className="mt-6 inline-flex">
                       <Button variant="outline" href="/one">
-                        View plans
+                        {t('sustain.viewPlans')}
                       </Button>
                     </span>
                   </div>
@@ -302,9 +267,11 @@ export default function SustainPage() {
                         aria-hidden
                       />
                     </span>
-                    <h3 className="mt-6 text-lg font-medium text-foreground">Donate</h3>
+                    <h3 className="mt-6 text-lg font-medium text-foreground">
+                      {t('sustain.donateTitle')}
+                    </h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      One-time or recurring. Every donation keeps Oxy independent.
+                      {t('sustain.donateBody')}
                     </p>
                     <span className="mt-6 inline-flex">
                       <Button
@@ -313,7 +280,7 @@ export default function SustainPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Donate now
+                        {t('sustain.donateNow')}
                       </Button>
                     </span>
                   </div>
@@ -321,14 +288,15 @@ export default function SustainPage() {
                     <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                       <RiMegaphoneLine width={24} height={24} fill="currentColor" aria-hidden />
                     </span>
-                    <h3 className="mt-6 text-lg font-medium text-foreground">Spread the word</h3>
+                    <h3 className="mt-6 text-lg font-medium text-foreground">
+                      {t('sustain.spreadTitle')}
+                    </h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      Tell a friend, write about us, or just keep using Oxy. Growth without ads
-                      means growth through people.
+                      {t('sustain.spreadBody')}
                     </p>
                     <span className="mt-6 inline-flex">
                       <Button variant="outline" href="/referrals">
-                        Referral program
+                        {t('sustain.referralProgram')}
                       </Button>
                     </span>
                   </div>
@@ -346,14 +314,13 @@ export default function SustainPage() {
             <div className="grid grid-cols-12">
               <div className="col-span-full py-20 max-lg:py-16">
                 <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
-                  <AnimatedTitle
-                    as="h2"
-                    className="text-balance text-heading-responsive-md"
-                  >{`${ctaHeading}.`}</AnimatedTitle>
+                  <AnimatedTitle as="h2" className="text-balance text-heading-responsive-md">
+                    {ctaHeading}
+                  </AnimatedTitle>
                   <p className="max-w-xl text-pretty text-muted-foreground">{ctaSubheading}</p>
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
                     <Button variant="primary" responsive href="/one">
-                      Subscribe
+                      {t('sustain.subscribe')}
                     </Button>
                     <Button
                       variant="outline"
@@ -362,7 +329,7 @@ export default function SustainPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Donate
+                      {t('sustain.donate')}
                     </Button>
                   </div>
                 </div>

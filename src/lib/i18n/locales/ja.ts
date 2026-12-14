@@ -434,6 +434,7 @@ const ja = {
     resources: 'リソース',
     bannerDefault: 'Oxyのデザインシステム、Bloomをご紹介。',
   },
+  sustain: en.sustain,
   nav: {
     ...en.nav,
     platform: 'プラットフォーム',

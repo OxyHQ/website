@@ -440,6 +440,7 @@ const fr = {
     resources: 'Ressources',
     bannerDefault: 'Découvrez Bloom, le système de design d’Oxy.',
   },
+  sustain: en.sustain,
   nav: {
     ...en.nav,
     platform: 'Plateforme',

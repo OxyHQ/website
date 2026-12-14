@@ -563,9 +563,8 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/initiative',
   },
   '/sustain': {
-    title: 'Sustain Oxy',
-    description:
-      'How to support the work: sponsorship, contribution and the programs that keep open infrastructure maintained.',
+    title: en.sustain.seoTitle,
+    description: en.sustain.seoDescription,
     canonicalPath: '/sustain',
   },
   '/horizon': HORIZON_SEO,

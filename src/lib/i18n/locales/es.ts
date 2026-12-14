@@ -443,6 +443,64 @@ const es = {
     resources: 'Recursos',
     bannerDefault: 'Descubre Bloom, el sistema de diseño de Oxy.',
   },
+  sustain: {
+    seoTitle: 'Sostener Oxy',
+    seoDescription:
+      'Cómo apoyar el trabajo: patrocinio, contribuciones y los programas que mantienen la infraestructura abierta.',
+    heroBadge: 'Financiar Oxy',
+    heroTitle: 'Cómo se financia Oxy. Te lo explicamos.',
+    heroSubtitle:
+      'La mayoría de las plataformas venden tu atención a anunciantes. Nosotros vendemos un producto por el que vale la pena pagar. Esta página explica cómo las suscripciones y las donaciones mantienen Oxy en marcha sin comprometer tu privacidad.',
+    subscribeToPlan: 'Suscríbete a un plan',
+    makeDonation: 'Haz una donación',
+    whyHeading: 'Por qué existe esta página',
+    whyP1:
+      'Mantener una plataforma que respeta tu privacidad cuesta dinero de verdad: servidores, ancho de banda, ingeniería, auditorías de seguridad, cumplimiento legal. Muchas empresas lo pagan vendiendo los datos y la atención de las personas. Nosotros elegimos otro camino.',
+    whyP2:
+      'En su lugar, pedimos a quienes usan Oxy que lo financien directamente. Suscripciones, donaciones y colaboraciones: dinero sin condiciones y sin ningún incentivo para espiar a nadie.',
+    whyP3:
+      'El objetivo es sencillo: llegar a la sostenibilidad plena para que Oxy pueda funcionar indefinidamente con lo que pagan quienes lo usan.',
+    commitmentHeading: 'Nuestro compromiso.',
+    commitmentSubheading:
+      'Seis promesas que definen cómo financiamos Oxy y lo que nunca pondremos en riesgo.',
+    commitment1Title: 'Financiado por quienes lo usan',
+    commitment1Body:
+      'Oxy obtiene sus ingresos de suscripciones, donaciones y colaboraciones. Tus datos nunca son el producto, y nadie nos paga por ponerte algo delante.',
+    commitment2Title: 'Sin venta de datos',
+    commitment2Body:
+      'Tus datos nunca se venden, se comparten ni se usan para elaborar perfiles. Ni ahora, ni si pasamos apuros, ni si nos lo propone un comprador. No es negociable.',
+    commitment3Title: 'Transparencia total',
+    commitment3Body:
+      'Decimos con claridad cómo se financia Oxy y qué cosas nunca lo financian. Sin adornos y sin ninguna cifra que no podamos respaldar.',
+    commitment4Title: 'Financiado por la comunidad',
+    commitment4Body:
+      'Cada suscriptor y donante mantiene a Oxy independiente. Sin presión de inversores para monetizar la atención.',
+    commitment5Title: 'Hoja de ruta abierta',
+    commitment5Body:
+      'Quienes nos apoyan influyen en lo que construimos después. Las personas que financian Oxy tienen voz en su rumbo, no los anunciantes ni los inversores.',
+    commitment6Title: 'Sostenible por diseño',
+    commitment6Body:
+      'Optimizamos para décadas, no para trimestres. Operaciones ligeras, infraestructura aburrida y nada de crecer a cualquier precio. Oxy debería sobrevivir a sus fundadores.',
+    helpHeading: 'Cómo puedes ayudar',
+    helpContent:
+      'Cada suscripción cuenta. Si usas Oxy y te resulta valioso, un plan de pago es lo que más ayuda. Si un plan no es para ti, una donación puntual también ayuda. Y si el dinero no es una opción, usar Oxy y hablar de él a otras personas importa más de lo que crees.',
+    subscribeTitle: 'Suscríbete',
+    subscribeBody:
+      'Elige el plan que te encaje. Cada suscriptor financia directamente el desarrollo y la infraestructura.',
+    viewPlans: 'Ver planes',
+    donateTitle: 'Dona',
+    donateBody: 'Puntual o recurrente. Cada donación mantiene a Oxy independiente.',
+    donateNow: 'Dona ahora',
+    spreadTitle: 'Corre la voz',
+    spreadBody:
+      'Cuéntaselo a un amigo, escribe sobre nosotros o simplemente sigue usando Oxy. Oxy crece gracias a las personas.',
+    referralProgram: 'Programa de referidos',
+    ctaHeading: 'Mantén Oxy independiente.',
+    ctaSubheading:
+      'Suscríbete, dona o corre la voz. Cada gesto nos ayuda a seguir siendo independientes.',
+    subscribe: 'Suscribirme',
+    donate: 'Donar',
+  },
   nav: {
     about: 'Acerca de',
     ai: 'IA',

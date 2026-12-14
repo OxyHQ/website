@@ -458,6 +458,62 @@ const en = {
     bannerDefault: 'Meet Bloom, Oxy’s design system.',
   },
 
+  sustain: {
+    seoTitle: 'Sustain Oxy',
+    seoDescription:
+      'How to support the work: sponsorship, contribution and the programs that keep open infrastructure maintained.',
+    heroBadge: 'Funding Oxy',
+    heroTitle: "How Oxy pays for itself. Here's how.",
+    heroSubtitle:
+      'Most platforms sell your attention to advertisers. We sell a product worth paying for. This page explains how subscriptions and donations keep Oxy running without compromising your privacy.',
+    subscribeToPlan: 'Subscribe to a plan',
+    makeDonation: 'Make a donation',
+    whyHeading: 'Why this page exists',
+    whyP1:
+      "Running a platform that respects your privacy costs real money — servers, bandwidth, engineering, security audits, legal compliance. Many companies pay for it by selling people's data and attention. We choose a different way.",
+    whyP2:
+      'Instead, we ask the people who use Oxy to fund it directly. Subscriptions, donations, and partnerships — money that comes with no strings attached and no incentive to spy on anyone.',
+    whyP3:
+      'The goal is simple: reach full sustainability so Oxy can run indefinitely on what the people who use it pay.',
+    commitmentHeading: 'Our commitment.',
+    commitmentSubheading:
+      "Six promises that define how we fund Oxy — and what we'll never compromise.",
+    commitment1Title: 'Paid for by the people who use it',
+    commitment1Body:
+      'Oxy earns its money from subscriptions, donations and partnerships. Your data is never the product, and nobody pays us to put something in front of you.',
+    commitment2Title: 'No data sales',
+    commitment2Body:
+      "Your data is never sold, shared, or used for profiling. Not now, not if we're struggling, not if an acquirer offers. This is non-negotiable.",
+    commitment3Title: 'Full transparency',
+    commitment3Body:
+      'We say plainly how Oxy is funded and what it is never funded by. No spin, and no figure we cannot stand behind.',
+    commitment4Title: 'Community-funded',
+    commitment4Body:
+      'Every subscriber and donor keeps Oxy independent. No VC pressure to monetize attention.',
+    commitment5Title: 'Open roadmap',
+    commitment5Body:
+      'Supporters shape what we build next. The people who fund Oxy get a voice in its direction, not advertisers and not investors.',
+    commitment6Title: 'Sustainable by design',
+    commitment6Body:
+      'We optimize for decades, not quarters. Lean operations, boring infrastructure, no growth-at-all-costs. Oxy should outlive its founders.',
+    helpHeading: 'How you can help',
+    helpContent:
+      "Every subscription counts. If you use Oxy and find it valuable, a paid plan is the single most impactful thing you can do. If a plan isn't right for you, a one-time donation helps too. And if money isn't an option, just using Oxy and telling others about it matters more than you think.",
+    subscribeTitle: 'Subscribe',
+    subscribeBody:
+      'Choose a plan that fits. Every subscriber directly funds development and infrastructure.',
+    viewPlans: 'View plans',
+    donateTitle: 'Donate',
+    donateBody: 'One-time or recurring. Every donation keeps Oxy independent.',
+    donateNow: 'Donate now',
+    spreadTitle: 'Spread the word',
+    spreadBody: 'Tell a friend, write about us, or just keep using Oxy. Oxy grows through people.',
+    referralProgram: 'Referral program',
+    ctaHeading: 'Keep Oxy independent.',
+    ctaSubheading: 'Subscribe, donate, or spread the word. Every bit helps us stay independent.',
+    subscribe: 'Subscribe',
+    donate: 'Donate',
+  },
   nav: {
     about: 'About',
     ai: 'AI',

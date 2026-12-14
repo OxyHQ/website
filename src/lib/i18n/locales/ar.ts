@@ -424,6 +424,7 @@ const ar = {
     resources: 'الموارد',
     bannerDefault: 'اكتشف Bloom، نظام التصميم من Oxy.',
   },
+  sustain: en.sustain,
   nav: {
     ...en.nav,
     platform: 'المنصة',
