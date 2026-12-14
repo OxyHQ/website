@@ -1,3 +1,4 @@
+import { faircoinCopy } from '../src/components/faircoin/copy/dictionaries';
 import en from '../src/lib/i18n/locales/en';
 import type { LocaleDict } from '../src/lib/i18n/types';
 
@@ -33,8 +34,15 @@ const COPY_KEYS: Record<string, readonly [string, string]> = {
 export function localizedSeoCopy(
   canonicalPath: string,
   dictionary: LocaleDict,
+  locale = 'en',
 ): { title: string; description: string } | null {
-  const keys = COPY_KEYS[canonicalPath.replace(/\/+$/, '') || '/'];
+  const path = canonicalPath.replace(/\/+$/, '') || '/';
+  // FairCoin's landing pages carry their copy with them, not in the site dictionaries.
+  const { seo } = faircoinCopy(locale);
+  if (path === '/faircoin') return { title: seo.landingTitle, description: seo.landingDescription };
+  if (path === '/faircoin/wallet')
+    return { title: seo.walletTitle, description: seo.walletDescription };
+  const keys = COPY_KEYS[path];
   if (!keys) return null;
   const read = (key: string): string => {
     let value: unknown = dictionary;

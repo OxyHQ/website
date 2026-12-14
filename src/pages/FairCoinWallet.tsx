@@ -5,6 +5,7 @@ import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 import WalletLandingContent from '../components/faircoin/wallet/WalletLandingContent';
 import { isFairCoinHost } from '../lib/host';
+import { useFairCoinCopy } from '../components/faircoin/copy';
 import {
   useFairCoinDropdowns,
   useFairCoinFooterBrand,
@@ -15,10 +16,6 @@ import {
   useFairCoinNavbarBrand,
   useFairCoinSimpleNavLinks,
 } from '../lib/faircoin-chrome';
-
-const SEO_TITLE = 'FAIRWallet, your FairCoin wallet';
-const SEO_DESCRIPTION =
-  'FAIRWallet is the official non-custodial wallet for FairCoin. Send, receive and manage FairCoin with your own keys on Android, macOS, Windows and Linux.';
 
 /**
  * `/wallet` (or `/faircoin/wallet` on oxy.so) — marketing landing for the
@@ -37,6 +34,7 @@ export default function FairCoinWalletPage() {
   const footerColumns = useFairCoinFooterColumns();
   const footerLegalLinks = useFairCoinFooterLegalLinks();
   const footerCopyright = useFairCoinFooterCopyright();
+  const { seo } = useFairCoinCopy();
 
   const rootClass =
     'faircoin-editorial flex min-h-screen max-w-screen flex-col overflow-x-clip pb-24 lg:pb-0 bg-card text-foreground';
@@ -44,7 +42,11 @@ export default function FairCoinWalletPage() {
   return (
     <BrandScope className={rootClass}>
       <div className={rootClass}>
-        <SEO title={SEO_TITLE} description={SEO_DESCRIPTION} canonicalPath="/faircoin/wallet" />
+        <SEO
+          title={seo.walletTitle}
+          description={seo.walletDescription}
+          canonicalPath="/faircoin/wallet"
+        />
         <Navbar
           transparent
           transparentOnScroll

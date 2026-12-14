@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
 import { Button } from '@oxy.so/bloom/button';
 import LandingPhone from './LandingPhone';
+import { useFairCoinCopy } from '../copy';
 
 gsap.registerPlugin(CustomEase);
 CustomEase.create('faircoinIntroQuartOut', '0.26, 1, 0.48, 1');
@@ -48,6 +49,7 @@ export default function FairCoinIntro({
   target: RefObject<HTMLDivElement | null>;
   onComplete: () => void;
 }) {
+  const { intro } = useFairCoinCopy();
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -208,7 +210,7 @@ export default function FairCoinIntro({
       ref={root}
       role="dialog"
       aria-modal="true"
-      aria-label="Welcome to FairCoin"
+      aria-label={intro.label}
       tabIndex={-1}
       className="faircoin-editorial fixed inset-0 z-[200] overflow-hidden text-foreground outline-none [font-family:'FairCoin_Editorial',sans-serif]"
     >
@@ -216,10 +218,10 @@ export default function FairCoinIntro({
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-[13.27014svh] p-[15px] min-[1025px]:flex-row min-[1025px]:justify-between min-[1025px]:gap-0 min-[1025px]:p-5">
         <div className="relative text-[42px] leading-[1.2] tracking-[-0.03em] min-[1025px]:flex-1 min-[1025px]:text-[72px]">
           <Words side="left" phase={0}>
-            The shape
+            {intro.left[0]}
           </Words>
           <Words side="left" phase={1}>
-            FairCoin
+            {intro.left[1]}
           </Words>
         </div>
         <div data-intro-spinner className="relative size-[120px] shrink-0">
@@ -237,10 +239,10 @@ export default function FairCoinIntro({
         </div>
         <div className="relative text-[42px] leading-[1.2] tracking-[-0.03em] min-[1025px]:flex-1 min-[1025px]:text-[72px]">
           <Words side="right" phase={0}>
-            of money
+            {intro.right[0]}
           </Words>
           <Words side="right" phase={1}>
-            For everyone
+            {intro.right[1]}
           </Words>
         </div>
       </div>
@@ -258,7 +260,7 @@ export default function FairCoinIntro({
       </div>
       <div data-intro-skip className="absolute right-5 top-5">
         <Button appearance="plain" tone="neutral" onClick={onComplete}>
-          Skip intro →
+          {intro.skip}
         </Button>
       </div>
     </div>

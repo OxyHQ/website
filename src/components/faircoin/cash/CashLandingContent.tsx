@@ -9,7 +9,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { Button } from '@oxy.so/bloom/button';
-import { fc } from '../../../lib/faircoin-links';
+import { useFairCoinCopy, useFairCoinHref } from '../copy';
 import { Link } from '../../../lib/navigation';
 import LandingPhone from './LandingPhone';
 import ExplorerStats from './ExplorerStats';
@@ -54,6 +54,7 @@ function Stage({
   // A fixed phone stays geometrically in view even when its mask is hidden.
   // Playback must follow its chapter, not the phone's viewport coordinates.
   const inView = useInView(section, { amount: 0.75 });
+  const { motion: motionCopy } = useFairCoinCopy();
   const content = typeof visual === 'function' ? visual(paused || !inView) : visual;
   return (
     <BrandScope
@@ -81,7 +82,7 @@ function Stage({
                     <button
                       type="button"
                       onClick={toggle}
-                      aria-label={paused ? 'Play animations' : 'Pause animations'}
+                      aria-label={paused ? motionCopy.play : motionCopy.pause}
                       aria-pressed={paused}
                       className="absolute -right-10 bottom-0 hidden lg:flex"
                     >
@@ -243,15 +244,18 @@ function EverydayGrid({ paused }: { paused: boolean }) {
   const section = useRef<HTMLElement>(null);
   const visible = useInView(section, { amount: 0.4 });
   const [transferPaused, setTransferPaused] = useState(false);
+  const { landing, motion: motionCopy } = useFairCoinCopy();
+  const href = useFairCoinHref();
+  const copy = landing.everyday;
   const items = [
     {
-      label: 'Send FairCoin directly to the people around you',
-      href: fc('/wallet/'),
+      label: copy.send,
+      href: href('/wallet/'),
       type: 'amount',
     },
-    { label: 'Hold your own coins with your own keys', href: fc('/wallet/'), type: 'keys' },
-    { label: 'Bring your values into everyday purchases', href: fc('/buy/'), type: 'tote' },
-    { label: 'Receive payments in your own wallet', href: fc('/wallet/'), type: 'notification' },
+    { label: copy.keys, href: href('/wallet/'), type: 'keys' },
+    { label: copy.purchases, href: href('/buy/'), type: 'tote' },
+    { label: copy.receive, href: href('/wallet/'), type: 'notification' },
   ];
   return (
     <BrandScope
@@ -267,13 +271,13 @@ function EverydayGrid({ paused }: { paused: boolean }) {
         <div className="lg:flex lg:h-full lg:flex-col lg:justify-center lg:pt-10">
           <div className="mb-12 flex flex-col items-start justify-between gap-7 lg:mb-[clamp(32px,9vh,84px)] lg:flex-row lg:items-end">
             <div>
-              <h2 className={TITLE}>Use money in a way that feels right.</h2>
+              <h2 className={TITLE}>{copy.title}</h2>
               <p className={`${COPY} mt-[1.75em] text-balance min-[760px]:mt-[1.111em]`}>
-                For local exchange, shared projects and the people you care about.
+                {copy.body}
               </p>
             </div>
             <Button asChild appearance="solid" size="lg">
-              <Link to={fc('/wallet/')}>Explore FairCoin</Link>
+              <Link to={href('/wallet/')}>{copy.cta}</Link>
             </Button>
           </div>
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-5">
@@ -328,9 +332,9 @@ function EverydayGrid({ paused }: { paused: boolean }) {
                             ↓
                           </span>
                           <span className="text-[4.8cqw] leading-tight">
-                            FairCoin received
+                            {copy.received}
                             <span className="mt-1 block text-[.75em] text-muted-foreground">
-                              12.50 FAIR · Just now
+                              {copy.receivedDetail}
                             </span>
                           </span>
                         </div>
@@ -345,7 +349,7 @@ function EverydayGrid({ paused }: { paused: boolean }) {
                       type="button"
                       disabled={paused}
                       aria-label={
-                        transferPaused ? 'Play transfer animation' : 'Pause transfer animation'
+                        transferPaused ? motionCopy.playTransfer : motionCopy.pauseTransfer
                       }
                       aria-pressed={transferPaused}
                       onClick={() => setTransferPaused((value) => !value)}
@@ -380,6 +384,8 @@ export default function CashLandingContent({
   const toggle = () => setPaused((p) => !p);
   useLandingMotion(root, motionPaused, ready, onToneChange);
   const controls = { paused: motionPaused, toggle };
+  const { landing, closingTitle, motion: motionCopy } = useFairCoinCopy();
+  const href = useFairCoinHref();
   return (
     <div
       ref={root}
@@ -404,8 +410,9 @@ export default function CashLandingContent({
               tabIndex={-1}
               className={`${HERO_TITLE} mb-8 w-full outline-none min-[760px]:mx-auto min-[760px]:max-w-[500px] lg:col-span-4 lg:row-start-1 lg:mx-0 lg:mb-0 lg:max-w-none`}
             >
-              Money for
-              <br />a fairer world.
+              {landing.heroTitle[0]}
+              <br />
+              {landing.heroTitle[1]}
             </h1>
             <div className="relative order-3 mx-auto mt-8 w-full max-w-[284px] lg:absolute lg:left-1/2 lg:top-[9.5svh] lg:mt-0 lg:w-[30.35vw] lg:max-w-[437px] lg:-translate-x-1/2">
               <div data-hero-device className="text-left">
@@ -416,13 +423,10 @@ export default function CashLandingContent({
               data-hero-copy
               className={`${COPY} w-full min-[760px]:mx-auto min-[760px]:max-w-[500px] lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:mx-0 lg:max-w-none`}
             >
-              <p>
-                An ethical currency for everyday exchange. FairCoin connects people, local
-                businesses and shared projects around a more cooperative economy.
-              </p>
+              <p>{landing.heroBody}</p>
               <div className="mt-8">
                 <Button asChild appearance="solid" size="lg">
-                  <Link to={fc('/wallet/')}>Get started</Link>
+                  <Link to={href('/wallet/')}>{landing.getStarted}</Link>
                 </Button>
               </div>
             </div>
@@ -431,7 +435,7 @@ export default function CashLandingContent({
             <button
               type="button"
               onClick={toggle}
-              aria-label={paused ? 'Play animations' : 'Pause animations'}
+              aria-label={paused ? motionCopy.play : motionCopy.pause}
               aria-pressed={paused}
               className="absolute bottom-5 left-5"
             >
@@ -443,104 +447,90 @@ export default function CashLandingContent({
       <Stage
         id="wallet"
         exit="wipe"
-        title="Send, receive and do more with FAIRWallet"
+        title={landing.wallet.title}
         visual={(paused) => <LandingPhone paused={paused} />}
         {...controls}
       >
-        <p>
-          Keep your FairCoin close and your keys in your hands. Manage your balance, send to a
-          friend and follow your activity in one place.
-        </p>
+        <p>{landing.wallet.body}</p>
         <Button asChild appearance="solid" size="lg">
-          <Link to={fc('/wallet/')}>Meet FAIRWallet</Link>
+          <Link to={href('/wallet/')}>{landing.wallet.cta}</Link>
         </Button>
       </Stage>
       <Stage
         id="possibilities"
-        title="Your money, shaped around your values"
+        title={landing.values.title}
         visual={<CardFan paused={motionPaused} />}
         dark
         free
         {...controls}
       >
         <ul>
-          <li>Support the people and places around you</li>
-          <li>Contribute to projects you believe in</li>
-          <li>Exchange value directly with others</li>
-          <li>Keep control of your own money</li>
+          {landing.values.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
         <Button asChild appearance="solid" size="lg">
-          <Link to={fc('/buy/')}>Get FairCoin</Link>
+          <Link to={href('/buy/')}>{landing.values.cta}</Link>
         </Button>
       </Stage>
       <EverydayGrid paused={motionPaused} />
       <Stage
         id="values"
-        title="A little more meaning in every exchange"
+        title={landing.meaning.title}
         visual={(paused) => <ObjectFilm paused={paused} />}
         {...controls}
       >
-        <p>
-          Care, cooperation and shared purpose. An ethical currency is a way to put those values
-          into everyday practice, one exchange at a time.
-        </p>
+        <p>{landing.meaning.body}</p>
         <Button asChild appearance="solid" size="lg">
-          <Link to={fc('/wallet/')}>Explore FairCoin</Link>
+          <Link to={href('/wallet/')}>{landing.meaning.cta}</Link>
         </Button>
       </Stage>
       <Stage
         id="pockets"
-        title="Make room for what matters to you"
+        title={landing.pockets.title}
         visual={(paused) => <LandingPhone screen="pockets" paused={paused} />}
         {...controls}
       >
-        <p>
-          Give your plans a place in FAIRWallet. Organize your coins into pockets for daily life,
-          shared projects and the things you want to make happen.
-        </p>
+        <p>{landing.pockets.body}</p>
         <Button asChild appearance="solid" size="lg">
-          <Link to={fc('/wallet/')}>Explore your wallet</Link>
+          <Link to={href('/wallet/')}>{landing.pockets.cta}</Link>
         </Button>
       </Stage>
       <Stage
         id="send"
-        title="Sending money, from one person to another"
+        title={landing.send.title}
         visual={(paused) => <LandingPhone screen="send" paused={paused} />}
         {...controls}
       >
         <ul>
-          <li>Send native FAIR directly to a wallet</li>
-          <li>Choose a contact or scan an address</li>
-          <li>Review the amount and network fee</li>
-          <li>Keep track of your payment activity</li>
+          {landing.send.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
         <Button asChild appearance="solid" size="lg">
-          <Link to={fc('/wallet/')}>Send FairCoin</Link>
+          <Link to={href('/wallet/')}>{landing.send.cta}</Link>
         </Button>
       </Stage>
       <Stage
         id="security"
         dark
-        title="Your keys. Your wallet. Your peace of mind."
+        title={landing.security.title}
         visual={(paused) => <LandingPhone screen="security" paused={paused} />}
         {...controls}
       >
-        <p>
-          Stay in control of your own coins. Protect access to FAIRWallet with a PIN, keep your
-          recovery phrase safe and review every payment before sending.
-        </p>
+        <p>{landing.security.body}</p>
         <Button asChild appearance="solid" size="lg">
-          <Link to={fc('/wallet/')}>Explore FAIRWallet</Link>
+          <Link to={href('/wallet/')}>{landing.security.cta}</Link>
         </Button>
       </Stage>
       <Stage
         id="community"
         exit="wipe"
-        title="A currency for people who care about each other"
+        title={landing.community.title}
         visual={
           <img
             src="/faircoin/objects/community.webp"
-            alt="An illustrative scene of an artisan in a ceramics studio"
+            alt={landing.community.imageAlt}
             width={1000}
             height={1778}
             loading="lazy"
@@ -549,12 +539,9 @@ export default function CashLandingContent({
         }
         {...controls}
       >
-        <p>
-          From a local maker to a shared community project, every exchange connects people. FairCoin
-          starts with a simple idea: money should serve the world we want to live in.
-        </p>
+        <p>{landing.community.body}</p>
         <Button asChild appearance="solid" size="lg">
-          <a href="https://github.com/FairCoinOfficial">Meet the community</a>
+          <a href="https://github.com/FairCoinOfficial">{landing.community.cta}</a>
         </Button>
       </Stage>
       <BrandScope
@@ -566,9 +553,9 @@ export default function CashLandingContent({
           className={`faircoin-editorial-dark ${GUTTER} relative bg-primary-foreground py-[60px] text-foreground lg:flex lg:h-svh lg:min-h-[650px] lg:flex-col lg:justify-center lg:py-[10svh]`}
         >
           <h2 className={`${HERO_TITLE} mb-12 max-w-[600px] lg:mb-[18svh]`}>
-            FairCoin makes
+            {closingTitle[0]}
             <br />
-            money meaningful.
+            {closingTitle[1]}
           </h2>
           <ExplorerStats />
         </section>

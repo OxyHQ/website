@@ -7,6 +7,8 @@ import {
 import { appSocialImage } from '../src/data/appSocialImages';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { serializeStructuredData } from '../src/lib/structuredData';
+import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
+import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
@@ -184,6 +186,23 @@ const onRequest: PagesFunction = async (context) => {
     response.headers.set('Cache-Control', 'no-store');
     return response;
   }
+  // A language a FairCoin page is not written in has no document of its own:
+  // send it to the English one. Here and not in `_redirects`, because fairco.in
+  // serves these pages at its root and the language set is FairCoin's, not the
+  // site's. fairco.in also has no second URL for English.
+  const faircoinPath = /^\/faircoin(?=\/|$)/.test(barePath);
+  if (
+    locale &&
+    (faircoinHost || faircoinPath) &&
+    (locale === DEFAULT_LOCALE ||
+      !hasLocalizedVariants(
+        faircoinPath ? barePath : `/faircoin${barePath === '/' ? '' : barePath}`,
+        locale,
+      ))
+  ) {
+    const target = `${withDocumentTrailingSlash(barePath)}${url.search}`;
+    return Response.redirect(new URL(target, url), 301);
+  }
   const productImage = faircoinHost ? appSocialImage(barePath, 'faircoin') : undefined;
   const productDocument =
     faircoinHost && (barePath === '/' || barePath === '/wallet')
@@ -262,7 +281,21 @@ const onRequest: PagesFunction = async (context) => {
     const seoData = await fetchSeoData(API_BASE, url.pathname, 'faircoin');
     const meta = resolveSeoOrDefault(seoData, url.pathname, url.hostname);
     const image = productImage ? new URL(productImage, meta.canonical).href : meta.ogImage;
-    const participationTitle = (value: string) => value.replace(/ \| Oxy$/, ' | FairCoin');
+    // A FairCoin document states its own title and description, in its own
+    // language. The CMS holds default-language text for one route at a time, so
+    // only such an entry replaces them; every other document gets the brand's.
+    const keepsOwnCopy =
+      (participation !== null || productDocument !== null) &&
+      !needsShell &&
+      response.status === 200 &&
+      (Boolean(locale) || !meta.matchedRoute);
+    const rebrand = (value: string) =>
+      value.replace(/ \| Oxy$/, barePath === '/' ? '' : ' | FairCoin');
+    const rebrandContent = {
+      element(el: Element) {
+        el.setAttribute('content', rebrand(el.getAttribute('content') ?? ''));
+      },
+    };
     const setContent = (value: string) => ({
       element(el: Element) {
         el.setAttribute('content', value);
@@ -272,45 +305,27 @@ const onRequest: PagesFunction = async (context) => {
     response = new HTMLRewriter()
       .on('title', {
         element(el) {
-          if (!participation) el.setInnerContent(meta.title);
+          if (!keepsOwnCopy) el.setInnerContent(meta.title);
         },
         text(chunk) {
-          if (participation) {
+          if (keepsOwnCopy) {
             titleText += chunk.text;
-            chunk.replace(chunk.lastInTextNode ? participationTitle(titleText) : '');
+            chunk.replace(chunk.lastInTextNode ? rebrand(titleText) : '');
             if (chunk.lastInTextNode) titleText = '';
           }
         },
       })
-      .on('meta[name="description"]', participation ? {} : setContent(meta.description))
-      .on(
-        'meta[property="og:title"]',
-        participation
-          ? {
-              element(el) {
-                el.setAttribute('content', participationTitle(el.getAttribute('content') ?? ''));
-              },
-            }
-          : setContent(meta.title),
-      )
-      .on('meta[property="og:description"]', participation ? {} : setContent(meta.description))
+      .on('meta[name="description"]', keepsOwnCopy ? {} : setContent(meta.description))
+      .on('meta[property="og:title"]', keepsOwnCopy ? rebrandContent : setContent(meta.title))
+      .on('meta[property="og:description"]', keepsOwnCopy ? {} : setContent(meta.description))
       .on('meta[property="og:url"]', setContent(meta.canonical))
       .on('meta[property="og:image"]', setContent(image))
-      .on('meta[property="og:image:alt"]', setContent(meta.title))
+      .on('meta[property="og:image:alt"]', keepsOwnCopy ? rebrandContent : setContent(meta.title))
       .on('meta[property="og:site_name"]', setContent(meta.siteName))
-      .on(
-        'meta[name="twitter:title"]',
-        participation
-          ? {
-              element(el) {
-                el.setAttribute('content', participationTitle(el.getAttribute('content') ?? ''));
-              },
-            }
-          : setContent(meta.title),
-      )
-      .on('meta[name="twitter:description"]', participation ? {} : setContent(meta.description))
+      .on('meta[name="twitter:title"]', keepsOwnCopy ? rebrandContent : setContent(meta.title))
+      .on('meta[name="twitter:description"]', keepsOwnCopy ? {} : setContent(meta.description))
       .on('meta[name="twitter:image"]', setContent(image))
-      .on('meta[name="twitter:image:alt"]', setContent(meta.title))
+      .on('meta[name="twitter:image:alt"]', keepsOwnCopy ? rebrandContent : setContent(meta.title))
       .on('meta[name="twitter:site"], meta[property="og:locale:alternate"]', {
         element(el) {
           el.remove();
@@ -318,7 +333,8 @@ const onRequest: PagesFunction = async (context) => {
       })
       .on('link[hreflang]', {
         element(el) {
-          const href = participation && faircoinApexHref(el.getAttribute('href') ?? '');
+          // The alternates of a FairCoin document, at their fairco.in addresses.
+          const href = faircoinApexHref(el.getAttribute('href') ?? '');
           if (href) el.setAttribute('href', `https://fairco.in${href}`);
           else el.remove();
         },

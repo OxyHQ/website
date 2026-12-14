@@ -5,19 +5,23 @@ import {
   fetchExplorerPrice,
   fetchExplorerStats,
 } from '../../../api/faircoin-explorer';
-import { fc } from '../../../lib/faircoin-links';
+import { useFairCoinCopy, useFairCoinHref } from '../copy';
 import { Link } from '../../../lib/navigation';
-
-const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
 
 /** Public explorer data; never replace an unavailable quote with zero. */
 export default function ExplorerStats({
-  ctaHref = fc('/wallet/'),
-  ctaLabel = 'Get started',
+  ctaHref,
+  ctaLabel,
 }: {
   ctaHref?: string;
   ctaLabel?: string;
 } = {}) {
+  const { stats: copy, formatLocale } = useFairCoinCopy();
+  const href = useFairCoinHref();
+  const compact = new Intl.NumberFormat(formatLocale, {
+    notation: 'compact',
+    maximumFractionDigits: 2,
+  });
   const price = useQuery({
     queryKey: ['faircoin-explorer-price'],
     queryFn: ({ signal }) => fetchExplorerPrice(signal),
@@ -37,41 +41,41 @@ export default function ExplorerStats({
   const change = quote?.price != null ? quote.change24h : null;
   const tiles = [
     {
-      label: 'FAIR price · USD',
+      label: copy.price,
       value:
         quote?.price != null
-          ? formatCurrency(quote.price, 'USD', 'en-US', { minimum: 2, maximum: 6 })
+          ? formatCurrency(quote.price, 'USD', formatLocale, { minimum: 2, maximum: 6 })
           : price.isPending
             ? '…'
-            : 'Unavailable',
+            : copy.unavailable,
       detail:
         price.isError && quote?.price != null
-          ? 'Last available quote'
+          ? copy.lastQuote
           : change != null
             ? `${change > 0 ? '+' : ''}${change.toFixed(2)}% · 24h`
-            : 'WFAIR market price',
+            : copy.marketPrice,
       href: FAIRCOIN_EXPLORER_URL,
       title: undefined,
     },
     {
-      label: 'FAIR in circulation',
+      label: copy.circulation,
       value: stats
         ? compact.format(stats.circulatingSupply)
         : network.isPending
           ? '…'
-          : 'Unavailable',
-      detail: network.isError && stats ? 'Last available snapshot' : 'Native FairCoin supply',
+          : copy.unavailable,
+      detail: network.isError && stats ? copy.lastSnapshot : copy.nativeSupply,
       href: `${FAIRCOIN_EXPLORER_URL}/stats`,
-      title: stats ? `${formatInteger(stats.circulatingSupply, 'en-US')} FAIR` : undefined,
+      title: stats ? `${formatInteger(stats.circulatingSupply, formatLocale)} FAIR` : undefined,
     },
     {
-      label: 'Latest block',
+      label: copy.latestBlock,
       value: stats
-        ? formatInteger(stats.blockHeight, 'en-US')
+        ? formatInteger(stats.blockHeight, formatLocale)
         : network.isPending
           ? '…'
-          : 'Unavailable',
-      detail: network.isError && stats ? 'Last available snapshot' : 'FairCoin mainnet',
+          : copy.unavailable,
+      detail: network.isError && stats ? copy.lastSnapshot : copy.mainnet,
       href: `${FAIRCOIN_EXPLORER_URL}/stats`,
       title: undefined,
     },
@@ -100,11 +104,11 @@ export default function ExplorerStats({
           </a>
         ))}
         <Link
-          to={ctaHref}
+          to={ctaHref ?? href('/wallet/')}
           className="faircoin-editorial-green flex aspect-square flex-col justify-between rounded-[16%] bg-ring p-[9%] text-primary-foreground [container-type:inline-size] transition-transform hover:scale-[.98] motion-reduce:transform-none"
         >
           <span className="text-[clamp(22px,17cqw,40px)] leading-tight tracking-[-.03em]">
-            {ctaLabel}
+            {ctaLabel ?? copy.cta}
           </span>
           <span aria-hidden="true" className="text-6xl leading-none">
             →
@@ -115,13 +119,13 @@ export default function ExplorerStats({
         <a href={FAIRCOIN_EXPLORER_URL} className="underline underline-offset-4">
           FairCoin Explorer
         </a>
-        {' · Market price from WFAIR on Base.'}
+        {` · ${copy.source}`}
         {quote?.updatedAt && quote.price != null && (
           <>
             {' '}
-            {price.isError ? 'Last quote' : 'Quote updated'}{' '}
+            {price.isError ? copy.lastQuoteAt : copy.quoteUpdated}{' '}
             <time dateTime={quote.updatedAt}>
-              {new Date(quote.updatedAt).toLocaleString('en-US', {
+              {new Date(quote.updatedAt).toLocaleString(formatLocale, {
                 month: 'short',
                 day: 'numeric',
                 hour: '2-digit',
