@@ -1,9 +1,12 @@
-/** The one sentence that says what Mention is, shown on the page and reused by its meta tags. */
-export const MENTION_SENTENCE =
-  "Mention is Oxy's social network, connected to the Fediverse and Bluesky";
+import en from '../../lib/i18n/locales/en';
 
-export const MENTION_TITLE = 'Mention: a social network connected to the Fediverse and Bluesky';
+/**
+ * The English copy for the bare `/mention` route, which the prerender reads
+ * without a React provider. Every other locale reads `mentionPage.*` through
+ * `t()` and, for the meta tags, `scripts/localized-seo.ts`.
+ */
+export const MENTION_TITLE = en.mentionPage.title;
 
-export const MENTION_DESCRIPTION = `${MENTION_SENTENCE}. Follow people, share posts and join conversations on the web and Android.`;
+export const MENTION_DESCRIPTION = en.mentionPage.description;
 
 export const MENTION_URL = 'https://mention.org/';
