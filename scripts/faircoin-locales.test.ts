@@ -5,6 +5,7 @@ import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import { buildSitemapXml } from './sitemap';
 import { localizedSeoCopy } from './localized-seo';
 import en from '../src/lib/i18n/locales/en';
+import { FAIRCOIN_TRANSLATION_LOCALES } from '../src/lib/faircoin-locales';
 
 const LOCALES = [
   { code: 'en', isDefault: true, translationReady: false },
@@ -153,4 +154,22 @@ test('a fairco.in document keeps its translated head; the app shell gets the bra
     globalThis.fetch = previousFetch;
   }
   expect(titles).toEqual(['Moneda ética', 'FairCoin, community run cryptocurrency']);
+});
+
+test('every wallet demo label is translated in each FairCoin language', async () => {
+  const labels = (dictionary: unknown) =>
+    (dictionary as { faircoinDemo: Record<string, string> }).faircoinDemo;
+  const english = labels(en);
+  for (const code of FAIRCOIN_TRANSLATION_LOCALES) {
+    const translated = labels((await import(`../src/lib/i18n/locales/${code}.ts`)).default);
+    expect(Object.keys(translated).sort()).toEqual(Object.keys(english).sort());
+    // Only a label that is the same word in both languages may match English.
+    const same = Object.keys(english).filter((key) => translated[key] === english[key]);
+    expect({ code, same }).toEqual({
+      code,
+      same: ['demoBadge', 'pocketMain', 'pocketMainBadge', 'feeNormal'].filter((key) =>
+        same.includes(key),
+      ),
+    });
+  }
 });
