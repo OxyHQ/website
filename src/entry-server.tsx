@@ -148,6 +148,8 @@ export interface SEORenderInput {
   author?: string;
   /** Absolute canonical for a page whose content is published on another site. */
   canonicalUrl?: string;
+  /** The locales a data-translated document (a Newsroom article) is really translated into. */
+  translatedLocales?: readonly string[];
 }
 
 /** One entry of `GET /api/locales`, as far as `<SEO>`'s hreflang block cares. */
@@ -238,6 +240,7 @@ export function renderSEO(
               modifiedTime={input.modifiedTime}
               author={input.author}
               canonicalUrl={input.canonicalUrl}
+              translatedLocales={input.translatedLocales}
             />
           </LocaleProvider>
         </MemoryRouter>

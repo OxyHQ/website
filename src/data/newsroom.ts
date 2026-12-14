@@ -33,6 +33,11 @@ export interface NewsroomPost extends NewsroomPostSummary {
   colorSecondary?: string;
   dark?: boolean;
   status: 'draft' | 'published';
+  /**
+   * The non-default locales this post has a translation in, as the API reports
+   * them. A locale request for any other falls back to the default language.
+   */
+  translatedLocales?: string[];
   metaTitle?: string;
   metaDescription?: string;
   ogImage?: string;

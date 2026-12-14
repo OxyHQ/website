@@ -2,6 +2,31 @@ import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { buildSitemapIndexXml, buildSitemapXml, SITEMAP_CHILDREN } from './sitemap';
 
+describe('sitemap alternates for data-translated documents', () => {
+  const options = { siteUrl: 'https://oxy.so', defaultLocale: 'en', localeCodes: ['es', 'ca'] };
+  const post = { path: '/newsroom/a-post', changefreq: 'monthly', priority: 0.7 };
+
+  test('lists only the locales the document is translated into', () => {
+    const xml = buildSitemapXml([{ ...post, translatedLocales: ['es'] }], options);
+    expect(xml).toContain('hreflang="es" href="https://oxy.so/es/newsroom/a-post/"');
+    expect(xml).toContain('hreflang="x-default" href="https://oxy.so/newsroom/a-post/"');
+    expect(xml).not.toContain('/ca/newsroom/a-post/');
+  });
+
+  test('an untranslated document is a bare URL with no alternates', () => {
+    const xml = buildSitemapXml([{ ...post, translatedLocales: [] }], options);
+    expect(xml).toContain('<loc>https://oxy.so/newsroom/a-post/</loc>');
+    expect(xml).not.toContain('xhtml:link');
+    expect(xml).not.toContain('/es/');
+  });
+
+  test('a document that states nothing keeps every translation-ready locale', () => {
+    const xml = buildSitemapXml([post], options);
+    expect(xml).toContain('hreflang="es" href="https://oxy.so/es/newsroom/a-post/"');
+    expect(xml).toContain('hreflang="ca" href="https://oxy.so/ca/newsroom/a-post/"');
+  });
+});
+
 describe('sitemap presentation', () => {
   test('associates the generated sitemap with its human-readable stylesheet', () => {
     const xml = buildSitemapXml(

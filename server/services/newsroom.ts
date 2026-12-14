@@ -1,6 +1,6 @@
-import { and, inArray, isNull } from 'drizzle-orm';
+import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { db } from '../db/postgres.js';
-import { media, newsroomPosts, products } from '../db/schema/index.js';
+import { media, newsroomPosts, products, translations } from '../db/schema/index.js';
 
 /* ──────────────────────────────────────────────
  * Newsroom representations, shared by the REST route and the MCP tools so a
@@ -96,6 +96,42 @@ export async function attachSummaryCoverImages(
   for (const post of posts) {
     const id = post.coverImage;
     post.coverImage = typeof id === 'string' ? (byId.get(id) ?? null) : null;
+  }
+  return posts;
+}
+
+/**
+ * Name, on each post, the locales it has a translation in: `translatedLocales`.
+ *
+ * A locale request is always answered — a post with no translation comes back in
+ * the default language — so the response alone cannot tell the build or the page
+ * whether `/es/newsroom/<slug>` is Spanish or English under a Spanish URL. This
+ * can. A row counts only when it carries a title: that is the article's own
+ * words, where a row holding just an image description translates nothing a
+ * reader sees. One query for the whole page of posts.
+ */
+export async function attachTranslatedLocales(
+  posts: Record<string, unknown>[],
+): Promise<Record<string, unknown>[]> {
+  const ids = [...new Set(posts.map((post) => String(post._id)))];
+  const byPost = new Map<string, string[]>();
+  if (ids.length > 0) {
+    const rows = await db
+      .select({ documentId: translations.documentId, locale: translations.locale })
+      .from(translations)
+      .where(
+        and(
+          eq(translations.collectionName, 'newsroom'),
+          inArray(translations.documentId, ids),
+          sql`coalesce(${translations.fields}->>'title', '') <> ''`,
+        ),
+      );
+    for (const row of rows) {
+      byPost.set(row.documentId, [...(byPost.get(row.documentId) ?? []), row.locale]);
+    }
+  }
+  for (const post of posts) {
+    post.translatedLocales = (byPost.get(String(post._id)) ?? []).sort();
   }
   return posts;
 }

@@ -6,7 +6,11 @@ import {
   newsroomBootstrapPayload,
   newsroomIndexBootstrapPayload,
 } from '../src/lib/newsroom-bootstrap';
-import { buildNewsroomArticleStructuredData, newsroomSeoCopy } from '../src/lib/newsroomSeo';
+import {
+  buildNewsroomArticleStructuredData,
+  newsroomDocumentLocale,
+  newsroomSeoCopy,
+} from '../src/lib/newsroomSeo';
 import { resolveResponsiveImage } from '../src/lib/responsiveImage';
 import { brandConfig } from '../src/lib/seo';
 
@@ -121,13 +125,18 @@ export function buildNewsroomRoutes(posts: NewsroomApiPost[], locale?: Locale) {
       seo: {
         ...newsroomSeoCopy(post, brand.siteName),
         canonicalPath: `/newsroom/${post.slug}`,
+        translatedLocales: post.translatedLocales,
         ogImage: image,
         ogType: 'article',
         publishedTime: post.publishedAt,
         modifiedTime: post.updatedAt,
         author: post.authorUsername,
       },
-      structuredData: buildNewsroomArticleStructuredData(normalizedPost, brand, locale),
+      structuredData: buildNewsroomArticleStructuredData(
+        normalizedPost,
+        brand,
+        newsroomDocumentLocale(post, locale),
+      ),
       prerenderKind: 'newsroom-post' as const,
     };
   });

@@ -28,6 +28,14 @@ export interface SitemapEntry {
   lastmod?: string;
   changefreq: string;
   priority: number;
+  /**
+   * For a document whose translations are data (a Newsroom article): the only
+   * locales it is translated into. A locale outside it has a URL that serves
+   * the default-language text and names the default URL as its canonical, so it
+   * is neither an alternate nor its own `<url>` here. Omitted for every route
+   * whose translation `hasLocalizedVariants` decides.
+   */
+  translatedLocales?: readonly string[];
 }
 
 export interface SitemapOptions {
@@ -114,16 +122,28 @@ function localizedUrl(path: string, locale: string, opts: SitemapOptions): strin
  * rather than one `<url>` per locale — the form Google documents, and the one
  * that keeps the file from multiplying by locale count.
  */
-function translatedCodes(path: string, opts: SitemapOptions): string[] {
+function translatedCodes(
+  path: string,
+  opts: SitemapOptions,
+  translatedLocales?: readonly string[],
+): string[] {
   // An alternate for a mirror nobody writes would point at a URL that does not
   // exist. `hasLocalizedVariants` is the same authority the prerender and
   // `<SEO>` read, so the three cannot disagree.
   const route = opts.appRoute?.(path) ?? path;
-  return opts.localeCodes.filter((code) => hasLocalizedVariants(route, code));
+  return opts.localeCodes.filter(
+    (code) =>
+      hasLocalizedVariants(route, code) &&
+      (translatedLocales === undefined || translatedLocales.includes(code)),
+  );
 }
 
-function buildAlternates(path: string, opts: SitemapOptions): string {
-  const translated = translatedCodes(path, opts);
+function buildAlternates(
+  path: string,
+  opts: SitemapOptions,
+  translatedLocales?: readonly string[],
+): string {
+  const translated = translatedCodes(path, opts, translatedLocales);
   if (translated.length === 0) return '';
   const codes = [opts.defaultLocale, ...translated];
   const links = codes.map(
@@ -139,7 +159,7 @@ function buildAlternates(path: string, opts: SitemapOptions): string {
 function buildUrlNode(entry: SitemapEntry, locale: string, opts: SitemapOptions): string {
   const lastmod = entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : '';
   return `  <url>
-    <loc>${escapeXml(localizedUrl(entry.path, locale, opts))}</loc>${lastmod}${buildAlternates(entry.path, opts)}
+    <loc>${escapeXml(localizedUrl(entry.path, locale, opts))}</loc>${lastmod}${buildAlternates(entry.path, opts, entry.translatedLocales)}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority.toFixed(1)}</priority>
   </url>`;
@@ -147,9 +167,10 @@ function buildUrlNode(entry: SitemapEntry, locale: string, opts: SitemapOptions)
 
 export function buildSitemapXml(entries: readonly SitemapEntry[], opts: SitemapOptions): string {
   const nodes = entries.flatMap((entry) =>
-    [opts.defaultLocale, ...(opts.listTranslations ? translatedCodes(entry.path, opts) : [])].map(
-      (locale) => buildUrlNode(entry, locale, opts),
-    ),
+    [
+      opts.defaultLocale,
+      ...(opts.listTranslations ? translatedCodes(entry.path, opts, entry.translatedLocales) : []),
+    ].map((locale) => buildUrlNode(entry, locale, opts)),
   );
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>

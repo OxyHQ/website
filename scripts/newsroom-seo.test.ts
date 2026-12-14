@@ -9,6 +9,7 @@ import {
 import {
   buildNewsroomArticleStructuredData,
   buildNewsroomCollectionStructuredData,
+  newsroomDocumentLocale,
   newsroomSeoCopy,
   normalizeNewsroomSeoTitle,
 } from '../src/lib/newsroomSeo';
@@ -158,6 +159,25 @@ describe('Newsroom structured data', () => {
       inLanguage: 'ca',
     });
     expect(collection?.mainEntity).toEqual({ '@id': 'https://oxy.so/ca/newsroom/#articles' });
+  });
+
+  test('an article names the locale of the text it is actually served in', () => {
+    expect(newsroomDocumentLocale({ translatedLocales: ['es'] }, 'es')).toBe('es');
+    expect(newsroomDocumentLocale({ translatedLocales: ['es'] }, 'ca')).toBe('en');
+    expect(newsroomDocumentLocale({ translatedLocales: [] }, 'es')).toBe('en');
+    expect(newsroomDocumentLocale({}, 'ca')).toBe('ca');
+    expect(newsroomDocumentLocale({ translatedLocales: ['es'] })).toBe('en');
+
+    const data = buildNewsroomArticleStructuredData(
+      post,
+      brand,
+      newsroomDocumentLocale({ translatedLocales: ['es'] }, 'ca'),
+    );
+    const article = (data['@graph'] as Array<Record<string, unknown>>).find(
+      (entry) => entry['@type'] === 'NewsArticle',
+    );
+    expect(article?.['@id']).toBe('https://oxy.so/newsroom/a-faster-newsroom/#article');
+    expect(article?.inLanguage).toBeUndefined();
   });
 
   test('serializes CMS text without allowing a script breakout', () => {
