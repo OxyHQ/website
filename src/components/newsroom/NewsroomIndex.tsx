@@ -7,13 +7,14 @@ import { useTheme } from '@oxy.so/bloom/theme';
 import * as Skeleton from '@oxy.so/bloom/skeleton';
 import { useNewsroomPosts, usePage, type PageSection } from '../../api/hooks';
 import { newsCategories, type NewsCategory, type NewsroomPostSummary } from '../../data/newsroom';
-import { useTranslation } from '../../lib/i18n';
+import { DEFAULT_LOCALE, useTranslation, type Locale } from '../../lib/i18n';
 import {
   INITIAL_NEWSROOM_ARTICLE_COUNT,
   orderNewsroomSummaries,
   type NewsroomSort,
 } from '../../lib/newsroom-index';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
+import { useNewsroomCategoryLabel } from './useNewsroomCategoryLabel';
 import { NewsCardFeatured, NewsCardGrid, NewsCardListRow } from './NewsCard';
 import {
   NEWSROOM_HEADING_CLASS,
@@ -38,36 +39,37 @@ interface NewsroomUI {
   clearFilters: string;
 }
 
-const DEFAULT_UI: NewsroomUI = {
-  filter: 'Filter',
-  sort: 'Sort',
-  newest: 'Newest',
-  oldest: 'Oldest',
-  loadMore: 'Load more',
-  clearAll: 'Clear all',
-  noResults: 'No articles match your filters',
-  clearFilters: 'Clear filters',
-};
-
 const ARTICLE_COUNT_INCREMENT = 6;
 
 type ViewOption = 'grid' | 'list';
 
-function parseUI(sections: PageSection[]): NewsroomUI {
-  const items = sections.find((section) => section.type === 'ui')?.items;
-  if (!items?.length) return DEFAULT_UI;
+const UI_KEYS = [
+  'filter',
+  'sort',
+  'newest',
+  'oldest',
+  'loadMore',
+  'clearAll',
+  'noResults',
+  'clearFilters',
+] as const satisfies ReadonlyArray<keyof NewsroomUI>;
 
-  const values = new Map(items.map((item) => [item.key, item.value]));
-  return {
-    filter: values.get('filter') ?? DEFAULT_UI.filter,
-    sort: values.get('sort') ?? DEFAULT_UI.sort,
-    newest: values.get('newest') ?? DEFAULT_UI.newest,
-    oldest: values.get('oldest') ?? DEFAULT_UI.oldest,
-    loadMore: values.get('loadMore') ?? DEFAULT_UI.loadMore,
-    clearAll: values.get('clearAll') ?? DEFAULT_UI.clearAll,
-    noResults: values.get('noResults') ?? DEFAULT_UI.noResults,
-    clearFilters: values.get('clearFilters') ?? DEFAULT_UI.clearFilters,
-  };
+/**
+ * The toolbar's wording. Every locale reads it from the `newsroom.*`
+ * dictionary entries. The default locale additionally lets the `newsroom` CMS
+ * page's `ui` section override a value: the API serves that section untranslated
+ * (in English) to every other locale, so it must not outrank the dictionary there.
+ */
+function resolveUI(
+  sections: PageSection[],
+  locale: Locale,
+  t: (key: string) => string,
+): NewsroomUI {
+  const items = locale === DEFAULT_LOCALE ? sections.find((s) => s.type === 'ui')?.items : [];
+  const overrides = new Map((items ?? []).map((item) => [item.key, item.value]));
+  const ui = {} as NewsroomUI;
+  for (const key of UI_KEYS) ui[key] = overrides.get(key) ?? t(`newsroom.${key}`);
+  return ui;
 }
 
 function articleKey(article: NewsroomPostSummary): string {
@@ -79,7 +81,8 @@ function isNewsCategory(value: string | null): value is NewsCategory {
 }
 
 export default function NewsroomIndex() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const categoryLabel = useNewsroomCategoryLabel();
   const { data: pageData } = usePage('newsroom');
   const { data, isPending, isError, refetch } = useNewsroomPosts({ limit: 50 });
   const [searchParams, setSearchParams] = useSearchParams();
@@ -108,7 +111,7 @@ export default function NewsroomIndex() {
     pagination.key === paginationKey ? pagination.count : INITIAL_NEWSROOM_ARTICLE_COUNT;
 
   const posts = data?.posts ?? [];
-  const ui = parseUI(pageData?.sections ?? []);
+  const ui = resolveUI(pageData?.sections ?? [], locale, t);
   const availableCategories = newsCategories.filter(
     (category) => category === 'All' || posts.some((post) => post.categories.includes(category)),
   );
@@ -187,7 +190,7 @@ export default function NewsroomIndex() {
       }
       categories={
         <nav
-          aria-label="News categories"
+          aria-label={t('newsroom.categoriesLabel')}
           className="pointer-events-auto col-span-full overflow-x-auto py-0.5 [-ms-overflow-style:none] [scrollbar-width:none] @lg:col-span-3 [&::-webkit-scrollbar]:hidden"
         >
           <ul className="flex min-w-max items-center gap-5">
@@ -203,7 +206,7 @@ export default function NewsroomIndex() {
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  {category}
+                  {categoryLabel(category)}
                 </button>
               </li>
             ))}

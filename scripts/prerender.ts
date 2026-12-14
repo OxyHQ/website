@@ -604,9 +604,9 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/company/news',
   },
   '/newsroom': {
-    title: 'Newsroom',
-    description:
-      'Announcements, product updates and engineering posts from across the Oxy ecosystem.',
+    // The dictionary entries the mounted page and every locale mirror read.
+    title: en.newsroom.seoTitle,
+    description: en.newsroom.seoDescription,
     canonicalPath: '/newsroom',
   },
   '/academy': {

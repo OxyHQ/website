@@ -1065,7 +1065,8 @@ const es = {
   },
   newsroom: {
     seoTitle: 'Sala de prensa',
-    seoDescription: 'Últimas noticias, anuncios e historias del equipo de Oxy.',
+    seoDescription:
+      'Anuncios, novedades de producto y artículos de ingeniería de todo el ecosistema Oxy.',
     heading: 'Sala de prensa',
     recentNewsHeading: 'Noticias recientes',
     subheading: 'Anuncios, hitos e historias de todo el ecosistema Oxy.',
@@ -1082,6 +1083,25 @@ const es = {
     gridView: 'Vista de cuadrícula',
     listView: 'Vista de lista',
     removeFilter: 'Quitar el filtro {category}',
+    categoriesLabel: 'Categorías de noticias',
+    filter: 'Filtrar',
+    sort: 'Ordenar',
+    newest: 'Más recientes',
+    oldest: 'Más antiguos',
+    loadMore: 'Cargar más',
+    clearAll: 'Borrar todo',
+    noResults: 'Ningún artículo coincide con los filtros',
+    clearFilters: 'Borrar filtros',
+    categories: {
+      All: 'Todo',
+      Company: 'Empresa',
+      Research: 'Investigación',
+      Product: 'Producto',
+      Safety: 'Seguridad',
+      Engineering: 'Ingeniería',
+      Security: 'Ciberseguridad',
+      Tips: 'Consejos',
+    },
   },
   press: {
     title: 'En la prensa',
@@ -2169,6 +2189,28 @@ const es = {
     listenUnavailable: 'La lectura en voz alta no está disponible en este navegador',
     share: 'Compartir',
     copied: 'Copiado',
+  },
+  keepUpToDate: {
+    heading: 'Mantente al día.',
+    subheading: 'Recibe las últimas novedades de lo que estamos construyendo.',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: 'Mantente al día de lo que construye el equipo.',
+      },
+      x: {
+        title: 'X',
+        description: 'Sigue de cerca en qué estamos trabajando.',
+      },
+      blog: {
+        title: 'Blog',
+        description: 'Sé el primero en enterarte de las novedades de Oxy.',
+      },
+      changelog: {
+        title: 'Registro de cambios',
+        description: 'Mantente al tanto de todas las versiones y funciones nuevas.',
+      },
+    },
   },
 };
 

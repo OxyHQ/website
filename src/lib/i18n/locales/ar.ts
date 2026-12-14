@@ -680,7 +680,7 @@ const ar = {
   },
   newsroom: {
     seoTitle: 'غرفة الأخبار',
-    seoDescription: 'أحدث الأخبار والإعلانات والقصص من فريق Oxy.',
+    seoDescription: 'إعلانات وتحديثات المنتجات ومقالات هندسية من مختلف أنحاء منظومة Oxy.',
     heading: 'غرفة الأخبار',
     recentNewsHeading: 'آخر الأخبار',
     subheading: 'إعلانات ومحطات وقصص من جميع أنحاء منظومة Oxy.',
@@ -697,6 +697,25 @@ const ar = {
     gridView: 'عرض شبكي',
     listView: 'عرض قائمة',
     removeFilter: 'إزالة عامل التصفية {category}',
+    categoriesLabel: 'فئات الأخبار',
+    filter: 'تصفية',
+    sort: 'ترتيب',
+    newest: 'الأحدث',
+    oldest: 'الأقدم',
+    loadMore: 'تحميل المزيد',
+    clearAll: 'مسح الكل',
+    noResults: 'لا توجد مقالات تطابق عوامل التصفية',
+    clearFilters: 'مسح عوامل التصفية',
+    categories: {
+      All: 'الكل',
+      Company: 'الشركة',
+      Research: 'الأبحاث',
+      Product: 'المنتج',
+      Safety: 'السلامة',
+      Engineering: 'الهندسة',
+      Security: 'الأمن',
+      Tips: 'نصائح',
+    },
   },
   press: en.press,
   changelog: {
@@ -1563,6 +1582,28 @@ const ar = {
     listenUnavailable: 'الاستماع إلى المقال غير متاح في هذا المتصفح',
     share: 'مشاركة',
     copied: 'تم النسخ',
+  },
+  keepUpToDate: {
+    heading: 'ابقَ على اطلاع.',
+    subheading: 'تعرّف على آخر مستجدات ما نبنيه.',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: 'تابع ما يبنيه الفريق.',
+      },
+      x: {
+        title: 'X',
+        description: 'ابقَ على اطلاع بما نعمل عليه.',
+      },
+      blog: {
+        title: 'المدونة',
+        description: 'كن أول من يعرف جديد Oxy.',
+      },
+      changelog: {
+        title: 'سجل التغييرات',
+        description: 'تابع جميع الإصدارات والميزات الجديدة.',
+      },
+    },
   },
 };
 

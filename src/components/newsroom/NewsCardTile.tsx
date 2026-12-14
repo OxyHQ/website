@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { NewsroomPostSummary } from '../../data/newsroom';
 import { useCurrentLocale } from '../../lib/i18n';
 import { Link } from '../../lib/navigation';
+import { useNewsroomCategoryLabel } from './useNewsroomCategoryLabel';
 
 export const NEWS_CARD_LINK_CLASS =
   'group relative block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary';
@@ -78,6 +79,7 @@ export function NewsImage({
 
 export function NewsMeta({ article }: { article: NewsroomPostSummary }) {
   const locale = useCurrentLocale();
+  const categoryLabel = useNewsroomCategoryLabel();
   const date = new Date(article.publishedAt).toLocaleDateString(locale, {
     month: 'short',
     day: 'numeric',
@@ -86,7 +88,7 @@ export function NewsMeta({ article }: { article: NewsroomPostSummary }) {
 
   return (
     <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-body-sm text-muted-foreground">
-      {article.categories[0] && <span>{article.categories[0]}</span>}
+      {article.categories[0] && <span>{categoryLabel(article.categories[0])}</span>}
       {article.categories[0] && <span aria-hidden>·</span>}
       <time className="whitespace-nowrap" dateTime={article.publishedAt}>
         {date}

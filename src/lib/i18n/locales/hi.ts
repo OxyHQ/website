@@ -482,6 +482,26 @@ const hi: Translations = {
     gridView: 'ग्रिड दृश्य',
     listView: 'सूची दृश्य',
     removeFilter: '{category} फ़िल्टर हटाएँ',
+    seoDescription: 'पूरे Oxy इकोसिस्टम से घोषणाएँ, उत्पाद अपडेट और इंजीनियरिंग पोस्ट।',
+    categoriesLabel: 'समाचार श्रेणियाँ',
+    filter: 'फ़िल्टर',
+    sort: 'क्रमबद्ध करें',
+    newest: 'नवीनतम',
+    oldest: 'सबसे पुराने',
+    loadMore: 'और लोड करें',
+    clearAll: 'सभी हटाएँ',
+    noResults: 'कोई लेख आपके फ़िल्टर से मेल नहीं खाता',
+    clearFilters: 'फ़िल्टर हटाएँ',
+    categories: {
+      All: 'सभी',
+      Company: 'कंपनी',
+      Research: 'शोध',
+      Product: 'उत्पाद',
+      Safety: 'संरक्षा',
+      Engineering: 'इंजीनियरिंग',
+      Security: 'सुरक्षा',
+      Tips: 'सुझाव',
+    },
   },
   dashboard: {
     ...en.dashboard,
@@ -1149,6 +1169,28 @@ const hi: Translations = {
     listenUnavailable: 'इस ब्राउज़र में लेख सुनना उपलब्ध नहीं है',
     share: 'साझा करें',
     copied: 'कॉपी हो गया',
+  },
+  keepUpToDate: {
+    heading: 'अपडेट रहें।',
+    subheading: 'हम जो बना रहे हैं, उसकी ताज़ा जानकारी पाएँ।',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: 'टीम जो बना रही है, उससे जुड़े रहें।',
+      },
+      x: {
+        title: 'X',
+        description: 'हम किस पर काम कर रहे हैं, इसकी जानकारी रखें।',
+      },
+      blog: {
+        title: 'ब्लॉग',
+        description: 'Oxy के नए अपडेट सबसे पहले पाएँ।',
+      },
+      changelog: {
+        title: 'चेंजलॉग',
+        description: 'सभी रिलीज़ और नई सुविधाओं पर नज़र रखें।',
+      },
+    },
   },
 };
 

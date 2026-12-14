@@ -1,11 +1,12 @@
 import { RiFileList2Line } from '@oxy.so/bloom/icons/RiFileList2Line';
 import { RiNewspaperLine } from '@oxy.so/bloom/icons/RiNewspaperLine';
-import { keepUpToDateCards } from '../../data/content';
+import { keepUpToDateCards, type KeepUpToDateCard } from '../../data/content';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
 import { canonicalHref } from '../../lib/canonicalPath';
+import { useTranslation } from '../../lib/i18n';
 
-function CardIcon({ type }: { type: string }) {
+function CardIcon({ type }: { type: KeepUpToDateCard['id'] }) {
   switch (type) {
     case 'linkedin':
       return (
@@ -61,6 +62,7 @@ interface KeepUpToDateSectionProps {
 }
 
 export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSectionProps = {}) {
+  const { t } = useTranslation();
   if (compact) {
     const tones = [
       'bg-[color-mix(in_srgb,var(--primary)_18%,var(--background))]',
@@ -76,21 +78,21 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
             as="h2"
             className="text-pretty text-heading-responsive-lg text-primary-text"
           >
-            Keep up to date.
+            {t('keepUpToDate.heading')}
           </AnimatedTitle>
           <p className="max-w-xl text-pretty text-base leading-7 text-foreground/70 md:justify-self-end md:text-lg">
-            Get the latest updates on what we&apos;re building.
+            {t('keepUpToDate.subheading')}
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {keepUpToDateCards.map((card, index) => (
             <a
-              key={card.title}
+              key={card.id}
               href={canonicalHref(card.href)}
               className={`group flex min-h-[150px] flex-col justify-between gap-6 rounded-3xl p-6 text-primary-text transition-[filter,transform] duration-300 hover:-translate-y-0.5 hover:brightness-105 ${tones[index % tones.length]}`}
             >
               <div className="flex items-center justify-between">
-                <CardIcon type={card.iconType} />
+                <CardIcon type={card.id} />
                 <span
                   aria-hidden="true"
                   className="inline-flex -rotate-45 shrink-0 text-primary-text/70 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -99,8 +101,12 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
                 </span>
               </div>
               <div>
-                <h3 className="font-semibold text-primary-text">{card.title}</h3>
-                <p className="mt-1 text-balance text-sm text-primary-text/70">{card.description}</p>
+                <h3 className="font-semibold text-primary-text">
+                  {t(`keepUpToDate.cards.${card.id}.title`)}
+                </h3>
+                <p className="mt-1 text-balance text-sm text-primary-text/70">
+                  {t(`keepUpToDate.cards.${card.id}.description`)}
+                </p>
               </div>
             </a>
           ))}
@@ -116,10 +122,10 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
         <header className="grid grid-cols-12 justify-items-start pb-15 pt-40 max-xl:pb-16 max-xl:pt-30 max-lg:pb-15 max-lg:pt-25">
           <div className="col-span-full flex max-w-xl flex-col gap-4 text-start max-lg:gap-3">
             <AnimatedTitle as="h2" className="text-pretty text-heading-responsive-md">
-              Keep up to date.
+              {t('keepUpToDate.heading')}
             </AnimatedTitle>
             <p className="text-pretty text-xl text-muted-foreground">
-              Get the latest updates on what we&apos;re building.
+              {t('keepUpToDate.subheading')}
             </p>
           </div>
         </header>
@@ -129,7 +135,7 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
           <div className="col-span-full grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             {keepUpToDateCards.map((card) => (
               <a
-                key={card.title}
+                key={card.id}
                 href={canonicalHref(card.href)}
                 className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border p-6 pt-5.5 transition-colors duration-400 ease-in-out hover:border-input hover:duration-150"
               >
@@ -138,7 +144,7 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
 
                 {/* Icon + arrow */}
                 <div className="relative flex items-center justify-between">
-                  <CardIcon type={card.iconType} />
+                  <CardIcon type={card.id} />
                   <span
                     aria-hidden="true"
                     className="inline-flex relative -translate-x-0.5 -rotate-45 shrink-0 text-foreground opacity-0 transition-[opacity,translate] duration-400 ease-in-out group-hover:translate-0 group-hover:opacity-100 group-hover:duration-150"
@@ -149,8 +155,12 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
 
                 {/* Text */}
                 <div className="relative flex flex-col gap-1">
-                  <h3 className="font-semibold text-foreground">{card.title}</h3>
-                  <p className="text-balance text-sm text-muted-foreground">{card.description}</p>
+                  <h3 className="font-semibold text-foreground">
+                    {t(`keepUpToDate.cards.${card.id}.title`)}
+                  </h3>
+                  <p className="text-balance text-sm text-muted-foreground">
+                    {t(`keepUpToDate.cards.${card.id}.description`)}
+                  </p>
                 </div>
               </a>
             ))}

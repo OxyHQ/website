@@ -702,7 +702,8 @@ const fr = {
   },
   newsroom: {
     seoTitle: 'Salle de presse',
-    seoDescription: "Dernières nouvelles, annonces et récits de l'équipe Oxy.",
+    seoDescription:
+      "Annonces, nouveautés produit et articles d'ingénierie de tout l'écosystème Oxy.",
     heading: 'Salle de presse',
     recentNewsHeading: 'Actualités récentes',
     subheading: "Annonces, jalons et récits à travers tout l'écosystème Oxy.",
@@ -719,6 +720,25 @@ const fr = {
     gridView: 'Vue en grille',
     listView: 'Vue en liste',
     removeFilter: 'Retirer le filtre {category}',
+    categoriesLabel: "Catégories d'actualités",
+    filter: 'Filtrer',
+    sort: 'Trier',
+    newest: 'Plus récents',
+    oldest: 'Plus anciens',
+    loadMore: 'Charger plus',
+    clearAll: 'Tout effacer',
+    noResults: 'Aucun article ne correspond à vos filtres',
+    clearFilters: 'Effacer les filtres',
+    categories: {
+      All: 'Tout',
+      Company: 'Entreprise',
+      Research: 'Recherche',
+      Product: 'Produit',
+      Safety: 'Sécurité',
+      Engineering: 'Ingénierie',
+      Security: 'Cybersécurité',
+      Tips: 'Conseils',
+    },
   },
   press: en.press,
   changelog: {
@@ -1635,6 +1655,28 @@ const fr = {
     listenUnavailable: 'La lecture à voix haute n’est pas disponible dans ce navigateur',
     share: 'Partager',
     copied: 'Copié',
+  },
+  keepUpToDate: {
+    heading: 'Restez informé.',
+    subheading: 'Recevez les dernières nouvelles de ce que nous construisons.',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: "Suivez ce que l'équipe construit.",
+      },
+      x: {
+        title: 'X',
+        description: 'Restez au courant de ce sur quoi nous travaillons.',
+      },
+      blog: {
+        title: 'Blog',
+        description: 'Soyez les premiers informés des nouveautés Oxy.',
+      },
+      changelog: {
+        title: 'Journal des modifications',
+        description: 'Suivez toutes les versions et nouvelles fonctionnalités.',
+      },
+    },
   },
 };
 

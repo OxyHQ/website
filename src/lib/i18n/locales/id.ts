@@ -494,6 +494,27 @@ const id: Translations = {
     gridView: 'Tampilan kisi',
     listView: 'Tampilan daftar',
     removeFilter: 'Hapus filter {category}',
+    seoDescription:
+      'Pengumuman, pembaruan produk, dan tulisan rekayasa dari seluruh ekosistem Oxy.',
+    categoriesLabel: 'Kategori berita',
+    filter: 'Filter',
+    sort: 'Urutkan',
+    newest: 'Terbaru',
+    oldest: 'Terlama',
+    loadMore: 'Muat lebih banyak',
+    clearAll: 'Hapus semua',
+    noResults: 'Tidak ada artikel yang cocok dengan filter',
+    clearFilters: 'Hapus filter',
+    categories: {
+      All: 'Semua',
+      Company: 'Perusahaan',
+      Research: 'Riset',
+      Product: 'Produk',
+      Safety: 'Keselamatan',
+      Engineering: 'Rekayasa',
+      Security: 'Keamanan',
+      Tips: 'Tips',
+    },
   },
   dashboard: {
     ...en.dashboard,
@@ -1192,6 +1213,28 @@ const id: Translations = {
     listenUnavailable: 'Mendengarkan artikel tidak tersedia di peramban ini',
     share: 'Bagikan',
     copied: 'Disalin',
+  },
+  keepUpToDate: {
+    heading: 'Tetap terkini.',
+    subheading: 'Dapatkan kabar terbaru tentang apa yang sedang kami bangun.',
+    cards: {
+      linkedin: {
+        title: 'LinkedIn',
+        description: 'Ikuti terus apa yang sedang dibangun tim.',
+      },
+      x: {
+        title: 'X',
+        description: 'Pantau terus apa yang sedang kami kerjakan.',
+      },
+      blog: {
+        title: 'Blog',
+        description: 'Jadilah yang pertama mendapat kabar terbaru Oxy.',
+      },
+      changelog: {
+        title: 'Catatan perubahan',
+        description: 'Ikuti semua rilis dan fitur baru.',
+      },
+    },
   },
 };
 

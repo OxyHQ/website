@@ -11,6 +11,14 @@ import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import es from '../src/lib/i18n/locales/es';
 import ca from '../src/lib/i18n/locales/ca';
 
+/** Every string leaf of a dictionary node, in key order. */
+const strings = (node: unknown): string[] =>
+  typeof node === 'string'
+    ? [node]
+    : node && typeof node === 'object'
+      ? Object.values(node).flatMap(strings)
+      : [];
+
 const cms: SeoData = {
   oxy: {
     default: null,
@@ -66,6 +74,79 @@ describe('shared SEO output', () => {
       for (const text of Object.values(dictionary.mentionPage)) expect(text).not.toMatch(forbidden);
     }
   });
+  test('the Newsroom is titled and described in the language of its URL', () => {
+    expect(localizedSeoCopy('/newsroom', en)).toEqual({
+      title: 'Newsroom',
+      description:
+        'Announcements, product updates and engineering posts from across the Oxy ecosystem.',
+    });
+    expect(localizedSeoCopy('/newsroom', es)).toEqual({
+      title: 'Sala de prensa',
+      description:
+        'Anuncios, novedades de producto y artículos de ingeniería de todo el ecosistema Oxy.',
+    });
+    expect(localizedSeoCopy('/newsroom', ca)).toEqual({
+      title: 'Sala de premsa',
+      description: "Anuncis, novetats de producte i articles d'enginyeria de tot l'ecosistema Oxy.",
+    });
+
+    const { head } = renderSEO(
+      { ...localizedSeoCopy('/newsroom', ca)!, canonicalPath: '/newsroom' },
+      null,
+      {
+        locale: 'ca',
+        locales: [
+          { code: 'es', translationReady: true },
+          { code: 'ca', translationReady: true },
+        ],
+      },
+    );
+    expect(head).toContain('<title>Sala de premsa | Oxy</title>');
+    expect(head).toContain('property="og:title" content="Sala de premsa | Oxy"');
+    expect(head).toContain(
+      'property="og:description" content="Anuncis, novetats de producte i articles d&#x27;enginyeria de tot l&#x27;ecosistema Oxy."',
+    );
+    expect(head).toContain('rel="canonical" href="https://oxy.so/ca/newsroom/"');
+    for (const [code, path] of [
+      ['en', '/newsroom/'],
+      ['es', '/es/newsroom/'],
+      ['ca', '/ca/newsroom/'],
+      ['x-default', '/newsroom/'],
+    ]) {
+      expect(head).toContain(`hreflang="${code}" href="https://oxy.so${path}"`);
+    }
+  });
+
+  test('every locale carries the Newsroom toolbar, categories and Keep up to date copy', async () => {
+    for (const locale of SUPPORTED_LOCALES) {
+      const { default: dictionary } = await import(`../src/lib/i18n/locales/${locale}.ts`);
+      expect(Object.keys(dictionary.newsroom.categories)).toEqual(
+        Object.keys(en.newsroom.categories),
+      );
+      expect(Object.keys(dictionary.keepUpToDate.cards)).toEqual(
+        Object.keys(en.keepUpToDate.cards),
+      );
+      // The two locales the site publishes: a string left in English would pass the
+      // key check above, so compare the values. Brand names and "Blog" are the same.
+      if (locale !== 'es' && locale !== 'ca') continue;
+      const sameAsEnglish = new Set(['LinkedIn', 'X', 'Blog']);
+      for (const block of ['newsroom', 'keepUpToDate'] as const) {
+        const own = strings(dictionary[block]);
+        const source = strings(en[block]);
+        expect(own.length).toBe(source.length);
+        own.forEach((text, index) => {
+          if (sameAsEnglish.has(text)) return;
+          expect(text, `${locale}.${block}[${index}]`).not.toBe(source[index]!);
+        });
+      }
+    }
+  });
+
+  test('the Catalan nav says where the money comes from in the plural', () => {
+    expect(ca.nav.howBusinessWorksDesc).toBe('D’on venen els diners i què ens neguem a guanyar');
+    for (const text of strings(ca)) expect(text).not.toMatch(/D[’']on ve els/i);
+  });
+
   test('Bloom uses a bare route for enumeration and localized document URLs in the head', () => {
     expect(BLOOM_SEO.canonicalPath).toBe('/bloom');
 
