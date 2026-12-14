@@ -463,6 +463,7 @@ const fr = {
     legal: 'Mentions légales',
     privacyPolicy: 'Politique de confidentialité',
     cookiePolicy: 'Politique relative aux cookies',
+    healthPrivacy: 'Confidentialité des données de santé',
     accessibility: 'Accessibilité',
     termsAndConditions: 'Conditions générales',
     llms: 'LLM',

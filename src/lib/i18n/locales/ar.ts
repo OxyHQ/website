@@ -446,6 +446,7 @@ const ar = {
     legal: 'الشؤون القانونية',
     privacyPolicy: 'سياسة الخصوصية',
     cookiePolicy: 'سياسة ملفات تعريف الارتباط',
+    healthPrivacy: 'خصوصية بيانات الصحة للمستهلك',
     accessibility: 'إمكانية الوصول',
     termsAndConditions: 'الشروط والأحكام',
     llms: 'نماذج اللغة',

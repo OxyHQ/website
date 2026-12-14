@@ -6,6 +6,12 @@ export const LEGAL_DOCUMENTS = [
     description: 'How we collect, use, and protect your data.',
   },
   {
+    slug: 'health-privacy',
+    title: 'Washington and Nevada Consumer Health Data Privacy Policy',
+    description:
+      'How Oxy handles consumer health data under the Washington My Health My Data Act and Nevada SB 370, and how to use your rights.',
+  },
+  {
     slug: 'cookies',
     title: 'Cookie Policy',
     description: 'How we use cookies and similar technologies.',
@@ -77,6 +83,7 @@ export const LEGAL_DOCUMENTS = [
 export const TRANSLATED_LEGAL_SLUGS: readonly string[] = [
   'terms',
   'privacy',
+  'health-privacy',
   'crowdsource-terms',
   'crowdsource-privacy',
   'crowdsource-api',

@@ -193,6 +193,7 @@ export default function Footer({
   const defaultLegal: readonly LegalLink[] = [
     { label: t('footer.legal'), to: '/transparency/legal' },
     { label: t('footer.privacyPolicy'), to: '/transparency/legal/privacy' },
+    { label: t('footer.healthPrivacy'), to: '/transparency/legal/health-privacy' },
     { label: t('footer.cookiePolicy'), to: '/transparency/legal/cookies' },
     { label: t('footer.accessibility'), to: '/transparency/legal/accessibility' },
     { label: t('footer.termsAndConditions'), to: '/transparency/legal/terms' },

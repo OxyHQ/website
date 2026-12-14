@@ -126,6 +126,13 @@ export const LEGAL_PAGES: readonly LegalPageSpec[] = [
     translations: LEGAL_TRANSLATION_LOCALES,
   },
   {
+    file: 'health-privacy.cms.json',
+    slug: 'legal-health-privacy',
+    sectionCount: 9,
+    anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
+  },
+  {
     file: 'crowdsource-terms.cms.json',
     slug: 'legal-crowdsource-terms',
     sectionCount: 2,

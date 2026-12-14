@@ -675,6 +675,7 @@ const en = {
     legal: 'Legal',
     privacyPolicy: 'Privacy Policy',
     cookiePolicy: 'Cookie Policy',
+    healthPrivacy: 'Consumer Health Data Privacy',
     accessibility: 'Accessibility',
     termsAndConditions: 'Terms & Conditions',
     llms: 'LLMs',

@@ -463,6 +463,7 @@ const de = {
     legal: 'Rechtliches',
     privacyPolicy: 'Datenschutzerklärung',
     cookiePolicy: 'Cookie-Richtlinie',
+    healthPrivacy: 'Datenschutz für Gesundheitsdaten',
     accessibility: 'Barrierefreiheit',
     termsAndConditions: 'Allgemeine Geschäftsbedingungen',
     llms: 'LLMs',

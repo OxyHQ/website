@@ -661,6 +661,7 @@ const es = {
     legal: 'Legal',
     privacyPolicy: 'Política de privacidad',
     cookiePolicy: 'Política de cookies',
+    healthPrivacy: 'Privacidad de datos de salud',
     accessibility: 'Accesibilidad',
     termsAndConditions: 'Términos y condiciones',
     llms: 'LLMs',

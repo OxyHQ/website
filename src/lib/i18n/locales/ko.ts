@@ -449,6 +449,7 @@ const ko = {
     legal: '법적 고지',
     privacyPolicy: '개인정보 처리방침',
     cookiePolicy: '쿠키 정책',
+    healthPrivacy: '소비자 건강 데이터 개인정보',
     accessibility: '접근성',
     termsAndConditions: '이용약관',
     llms: 'LLM',

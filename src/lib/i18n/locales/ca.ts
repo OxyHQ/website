@@ -655,6 +655,7 @@ const ca = {
     legal: 'Legal',
     privacyPolicy: 'Política de privadesa',
     cookiePolicy: 'Política de cookies',
+    healthPrivacy: 'Privadesa de dades de salut',
     accessibility: 'Accessibilitat',
     termsAndConditions: 'Termes i condicions',
     llms: 'LLMs',
