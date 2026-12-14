@@ -1206,10 +1206,10 @@ const ca = {
       'El compte d’Oxy i les apps gratuïtes i de codi públic (source-available) són per a tothom. Les subscripcions afegeixen eines i capacitat. Oxy no té anuncis i la verificació mai no està a la venda.',
     faqVerificationQuestion: 'Puc pagar per una insígnia de verificació?',
     faqVerificationAnswer:
-      'La verificació no es ven ni ve inclosa en cap pla: es guanya per reputació. Si un compte ja verificat paga Mention Plus, el seu check passa a daurat ("Verificat per reputació · subscriptor Plus"). Si deixa de pagar, torna al color normal, i si perd la verificació, perd el check encara que pagui.',
+      'La verificació no es ven ni ve inclosa en cap pla: es guanya amb el teu Ethos d’Oxy. Si un compte ja verificat paga Mention Plus, el seu check passa a daurat ("Verificat per Ethos · subscriptor de Plus"). Si deixa de pagar, torna al color normal, i si perd la verificació, perd el check encara que pagui.',
     faqAdsQuestion: 'Es poden pagar anuncis o més visibilitat?',
     faqAdsAnswer:
-      'Oxy no té anuncis, tampoc a Free: no venem anuncis, posicionament patrocinat ni les teves dades. A Mention, qualsevol pot pagar Boost, que dona més pes a una publicació a les recomanacions; pots amagar les recomanacions impulsades a Configuració. Les subscripcions i Boost mai compren verificació, reputació ni moderació preferent. Les eines gratuïtes existents, la seguretat i l’exportació de dades continuen sent gratuïtes.',
+      'Oxy no té anuncis, tampoc a Free: no venem anuncis, posicionament patrocinat ni les teves dades. A Mention, qualsevol pot pagar Boost, que dona més pes a una publicació a les recomanacions; pots amagar les recomanacions impulsades a Configuració. Les subscripcions i Boost mai compren verificació, Ethos ni moderació preferent. Les eines gratuïtes existents, la seguretat i l’exportació de dades continuen sent gratuïtes.',
     faqAliaPlansQuestion: "On són els plans independents d'Alia?",
     faqAliaPlansAnswer: "Els plans d'Alia van inclosos a Oxy One: Go, Pro, Max i Ultra.",
     faqTitle: 'Tot una mica més clar.',

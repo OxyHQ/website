@@ -1,4 +1,4 @@
-/** Product copy checked against oxy/packages/commons: ID, approvals, reputation and settings. */
+/** Product copy checked against oxy/packages/commons: ID, approvals, Ethos and settings. */
 export const COMMONS_APPS = [
   { name: 'Mention', image: '/images/apps/mention.png' },
   { name: 'Allo', image: '/images/apps/allo.png' },

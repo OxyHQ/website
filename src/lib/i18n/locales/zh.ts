@@ -1152,10 +1152,10 @@ const zh = {
       'Oxy 账户和免费的 source-available（公开代码）应用面向所有人。订阅增加工具和容量。Oxy 完全无广告，认证绝不出售。',
     faqVerificationQuestion: '可以付费购买认证标识吗？',
     faqVerificationAnswer:
-      '认证不出售，也不包含在任何套餐中：它通过声誉获得。如果已认证的账户订阅 Mention Plus，其认证标记会变为金色（“声誉认证 · Plus 订阅者”）。如果停止付费，标记会恢复为标准颜色；如果失去认证，即使仍在付费，也会失去该标记。',
+      '认证不出售，也不包含在任何套餐中：它通过你的 Oxy Ethos 获得。如果已认证的账户订阅 Mention Plus，其认证标记会变为金色（“凭 Ethos 获得认证 · Plus 订阅者”）。如果停止付费，标记会恢复为标准颜色；如果失去认证，即使仍在付费，也会失去该标记。',
     faqAdsQuestion: '可以付费投放广告或获得更多曝光吗？',
     faqAdsAnswer:
-      'Oxy 完全无广告，Free 套餐也不例外：我们不出售广告、赞助展示位置或你的数据。在 Mention 上，任何人都可以付费使用 Boost，它会让一条帖子在推荐中获得更高权重；你可以在设置中隐藏被加速的推荐。订阅和 Boost 永远无法购买认证、声誉或优先审核。现有的免费工具、安全功能和数据导出仍然免费。',
+      'Oxy 完全无广告，Free 套餐也不例外：我们不出售广告、赞助展示位置或你的数据。在 Mention 上，任何人都可以付费使用 Boost，它会让一条帖子在推荐中获得更高权重；你可以在设置中隐藏被加速的推荐。订阅和 Boost 永远无法购买认证、Ethos 或优先审核。现有的免费工具、安全功能和数据导出仍然免费。',
     faqAliaPlansQuestion: '独立 Alia 计划在哪里？',
     faqAliaPlansAnswer: 'Alia 计划包含在 Oxy One 中：Go、Pro、Max 和 Ultra。',
     faqTitle: '了解得更清楚。',

@@ -1205,10 +1205,10 @@ const de = {
       'Dein Oxy-Konto und die kostenlosen Source-available-Apps (öffentlicher Code) stehen allen offen. Abos bieten zusätzliche Werkzeuge und Kapazität. Oxy ist werbefrei und Verifizierung ist niemals käuflich.',
     faqVerificationQuestion: 'Kann ich ein Verifizierungsabzeichen kaufen?',
     faqVerificationAnswer:
-      'Verifizierung wird weder verkauft noch ist sie in einem Plan enthalten: Sie wird durch Reputation verdient. Zahlt ein bereits verifiziertes Konto für Mention Plus, wird sein Häkchen golden („Verifiziert durch Reputation · Plus-Abonnent“). Zahlt es nicht mehr, kehrt das Häkchen zur Standardfarbe zurück, und verliert das Konto die Verifizierung, verliert es das Häkchen auch bei laufender Zahlung.',
+      'Verifizierung wird weder verkauft noch ist sie in einem Plan enthalten: Sie wird durch dein Oxy Ethos verdient. Zahlt ein bereits verifiziertes Konto für Mention Plus, wird sein Häkchen golden („Durch Ethos verifiziert · Plus-Abonnent“). Zahlt es nicht mehr, kehrt das Häkchen zur Standardfarbe zurück, und verliert das Konto die Verifizierung, verliert es das Häkchen auch bei laufender Zahlung.',
     faqAdsQuestion: 'Kann man für Werbung oder mehr Sichtbarkeit bezahlen?',
     faqAdsAnswer:
-      'Oxy ist zu 100 % werbefrei, auch im Free-Plan: Wir verkaufen weder Werbung noch gesponserte Platzierungen noch deine Daten. Auf Mention kann jeder für Boost bezahlen, das einem Beitrag in den Empfehlungen mehr Gewicht gibt; geboostete Empfehlungen kannst du in den Einstellungen ausblenden. Abos und Boost kaufen niemals Verifizierung, Reputation oder bevorzugte Moderation. Bestehende kostenlose Werkzeuge, Sicherheit und Datenexport bleiben kostenlos.',
+      'Oxy ist zu 100 % werbefrei, auch im Free-Plan: Wir verkaufen weder Werbung noch gesponserte Platzierungen noch deine Daten. Auf Mention kann jeder für Boost bezahlen, das einem Beitrag in den Empfehlungen mehr Gewicht gibt; geboostete Empfehlungen kannst du in den Einstellungen ausblenden. Abos und Boost kaufen niemals Verifizierung, Ethos oder bevorzugte Moderation. Bestehende kostenlose Werkzeuge, Sicherheit und Datenexport bleiben kostenlos.',
     faqAliaPlansQuestion: 'Standalone-Alia-Pläne?',
     faqAliaPlansAnswer: 'Alia-Pläne sind in Oxy One enthalten: Go, Pro, Max und Ultra.',
     faqTitle: 'Etwas mehr Klarheit.',
