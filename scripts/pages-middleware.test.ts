@@ -218,6 +218,48 @@ test('the retired FairCoin today page redirects to the apps directory in the sam
   }
 });
 
+test('renamed CrowdSource Ethos docs redirect permanently from every old URL', async () => {
+  const docs = '/developers/docs/crowdsource';
+  for (const [from, to] of [
+    [`${docs}/reputation`, `${docs}/ethos/`],
+    [`${docs}/reputation/`, `${docs}/ethos/`],
+    [`${docs}/reputation/catalog-v6/`, `${docs}/ethos/catalog-v6/`],
+    [`${docs}/reputation/README`, `${docs}/ethos/README/`],
+    [`/en${docs}/reputation/`, `${docs}/ethos/`],
+    [`/es${docs}/reputation`, `${docs}/ethos/`],
+    [`/ca${docs}/reputation/formula/?ref=old`, `${docs}/ethos/formula/?ref=old`],
+    [`${docs}/runbooks/reputation-cutover/`, `${docs}/runbooks/ethos-cutover/`],
+    [
+      `${docs}/runbooks/reputation-cutover-production`,
+      `${docs}/runbooks/ethos-cutover-production/`,
+    ],
+  ]) {
+    const result = await onRequest({
+      request: new Request(`https://oxy.so${from}`),
+      env: {},
+      next: async () => {
+        throw new Error('a renamed docs path never reaches the asset lookup');
+      },
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(301);
+    expect(result.headers.get('Location')).toBe(`https://oxy.so${to}`);
+  }
+});
+
+test('docs pages that only share the old name stay where they are', async () => {
+  for (const path of [
+    '/developers/docs/crowdsource/architecture/0003-reputation-axes/',
+    '/developers/docs/homiio/reputation/',
+  ]) {
+    const result = await onRequest({
+      request: new Request(`https://oxy.so${path}`),
+      env: {},
+      next: async () => new Response('page', { headers: { 'content-type': 'text/plain' } }),
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(200);
+  }
+});
+
 test('unknown app slugs return HTTP 404 with noindex (plain array response)', async () => {
   // The /api/products endpoint returns a plain JSON array, not { products: [...] }.
   const fetchMock = spyOn(globalThis, 'fetch').mockImplementation(

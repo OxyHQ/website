@@ -36,9 +36,9 @@ export default function CommonsPreviews() {
       </div>
       <div className="commons-roadmap-artwork">
         <div className="commons-roadmap-canvas">
-          <article className="commons-preview commons-preview-reputation" data-depth="0.85">
+          <article className="commons-preview commons-preview-ethos" data-depth="0.85">
             <div className="flex items-center justify-between">
-              <h3>Reputation</h3>
+              <h3>Ethos</h3>
               <RiShieldCheckLine fill="currentColor" width={22} height={22} />
             </div>
             <div className="commons-preview-tabs">
@@ -47,7 +47,7 @@ export default function CommonsPreviews() {
             </div>
             <h4>Your standing</h4>
             <p className="commons-preview-description">Trust built through real connections.</p>
-            <div className="commons-reputation-bars" aria-hidden="true">
+            <div className="commons-ethos-bars" aria-hidden="true">
               <span />
               <span />
               <span />

@@ -42,6 +42,23 @@ const RETIRED_PAGE_PATHS: Readonly<Record<string, { to: string; status: 301 | 30
   '/faircoin-today': { to: '/apps/', status: 308 },
 };
 
+/**
+ * Developer docs pages and folders renamed upstream; a folder moves page for
+ * page. Docs have no translated copy, so every locale lands on the bare URL in
+ * one hop.
+ */
+const RENAMED_DOCS_PATHS: ReadonlyArray<readonly [from: string, to: string]> = [
+  ['/developers/docs/crowdsource/reputation', '/developers/docs/crowdsource/ethos'],
+  [
+    '/developers/docs/crowdsource/runbooks/reputation-cutover',
+    '/developers/docs/crowdsource/runbooks/ethos-cutover',
+  ],
+  [
+    '/developers/docs/crowdsource/runbooks/reputation-cutover-production',
+    '/developers/docs/crowdsource/runbooks/ethos-cutover-production',
+  ],
+];
+
 /** Website backend origin. A constant: the Pages project carries no runtime variables. */
 const API_BASE = 'https://website-api.oxy.so';
 
@@ -154,6 +171,14 @@ const onRequest: PagesFunction = async (context) => {
   if (retired) {
     const prefix = locale && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
     return Response.redirect(new URL(`${prefix}${retired.to}${url.search}`, url), retired.status);
+  }
+  const renamed = RENAMED_DOCS_PATHS.find(
+    ([from]) => barePath === from || barePath.startsWith(`${from}/`),
+  );
+  if (renamed) {
+    const [from, to] = renamed;
+    const target = `${to}${barePath.slice(from.length)}/`;
+    return Response.redirect(new URL(`${target}${url.search}`, url), 301);
   }
   // Serve the normal 404 before asset lookup can return an old document or locale redirect.
   if (RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {

@@ -1406,10 +1406,10 @@ const es = {
       'Tu cuenta de Oxy y las apps gratuitas y de código público (source-available) son para todos. Las suscripciones añaden herramientas y capacidad. Oxy no tiene anuncios y la verificación nunca está a la venta.',
     faqVerificationQuestion: '¿Puedo pagar por una insignia de verificación?',
     faqVerificationAnswer:
-      'La verificación no se vende ni viene en ningún plan: se gana por reputación. Si una cuenta ya verificada paga Mention Plus, su check pasa a dorado ("Verificado por reputación · suscriptor Plus"). Si deja de pagar, vuelve al color normal, y si pierde la verificación, pierde el check aunque pague.',
+      'La verificación no se vende ni viene en ningún plan: se gana con tu Ethos de Oxy. Si una cuenta ya verificada paga Mention Plus, su check pasa a dorado ("Verificado por Ethos · suscriptor Plus"). Si deja de pagar, vuelve al color normal, y si pierde la verificación, pierde el check aunque pague.',
     faqAdsQuestion: '¿Se pueden pagar anuncios o más visibilidad?',
     faqAdsAnswer:
-      'Oxy no tiene anuncios, tampoco en Free: no vendemos anuncios, posicionamiento patrocinado ni tus datos. En Mention, cualquiera puede pagar Boost, que da más peso a una publicación en las recomendaciones; puedes ocultar las recomendaciones impulsadas en Ajustes. Las suscripciones y Boost nunca compran verificación, reputación ni moderación preferente. Las herramientas gratuitas existentes, la seguridad y la exportación de datos siguen siendo gratuitas.',
+      'Oxy no tiene anuncios, tampoco en Free: no vendemos anuncios, posicionamiento patrocinado ni tus datos. En Mention, cualquiera puede pagar Boost, que da más peso a una publicación en las recomendaciones; puedes ocultar las recomendaciones impulsadas en Ajustes. Las suscripciones y Boost nunca compran verificación, Ethos ni moderación preferente. Las herramientas gratuitas existentes, la seguridad y la exportación de datos siguen siendo gratuitas.',
     faqAliaPlansQuestion: '¿Dónde están los planes independientes de Alia?',
     faqAliaPlansAnswer: 'Los planes de Alia van incluidos en Oxy One: Go, Pro, Max y Ultra.',
     faqTitle: 'Todo un poco más claro.',

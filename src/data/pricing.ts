@@ -105,7 +105,7 @@ export const OXY_ONE_BUSINESS_PLANS = {
 
 /**
  * Verification, basic app access and model access are not subscription gates:
- * verification is earned by reputation, never sold. (A paying, already-verified
+ * verification is earned through Ethos, never sold. (A paying, already-verified
  * account only gets its check recolored gold.)
  */
 export const OXY_ONE_CREATOR_PLANS = {

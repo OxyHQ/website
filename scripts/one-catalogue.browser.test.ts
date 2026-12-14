@@ -988,7 +988,7 @@ try {
   await verification.click();
   await page
     .getByText(
-      'Verification is never sold or included in any plan: it is earned through reputation. If an already-verified account pays for Mention Plus, its check turns gold ("Verified by reputation · Plus subscriber"). If it stops paying, the check goes back to the standard color, and if it loses verification, it loses the check even while paying.',
+      'Verification is never sold or included in any plan: it is earned through your Oxy Ethos. If an already-verified account pays for Mention Plus, its check turns gold ("Verified by Ethos · Plus subscriber"). If it stops paying, the check goes back to the standard color, and if it loses verification, it loses the check even while paying.',
       { exact: true },
     )
     .waitFor();
@@ -997,7 +997,7 @@ try {
     .click();
   await page
     .getByText(
-      'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, reputation or preferential moderation. Existing free tools, security and data export stay free.',
+      'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, Ethos or preferential moderation. Existing free tools, security and data export stay free.',
       { exact: true },
     )
     .waitFor();

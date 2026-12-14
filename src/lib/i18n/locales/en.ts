@@ -1464,10 +1464,10 @@ const en = {
       'Your Oxy account and free, source-available (public code) apps are for everyone. Subscriptions add tools and capacity. Oxy is ad-free, and verification is never for sale.',
     faqVerificationQuestion: 'Can I pay for a verified badge?',
     faqVerificationAnswer:
-      'Verification is never sold or included in any plan: it is earned through reputation. If an already-verified account pays for Mention Plus, its check turns gold ("Verified by reputation · Plus subscriber"). If it stops paying, the check goes back to the standard color, and if it loses verification, it loses the check even while paying.',
+      'Verification is never sold or included in any plan: it is earned through your Oxy Ethos. If an already-verified account pays for Mention Plus, its check turns gold ("Verified by Ethos · Plus subscriber"). If it stops paying, the check goes back to the standard color, and if it loses verification, it loses the check even while paying.',
     faqAdsQuestion: 'Can anyone pay for ads or more visibility?',
     faqAdsAnswer:
-      'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, reputation or preferential moderation. Existing free tools, security and data export stay free.',
+      'Oxy is 100% ad-free, including on Free: we do not sell ads, sponsored placement or your data. On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, Ethos or preferential moderation. Existing free tools, security and data export stay free.',
     faqAliaPlansQuestion: 'Where are standalone Alia plans?',
     faqAliaPlansAnswer: 'Alia plans are included in Oxy One: Go, Pro, Max and Ultra.',
     faqTitle: 'A little more clarity.',
