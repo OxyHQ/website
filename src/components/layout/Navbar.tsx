@@ -34,6 +34,7 @@ import {
   type NavDropdownItem as NavDropdownItemData,
   type NavItem,
 } from '../../data/content';
+import { navText } from '../../data/navCopy';
 import { NavCard } from './NavMegaPanels';
 import { resolveProductLogoUrl, useProducts, useSiteSettings } from '../../api/hooks';
 import {
@@ -74,12 +75,6 @@ const ProfileButton = lazy(() =>
   })),
 );
 
-const NAV_LABEL_KEYS: Record<string, string> = {
-  Platform: 'navbar.platform',
-  Newsroom: 'navbar.newsroom',
-  Pricing: 'navbar.pricing',
-};
-
 const NAV_PRODUCT_DESCRIPTION_FALLBACKS: Record<string, string> = {
   'faircoin-explorer': 'Explore the FairCoin network',
   peable: 'Simple payments across Oxy',
@@ -91,10 +86,7 @@ const NAV_PRODUCT_DESCRIPTION_FALLBACKS: Record<string, string> = {
   astro: 'A private browser for the open web',
 };
 
-function translatedNavLabel(label: string, t: (key: string) => string): string {
-  const key = NAV_LABEL_KEYS[label];
-  return key ? t(key) : label;
-}
+const translatedNavLabel = navText;
 
 /* ─── Keyboard ─── */
 
@@ -180,6 +172,7 @@ function DropdownContent({
   dropdown: NavDropdown;
   loadImages?: boolean;
 }) {
+  const { t } = useTranslation();
   /*
    * A feature dropdown is the same panel with a different filling: one headless
    * list instead of headed sections, and more than one card. It went through a
@@ -198,7 +191,7 @@ function DropdownContent({
     <div key={section.heading} className="flex min-w-0 flex-col gap-space-md">
       {section.heading ? (
         <p className="block px-space-sm pb-space-2xs text-label-sm font-semibold uppercase tracking-wider text-muted-foreground">
-          {section.heading}
+          {navText(section.heading, t)}
         </p>
       ) : null}
       <ul className={listClassName}>
@@ -317,7 +310,7 @@ function DropdownContent({
           {dropdown.sidePanel.heading ? (
             <li className="contents">
               <p className="inline-block px-space-sm pb-space-2xs text-label-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                {dropdown.sidePanel.heading}
+                {navText(dropdown.sidePanel.heading, t)}
               </p>
             </li>
           ) : null}
@@ -328,14 +321,14 @@ function DropdownContent({
                   to={link.href}
                   className="inline-flex h-8 w-full items-center justify-start whitespace-nowrap rounded-md px-space-sm text-body-md text-foreground outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  {link.label}
+                  {navText(link.label, t)}
                 </Link>
               ) : (
                 <a
                   href={link.href}
                   className="inline-flex h-8 w-full items-center justify-start whitespace-nowrap rounded-md px-space-sm text-body-md text-foreground outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  {link.label}
+                  {navText(link.label, t)}
                 </a>
               )}
             </li>
@@ -1682,7 +1675,7 @@ export default function Navbar({
                   <div key={section.heading} className="flex flex-col gap-2">
                     {section.heading ? (
                       <p className="px-space-sm pt-space-sm text-body-sm text-muted-foreground opacity-60">
-                        {section.heading}
+                        {navText(section.heading, t)}
                       </p>
                     ) : null}
                     {section.items.map((item) => (

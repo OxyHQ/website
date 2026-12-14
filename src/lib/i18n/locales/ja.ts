@@ -434,6 +434,12 @@ const ja = {
     resources: 'リソース',
     bannerDefault: 'Oxyのデザインシステム、Bloomをご紹介。',
   },
+  nav: {
+    ...en.nav,
+    platform: 'プラットフォーム',
+    newsroom: 'ニュースルーム',
+    pricing: '料金',
+  },
   footer: {
     description:
       'Oxyは、人間性に基づいた倫理的なテクノロジーのエコシステムです。大半のコードはBreatheライセンス1.0の下で利用可能です。',

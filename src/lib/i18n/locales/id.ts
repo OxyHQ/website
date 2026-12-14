@@ -458,6 +458,10 @@ const id: Translations = {
     resources: 'Sumber daya',
     bannerDefault: 'Kenali Bloom, sistem desain Oxy.',
   },
+  nav: {
+    ...en.nav,
+    pricing: 'Harga',
+  },
   footer: {
     ...en.footer,
     columns: {

@@ -3,6 +3,7 @@ import { DEFAULT_LOCALE, useTranslation } from '../../lib/i18n';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { Divider } from '@oxy.so/bloom/divider';
 import { defaultFooterColumns, type FooterLink } from '../../data/content';
+import { navText } from '../../data/navCopy';
 import { LogoText } from '@oxy.so/services/ui/client';
 import MentionIcon from '../social/MentionIcon';
 
@@ -102,11 +103,13 @@ const LINK_CLASS =
   'group -mx-1 flex w-fit items-center rounded-lg p-1 font-normal text-sm text-muted-foreground transition-[background-color,color] duration-150 ease-out hover:bg-primary-subtle hover:text-primary-text focus-visible:text-primary-text active:text-primary-text active:duration-50';
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const prefix = link.localized && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
   const content = (
     <>
-      <span className="footer-hover-underline group-hover:duration-150">{link.label}</span>
+      <span className="footer-hover-underline group-hover:duration-150">
+        {navText(link.label, t)}
+      </span>
       {link.isNewBadge && <NewBadge />}
       {link.isExternal && (
         <span
@@ -198,7 +201,7 @@ export default function Footer({
     // These are documents rather than SPA routes, so plain anchors are
     // intentional: the browser must request the XML instead of React Router
     // handling the click.
-    { label: 'Sitemap', href: '/sitemap.xml' },
+    { label: navText('Sitemap', t), href: '/sitemap.xml' },
     { label: 'RSS', href: '/newsroom.xml' },
     { label: t('footer.settings'), to: '/settings' },
   ];

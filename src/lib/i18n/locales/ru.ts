@@ -459,6 +459,10 @@ const ru: Translations = {
     resources: 'Ресурсы',
     bannerDefault: 'Знакомьтесь: Bloom — дизайн-система Oxy.',
   },
+  nav: {
+    ...en.nav,
+    pricing: 'Цены',
+  },
   footer: {
     ...en.footer,
     columns: {
