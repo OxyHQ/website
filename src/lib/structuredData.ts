@@ -61,7 +61,6 @@ export function mentionEntity(description: string): Record<string, unknown> {
         sameAs: [
           'https://github.com/OxyHQ/Mention',
           'https://x.com/MentionbyOxy',
-          'https://play.google.com/store/apps/details?id=org.mention.app',
           page,
         ],
       },
@@ -73,6 +72,7 @@ export function mentionEntity(description: string): Record<string, unknown> {
         description,
         applicationCategory: 'SocialNetworkingApplication',
         operatingSystem: 'Web, Android',
+        installUrl: 'https://play.google.com/store/apps/details?id=org.mention.app',
         publisher: organization,
         mainEntityOfPage: page,
       },
