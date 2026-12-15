@@ -294,6 +294,15 @@ describe('shared SEO output', () => {
     expect(head).toContain('content="max-image-preview:large"');
   });
 
+  test('the Oxy organization lists its former names once each without a founding date', () => {
+    const graph = buildSiteIdentity()['@graph'] as Record<string, unknown>[];
+    const organization = graph.find((node) => node['@type'] === 'Organization');
+    expect(organization).not.toHaveProperty('foundingDate');
+    const names = organization?.alternateName as string[];
+    expect(names).toEqual(expect.arrayContaining(['Oxy Platforms', 'OxyHQ', 'DumDarac', 'Kaana']));
+    expect(new Set(names).size).toBe(names.length);
+  });
+
   test('non-indexable pages do not advertise translated alternates', () => {
     const { head } = renderSEO({ ...input, noIndex: true }, null, {
       locales: [{ code: 'es', translationReady: true }],
