@@ -115,7 +115,8 @@ const OXY_ORGANIZATION = {
   '@id': 'https://oxy.so/#organization',
   name: 'Oxy',
   legalName: 'Oxy Platforms, Inc.',
-  alternateName: ['Oxy Platforms', 'OxyHQ'],
+  // Oxy Platforms and OxyHQ are current aliases; DumDarac and Kaana are former names.
+  alternateName: ['Oxy Platforms', 'OxyHQ', 'DumDarac', 'Kaana'],
   url: 'https://oxy.so/',
   logo: {
     '@type': 'ImageObject',
