@@ -117,6 +117,8 @@ const OXY_ORGANIZATION = {
   legalName: 'Oxy Platforms, Inc.',
   // Oxy Platforms and OxyHQ are current aliases; DumDarac and Kaana are former names.
   alternateName: ['Oxy Platforms', 'OxyHQ', 'DumDarac', 'Kaana'],
+  // Describes the project, not the legal entity named in legalName.
+  description: 'A project since 2012.',
   url: 'https://oxy.so/',
   logo: {
     '@type': 'ImageObject',
