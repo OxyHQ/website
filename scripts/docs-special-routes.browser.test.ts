@@ -71,7 +71,9 @@ async function assertGlobalChrome(activePage: Page): Promise<void> {
 
 async function assertGlobalDocsChrome(activePage: Page): Promise<void> {
   await assertGlobalChrome(activePage);
-  await activePage.locator('a[href="/developers/docs/services/"]').waitFor({ state: 'attached' });
+  await activePage
+    .locator('nav[aria-label="Documentation sections"] a[href="/developers/docs/services/"]')
+    .waitFor({ state: 'attached' });
 }
 
 async function openRoute(path: string): Promise<void> {
