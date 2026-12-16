@@ -6,6 +6,9 @@ import crowdsourceCouncil from '../content/legal/crowdsource-council.cms.json';
 import crowdsourceIntegrators from '../content/legal/crowdsource-integrators.cms.json';
 import crowdsourcePrivacy from '../content/legal/crowdsource-privacy.cms.json';
 import crowdsourceTerms from '../content/legal/crowdsource-terms.cms.json';
+import ethosThresholdsCa from '../content/legal/ca/ethos-thresholds.cms.json';
+import ethosThresholdsEs from '../content/legal/es/ethos-thresholds.cms.json';
+import ethosThresholds from '../content/legal/ethos-thresholds.cms.json';
 import privacy from '../content/legal/privacy.cms.json';
 import terms from '../content/legal/terms.cms.json';
 import { canonicalTo } from '../src/lib/canonicalPath';
@@ -98,6 +101,48 @@ describe('transparency document migration', () => {
     }
     expect(crowdsourceCouncil.description).toContain('template');
     expect(crowdsourceApi.description).toContain('template');
+  });
+  test('the Ethos dynamic thresholds page is published whole in English, Spanish and Catalan, with the figures of the rule', () => {
+    const listed = LEGAL_DOCUMENTS.find(({ slug }) => slug === 'ethos-thresholds');
+    expect(String(listed?.title)).toBe(ethosThresholds.title);
+    expect(transparencyDestination('/legal/ethos-thresholds')).toBe(
+      '/transparency/legal/ethos-thresholds/',
+    );
+    for (const locale of LEGAL_TRANSLATION_LOCALES) {
+      expect(hasLegalTranslation('ethos-thresholds', locale)).toBe(true);
+    }
+    const names = {
+      en: [ethosThresholds, 'Ethos by Oxy'],
+      es: [ethosThresholdsEs, 'Ethos de Oxy'],
+      ca: [ethosThresholdsCa, "Ethos d'Oxy"],
+    } as const;
+    for (const [document, name] of Object.values(names)) {
+      expect(document.sections).toHaveLength(ethosThresholds.sections.length);
+      expect(document.title).toContain(name);
+      const text = document.sections.map(({ content }) => content).join('\n');
+      expect(text).not.toMatch(/Mention Ethos|Ethos (?:de|d')\s*Mention/);
+      // The figures of the rule, which the live endpoint serves: percentiles
+      // 20/30/40, caps 5/10/20, floor 0, 1 point a day, 7 days, 1,000 accounts.
+      for (const figure of [
+        '<td>20 ',
+        '<td>30 ',
+        '<td>40 ',
+        '<td>5</td>',
+        '<td>10</td>',
+        '<td>20</td>',
+      ]) {
+        expect(text).toContain(figure);
+      }
+      expect(text).toMatch(/<strong>7 (?:days|días|dies)<\/strong>/);
+      expect(text).toMatch(/<strong>1[.,]000<\/strong>/);
+      expect(text).toContain('<strong>0</strong>');
+      expect(text).toContain('14');
+      expect(text).toContain('16');
+      expect(text).toContain('https://api.oxy.so/ethos/thresholds');
+    }
+    const [firstSection] = ethosThresholds.sections;
+    expect(firstSection?.content).toContain('<strong>Version 1.0</strong>');
+    expect(ethosThresholds.sections.at(-1)?.heading).toBe('9. Version history');
   });
   test('the Terms are one generic document: no per-product annex and every cross-reference resolves', () => {
     const text = terms.sections.map((section) => String(section.content)).join('\n');

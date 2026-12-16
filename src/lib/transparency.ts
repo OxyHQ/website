@@ -72,6 +72,12 @@ export const LEGAL_DOCUMENTS = [
     description:
       'Template collaboration agreement between a council and Oxy for using CrowdSource. A template, not a signed agreement.',
   },
+  {
+    slug: 'ethos-thresholds',
+    title: 'Ethos by Oxy — dynamic thresholds',
+    description:
+      'The exact rule for the minimum Ethos by Oxy that posting links, messaging people who do not follow you and creating communities ask for. Versioned, with its change log.',
+  },
 ] as const;
 
 /**
@@ -90,6 +96,7 @@ export const TRANSLATED_LEGAL_SLUGS: readonly string[] = [
   'crowdsource-integrators',
   'crowdsource-catalog',
   'crowdsource-council',
+  'ethos-thresholds',
 ];
 
 /** Mirrors `LEGAL_TRANSLATION_LOCALES` in `server/services/legalContent.ts`. */
