@@ -294,10 +294,11 @@ describe('shared SEO output', () => {
     expect(head).toContain('content="max-image-preview:large"');
   });
 
-  test('the Oxy organization lists its former names once each without a founding date', () => {
+  test('the Oxy organization lists its former names once each, describes the project and has no founding date', () => {
     const graph = buildSiteIdentity()['@graph'] as Record<string, unknown>[];
     const organization = graph.find((node) => node['@type'] === 'Organization');
     expect(organization).not.toHaveProperty('foundingDate');
+    expect(String(organization?.description).toLowerCase()).toContain('project since 2012');
     const names = organization?.alternateName as string[];
     expect(names).toEqual(expect.arrayContaining(['Oxy Platforms', 'OxyHQ', 'DumDarac', 'Kaana']));
     expect(new Set(names).size).toBe(names.length);
