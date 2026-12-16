@@ -208,8 +208,12 @@ try {
   assert.equal(await composer.inputValue(), 'A dictated support question');
   assert.equal((await sentMessages()).length, 3);
   await page.locator('#help-results [data-testid="searchTextInputClearBtn"]').click();
-  await page.waitForFunction(() => !window.location.search);
+  await page.waitForFunction(
+    () => !window.location.search && !document.querySelector('[data-help-result]'),
+  );
   assert.equal(await articleSearch.inputValue(), '');
+  assert.equal(await composer.inputValue(), 'A dictated support question');
+  assert.equal((await sentMessages()).length, 3);
 
   await page.goto(`${origin}/help/?q=Bitwarden`);
   await appMounted(page);

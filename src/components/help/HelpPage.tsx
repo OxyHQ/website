@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { startTransition, useEffect, useMemo, useOptimistic, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { RiBookOpenLine } from '@oxy.so/bloom/icons/RiBookOpenLine';
 import { RiStackLine } from '@oxy.so/bloom/icons/RiStackLine';
@@ -40,6 +40,9 @@ export default function HelpPageContent() {
     () => setVoiceFailed(true),
   );
   const query = params.get('q') ?? '';
+  // The router commits a new location in a transition. Keep the input responsive
+  // while it renders results, then follow the URL (including Back and Clear filters).
+  const [searchText, setSearchText] = useOptimistic(query);
   const selectedTopic = HELP_CATEGORIES.find(
     (category) => category.id === (params.get('topic') ?? hash.slice(1)),
   );
@@ -63,7 +66,10 @@ export default function HelpPageContent() {
     const next = new URLSearchParams(params);
     if (value) next.set('q', value);
     else next.delete('q');
-    navigate({ pathname, search: next.toString(), hash }, { replace: true });
+    startTransition(() => {
+      setSearchText(value);
+      navigate({ pathname, search: next.toString(), hash }, { replace: true });
+    });
   }
   const topicHref = (id: string) => `${pathname}?topic=${id}#help-results`;
   useEffect(() => {
@@ -214,7 +220,7 @@ export default function HelpPageContent() {
                 label={t('help.searchPlaceholder')}
                 accessibilityLabel={t('help.searchPlaceholder')}
                 placeholder={t('help.searchPlaceholder')}
-                value={query}
+                value={searchText}
                 onChangeText={searchArticles}
                 onClearText={() => searchArticles('')}
               />
