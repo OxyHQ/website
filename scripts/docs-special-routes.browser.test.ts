@@ -347,7 +347,10 @@ try {
 
   for (const mode of ['light', 'dark']) {
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.addInitScript((mode) => localStorage.setItem('theme', mode), mode);
+    // Finish the previous document before blocking scripts. Aborting a pending
+    // import there triggers Vite's recovery reload during the next navigation.
+    await page.evaluate((mode) => localStorage.setItem('theme', mode), mode);
+    await page.goto('about:blank');
     await page.route('**/*.js', (route) => route.abort());
     await page.goto(`${origin}/developers/docs/bloom/components/`);
     const prepaint = await page.evaluate(() => {
