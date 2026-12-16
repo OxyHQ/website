@@ -1,12 +1,10 @@
 import { useState, type ReactNode } from 'react';
-import { useReducedMotion } from 'framer-motion';
-import Lottie from 'lottie-react';
+import DocsHero from '../components/docs/DocsHero';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
 import { RiBankCardLine } from '@oxy.so/bloom/icons/RiBankCardLine';
 import { RiPlugLine } from '@oxy.so/bloom/icons/RiPlugLine';
 import { RiSparklingLine } from '@oxy.so/bloom/icons/RiSparklingLine';
-import docsHeroAnimation from '../assets/lottie/docs-hero.json';
 import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
 import { DocsInstall } from '../components/docs/DocsInstall';
 import { buildSidebar, DocsPackageSidebar } from '../components/docs/DocsPackageSidebar';
@@ -22,24 +20,8 @@ import { isPubliclyListable } from '../lib/ai/availability';
 import { Link } from '../lib/navigation';
 
 function DevelopersHero() {
-  const reducedMotion = useReducedMotion();
   return (
-    <header className="relative isolate overflow-hidden px-6 py-14 text-center lg:pt-24">
-      {/* The same artwork as Docs Overview, played once before the guides. */}
-      {!reducedMotion && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-14 left-1/2 -z-10 aspect-[652/470] w-full max-w-[652px] -translate-x-1/2 opacity-80 motion-reduce:hidden"
-        >
-          <Lottie
-            animationData={docsHeroAnimation}
-            initialSegment={[0, 280]}
-            loop={false}
-            className="size-full"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[color-mix(in_srgb,var(--primary)_5%,var(--background))]" />
-        </div>
-      )}
+    <DocsHero shape="spark">
       <AnimatedTitle as="h1" className="text-heading-responsive-lg font-semibold text-foreground">
         Build with Oxy
       </AnimatedTitle>
@@ -55,7 +37,7 @@ function DevelopersHero() {
           Browse the docs
         </Button>
       </div>
-    </header>
+    </DocsHero>
   );
 }
 

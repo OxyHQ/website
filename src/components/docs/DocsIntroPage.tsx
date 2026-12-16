@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Link } from '../../lib/navigation';
-import ContourArt, { type ContourShape } from '../brand/ContourArt';
+import type { ContourShape } from '../brand/ContourArt';
 import { buildDocsHref, getPackages } from '../../content/docs-loader';
 import type { SyncedPackage } from '../../../scripts/types';
 import DocsSubNav from './DocsSubNav';
 import { DocsPackageSidebar, buildSidebar } from './DocsPackageSidebar';
 import { getPackageLogo } from './getPackageLogo';
-import './DocsIntroPage.css';
+import DocsHero from './DocsHero';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 
 interface CategoryConfig {
@@ -94,20 +94,14 @@ export default function DocsIntroPage() {
 
         {/* Main content */}
         <main className="relative grow box-border flex-col w-full min-w-0 bg-[color-mix(in_srgb,var(--primary)_5%,var(--background))] py-6">
-          <header className="docs-intro-hero">
-            <div className="docs-intro-backdrop build-theme" data-docs-hero-animation aria-hidden>
-              <ContourArt shape={focused ?? hovered ?? 'book'} compact />
-            </div>
-            <div className="container">
-              <h1 className="text-heading-responsive-lg font-semibold text-foreground">
-                Documentation
-              </h1>
-              <p className="mx-auto mt-4 max-w-[42ch] text-balance text-body-lg text-muted-foreground">
-                Everything you need to build on the Oxy platform: source-available, no vendor
-                lock-in.
-              </p>
-            </div>
-          </header>
+          <DocsHero shape={focused ?? hovered ?? 'book'}>
+            <h1 className="text-heading-responsive-lg font-semibold text-foreground">
+              Documentation
+            </h1>
+            <p className="mx-auto mt-4 max-w-[42ch] text-balance text-body-lg text-muted-foreground">
+              Everything you need to build on the Oxy platform: source-available, no vendor lock-in.
+            </p>
+          </DocsHero>
 
           <div className="container">
             {/* Category sections */}
