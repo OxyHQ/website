@@ -948,15 +948,7 @@ export function useSiteSettings() {
 import type { SeoBrand, SeoMeta, SeoData } from '../lib/seo';
 export type { SeoBrand, SeoMeta, SeoData };
 
-export function useSeo(path: string, brand: SeoBrand) {
-  return useQuery<SeoData>({
-    queryKey: ['seo', brand, path],
-    queryFn: () =>
-      apiFetch<SeoData>(`/seo?brand=${encodeURIComponent(brand)}&path=${encodeURIComponent(path)}`),
-    staleTime: 2 * 60_000,
-    placeholderData: keepPreviousData,
-  });
-}
+export { useSeo } from './useSeo';
 
 export function useAdminSeo() {
   return useQuery<SeoData>({

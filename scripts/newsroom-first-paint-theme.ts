@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import type { AppColorName } from '@oxy.so/bloom/color-presets';
 import { bloomThemeCss, getPresetVars } from '@oxy.so/bloom/design-tokens';
 
@@ -69,11 +68,13 @@ export function renderNewsroomCardFirstPaintThemes(presets: readonly AppColorNam
 
 // An external SVG cannot inherit the article scope. Use the same public shape
 // inline for this opening frame, with the same fill tokens as the live navbar.
-export const NEWSROOM_FIRST_PAINT_LOGO = readFileSync(
-  new URL('../public/logo-mark.svg', import.meta.url),
-  'utf8',
-)
-  .replace('<svg ', '<svg width="28" height="28" aria-hidden="true" focusable="false" ')
-  .replaceAll('oxy-logo-icon-clip', 'newsroom-first-paint-logo-clip')
-  .replaceAll('fill="#be69d8"', 'fill="var(--primary)"')
-  .replaceAll('fill="#ffffff"', 'fill="var(--logo-letter-color, var(--primary-foreground))"');
+// `svg` is `public/logo-mark.svg`: the build reads it from disk
+// (`newsroom-first-paint-logo.ts`) and the edge bundle imports it as text, so
+// this module stays free of the file system.
+export function newsroomFirstPaintLogo(svg: string): string {
+  return svg
+    .replace('<svg ', '<svg width="28" height="28" aria-hidden="true" focusable="false" ')
+    .replaceAll('oxy-logo-icon-clip', 'newsroom-first-paint-logo-clip')
+    .replaceAll('fill="#be69d8"', 'fill="var(--primary)"')
+    .replaceAll('fill="#ffffff"', 'fill="var(--logo-letter-color, var(--primary-foreground))"');
+}

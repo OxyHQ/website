@@ -25,6 +25,7 @@ export default defineConfig([
   globalIgnores([
     '**/dist/**',
     '**/dist-ssr/**',
+    '**/dist-edge/**',
     '**/node_modules/**',
     '.worktrees/**',
     'src/content/_synced/**',

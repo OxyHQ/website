@@ -10,7 +10,7 @@ import {
   resolveSeo,
 } from '../lib/seo';
 import { breadcrumbList, serializeStructuredData } from '../lib/structuredData';
-import { useSeo } from '../api/hooks';
+import { useSeo } from '../api/useSeo';
 import { buildLocalizedSeoUrl } from '../lib/seoUrl';
 import { hasLocalizedVariants } from '../lib/localizedRoute';
 import { faircoinApexPath } from '../lib/faircoin-locales';
