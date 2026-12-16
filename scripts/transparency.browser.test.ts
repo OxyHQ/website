@@ -152,7 +152,7 @@ try {
   assert.equal(await page.locator('#documents a[href="/transparency/manifesto/"]').count(), 1);
   await page.screenshot({ path: '/tmp/transparency-desktop.png' });
   await visit('/transparency/legal/', 'Legal documents');
-  assert.equal(await page.locator('#documents ul li').count(), 16);
+  assert.equal(await page.locator('#documents ul li').count(), 17);
   assert.equal(
     await page.locator('#documents a[href^="/transparency/legal/crowdsource-"]').count(),
     6,
@@ -220,7 +220,7 @@ try {
         27,
         'section-25',
         '24. Payments for merchants and wallets',
-        '14 December 2026',
+        '16 December 2026',
       ],
       ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '14 December 2026'],
     ] as const) {

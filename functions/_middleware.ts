@@ -9,6 +9,12 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { serializeStructuredData } from '../src/lib/structuredData';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
+import {
+  asRenderedDocument,
+  fetchNewsroomPost,
+  renderNewsroomPostDocument,
+  withRenderedPostCache,
+} from './newsroom-document';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
@@ -83,26 +89,6 @@ async function fetchSeoData(
     return (await res.json()) as SeoData;
   } catch (err) {
     console.error('[seo-middleware] /api/seo fetch failed:', err);
-    return null;
-  }
-}
-
-async function newsroomPostExists(
-  apiBase: string,
-  slug: string,
-  locale?: string,
-): Promise<boolean | null> {
-  try {
-    const url = new URL(`${apiBase}/api/newsroom/${encodeURIComponent(slug)}`);
-    if (locale) url.searchParams.set('locale', locale);
-    const res = await fetch(url.toString(), {
-      cf: { cacheTtl: 60, cacheEverything: true },
-    } as RequestInit);
-    if (res.ok) return true;
-    if (res.status === 404) return false;
-    return null;
-  } catch (err) {
-    console.error('[newsroom-status] detail probe failed:', err);
     return null;
   }
 }
@@ -243,15 +229,31 @@ const onRequest: PagesFunction = async (context) => {
   }
 
   // A Newsroom detail URL that reached the shell above has no document. That is
-  // normal for a post published since the deploy, so ask the API which it is and
-  // convert only an API-confirmed missing slug to a real 404. A backend failure
-  // stays 200 rather than de-indexing a live article during an outage.
+  // normal for a post published since the deploy, so ask the API which it is:
+  // an API-confirmed missing slug becomes a real 404, and a post that exists is
+  // rendered into the document the build would have written, so a crawler or a
+  // link preview gets the article and its metadata rather than an empty shell.
+  // A backend failure stays 200 with the shell rather than de-indexing a live
+  // article during an outage. fairco.in has no Newsroom of its own and keeps
+  // the shell.
   const newsroomPath = matchNewsroomPostPath(url.pathname);
   if (newsroomPath && response.status === 200) {
     const html = await response.clone().text();
     if (!hasPrerenderedNewsroomPost(html)) {
-      const exists = await newsroomPostExists(API_BASE, newsroomPath.slug, newsroomPath.locale);
-      if (exists === false) return asNotFound(response, html);
+      const post = await fetchNewsroomPost(API_BASE, newsroomPath.slug, newsroomPath.locale);
+      if (post === 'missing') return asNotFound(response, html);
+      if (post && !faircoinHost) {
+        const shell = response;
+        const rendered = await withRenderedPostCache(
+          request,
+          (work) => context.waitUntil?.(work),
+          async () => {
+            const document = await renderNewsroomPostDocument(API_BASE, newsroomPath, post, html);
+            return document === null ? null : asRenderedDocument(shell, document);
+          },
+        );
+        if (rendered) return rendered;
+      }
     }
   }
 

@@ -1,0 +1,69 @@
+{
+  "slug": "legal-ethos-thresholds",
+  "locale": "ca",
+  "sourceHash": "dfdaed23e232da43d9d543de305f706494296f978b30340b6314ee35d84a5d46",
+  "title": "Ethos d'Oxy — llindars dinàmics",
+  "description": "La regla exacta del mínim d'Ethos d'Oxy que demanen publicar enllaços, enviar missatges a persones que no et segueixen i crear comunitats. Amb versió i historial de canvis.",
+  "sections": [
+    {
+      "type": "text",
+      "order": 0,
+      "content": "<p><strong>Versió 1.0</strong> — data de versió de la regla: 14 de desembre de 2026; publicada a oxy.so i actualitzada per última vegada el 16 de desembre de 2026 (Europe/Madrid). Document públic. Aquesta pàgina és la regla exacta del mínim d'Ethos d'Oxy que demanen algunes funcions addicionals. Tot el que citi aquesta pàgina (els Termes, una exposició de motius conforme a l'art. 14 de la Llei de serveis digitals) ha de citar el número de secció i la data de versió. Publicada per <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p><p>Els nombres d'aquesta pàgina són les constants que aplica el codi, i <a href=\"https://api.oxy.so/ethos/thresholds\">https://api.oxy.so/ethos/thresholds</a> els serveix en directe.</p>",
+      "heading": "Ethos d'Oxy — llindars dinàmics"
+    },
+    {
+      "type": "text",
+      "order": 1,
+      "content": "<p>Algunes <strong>funcions addicionals</strong> demanen un Ethos mínim: publicar enllaços, enviar missatges a persones que no et segueixen i crear comunitats. El mínim no és un nombre fix. És un percentil de l'Ethos de les persones que són actives, de manera que segueix la comunitat en lloc de fixar-se a mà, i està acotat perquè no se'n vagi de les mans.</p><p><strong>Publicar no és una funció addicional.</strong> Un compte sempre pot publicar mentre el seu Ethos sigui 0 o més, siguin quins siguin els llindars. Un compte comença amb Ethos 0 i aquesta regla mai no l'impedeix de publicar. Només un Ethos <strong>inferior a 0</strong> tanca la publicació.</p>",
+      "heading": "1. Què decideix"
+    },
+    {
+      "type": "text",
+      "order": 2,
+      "content": "<p>Per a cada funció addicional, un cop al dia:</p><p><code>llindar = acotar( percentil_p( Ethos dels comptes actius ), terra, topall )</code></p><table><thead><tr><th>Terme</th><th>Definició</th></tr></thead><tbody><tr><td>Compte actiu</td><td>Un compte personal local i actiu (no arxivat, que no sigui una organització ni un projecte gestionat, ni un compte federat) amb una sessió utilitzada en els darrers <strong>30 dies</strong>.</td></tr><tr><td>Ethos d'un compte</td><td>El seu saldo amb signe al llibre d'Ethos. Un compte que el llibre mai no ha tocat compta com a 0.</td></tr><tr><td><code>percentil_p</code></td><td>El menor saldo tal que almenys el <code>p</code> % dels comptes actius té un saldo igual o inferior (un percentil discret: <code>percentile_disc(p/100)</code> d'SQL).</td></tr><tr><td><code>terra</code></td><td><strong>0</strong>. Un llindar mai no és inferior a 0.</td></tr><tr><td><code>topall</code></td><td>El màxim que pot demanar un llindar, per molt que es mogui la distribució.</td></tr><tr><td><code>acotar(x, terra, topall)</code></td><td><code>x</code> mantingut entre <code>terra</code> i <code>topall</code>.</td></tr></tbody></table><table><thead><tr><th>Funció addicional</th><th><code>p</code> (percentil)</th><th><code>topall</code></th></tr></thead><tbody><tr><td>Enllaços</td><td>20 (per sobre del 20 % inferior dels comptes actius)</td><td>5</td></tr><tr><td>Enviar missatges a persones que no et segueixen</td><td>30 (per sobre del 30 % inferior)</td><td>10</td></tr><tr><td>Crear comunitats</td><td>40 (per sobre del 40 % inferior)</td><td>20</td></tr></tbody></table><p>Un compte pot utilitzar una funció addicional quan el seu Ethos és <strong>igual o superior</strong> al llindar d'aquesta funció.</p>",
+      "heading": "2. La fórmula"
+    },
+    {
+      "type": "text",
+      "order": 3,
+      "content": "<ul><li><strong>Com a màxim 1 punt al dia.</strong> Per lluny que es mogui el percentil, el llindar es mou cap a ell com a màxim 1 en una execució diària, a l'alça o a la baixa.</li><li><strong>No sobre una població petita.</strong> Amb menys de <strong>1.000</strong> comptes actius, l'execució no mou res.</li><li><strong>Com a màxim una execució al dia.</strong> Es rebutja una segona execució en menys de 20 hores.</li><li><strong>Les constants són codi.</strong> Els nombres d'aquesta pàgina només canvien mitjançant un canvi publicat d'aquesta pàgina, mai mitjançant un ajust.</li></ul>",
+      "heading": "3. Límits que el fan previsible"
+    },
+    {
+      "type": "text",
+      "order": 4,
+      "content": "<ul><li>Una <strong>baixada s'aplica immediatament</strong>.</li><li>Una <strong>pujada s'anuncia abans.</strong> Es desa com a <em>pendent</em>, amb la data en què entra en vigor, <strong>7 dies</strong> després de l'anunci. Fins a aquesta data el llindar en vigor no canvia, i el punt d'accés en directe i la situació de cada persona mostren el valor pendent i la seva data.</li><li>Quan s'anuncia una pujada, es <strong>notifica</strong> a Oxy tot compte actiu que perdria una funció addicional (el seu Ethos és igual o superior al llindar en vigor i inferior al valor pendent), un cop per anunci, amb el nou mínim, el seu propi Ethos i la data.</li><li>Una pujada ja anunciada mai no es fa més gran ni posterior: si el percentil retrocedeix, el valor pendent es redueix (mantenint la seva data) o es descarta.</li><li>Una pujada que venç mentre la puntuació d'Ethos està desactivada no s'aplica: s'anuncia de nou des del dia en què es reprengui la puntuació, amb 7 dies nous.</li></ul>",
+      "heading": "4. L'avís previ a una pujada"
+    },
+    {
+      "type": "text",
+      "order": 5,
+      "content": "<p>Mentre els percentils 20, 30 i 40 dels comptes actius siguin <strong>0</strong>, tots els llindars són 0 i un compte amb exactament 0 té totes les funcions addicionals: per a ell no canvia res.</p><p>El percentil puja per sobre de 0 només quan <strong>menys d'aquesta proporció dels comptes actius té 0 o menys</strong>: per exemple, quan menys del 30 % dels comptes actius té 0 o menys, el percentil 30 és superior a 0. A partir d'aleshores, un compte amb exactament 0 perdria les funcions addicionals el llindar de les quals sigui superior a 0, després de l'avís de 7 dies, i continuaria podent publicar. Recupera una funció addicional guanyant Ethos fins a arribar al llindar. Un compte <strong>per sota de 0</strong> no té cap funció addicional i no pot publicar, com fins ara.</p>",
+      "heading": "5. Un compte amb exactament 0"
+    },
+    {
+      "type": "text",
+      "order": 6,
+      "content": "<p>Res d'aquesta pàgina obliga ningú. L'execució diària mesura i registra el que diria la fórmula, però no mou cap llindar i no notifica ningú, i la lectura de la situació respon que totes les funcions addicionals són obertes i que es pot publicar. El mateix passa si no es poden llegir els ajustos.</p>",
+      "heading": "6. Mentre la puntuació d'Ethos està desactivada"
+    },
+    {
+      "type": "text",
+      "order": 7,
+      "content": "<ul><li><strong>En directe:</strong> <a href=\"https://api.oxy.so/ethos/thresholds\">https://api.oxy.so/ethos/thresholds</a> (públic, sense dades personals): els llindars en vigor i pendents amb les seves dates, els paràmetres de la fórmula anteriors i quan es va mesurar per última vegada.</li><li><strong>Historial:</strong> es registra cada execució diària, incloses les que no van canviar res: el percentil mesurat, l'objectiu després dels límits i l'acció realitzada.</li></ul>",
+      "heading": "7. On són els nombres"
+    },
+    {
+      "type": "text",
+      "order": 8,
+      "content": "<p>Una persona que no estigui d'acord amb la seva situació pot recórrer-la; la revisa un jurat d'altres persones. El llindar en si és una regla que s'aplica a totes les persones per igual, no una decisió sobre una persona.</p>",
+      "heading": "8. Recursos"
+    },
+    {
+      "type": "text",
+      "order": 9,
+      "content": "<ul><li><strong>16 de desembre de 2026</strong> — publicada a oxy.so en aquesta adreça, en anglès, castellà i català. La regla no canvia respecte a la versió 1.0.</li><li><strong>14 de desembre de 2026</strong> — versió 1.0, primera publicació.</li></ul><p>Els canvis d'aquesta pàgina s'enumeren aquí amb la seva data.</p>",
+      "heading": "9. Historial de versions"
+    }
+  ]
+}

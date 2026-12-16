@@ -219,6 +219,13 @@ export const LEGAL_PAGES: readonly LegalPageSpec[] = [
       'Cláusulas',
     ],
   },
+  {
+    file: 'ethos-thresholds.cms.json',
+    slug: 'legal-ethos-thresholds',
+    sectionCount: 10,
+    anchors: {},
+    translations: LEGAL_TRANSLATION_LOCALES,
+  },
 ];
 
 export type LegalSyncStatus = 'created' | 'updated' | 'unchanged' | 'refused';

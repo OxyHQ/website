@@ -125,6 +125,11 @@ const legalCollection: TransparencyCollectionProps = {
       documents: legalDocuments.filter(({ slug }) => slug.startsWith('crowdsource-')),
     },
     {
+      id: 'ethos',
+      title: 'Ethos by Oxy',
+      documents: legalDocuments.filter(({ slug }) => slug === 'ethos-thresholds'),
+    },
+    {
       id: 'report',
       title: 'Report content',
       documents: [
