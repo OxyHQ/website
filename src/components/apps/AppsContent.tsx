@@ -15,6 +15,8 @@ import {
 } from './catalogue';
 import { AppRail, AppShelf } from './AppRail';
 import Button from '../ui/Button';
+import FairCoinSection from '../sections/FairCoinSection';
+import '../../styles/landing.css';
 
 // The artwork and story point at the same app. Only live listings can appear.
 const features = [
@@ -104,79 +106,86 @@ export default function AppsContent() {
   );
 
   return (
-    <div className="container space-y-8 py-8 text-foreground lg:py-12">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          {category && (
-            <Link
-              to="/apps/"
-              className="mb-3 inline-block font-medium text-primary-text hover:underline"
-            >
-              All apps
-            </Link>
-          )}
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            {category ? categories.get(category) || 'Apps' : 'Apps'}
-          </h1>
-        </div>
-        <label className="flex min-h-11 w-full items-center gap-2 rounded-full bg-surface px-4 text-muted-foreground focus-within:outline-2 focus-within:outline-ring sm:w-72">
-          <RiSearchLine width={19} height={19} fill="currentColor" aria-hidden />
-          <input
-            type="search"
-            aria-label="Search apps"
-            className="min-w-0 flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none"
-            value={search}
-            placeholder="Search apps"
-            onChange={(event) => setSearch(event.target.value)}
-          />
-        </label>
-      </header>
-      {isPending ? (
-        <p role="status">{t('common.loading')}</p>
-      ) : !products && isError ? (
-        <div className="space-y-4">
-          <p role="status">The app catalogue couldn’t load.</p>
-          <Button onClick={() => void refetch()}>Try again</Button>
-        </div>
-      ) : query || category || !catalogue.length ? (
-        <div>
-          <p role="status" className="mb-3 text-muted-foreground">
-            {results.length
-              ? `${results.length} ${results.length === 1 ? 'app' : 'apps'}`
-              : t('common.noResults')}
-          </p>
-          <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((item) => (
-              <li key={item.productId} className="min-w-0 border-t border-border/60">
-                <AppCard product={item} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <>
-          <Featured products={live} />
-          <div className="space-y-9 [&>section]:border-t [&>section]:border-border/60 [&>section]:pt-6">
-            {Array.from(categories, ([key, label]) => (
-              <AppShelf
-                key={key}
-                title={label}
-                products={live.filter((item) => categoryKey(item) === key)}
-                more={`/apps/?category=${encodeURIComponent(key)}`}
-              />
-            ))}
-            <AppShelf title="In development" products={upcoming} />
+    <>
+      <div className="container space-y-8 py-8 text-foreground lg:py-12">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            {category && (
+              <Link
+                to="/apps/"
+                className="mb-3 inline-block font-medium text-primary-text hover:underline"
+              >
+                All apps
+              </Link>
+            )}
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+              {category ? categories.get(category) || 'Apps' : 'Apps'}
+            </h1>
           </div>
-        </>
+          <label className="flex min-h-11 w-full items-center gap-2 rounded-full bg-surface px-4 text-muted-foreground focus-within:outline-2 focus-within:outline-ring sm:w-72">
+            <RiSearchLine width={19} height={19} fill="currentColor" aria-hidden />
+            <input
+              type="search"
+              aria-label="Search apps"
+              className="min-w-0 flex-1 bg-transparent text-foreground placeholder:text-muted-foreground outline-none"
+              value={search}
+              placeholder="Search apps"
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </label>
+        </header>
+        {isPending ? (
+          <p role="status">{t('common.loading')}</p>
+        ) : !products && isError ? (
+          <div className="space-y-4">
+            <p role="status">The app catalogue couldn’t load.</p>
+            <Button onClick={() => void refetch()}>Try again</Button>
+          </div>
+        ) : query || category || !catalogue.length ? (
+          <div>
+            <p role="status" className="mb-3 text-muted-foreground">
+              {results.length
+                ? `${results.length} ${results.length === 1 ? 'app' : 'apps'}`
+                : t('common.noResults')}
+            </p>
+            <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+              {results.map((item) => (
+                <li key={item.productId} className="min-w-0 border-t border-border/60">
+                  <AppCard product={item} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <>
+            <Featured products={live} />
+            <div className="space-y-9 [&>section]:border-t [&>section]:border-border/60 [&>section]:pt-6">
+              {Array.from(categories, ([key, label]) => (
+                <AppShelf
+                  key={key}
+                  title={label}
+                  products={live.filter((item) => categoryKey(item) === key)}
+                  more={`/apps/?category=${encodeURIComponent(key)}`}
+                />
+              ))}
+              <AppShelf title="In development" products={upcoming} />
+            </div>
+          </>
+        )}
+        <nav
+          aria-label="More from Oxy"
+          className="flex flex-wrap gap-x-7 gap-y-3 border-t border-border/60 py-6 font-medium text-primary-text [&>a:hover]:underline"
+        >
+          <Link to="/developers/docs/">Developer documentation</Link>
+          <Link to="/developers/docs/api/">API reference</Link>
+          <Link to="/transparency/charter/">Founding Charter</Link>
+        </nav>
+      </div>
+      {!query && !category && (
+        <div className="oxy-landing">
+          <FairCoinSection />
+        </div>
       )}
-      <nav
-        aria-label="More from Oxy"
-        className="flex flex-wrap gap-x-7 gap-y-3 border-t border-border/60 py-6 font-medium text-primary-text [&>a:hover]:underline"
-      >
-        <Link to="/developers/docs/">Developer documentation</Link>
-        <Link to="/developers/docs/api/">API reference</Link>
-        <Link to="/transparency/charter/">Founding Charter</Link>
-      </nav>
-    </div>
+    </>
   );
 }

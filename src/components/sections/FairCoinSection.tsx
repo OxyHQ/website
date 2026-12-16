@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '../../lib/navigation';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { Button as BloomButton } from '@oxy.so/bloom/button';
 import type { BloomIconComponent } from '@oxy.so/bloom/icons';
 import { RiCpuLine } from '@oxy.so/bloom/icons/RiCpuLine';
@@ -14,7 +15,7 @@ import { useTranslation } from '../../lib/i18n';
 import { BrandScope } from '../../theme/BrandScope';
 
 /**
- * FairCoin on the home page: the live chain, the latest post, and the three
+ * FairCoin in the apps directory: the live chain, the latest post, and the three
  * places to go next.
  *
  * The scope is `.faircoin-theme` (see `src/theme/brands.ts`), so the green is
@@ -47,12 +48,13 @@ function AnimatedStat({
   decimals: number;
   duration?: number;
 }) {
+  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [value, setValue] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || reduce) return;
     let rafId = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -71,9 +73,9 @@ function AnimatedStat({
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [end, decimals, duration]);
+  }, [end, decimals, duration, reduce]);
 
-  return <span ref={ref}>{formatStat(value, decimals)}</span>;
+  return <span ref={ref}>{formatStat(reduce ? end : value, decimals)}</span>;
 }
 
 type FairCoinStatKey = 'blocks' | 'hashrate' | 'peers' | 'difficulty';
