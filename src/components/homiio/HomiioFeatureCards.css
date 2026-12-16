@@ -1,0 +1,31 @@
+/* The landing is always in daylight, including inside a dark site. Mix the
+   paper and inks from that same palette, independent of the global toggle. */
+.sindi-sky {
+  --background: color-mix(in oklab, var(--secondary-foreground), var(--secondary) 17%);
+}
+
+.sindi-sky .oxy-contour {
+  --ink-start: var(--tertiary);
+  --ink-mid: var(--secondary);
+  --ink-end: var(--chart-3);
+}
+
+.sindi-apricot {
+  --background: color-mix(in oklab, var(--card), var(--chart-5) 16%);
+}
+
+.sindi-apricot .oxy-contour {
+  --ink-start: var(--chart-9);
+  --ink-mid: var(--chart-5);
+  --ink-end: var(--warning);
+}
+
+.sindi-mint {
+  --background: color-mix(in oklab, var(--secondary-foreground), var(--chart-2) 17%);
+}
+
+.sindi-mint .oxy-contour {
+  --ink-start: var(--chart-6-active);
+  --ink-mid: var(--chart-2);
+  --ink-end: var(--chart-7);
+}

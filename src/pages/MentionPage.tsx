@@ -1,3 +1,4 @@
+import { useTheme } from '@oxy.so/bloom/theme';
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import MentionContent from '../components/mention/MentionContent';
@@ -8,6 +9,7 @@ import { mentionEntity } from '../lib/structuredData';
 
 export default function MentionPage() {
   const { t } = useTranslation();
+  const { isDark } = useTheme();
   const description = t('mentionPage.description');
   return (
     <PageShell
@@ -18,7 +20,7 @@ export default function MentionPage() {
         ogImage: APP_CARD_IMAGES['/mention'],
       }}
       className="mention-theme bg-background text-foreground"
-      navbar={<Navbar transparent />}
+      navbar={<Navbar transparent transparentOn={isDark ? 'dark' : 'light'} />}
       mainClassName="flex-1"
     >
       <StructuredData data={mentionEntity(description)} />

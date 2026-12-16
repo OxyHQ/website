@@ -1,4 +1,3 @@
-import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
 import { OXY_ORGANIZATION_REF } from '../lib/structuredData';
@@ -28,7 +27,6 @@ export default function AIPage() {
         canonicalPath: '/ai',
       }}
       className="bg-background text-foreground"
-      navbar={<Navbar transparent />}
       mainClassName="flex-1"
     >
       <StructuredData

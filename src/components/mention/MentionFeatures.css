@@ -1,0 +1,235 @@
+.mention-feature {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.mention-feature-copy {
+  max-width: 29rem;
+}
+
+.mention-feature-copy .oxy-title {
+  max-width: 11ch;
+}
+
+.mention-feature-copy p {
+  font-size: clamp(1.0625rem, 1.55vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+  margin-block-start: 1.25rem;
+}
+
+#feeds,
+#beyond {
+  scroll-margin-top: var(--site-header-occlusion-bottom);
+}
+
+.mention-pins .mention-feature-copy {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.mention-feature :is(button, a, [role="tabpanel"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.mention-directory {
+  display: grid;
+  min-width: 0;
+  margin-top: clamp(1rem, 2.5vw, 2.25rem);
+}
+
+.mention-directory button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2.25rem 1fr 2rem;
+  gap: 0.75rem;
+  padding-block: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mention-directory :where(button) + button {
+  border-top: 1px solid color-mix(in srgb, var(--border) 58%, transparent);
+}
+
+.mention-directory strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mention-directory strong + span {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.mention-feed-icon,
+.mention-feed-toggle {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--primary-text);
+  background: var(--surface);
+}
+
+.mention-feed-icon::after,
+.mention-feed-toggle::after {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  mask: var(--glyph) center / contain no-repeat;
+}
+
+.mention-directory [data-feed="Following"] {
+  --glyph: url("../../assets/mention/glyphs/userspano.svg");
+}
+
+.mention-directory [data-feed="Trending"] {
+  --glyph: url("../../assets/mention/glyphs/local_fire_department.svg");
+}
+
+.mention-directory [data-feed="Discover"] {
+  --glyph: url("../../assets/mention/glyphs/globe.svg");
+}
+
+.mention-feed-toggle {
+  --glyph: url("../../assets/mention/glyphs/add.svg");
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.mention-directory [data-pinned="true"] .mention-feed-toggle {
+  --glyph: url("../../assets/mention/glyphs/checkpano.svg");
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.mention-feed-toggle::after {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mention-home-preview {
+  --mention-panel: var(--card);
+  container-type: inline-size;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 36rem);
+  color: var(--card-foreground);
+  background: var(--mention-panel);
+  border-radius: clamp(1.375rem, 3vw, 2.25rem);
+  box-shadow:
+    0 1.75rem 4rem var(--mention-shadow),
+    0 0 6rem var(--primary-subtle);
+  padding: clamp(0.5rem, 1.25vw, 1.25rem) clamp(0.25rem, 1vw, 0.875rem);
+}
+
+.mention-home-tabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 4cqw, 1.75rem);
+  flex-wrap: wrap;
+  padding-inline: 3.077cqw;
+  border-bottom: 1px solid var(--border);
+}
+
+.mention-home-tabs button {
+  position: relative;
+  min-height: max(44px, 10cqw);
+  color: var(--muted-foreground);
+  font-size: clamp(0.8125rem, 3.65cqw, 1.25rem);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mention-home-tabs button[aria-selected="true"] {
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.mention-home-tabs button span {
+  position: absolute;
+  inset: auto 0 0;
+  height: max(3px, 0.8cqw);
+  border-radius: 1cqw 1cqw 0 0;
+  background: var(--primary);
+}
+
+.mention-home-posts .mention-post {
+  font-size: clamp(0.875rem, 3.846cqw, 1.25rem);
+}
+
+.mention-home-posts .mention-author {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.mention-home-posts .mention-post + .mention-post .mention-author {
+  background: var(--tertiary);
+  color: var(--tertiary-foreground);
+}
+
+.mention-home-posts .mention-post p {
+  min-height: 2lh;
+}
+
+@container (width < 21rem) {
+  .mention-home-posts .mention-post p {
+    min-height: 3lh;
+  }
+}
+
+@media (width < 52rem) {
+  .mention-pins .mention-feature-copy {
+    max-width: 36rem;
+    justify-self: center;
+  }
+
+  .mention-pins .oxy-title {
+    max-width: none;
+  }
+}
+
+@media (min-width: 52rem) {
+  .mention-feature {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mention-feed-toggle {
+    transition:
+      scale 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .mention-directory button:is(:hover, :focus-visible) .mention-feed-toggle {
+    scale: 1.1;
+  }
+
+  .mention-home-posts .mention-post,
+  .mention-home-tabs button {
+    animation: mention-pin-in 380ms var(--oxy-ease-out) both;
+  }
+
+  .mention-home-posts .mention-post + .mention-post {
+    animation-delay: 55ms;
+  }
+}
+
+@keyframes mention-pin-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}

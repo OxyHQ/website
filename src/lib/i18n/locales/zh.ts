@@ -457,8 +457,36 @@ const zh = {
     ...en.home,
     heroCompanyParagraph:
       'Oxy 是 Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria 和 Syra 背后的公司。一个 Oxy 账户即可登录所有这些应用。',
+    commonsDescription:
+      '使用保存在手机上的密钥登录 Oxy 应用。在 Commons 中查看每次登录请求，再决定是否批准。',
+    commonsDetails: '在其他设备上登录？请用 Commons 扫描二维码或输入登录码。',
+    commonsImageAlt: '手机上的 Commons 正在显示 Oxy 身份卡。',
     commonsIosSoonTitle: 'iOS 版即将推出',
     commonsIosSoonBody: 'Commons 尚未上架 App Store。目前可在 Google Play 下载，iOS 版本即将推出。',
+    valuesHeading: '我们的坚持。',
+    valueHumanTitle: '以人为本的设计',
+    valueHumanDescription:
+      '你来决定看什么。在 Mention，你可以置顶喜欢的信息流，也可以关注 Mastodon 上的朋友。',
+    valueDataTitle: '你的数据始终属于你',
+    valueDataDescription:
+      '使用 Commons，你可以在手机上逐一查看登录请求。私钥始终保存在你的设备上。',
+    valueOpenTitle: '默认公开',
+    valueOpenDescription:
+      '我们依据 Breathe License 1.0 在 GitHub 上公开了大部分源代码。你可以亲自了解这些应用的运作方式。',
+    exploreAllApps: '探索所有应用',
+    readManifesto: '阅读我们的宣言',
+    appCaptions: {
+      mention: '跨平台关注好友',
+      allo: '和好友私密聊天',
+      homiio: '寻找理想住处',
+      mercaria: '买卖二手好物',
+      inbox: '管理电子邮件',
+      astro: '注重隐私的网页浏览',
+      alia: '用 AI 写作和研究',
+      oxyos: 'Oxy 的操作系统',
+      wholesale: '管理供应商',
+      faircoin: '由社区管理的货币',
+    },
     appsFeaturesTitle: '以人为本的应用',
     appsFeaturesDescription:
       '探索专为协同工作而打造的 Oxy 应用，让你在日常生活中拥有更多选择、隐私与掌控力。',
@@ -575,7 +603,8 @@ const zh = {
   },
   academy: {
     title: '学院',
-    subtitle: '简短实用的 Oxy 课程——从第一次登录到在平台上构建应用。',
+    contributor: '课程贡献者',
+    subtitle: '学习如何设置 Oxy 账号、使用应用和恢复账号访问权限。',
     navLabel: '学院课程',
     searchLabel: '搜索课程和课时',
     openMenu: '课程',
@@ -642,8 +671,7 @@ const zh = {
     notFoundLesson: '找不到课时',
     notFoundLessonBody: '这个课时不存在或已被移动。',
     backToAcademy: '返回学院',
-    seoDescription:
-      '关于 Oxy ID、基于平台进行开发以及自行运行平台的简短课程，从入门到生产环境实践。',
+    seoDescription: '学习如何设置 Oxy 账号、使用应用和恢复账号访问权限。',
     seoCourseDescription: '{course}，Oxy 学院的一门课程。',
     seoLessonTitle: '{course}：{lesson}',
   },
@@ -737,14 +765,12 @@ const zh = {
   },
   codea: {
     seoTitle: 'Codea',
-    seoDescription:
-      'Codea — 面向 Oxy 生态系统的现代化基于 Web 的代码编辑器,带有 AI 辅助和即时部署。',
+    seoDescription: '针对文件提问，在 VS Code 中获取行内建议，或在终端中修改代码。',
     heroEyebrow: 'Codea',
-    heroTitle: '面向 Web 的现代代码编辑器。',
-    heroSubtitle:
-      '在任何浏览器中编写、运行并发布代码。内置 AI 辅助、即时部署,以及随你而行的工作空间。',
-    openEditor: '打开编辑器',
-    getExtension: '获取扩展',
+    heroTitle: '用于 VS Code 和终端的 Alia 编程助手。',
+    heroSubtitle: '针对文件提问，在 VS Code 中获取行内建议，或在终端中修改代码。',
+    openEditor: '探索 Codea',
+    getExtension: '查看扩展',
   },
   astro: {
     seoTitle: 'Astro 浏览器',
@@ -759,11 +785,11 @@ const zh = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      '面向 AI 模型、推理与智能产品的统一平台：统一 API、公开模型目录、托管与专属服务，以及 Oxy 在其之上构建的产品。',
+      '向 Alia 提问，用 Codea 编辑代码，或通过 Oxy Inference 将自己的应用接入 AI 模型。',
     heroEyebrow: 'Oxy AI',
-    heroTitle: '面向 AI 模型、推理与智能产品的统一平台。',
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Oxy Inference 让你用一个 API、一份凭证、一张账单调用 Oxy 获准提供的每一个模型。Alia 和 Codea 就是我们在其之上构建的产品。',
+      '向 Alia 提问，用 Codea 编辑代码，或通过 Oxy Inference 将自己的应用接入 AI 模型。',
     availability: {
       available: '已开放',
       beta: 'Beta',
@@ -805,12 +831,11 @@ const zh = {
     quickstart: {
       heading: '一个基础 URL，一份凭证',
       description:
-        'API 与 OpenAI 兼容，现有客户端改两行就能指向它。凭证在 Oxy Console 中签发，作用范围限定到单个应用。',
+        '使用兼容 OpenAI 的客户端将应用连接到 Oxy Inference。请使用 Oxy 的基础网址和 Oxy Console 中的 API 密钥。',
       tabsLabel: '代码示例',
       copy: '复制',
       copied: '已复制',
-      modelPlaceholderNote:
-        '模型 ID 是占位符：目录发布之前不会发布任何模型，写上具体名称的示例等于凭空编造。',
+      modelPlaceholderNote: '将 <publisher>/<model> 替换为你的应用可用的模型 ID。',
       advancedHeading: '流式输出、工具与结构化输出',
       advancedDescription: '第一个示例保持为能跑通的最短形式。接下来这三个问题在这里。',
     },
@@ -824,11 +849,10 @@ const zh = {
     },
     models: {
       seoTitle: 'AI 模型',
-      seoDescription:
-        'Oxy AI 公开模型目录：Oxy 获准提供的每个模型的发布方、能力、服务区域、数据政策、价格与可用状态。',
+      seoDescription: '了解如何识别模型、选择版本，以及确认处理请求的服务提供商。',
       heading: '模型目录',
       lead: 'Oxy 获准公开提供的每一个模型，附带适用的发布方、能力、服务方式、政策与价格。',
-      emptyTitle: '公开目录尚未发布',
+      emptyTitle: '模型列表尚未公开。请申请访问权限，了解可以使用哪些模型。',
       emptyBody:
         'Oxy Inference 处于私有预览，模型目录会随之一同发布。与其罗列现在谁也调用不了的模型，这一页会一直留空，直到目录真实存在。',
       emptySecondary: '了解 Oxy Inference',
@@ -905,12 +929,11 @@ const zh = {
     },
     pricing: {
       seoTitle: 'Oxy Inference 价格',
-      seoDescription:
-        'Oxy Inference 的费用：来自 Oxy 价格源的按模型、按计量单位定价，附带对应的价格版本，以及月度用量估算器。',
+      seoDescription: '费用取决于所选模型和用量。输入和输出 token 的单价可能不同。',
       heading: '推理价格',
-      lead: '按模型、按计量单位计费。价格来自 Oxy 价格源并带有已发布的价格版本——本页不会自行复述任何价格。',
+      lead: '费用取决于所选模型和用量。输入和输出 token 的单价可能不同。',
       aliaHandoffTitle: '在找 Alia 的套餐？',
-      aliaHandoffBody: 'Alia 是有自己订阅的产品，由 Alia 销售。它的套餐不是推理价格。',
+      aliaHandoffBody: 'Oxy One 包含 Alia。API 使用费单独计费。',
       aliaHandoffCta: '查看 Alia 套餐',
       ecosystemHandoffTitle: '在找 Oxy 应用的套餐？',
       ecosystemHandoffBody: 'Oxy 应用按席位收费的套餐与推理分开计费。',
@@ -928,7 +951,7 @@ const zh = {
       estimatorTotal: '预计月度费用',
       estimatorUnpriced:
         '以下计量单位没有已发布价格：{units}。它们被排除在合计之外，而不是按免费计算。',
-      estimatorEmpty: '先选一个模型，再估算负载。',
+      estimatorEmpty: '模型价格尚未公布。你可以先估算每月的 token 用量。',
       unitInputToken: '输入',
       unitCachedInputToken: '缓存输入',
       unitOutputToken: '输出',
@@ -946,11 +969,12 @@ const zh = {
       pathSelfServe: '按量付费，自助开通',
       pathSelfServeBody: '在 Oxy Console 充值并签发凭证。',
       pathDedicated: '专属或预留容量',
-      pathDedicatedBody: '按协议定价，因为这是容量而不是用量。',
+      pathDedicatedBody: '告诉我们所需的模型和预计流量，我们会根据预留容量提供报价。',
       pathAlia: 'Alia 产品套餐',
-      pathAliaBody: '由 Alia 在 Alia 上销售。',
+      pathAliaBody: 'Oxy One 包含 Alia。API 使用费单独计费。',
       pathEcosystem: 'Oxy 生态套餐',
       pathEcosystemBody: '适用于你的 Oxy 账户的月度积分套餐。',
+      monthlyTokens: '每月 token 用量',
     },
     inference: {
       seoTitle: 'Oxy Inference',
@@ -1096,7 +1120,7 @@ const zh = {
     alloDescription: '端到端加密的消息传递,带有群聊、语音和媒体功能。',
     inboxDescription: '所有对话集中一处,横跨所有 Oxy 产品。',
     aliaDescription: '你的私人 AI 助手，智能、有用且重视隐私。',
-    codeaDescription: '带有 AI 辅助的现代化基于 Web 的代码编辑器。',
+    codeaDescription: '用于 VS Code 和终端的 Alia 编程助手。',
     homiioDescription: '通过开放技术让可负担住房触手可及。',
     faircoinDescription: '为可持续性和公平交换而构建的数字货币。',
     mercariaDescription: '面向公平、以人为本商业的开放市场。',

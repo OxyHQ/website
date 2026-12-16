@@ -23,7 +23,7 @@ const R_LOOP = 205;
 // instead of stacking — at the cost of a shallow tilt on the tails.
 const BETA = 0.26;
 const LOOP_ARC = (2 * Math.PI - 2 * BETA) * R_LOOP;
-const DS = 4;
+const DS = 1;
 const PATH_LEN = 2 * EDGE + LOOP_ARC;
 
 const heading = (s: number) => {
@@ -54,7 +54,10 @@ function pointAt(s: number): Pt {
   return PATH[Math.min(PATH.length - 1, Math.round(m / DS))];
 }
 
-const COUNT = Math.round(PATH_LEN / 122); // ≈ card-width spacing (overlap, no gaps)
+// Include the rotated card corners and shadows in the space reserved on both
+// sides of the path. Clipping is horizontal only, at the outer scene boundary.
+const HALF_HEIGHT = Math.ceil(Math.max(...PATH.map((p) => Math.abs(p.y)))) + 112;
+const COUNT = Math.round(PATH_LEN / 154);
 const STEP = PATH_LEN / COUNT; // exact divisor → seamless
 const TRAVEL = 720;
 
@@ -69,7 +72,7 @@ function FlowCard({
 }) {
   const transform = useTransform(progress, (v) => {
     const p = pointAt(index * STEP + v * TRAVEL);
-    return `translate(-50%, -50%) translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${p.rot.toFixed(1)}deg) scale(0.9)`;
+    return `translate(-50%, -50%) translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${p.rot.toFixed(1)}deg) scale(0.66)`;
   });
   return (
     <motion.div className="absolute left-0 top-0" style={{ transform }}>
@@ -80,7 +83,7 @@ function FlowCard({
 
 export default function HomiioSpiral() {
   const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const deck = useHomiioDeck();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   if (reduce)
@@ -94,13 +97,15 @@ export default function HomiioSpiral() {
       </section>
     );
   return (
-    <section ref={ref} className="relative overflow-hidden bg-content-area py-[7vh]">
-      <div className="relative mx-auto flex h-[clamp(440px,62vh,720px)] items-center justify-center">
-        <div className="relative h-0 w-0 scale-[0.5] sm:scale-75 lg:scale-100">
-          {Array.from({ length: COUNT }, (_, i) => (
-            <FlowCard key={i} index={i} progress={scrollYProgress} deck={deck} />
-          ))}
-        </div>
+    <section
+      ref={ref}
+      className="relative grid place-items-center [--ribbon-scale:0.5] sm:[--ribbon-scale:0.75] lg:[--ribbon-scale:1]"
+      style={{ paddingBlock: `calc(var(--ribbon-scale) * ${HALF_HEIGHT}px)` }}
+    >
+      <div inert aria-hidden="true" className="relative size-0 scale-[var(--ribbon-scale)]">
+        {Array.from({ length: COUNT }, (_, i) => (
+          <FlowCard key={i} index={i} progress={scrollYProgress} deck={deck} />
+        ))}
       </div>
     </section>
   );

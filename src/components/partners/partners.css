@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .partner-mark {
+      animation: partner-turn linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 100%;
+    }
+  }
+}
+
+@keyframes partner-turn {
+  from {
+    rotate: -15deg;
+  }
+  to {
+    rotate: 25deg;
+  }
+}

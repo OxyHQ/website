@@ -2,17 +2,14 @@ import type { ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Link } from '../../lib/navigation';
 import * as Skeleton from '@oxy.so/bloom/skeleton';
-import { RiCheckLine } from '@oxy.so/bloom/icons/RiCheckLine';
-import Button from '../ui/Button';
 import { useJob } from '../../api/hooks';
 import { errorStatus } from '../../api/client';
-import SEO from '../SEO';
-import { AnimatedTitle } from '../ui/AnimatedTitle';
 import { useLocaleContext, useTranslation } from '../../lib/i18n';
+import { Link } from '../../lib/navigation';
 import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
 import {
+  DEFAULT_CAREER_TEAM,
   careerEmploymentLabel,
   careerJobMarkdown,
   careerJobPath,
@@ -22,195 +19,150 @@ import {
   careerSourceHost,
   careerTeam,
 } from '../../lib/careers';
+import SEO from '../SEO';
+import PageSection from '../layout/PageSection';
+import SectionHeading from '../layout/SectionHeading';
+import Button from '../ui/Button';
 
-/* ──────────────────────────────────────────────
- * /company/careers/:id
- *
- * One of Oxy's open roles, read from Clarity Jobs. The role is written and
- * applied to in Mention, so the canonical URL and the apply button both point
- * there; this page is the same listing in the site's own frame.
- *
- * Two columns: the role's identity pinned on the left while the description
- * scrolls on the right, with the same apply pair repeated at the end of the
- * text so it is never more than a screen away.
- * ──────────────────────────────────────────── */
-
-function SectionHeading({ children }: { children?: ReactNode }) {
-  return <h3 className="relative not-first:mt-7 not-last:mb-3 font-medium text-lg">{children}</h3>;
+function ListingHeading({ children }: { children?: ReactNode }) {
+  return <h2 className="text-heading-responsive-sm text-foreground not-first:mt-10">{children}</h2>;
 }
 
-/**
- * Clarity serves listing text as Markdown with no raw HTML, and react-markdown
- * renders none either, so nothing in a listing reaches the DOM as markup.
- */
 function JobDescription({ markdown }: { markdown: string }) {
   return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      components={{
-        p: ({ children }) => (
-          <p className="not-first:mt-[13px] text-pretty text-muted-foreground leading-[26px]">
-            {children}
-          </p>
-        ),
-        // The page's h1 is the role title, so a listing's own headings start below it.
-        h1: SectionHeading,
-        h2: SectionHeading,
-        h3: SectionHeading,
-        h4: ({ children }) => (
-          <h4 className="relative not-first:mt-5 not-last:mb-2 font-medium">{children}</h4>
-        ),
-        ul: ({ children }) => (
-          <ul className="not-first:mt-1.5 list-[square] pl-3.5 marker:text-muted-foreground">
-            {children}
-          </ul>
-        ),
-        ol: ({ children }) => (
-          <ol className="not-first:mt-1.5 list-decimal pl-5 marker:text-muted-foreground">
-            {children}
-          </ol>
-        ),
-        li: ({ children }) => (
-          <li className="pt-1 pl-1.5 text-pretty text-muted-foreground leading-[26px] first:pt-1.5">
-            {children}
-          </li>
-        ),
-        strong: ({ children }) => (
-          <strong className="font-medium text-foreground">{children}</strong>
-        ),
-        a: ({ href, children }) => (
-          <a
-            className="underline underline-offset-4"
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {children}
-          </a>
-        ),
-      }}
-    >
-      {markdown}
-    </ReactMarkdown>
-  );
-}
-
-function Fact({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <p className="text-muted-foreground text-xs uppercase tracking-wider">{label}</p>
-      <p>{value}</p>
+    <div className="space-y-5 text-pretty text-muted-foreground">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          // The page title owns the h1. The feed also supplies ### section headings.
+          h1: ListingHeading,
+          h2: ListingHeading,
+          h3: ListingHeading,
+          h4: ({ children }) => <h3 className="font-medium text-foreground">{children}</h3>,
+          h5: ({ children }) => <h4 className="font-medium text-foreground">{children}</h4>,
+          h6: ({ children }) => <h5 className="font-medium text-foreground">{children}</h5>,
+          ul: ({ children }) => <ul className="list-disc space-y-2 ps-6">{children}</ul>,
+          ol: ({ children, start }) => (
+            <ol start={start} className="list-decimal space-y-2 ps-6">
+              {children}
+            </ol>
+          ),
+          strong: ({ children }) => (
+            <strong className="font-medium text-foreground">{children}</strong>
+          ),
+          a: ({ href, children }) => (
+            <a
+              className="text-primary-text underline underline-offset-4"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {children}
+            </a>
+          ),
+          pre: ({ children }) => (
+            <pre className="overflow-x-auto rounded-2xl bg-surface p-5">{children}</pre>
+          ),
+          table: ({ children }) => (
+            <div className="overflow-x-auto">
+              <table className="w-full text-start [&_td]:p-2 [&_th]:p-2">{children}</table>
+            </div>
+          ),
+        }}
+      >
+        {markdown}
+      </ReactMarkdown>
     </div>
   );
 }
 
-/** Apply where the role is published, plus the copy-link button and its confirmation. */
 function ApplyActions({ href }: { href: string }) {
   const { t } = useTranslation();
   const { copied, copy } = useCopyToClipboard();
 
   return (
-    <div className="flex gap-2">
-      <Button variant="primary" href={href} target="_blank" rel="noopener noreferrer">
+    <div className="flex flex-wrap gap-3">
+      <Button href={href} target="_blank" rel="noopener noreferrer" responsive>
         Apply now
       </Button>
-      <div className="relative">
-        <button
-          type="button"
-          onClick={() => void copy(window.location.href, t('common.linkCopied'))}
-          aria-label="Copy link to this role"
-          className="inline-flex size-12 items-center justify-center rounded-sm bg-surface text-foreground transition-colors duration-200 hover:bg-border"
-        >
-          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-5 shrink-0">
-            <path
-              d="m9 6 2.5-2.5a3.536 3.536 0 0 1 5 5L14 11M6 9l-2.5 2.5a3.536 3.536 0 1 0 5 5L11 14"
-              stroke="currentColor"
-              strokeLinecap="square"
-              strokeLinejoin="round"
-            />
-            <path d="m8 12 4-4" stroke="currentColor" />
-          </svg>
-        </button>
-        <div
-          className={`absolute left-full top-3 ml-2 w-28 transition-all duration-150 ${
-            copied ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'
-          }`}
-        >
-          <div className="flex items-center gap-1 whitespace-nowrap rounded-sm bg-foreground px-2 py-1 text-background text-sm">
-            <RiCheckLine width={16} height={16} fill="currentColor" aria-hidden />
-            Copied link
-          </div>
-        </div>
-      </div>
+      <Button
+        type="button"
+        variant="ghost"
+        responsive
+        onClick={() => void copy(window.location.href, t('common.linkCopied'))}
+      >
+        {copied ? t('common.linkCopied') : 'Copy link'}
+      </Button>
     </div>
+  );
+}
+
+function BackToRoles() {
+  return (
+    <Link to="/company/careers#open-positions" className="oxy-link">
+      View all open roles
+    </Link>
   );
 }
 
 export default function CareerDetailContent() {
   const { id = '' } = useParams<{ id: string }>();
   const { locale } = useLocaleContext();
-  const { data: job, isPending, error } = useJob(id);
+  const { data: job, isPending, error, refetch } = useJob(id);
 
   if (isPending) {
     return (
-      <div className="container py-40">
-        <div className="max-w-2xl space-y-6">
-          <Skeleton.Box width={192} height={32} />
+      <PageSection>
+        <div role="status" className="max-w-2xl space-y-6">
+          <span className="sr-only">Loading role…</span>
+          <Skeleton.Box width="32%" height={24} />
           <Skeleton.Box width="100%" height={48} />
-          <Skeleton.Box width={256} height={24} />
-          <div className="mt-10 space-y-4">
-            {[1, 2, 3, 4].map((i) => (
-              <Skeleton.Box key={i} width="100%" height={16} borderRadius={4} />
-            ))}
-          </div>
+          <Skeleton.Box width="60%" height={24} />
         </div>
-      </div>
+      </PageSection>
     );
   }
 
   if (!job) {
     const unavailable = error !== null && errorStatus(error) !== 404;
+    const title = unavailable ? 'We couldn’t load this role' : 'Position not found';
+    const description = unavailable
+      ? 'Please try again in a few minutes.'
+      : 'This listing may have closed or moved.';
     return (
-      <>
+      <PageSection>
         <SEO
-          title={unavailable ? 'Open roles unavailable' : 'Position not found'}
-          description={
-            unavailable
-              ? 'Open roles could not be loaded right now.'
-              : "This job posting doesn't exist or may have been removed."
-          }
+          title={title}
+          description={description}
           canonicalPath={careerJobPath({ id })}
           noIndex
         />
-        <div className="container py-40">
-          <AnimatedTitle as="h1" className="text-heading-responsive-lg">
-            {unavailable ? 'Open roles are unavailable.' : 'Position not found.'}
-          </AnimatedTitle>
-          <p className="pt-6 text-muted-foreground">
-            {unavailable
-              ? 'Please try again in a few minutes.'
-              : 'This role doesn’t exist or has been filled.'}
-          </p>
-          <p className="pt-8">
-            <Link to="/company/careers#open-positions" className="underline underline-offset-4">
-              View all open positions
-            </Link>
-          </p>
+        <h1 className="oxy-title">{title}</h1>
+        <p className="oxy-copy mt-6 text-muted-foreground">{description}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-6">
+          {unavailable && (
+            <Button type="button" onClick={() => void refetch()} responsive>
+              Try again
+            </Button>
+          )}
+          <BackToRoles />
         </div>
-      </>
+      </PageSection>
     );
   }
 
   const team = careerTeam(job);
-  const employment = careerEmploymentLabel(job);
-  const location = careerLocationLabel(job);
-  const salary = careerSalaryLabel(job.salary, locale);
-  const sourceHost = careerSourceHost(job);
-  const applyHref = job.applyUrl ?? job.canonicalUrl;
+  const facts = [
+    ['Team', team === DEFAULT_CAREER_TEAM ? undefined : team],
+    ['Location', careerLocationLabel(job)],
+    ['Employment', careerEmploymentLabel(job)],
+    ['Compensation', careerSalaryLabel(job.salary, locale)],
+  ].filter(([, value]) => value);
+  const applyHref = job.applyUrl || job.canonicalUrl;
   const markdown = careerJobMarkdown(job);
 
   return (
-    <section className="mb-12 border-border border-b">
+    <>
       <SEO
         title={`${job.title}, ${team}`}
         description={careerSeoDescription(job)}
@@ -218,77 +170,49 @@ export default function CareerDetailContent() {
         canonicalUrl={job.canonicalUrl}
         publishedTime={job.publishedAt}
       />
-
-      <div className="container">
-        <div className="grid grid-cols-12 md:gap-8">
-          <div className="relative col-span-12 py-8 md:col-span-4">
-            <div className="sticky top-[calc(var(--site-header-height)+2rem)]">
-              <div className="mb-8 md:mb-16">
-                <Link className="flex items-center gap-2" to="/company/careers#open-positions">
-                  <span className="size-2.5 rounded-full bg-current" />
-                  Careers
-                </Link>
+      <PageSection tone="surface" spacing="sm">
+        <BackToRoles />
+        <h1 className="oxy-title my-8 max-w-5xl [overflow-wrap:anywhere]">{job.title}</h1>
+        {(markdown || job.skills.length > 0) && <ApplyActions href={applyHref} />}
+      </PageSection>
+      <PageSection
+        spacing="sm"
+        innerClassName="grid items-start gap-12 [overflow-wrap:anywhere] lg:grid-cols-3 lg:gap-16"
+      >
+        {facts.length > 0 && (
+          <dl className="grid gap-6 text-base sm:grid-cols-2 md:text-lg lg:grid-cols-1">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="mt-1 font-medium">{value}</dd>
               </div>
-              {employment && (
-                <div className="inline-block rounded-sm bg-surface px-1.5 py-0.5 text-sm">
-                  {employment}
-                </div>
-              )}
-              <AnimatedTitle
-                as="h1"
-                className="mb-10 mt-2 max-w-[450px] text-heading-responsive-md"
-              >
-                {job.title}
-              </AnimatedTitle>
-              <div className="flex flex-col gap-8">
-                <div className="flex flex-col gap-8 sm:flex-row sm:gap-16 md:flex-col md:gap-8">
-                  {location && <Fact label="Location" value={location} />}
-                  <Fact label="Team" value={team} />
-                  {salary && <Fact label="Compensation" value={salary} />}
-                </div>
-                <ApplyActions href={applyHref} />
-              </div>
+            ))}
+          </dl>
+        )}
+        <div className="min-w-0 max-w-prose space-y-12 text-base leading-relaxed md:text-lg lg:col-span-2">
+          {markdown && <JobDescription markdown={markdown} />}
+          {job.skills.length > 0 && (
+            <div>
+              <ListingHeading>Skills</ListingHeading>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {job.skills.map((skill) => (
+                  <li key={skill} className="rounded-2xl bg-surface px-4 py-2">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          <div className="col-span-12 border-border pb-16 md:col-span-8 md:border-l md:py-8 md:pl-16">
-            <div className="max-w-prose">
-              {markdown && <JobDescription markdown={markdown} />}
-
-              {job.skills.length > 0 && (
-                <div className="pt-10">
-                  <h3 className="font-medium text-lg">Skills</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {job.skills.map((skill) => (
-                      <li key={skill} className="rounded-sm bg-surface px-2 py-1 text-sm">
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="mb-8 pt-10">
-                <h3 className="font-medium text-lg">How to apply</h3>
-                <p className="mt-3 text-pretty text-muted-foreground leading-[26px]">
-                  Applications for this role are handled on{' '}
-                  <a
-                    className="underline underline-offset-4"
-                    href={applyHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {sourceHost}
-                  </a>
-                  , where the listing is published. We read every application.
-                </p>
-              </div>
-
-              <ApplyActions href={applyHref} />
-            </div>
+          )}
+          <div className="oxy-reveal space-y-6">
+            <SectionHeading
+              title="How to apply"
+              size="md"
+              description={`Continue to ${careerSourceHost({ canonicalUrl: applyHref })} to submit your application.`}
+            />
+            <ApplyActions href={applyHref} />
           </div>
         </div>
-      </div>
-    </section>
+      </PageSection>
+    </>
   );
 }

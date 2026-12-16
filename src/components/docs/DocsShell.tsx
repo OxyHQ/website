@@ -11,12 +11,7 @@ import { BrandScope } from '../../theme/BrandScope';
 import type { SidebarSection } from './docsTypes';
 
 export interface DocsShellProps {
-  /**
-   * Pre-built section model for the package sidebar. Pass `null` together
-   * with `hideSidebar` to mount the shell without any left rail (used by
-   * the Scalar-rendered REST API route, where Scalar ships its own nav).
-   */
-  sections: SidebarSection[] | null;
+  sections: SidebarSection[];
   eyebrow: string;
   title: string;
   subtitle?: string;
@@ -31,12 +26,6 @@ export interface DocsShellProps {
    * duplicate.
    */
   hideHeader?: boolean;
-  /**
-   * Skip the left rail entirely. Used by the REST API route so the
-   * Scalar reference can own the full available width without sitting
-   * next to a redundant tag-jump sidebar of our own.
-   */
-  hideSidebar?: boolean;
   /**
    * Let an interactive canvas use the full article column while retaining the
    * package sidebar. The page-level table of contents is omitted because a
@@ -66,7 +55,6 @@ export function DocsShell({
   slug,
   activePkg,
   hideHeader,
-  hideSidebar,
   wideContent,
   versionAgnostic,
   sourceFile,
@@ -77,12 +65,7 @@ export function DocsShell({
   // while the promo banner scrolls away. Same measured bottom the sub-nav
   // parks on, plus its own 48px row.
   const railTop = useSiteHeaderBottom() + 48;
-  /*
-   * Scalar renders its own nav, its own contents and its own measure, so the
-   * REST route mounts the shell bare: no rail, no page cap. Everything else
-   * gets the three columns.
-   */
-  const showRail = !hideSidebar && !wideContent;
+  const showRail = !wideContent;
   // The version selector only makes sense for packages that opted into
   // versioning AND ship more than one version. Non-versioned packages
   // never show it; single-version versioned packages also hide it so the
@@ -99,26 +82,14 @@ export function DocsShell({
         <DocsSubNav />
 
         <div className="flex w-full flex-col lg:flex-row">
-          {hideSidebar ? null : sections ? (
-            <DocsPackageSidebar
-              sections={sections}
-              activePkg={activePkg}
-              versionSelector={
-                showVersionSelector && pkg && currentVersion ? (
-                  <VersionSelector pkg={pkg} currentVersion={currentVersion} slug={slug} />
-                ) : null
-              }
-            />
-          ) : null}
+          <DocsPackageSidebar sections={sections} activePkg={activePkg} />
 
           <main className="relative grow box-border flex-col w-full min-w-0 bg-[color-mix(in_srgb,var(--primary)_4%,var(--background))] px-6 pt-10 pb-14 sm:px-10">
             <div
               className={
                 showRail
                   ? 'mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-x-12 xl:grid-cols-[minmax(0,900px)_180px]'
-                  : wideContent
-                    ? 'mx-auto w-full max-w-[1480px]'
-                    : 'w-full'
+                  : 'mx-auto w-full max-w-[1480px]'
               }
             >
               {/*
@@ -148,10 +119,13 @@ export function DocsShell({
                   <header className="relative flex flex-col gap-3">
                     <div className="space-y-2.5">
                       <div className="text-xs text-muted-foreground">{eyebrow}</div>
-                      <div className="flex flex-col sm:flex-row items-start sm:items-center relative gap-2 min-w-0">
+                      <div className="flex flex-wrap items-center gap-3">
                         <h1 className="text-2xl leading-8 font-medium text-foreground [overflow-wrap:anywhere]">
                           {title}
                         </h1>
+                        {showVersionSelector && pkg && currentVersion && (
+                          <VersionSelector pkg={pkg} currentVersion={currentVersion} slug={slug} />
+                        )}
                         <DocsCopyPageMenu title={title} sourceFile={sourceFile} />
                       </div>
                     </div>
@@ -166,11 +140,11 @@ export function DocsShell({
                 <div
                   className={
                     hideHeader
-                      ? 'docs-article relative isolate mb-14 [contain:inline-size] prose max-w-none prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-a:text-primary prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-pre:bg-card prose-pre:text-card-foreground'
-                      : 'docs-article relative isolate mt-8 mb-14 [contain:inline-size] prose max-w-none prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-a:text-primary prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-pre:bg-card prose-pre:text-card-foreground'
+                      ? 'relative isolate min-w-0 [contain:inline-size]'
+                      : 'docs-article relative isolate mt-8 mb-14 [contain:inline-size] prose max-w-none prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-a:text-primary-text prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-pre:bg-card prose-pre:text-card-foreground'
                   }
                   data-docs-content
-                  ref={contentRef}
+                  ref={showRail ? contentRef : undefined}
                 >
                   {/* Below the rail's breakpoint the contents become a jump-to. */}
                   {showRail ? (

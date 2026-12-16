@@ -13,7 +13,8 @@ import NewsroomBody from '../components/newsroom/NewsroomBody';
  * ────────────────────────────────────────────── */
 export default function BlogPage() {
   const title = 'Company news';
-  const description = 'Updates, product announcements, and stories from the Oxy team.';
+  const description =
+    'News from the Oxy team about what we’re building, how we work and the decisions behind our products.';
 
   return (
     <div className="flex min-h-screen max-w-screen flex-col overflow-x-clip bg-background">
@@ -35,7 +36,12 @@ export default function BlogPage() {
         }}
       />
       <Navbar />
-      <NewsroomBody category="Company" heroTitle={title} recentNewsHref="/company/news" />
+      <NewsroomBody
+        category="Company"
+        heroTitle={title}
+        heroDescription={description}
+        recentNewsHref="/company/news"
+      />
       <Footer />
     </div>
   );

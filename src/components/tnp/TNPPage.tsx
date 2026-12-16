@@ -1,277 +1,191 @@
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { Link } from '../../lib/navigation';
 import Button from '../ui/Button';
-import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
+import PageSection from '../layout/PageSection';
+import ScrollChapters from '../sections/ScrollChapters';
+import ResourceLinksSection from '../sections/ResourceLinksSection';
 
-const TNP_DOWNLOADS_URL = 'https://tnp.network/downloads';
+const examples = ['studio', 'radio', 'garden'];
+const register = 'https://tnp.network/register';
 
-const tldCards = [
-  {
-    tld: '.ox',
-    title: 'Short, sharp, Oxy-native',
-    description:
-      'The default namespace for everything on TNP. Clean two-letter domains that belong to you.',
-  },
-  {
-    tld: '.app',
-    title: 'For web apps and developer projects',
-    description: 'Ship your side project, SaaS tool, or API on a namespace built for builders.',
-  },
-  {
-    tld: '.com',
-    title: 'The classic, now on TNP',
-    description:
-      'The domain everyone knows, available fresh in the TNP namespace. No squatters, no markup.',
-  },
-  {
-    tld: '.???',
-    title: 'Propose your own TLD',
-    description: 'Think the world needs .dev, .music, or .pizza? Propose it. The community votes.',
-  },
-];
+// Equal-area points on a sphere, projected once. Only the two outside layers
+// move on scroll. No timer, canvas loop or per-point scroll handlers.
+const points = Array.from({ length: 1152 }, (_, i) => {
+  const y = 1 - (2 * i + 1) / 1152;
+  const r = Math.sqrt(1 - y * y);
+  const phi = i * Math.PI * (3 - Math.sqrt(5));
+  const z = r * Math.sin(phi);
+  return {
+    x: r * Math.cos(phi) * 236,
+    y: y * 236,
+    radius: 1.9 + z * 1.25,
+    opacity: 0.48 + z * 0.41,
+  };
+});
 
-const steps = [
-  {
-    number: '01',
-    title: 'Install TNP',
-    description:
-      'Download the signed installer for your platform, verify it, then run it locally to configure TNP DNS alongside the regular internet.',
-    code: TNP_DOWNLOADS_URL,
-  },
-  {
-    number: '02',
-    title: 'Register your domain',
-    description:
-      'Pick a name, pick a TLD, and register it at tnp.network. Linked to your Oxy account.',
-  },
-  {
-    number: '03',
-    title: 'It just works',
-    description:
-      'Your domain resolves natively on any device running TNP. No browser extensions, no proxies, no workarounds.',
-  },
-];
-
-const features = [
-  {
-    title: 'Own your namespace',
-    description:
-      'TNP is not subject to ICANN rules, registrar fees, or domain squatting. You register once and it is yours.',
-  },
-  {
-    title: 'Linked to your Oxy account',
-    description:
-      'Your domains are tied to the identity you already own. One login, one place to manage everything.',
-  },
-  {
-    title: 'Open by design',
-    description:
-      'The TNP client is source-available. The infrastructure is transparent. You can see exactly what it does.',
-  },
-  {
-    title: 'DNS only, nothing else',
-    description:
-      'TNP is not a VPN. It does not route your traffic. It only resolves names. Everything else stays the same.',
-  },
-];
-
-function CopyButton({ text }: { text: string }) {
-  const { copied, copy } = useCopyToClipboard();
-
+function NamespaceHero({ name, onChange }: { name: string; onChange: (name: string) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const angle = useTransform(scrollYProgress, [0, 1], [-12, 46]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.35]);
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
   return (
-    <button
-      type="button"
-      onClick={() => void copy(text)}
-      className="ml-3 shrink-0 cursor-pointer rounded-full border border-transparent px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-primary-text/10 hover:text-foreground"
-    >
-      {copied ? 'Copied' : 'Copy'}
-    </button>
+    <div ref={ref} className="overflow-clip">
+      <PageSection spacing="none" innerClassName="tnp-intro">
+        <div className="relative z-10">
+          <p className="mb-5 text-lg font-medium tracking-tight text-primary">
+            TNP · The Network Protocol
+          </p>
+          <h1 className="oxy-display">A name for your corner of the web.</h1>
+          <p className="oxy-copy mt-6 text-muted-foreground">
+            Give your project a short .ox address. People with TNP can visit it in their usual
+            browser.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={register} responsive>
+              Register a name
+            </Button>
+            <Button href="/tnp/install" variant="outline" responsive>
+              Set up TNP
+            </Button>
+          </div>
+        </div>
+        <div className="tnp-globe">
+          <motion.svg
+            aria-hidden="true"
+            viewBox="-250 -250 500 500"
+            className="absolute inset-0 size-full text-primary"
+            style={reduce ? undefined : { rotate: angle, scale, y }}
+          >
+            {points.map((point, index) => (
+              <circle
+                key={index}
+                cx={point.x}
+                cy={point.y}
+                r={point.radius}
+                opacity={point.opacity}
+                fill="currentColor"
+              />
+            ))}
+          </motion.svg>
+          <div className="tnp-preview">
+            <p className="text-sm font-medium text-muted-foreground">Example address</p>
+            <p className="tnp-name" aria-live="polite" aria-atomic="true">
+              <span key={name}>{name}</span>
+              <span className="text-primary">.ox</span>
+            </p>
+            <fieldset aria-label="Choose an example name" className="flex justify-center gap-1">
+              {examples.map((example) => (
+                <button
+                  type="button"
+                  key={example}
+                  aria-pressed={name === example}
+                  className="min-h-11 cursor-pointer rounded-full px-3 text-sm font-medium hover:bg-card focus-visible:outline-2 focus-visible:outline-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                  onClick={() => onChange(example)}
+                >
+                  {example}
+                </button>
+              ))}
+            </fieldset>
+          </div>
+        </div>
+      </PageSection>
+    </div>
+  );
+}
+
+function AddressStudy({ name, step }: { name: string; step: number }) {
+  return (
+    <div className="tnp-study" data-step={step}>
+      <div className="tnp-record">
+        <div className="flex items-center justify-between text-sm">
+          <span>{['TNP registry', 'DNS records', 'Browser'][step]}</span>
+          <span>Example</span>
+        </div>
+        <div className="tnp-record-name">
+          {name}
+          <span>.ox</span>
+        </div>
+        {step === 0 && <p>Oxy account</p>}
+        {step === 1 && (
+          <div className="flex justify-between gap-2 font-mono">
+            <span>A</span>
+            <span>@</span>
+            <span>203.0.113.10</span>
+          </div>
+        )}
+        {step === 2 && <p>Resolved with TNP</p>}
+      </div>
+    </div>
   );
 }
 
 export default function TNPContent() {
+  const [name, setName] = useState(examples[0]);
+  const steps = [
+    {
+      title: 'Choose a name.',
+      body: 'Sign in to the TNP registry with Oxy to check availability and register your .ox domain. Public endings like .com and .app stay with their existing registries.',
+    },
+    {
+      title: 'Point it at your project.',
+      body: 'Add an address record in your dashboard. You can also set up aliases, mail records and subdomains for separate parts of a project.',
+    },
+    {
+      title: 'Open it on your device.',
+      body: 'Set up the TNP resolver on each device that needs to visit .ox addresses. Your existing DNS provider still handles public websites by default.',
+    },
+  ];
   return (
-    <div className="cursor-theme tnp-theme">
-      {/* ── 1. Hero ── */}
-      <section className="section section--headline bg-background text-foreground">
-        <div className="container">
-          <div className="text-center mx-auto max-w-prose-medium-wide">
-            <div className="mono-tag mb-v1 flex items-center justify-center gap-2 text-sm">
-              <span>[</span> <span>TNP</span> <span>]</span>
-            </div>
-            <p className="type-base text-muted-foreground mb-v8/12">The Network Protocol</p>
-            <h1 className="type-xl sm:type-2xl text-balance mb-v1 gradient-text">
-              Your internet. Your rules.
-            </h1>
-            <p className="type-base text-muted-foreground text-pretty mb-v1">
-              TNP is an alternative internet namespace controlled by Oxy. Register domains on TLDs
-              that no one else can offer. Install once, and every TNP domain resolves natively on
-              your device.
-            </p>
-            <div className="flex justify-center gap-x-g1 items-center flex-wrap mb-v1">
-              <Button href="https://tnp.network/register" target="_blank" rel="noopener noreferrer">
-                Register a Domain
-              </Button>
-              <Button variant="outline" href="/tnp/install">
-                Install TNP
-              </Button>
-            </div>
-            <div className="code-block flex items-center justify-between text-left">
-              <code>{TNP_DOWNLOADS_URL}</code>
-              <CopyButton text={TNP_DOWNLOADS_URL} />
-            </div>
-          </div>
+    <>
+      <NamespaceHero name={name} onChange={setName} />
+      <PageSection tone="surface">
+        <h2 className="oxy-title mb-14">How a name becomes a destination.</h2>
+        <ScrollChapters
+          chapters={steps.map((step, index) => ({
+            ...step,
+            artwork: <AddressStudy name={name} step={index} />,
+          }))}
+        />
+      </PageSection>
+      <PageSection
+        className="bg-primary text-primary-foreground"
+        innerClassName="grid items-center gap-8 lg:grid-cols-2"
+      >
+        <h2 className="oxy-title">Your own DNS rules.</h2>
+        <div>
+          <p className="oxy-copy">
+            Block a distracting site or point an address to a local server on your devices. Review
+            each redirect before it takes effect.
+          </p>
+          <Link className="oxy-link mt-5" to="/developers/docs/tnp/dns-rules">
+            Explore personal rules <span aria-hidden="true">→</span>
+          </Link>
         </div>
-      </section>
-
-      {/* ── 2. What is TNP ── */}
-      <section className="section bg-background text-foreground">
-        <div className="container">
-          <div className="grid-cursor gap-0">
-            <div className="col-span-full md:col-start-1 md:col-end-10 lg:col-start-1 lg:col-end-9">
-              <div className="mono-tag mb-v1 flex items-center gap-2 text-sm">
-                <span>[</span> <span>About</span> <span>]</span>
-              </div>
-              <h2 className="type-md-lg text-balance">A parallel internet, built on DNS</h2>
-            </div>
-            <div className="col-span-full md:col-start-10 md:col-end-25 lg:col-start-10 lg:col-end-25 mt-v1 md:mt-0">
-              <div className="type-base text-muted-foreground space-y-4 max-w-prose">
-                <p>
-                  TNP is an alternative internet layer that runs on top of the regular internet. It
-                  is a parallel namespace: a new set of domain names that only resolve for people
-                  running TNP.
-                </p>
-                <p>
-                  Oxy controls the root. That means TNP can offer TLDs that ICANN never will, with
-                  registration rules that actually make sense. No annual renewal gouging. No domain
-                  squatting. No WHOIS privacy fees.
-                </p>
-                <p>
-                  TNP is DNS-only. It does not tunnel your traffic, it does not act as a VPN, and it
-                  does not touch anything except name resolution. Install it once, and every TNP
-                  domain works system-wide: browsers, CLI tools, APIs, everything.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. TLDs ── */}
-      <section className="section bg-background text-foreground">
-        <div className="container">
-          <div className="mono-tag mb-v1 flex items-center gap-2 text-sm">
-            <span>[</span> <span>Domains</span> <span>]</span>
-          </div>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between mb-v2">
-            <h2 className="type-md-lg text-balance max-w-prose-narrow">TLDs available at launch</h2>
-          </div>
-          <div className="grid gap-0 lg:grid-cols-4 lg:-space-x-px">
-            {tldCards.map((card) => (
-              <div
-                key={card.tld}
-                className="group relative flex h-full flex-col space-y-4 px-0 py-10 lg:p-8 border-border border-t lg:border-l lg:border-t-0 first:border-t-0 first:lg:border-l-0"
-              >
-                {/* Corner dots (visible on hover, desktop only) */}
-                <div className="pointer-events-none absolute inset-0 isolate z-10 border border-primary-text/15 opacity-0 group-hover:opacity-100 hidden lg:block">
-                  <div className="bg-primary-text absolute -left-1 -top-1 z-10 size-2 -translate-x-px -translate-y-px" />
-                  <div className="bg-primary-text absolute -right-1 -top-1 z-10 size-2 -translate-y-px translate-x-px" />
-                  <div className="bg-primary-text absolute -bottom-1 -left-1 z-10 size-2 -translate-x-px translate-y-px" />
-                  <div className="bg-primary-text absolute -bottom-1 -right-1 z-10 size-2 translate-x-px translate-y-px" />
-                </div>
-                <div className="max-w-sm grow">
-                  <h3 className="type-md-lg gradient-text">{card.tld}</h3>
-                  <p className="type-base text-foreground mt-2">{card.title}</p>
-                  <p className="type-base text-muted-foreground mt-2">{card.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. How it works ── */}
-      <section className="section bg-surface text-foreground">
-        <div className="container">
-          <div className="mono-tag mb-v1 flex items-center gap-2 text-sm">
-            <span>[</span> <span>How it works</span> <span>]</span>
-          </div>
-          <h2 className="type-md-lg text-balance mb-v2 max-w-prose-narrow">
-            Three steps. No configuration.
-          </h2>
-          <div className="grid gap-g1 grid-cols-1 lg:grid-cols-3 items-stretch">
-            {steps.map((step) => (
-              <div key={step.number} className="h-full">
-                <div className="card flex h-full grow-1 flex-col">
-                  <div className="type-base max-w-prose flex grow flex-col">
-                    <span className="mono-tag text-sm mb-v8/12">{step.number}</span>
-                    <h3 className="type-base md:type-md">{step.title}</h3>
-                    <p className="text-muted-foreground text-pretty mt-2">{step.description}</p>
-                    {step.code && (
-                      <div className="code-block mt-v8/12 flex items-center justify-between">
-                        <code className="text-xs">{step.code}</code>
-                        <CopyButton text={step.code} />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. Why TNP ── */}
-      <section className="section bg-background text-foreground">
-        <div className="container">
-          <div className="mono-tag mb-v1 flex items-center gap-2 text-sm">
-            <span>[</span> <span>Why TNP</span> <span>]</span>
-          </div>
-          <h2 className="type-md-lg text-balance mb-v2 max-w-prose-narrow">
-            A namespace you actually control
-          </h2>
-          <div className="grid gap-g1 grid-cols-1 md:grid-cols-2 items-stretch">
-            {features.map((feature) => (
-              <div key={feature.title} className="h-full">
-                <div className="card flex h-full grow-1 flex-col">
-                  <div className="type-base max-w-prose flex grow flex-col">
-                    <h3>{feature.title}</h3>
-                    <p className="text-muted-foreground text-pretty mt-2">{feature.description}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 6. Register CTA ── */}
-      <section className="section section--headline bg-background text-foreground">
-        <div className="container">
-          <div className="relative flex items-center justify-center py-6">
-            <div className="absolute inset-x-0 -top-16 h-px bg-gradient-to-r from-transparent via-primary-text to-transparent opacity-40 sm:-top-32" />
-            <div className="relative flex max-w-lg flex-col items-center space-y-8 text-center">
-              <h2 className="type-xl sm:type-2xl text-balance gradient-text">
-                Claim your namespace.
-              </h2>
-              <p className="type-base text-muted-foreground">
-                Registration is free and requires an Oxy account. Pick your domain, set your
-                records, and you are live on the TNP network.
-              </p>
-              <div className="flex gap-x-g1 items-center flex-wrap justify-center">
-                <Button
-                  href="https://tnp.network/register"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Register a Domain
-                </Button>
-                <Button variant="outline" href="/tnp/install">
-                  Install TNP
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      </PageSection>
+      <ResourceLinksSection
+        title="Start with TNP"
+        groups={[
+          {
+            title: 'Get connected',
+            links: [
+              { label: 'Set up your device', href: '/tnp/install' },
+              { label: 'Register a name', href: register, external: true },
+            ],
+          },
+          {
+            title: 'For developers',
+            links: [
+              { label: 'Read the documentation', href: '/developers/docs/tnp' },
+              { label: 'Explore the client SDK', href: '/developers/docs/tnp/sdk' },
+              { label: 'View the source', href: 'https://github.com/OxyHQ/tnp', external: true },
+            ],
+          },
+        ]}
+      />
+    </>
   );
 }

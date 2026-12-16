@@ -1,4 +1,6 @@
-import Navbar from '../components/layout/Navbar';
+import { Link } from '../lib/navigation';
+import FaqSection from '../components/sections/FaqSection';
+import '../styles/ai-platform.css';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
 import { OXY_ORGANIZATION_REF } from '../lib/structuredData';
@@ -6,7 +8,7 @@ import Button from '../components/ui/Button';
 import AiSection from '../components/ai/platform/AiSection';
 import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
 import CodeSampleTabs from '../components/ai/platform/CodeSampleTabs';
-import RoutingDiagram from '../components/ai/platform/RoutingDiagram';
+
 import { useTranslation } from '../lib/i18n';
 import { ctaIntentFor } from '../lib/ai/availability';
 import { OXY_INFERENCE_AVAILABILITY, INFERENCE_API_BASE, consoleLinks } from '../data/ai/taxonomy';
@@ -46,8 +48,7 @@ export default function AIInferencePage() {
         description: t('ai.inference.seoDescription'),
         canonicalPath: '/ai/inference',
       }}
-      navbar={<Navbar />}
-      mainClassName="flex-1"
+      mainClassName="ai-platform flex-1"
     >
       <StructuredData
         data={{
@@ -60,146 +61,111 @@ export default function AIInferencePage() {
           provider: OXY_ORGANIZATION_REF,
         }}
       />
-      <section className="container pt-10 pb-8">
-        <div className="flex max-w-3xl flex-col gap-5">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-              {t('ai.inference.heroEyebrow')}
-            </p>
+      <section id="quickstart" className="container ai-split ai-intro">
+        <div>
+          <div className="mb-5 flex flex-wrap items-center gap-3">
+            <Link to="/ai" className="ai-link">
+              {t('ai.heroEyebrow')}
+            </Link>
             <AvailabilityBadge availability={OXY_INFERENCE_AVAILABILITY} />
           </div>
-          <h1 className="text-heading-responsive-lg text-balance text-foreground">
-            {t('ai.inference.heroTitle')}
-          </h1>
-          <p className="text-pretty text-lg text-muted-foreground">
-            {t('ai.inference.heroSubtitle')}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button href={primaryHref} responsive>
+          <h1 className="oxy-display">{t('ai.inference.heroEyebrow')}</h1>
+          <p className="ai-lead">{t('ai.quickstart.description')}</p>
+          <div className="ai-actions">
+            <Button responsive href={primaryHref}>
               {primaryLabel}
             </Button>
-            <Button href="/ai/models" variant="outline" responsive>
-              {t('ai.cta.exploreModels')}
-            </Button>
-            <Button href="/ai/pricing" variant="ghost" responsive>
+            <Button responsive href="/ai/pricing" variant="outline">
               {t('ai.cta.viewPricing')}
             </Button>
           </div>
+          <Link className="ai-link mt-4" to="/ai/models">
+            {t('ai.cta.exploreModels')}
+          </Link>
         </div>
-        <RoutingDiagram className="mt-12" />
-      </section>
-
-      {/* ── Account → application → credential → call ─────────────────── */}
-      <AiSection
-        id="start"
-        heading={t('ai.inference.startHeading')}
-        description={t('ai.inference.startLead')}
-      >
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {gettingStartedSteps.map((step, index) => (
-            <li key={step.title} className="rounded-2xl border border-border bg-card p-5">
-              <span className="text-sm text-muted-foreground">{index + 1}</span>
-              <h3 className="mt-1 text-lg text-foreground">{step.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button href={consoleLinks.createApplication} variant="outline">
-            {t('ai.cta.openConsole')}
-          </Button>
-        </div>
-      </AiSection>
-
-      {/* ── Quickstart ───────────────────────────────────────────────── */}
-      <AiSection
-        id="quickstart"
-        heading={t('ai.quickstart.heading')}
-        description={
-          <>
-            {t('ai.quickstart.description')}{' '}
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
-              {INFERENCE_API_BASE}
-            </code>
-          </>
-        }
-      >
         <CodeSampleTabs
+          className="ai-example"
           samples={quickstartSamples}
           caption={t('ai.quickstart.modelPlaceholderNote')}
         />
-        <p className="mt-4 text-sm text-muted-foreground">
-          Every sample reads its credential from{' '}
-          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
-            {CREDENTIAL_ENV_VAR}
-          </code>
-          . A key belongs in the environment, never in a file you can commit.
-        </p>
-
-        <div className="mt-12">
-          <h3 className="text-xl text-foreground">{t('ai.quickstart.advancedHeading')}</h3>
-          <p className="mt-2 max-w-2xl text-muted-foreground">
-            {t('ai.quickstart.advancedDescription')}
-          </p>
-          <CodeSampleTabs samples={advancedSamples} className="mt-6" />
+      </section>
+      <AiSection id="start" heading={t('ai.inference.startHeading')} className="bg-surface">
+        <ol lang="en" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {gettingStartedSteps.map((step, index) => (
+            <li key={step.title}>
+              <span aria-hidden="true" className="font-display text-4xl text-primary-text">
+                0{index + 1}
+              </span>
+              <h3 className="mt-4 text-xl font-medium">{step.title}</h3>
+              <p className="mt-2 text-pretty text-muted-foreground">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="ai-actions">
+          <Button href={consoleLinks.root} variant="inverse">
+            {t('ai.cta.openConsole')}
+          </Button>
+          <code className="text-sm">{INFERENCE_API_BASE}</code>
         </div>
       </AiSection>
-
-      {/* ── Capabilities ─────────────────────────────────────────────── */}
+      <section className="container ai-band ai-split">
+        <div>
+          <h2 className="ai-title">{t('ai.quickstart.advancedHeading')}</h2>
+          <p lang="en" className="ai-lead">
+            Store your credential in the{' '}
+            <code className="font-mono text-base">{CREDENTIAL_ENV_VAR}</code> environment variable
+            before running these examples.
+          </p>
+        </div>
+        <CodeSampleTabs className="ai-example" samples={advancedSamples} />
+      </section>
       <AiSection
         id="capabilities"
         heading={t('ai.inference.capabilitiesHeading')}
-        description={t('ai.inference.capabilitiesLead')}
+        className="bg-card"
       >
-        <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
           {inferenceCapabilities.map((capability) => (
-            <li key={capability.key} className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base text-foreground">{capability.title}</h3>
-                <AvailabilityBadge availability={capability.availability} />
-              </div>
-              <p className="text-sm text-muted-foreground">{capability.description}</p>
+            <li key={capability.key}>
+              <AvailabilityBadge availability={capability.availability} />
+              <h3 lang="en" className="mt-3 text-xl font-medium">
+                {capability.title}
+              </h3>
+              <p lang="en" className="mt-2 text-pretty text-muted-foreground">
+                {capability.description}
+              </p>
             </li>
           ))}
         </ul>
       </AiSection>
-
-      {/* ── Vocabulary ───────────────────────────────────────────────── */}
-      <AiSection
-        id="concepts"
-        heading={t('ai.inference.conceptsHeading')}
-        description={t('ai.inference.conceptsLead')}
-      >
-        <dl className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-          {inferenceConcepts.map((concept) => (
-            <div key={concept.term}>
-              <dt className="text-base text-foreground">{concept.term}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{concept.definition}</dd>
-            </div>
-          ))}
-        </dl>
-      </AiSection>
-
-      {/* ── Production concerns ──────────────────────────────────────── */}
-      <AiSection id="operations" heading={t('ai.inference.operationsHeading')}>
-        <div className="grid gap-6 md:grid-cols-2">
-          {operationalTopics.map((topic) => (
-            <div key={topic.title} className="rounded-2xl border border-border bg-card p-6">
-              <h3 className="text-lg text-foreground">{topic.title}</h3>
-              <p className="mt-2 text-pretty text-sm text-muted-foreground">{topic.body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={primaryHref}>{primaryLabel}</Button>
-          <Button href="/ai/trust" variant="outline">
-            {t('ai.trust.seoTitle')}
-          </Button>
-          <Button href="/contact/sales" variant="ghost">
-            {t('ai.cta.talkToSales')}
-          </Button>
-        </div>
-      </AiSection>
+      <FaqSection
+        id="operations"
+        title={t('ai.inference.operationsHeading')}
+        className="transparency-resources-theme ai-band bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]"
+        description={
+          <div className="flex flex-wrap gap-x-6">
+            <Link to="/ai/trust" className="ai-link">
+              {t('ai.trust.seoTitle')}
+            </Link>
+            <Link to="/contact/sales" className="ai-link">
+              {t('ai.cta.talkToSales')}
+            </Link>
+          </div>
+        }
+        groups={[
+          {
+            items: operationalTopics.map(({ title, body }) => ({ question: title, answer: body })),
+          },
+          {
+            id: 'concepts',
+            title: t('ai.inference.conceptsHeading'),
+            items: inferenceConcepts.map(({ term, definition }) => ({
+              question: term,
+              answer: definition,
+            })),
+          },
+        ]}
+      />
     </PageShell>
   );
 }

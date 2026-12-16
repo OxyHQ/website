@@ -1,3 +1,4 @@
+import { publicAppListing } from '../../data/publicAppListing';
 import { isFairCoinHost } from '../../lib/host';
 import {
   lazy,
@@ -156,7 +157,7 @@ function TriggerChevron({ open }: { open: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex size-[18px] items-center justify-center transition-transform duration-300 ${open ? 'translate-y-px' : ''}`}
+      className={`hidden size-[18px] items-center justify-center transition-transform duration-300 min-[75rem]:inline-flex ${open ? 'translate-y-px' : ''}`}
     >
       <RiArrowDownSLine width={16} height={16} fill="currentColor" />
     </span>
@@ -319,14 +320,14 @@ function DropdownContent({
               {link.href.startsWith('/') ? (
                 <Link
                   to={link.href}
-                  className="inline-flex h-8 w-full items-center justify-start whitespace-nowrap rounded-md px-space-sm text-body-md text-foreground outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
+                  className="inline-flex h-8 w-full items-center justify-start whitespace-nowrap rounded-xl px-space-sm text-body-md text-foreground outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   {navText(link.label, t)}
                 </Link>
               ) : (
                 <a
                   href={link.href}
-                  className="inline-flex h-8 w-full items-center justify-start whitespace-nowrap rounded-md px-space-sm text-body-md text-foreground outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
+                  className="inline-flex h-8 w-full items-center justify-start whitespace-nowrap rounded-xl px-space-sm text-body-md text-foreground outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   {navText(link.label, t)}
                 </a>
@@ -397,6 +398,8 @@ interface NavbarProps {
   transparent?: boolean;
   /** Keep a transparent page surface visible while scrolling, until its owner disables it. */
   transparentOnScroll?: boolean;
+  /** Optional contrast scope for illustrated scenes that keep their own palette. */
+  transparentNavClassName?: string;
   /** Extend one shared backdrop behind the pricing subheader when it docks. */
   mergePricingSubheader?: boolean;
   /**
@@ -419,6 +422,7 @@ export default function Navbar({
   rightActions,
   transparent,
   transparentOnScroll = false,
+  transparentNavClassName,
   mergePricingSubheader = false,
   transparentOn = 'dark',
 }: NavbarProps = {}) {
@@ -442,6 +446,7 @@ export default function Navbar({
       return technologiesNavFallbackItems;
     const hasPeable = navProducts.some((product) => product.productId.toLowerCase() === 'peable');
     const items: Array<NavDropdownItemData & { section: string }> = navProducts
+      .map(publicAppListing)
       .filter((product) => !hasPeable || product.productId.toLowerCase() !== 'pay')
       .map((product) => {
         const productKey = product.productId.toLowerCase();
@@ -531,38 +536,11 @@ export default function Navbar({
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [activeResult, setActiveResult] = useState(0);
   const searchDebounce = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // The brand sits centred in the bar, but how far the dropdown triggers reach
-  // depends on the window AND the language ("Sala de prensa" is far longer than
-  // "Newsroom"), so no breakpoint can say when a centred brand would land on
-  // them. Measure instead: centre it only while the triggers end short of the
-  // middle. Laid out before paint, so the brand never visibly jumps.
   const navRowRef = useRef<HTMLDivElement>(null);
+  const navSlotRef = useRef<HTMLDivElement>(null);
   const navLinksRef = useRef<HTMLUListElement>(null);
-  const brandRef = useRef<HTMLAnchorElement>(null);
-  const [brandCentred, setBrandCentred] = useState(true);
-  useLayoutEffect(() => {
-    const row = navRowRef.current;
-    const links = navLinksRef.current;
-    const brand = brandRef.current;
-    if (!row || !links || !brand || typeof ResizeObserver === 'undefined') return;
-    const measure = () => {
-      const bar = row.getBoundingClientRect();
-      const triggers = links.getBoundingClientRect();
-      const cell = brand.getBoundingClientRect().width;
-      // Where the triggers would end with the brand centred: when it is not,
-      // its cell is in the row ahead of them and pushes them right by its width.
-      const inFlow = getComputedStyle(brand).position !== 'absolute';
-      const end = triggers.right - (inFlow ? cell : 0);
-      // The centred brand must start at or after the triggers end.
-      setBrandCentred(triggers.width === 0 || end <= bar.left + bar.width / 2 - cell / 2);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(row);
-    observer.observe(links);
-    observer.observe(brand);
-    return () => observer.disconnect();
-  }, []);
+  const navActionsRef = useRef<HTMLDivElement>(null);
+  const [compactNav, setCompactNav] = useState(false);
   const searchRequest = useRef(0);
   const navigate = useNavigate();
   const { isAdmin } = useAdminAccess();
@@ -596,6 +574,7 @@ export default function Navbar({
   /** The on-screen panels (not the measurement copies), by dropdown key. */
   const panelRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const bandRef = useRef<HTMLDivElement | null>(null);
+  const scrollPanelRef = useRef<HTMLDivElement | null>(null);
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
   /**
    * Where focus goes once a panel opened from the keyboard is on screen. It is
@@ -698,13 +677,13 @@ export default function Navbar({
    * the trigger in the bar.
    */
   useLayoutEffect(() => {
+    if (scrollPanelRef.current) scrollPanelRef.current.scrollTop = 0;
     const pending = pendingFocusRef.current;
     if (!pending || pending.key !== activeDropdown) return;
     pendingFocusRef.current = null;
     const items = tabbables(panelRefs.current[pending.key]);
-    // The band is `overflow: hidden` and still growing: a scrolling focus()
-    // would scroll the band itself and shift the panel out from under the bar.
-    (pending.edge === 'first' ? items[0] : items[items.length - 1])?.focus({ preventScroll: true });
+    // Only the bounded inner panel may scroll to reveal a focused item.
+    (pending.edge === 'first' ? items[0] : items[items.length - 1])?.focus();
   }, [activeDropdown]);
 
   // The mobile menu's levels: an opened subpanel takes focus on its back row,
@@ -822,7 +801,7 @@ export default function Navbar({
         const target = rovingTarget(items, document.activeElement, event.key);
         if (target) {
           event.preventDefault();
-          target.focus({ preventScroll: true });
+          target.focus();
         }
       }
     },
@@ -883,42 +862,47 @@ export default function Navbar({
   const activeHeight = activeDropdown ? panelHeights[activeDropdown] : undefined;
   const easing = 'cubic-bezier(0.65,0,0.35,1)';
 
-  // Derived from scrollY — no extra state needed
   const scrolled = scrollY > 50;
-  const bannerHeight = 40; // matches --site-header-banner-visible-height
-  const bannerOffset = bannerVisible ? Math.max(0, bannerHeight - scrollY) : 0;
-  const bannerOffsetRef = useRef(bannerOffset);
+  // Keep the announcement at its natural height inside a shrinking grid row.
+  // Measure the content, never the part that remains visible after scrolling.
+  const [bannerHeight, setBannerHeight] = useState<number | null>(null);
+  const measureBanner = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    const measure = () => setBannerHeight(node.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  const bannerOffset = !bannerVisible
+    ? 0
+    : bannerHeight === null
+      ? null
+      : Math.max(0, bannerHeight - Math.max(0, scrollY));
 
-  /**
-   * Publish two facts about the nav row: its real height as
-   * `--site-header-height`, and its content width as {@link navContentWidth}.
-   *
-   * Every sticky on the site parks against that token, and the static value can
-   * only ever be one number: the bar is 55px on a phone and 59px from `lg`, so
-   * a fixed token left every sticky element parked ~13px too high, with its
-   * first line of content sliding under it.
-   *
-   * Measured on the nav row rather than on `<header>`: the open dropdown panel
-   * lives inside the header and makes it several hundred pixels tall, which
-   * would publish that as the header height and push every page with a spacer
-   * down the moment a menu opened.
-   *
-   * The content width is read off the live element rather than recomputed from
-   * `--layout-max-width` and `--layout-gutter`, so the breakpointed gutter and
-   * the scrollbar are already accounted for.
-   */
+  // The frame, nav, and sticky page controls all consume this same inset.
+  // Before measurement CSS supplies the full height for the first paint.
+  useLayoutEffect(() => {
+    const style = document.documentElement.style;
+    if (bannerOffset !== null) style.setProperty('--site-banner-inset', `${bannerOffset}px`);
+    return () => {
+      style.removeProperty('--site-banner-inset');
+    };
+  }, [bannerOffset]);
+
   /**
    * The band's container publishes the width the hidden measurement panels are
    * laid out at. It is measured here rather than on the bar, because the bar is
    * full-bleed and the band is not.
    */
-  const measureBandWidth = useCallback((node: HTMLElement | null) => {
+  const measureBandWidth = useCallback((node: HTMLDivElement | null) => {
+    scrollPanelRef.current = node;
     if (!node) return;
     const publish = () => {
       const style = getComputedStyle(node);
       const padding =
         (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.paddingRight) || 0);
-      setNavContentWidth(node.getBoundingClientRect().width - padding);
+      setNavContentWidth(node.clientWidth - padding);
     };
     publish();
     const observer = new ResizeObserver(publish);
@@ -926,18 +910,12 @@ export default function Navbar({
     return () => observer.disconnect();
   }, []);
 
+  // Only the navigation row contributes to the permanent bar height.
+  // Opening a dropdown must never push the rest of the page down.
   const measureNavRow = useCallback((node: HTMLElement | null) => {
     if (!node) return;
     const publish = () => {
-      const rect = node.getBoundingClientRect();
-      document.documentElement.style.setProperty(
-        '--site-header-height',
-        `${Math.round(rect.height)}px`,
-      );
-      document.documentElement.style.setProperty(
-        '--site-header-chrome-height',
-        `${Math.round(bannerOffsetRef.current + rect.height)}px`,
-      );
+      document.documentElement.style.setProperty('--site-header-height', `${node.offsetHeight}px`);
     };
     publish();
     const observer = new ResizeObserver(publish);
@@ -945,22 +923,6 @@ export default function Navbar({
     return () => observer.disconnect();
   }, []);
 
-  // The transparent home navbar sits over the hero. Keep the hero's frame
-  // lines below the current banner + navbar stack so they do not double the
-  // logo/control separators while the banner scrolls away.
-  useLayoutEffect(() => {
-    bannerOffsetRef.current = bannerOffset;
-    const headerHeight =
-      Number.parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue('--site-header-height'),
-      ) || 0;
-    if (headerHeight > 0) {
-      document.documentElement.style.setProperty(
-        '--site-header-chrome-height',
-        `${Math.round(bannerOffset + headerHeight)}px`,
-      );
-    }
-  }, [bannerOffset]);
   const isTransparent =
     transparent && (transparentOnScroll || !scrolled) && !isOpen && !mobileOpen && !searchOpen;
   const headerSurface = mobileOpen
@@ -974,6 +936,38 @@ export default function Navbar({
     setSearchResults([]);
     setActiveResult(0);
   }, []);
+
+  // The grid reserves the same space either side of the logo. Translations,
+  // fonts and optional actions can outgrow a side even on desktop. Measure
+  // intrinsic widths independently of which controls are currently shown.
+  useLayoutEffect(() => {
+    const slot = navSlotRef.current;
+    const links = navLinksRef.current;
+    const actions = navActionsRef.current;
+    if (!slot || !links || !actions) return;
+    const measure = () => {
+      const available = slot.getBoundingClientRect().width;
+      const required = Math.max(
+        links.getBoundingClientRect().width,
+        actions.getBoundingClientRect().width,
+      );
+      // Both desktop groups are display:none below lg.
+      const compact = required === 0 || required > available;
+      if (compact === compactNav) return;
+      closeAll();
+      closeSearch();
+      setMobileOpen(false);
+      setMobilePanel(null);
+      setCompactNav(compact);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(slot);
+    observer.observe(links);
+    observer.observe(actions);
+    return () => observer.disconnect();
+  }, [compactNav, closeAll, closeSearch]);
+
   const runSearch = useCallback(
     (q: string) => {
       const requestId = ++searchRequest.current;
@@ -1098,6 +1092,38 @@ export default function Navbar({
     );
   };
 
+  const searchButton = (
+    <NavBarButton ink={barInk} square open={searchOpen}>
+      <button
+        type="button"
+        className={iconButtonClass}
+        onClick={() => {
+          closeAll();
+          setSearchOpen((open) => !open);
+        }}
+        aria-label={t('common.search')}
+        aria-expanded={searchOpen}
+      >
+        <RiSearchLine aria-hidden width={18} height={18} fill="currentColor" />
+      </button>
+    </NavBarButton>
+  );
+  const aliaButton = (
+    <NavBarButton ink={barInk} square>
+      <button
+        type="button"
+        className={iconButtonClass}
+        onClick={() => {
+          closeAll();
+          askAlia.open();
+        }}
+        aria-label={t('askAlia.label')}
+      >
+        <img src="/images/apps/alia-header.svg" alt="" aria-hidden="true" width={18} height={18} />
+      </button>
+    </NavBarButton>
+  );
+
   const settingsButton = (
     <NavBarButton ink={barInk} square open={settingsOpen}>
       <button
@@ -1128,70 +1154,64 @@ export default function Navbar({
     <>
       {/* ─── Banner ─── */}
       {bannerVisible && (
-        <div
-          className="site-banner fixed left-0 right-0 z-[51] flex h-(--site-header-banner-visible-height) items-center justify-center bg-primary text-primary-foreground"
-          style={{
-            top: 'var(--bloom-connection-notice-height, 0px)',
-            boxShadow: 'var(--shadow-s)',
-            transform: `translateY(${bannerOffset - bannerHeight}px)`,
-            clipPath: `inset(${bannerHeight - bannerOffset}px 0 0)`,
-          }}
-        >
-          <div className="container flex h-full items-center justify-center">
-            <div className="relative flex size-full items-stretch justify-center px-12 max-md:justify-start max-md:pl-0">
-              {bannerContent !== undefined ? (
-                <div className="flex size-full items-center justify-center text-xs leading-tight text-primary-foreground max-md:justify-start">
-                  {bannerContent}
-                </div>
-              ) : (
-                <Link
-                  className="group relative flex size-full items-center justify-center gap-1.5 text-primary-foreground max-md:justify-start"
-                  to={banner?.href ?? '/bloom/'}
-                >
-                  <span className="group-hover-underline relative truncate text-body-sm">
-                    {banner?.text ?? t('navbar.bannerDefault')}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex transition-[translate] duration-400 ease-in-out group-hover:translate-x-0.25 group-hover:duration-150 group-active:translate-x-0.25 group-active:duration-50"
+        <div className="site-announcement" inert={bannerOffset === 0}>
+          <div className="site-banner text-primary-foreground" ref={measureBanner}>
+            <div className="container flex h-full items-center justify-center">
+              <div className="relative flex size-full items-stretch justify-center px-12 max-md:justify-start max-md:ps-0">
+                {bannerContent !== undefined ? (
+                  <div className="flex size-full items-center justify-center text-xs leading-tight text-primary-foreground max-md:justify-start">
+                    {bannerContent}
+                  </div>
+                ) : (
+                  <Link
+                    className="group relative flex size-full items-center justify-center gap-1.5 text-primary-foreground max-md:justify-start"
+                    to={banner?.href ?? '/bloom/'}
                   >
-                    <RiArrowRightLine width={14} height={14} fill="currentColor" />
-                  </span>
-                </Link>
-              )}
-              {/* Bloom's close control on the banner's own ground: primary
-                  ink at 70%, a primary-foreground wash on hover. */}
-              <Button asChild appearance="plain" tone="neutral">
-                <button
-                  type="button"
-                  className="inline-flex items-center justify-center"
-                  style={
-                    {
-                      position: 'absolute',
-                      top: '50%',
-                      right: 0,
-                      transform: 'translateY(-50%)',
-                      width: 32,
-                      height: 32,
-                      paddingLeft: 0,
-                      paddingRight: 0,
-                      '--bloom-btn-fg':
-                        'color-mix(in srgb, var(--color-primary-foreground) 70%, transparent)',
-                      '--bloom-btn-fg-hover':
-                        'color-mix(in srgb, var(--color-primary-foreground) 70%, transparent)',
-                      '--bloom-btn-fg-active': 'var(--color-primary-foreground)',
-                      '--bloom-btn-bg-hover':
-                        'color-mix(in srgb, var(--color-primary-foreground) 10%, transparent)',
-                      '--bloom-btn-bg-active':
-                        'color-mix(in srgb, var(--color-primary-foreground) 15%, transparent)',
-                    } as CSSProperties
-                  }
-                  aria-label={t('common.dismissBanner')}
-                  onClick={() => setBannerDismissed(true)}
-                >
-                  <RiCloseLine aria-hidden width={16} height={16} fill="currentColor" />
-                </button>
-              </Button>
+                    <span className="group-hover-underline relative truncate text-body-sm">
+                      {banner?.text ?? t('navbar.bannerDefault')}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex transition-[translate] duration-400 ease-in-out group-hover:translate-x-0.25 group-hover:duration-150 group-active:translate-x-0.25 group-active:duration-50"
+                    >
+                      <RiArrowRightLine width={14} height={14} fill="currentColor" />
+                    </span>
+                  </Link>
+                )}
+                {/* Bloom's close control on the banner's own ground: primary
+                    ink at 70%, a primary-foreground wash on hover. */}
+                <Button asChild appearance="plain" tone="neutral">
+                  <button
+                    type="button"
+                    className="inline-flex items-center justify-center"
+                    style={
+                      {
+                        position: 'absolute',
+                        top: '50%',
+                        insetInlineEnd: 0,
+                        transform: 'translateY(-50%)',
+                        width: 32,
+                        height: 32,
+                        paddingLeft: 0,
+                        paddingRight: 0,
+                        '--bloom-btn-fg':
+                          'color-mix(in srgb, var(--color-primary-foreground) 70%, transparent)',
+                        '--bloom-btn-fg-hover':
+                          'color-mix(in srgb, var(--color-primary-foreground) 70%, transparent)',
+                        '--bloom-btn-fg-active': 'var(--color-primary-foreground)',
+                        '--bloom-btn-bg-hover':
+                          'color-mix(in srgb, var(--color-primary-foreground) 10%, transparent)',
+                        '--bloom-btn-bg-active':
+                          'color-mix(in srgb, var(--color-primary-foreground) 15%, transparent)',
+                      } as CSSProperties
+                    }
+                    aria-label={t('common.dismissBanner')}
+                    onClick={() => setBannerDismissed(true)}
+                  >
+                    <RiCloseLine aria-hidden width={16} height={16} fill="currentColor" />
+                  </button>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -1200,9 +1220,10 @@ export default function Navbar({
       <header
         data-transparent={isTransparent}
         data-menu-open={isOpen || mobileOpen || searchOpen}
-        className={`fixed left-0 right-0 z-50 transition-[backdrop-filter] duration-300 ${isTransparent || mergePricingSubheader ? '' : 'backdrop-blur-md'}`}
+        className={`fixed inset-x-0 z-50 transition-[backdrop-filter] duration-300 ${isTransparent || mergePricingSubheader ? '' : 'backdrop-blur-md'}`}
         style={{
-          top: `calc(var(--bloom-connection-notice-height, 0px) + ${bannerOffset}px)`,
+          top: 'var(--bloom-connection-notice-height, 0px)',
+          paddingBlockStart: bannerVisible ? 'var(--site-banner-inset)' : undefined,
           background: isTransparent || mergePricingSubheader ? 'transparent' : headerSurface,
         }}
       >
@@ -1245,25 +1266,16 @@ export default function Navbar({
 
         {/* ─── Main nav ─── */}
         <div ref={measureNavRow} className="container max-lg:!max-w-full">
-          <nav>
-            {/*
-            The row opens and closes on the same square, each flush to its own
-            edge: the brand at the left, the last control at the right. The page
-            gutter is that square, so a page's first column starts where the
-            brand cell ends and its last ends where the final control begins.
-          */}
-            {/* The shared surface stays continuous while a panel is open. */}
-            {/*
-            The brand centres itself only while the dropdown triggers end short
-            of the middle (brandCentred); otherwise it keeps its cell at the left.
-          */}
-            <div ref={navRowRef} className="relative flex min-h-12 items-center">
+          <nav className={isTransparent ? transparentNavClassName : undefined}>
+            <div
+              ref={navRowRef}
+              className="grid min-h-(--header-cell-size) grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3"
+            >
               <Link
-                ref={brandRef}
                 to={brand?.homeHref ?? '/'}
-                className={`grid size-10 shrink-0 place-content-center rounded-full transition-[inset-inline-start,transform,background-color] duration-300 ease-out hover:bg-foreground/5 ${brandCentred ? `lg:absolute lg:start-1/2 lg:top-1/2 lg:z-20 lg:-translate-y-1/2 ${searchOpen ? 'lg:start-4 lg:translate-x-0' : 'lg:-translate-x-1/2'}` : ''}`}
+                className="col-start-2 row-start-1 grid size-10 place-content-center rounded-full transition-colors hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
                 aria-label={brand?.ariaLabel ?? t('navbar.homepage')}
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onClick={() => window.scrollTo({ top: 0 })}
               >
                 {brand?.logo ?? (
                   <LogoIcon
@@ -1274,16 +1286,28 @@ export default function Navbar({
                 )}
               </Link>
 
-              {/* Middle: the dropdown triggers, or the search field while it is open */}
-              <div className="flex min-w-0 flex-1 items-stretch">
+              <div
+                ref={navSlotRef}
+                className="relative col-start-1 row-start-1 flex min-w-0 items-center"
+              >
+                {compactNav && !searchOpen && (
+                  <div className="flex items-center">
+                    <div className="hidden lg:flex">{searchButton}</div>
+                    {aliaButton}
+                    {settingsButton}
+                  </div>
+                )}
                 <div
                   ref={escapeRef}
-                  className="relative z-10 flex items-stretch"
+                  className={
+                    compactNav || searchOpen ? 'invisible absolute inset-x-0 overflow-clip' : 'flex'
+                  }
+                  inert={compactNav || searchOpen}
                   onMouseLeave={scheduleClose}
                 >
                   <ul
                     ref={navLinksRef}
-                    className={`hidden items-stretch gap-1 transition-[opacity,transform] duration-200 ease-out lg:flex ${searchOpen ? 'lg:pointer-events-none lg:invisible lg:absolute lg:start-0 lg:top-0 lg:-translate-x-2 lg:opacity-0' : 'lg:translate-x-0 lg:opacity-100'}`}
+                    className="hidden w-max shrink-0 items-stretch gap-1 lg:flex"
                   >
                     {dropdowns.map((dd) => (
                       <li key={dd.label}>
@@ -1341,7 +1365,7 @@ export default function Navbar({
                 </div>
 
                 {searchOpen && (
-                  <div className="relative mx-auto w-full max-w-[42rem]">
+                  <div className="relative w-full">
                     <span
                       aria-hidden="true"
                       className="inline-flex pointer-events-none absolute start-5 top-1/2 -translate-y-1/2 text-muted-foreground"
@@ -1410,87 +1434,36 @@ export default function Navbar({
               </div>
 
               {/* Right controls (mobile + desktop) */}
-              <div
-                className={`ms-auto flex shrink-0 items-center ${searchOpen ? 'lg:hidden' : ''}`}
-              >
-                {/* Mobile controls */}
-                <div className="flex items-center gap-0 lg:hidden">
-                  <NavBarButton ink={barInk} square>
-                    <button
-                      type="button"
-                      className={iconButtonClass}
-                      onClick={() => {
-                        askAlia.open();
-                      }}
-                      aria-label={t('askAlia.label')}
-                    >
-                      <img
-                        src="/images/apps/alia-header.svg"
-                        alt=""
-                        aria-hidden="true"
-                        width={18}
-                        height={18}
-                      />
-                    </button>
-                  </NavBarButton>
-                  {settingsButton}
-                  {/* The avatar is the only child of these toggles, and it renders
-                  no text, so without a label the button has no accessible name
-                  at all — Lighthouse's `button-name` audit fails outright. */}
-                  {!hideAuth && authControl(28)}
-                  <NavBarButton ink={barInk} square>
-                    <button
-                      type="button"
-                      ref={mobileToggleRef}
-                      className="inline-flex items-center justify-center"
-                      aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
-                      aria-expanded={mobileOpen}
-                      aria-controls={mobilePanelId}
-                      onClick={() => {
-                        setMobileOpen((open) => !open);
-                        setMobilePanel(null);
-                      }}
-                    >
-                      <MenuGlyph open={mobileOpen} />
-                    </button>
-                  </NavBarButton>
-                </div>
+              <div className="relative col-start-3 row-start-1 flex min-w-0 items-center justify-end">
+                {compactNav && (
+                  <div className="flex items-center">
+                    {!hideAuth && authControl(28)}
+                    <NavBarButton ink={barInk} square>
+                      <button
+                        type="button"
+                        ref={mobileToggleRef}
+                        className="inline-flex items-center justify-center"
+                        aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
+                        aria-expanded={mobileOpen}
+                        aria-controls={mobilePanelId}
+                        onClick={() => {
+                          setMobileOpen((open) => !open);
+                          setMobilePanel(null);
+                        }}
+                      >
+                        <MenuGlyph open={mobileOpen} />
+                      </button>
+                    </NavBarButton>
+                  </div>
+                )}
 
-                {/* Desktop buttons */}
-                <div className="hidden items-center gap-0 lg:flex">
-                  <NavBarButton ink={barInk} square open={searchOpen}>
-                    <button
-                      type="button"
-                      className={iconButtonClass}
-                      onClick={() => {
-                        closeAll();
-                        setSearchOpen((open) => !open);
-                      }}
-                      aria-label={t('common.search')}
-                      aria-expanded={searchOpen}
-                    >
-                      <RiSearchLine aria-hidden width={18} height={18} fill="currentColor" />
-                    </button>
-                  </NavBarButton>
-                  <NavBarButton ink={barInk} square>
-                    <button
-                      type="button"
-                      className={iconButtonClass}
-                      onClick={() => {
-                        closeAll();
-                        askAlia.open();
-                      }}
-                      aria-label={t('askAlia.label')}
-                    >
-                      <img
-                        src="/images/apps/alia-header.svg"
-                        alt=""
-                        aria-hidden="true"
-                        width={18}
-                        height={18}
-                      />
-                    </button>
-                  </NavBarButton>
+                <div
+                  ref={navActionsRef}
+                  inert={compactNav}
+                  className={`hidden w-max shrink-0 items-center lg:flex ${compactNav ? 'invisible absolute end-0' : ''}`}
+                >
+                  {searchButton}
+                  {aliaButton}
                   {settingsButton}
                   {rightActions}
                   {ctaButtons}
@@ -1518,7 +1491,7 @@ export default function Navbar({
               pointerEvents: isOpen ? 'auto' : 'none',
               opacity: isOpen ? 1 : 0,
               maxHeight: isOpen && activeHeight ? activeHeight : 0,
-              overflow: 'hidden',
+              overflow: 'clip',
               transition: `opacity ${isOpen ? '0.15s' : '0.12s'} ease-out, max-height 0.2s ${easing}`,
             }}
             ref={bandRef}
@@ -1527,7 +1500,10 @@ export default function Navbar({
             onKeyDown={onBandKeyDown}
             onBlur={onDisclosureBlur}
           >
-            <div ref={measureBandWidth} className="container max-lg:!max-w-full max-lg:!px-4">
+            <div
+              ref={measureBandWidth}
+              className="container max-h-[calc(100dvh-var(--site-header-occlusion-bottom))] overflow-y-auto overscroll-contain max-lg:!max-w-full max-lg:!px-4"
+            >
               <div className="relative">
                 {dropdowns.map((dd) => {
                   const isActive = dd.label === activeDropdown;
@@ -1547,7 +1523,7 @@ export default function Navbar({
                         top: 0,
                         left: 0,
                         right: 0,
-                        visibility: show ? 'visible' : 'hidden',
+                        display: show ? undefined : 'none',
                         pointerEvents: isActive ? 'auto' : 'none',
                       }}
                     >
@@ -1568,12 +1544,11 @@ export default function Navbar({
         never moves what you were reading.
       */}
         <div
-          className={`fixed left-0 z-40 w-full overflow-hidden bg-background transition-transform duration-300 ease-out lg:hidden ${
+          className={`absolute top-full left-0 z-40 w-full overflow-hidden bg-background transition-transform duration-300 ease-out ${compactNav ? '' : 'hidden'} ${
             mobileOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
           style={{
-            top: `calc(var(--bloom-connection-notice-height, 0px) + ${bannerOffset}px + var(--site-header-height))`,
-            height: `calc(100dvh - var(--bloom-connection-notice-height, 0px) - ${bannerOffset}px - var(--site-header-height))`,
+            height: 'calc(100dvh - var(--site-header-occlusion-bottom))',
           }}
           id={mobilePanelId}
           aria-hidden={!mobileOpen}
@@ -1733,7 +1708,13 @@ export default function Navbar({
         </Suspense>
       )}
       {!transparent && (
-        <div style={{ height: `calc(var(--site-header-height) + ${bannerOffset}px)` }} />
+        <div
+          style={{
+            height: bannerVisible
+              ? 'calc(var(--site-header-height) + var(--site-header-banner-visible-height))'
+              : 'var(--site-header-height)',
+          }}
+        />
       )}
     </>
   );

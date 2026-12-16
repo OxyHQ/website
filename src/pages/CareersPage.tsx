@@ -7,11 +7,11 @@ export default function CareersPage() {
       seo={{
         title: 'Careers',
         description:
-          'Open roles across engineering, design, community and operations. Help build software that answers to the people who use it.',
+          'See open roles at Oxy, explore the products we build and find out how to apply.',
         canonicalPath: '/company/careers',
       }}
-      className="slice-theme bg-background"
-      mainClassName="flex-1 pb-20 lg:pb-32"
+      hideFooterDivider
+      mainClassName="flex-1"
     >
       <CareersContent />
     </PageShell>

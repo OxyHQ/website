@@ -1,97 +1,148 @@
-import {
-  closingSection,
-  engagementSection,
-  introSection,
-  pillarsSection,
-} from '../../data/initiative';
+import type { CSSProperties } from 'react';
+import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
 import { RiDropLine } from '@oxy.so/bloom/icons/RiDropLine';
-import { RiHandHeartLine } from '@oxy.so/bloom/icons/RiHandHeartLine';
-import { RiShakeHandsLine } from '@oxy.so/bloom/icons/RiShakeHandsLine';
-import { RiHeartLine } from '@oxy.so/bloom/icons/RiHeartLine';
-import { RiLightbulbLine } from '@oxy.so/bloom/icons/RiLightbulbLine';
+import { RiFloodLine } from '@oxy.so/bloom/icons/RiFloodLine';
 import { RiPlantLine } from '@oxy.so/bloom/icons/RiPlantLine';
 import { RiTeamLine } from '@oxy.so/bloom/icons/RiTeamLine';
-import { RiFloodLine } from '@oxy.so/bloom/icons/RiFloodLine';
-import PhotoCardCarousel, { type PhotoCard } from '../sections/PhotoCardCarousel';
-import CtaBlock from '../slices/CtaBlock';
-import PageHero from '../slices/PageHero';
-import { canonicalHref } from '../../lib/canonicalPath';
+import { initiativeAreas, participation } from '../../data/initiative';
+import { Link } from '../../lib/navigation';
+import { sector, point } from '../horizon/geometry';
+import PageSection from '../layout/PageSection';
+import SectionHeading from '../layout/SectionHeading';
+import ScrollChapters from '../sections/ScrollChapters';
+import Button from '../ui/Button';
+import InitiativeLandscape from './InitiativeLandscape';
 
-const pillarVisuals = [RiShakeHandsLine, RiPlantLine, RiDropLine, RiFloodLine];
-
-/** The four pillars, rendered through the same visual card carousel as Home. */
-const pillarCards: PhotoCard[] = pillarsSection.pillars.map((pillar, index) => {
-  const Icon = pillarVisuals[index];
-  return {
-    visual: <Icon width={64} height={64} fill="currentColor" aria-hidden />,
-    title: pillar.title,
-    description: pillar.description,
-  };
-});
-
-const pathwayVisuals = {
-  idea: RiLightbulbLine,
-  volunteer: RiHandHeartLine,
-  donate: RiHeartLine,
+const symbols = {
   community: RiTeamLine,
-} as const;
+  agriculture: RiPlantLine,
+  water: RiDropLine,
+  environment: RiFloodLine,
+};
 
-const pathwayCards: PhotoCard[] = engagementSection.pathways.map((pathway) => {
-  const Icon = pathwayVisuals[pathway.iconType];
+// Reuse Horizon's polar geometry, but keep each quadrant a native link so
+// touch scrolling, keyboard navigation and deep links work before React mounts.
+const quadrants = initiativeAreas.map((area, index) => {
+  const start = 180 + index * 90;
+  const onLeft = index === 0 || index === 3;
+  const onTop = index < 2;
   return {
-    visual: <Icon width={64} height={64} fill="currentColor" aria-hidden />,
-    title: pathway.title,
-    description: pathway.description,
-    link: {
-      label: pathway.ctaText,
-      href: pathway.ctaHref,
-      external: pathway.ctaHref.startsWith('http'),
-    },
+    area,
+    Icon: symbols[area.id],
+    viewBox: `${onLeft ? -400 : 0} ${onTop ? -400 : 0} 400 400`,
+    shape: sector(243, 380, start + 1, start + 89),
+    stripe: sector(235, 240, start + 1, start + 89),
+    ticks: Array.from({ length: 29 }, (_, i) => {
+      const angle = start + (i + 1) * 3;
+      return `M${point(369, angle)} L${point(i % 5 === 4 ? 341 : 355, angle)}`;
+    }).join(' '),
   };
 });
+
+function InitiativeMap() {
+  return (
+    <section className="initiative-intro" id="who-we-are" aria-labelledby="initiative-title">
+      <div className="initiative-wheel">
+        <div className="initiative-hub">
+          <h1 className="oxy-display" id="initiative-title">
+            The Oxy Initiative
+          </h1>
+          <p>
+            We help communities turn local ideas into projects. Pick an area to see how one could
+            start.
+          </p>
+          <Button href="#get-involved" responsive>
+            Get involved
+          </Button>
+        </div>
+        <nav className="initiative-dial" aria-label="Explore the four areas">
+          {quadrants.map(({ area, Icon, viewBox, shape, stripe, ticks }) => (
+            <a
+              key={area.id}
+              href={`#${area.id}`}
+              style={{ '--area-ink': area.color } as CSSProperties}
+            >
+              <svg viewBox={viewBox} aria-hidden="true">
+                <path d={shape} fill="currentColor" fillOpacity=".18" stroke="currentColor" />
+                <path d={stripe} fill="currentColor" />
+                <path d={ticks} stroke="currentColor" strokeWidth="2" />
+              </svg>
+              <span>
+                <Icon aria-hidden width={34} height={34} fill="currentColor" />
+                {area.name}
+              </span>
+            </a>
+          ))}
+          <div className="initiative-compass" aria-hidden="true" />
+        </nav>
+      </div>
+    </section>
+  );
+}
+
+const chapters = initiativeAreas.map((area) => ({
+  title: area.title,
+  body: (
+    <section id={area.id} className="initiative-story" aria-label={area.name} tabIndex={-1}>
+      <p>{area.focus}</p>
+      <p className="mt-5 text-muted-foreground">{area.idea}</p>
+    </section>
+  ),
+  artwork: <InitiativeLandscape area={area} />,
+}));
 
 export default function InitiativeContent() {
   return (
     <>
-      <PageHero
-        eyebrow="Oxy Initiative"
-        title={introSection.tagline}
-        tagline="Turning visionary ideas into reality."
-        lede={introSection.description}
-        action={{ label: 'Get involved', href: '#get-involved' }}
-      />
-
-      <nav className="layout-px-large pt-12 lg:pt-16 flex flex-wrap gap-x-6 gap-y-3">
-        {introSection.navLinks.map((link) => (
-          <a
-            key={link.label}
-            className="text-b1 text-alt-gray-e1 hover:text-gray-a1 transition-colors duration-200 ease-impulse"
-            href={canonicalHref(link.href)}
-          >
-            {link.label}
-          </a>
-        ))}
-      </nav>
-
-      <PhotoCardCarousel
-        id="who-we-are"
-        title={pillarsSection.heading}
-        description={pillarsSection.subtitle}
-        cards={pillarCards}
-      />
-
-      <div id="get-involved" className="scroll-mt-24">
-        <PhotoCardCarousel title={engagementSection.heading} cards={pathwayCards} />
-      </div>
-
-      <div id="explore" className="scroll-mt-24">
-        <CtaBlock
-          title={closingSection.heading}
-          body={closingSection.body}
-          emphasis="supporting"
-          action={{ label: 'Explore the ecosystem', href: '/apps' }}
+      <InitiativeMap />
+      <PageSection id="explore" className="bg-content-area">
+        <SectionHeading
+          title="What could change in your neighbourhood?"
+          description="These examples show how a project could start. Each one begins with a need that people can name, a task they can share and a result they can check."
+          className="mb-12 md:mb-20"
         />
-      </div>
+        <ScrollChapters chapters={chapters} />
+      </PageSection>
+      <PageSection
+        id="get-involved"
+        tone="surface"
+        innerClassName="grid gap-10 lg:grid-cols-[2fr_3fr]"
+      >
+        <h2 className="oxy-title self-start">Get involved</h2>
+        <div className="divide-y divide-border">
+          {participation.map(({ title, body, href }) => {
+            const label = (
+              <>
+                {title}
+                <RiArrowRightUpLine aria-hidden width={24} height={24} fill="currentColor" />
+              </>
+            );
+            return (
+              <div key={title} className="oxy-reveal py-7 first:pt-0">
+                <h3 className="text-heading-responsive-sm">
+                  {href.startsWith('/') ? (
+                    <Link to={href}>{label}</Link>
+                  ) : (
+                    <a href={href}>{label}</a>
+                  )}
+                </h3>
+                <p className="mt-2 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">
+                  {body}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </PageSection>
+      <PageSection innerClassName="flex flex-wrap gap-8 items-center justify-between">
+        <SectionHeading
+          title="How does it all connect?"
+          description="Horizon maps the connections between food, health, education and the rest of daily life."
+        />
+        <Button href="/horizon/" responsive>
+          Explore Horizon
+        </Button>
+      </PageSection>
     </>
   );
 }

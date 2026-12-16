@@ -113,7 +113,7 @@ export function firstPaintHeader(
         `<li><a href="${canonicalHref(to)}">${escapeHtml(navTextFrom(copy.nav, label))}</a></li>`,
     )
     .join('');
-  return `<div class="first-paint-banner bg-primary text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.navbar.bannerDefault)} <span aria-hidden="true">→</span></a></div>
+  return `<div class="site-announcement"><div class="first-paint-banner text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.navbar.bannerDefault)} <span aria-hidden="true">→</span></a></div></div>
     <header class="first-paint-header">
       <nav class="container relative flex min-h-12 items-center">
         <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.navbar.homepage)}">${logo}</a>

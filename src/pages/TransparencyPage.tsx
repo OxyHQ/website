@@ -43,16 +43,15 @@ const transparencyCollection: TransparencyCollectionProps = {
   hero: {
     titleLines: ['Transparency', 'Center'],
     introduction:
-      'Every product we build rests on choices about privacy, ownership, and how a business should work. Here you can read the principles behind those choices, the commitments we make, and the policies that apply to our services. Together, these documents explain what you can expect from Oxy and how to hold us accountable.',
-    cornerLead: 'Our word. In writing.',
-    cornerText: 'Explore the principles, policies and decisions behind our work.',
+      'Read how we make decisions at Oxy, what we do with your data and where to raise a concern.',
+    gallery: true,
     featuredDocuments: [
-      TRANSPARENCY_DOCUMENTS.find(({ slug }) => slug === 'charter')!,
+      ...TRANSPARENCY_DOCUMENTS,
       {
-        ...TRANSPARENCY_DOCUMENTS.find(({ slug }) => slug === 'manifesto')!,
-        title: 'The Manifesto',
+        path: '/transparency/legal/',
+        title: 'Legal & policies',
+        description: 'Find the terms that apply to you and how we protect your data.',
       },
-      { path: '/transparency/legal/', title: 'Legal & policies' },
     ],
     actionLabel: 'Explore the collection',
   },
@@ -91,9 +90,7 @@ const legalCollection: TransparencyCollectionProps = {
   hero: {
     titleLines: ['Legal', 'documents'],
     introduction:
-      'Find the policies that explain how Oxy services work, how personal data is handled, and the terms that apply when you use our products. This collection also covers security, accessibility, and acceptable use, so you can understand your rights, your responsibilities, and the commitments we make.',
-    cornerLead: 'Your rights. In writing.',
-    cornerText: 'Understand the terms, protections and responsibilities that come with using Oxy.',
+      'Find the terms for each service, how we handle personal data and how to report a problem.',
     featuredDocuments: ['privacy', 'terms', 'security'].map(
       (slug) => legalDocuments.find((document) => document.slug === slug)!,
     ),

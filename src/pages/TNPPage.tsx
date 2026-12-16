@@ -5,9 +5,9 @@ export default function TNPPage() {
   return (
     <PageShell
       seo={{
-        title: 'TNP, The Name Project',
+        title: 'TNP, The Network Protocol',
         description:
-          'Register names on .ox, .app, .com and more. DNS-only, system-wide, and fully under your control.',
+          'Register a .ox name with your Oxy account, manage DNS records and visit TNP addresses on your devices.',
         canonicalPath: '/tnp',
       }}
       className="tnp-theme bg-background"

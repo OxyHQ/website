@@ -13,25 +13,40 @@ import { useHomiioDeck, type HomiioListing } from './data';
 /* ------------------------------------------------------------------ */
 
 function Wheel({ rotate, deck }: { rotate: MotionValue<number>; deck: readonly HomiioListing[] }) {
-  // Three laps of the deck pack a dense, near-touching ring.
-  const cards = [...deck, ...deck, ...deck];
-  const n = cards.length;
+  // Keep the spacing stable when the live feed replaces the seven local samples.
+  // At the inside edge, 2 * (r - cardHeight / 2) * tan(π / 24) ≈ 0.23r.
+  const count = 24;
   return (
     <motion.div
+      inert
+      aria-hidden="true"
       style={{ rotate }}
-      className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-0 w-0 [--wheel-r:clamp(190px,55vw,260px)] sm:[--wheel-r:clamp(280px,36svh,440px)]"
+      className="pointer-events-none absolute left-1/2 top-1/2 size-0"
     >
-      {cards.map((listing, i) => {
-        const angle = (360 / n) * i;
+      {Array.from({ length: count }, (_, i) => {
+        const listing = deck[i % deck.length];
         return (
           <div
-            key={`${listing.id}-${i}`}
-            className="absolute left-0 top-0"
+            key={i}
+            className="absolute left-0 top-0 w-[calc(var(--wheel-r)*0.205)] [container-type:inline-size]"
             style={{
-              transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(calc(-1 * var(--wheel-r)))`,
+              transform: `translate(-50%, -50%) rotate(${(360 / count) * i}deg) translateY(calc(-1 * var(--wheel-r)))`,
             }}
           >
-            <HomiioPropertyCard listing={listing} className="scale-[0.55] opacity-95 sm:scale-90" />
+            <div className="rounded-[11cqi] bg-card p-[5cqi] text-foreground shadow-lg">
+              <img
+                src={listing.imageUrl}
+                alt=""
+                draggable={false}
+                className="aspect-[5/4] w-full rounded-[7cqi] object-cover"
+              />
+              <p className="mt-[5cqi] truncate px-[2cqi] text-[7cqi] leading-tight">
+                {listing.title}
+              </p>
+              <p className="truncate px-[2cqi] pb-[2cqi] text-[9cqi] font-semibold leading-tight">
+                {listing.monthlyAmount.toLocaleString('en-GB')} {listing.currency}
+              </p>
+            </div>
           </div>
         );
       })}
@@ -43,17 +58,6 @@ function Wheel({ rotate, deck }: { rotate: MotionValue<number>; deck: readonly H
 /* Shared building blocks                                              */
 /* ------------------------------------------------------------------ */
 
-/** Wide rounded panel — used for the Meet Sindi feature row. */
-function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return (
-    <div
-      className={`w-full max-w-4xl rounded-[44px] bg-card px-8 py-10 shadow-[0_50px_140px_-50px_color-mix(in_srgb,var(--foreground)_40%,transparent)] sm:rounded-[72px] sm:px-16 sm:py-14 ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
 /**
  * The signature Homiio scene shell: a wide card-coloured stadium (a fully-rounded
  * rectangle — straight top/bottom, semicircular ends) holding a heading on one
@@ -64,7 +68,7 @@ function Panel({ children, className = '' }: { children: ReactNode; className?: 
 function StadiumPanel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`flex w-full max-w-[780px] flex-col items-center justify-center gap-8 rounded-[40px] bg-card px-8 py-10 shadow-[0_50px_140px_-50px_color-mix(in_srgb,var(--foreground)_40%,transparent)] sm:h-[380px] sm:flex-row sm:justify-center sm:gap-12 sm:rounded-full sm:px-12 sm:py-6 ${className}`}
+      className={`flex w-full max-w-[780px] flex-col items-center justify-center gap-8 rounded-[40px] bg-card px-3 py-8 shadow-[0_50px_140px_-50px_color-mix(in_srgb,var(--foreground)_40%,transparent)] md:min-h-[400px] md:flex-row md:justify-center md:gap-8 md:rounded-[12rem] md:px-12 md:py-8 ${className}`}
     >
       {children}
     </div>
@@ -75,7 +79,7 @@ function StadiumPanel({ children, className = '' }: { children: ReactNode; class
 function GrayInset({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`grid shrink-0 place-items-center rounded-[28px] bg-[color-mix(in_oklab,var(--foreground)_5%,var(--card))] p-6 sm:min-w-[330px] sm:p-7 ${className}`}
+      className={`grid shrink-0 place-items-center rounded-[28px] bg-[color-mix(in_oklab,var(--foreground)_5%,var(--card))] p-3 md:min-w-[314px] md:p-5 ${className}`}
     >
       {children}
     </div>
@@ -100,7 +104,7 @@ function TrustCard({ listing, ok }: { listing: HomiioListing; ok: boolean }) {
   return (
     <div
       data-sample-content
-      className="w-[80px] sm:w-[104px] rounded-2xl bg-card p-1.5 shadow-[0_10px_30px_-14px_color-mix(in_srgb,var(--foreground)_40%,transparent)] ring-1 ring-foreground/5"
+      className="w-[min(22vw,104px)] rounded-2xl bg-card p-1.5 shadow-[0_10px_30px_-14px_color-mix(in_srgb,var(--foreground)_40%,transparent)] ring-1 ring-foreground/5"
     >
       <div className="relative overflow-hidden rounded-xl">
         <img
@@ -147,10 +151,10 @@ function TrustCard({ listing, ok }: { listing: HomiioListing; ok: boolean }) {
 
 function HeroScene() {
   return (
-    <h1 className="mx-auto max-w-2xl text-center font-display text-[clamp(2.25rem,5.5vw,4rem)] font-semibold uppercase leading-[1.05] tracking-tight text-secondary-foreground">
-      <span className="homiio-landing-accent-theme block text-[clamp(3.5rem,9vw,6.5rem)] leading-[0.95] text-primary-text">
+    <h1 className="mx-auto max-w-[calc(var(--wheel-r)*1.48)] text-balance text-center font-display text-[clamp(1.375rem,calc(var(--wheel-r)*0.11),3.6rem)] font-semibold uppercase leading-[1.05] tracking-tight text-secondary-foreground">
+      <span className="homiio-landing-accent-theme block text-[clamp(2.5rem,calc(var(--wheel-r)*0.22),6.5rem)] leading-[0.95] text-primary-text">
         Homiio.
-      </span>
+      </span>{' '}
       Rental made easy
     </h1>
   );
@@ -159,11 +163,11 @@ function HeroScene() {
 function TransparentScene({ deck }: { deck: readonly HomiioListing[] }) {
   return (
     <StadiumPanel>
-      <div className="text-center sm:max-w-[230px] sm:text-left">
+      <div className="text-center max-w-[230px] md:text-left">
         <SceneHeading>Transparent listings</SceneHeading>
         <SceneText>
           See property histories, report issues, and know your landlord&rsquo;s record before you
-          rent&mdash;fairness first.
+          rent.
         </SceneText>
       </div>
       <GrayInset>
@@ -179,7 +183,7 @@ function RoommateScene() {
       <GrayInset>
         <HomiioMatchCard />
       </GrayInset>
-      <div className="text-center sm:max-w-[230px] sm:text-left">
+      <div className="text-center max-w-[230px] md:text-left">
         <SceneHeading>Roommate harmony</SceneHeading>
         <SceneText>
           Match with like-minded people through values-based profiles and shared-living
@@ -193,14 +197,13 @@ function RoommateScene() {
 function TrustScene({ deck }: { deck: readonly HomiioListing[] }) {
   return (
     <StadiumPanel>
-      <div className="text-center sm:max-w-[230px] sm:text-left">
+      <div className="text-center max-w-[230px] md:text-left">
         <SceneHeading>Trusted Score system</SceneHeading>
         <SceneText>
-          With Ethos by Oxy, Homiio highlights trustworthy users and properties, and reveals
-          unethical behavior.
+          Check a profile’s Ethos score and listing history before you get in touch.
         </SceneText>
       </div>
-      <GrayInset className="!p-3 sm:!p-5">
+      <GrayInset className="!p-2 sm:!p-4">
         <div className="flex gap-1.5 sm:gap-2">
           <TrustCard listing={deck[1 % deck.length]} ok={false} />
           <TrustCard listing={deck[2 % deck.length]} ok />
@@ -211,35 +214,13 @@ function TrustScene({ deck }: { deck: readonly HomiioListing[] }) {
   );
 }
 
-function SindiScene() {
-  return (
-    <div className="mt-[14vh] flex w-full max-w-5xl flex-col items-center">
-      <h2 className="mb-6 text-center font-display text-[clamp(1.75rem,4vw,3rem)] font-semibold uppercase leading-tight tracking-tight text-foreground">
-        Meet Sindi
-      </h2>
-      <Panel className="sm:py-14">
-        <HomiioFeatureCards />
-      </Panel>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Hero (pinned wheel + tightly-stacked panels) + reduced fallback     */
-/* ------------------------------------------------------------------ */
-
-/** Sky to ground: the cobalt `--secondary` fading into the cream `--content-area`. */
-const GRADIENT =
-  'bg-[linear-gradient(180deg,var(--secondary)_0%,color-mix(in_oklab,var(--secondary)_80%,var(--card))_20%,color-mix(in_oklab,var(--secondary)_28%,var(--card))_36%,var(--content-area)_50%,var(--content-area)_100%)]';
-
-/** The feature panels, stacked with ~1rem between them (like the original). */
+/** Leave a glimpse of the spinning listings between each pair of scenes. */
 function Panels({ deck }: { deck: readonly HomiioListing[] }) {
   return (
-    <div className="flex w-full flex-col items-center gap-4">
+    <div className="flex w-full flex-col items-center gap-[clamp(2rem,8svh,6rem)]">
       <TransparentScene deck={deck} />
       <RoommateScene />
       <TrustScene deck={deck} />
-      <SindiScene />
     </div>
   );
 }
@@ -250,34 +231,54 @@ export default function HomiioWheelHero() {
   const deck = useHomiioDeck();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 105]);
-
-  if (reduce) {
-    return (
-      <div className={`relative overflow-hidden ${GRADIENT}`}>
-        <div className="flex flex-col items-center gap-4 px-6 pb-[14vh] pt-[16vh]">
-          <HeroScene />
-          <Panels deck={deck} />
-        </div>
-      </div>
-    );
-  }
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  // Track the first scene separately so changing the length of the page
+  // never makes the heading collide with the listings.
+  const intro = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: introProgress } = useScroll({
+    target: intro,
+    offset: ['start start', 'end start'],
+  });
+  const titleOpacity = useTransform(introProgress, [0, 0.12], [1, 0]);
+  // The wheel is sized from width on tall phones. Counter the viewport
+  // travel during the fade, keeping the title inside the inner circle.
+  const titleDrift = useTransform(introProgress, [0, 0.12], ['0svh', '11svh']);
+  const sindi = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: sindiEntry } = useScroll({
+    target: sindi,
+    offset: ['start end', 'start 60%'],
+  });
+  const wheelOpacity = useTransform(sindiEntry, [0, 1], [1, 0]);
 
   return (
-    // z-20 keeps the whole hero (and its overflowing wheel) above the next
-    // section, so the wheel rides over the spiral instead of being clipped.
-    <div ref={ref} className={`relative z-20 ${GRADIENT}`}>
-      {/* The rotating wheel pins behind the hero content. No overflow clip, so
-          it's never hard-cut at the hand-off — it just scrolls over the spiral. */}
-      <div className="pointer-events-none sticky top-0 z-0 h-[90svh]">
-        <Wheel rotate={rotate} deck={deck} />
-      </div>
-      {/* Content scrolls over the wheel: hero title, then the stacked panels. */}
-      <div className="relative z-10 -mt-[90svh] flex flex-col items-center px-6 pb-[16vh]">
-        <div className="flex min-h-[90svh] items-center justify-center">
-          <HeroScene />
+    <div ref={ref} className="relative [--wheel-r:min(46vw,clamp(20rem,48svh,36rem))]">
+      {!reduce && (
+        <motion.div
+          className="pointer-events-none sticky top-0 h-svh"
+          style={{
+            opacity: wheelOpacity,
+            maskImage:
+              'linear-gradient(transparent var(--site-header-occlusion-bottom), var(--foreground) calc(var(--site-header-occlusion-bottom) + 2.5rem))',
+          }}
+        >
+          <Wheel rotate={rotate} deck={deck} />
+        </motion.div>
+      )}
+      <div
+        className={`relative z-10 flex flex-col items-center px-4 pb-[12svh] ${reduce ? '' : '-mt-[100svh]'}`}
+      >
+        <div
+          className={`flex items-center justify-center ${reduce ? 'pb-14 pt-40' : 'min-h-svh'}`}
+          ref={intro}
+        >
+          <motion.div style={reduce ? undefined : { opacity: titleOpacity, y: titleDrift }}>
+            <HeroScene />
+          </motion.div>
         </div>
         <Panels deck={deck} />
+        <div ref={sindi} className="w-full max-w-6xl pt-[16svh]">
+          <HomiioFeatureCards />
+        </div>
       </div>
     </div>
   );

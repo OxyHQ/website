@@ -1,16 +1,13 @@
 import { useLocation } from 'react-router-dom';
-import { NavLink } from '../../lib/navigation';
-import { useSiteHeaderBottom } from '../../hooks/useSiteHeaderBottom';
+import { useEffect, useRef } from 'react';
+import { docsNavigationPrefix } from './docsNavigation';
+import { Link } from '../../lib/navigation';
+import { GuideBar } from './GuideLayout';
 
 interface DocsTab {
   label: string;
   to: string;
-  /**
-   * Match function that decides whether the tab is active for the given
-   * pathname. Each tab owns its own predicate so we can disambiguate
-   * `/developers/docs` (Overview) from `/developers/docs/services` (App SDK)
-   * without depending on `NavLink`'s `end` heuristic.
-   */
+  /** A section can own multiple packages. */
   isActive: (pathname: string) => boolean;
 }
 
@@ -46,56 +43,55 @@ const tabs: DocsTab[] = [
 ];
 
 export default function DocsSubNav({ overview = false }: { overview?: boolean }) {
-  const headerBottom = useSiteHeaderBottom();
   const { pathname } = useLocation();
-  /*
-   * Parked on the header's measured BOTTOM, not on its height. The header sits
-   * below a banner that scrolls away over its first 40px, so its bottom edge
-   * moves and lands on fractional pixels — a height-derived offset left a
-   * hairline of the page showing through between the two while scrolling.
-   */
+  const prefix = docsNavigationPrefix(pathname);
+  const path = pathname.slice(prefix.length).replace(/\/+$/, '');
+  const active = tabs.find((tab) => tab.isActive(path));
+  const bar = useRef<HTMLElement>(null);
+
+  // On narrow screens keep the selected section visible without scrolling the page.
+  useEffect(() => {
+    if (!active) return;
+    const row = bar.current;
+    const current = row?.querySelector('[aria-current]');
+    if (!row || !current) return;
+    const bounds = row.getBoundingClientRect();
+    const tab = current.getBoundingClientRect();
+    if (tab.left < bounds.left || tab.right > bounds.right) {
+      row.scrollBy({
+        left: tab.left - bounds.left + (tab.width - bounds.width) / 2,
+        behavior: 'instant',
+      });
+    }
+  }, [active]);
+
   return (
-    <div
-      className="sticky z-40 border-b border-border/60 bg-background/90 backdrop-blur-md"
-      style={{ top: headerBottom }}
-    >
-      <div className="w-full">
-        {/* Docs run edge to edge, so the tabs start where the content column
-            does: past the sidebar, not past a page gutter as well. */}
-        <div
-          className={
-            overview
-              ? 'hidden h-12 lg:flex lg:pl-[19.5rem]'
-              : 'flex h-12 overflow-x-auto px-6 lg:pl-[324px]'
-          }
-        >
-          <div className="flex h-full shrink-0 gap-x-6 text-sm">
-            {tabs
-              .filter((tab) => !overview || tab.label !== 'Bloom')
-              .map((tab) => {
-                const active = tab.isActive(pathname.replace(/\/+$/, ''));
-                return active ? (
-                  <NavLink
-                    key={tab.label}
-                    className="group relative h-full gap-2 flex items-center font-medium text-foreground [text-shadow:-0.2px_0_0_currentColor,0.2px_0_0_currentColor]"
-                    to={tab.to}
-                  >
-                    {tab.label}
-                    <div className="absolute bottom-0 h-[1.5px] w-full left-0 bg-primary" />
-                  </NavLink>
-                ) : (
-                  <NavLink
-                    key={tab.label}
-                    className="group relative h-full gap-2 flex items-center font-medium text-muted-foreground hover:text-foreground"
-                    to={tab.to}
-                  >
-                    {tab.label}
-                  </NavLink>
-                );
-              })}
-          </div>
-        </div>
-      </div>
-    </div>
+    <GuideBar overview={overview}>
+      <nav
+        ref={bar}
+        aria-label="Documentation sections"
+        className="flex h-full min-w-0 gap-x-6 overflow-x-auto text-sm"
+      >
+        {tabs.map((tab) => (
+          <Link
+            key={tab.label}
+            to={prefix + tab.to}
+            aria-current={
+              tab === active
+                ? path === tab.to.replace(/\/+$/, '')
+                  ? 'page'
+                  : 'location'
+                : undefined
+            }
+            className="relative flex shrink-0 items-center font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&[aria-current]]:text-foreground"
+          >
+            {tab.label}
+            {tab === active && (
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" />
+            )}
+          </Link>
+        ))}
+      </nav>
+    </GuideBar>
   );
 }

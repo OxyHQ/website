@@ -1,7 +1,8 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Search } from '@oxy.so/bloom/search';
-import { useSiteHeaderBottom } from '../../hooks/useSiteHeaderBottom';
+import { GuideSidebar } from './GuideLayout';
 import { useLocation } from 'react-router-dom';
+import { docsNavigationPrefix } from './docsNavigation';
 import { Link } from '../../lib/navigation';
 import { buildDocsHref, getPackages } from '../../content/docs-loader';
 import type { SyncedPackage, SyncedPage, SyncedVersion } from '../../../scripts/types';
@@ -349,29 +350,8 @@ function PackageLogo({ shortName, label }: { shortName: string; label: string })
   );
 }
 
-/**
- * Indent class for a tree node at the given depth. Depth 0 (top-level) uses
- * `pl-2`; each additional level adds 2 Tailwind spacing units. Listed
- * explicitly so the Tailwind JIT scanner sees every class string.
- */
-const depthPaddingClasses: Record<number, string> = {
-  0: 'pl-2',
-  1: 'pl-4',
-  2: 'pl-6',
-  3: 'pl-8',
-  4: 'pl-10',
-  5: 'pl-12',
-  6: 'pl-14',
-  7: 'pl-16',
-};
-
-function paddingForDepth(depth: number): string {
-  const cls = depthPaddingClasses[depth];
-  if (cls) return cls;
-  // Beyond the predefined range, fall back to the deepest known class to
-  // avoid generating arbitrary class names the JIT may not pick up.
-  return depthPaddingClasses[7] ?? 'pl-4';
-}
+/** Same indentation in the overview, individual packages and Bloom catalog. */
+const treeIndent = ['ps-4', 'ps-8', 'ps-12', 'ps-16', 'ps-20', 'ps-24', 'ps-28', 'ps-32'];
 
 function childKey(child: SidebarNode): string {
   if (child.kind === 'leaf') return `leaf:${child.href}`;
@@ -385,33 +365,31 @@ function SidebarTreeNode({
   expanded,
   toggle,
   activePath,
-  overview = false,
+  prefix,
 }: {
   node: SidebarNode;
   depth: number;
   expanded: ReadonlySet<string>;
   toggle: (key: string) => void;
   activePath: string;
-  overview?: boolean;
+  prefix: string;
 }) {
+  const pad = treeIndent[Math.min(depth, treeIndent.length - 1)];
   if (node.kind === 'leaf') {
     const isActive = activePath === normalizeDocsPath(node.href);
-    const pad = overview
-      ? ['pl-4', 'pl-8', 'pl-12', 'pl-16', 'pl-20', 'pl-24', 'pl-28', 'pl-32'][Math.min(depth, 7)]
-      : paddingForDepth(depth);
     return (
       <li>
         <Link
           aria-current={isActive ? 'page' : undefined}
           className={
             isActive
-              ? `group flex items-start pr-3 py-1.5 ${pad} cursor-pointer gap-x-3 text-left break-words hyphens-auto ${overview ? 'rounded-xl' : 'rounded-lg'} w-full outline-offset-[-1px] bg-primary/10 text-primary [text-shadow:-0.2px_0_0_currentColor,0.2px_0_0_currentColor]`
-              : `group flex items-start pr-3 py-1.5 ${pad} cursor-pointer gap-x-3 text-left ${overview ? 'rounded-xl' : 'rounded-lg'} w-full outline-offset-[-1px] hover:bg-surface text-muted-foreground hover:text-foreground`
+              ? `group flex items-start pe-3 py-1.5 ${pad} cursor-pointer gap-x-3 text-start break-words hyphens-auto rounded-xl w-full outline-offset-[-1px] bg-primary/8 text-primary-text [text-shadow:-0.2px_0_0_currentColor,0.2px_0_0_currentColor]`
+              : `group flex items-start pe-3 py-1.5 ${pad} cursor-pointer gap-x-3 text-start rounded-xl w-full outline-offset-[-1px] hover:bg-surface text-muted-foreground hover:text-foreground`
           }
-          to={node.href}
+          to={prefix + node.href}
         >
-          <div className="flex-1 flex items-start space-x-2.5">
-            <div className="break-words [word-break:break-word]">{node.label}</div>
+          <div className="flex min-w-0 flex-1 items-start gap-2.5">
+            <div className="min-w-0 [overflow-wrap:anywhere]">{node.label}</div>
           </div>
         </Link>
       </li>
@@ -424,9 +402,6 @@ function SidebarTreeNode({
     // clicking the chevron never triggers navigation. Hover styling is
     // shared across the row via a peer-group pattern using `group/row`.
     const isActive = activePath === normalizeDocsPath(node.href);
-    const pad = overview
-      ? ['pl-4', 'pl-8', 'pl-12', 'pl-16', 'pl-20', 'pl-24', 'pl-28', 'pl-32'][Math.min(depth, 7)]
-      : paddingForDepth(depth);
     // Show a chevron when the package has any non-leaf descendant, or more
     // than one child total — i.e. anything worth expanding. A single leaf
     // child stands on its own without an extra wrapper toggle.
@@ -439,18 +414,18 @@ function SidebarTreeNode({
         <div
           className={
             isActive
-              ? `group/row flex items-stretch ${overview ? 'rounded-xl' : 'rounded-lg'} bg-primary/10 text-primary [text-shadow:-0.2px_0_0_currentColor,0.2px_0_0_currentColor]`
-              : `group/row flex items-stretch ${overview ? 'rounded-xl' : 'rounded-lg'} hover:bg-surface text-muted-foreground hover:text-foreground`
+              ? `group/row flex items-stretch rounded-xl bg-primary/8 text-primary-text [text-shadow:-0.2px_0_0_currentColor,0.2px_0_0_currentColor]`
+              : `group/row flex items-stretch rounded-xl hover:bg-surface text-muted-foreground hover:text-foreground`
           }
         >
           <Link
             aria-current={isActive ? 'page' : undefined}
-            to={node.href}
-            className={`flex-1 min-w-0 flex items-start ${hasChevron ? 'pr-2' : 'pr-3'} py-1.5 ${pad} cursor-pointer gap-x-3 text-left break-words hyphens-auto ${overview ? 'rounded-xl' : 'rounded-lg'} outline-offset-[-1px]`}
+            to={prefix + node.href}
+            className={`flex-1 min-w-0 flex items-start ${hasChevron ? 'pe-2' : 'pe-3'} py-1.5 ${pad} cursor-pointer gap-x-3 text-start break-words hyphens-auto rounded-xl outline-offset-[-1px]`}
           >
-            <div className="flex-1 flex items-start space-x-2.5">
+            <div className="flex min-w-0 flex-1 items-start gap-2.5">
               <PackageLogo shortName={node.shortName} label={node.label} />
-              <div className="break-words [word-break:break-word]">{node.label}</div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">{node.label}</div>
             </div>
           </Link>
           {hasChevron ? (
@@ -459,14 +434,14 @@ function SidebarTreeNode({
               onClick={() => toggle(node.key)}
               aria-expanded={isOpen}
               aria-label={`Toggle ${node.label} pages`}
-              className="shrink-0 flex items-center justify-center pr-3 pl-2 py-1.5 ${overview ? 'rounded-xl' : 'rounded-lg'} cursor-pointer"
+              className="shrink-0 flex items-center justify-center pe-3 ps-2 py-1.5 rounded-xl cursor-pointer"
             >
               <span
                 aria-hidden="true"
                 className={
                   isOpen
-                    ? 'inline-flex rotate-0 transition-transform text-muted-foreground group-hover/row:text-foreground'
-                    : 'inline-flex -rotate-90 transition-transform text-muted-foreground group-hover/row:text-foreground'
+                    ? 'inline-flex rotate-0 motion-safe:transition-transform text-muted-foreground group-hover/row:text-foreground'
+                    : 'inline-flex -rotate-90 motion-safe:transition-transform text-muted-foreground group-hover/row:text-foreground'
                 }
               >
                 <RiArrowDownSLine width={16} height={16} fill="currentColor" />
@@ -484,7 +459,7 @@ function SidebarTreeNode({
                 expanded={expanded}
                 toggle={toggle}
                 activePath={activePath}
-                overview={overview}
+                prefix={prefix}
               />
             ))}
           </ul>
@@ -493,26 +468,23 @@ function SidebarTreeNode({
     );
   }
   const isOpen = expanded.has(node.key);
-  const pad = overview
-    ? ['pl-4', 'pl-8', 'pl-12', 'pl-16', 'pl-20', 'pl-24', 'pl-28', 'pl-32'][Math.min(depth, 7)]
-    : paddingForDepth(depth);
   return (
     <li>
       <button
         type="button"
         onClick={() => toggle(node.key)}
         aria-expanded={isOpen}
-        className={`group flex items-center justify-between pr-3 py-1.5 ${pad} cursor-pointer gap-x-3 text-left ${overview ? 'rounded-xl' : 'rounded-lg'} w-full outline-offset-[-1px] hover:bg-surface text-muted-foreground hover:text-foreground`}
+        className={`group flex items-center justify-between pe-3 py-1.5 ${pad} cursor-pointer gap-x-3 text-start rounded-xl w-full outline-offset-[-1px] hover:bg-surface text-muted-foreground hover:text-foreground`}
       >
-        <span className="break-words [word-break:break-word]">{node.label}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere]">{node.label}</span>
         <span className="flex items-center gap-2 shrink-0">
-          <span className="text-xs text-muted-foreground/70 tabular-nums">({node.leafCount})</span>
+          <span className="text-xs text-muted-foreground tabular-nums">({node.leafCount})</span>
           <span
             aria-hidden="true"
             className={
               isOpen
-                ? 'inline-flex rotate-0 transition-transform text-muted-foreground group-hover:text-foreground'
-                : 'inline-flex -rotate-90 transition-transform text-muted-foreground group-hover:text-foreground'
+                ? 'inline-flex rotate-0 motion-safe:transition-transform text-muted-foreground group-hover:text-foreground'
+                : 'inline-flex -rotate-90 motion-safe:transition-transform text-muted-foreground group-hover:text-foreground'
             }
           >
             <RiArrowDownSLine width={16} height={16} fill="currentColor" />
@@ -534,7 +506,7 @@ function SidebarTreeNode({
               expanded={expanded}
               toggle={toggle}
               activePath={activePath}
-              overview={overview}
+              prefix={prefix}
             />
           ) : null}
           {node.children.map((child) => (
@@ -545,7 +517,7 @@ function SidebarTreeNode({
               expanded={expanded}
               toggle={toggle}
               activePath={activePath}
-              overview={overview}
+              prefix={prefix}
             />
           ))}
         </ul>
@@ -557,45 +529,63 @@ function SidebarTreeNode({
 export function DocsPackageSidebar({
   sections,
   activePkg,
-  versionSelector,
   overview = false,
+  onCategoryPreview,
 }: {
   sections: SidebarSection[];
   activePkg?: SyncedPackage;
-  versionSelector?: ReactNode;
-  /** Preserve the docs overview design independently of the article layout. */
+  /** The overview already lists all packages on small screens. */
   overview?: boolean;
+  onCategoryPreview?: (category?: SyncedPackage['category']) => void;
 }) {
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const prefix = docsNavigationPrefix(pathname);
   const [query, setQuery] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const panelId = useId();
   const searchRef = useRef<HTMLDivElement>(null);
-  const railTop = useSiteHeaderBottom() + 60;
+  const toggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (overview) return;
     const shortcut = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing) return;
+      const toggle = toggleRef.current;
+      if (
+        event.key === 'Escape' &&
+        mobileOpen &&
+        toggle?.offsetWidth &&
+        event.target instanceof Node &&
+        toggle.parentElement?.contains(event.target)
+      ) {
+        event.preventDefault();
+        setMobileOpen(false);
+        toggle.focus();
+      }
+      // The API viewer handles its own operation search shortcut.
+      if (activePkg?.shortName === 'api') return;
+      if (overview && !searchRef.current?.offsetWidth) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         setMobileOpen(true);
         requestAnimationFrame(() => searchRef.current?.querySelector('input')?.focus());
       }
     };
-    window.addEventListener('keydown', shortcut);
-    return () => window.removeEventListener('keydown', shortcut);
-  }, [overview]);
+    // Bloom's web text input stops keydown bubbling, including Escape.
+    window.addEventListener('keydown', shortcut, true);
+    return () => window.removeEventListener('keydown', shortcut, true);
+  }, [activePkg, overview, mobileOpen]);
   const matches = useMemo(() => {
+    if (!query.trim()) return [];
     const leaves: Array<{ label: string; href: string; parent: string }> = [];
     const visit = (nodes: SidebarNode[], parent = '') =>
       nodes.forEach((node) => {
         if (node.kind !== 'group') leaves.push({ label: node.label, href: node.href, parent });
         if (node.kind !== 'leaf') visit(node.children, node.label);
       });
-    sections.forEach((section) => visit(section.nodes, section.title));
+    for (const section of sections) visit(section.nodes, section.title);
     const needle = query.trim().toLowerCase();
     return leaves.filter((item) => `${item.label} ${item.parent}`.toLowerCase().includes(needle));
   }, [sections, query]);
-  const activePath = normalizeDocsPath(location.pathname);
+  const activePath = normalizeDocsPath(pathname.slice(prefix.length));
   // Default expansion: only the category containing the active package is
   // expanded; all others collapsed. Computed once per `activePkg`/`sections`
   // shape change via `useMemo` — no `useEffect`.
@@ -664,78 +654,80 @@ export function DocsPackageSidebar({
     });
   }
 
-  if (overview) {
-    return (
-      <aside className="hidden w-[19.5rem] shrink-0 border-r border-border/60 bg-[color-mix(in_srgb,var(--primary)_3%,var(--background))] lg:block">
-        <div className="sticky top-[calc(var(--site-header-height,64px)+48px)] h-[calc(100vh-var(--site-header-height,64px)-48px)] overflow-y-auto relative text-sm leading-6 pt-6 pb-10 pl-6 pr-6">
-          {versionSelector ? <div className="mb-5 pl-1">{versionSelector}</div> : null}
-          {sections.map((section, sectionIdx) => {
-            const isOpen = expanded[section.category];
-            return (
-              <div key={section.category} className={sectionIdx === 0 ? '' : 'mt-6'}>
-                <button
-                  type="button"
-                  onClick={() => toggle(section.category)}
-                  aria-expanded={isOpen}
-                  className="group mb-2.5 flex w-full items-center justify-between rounded-lg py-1 pl-4 pr-3 hover:bg-primary/8"
-                >
-                  <span className="text-left font-semibold text-primary">{section.title}</span>
-                  <span
-                    aria-hidden="true"
-                    className={
-                      isOpen
-                        ? 'inline-flex rotate-0 transition-transform text-muted-foreground group-hover:text-foreground'
-                        : 'inline-flex -rotate-90 transition-transform text-muted-foreground group-hover:text-foreground'
-                    }
-                  >
-                    <RiArrowDownSLine width={16} height={16} fill="currentColor" />
-                  </span>
-                </button>
-                {isOpen ? (
-                  <ul className="space-y-px">
-                    {section.nodes.map((node) => (
-                      <SidebarTreeNode
-                        key={childKey(node)}
-                        node={node}
-                        depth={0}
-                        expanded={treeExpanded}
-                        toggle={toggleTree}
-                        activePath={activePath}
-                        overview
-                      />
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-      </aside>
-    );
-  }
+  const tree = (
+    <>
+      {sections.map((section, sectionIdx) => {
+        const isOpen = expanded[section.category];
+        return (
+          <div key={section.category} className={sectionIdx === 0 ? '' : 'mt-6'}>
+            <button
+              type="button"
+              onClick={() => toggle(section.category)}
+              onMouseEnter={() => onCategoryPreview?.(section.category)}
+              onMouseLeave={() => onCategoryPreview?.()}
+              onFocus={() => onCategoryPreview?.(section.category)}
+              onBlur={() => onCategoryPreview?.()}
+              aria-expanded={isOpen}
+              className="group mb-2.5 flex w-full items-center justify-between rounded-lg py-1 ps-4 pe-3 hover:bg-primary/8"
+            >
+              <span className="text-start font-semibold text-primary-text">{section.title}</span>
+              <span
+                aria-hidden="true"
+                className={
+                  isOpen
+                    ? 'inline-flex rotate-0 motion-safe:transition-transform text-muted-foreground group-hover:text-foreground'
+                    : 'inline-flex -rotate-90 motion-safe:transition-transform text-muted-foreground group-hover:text-foreground'
+                }
+              >
+                <RiArrowDownSLine width={16} height={16} fill="currentColor" />
+              </span>
+            </button>
+            {isOpen ? (
+              <ul className="space-y-px">
+                {section.nodes.map((node) => (
+                  <SidebarTreeNode
+                    key={childKey(node)}
+                    node={node}
+                    depth={0}
+                    expanded={treeExpanded}
+                    toggle={toggleTree}
+                    activePath={activePath}
+                    prefix={prefix}
+                  />
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        );
+      })}
+    </>
+  );
 
   return (
-    <div className="w-full shrink-0 px-3 pt-3 lg:w-[284px] lg:self-stretch" data-docs-navigation>
-      <button
-        type="button"
-        aria-expanded={mobileOpen}
-        aria-controls={panelId}
-        className="flex w-full items-center justify-between rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground lg:hidden"
-        onClick={() => setMobileOpen((open) => !open)}
-      >
-        Documentation navigation
-        <RiArrowDownSLine width={16} height={16} fill="currentColor" />
-      </button>
-      <aside
-        id={panelId}
-        aria-label="Documentation navigation"
-        className={`${mobileOpen ? 'flex' : 'hidden'} sticky mt-3 max-h-[60dvh] flex-col gap-3 overflow-hidden rounded-3xl border border-border/60 bg-[color-mix(in_srgb,var(--primary)_3%,var(--background))] p-3 shadow-sm lg:mt-0 lg:flex lg:max-h-none`}
-        style={{ top: railTop, height: `calc(100dvh - ${railTop + 12}px)` }}
-      >
-        <Link to="/developers/docs/" className="px-1 text-base font-medium text-foreground">
-          Oxy Docs
-        </Link>
-        <div ref={searchRef} className="relative">
+    <GuideSidebar
+      label="Documentation navigation"
+      id={panelId}
+      mobileOpen={mobileOpen}
+      toggle={
+        !overview && (
+          <button
+            type="button"
+            ref={toggleRef}
+            aria-expanded={mobileOpen}
+            aria-controls={panelId}
+            className="flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-3 text-start text-sm text-foreground lg:hidden"
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            Documentation navigation
+            <RiArrowDownSLine aria-hidden width={16} height={16} fill="currentColor" />
+          </button>
+        )
+      }
+    >
+      <div ref={searchRef} className="min-h-9 shrink-0">
+        {/* Bloom's search field needs its browser styles. Keep the static links
+            unobstructed before the client starts or when scripts are blocked. */}
+        {typeof window !== 'undefined' && (
           <Search
             label="Search documentation"
             accessibilityLabel="Search documentation"
@@ -744,83 +736,37 @@ export function DocsPackageSidebar({
             onChangeText={setQuery}
             onClearText={() => setQuery('')}
           />
-        </div>
-        {versionSelector ? <div>{versionSelector}</div> : null}
-        <div
-          className="min-h-0 overflow-y-auto overscroll-contain text-sm leading-5"
-          data-docs-sidebar-scroll
-        >
-          {query.trim() ? (
-            <div>
-              <p className="px-2 py-2 text-xs text-muted-foreground" role="status">
-                {matches.length} results
+        )}
+      </div>
+      <div className="min-h-0 overflow-y-auto text-sm leading-6" data-docs-sidebar-scroll>
+        {query.trim() ? (
+          <div>
+            <p className="px-2 py-2 text-xs text-muted-foreground" role="status">
+              {matches.length} results
+            </p>
+            <ul className="space-y-1">
+              {matches.slice(0, 80).map((item) => (
+                <li key={item.href}>
+                  <Link
+                    to={prefix + item.href}
+                    className="block rounded-lg px-2 py-2 text-foreground hover:bg-surface"
+                  >
+                    <span className="block [overflow-wrap:anywhere]">{item.label}</span>
+                    <span className="text-xs text-muted-foreground">{item.parent}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {!matches.length && (
+              <p className="px-2 py-3 text-sm text-muted-foreground">
+                No matching pages. Try another search.
               </p>
-              <ul className="space-y-1">
-                {matches.slice(0, 80).map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      to={item.href}
-                      className="block rounded-lg px-2 py-2 text-foreground hover:bg-surface"
-                    >
-                      <span className="block break-words">{item.label}</span>
-                      <span className="text-xs text-muted-foreground">{item.parent}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {!matches.length && (
-                <p className="px-2 py-3 text-sm text-muted-foreground">
-                  No matching pages. Try another search.
-                </p>
-              )}
-            </div>
-          ) : (
-            <>
-              {sections.map((section, sectionIdx) => {
-                const isOpen = expanded[section.category];
-                return (
-                  <div key={section.category} className={sectionIdx === 0 ? '' : 'mt-5'}>
-                    <button
-                      type="button"
-                      onClick={() => toggle(section.category)}
-                      aria-expanded={isOpen}
-                      className="group mb-1 flex w-full items-center justify-between rounded-lg px-2 py-2 hover:bg-primary/8"
-                    >
-                      <span className="text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                        {section.title}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={
-                          isOpen
-                            ? 'inline-flex rotate-0 transition-transform text-muted-foreground group-hover:text-foreground'
-                            : 'inline-flex -rotate-90 transition-transform text-muted-foreground group-hover:text-foreground'
-                        }
-                      >
-                        <RiArrowDownSLine width={16} height={16} fill="currentColor" />
-                      </span>
-                    </button>
-                    {isOpen ? (
-                      <ul className="space-y-px">
-                        {section.nodes.map((node) => (
-                          <SidebarTreeNode
-                            key={childKey(node)}
-                            node={node}
-                            depth={0}
-                            expanded={treeExpanded}
-                            toggle={toggleTree}
-                            activePath={activePath}
-                          />
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </>
-          )}
-        </div>
-      </aside>
-    </div>
+            )}
+          </div>
+        ) : (
+          tree
+        )}
+      </div>
+    </GuideSidebar>
   );
 }

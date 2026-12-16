@@ -29,18 +29,20 @@ export default function ModelCard({
   const { t } = useTranslation();
   const href = modelPath(entry.id);
   const regions = regionsForEntry(catalog, entry);
-  const inputPrice = entry.prices.find((price) => price.unit === 'input_token');
-  const outputPrice = entry.prices.find((price) => price.unit === 'output_token');
+  const inputPrice = entry.prices.find(
+    (price) => price.unit === 'input_token' && !price.deploymentId,
+  );
+  const outputPrice = entry.prices.find(
+    (price) => price.unit === 'output_token' && !price.deploymentId,
+  );
   const isProfile = entry.kind === 'routing_profile';
 
   return (
-    <article className="relative flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-5 transition-colors hover:bg-accent/40">
+    <article className="relative flex h-full min-w-0 flex-col gap-4 rounded-3xl bg-card p-6 motion-safe:transition-colors hover:bg-background">
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={`rounded-full border px-2 py-0.5 text-xs ${
-            isProfile
-              ? 'border-dashed border-primary/50 text-primary-text'
-              : 'border-border text-muted-foreground'
+          className={`text-sm font-medium ${
+            isProfile ? 'text-primary-text' : 'text-muted-foreground'
           }`}
         >
           {isProfile ? t('ai.models.typeRoutingProfile') : t('ai.models.typeModel')}
@@ -49,7 +51,7 @@ export default function ModelCard({
       </div>
 
       <div>
-        <h3 className="text-lg text-foreground">
+        <h3 className="text-heading-responsive-sm text-foreground">
           {href ? (
             <Link to={href} className="underline-offset-4 hover:underline">
               <span className="absolute inset-0" aria-hidden="true" />
@@ -73,13 +75,13 @@ export default function ModelCard({
         {entry.contextTokens !== undefined && (
           <>
             <dt className="text-muted-foreground">{t('ai.models.columnContext')}</dt>
-            <dd className="text-right text-foreground">{entry.contextTokens.toLocaleString()}</dd>
+            <dd className="text-end text-foreground">{entry.contextTokens.toLocaleString()}</dd>
           </>
         )}
         {inputPrice && (
           <>
             <dt className="text-muted-foreground">{t('ai.models.columnInput')}</dt>
-            <dd className="text-right text-foreground">
+            <dd className="text-end text-foreground">
               ${displayPrice(inputPrice)}{' '}
               <span className="text-xs text-muted-foreground">
                 {isPerMillionUnit(inputPrice.unit)
@@ -92,7 +94,7 @@ export default function ModelCard({
         {outputPrice && (
           <>
             <dt className="text-muted-foreground">{t('ai.models.columnOutput')}</dt>
-            <dd className="text-right text-foreground">
+            <dd className="text-end text-foreground">
               ${displayPrice(outputPrice)}{' '}
               <span className="text-xs text-muted-foreground">
                 {isPerMillionUnit(outputPrice.unit)
@@ -105,7 +107,7 @@ export default function ModelCard({
         {regions.length > 0 && (
           <>
             <dt className="text-muted-foreground">{t('ai.model.regions')}</dt>
-            <dd className="text-right text-foreground">{regions.join(', ')}</dd>
+            <dd className="text-end text-foreground">{regions.join(', ')}</dd>
           </>
         )}
       </dl>

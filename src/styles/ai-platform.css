@@ -1,0 +1,239 @@
+/* The AI platform and Inference pricing share the same reading edge and stage. */
+.ai-platform {
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.ai-platform [id] {
+  scroll-margin-block-start: calc(var(--site-header-occlusion-bottom) + 1.5rem);
+}
+
+.ai-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+.ai-split > * {
+  min-width: 0;
+}
+
+.ai-intro {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.ai-thread-ring {
+  width: min(100%, 34rem, 62svh);
+  margin-inline: auto;
+}
+
+.ai-intro .oxy-display {
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+}
+
+.ai-intro:has(.ai-thread-ring) .oxy-display {
+  font-size: clamp(4.75rem, 10vw, 9rem);
+}
+
+.ai-band {
+  padding-block: clamp(3.5rem, 8vw, 8rem);
+}
+
+.ai-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.ai-lead {
+  max-width: 31rem;
+  margin-block-start: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.ai-actions {
+  display: flex;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block-start: 2rem;
+}
+
+.ai-actions > a {
+  max-width: 100%;
+  height: auto;
+  padding-block: 0.5rem;
+  min-height: 2.75rem;
+  white-space: normal;
+}
+
+.ai-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+
+.ai-link:hover,
+.ai-link:focus-visible {
+  text-decoration: underline;
+}
+
+.ai-platform :is(a, input, button, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.ai-link svg {
+  flex-shrink: 0;
+}
+
+.ai-link:dir(rtl) svg {
+  scale: -1 1;
+}
+
+.ai-example,
+.ai-estimator {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow:
+    0 2px 5px color-mix(in srgb, var(--foreground) 4%, transparent),
+    0 20px 60px color-mix(in srgb, var(--primary) 7%, transparent);
+}
+
+.ai-example [role="tabpanel"] {
+  direction: ltr;
+  overflow-x: auto;
+}
+
+.ai-estimator {
+  padding: clamp(1.25rem, 3.5vw, 3.5rem);
+  color: var(--card-foreground);
+}
+
+.ai-total {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.25vw, 4rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.ai-usage-bar {
+  display: flex;
+  height: 0.875rem;
+  margin-block: 1.5rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.ai-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-block: 0.625rem;
+  font-size: 0.9375rem;
+}
+
+.ai-quantity input {
+  width: 8.75rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.ai-platform #multi-agent-chat {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  padding-inline: var(--layout-gutter);
+  max-width: var(--layout-max-width);
+}
+
+@media (min-width: 56rem) {
+  .ai-split {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .ai-intro {
+    min-height: min(76svh, 52rem);
+  }
+}
+
+@media (max-width: 55.999rem) {
+  .ai-thread-ring {
+    width: min(76vw, 22rem);
+  }
+  .ai-intro .oxy-display {
+    font-size: clamp(2.75rem, 11vw, 5rem);
+  }
+}
+
+@media (max-width: 34rem) {
+  .ai-quantity input {
+    width: 100%;
+    text-align: start;
+  }
+  .ai-actions > a {
+    width: 100%;
+    justify-content: center;
+  }
+  .ai-example [role="tablist"] {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ai-usage-bar span {
+    transition: flex-grow 320ms var(--oxy-ease-out);
+  }
+  @supports (animation-timeline: view()) {
+    .ai-thread-ring {
+      animation: ai-ring-turn linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes ai-ring-turn {
+  to {
+    rotate: 40deg;
+    scale: 0.85;
+  }
+}
+
+.ai-id-stack {
+  width: min(100%, 30rem, 52svh);
+  margin-inline: auto;
+  margin-bottom: 1rem;
+}
+
+.ai-detail-aside > section {
+  background: var(--surface);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ai-id-stack g {
+    transition: opacity var(--oxy-motion-enter) var(--oxy-ease-out);
+  }
+}

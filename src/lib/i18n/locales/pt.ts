@@ -471,9 +471,38 @@ const pt = {
     ...en.home,
     heroCompanyParagraph:
       'A Oxy é a empresa por trás de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria e Syra. Uma única conta Oxy dá acesso a todas.',
+    commonsDescription:
+      'Inicie sessão nas aplicações da Oxy com uma chave guardada no telemóvel. Reveja cada pedido no Commons e decida se o aceita.',
+    commonsDetails:
+      'Está a usar outro dispositivo? Leia o código QR ou introduza o código de acesso no Commons.',
+    commonsImageAlt: 'Um telemóvel com o cartão de identificação da Oxy no Commons.',
     commonsIosSoonTitle: 'Em breve no iOS',
     commonsIosSoonBody:
       'O Commons ainda não está na App Store. Já está disponível no Google Play e a versão para iOS chega em breve.',
+    valuesHeading: 'O que defendemos.',
+    valueHumanTitle: 'Design centrado nas pessoas',
+    valueHumanDescription:
+      'Escolha o que quer ver. No Mention, pode fixar o seu feed favorito e seguir também os seus amigos no Mastodon.',
+    valueDataTitle: 'Os seus dados continuam a ser seus',
+    valueDataDescription:
+      'Com o Commons, pode rever cada pedido de início de sessão no telemóvel. A sua chave privada fica no seu dispositivo.',
+    valueOpenTitle: 'Abertura por princípio',
+    valueOpenDescription:
+      'Publicamos a maior parte do nosso código no GitHub sob a licença Breathe 1.0. Assim, pode ver como funcionam as nossas apps.',
+    exploreAllApps: 'Explorar todas as apps',
+    readManifesto: 'Ler o nosso manifesto',
+    appCaptions: {
+      mention: 'Siga amigos de outras redes',
+      allo: 'Converse em privado',
+      homiio: 'Encontre uma casa',
+      mercaria: 'Compre e venda em segunda mão',
+      inbox: 'Organize o seu email',
+      astro: 'Navegue em privado',
+      alia: 'Escreva e pesquise com IA',
+      oxyos: 'O sistema operativo da Oxy',
+      wholesale: 'Organize os seus fornecedores',
+      faircoin: 'Uma moeda gerida pela comunidade',
+    },
     appsFeaturesTitle: 'Apps que colocam as pessoas em primeiro lugar',
     appsFeaturesDescription:
       'Descubra as apps Oxy concebidas para trabalhar em conjunto e dar-lhe mais escolha, privacidade e controlo no dia a dia.',
@@ -595,8 +624,9 @@ const pt = {
   },
   academy: {
     title: 'Academia',
+    contributor: 'Colaborador do curso',
     subtitle:
-      'Cursos curtos e práticos sobre a Oxy — do seu primeiro login até construir na plataforma.',
+      'Aprenda a configurar sua conta Oxy, a usar os aplicativos e a recuperar o acesso à sua conta.',
     navLabel: 'Cursos da Academia',
     searchLabel: 'Pesquisar cursos e lições',
     openMenu: 'Cursos',
@@ -665,7 +695,7 @@ const pt = {
     notFoundLessonBody: 'Esta lição não existe ou foi movida.',
     backToAcademy: 'Voltar à Academia',
     seoDescription:
-      'Cursos curtos sobre o Oxy ID, como desenvolver na plataforma e executá-la por conta própria, dos primeiros passos aos padrões de produção.',
+      'Aprenda a configurar sua conta Oxy, a usar os aplicativos e a recuperar o acesso à sua conta.',
     seoCourseDescription: '{course}, um curso da Academia Oxy.',
     seoLessonTitle: '{lesson}, {course}',
   },
@@ -764,13 +794,13 @@ const pt = {
   codea: {
     seoTitle: 'Codea',
     seoDescription:
-      'Codea — um editor de código moderno baseado na web para o ecossistema Oxy, com assistência de IA e implementações instantâneas.',
+      'Faça perguntas sobre seus arquivos, receba sugestões em linha no VS Code e faça alterações pelo terminal.',
     heroEyebrow: 'Codea',
-    heroTitle: 'Um editor de código moderno para a web.',
+    heroTitle: 'O assistente de programação da Alia para o VS Code e o terminal.',
     heroSubtitle:
-      'Escreva, execute e publique código a partir de qualquer navegador. Assistência de IA integrada, implementações instantâneas e um espaço de trabalho que viaja consigo.',
-    openEditor: 'Abrir editor',
-    getExtension: 'Obter a extensão',
+      'Faça perguntas sobre seus arquivos, receba sugestões em linha no VS Code e faça alterações pelo terminal.',
+    openEditor: 'Explorar o Codea',
+    getExtension: 'Ver extensão',
   },
   astro: {
     seoTitle: 'Navegador Astro',
@@ -786,11 +816,11 @@ const pt = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      'Uma plataforma para modelos de IA, inferência e produtos inteligentes. Uma API unificada, um catálogo público de modelos, serviço gerido e dedicado, e os produtos que a Oxy constrói sobre ela.',
+      'Pergunte à Alia, edite código com o Codea ou conecte seu app a modelos de IA com o Oxy Inference.',
     heroEyebrow: 'Oxy AI',
-    heroTitle: 'Uma plataforma para modelos de IA, inferência e produtos inteligentes.',
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'O Oxy Inference dá-te uma API, uma credencial e uma fatura para cada modelo que a Oxy está autorizada a servir. O Alia e o Codea são o que construímos em cima disso.',
+      'Pergunte à Alia, edite código com o Codea ou conecte seu app a modelos de IA com o Oxy Inference.',
     availability: {
       available: 'Disponível',
       beta: 'Beta',
@@ -833,12 +863,12 @@ const pt = {
     quickstart: {
       heading: 'Um URL base, uma credencial',
       description:
-        'A API é compatível com a OpenAI, por isso um cliente existente aponta para ela mudando duas linhas. As credenciais são emitidas na Oxy Console e limitadas a uma aplicação.',
+        'Conecte seu app ao Oxy Inference com um cliente compatível com a OpenAI. Use a URL base do Oxy e uma chave de API do Oxy Console.',
       tabsLabel: 'Exemplos de código',
       copy: 'Copiar',
       copied: 'Copiado',
       modelPlaceholderNote:
-        'O identificador do modelo é um marcador: nenhum modelo é publicado antes do catálogo, e um excerto que nomeasse um estaria a inventá-lo.',
+        'Substitua <publisher>/<model> pelo ID de um modelo disponível para seu app.',
       advancedHeading: 'Streaming, ferramentas e saída estruturada',
       advancedDescription:
         'O primeiro excerto continua a ser a coisa mais curta que funciona. Estas são as três perguntas seguintes.',
@@ -854,10 +884,11 @@ const pt = {
     models: {
       seoTitle: 'Modelos de IA',
       seoDescription:
-        'O catálogo público de modelos da Oxy AI: editor, capacidades, regiões de serviço, política de dados, preços e disponibilidade de cada modelo que a Oxy está autorizada a servir.',
+        'Saiba como identificar um modelo, escolher uma versão e descobrir qual provedor processa sua solicitação.',
       heading: 'Catálogo de modelos',
       lead: 'Todos os modelos que a Oxy está autorizada a servir publicamente, com o editor, as capacidades, as opções de serviço, a política e o preço que se lhes aplicam.',
-      emptyTitle: 'O catálogo público ainda não foi publicado',
+      emptyTitle:
+        'A lista de modelos ainda não é pública. Solicite acesso para saber quais modelos você pode usar.',
       emptyBody:
         'O Oxy Inference está em pré-visualização privada, e o catálogo de modelos é publicado com ele. Em vez de listar modelos que ninguém pode chamar ainda, esta página fica vazia até o catálogo ser real.',
       emptySecondary: 'Ler sobre o Oxy Inference',
@@ -937,12 +968,11 @@ const pt = {
     pricing: {
       seoTitle: 'Preços do Oxy Inference',
       seoDescription:
-        'Quanto custa o Oxy Inference: preços por modelo e por unidade a partir da fonte de preços da Oxy, com a versão de preços a que pertencem e um estimador para uma carga mensal.',
+        'O custo depende do modelo escolhido e do uso. Os tokens de entrada e de saída podem ter tarifas diferentes.',
       heading: 'Preços de inferência',
-      lead: 'Cobra-se por modelo e por unidade. Os preços vêm da fonte de preços da Oxy com uma versão publicada — esta página nunca repete um preço próprio.',
+      lead: 'O custo depende do modelo escolhido e do uso. Os tokens de entrada e de saída podem ter tarifas diferentes.',
       aliaHandoffTitle: 'Procuras os planos do Alia?',
-      aliaHandoffBody:
-        'O Alia é um produto com a sua própria subscrição, vendida pelo Alia. Os seus planos não são preços de inferência.',
+      aliaHandoffBody: 'A Alia faz parte do Oxy One. O uso da API é cobrado à parte.',
       aliaHandoffCta: 'Ver os planos do Alia',
       ecosystemHandoffTitle: 'Procuras os planos das apps Oxy?',
       ecosystemHandoffBody:
@@ -961,7 +991,8 @@ const pt = {
       estimatorTotal: 'Custo mensal estimado',
       estimatorUnpriced:
         'Sem preço publicado para: {units}. Essas unidades ficam de fora do total em vez de contarem como gratuitas.',
-      estimatorEmpty: 'Escolhe um modelo para estimar uma carga de trabalho.',
+      estimatorEmpty:
+        'As tarifas dos modelos ainda não são públicas. Já é possível estimar o consumo mensal de tokens.',
       unitInputToken: 'Entrada',
       unitCachedInputToken: 'Entrada em cache',
       unitOutputToken: 'Saída',
@@ -980,11 +1011,13 @@ const pt = {
       pathSelfServe: 'Pagamento por uso, self-service',
       pathSelfServeBody: 'Carrega saldo e emite uma credencial na Oxy Console.',
       pathDedicated: 'Capacidade dedicada ou reservada',
-      pathDedicatedBody: 'É cobrada por acordo, porque é capacidade e não uso.',
+      pathDedicatedBody:
+        'Informe quais modelos você precisa e o tráfego esperado. Enviaremos uma proposta para a capacidade reservada.',
       pathAlia: 'Planos de produto do Alia',
-      pathAliaBody: 'Vendidos pelo Alia, no Alia.',
+      pathAliaBody: 'A Alia faz parte do Oxy One. O uso da API é cobrado à parte.',
       pathEcosystem: 'Planos do ecossistema Oxy',
       pathEcosystemBody: 'Planos mensais de créditos para a sua conta Oxy.',
+      monthlyTokens: 'Consumo mensal de tokens',
     },
     inference: {
       seoTitle: 'Oxy Inference',
@@ -1139,7 +1172,7 @@ const pt = {
     inboxDescription: 'Todas as suas conversas num só lugar, em todos os produtos Oxy.',
     aliaDescription:
       'A sua assistente de IA privada, inteligente, útil e com a privacidade em primeiro lugar.',
-    codeaDescription: 'Um editor de código moderno baseado na web com assistência de IA.',
+    codeaDescription: 'O assistente de programação da Alia para o VS Code e o terminal.',
     homiioDescription: 'Habitação acessível tornada possível pela tecnologia aberta.',
     faircoinDescription: 'Uma moeda digital construída para a sustentabilidade e a troca justa.',
     mercariaDescription: 'Um mercado aberto para um comércio justo e centrado nas pessoas.',

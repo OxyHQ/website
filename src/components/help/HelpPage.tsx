@@ -1,45 +1,30 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { startTransition, useEffect, useMemo, useOptimistic, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { RiShieldCheckLine } from '@oxy.so/bloom/icons/RiShieldCheckLine';
+import { RiBookOpenLine } from '@oxy.so/bloom/icons/RiBookOpenLine';
+import { RiStackLine } from '@oxy.so/bloom/icons/RiStackLine';
+import { Search } from '@oxy.so/bloom/search';
 import { ComposerPanel } from '@oxy.so/bloom/composer-panel';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { startIntercomConversation } from '../../lib/intercom';
-import { Link } from '../../lib/navigation';
+import { Link, useNavigate } from '../../lib/navigation';
 import { useTranslation } from '../../lib/i18n';
-import { getBrandMark } from '../../data/brand-assets';
-import { HELP_CATEGORIES, loadHelpArticles, type HelpCategoryId } from '../../content/help-loader';
-import Button from '../ui/Button';
+import { getHelpProductLogo } from './getHelpProductLogo';
+import { HELP_CATEGORIES, loadHelpArticles } from '../../content/help-loader';
 import { useHelpDictation } from './useHelpDictation';
 
 const normalizeSearch = (value: string) =>
   value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
-const panels: { id: HelpCategoryId; image: string; position?: string; wide?: boolean }[] = [
-  {
-    id: 'account',
-    image: '/images/landing/company-band.jpg',
-    position: 'object-[center_40%]',
-    wide: true,
-  },
-  { id: 'inbox', image: '/images/landing/inbox-phone.png?v=20261030', wide: true },
-  { id: 'console', image: '/images/landing/video-thumb-in-house-ops.webp' },
-  { id: 'getting-started', image: '/images/landing/hero-photo-03.avif' },
-  { id: 'auth', image: '/images/landing/hero-photo-02.avif', wide: true },
-];
-const shortcutMarks: Record<HelpCategoryId, string> = {
-  account: 'accounts',
-  inbox: 'inbox',
-  console: 'console',
-  auth: 'auth',
-  'getting-started': 'oxyos',
-};
 const focusClasses =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring';
 
-/** Meta Help reference: centered search, six shortcuts, panoramic and asymmetric photo panels. */
+const shortcutClasses = `flex min-h-32 flex-col items-start justify-between gap-6 rounded-2xl bg-card p-4 text-card-foreground motion-safe:transition-colors hover:bg-surface sm:p-5 ${focusClasses}`;
+
+/** Only the article search changes the URL. Support messages stay in the composer. */
 export default function HelpPageContent() {
   const { t, locale } = useTranslation();
   const { pathname, hash } = useLocation();
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const heading = useRef<HTMLHeadingElement>(null);
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
@@ -55,6 +40,9 @@ export default function HelpPageContent() {
     () => setVoiceFailed(true),
   );
   const query = params.get('q') ?? '';
+  // The router commits a new location in a transition. Keep the input responsive
+  // while it renders results, then follow the URL (including Back and Clear filters).
+  const [searchText, setSearchText] = useOptimistic(query);
   const selectedTopic = HELP_CATEGORIES.find(
     (category) => category.id === (params.get('topic') ?? hash.slice(1)),
   );
@@ -74,22 +62,39 @@ export default function HelpPageContent() {
     );
     return terms.every((term) => body.includes(term));
   });
+  function searchArticles(value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set('q', value);
+    else next.delete('q');
+    startTransition(() => {
+      setSearchText(value);
+      navigate({ pathname, search: next.toString(), hash }, { replace: true });
+    });
+  }
   const topicHref = (id: string) => `${pathname}?topic=${id}#help-results`;
   useEffect(() => {
-    if (selectedTopic) heading.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (selectedTopic) {
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
   }, [selectedTopic]);
-  const featured = articles.filter((article) => article.frontmatter.featured).slice(0, 4);
+  const visibleArticles = filtered
+    ? results
+    : articles.filter((article) => article.frontmatter.featured).slice(0, 4);
+  const articleTitle = query.trim()
+    ? t('help.searchResults')
+    : (selectedTopic?.label ?? t(showAll ? 'help.allArticles' : 'help.featuredHeading'));
 
   return (
     <div data-help-center>
       <section
         aria-labelledby="help-title"
-        className="px-6 pb-36 pt-24 text-center sm:pb-48 sm:pt-28"
+        className="container py-16 text-center sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-[848px]">
           <h1
             id="help-title"
-            className="text-balance text-[28px] font-medium leading-tight tracking-tight sm:text-4xl sm:leading-[46px]"
+            className="text-balance text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.08] tracking-tight"
           >
             {t('help.welcome')}
           </h1>
@@ -148,206 +153,151 @@ export default function HelpPageContent() {
         </div>
       </section>
 
-      {filtered && (
-        <section
-          id="help-results"
-          aria-labelledby="help-results-heading"
-          className="container scroll-mt-28 pb-20"
-        >
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h2
-              id="help-results-heading"
-              ref={heading}
-              tabIndex={-1}
-              className="text-2xl outline-none sm:text-4xl"
-            >
-              {query.trim()
-                ? t('help.searchResults')
-                : (selectedTopic?.label ?? t('help.allArticles'))}
-            </h2>
-            <Link
-              to={pathname}
-              className={`rounded-sm underline underline-offset-4 ${focusClasses}`}
-            >
-              {t('help.clearFilters')}
-            </Link>
-          </div>
-          <p role="status" aria-live="polite" className="mb-5 text-muted-foreground">
-            {t(results.length === 1 ? 'help.articleCountOne' : 'help.articleCountOther', {
-              count: results.length,
-            })}
-          </p>
-          {results.length ? (
-            <div className="grid gap-4 md:grid-cols-2">
-              {results.map((article) => (
-                <Link
-                  key={article.slug}
-                  to={`${article.locale === 'en' ? '' : `/${article.locale}`}/help/${article.slug}/`}
-                  data-help-result
-                  className={`rounded-3xl bg-surface p-6 transition-colors hover:bg-secondary ${focusClasses}`}
-                >
-                  <h3 className="text-xl font-medium">{article.frontmatter.title}</h3>
-                  <p className="mt-3 text-muted-foreground">{article.frontmatter.description}</p>
-                  <p className="mt-5 text-sm text-muted-foreground">
-                    {t('help.readTime', { count: article.readingMinutes })}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <p>{t('help.noResults')}</p>
-          )}
-        </section>
-      )}
-
-      <section aria-labelledby="help-ecosystem-title" className="mx-auto max-w-[1488px] px-6">
+      <section aria-labelledby="help-ecosystem-title" className="container pb-16 sm:pb-24">
         <div className="mb-8 text-center">
-          <h2
-            id="help-ecosystem-title"
-            className="text-3xl font-medium tracking-tight sm:text-4xl sm:leading-[46px]"
-          >
+          <h2 id="help-ecosystem-title" className="text-3xl font-medium tracking-tight sm:text-4xl">
             {t('help.ecosystemHeading')}
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">{t('help.ecosystemDescription')}</p>
+          <p className="mt-3 text-lg text-muted-foreground">{t('help.ecosystemDescription')}</p>
         </div>
-        <div className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {HELP_CATEGORIES.map((category) => (
             <Link
               key={category.id}
               to={topicHref(category.id)}
               data-help-topic={category.id}
-              className={`flex min-h-32 flex-col items-start justify-between gap-4 rounded-3xl bg-surface px-6 py-4 transition-colors hover:bg-secondary ${focusClasses}`}
+              aria-current={category.id === selectedTopic?.id ? 'true' : undefined}
+              className={`${shortcutClasses} aria-current:bg-surface aria-current:ring-2 aria-current:ring-ring`}
             >
-              <span className="flex size-12 items-center justify-center" aria-hidden="true">
-                {category.id === 'auth' ? (
-                  <RiShieldCheckLine width={48} height={48} fill="currentColor" />
+              <span
+                className="flex size-10 items-center justify-center text-primary-text"
+                aria-hidden
+              >
+                {category.id === 'getting-started' ? (
+                  <RiBookOpenLine width={36} height={36} fill="currentColor" />
                 ) : (
                   <img
-                    src={getBrandMark(shortcutMarks[category.id])}
+                    src={getHelpProductLogo(category.id)}
                     alt=""
-                    className="size-12 object-contain"
+                    className="size-10 object-contain"
                   />
                 )}
               </span>
-              <span className="text-xl leading-tight sm:text-2xl">{category.label}</span>
+              <span className="text-lg leading-tight [overflow-wrap:anywhere] xl:text-xl">
+                {category.label}
+              </span>
             </Link>
           ))}
-          <Link
-            to="/one/"
-            className={`flex min-h-32 flex-col items-start justify-between gap-4 rounded-3xl bg-surface px-6 py-4 transition-colors hover:bg-secondary ${focusClasses}`}
-          >
-            <img src={getBrandMark('accounts')} alt="" className="size-12 object-contain" />
-            <span className="text-xl sm:text-2xl">Oxy One</span>
+          <Link to="/one/" className={shortcutClasses}>
+            <span
+              aria-hidden
+              className="flex size-10 items-center justify-center text-primary-text"
+            >
+              <RiStackLine width={36} height={36} fill="currentColor" />
+            </span>
+            <span className="text-lg leading-tight xl:text-xl">Oxy One</span>
           </Link>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {panels.map((panel, index) => {
-            const category = HELP_CATEGORIES.find((item) => item.id === panel.id)!;
-            const lead = index === 0;
-            return (
-              <article
-                key={panel.id}
-                className={`help-photo-theme relative isolate flex min-h-[420px] overflow-hidden rounded-3xl bg-background text-foreground ${lead ? 'md:col-span-3 md:min-h-[464px] md:items-center' : panel.wide ? 'md:col-span-2 md:min-h-[576px]' : 'md:min-h-[576px]'}`}
-              >
-                <img
-                  src={panel.image}
-                  alt=""
-                  loading="lazy"
-                  className={`absolute inset-0 -z-20 size-full object-cover ${panel.position ?? ''}`}
-                />
-                <div
-                  className={`absolute inset-0 -z-10 ${lead ? 'bg-linear-to-t from-background/95 via-background/40 to-transparent md:bg-linear-to-r md:from-background/85 md:via-background/30' : 'bg-linear-to-t from-background/95 via-background/30 to-transparent'}`}
-                />
-                <div
-                  className={`flex w-full flex-col justify-end gap-4 p-7 sm:p-10 ${lead ? 'items-center text-center md:max-w-[480px] md:items-start md:p-12 md:text-start' : 'items-center text-center'}`}
-                >
-                  <h3
-                    className={`text-balance font-medium leading-tight ${lead ? 'text-4xl md:text-5xl' : 'text-3xl md:text-4xl'}`}
-                  >
-                    {category.label}
-                  </h3>
-                  <p className="max-w-lg text-pretty text-base leading-snug">
-                    {category.description}
-                  </p>
-                  <Button href={topicHref(category.id)} className="mt-2 rounded-full">
-                    {category.label} · {t('help.seoTitle')}
-                  </Button>
-                </div>
-              </article>
-            );
-          })}
         </div>
       </section>
 
       <section
-        aria-labelledby="help-featured-title"
-        className="mx-auto max-w-[1488px] px-6 pt-20 sm:pt-24"
+        id="help-results"
+        aria-labelledby="help-results-heading"
+        className="scroll-mt-[var(--site-header-occlusion-bottom)] bg-surface"
       >
-        <h2 id="help-featured-title" className="mb-8 text-center text-2xl">
-          {t('help.featuredHeading')}
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {featured.map((article, index) => (
-            <article
-              key={article.slug}
-              className={`help-photo-theme relative isolate flex min-h-[400px] items-end overflow-hidden rounded-3xl bg-background text-foreground ${index < 2 ? 'md:min-h-[640px]' : ''}`}
+        <div className="container grid gap-8 py-14 md:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+          <div className="min-w-0 self-start lg:sticky lg:top-[calc(var(--site-header-occlusion-bottom)+2rem)]">
+            <h2
+              id="help-results-heading"
+              ref={heading}
+              tabIndex={-1}
+              className="scroll-mt-[calc(var(--site-header-occlusion-bottom)+2rem)] text-balance text-3xl font-medium tracking-tight text-primary-text outline-none sm:text-4xl lg:text-5xl"
             >
-              <img
-                src={
-                  [
-                    '/images/landing/identity-app.webp',
-                    '/images/landing/hero-photo-03.avif',
-                    '/images/landing/video-thumb-in-house-ops.webp',
-                    '/images/landing/company-band.jpg',
-                  ][index]
-                }
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 -z-20 size-full object-cover"
+              {articleTitle}
+            </h2>
+            <div className="mt-6 max-w-md">
+              <Search
+                label={t('help.searchPlaceholder')}
+                accessibilityLabel={t('help.searchPlaceholder')}
+                placeholder={t('help.searchPlaceholder')}
+                value={searchText}
+                onChangeText={searchArticles}
+                onClearText={() => searchArticles('')}
               />
-              <div className="absolute inset-0 -z-10 bg-linear-to-t from-background/95 via-background/25 to-transparent" />
-              <div className="flex w-full flex-col items-center p-8 text-center sm:p-12">
-                <h3 className="text-balance text-3xl font-medium leading-tight">
-                  {article.frontmatter.title}
-                </h3>
-                <p className="mt-4 max-w-lg text-pretty">{article.frontmatter.description}</p>
-                <Button
-                  href={`${article.locale === 'en' ? '' : `/${article.locale}`}/help/${article.slug}/`}
-                  className="mt-6 rounded-full"
-                >
-                  {t('help.readTime', { count: article.readingMinutes })}
-                  <RiArrowRightLine aria-hidden={true} width={16} height={16} />
-                </Button>
-              </div>
-            </article>
-          ))}
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+              {filtered && (
+                <p role="status" className="text-muted-foreground">
+                  {query.trim() && selectedTopic && `${selectedTopic.label} · `}
+                  {t(results.length === 1 ? 'help.articleCountOne' : 'help.articleCountOther', {
+                    count: results.length,
+                  })}
+                </p>
+              )}
+              <Link
+                to={filtered ? `${pathname}#help-results` : `${pathname}?all=1#help-results`}
+                className={`inline-flex min-h-11 items-center gap-2 font-medium text-primary-text underline underline-offset-4 ${focusClasses}`}
+              >
+                {t(filtered ? 'help.clearFilters' : 'help.allArticles')}
+              </Link>
+            </div>
+          </div>
+          {visibleArticles.length ? (
+            <ul className="min-w-0 divide-y divide-border">
+              {visibleArticles.map((article) => (
+                <li key={article.slug} className="first:[&_a]:pt-0">
+                  <Link
+                    to={`${article.locale === 'en' ? '' : `/${article.locale}`}/help/${article.slug}/`}
+                    data-help-result={filtered ? true : undefined}
+                    className={`group flex items-center justify-between gap-5 rounded-sm py-6 ${focusClasses}`}
+                  >
+                    <div className="min-w-0 [overflow-wrap:anywhere]">
+                      <h3
+                        lang={article.locale}
+                        className="text-xl font-medium leading-tight group-hover:underline group-hover:underline-offset-4 sm:text-2xl"
+                      >
+                        {article.frontmatter.title}
+                      </h3>
+                      <p lang={article.locale} className="mt-2 text-pretty text-muted-foreground">
+                        {article.frontmatter.description}
+                      </p>
+                      <p className="mt-3 text-sm text-muted-foreground">
+                        {t('help.readTime', { count: article.readingMinutes })}
+                      </p>
+                    </div>
+                    <span
+                      className="shrink-0 text-primary-text motion-safe:transition-transform motion-safe:group-hover:translate-x-1 rtl:rotate-180"
+                      aria-hidden
+                    >
+                      <RiArrowRightLine width={22} height={22} fill="currentColor" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p role="status">{t('help.noResults')}</p>
+          )}
         </div>
       </section>
 
       <section
         aria-labelledby="help-more-title"
-        className="mx-auto max-w-[1488px] px-6 py-20 sm:py-24"
+        className="help-photo-theme bg-background text-foreground"
       >
-        <h2 id="help-more-title" className="mb-8 text-center text-3xl font-medium">
-          {t('help.moreSupport')}
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {HELP_CATEGORIES.map((category) => (
-            <Link
-              key={category.id}
-              to={topicHref(category.id)}
-              className={`flex min-h-14 items-center justify-between gap-4 rounded-xl border border-border px-5 py-3 transition-colors hover:bg-surface ${focusClasses}`}
-            >
-              {category.label}
-              <RiArrowRightLine aria-hidden={true} width={16} height={16} />
-            </Link>
-          ))}
+        <div className="container flex flex-wrap items-center justify-between gap-6 py-14 sm:py-20">
+          <h2
+            id="help-more-title"
+            className="text-balance text-3xl font-medium tracking-tight sm:text-4xl"
+          >
+            {t('help.contactCta')}
+          </h2>
           <a
             href="mailto:support@oxy.so"
-            className={`flex min-h-14 items-center justify-between gap-4 rounded-xl border border-border px-5 py-3 transition-colors hover:bg-surface ${focusClasses}`}
+            className={`inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-foreground motion-safe:transition-opacity hover:opacity-90 ${focusClasses}`}
           >
             {t('help.contactCtaButton')}
-            <RiArrowRightLine aria-hidden={true} width={16} height={16} />
+            <RiArrowRightLine aria-hidden width={18} height={18} fill="currentColor" />
           </a>
         </div>
       </section>

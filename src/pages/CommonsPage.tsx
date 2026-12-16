@@ -8,14 +8,14 @@ export default function CommonsPage() {
   return (
     <PageShell
       seo={{
-        title: 'Commons, identity you actually own',
+        title: 'Commons, your Oxy ID on your phone',
         description:
-          'Oxy ID lives on your device, not in our database. Sign in across every Oxy app by proving possession of a key nobody else holds.',
+          'Use Commons to sign in to Oxy apps, review requests and manage recovery from your phone.',
         canonicalPath: '/commons',
         ogImage: APP_CARD_IMAGES['/commons'],
       }}
-      className="slice-theme commons-theme bg-background"
-      navbar={<Navbar transparent transparentOn="dark" />}
+      className="commons-theme bg-background"
+      navbar={<Navbar transparent transparentOn="light" />}
       mainClassName="flex-1"
       hideFooterDivider
     >

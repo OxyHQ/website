@@ -1,0 +1,133 @@
+.ai-intro.studio-intro .oxy-display {
+  font-size: clamp(2.25rem, 6.15vw, 5.75rem);
+}
+
+.studio-editions {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 37rem, 65svh);
+  aspect-ratio: 1.04;
+  margin-inline: auto;
+}
+
+.studio-print {
+  --studio-paper: var(--primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+  padding: 4%;
+  color: var(--primary-foreground);
+  background: var(--studio-paper);
+  box-shadow: 0 1rem 2rem color-mix(in srgb, var(--foreground) 16%, transparent);
+  font-family: var(--font-display);
+  container-type: inline-size;
+}
+
+.studio-print > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.25cqw;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.studio-print > div span:last-child {
+  text-align: end;
+}
+
+.studio-print > span {
+  line-height: 1;
+  font-size: 18.25cqw;
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  text-align: start;
+}
+
+.studio-print > svg {
+  display: block;
+  width: 100%;
+}
+
+.studio-editions .studio-print {
+  position: absolute;
+  width: 56%;
+  inset-inline-start: 22%;
+  top: 12%;
+  transform-origin: center 85%;
+  rotate: 4deg;
+}
+
+.studio-editions .studio-print:first-child {
+  --studio-paper: var(--tertiary);
+  color: var(--tertiary-foreground);
+  rotate: -18deg;
+  translate: -10% 4%;
+}
+
+.studio-editions .studio-print:nth-child(2) {
+  --studio-paper: var(--vivid);
+  color: var(--vivid-foreground);
+  rotate: 19deg;
+  translate: 8% 6%;
+}
+
+.studio-scene {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  background: var(--surface);
+}
+
+.studio-scene .studio-print {
+  position: absolute;
+  top: 7%;
+  inset-inline-start: 8%;
+  width: 54%;
+  rotate: -10deg;
+}
+
+.studio-sample {
+  position: relative;
+  width: min(84%, 24rem);
+  margin-inline-start: 8%;
+  margin-block-start: 12%;
+  overflow: hidden;
+  border-radius: 1.375rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--foreground) 5%, transparent),
+    0 1.375rem 3.5rem color-mix(in srgb, var(--foreground) 14%, transparent);
+  container-type: inline-size;
+}
+
+@media (max-width: 55.999rem) {
+  .ai-intro.studio-intro .oxy-display {
+    font-size: clamp(2rem, 11vw, 5rem);
+  }
+}
+
+@media (max-width: 35rem), (max-height: 37.999rem) {
+  #open-studio .oxy-chapter-art {
+    min-height: 21rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .studio-editions .studio-print {
+      animation: gather-editions linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes gather-editions {
+  to {
+    rotate: 0deg;
+    translate: 0% 15%;
+  }
+}

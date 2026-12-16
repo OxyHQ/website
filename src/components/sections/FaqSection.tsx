@@ -64,7 +64,7 @@ export function FaqList({
   value: controlledValue,
   onValueChange,
   questionClassName = 'text-lg font-medium leading-snug text-primary-text md:text-xl',
-  answerClassName = 'max-w-2xl pb-3 pr-10 text-base leading-7 text-foreground/75 md:pb-4 md:text-lg',
+  answerClassName = 'max-w-2xl pb-3 pe-6 text-base leading-7 text-foreground/75 md:pb-4 md:text-lg',
   itemStyle,
 }: {
   items: readonly FaqEntry[];
@@ -132,11 +132,11 @@ export default function FaqSection({
     <BrandScope className={className}>
       <section id={id} className={`w-full ${className}`}>
         <div className="container">
-          <div className="grid w-full gap-6 py-8 md:gap-8 md:py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
-            <div className="min-w-0 self-start lg:pt-2 lg:sticky lg:top-[40vh]">
+          <div className="grid w-full gap-10 py-16 md:gap-10 md:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+            <div className="min-w-0 self-start lg:pt-2 motion-safe:lg:sticky motion-safe:lg:top-[max(var(--site-header-occlusion-bottom),28svh)]">
               <AnimatedTitle
                 as={as}
-                className="text-heading-responsive-lg !text-[3rem] !leading-[3.25rem] font-medium text-tertiary [&>p]:font-medium"
+                className="text-heading-responsive-lg text-balance [overflow-wrap:anywhere] font-medium text-tertiary-text [&>p]:font-medium"
               >
                 {title}
               </AnimatedTitle>

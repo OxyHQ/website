@@ -1,0 +1,96 @@
+@import "@scalar/api-reference-react/style.css";
+
+/* Scalar owns the operation viewer, Docs owns the navigation, gutters and palette. */
+.docs-api .scalar-api-reference {
+  --scalar-custom-header-height: calc(var(--site-header-occlusion-bottom) + 3rem + 1px);
+  --scalar-header-height: 3.5rem;
+  --scalar-font: var(--font-sans);
+  --scalar-font-code: var(--font-mono);
+  --scalar-color-1: var(--foreground);
+  --scalar-color-2: var(--muted-foreground);
+  --scalar-color-3: var(--muted-foreground);
+  --scalar-color-accent: var(--primary-text);
+  --scalar-color-blue: var(--primary-text);
+  --scalar-color-green: var(--success-text);
+  --scalar-color-orange: var(--secondary-text);
+  --scalar-color-yellow: var(--warning-text);
+  --scalar-color-red: var(--destructive);
+  --scalar-background-1: color-mix(in srgb, var(--primary) 4%, var(--background));
+  --scalar-background-2: var(--card);
+  --scalar-background-3: var(--surface);
+  --scalar-border-color: color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+/* Without a second sidebar Scalar puts its search in the compact header.
+   Keep this keyboard-accessible control visible on desktop too. */
+.docs-api .scalar-api-reference .t-doc__header {
+  display: block;
+  background: var(--scalar-background-1);
+}
+
+.docs-api .t-doc__header > header {
+  padding-inline: 0;
+  border-bottom: 0;
+}
+
+.docs-api .scalar-api-reference .section-container {
+  padding-inline: 0;
+}
+
+.docs-api .scalar-api-reference .section {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+}
+
+.docs-api .scalar-api-reference .section-header-wrapper {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.docs-api .scalar-api-reference .endpoints {
+  padding: 0.5rem;
+}
+
+.docs-api .scalar-api-reference .endpoint {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.625rem;
+  inline-size: 100%;
+  text-align: start;
+  white-space: normal;
+}
+
+.docs-api .endpoint:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.docs-api .endpoint:is(:hover, :focus-visible) {
+  background: var(--primary-subtle);
+}
+
+.docs-api .scalar-api-reference .endpoint-method {
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding-block: 0.125rem;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.docs-api .scalar-api-reference .endpoint-path {
+  display: block;
+  margin-inline-start: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-api .scalar-api-reference *,
+  .docs-api .scalar-api-reference *::before,
+  .docs-api .scalar-api-reference *::after {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+}

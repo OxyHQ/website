@@ -52,13 +52,15 @@ export default function FairCoinIntro({
   const { intro } = useFairCoinCopy();
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (preference.matches) {
       onComplete();
       return;
     }
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    root.current?.focus({ preventScroll: true });
+    const skip = root.current?.querySelector<HTMLElement>('[data-intro-skip] button');
+    (skip ?? root.current)?.focus({ preventScroll: true });
     let cancelled = false;
     let timeline: gsap.core.Timeline | undefined;
     const context = gsap.context(() => {
@@ -70,15 +72,21 @@ export default function FairCoinIntro({
     const finish = () => onComplete();
     const keydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') finish();
+      if (event.key === 'Tab' && skip) {
+        // The skip control is the only action while the rest of the site is inert.
+        event.preventDefault();
+        skip.focus({ preventScroll: true });
+      }
     };
     // A viewport change invalidates the measured morph destination. Finish cleanly.
+    preference.addEventListener('change', finish);
     window.addEventListener('resize', finish);
     window.addEventListener('keydown', keydown);
     const assets = [...(root.current?.querySelectorAll('img') ?? [])].map((img) =>
       img.decode().catch(() => undefined),
     );
     void Promise.race([
-      Promise.all([...assets, document.fonts.load('16px "FairCoin Editorial"')]),
+      Promise.allSettled([...assets, document.fonts.ready]),
       new Promise((resolve) => setTimeout(resolve, 1000)),
     ]).then(() => {
       if (cancelled) return;
@@ -200,6 +208,7 @@ export default function FairCoinIntro({
       timeline?.kill();
       context.revert();
       document.body.style.overflow = previousOverflow;
+      preference.removeEventListener('change', finish);
       window.removeEventListener('resize', finish);
       window.removeEventListener('keydown', keydown);
     };
@@ -212,11 +221,11 @@ export default function FairCoinIntro({
       aria-modal="true"
       aria-label={intro.label}
       tabIndex={-1}
-      className="faircoin-editorial fixed inset-0 z-[200] overflow-hidden text-foreground outline-none [font-family:'FairCoin_Editorial',sans-serif]"
+      className="faircoin-editorial fixed inset-0 z-[200] overflow-hidden text-foreground outline-none font-display"
     >
       <div data-intro-backdrop className="absolute inset-0 bg-card" />
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-[13.27014svh] p-[15px] min-[1025px]:flex-row min-[1025px]:justify-between min-[1025px]:gap-0 min-[1025px]:p-5">
-        <div className="relative text-[42px] leading-[1.2] tracking-[-0.03em] min-[1025px]:flex-1 min-[1025px]:text-[72px]">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-[clamp(1rem,calc(25svh-5rem),8rem)] p-[15px] min-[1025px]:flex-row min-[1025px]:justify-between min-[1025px]:gap-0 min-[1025px]:p-5">
+        <div className="relative text-[clamp(2rem,10vw,3.5rem)] leading-[1.1] tracking-[-0.035em] min-[1025px]:flex-1 min-[1025px]:text-[clamp(3.5rem,5vw,5rem)]">
           <Words side="left" phase={0}>
             {intro.left[0]}
           </Words>
@@ -237,7 +246,7 @@ export default function FairCoinIntro({
             />
           ))}
         </div>
-        <div className="relative text-[42px] leading-[1.2] tracking-[-0.03em] min-[1025px]:flex-1 min-[1025px]:text-[72px]">
+        <div className="relative text-[clamp(2rem,10vw,3.5rem)] leading-[1.1] tracking-[-0.035em] min-[1025px]:flex-1 min-[1025px]:text-[clamp(3.5rem,5vw,5rem)]">
           <Words side="right" phase={0}>
             {intro.right[0]}
           </Words>

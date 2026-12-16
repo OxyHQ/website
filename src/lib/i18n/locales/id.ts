@@ -479,9 +479,38 @@ const id: Translations = {
     ...en.home,
     heroCompanyParagraph:
       'Oxy adalah perusahaan di balik Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, dan Syra. Satu akun Oxy bisa dipakai untuk masuk ke semuanya.',
+    commonsDescription:
+      'Masuk ke aplikasi Oxy dengan kunci yang tersimpan di ponsel Anda. Periksa setiap permintaan di Commons dan putuskan apakah Anda ingin menyetujuinya.',
+    commonsDetails:
+      'Menggunakan perangkat lain? Pindai kode QR atau masukkan kode masuk di Commons.',
+    commonsImageAlt: 'Ponsel yang menampilkan kartu identitas Oxy di Commons.',
     commonsIosSoonTitle: 'Segera hadir di iOS',
     commonsIosSoonBody:
       'Commons belum tersedia di App Store. Aplikasinya sudah ada di Google Play dan versi iOS segera menyusul.',
+    valuesHeading: 'Prinsip kami.',
+    valueHumanTitle: 'Desain yang mengutamakan manusia',
+    valueHumanDescription:
+      'Anda menentukan apa yang ingin dilihat. Di Mention, Anda bisa menyematkan linimasa favorit dan mengikuti teman di Mastodon.',
+    valueDataTitle: 'Data Anda tetap milik Anda',
+    valueDataDescription:
+      'Dengan Commons, Anda bisa memeriksa setiap permintaan masuk lewat ponsel. Kunci privat Anda tetap tersimpan di perangkat Anda.',
+    valueOpenTitle: 'Terbuka sejak awal',
+    valueOpenDescription:
+      'Kami menerbitkan sebagian besar kode sumber di GitHub dengan lisensi Breathe 1.0. Anda bisa melihat langsung cara kerja aplikasi kami.',
+    exploreAllApps: 'Jelajahi semua aplikasi',
+    readManifesto: 'Baca manifesto kami',
+    appCaptions: {
+      mention: 'Ikuti teman di berbagai jejaring',
+      allo: 'Kirim pesan pribadi ke teman',
+      homiio: 'Temukan tempat tinggal',
+      mercaria: 'Jual beli barang bekas',
+      inbox: 'Kelola email Anda',
+      astro: 'Jelajahi web dengan privasi terjaga',
+      alia: 'Menulis dan meneliti dengan AI',
+      oxyos: 'Sistem operasi dari Oxy',
+      wholesale: 'Kelola pemasok Anda',
+      faircoin: 'Mata uang yang dikelola komunitas',
+    },
     appsFeaturesTitle: 'Aplikasi yang mengutamakan manusia',
     appsFeaturesDescription:
       'Jelajahi aplikasi Oxy yang dirancang untuk bekerja bersama, memberi Anda lebih banyak pilihan, privasi, dan kendali dalam keseharian.',
@@ -552,15 +581,30 @@ const id: Translations = {
     platformActivity: 'Aktivitas platform',
     metricDetail: '{metric} dihitung dari data nyata dan diperbarui secara otomatis.',
   },
+  codea: {
+    seoTitle: 'Codea',
+    seoDescription:
+      'Tanyakan isi file, dapatkan saran langsung di baris kode di VS Code, dan ubah kode dari terminal.',
+    heroEyebrow: 'Codea',
+    heroTitle: 'Asisten pemrograman Alia untuk VS Code dan terminal.',
+    heroSubtitle:
+      'Tanyakan isi file, dapatkan saran langsung di baris kode di VS Code, dan ubah kode dari terminal.',
+    openEditor: 'Jelajahi Codea',
+    getExtension: 'Lihat ekstensi',
+  },
+  products: {
+    ...en.products,
+    codeaDescription: 'Asisten pemrograman Alia untuk VS Code dan terminal.',
+  },
   ai: {
     ...en.ai,
     seoTitle: 'Oxy AI',
     seoDescription:
-      'Satu platform untuk model AI, inferensi, dan produk cerdas: API terpadu, katalog model publik, layanan terkelola dan khusus, serta produk yang Oxy bangun di atasnya.',
+      'Tanyakan sesuatu kepada Alia, edit kode dengan Codea, atau hubungkan aplikasi Anda ke model AI melalui Oxy Inference.',
     heroEyebrow: 'Oxy AI',
-    heroTitle: 'Satu platform untuk model AI, inferensi, dan produk cerdas.',
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Oxy Inference memberi Anda satu API, satu kredensial, dan satu tagihan untuk setiap model yang boleh disajikan Oxy. Alia dan Codea adalah yang kami bangun di atasnya.',
+      'Tanyakan sesuatu kepada Alia, edit kode dengan Codea, atau hubungkan aplikasi Anda ke model AI melalui Oxy Inference.',
     availability: {
       ...en.ai.availability,
       available: 'Tersedia',
@@ -603,23 +647,38 @@ const id: Translations = {
       aliaModels: 'Alia Models',
       news: 'Kabar terbaru Oxy AI',
     },
+    quickstart: {
+      ...en.ai.quickstart,
+      description:
+        'Hubungkan aplikasi Anda ke Oxy Inference dengan klien yang kompatibel dengan OpenAI. Gunakan URL dasar Oxy dan kunci API dari Oxy Console.',
+      modelPlaceholderNote:
+        'Ganti <publisher>/<model> dengan ID model yang tersedia untuk aplikasi Anda.',
+    },
     models: {
       ...en.ai.models,
       seoTitle: 'Model AI',
       seoDescription:
-        'Katalog model publik Oxy AI: penerbit, kemampuan, wilayah penyajian, kebijakan data, harga, dan ketersediaan untuk setiap model yang boleh disajikan Oxy.',
+        'Pelajari cara mengidentifikasi model, memilih versi, dan mengetahui penyedia yang memproses permintaan Anda.',
       heading: 'Katalog model',
-      emptyTitle: 'Katalog publik belum diterbitkan',
+      emptyTitle:
+        'Daftar model belum tersedia untuk umum. Minta akses untuk mengetahui model yang dapat Anda gunakan.',
       emptyBody:
         'Oxy Inference masih dalam pratinjau privat, dan katalog model terbit bersamanya. Daripada mendaftar model yang belum bisa dipanggil siapa pun, halaman ini dibiarkan kosong sampai katalognya benar-benar ada.',
       emptySecondary: 'Baca tentang Oxy Inference',
     },
     pricing: {
       ...en.ai.pricing,
+      pathDedicatedBody:
+        'Beri tahu kami model yang Anda perlukan dan perkiraan lalu lintasnya. Kami akan memberi penawaran harga untuk kapasitas yang Anda pesan.',
       seoTitle: 'Harga Oxy Inference',
       seoDescription:
-        'Berapa biaya Oxy Inference: harga per model dan per unit dari sumber harga Oxy, lengkap dengan versi harganya, serta estimator untuk beban kerja bulanan.',
+        'Biaya bergantung pada model dan penggunaannya. Tarif token input dan output bisa berbeda.',
       heading: 'Harga inferensi',
+      lead: 'Biaya bergantung pada model dan penggunaannya. Tarif token input dan output bisa berbeda.',
+      monthlyTokens: 'Penggunaan token bulanan',
+      estimatorEmpty:
+        'Tarif model belum diumumkan. Anda bisa memperkirakan penggunaan token per bulan.',
+      aliaHandoffBody: 'Alia termasuk dalam Oxy One. Penggunaan API ditagih secara terpisah.',
     },
     inference: {
       ...en.ai.inference,
@@ -704,8 +763,9 @@ const id: Translations = {
   },
   academy: {
     title: 'Akademi',
+    contributor: 'Kontributor kursus',
     subtitle:
-      'Kursus singkat dan praktis tentang Oxy — dari login pertama hingga membangun di atas platform.',
+      'Pelajari cara menyiapkan akun Oxy, menggunakan aplikasi, dan memulihkan akses ke akun Anda.',
     navLabel: 'Kursus Akademi',
     searchLabel: 'Cari kursus dan pelajaran',
     openMenu: 'Kursus',
@@ -774,7 +834,7 @@ const id: Translations = {
     notFoundLessonBody: 'Pelajaran ini tidak ada atau telah dipindahkan.',
     backToAcademy: 'Kembali ke Akademi',
     seoDescription:
-      'Kursus singkat tentang Oxy ID, membangun di atas platform, dan menjalankannya sendiri, dari langkah pertama hingga pola produksi.',
+      'Pelajari cara menyiapkan akun Oxy, menggunakan aplikasi, dan memulihkan akses ke akun Anda.',
     seoCourseDescription: '{course}, kursus di Akademi Oxy.',
     seoLessonTitle: '{lesson}, {course}',
   },

@@ -28,8 +28,6 @@ export default function StatementsPage() {
         titleLines: ['Company', 'statements'],
         introduction:
           'What Oxy has said on the record, in writing, with the date it was said and the sources behind it.',
-        cornerLead: 'On the record.',
-        cornerText: 'Each statement is dated, and says what it is accurate to.',
         featuredDocuments: documents.slice(0, 3),
         actionLabel: 'Read the statements',
       }}

@@ -1,81 +1,92 @@
+import type { ReactNode } from 'react';
 import { RiArrowDownLine } from '@oxy.so/bloom/icons/RiArrowDownLine';
-import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
+import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
+import DocumentGallery from './DocumentGallery';
 import Button from '../ui/Button';
 import { Link } from '../../lib/navigation';
 
 export interface TransparencyHeroProps {
   titleLines: readonly [string, string];
   introduction: string;
-  cornerLead: string;
-  cornerText: string;
-  featuredDocuments: readonly { path: string; title: string }[];
+  featuredDocuments: readonly { path: string; title: string; description?: string }[];
   actionLabel: string;
+  gallery?: boolean;
+  headerArt?: ReactNode;
 }
 
-/** A typographic introduction with quiet document links and an offset action. */
 export default function TransparencyHero({
   titleLines,
   introduction,
-  cornerLead,
-  cornerText,
   featuredDocuments,
   actionLabel,
+  gallery,
+  headerArt,
 }: TransparencyHeroProps) {
   return (
     <section
       aria-labelledby="transparency-title"
-      className="flex min-h-[100svh] flex-col bg-[color-mix(in_srgb,var(--primary)_4%,var(--background))] text-foreground"
-      style={{ paddingTop: 'var(--site-header-occlusion-bottom)' }}
+      className={`${gallery ? 'bg-[color-mix(in_srgb,var(--primary)_4%,var(--background))]' : 'bg-background'} pt-[calc(var(--site-header-height)+var(--bloom-connection-notice-height,0px))] text-foreground [body:has(.site-banner)_&]:pt-[calc(var(--site-header-height)+var(--site-header-banner-visible-height)+var(--bloom-connection-notice-height,0px))]`}
     >
-      <div className="container flex flex-1 flex-col pb-10 pt-12 sm:pb-14 sm:pt-16 lg:pt-20">
-        <div className="relative">
-          <p className="ml-auto max-w-[17rem] text-right text-base leading-relaxed text-muted-foreground lg:absolute lg:right-0 lg:top-0 lg:text-lg">
-            <span className="font-medium text-foreground">{cornerLead}</span> {cornerText}
-          </p>
-        </div>
-
-        <div className="my-14 sm:my-16 lg:mb-20 lg:mt-28">
+      <div
+        className={
+          gallery
+            ? 'container grid gap-10 py-12 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-28'
+            : 'container flex flex-col items-center gap-12 pt-8 pb-16 md:pt-12 md:pb-24'
+        }
+      >
+        <div className={gallery ? 'contents' : 'flex flex-col items-center text-center'}>
           <h1
             id="transparency-title"
-            className="text-[clamp(2.875rem,7.25vw,7rem)] font-normal leading-[0.98] tracking-[-0.045em]"
+            className="text-[clamp(2rem,11vw,5rem)] font-medium leading-[1.02] tracking-[-0.045em] lg:text-[clamp(3rem,5.6vw,5rem)]"
           >
-            {titleLines[0]} <span className="block">{titleLines[1]}</span>
+            {titleLines[0]} <span className={gallery ? 'block' : undefined}>{titleLines[1]}</span>
           </h1>
-          <p className="mt-7 max-w-[42rem] text-lg leading-relaxed text-muted-foreground sm:mt-8 sm:text-xl">
-            {introduction}
-          </p>
+          {headerArt}
+          <div>
+            <p className="mt-6 max-w-[29rem] text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              {introduction}
+            </p>
+            <div className="mt-8">
+              <Button href="#documents" responsive className="!min-h-12 !px-6 !text-base shadow-sm">
+                {actionLabel}
+                <RiArrowDownLine width={18} height={18} fill="currentColor" aria-hidden />
+              </Button>
+            </div>
+          </div>
         </div>
-
-        <div className="mt-auto flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+        {!gallery && (
           <nav
             aria-label="Featured documents"
-            className="flex flex-wrap items-center gap-x-7 gap-y-1"
+            className="w-full max-w-[46rem] divide-y divide-border border-y border-border"
           >
-            {featuredDocuments.map(({ path, title }) => (
+            {featuredDocuments.map(({ path, title, description }) => (
               <Link
                 key={path}
                 to={path}
-                aria-label={`Read ${title}`}
-                className="group inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none"
+                className="group flex items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:py-6"
               >
-                {title}
+                <span className="min-w-0">
+                  <span className="block text-xl font-medium tracking-tight text-primary-text group-hover:underline group-hover:underline-offset-4 sm:text-2xl">
+                    {title}
+                  </span>
+                  {description && (
+                    <span className="mt-1 block text-pretty text-base leading-relaxed text-muted-foreground">
+                      {description}
+                    </span>
+                  )}
+                </span>
                 <span
-                  aria-hidden="true"
-                  className="opacity-60 transition-opacity group-hover:opacity-100"
+                  aria-hidden
+                  className="shrink-0 text-primary-text motion-safe:transition-transform motion-safe:group-hover:translate-x-1 rtl:rotate-180"
                 >
-                  <RiArrowRightUpLine width={16} height={16} fill="currentColor" />
+                  <RiArrowRightLine width={22} height={22} fill="currentColor" />
                 </span>
               </Link>
             ))}
           </nav>
-          <div className="ml-auto w-fit shrink-0">
-            <Button href="#documents" responsive className="!min-h-12 !px-6 !text-base">
-              {actionLabel}
-              <RiArrowDownLine width={18} height={18} fill="currentColor" aria-hidden />
-            </Button>
-          </div>
-        </div>
+        )}
       </div>
+      {gallery && <DocumentGallery documents={featuredDocuments} />}
     </section>
   );
 }

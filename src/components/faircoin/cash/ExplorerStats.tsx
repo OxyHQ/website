@@ -91,10 +91,10 @@ export default function ExplorerStats({
             className="flex aspect-square flex-col justify-between rounded-[16%] border border-border p-[9%] [container-type:inline-size] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <div>
-              <p className="break-words text-[clamp(22px,17cqw,48px)] leading-tight tracking-[-.04em] tabular-nums">
+              <p className="break-words text-[clamp(1rem,17cqw,3rem)] leading-tight tracking-[-.04em] tabular-nums">
                 {tile.value}
               </p>
-              <p className="mt-3 text-[clamp(10px,5cqw,14px)] leading-snug text-muted-foreground">
+              <p className="mt-3 text-[clamp(12px,5cqw,14px)] leading-snug text-muted-foreground">
                 {tile.detail}
               </p>
             </div>

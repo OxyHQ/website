@@ -2,6 +2,8 @@ import { useTheme } from '@oxy.so/bloom/theme';
 import Navbar from '../layout/Navbar';
 import PageShell from '../layout/PageShell';
 import ResourceLinksSection from '../sections/ResourceLinksSection';
+import { documentDesign } from './documentDesign';
+import DocumentArt from './DocumentArt';
 import TransparencyHero, { type TransparencyHeroProps } from './TransparencyHero';
 
 export interface TransparencyCollectionProps {
@@ -28,20 +30,25 @@ export default function TransparencyCollection({
 }: TransparencyCollectionProps) {
   const { isDark } = useTheme();
   const title = hero.titleLines.join(' ');
+  const theme = documentDesign(canonicalPath)?.theme;
+  const bandTheme = theme ?? resourcesTheme;
 
   return (
     <PageShell
       seo={{ title, description, canonicalPath }}
-      className="slice-theme bg-background text-foreground"
+      className={`${theme ?? ''} slice-theme bg-background text-foreground`}
       navbar={<Navbar transparent transparentOn={isDark ? 'dark' : 'light'} />}
     >
-      <TransparencyHero {...hero} />
+      <TransparencyHero
+        {...hero}
+        headerArt={!hero.gallery && <DocumentArt path={canonicalPath} />}
+      />
       <div
         id="documents"
-        className={`${resourcesTheme} scroll-mt-[var(--site-header-occlusion-bottom)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]`}
+        className={`${bandTheme} scroll-mt-[var(--site-header-occlusion-bottom)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]`}
       >
         <ResourceLinksSection
-          className={resourcesTheme}
+          className={bandTheme}
           title={resourcesTitle}
           groups={groups.map(({ id, title: groupTitle, documents }) => ({
             id,

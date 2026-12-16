@@ -1,12 +1,11 @@
 import PageShell from '../components/layout/PageShell';
-import Navbar from '../components/layout/Navbar';
 import AstroPageContent from '../components/astro/AstroPage';
 import { APP_CARD_IMAGES } from '../data/appCardImages';
 import StructuredData from '../components/StructuredData';
 import { softwareApplication } from '../lib/structuredData';
 
 const DESCRIPTION =
-  'Browse with AI beside you: instant answers, smarter suggestions and help with tasks, with the privacy controls on your side.';
+  'Astro is a Chromium browser for Mac with a sidebar, split view, separate profiles and built-in content blocking.';
 
 export default function AstroPage() {
   return (
@@ -17,8 +16,7 @@ export default function AstroPage() {
         canonicalPath: '/astro',
         ogImage: APP_CARD_IMAGES['/astro'],
       }}
-      navbar={<Navbar transparent transparentOn="light" />}
-      className="cursor-theme astro-theme bg-background"
+      className="astro-theme bg-background"
       mainClassName="flex-1"
     >
       <StructuredData
@@ -27,7 +25,7 @@ export default function AstroPage() {
           path: '/astro',
           description: DESCRIPTION,
           applicationCategory: 'BrowserApplication',
-          operatingSystem: 'Linux, Windows, macOS',
+          operatingSystem: 'macOS 14 or later, Apple silicon',
         })}
       />
       <AstroPageContent />

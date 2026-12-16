@@ -1,5 +1,7 @@
 import { Suspense, createElement } from 'react';
 import { MDXProvider } from '@mdx-js/react';
+import { documentDesign } from '../components/transparency/documentDesign';
+import DocumentArt from '../components/transparency/DocumentArt';
 import PageShell from '../components/layout/PageShell';
 import TransparencyDocument from '../components/slices/TransparencyDocument';
 import { useCurrentLocale } from '../lib/i18n';
@@ -26,7 +28,7 @@ interface CompanyArticlePageProps {
 export default function CompanyArticlePage({ slug, canonicalPath, cta }: CompanyArticlePageProps) {
   const locale = useCurrentLocale();
   const entry = loadCompanyPage(slug, locale);
-  const pageTheme = slug === 'manifesto' ? 'manifesto-theme slice-theme' : 'slice-theme';
+  const pageTheme = documentDesign(canonicalPath)?.theme ?? '';
 
   if (!entry) {
     // The MDX file is required — a hard failure during build/dev so missing
@@ -34,7 +36,7 @@ export default function CompanyArticlePage({ slug, canonicalPath, cta }: Company
     return (
       <PageShell
         seo={{ title: 'Oxy', description: 'This page is missing its copy.', canonicalPath }}
-        className={`${pageTheme} bg-background text-foreground`}
+        className={`${pageTheme} slice-theme bg-background text-foreground`}
         mainClassName="flex flex-1 items-center justify-center"
       >
         <p className="text-b3 text-muted-foreground">
@@ -51,7 +53,7 @@ export default function CompanyArticlePage({ slug, canonicalPath, cta }: Company
       ogImage={frontmatter.ogImage}
       theme={pageTheme}
       title={frontmatter.title}
-      eyebrow={frontmatter.eyebrow}
+      headerArt={<DocumentArt path={canonicalPath} />}
       description={frontmatter.description}
       entries={headings}
       date={frontmatter.date}

@@ -463,9 +463,38 @@ const ko = {
     ...en.home,
     heroCompanyParagraph:
       'Oxy는 Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, Syra를 만드는 회사입니다. Oxy 계정 하나로 모두 로그인할 수 있습니다.',
+    commonsDescription:
+      '휴대폰에 저장된 키로 Oxy 앱에 로그인하세요. Commons에서 각 로그인 요청을 확인하고 승인 여부를 결정할 수 있어요.',
+    commonsDetails:
+      '다른 기기에서 로그인하시나요? Commons에서 QR 코드를 스캔하거나 로그인 코드를 입력하세요.',
+    commonsImageAlt: '휴대폰의 Commons 앱에 표시된 Oxy ID 카드.',
     commonsIosSoonTitle: 'iOS 버전 출시 예정',
     commonsIosSoonBody:
       'Commons는 아직 App Store에 없습니다. Google Play에서는 이용할 수 있으며 iOS 버전도 곧 출시됩니다.',
+    valuesHeading: '우리가 지키는 가치.',
+    valueHumanTitle: '사람을 먼저 생각하는 디자인',
+    valueHumanDescription:
+      '무엇을 볼지 직접 선택하세요. Mention에서 즐겨 보는 피드를 상단에 고정하고 Mastodon에 있는 친구도 팔로우할 수 있어요.',
+    valueDataTitle: '내 데이터의 주인은 나',
+    valueDataDescription:
+      'Commons에서 로그인 요청을 휴대폰으로 하나씩 확인할 수 있어요. 개인 키는 내 기기에만 보관돼요.',
+    valueOpenTitle: '공개가 기본 원칙',
+    valueOpenDescription:
+      '소스 코드 대부분을 Breathe License 1.0에 따라 GitHub에 공개합니다. 앱이 어떻게 작동하는지 직접 확인할 수 있어요.',
+    exploreAllApps: '모든 앱 둘러보기',
+    readManifesto: '우리의 선언문 읽기',
+    appCaptions: {
+      mention: '다른 소셜 네트워크의 친구도 팔로우',
+      allo: '친구와 비공개로 대화하기',
+      homiio: '살고 싶은 집 찾기',
+      mercaria: '중고 물품 사고팔기',
+      inbox: '이메일 관리하기',
+      astro: '개인정보를 보호하며 웹 탐색하기',
+      alia: 'AI로 글쓰기와 자료 조사하기',
+      oxyos: 'Oxy의 운영 체제',
+      wholesale: '공급업체 관리하기',
+      faircoin: '커뮤니티가 운영하는 화폐',
+    },
     appsFeaturesTitle: '사람을 가장 먼저 생각하는 앱',
     appsFeaturesDescription:
       '함께 작동하도록 설계된 Oxy 앱을 만나보세요. 일상에서 더 많은 선택권과 개인정보 보호, 통제력을 제공합니다.',
@@ -586,7 +615,8 @@ const ko = {
   },
   academy: {
     title: '아카데미',
-    subtitle: '첫 로그인부터 플랫폼 위에서 개발하기까지, Oxy를 배우는 짧고 실용적인 강좌.',
+    contributor: '강좌 기여자',
+    subtitle: 'Oxy 계정 설정부터 앱 사용과 계정 복구까지 배워 보세요.',
     navLabel: '아카데미 강좌',
     searchLabel: '강좌와 레슨 검색',
     openMenu: '강좌',
@@ -654,8 +684,7 @@ const ko = {
     notFoundLesson: '레슨을 찾을 수 없습니다',
     notFoundLessonBody: '이 레슨은 존재하지 않거나 이동되었습니다.',
     backToAcademy: '아카데미로 돌아가기',
-    seoDescription:
-      'Oxy ID, 플랫폼 기반 개발, 직접 운영하는 방법까지 다루는 짧은 강좌. 첫걸음부터 프로덕션 패턴까지.',
+    seoDescription: 'Oxy 계정 설정부터 앱 사용과 계정 복구까지 배워 보세요.',
     seoCourseDescription: '{course} — Oxy 아카데미 강좌.',
     seoLessonTitle: '{lesson} — {course}',
   },
@@ -752,13 +781,13 @@ const ko = {
   codea: {
     seoTitle: 'Codea',
     seoDescription:
-      'Codea — Oxy 생태계를 위한 AI 지원과 즉시 배포 기능을 갖춘 현대적 웹 기반 코드 에디터.',
+      '파일에 대해 질문하고, VS Code에서 인라인 제안을 받거나 터미널에서 코드를 수정하세요.',
     heroEyebrow: 'Codea',
-    heroTitle: '웹을 위한 현대적인 코드 에디터.',
+    heroTitle: 'VS Code와 터미널에서 사용하는 Alia의 코딩 도우미입니다.',
     heroSubtitle:
-      '어떤 브라우저에서도 코드를 작성하고 실행하며 배포하세요. 내장 AI 지원, 즉시 배포, 그리고 어디서든 함께하는 작업 공간.',
-    openEditor: '에디터 열기',
-    getExtension: '확장 프로그램 받기',
+      '파일에 대해 질문하고, VS Code에서 인라인 제안을 받거나 터미널에서 코드를 수정하세요.',
+    openEditor: 'Codea 살펴보기',
+    getExtension: '확장 프로그램 보기',
   },
   astro: {
     seoTitle: 'Astro 브라우저',
@@ -774,11 +803,11 @@ const ko = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      'AI 모델, 추론, 지능형 제품을 위한 하나의 플랫폼. 통합 API, 공개 모델 카탈로그, 관리형 및 전용 서빙, 그리고 그 위에 Oxy가 만든 제품들.',
+      'Alia에 질문하고 Codea로 코드를 편집하거나 Oxy Inference를 통해 앱에 AI 모델을 연결하세요.',
     heroEyebrow: 'Oxy AI',
-    heroTitle: 'AI 모델과 추론, 지능형 제품을 위한 하나의 플랫폼.',
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Oxy Inference는 Oxy가 제공 승인을 받은 모든 모델에 하나의 API, 하나의 자격 증명, 하나의 청구서를 제공합니다. Alia와 Codea는 그 위에 우리가 만든 것입니다.',
+      'Alia에 질문하고 Codea로 코드를 편집하거나 Oxy Inference를 통해 앱에 AI 모델을 연결하세요.',
     availability: {
       available: '제공 중',
       beta: '베타',
@@ -821,12 +850,11 @@ const ko = {
     quickstart: {
       heading: '하나의 기본 URL, 하나의 자격 증명',
       description:
-        'API는 OpenAI와 호환되므로 기존 클라이언트는 두 줄만 바꾸면 연결됩니다. 자격 증명은 Oxy Console에서 발급하며 애플리케이션 단위로 적용됩니다.',
+        'OpenAI 호환 클라이언트로 앱을 Oxy Inference에 연결하세요. Oxy 기본 URL과 Oxy Console에서 발급한 API 키를 사용하면 됩니다.',
       tabsLabel: '코드 예시',
       copy: '복사',
       copied: '복사됨',
-      modelPlaceholderNote:
-        '모델 ID는 자리표시자입니다. 카탈로그가 공개되기 전에는 어떤 모델도 공개되지 않으며, 특정 이름을 적은 예시는 그것을 지어내는 셈이 됩니다.',
+      modelPlaceholderNote: '<publisher>/<model>을 앱에서 사용할 수 있는 모델 ID로 바꾸세요.',
       advancedHeading: '스트리밍, 도구, 구조화된 출력',
       advancedDescription:
         '첫 번째 예시는 동작하는 가장 짧은 형태로 둡니다. 다음 세 가지 질문이 이것입니다.',
@@ -842,10 +870,11 @@ const ko = {
     models: {
       seoTitle: 'AI 모델',
       seoDescription:
-        'Oxy AI 공개 모델 카탈로그: Oxy가 서빙 승인을 받은 각 모델의 게시자, 기능, 서빙 리전, 데이터 정책, 요금, 제공 상태.',
+        '모델을 식별하고 버전을 선택하고 요청을 처리하는 제공업체를 확인하는 방법을 알아보세요.',
       heading: '모델 카탈로그',
       lead: 'Oxy가 공개 서빙 승인을 받은 모든 모델을 게시자, 기능, 서빙 옵션, 정책, 요금과 함께 보여 줍니다.',
-      emptyTitle: '공개 카탈로그는 아직 공개되지 않았습니다',
+      emptyTitle:
+        '모델 목록은 아직 공개되지 않았습니다. 어떤 모델을 사용할 수 있는지 알아보려면 액세스를 요청하세요.',
       emptyBody:
         'Oxy Inference는 비공개 프리뷰 중이며, 모델 카탈로그도 함께 공개됩니다. 아직 아무도 호출할 수 없는 모델을 나열하는 대신, 이 페이지는 카탈로그가 실재할 때까지 비워 둡니다.',
       emptySecondary: 'Oxy Inference 알아보기',
@@ -924,12 +953,11 @@ const ko = {
     pricing: {
       seoTitle: 'Oxy Inference 요금',
       seoDescription:
-        'Oxy Inference 비용: Oxy 요금 소스에서 가져온 모델별·단위별 가격과 해당 요금 버전, 그리고 월간 워크로드 추정기.',
+        '요금은 모델과 사용량에 따라 달라집니다. 입력 토큰과 출력 토큰의 단가가 다를 수 있습니다.',
       heading: '추론 요금',
-      lead: '모델별, 단위별로 과금합니다. 요금은 게시된 요금 버전과 함께 Oxy 요금 소스에서 옵니다. 이 페이지가 자체 가격을 다시 적는 일은 없습니다.',
+      lead: '요금은 모델과 사용량에 따라 달라집니다. 입력 토큰과 출력 토큰의 단가가 다를 수 있습니다.',
       aliaHandoffTitle: 'Alia 요금제를 찾으시나요?',
-      aliaHandoffBody:
-        'Alia는 자체 구독을 가진 제품이며 Alia가 판매합니다. 그 요금제는 추론 요금이 아닙니다.',
+      aliaHandoffBody: 'Oxy One에는 Alia가 포함됩니다. API 사용료는 별도로 청구됩니다.',
       aliaHandoffCta: 'Alia 요금제 보기',
       ecosystemHandoffTitle: 'Oxy 앱 요금제를 찾으시나요?',
       ecosystemHandoffBody: 'Oxy 앱의 좌석 단위 요금제는 추론과 별도로 과금됩니다.',
@@ -947,7 +975,8 @@ const ko = {
       estimatorTotal: '예상 월 비용',
       estimatorUnpriced:
         '다음 단위에는 공개 요금이 없습니다: {units}. 무료로 계산하지 않고 합계에서 제외했습니다.',
-      estimatorEmpty: '워크로드를 추정하려면 모델을 선택하세요.',
+      estimatorEmpty:
+        '모델 요금은 아직 공개되지 않았습니다. 월간 토큰 사용량은 미리 계산할 수 있습니다.',
       unitInputToken: '입력',
       unitCachedInputToken: '캐시된 입력',
       unitOutputToken: '출력',
@@ -966,11 +995,13 @@ const ko = {
       pathSelfServe: '사용량 기반, 셀프서비스',
       pathSelfServeBody: 'Oxy Console에서 잔액을 충전하고 자격 증명을 발급하세요.',
       pathDedicated: '전용 또는 예약 용량',
-      pathDedicatedBody: '사용량이 아니라 용량이므로 계약별로 가격을 정합니다.',
+      pathDedicatedBody:
+        '필요한 모델과 예상 트래픽을 알려 주세요. 예약할 용량에 맞춰 견적을 보내 드립니다.',
       pathAlia: 'Alia 제품 요금제',
-      pathAliaBody: 'Alia에서, Alia가 판매합니다.',
+      pathAliaBody: 'Oxy One에는 Alia가 포함됩니다. API 사용료는 별도로 청구됩니다.',
       pathEcosystem: 'Oxy 에코시스템 요금제',
       pathEcosystemBody: 'Oxy 계정용 월간 크레딧 요금제.',
+      monthlyTokens: '월간 토큰 사용량',
     },
     inference: {
       seoTitle: 'Oxy Inference',
@@ -1120,7 +1151,7 @@ const ko = {
     alloDescription: '그룹 채팅, 음성, 미디어를 지원하는 종단 간 암호화 메시징.',
     inboxDescription: '모든 Oxy 제품의 대화를 한곳에서.',
     aliaDescription: '당신의 비공개 AI 어시스턴트, 지능적이고 유용하며 프라이버시를 우선합니다.',
-    codeaDescription: 'AI 지원을 갖춘 현대적인 웹 기반 코드 에디터.',
+    codeaDescription: 'VS Code와 터미널에서 사용하는 Alia의 코딩 도우미입니다.',
     homiioDescription: '오픈 기술로 더 가까워지는 부담 가능한 주거.',
     faircoinDescription: '지속 가능성과 공정한 교환을 위해 만들어진 디지털 통화.',
     mercariaDescription: '공정하고 사람 중심적인 거래를 위한 오픈 마켓플레이스.',

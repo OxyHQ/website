@@ -98,15 +98,17 @@ export function applyFilters(
 
     if (filters.provider || filters.region || filters.zeroRetentionOnly) {
       const deployments = deploymentsForEntry(catalog, entry);
-      if (filters.provider && !deployments.some((d) => d.providerId === filters.provider))
-        return false;
-      if (filters.region && !deployments.some((d) => d.region === filters.region)) return false;
+      // All constraints must hold on the same route. Independent checks
+      // could match a provider in one region and a different provider in another.
       if (
-        filters.zeroRetentionOnly &&
-        !deployments.some((d) => d.dataPolicy.zeroRetentionAvailable)
-      ) {
+        !deployments.some(
+          (deployment) =>
+            (!filters.provider || deployment.providerId === filters.provider) &&
+            (!filters.region || deployment.region === filters.region) &&
+            (!filters.zeroRetentionOnly || deployment.dataPolicy.zeroRetentionAvailable),
+        )
+      )
         return false;
-      }
     }
     return true;
   });
@@ -123,7 +125,8 @@ export function applyFilters(
 }
 
 function inputPrice(entry: CatalogEntry): string | undefined {
-  return entry.prices.find((price) => price.unit === 'input_token')?.amountUsd;
+  return entry.prices.find((price) => price.unit === 'input_token' && !price.deploymentId)
+    ?.amountUsd;
 }
 
 /**

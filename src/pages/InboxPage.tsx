@@ -8,7 +8,7 @@ export default function InboxPage() {
       seo={{
         title: 'Inbosh, email with room to think',
         description:
-          'Inbosh by Oxy. Read, organise and reply to your email in a familiar, source-available client.',
+          'Read, organise and reply to email with Inbosh by Oxy on the web and Android. Try a sample mailbox and explore labels, snoozing and scheduled replies.',
         canonicalPath: '/inbox',
         ogImage: APP_CARD_IMAGES['/inbox'],
       }}

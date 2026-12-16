@@ -1,105 +1,131 @@
 import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { RiSearchLine } from '@oxy.so/bloom/icons/RiSearchLine';
 import { RiArrowLeftLine } from '@oxy.so/bloom/icons/RiArrowLeftLine';
-import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
-import { RiMailLine } from '@oxy.so/bloom/icons/RiMailLine';
+import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
+import { RiCalendarLine } from '@oxy.so/bloom/icons/RiCalendarLine';
 import { RiPriceTag3Line } from '@oxy.so/bloom/icons/RiPriceTag3Line';
-import { RiChat1Line } from '@oxy.so/bloom/icons/RiChat1Line';
-import { Button } from '@oxy.so/bloom/button';
+import { RiTimeLine } from '@oxy.so/bloom/icons/RiTimeLine';
+import { ListItem } from '@oxy.so/bloom/list';
 import { TextField, TextFieldIcon, TextFieldInput } from '@oxy.so/bloom/text-field';
 import { Textarea } from '@oxy.so/bloom/textarea';
-import { Link } from '../../lib/navigation';
+import { BRAND_MARKS } from '../../data/brand-assets';
 import PageSection from '../layout/PageSection';
 import FaqSection from '../sections/FaqSection';
-import { BrandScope } from '../../theme/BrandScope';
+import Button from '../ui/Button';
+import './inbosh.css';
+
+const APP_URL = 'https://inbo.sh/';
+const SOURCE_URL = 'https://github.com/OxyHQ/Inbox';
 
 const messages = [
-  {
-    id: 'plans',
-    name: 'Alex',
-    subject: 'A little room for big ideas',
-    text: 'I put our notes together. Shall we take a look tomorrow?',
-    label: 'Personal',
-    body: 'I put our notes together after our conversation. There is a lot to explore, and no need to rush it. Shall we take a look tomorrow?',
-  },
-  {
-    id: 'studio',
-    name: 'Studio',
-    subject: 'The next chapter',
-    text: 'A few thoughts for our next conversation.',
-    label: 'Work',
-    body: 'Here are the notes for our next conversation. Let’s start with the things people need most and work from there.',
-  },
   {
     id: 'weekend',
     name: 'Sam',
     subject: 'See you on Saturday?',
-    text: 'Coffee, a walk, and a good catch-up.',
+    time: '10:42',
     label: 'Personal',
-    body: 'There is a new place around the corner. Coffee on Saturday? We can take a walk afterwards.',
+    body: 'There’s a new café by the river. Want to meet there around ten on Saturday and walk to the market afterwards?',
+  },
+  {
+    id: 'studio',
+    name: 'Lena Ortiz',
+    subject: 'First print proofs',
+    time: '09:15',
+    label: 'Work',
+    body: 'The proofs are ready. I’ve left both paper samples on your desk. I think the portraits look best on the warmer one.',
+  },
+  {
+    id: 'garden',
+    name: 'Community garden',
+    subject: 'Seed swap',
+    time: 'Mon',
+    label: 'Personal',
+    body: 'Bring any spare seeds to the greenhouse this Sunday. We have plenty of basil and tomatoes, but we’re still looking for sunflowers.',
+  },
+  {
+    id: 'plans',
+    name: 'Alex Kim',
+    subject: 'Workshop dates',
+    time: 'Mon',
+    label: 'Work',
+    body: 'I’ve booked the studio for the first two Wednesdays in May. Can you check whether the projector is still there?',
   },
 ];
-const scenes = [
+
+const features = [
   {
-    title: 'A clearer view.',
-    text: 'Bring your email into focus. Open a conversation and keep its messages together.',
-    icon: RiMailLine,
-  },
-  {
-    title: 'Find your own order.',
-    text: 'Use search and labels to make room for what you need next.',
+    title: 'Sort incoming mail',
+    text: 'Set a filter to label every receipt as it arrives. Save the search so you can find them all at the end of the month.',
     icon: RiPriceTag3Line,
   },
   {
-    title: 'Keep the conversation going.',
-    text: 'Read the context, take your time and write a reply.',
-    icon: RiChat1Line,
+    title: 'Bring a message back',
+    text: 'Snooze a booking confirmation until the day of your trip, or set a reminder to reply after a meeting.',
+    icon: RiTimeLine,
+  },
+  {
+    title: 'Choose when to send',
+    text: 'Write a reply tonight and schedule it for the start of your colleague’s morning.',
+    icon: RiCalendarLine,
   },
 ];
+
+function focusSubject(node: HTMLHeadingElement | null) {
+  node?.focus();
+}
 
 function InboxExample() {
   const [query, setQuery] = useState('');
   const [label, setLabel] = useState('All');
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<(typeof messages)[number] | null>(null);
   const [reply, setReply] = useState('');
-  const [sent, setSent] = useState(false);
-  const item = messages.find((m) => m.id === selected);
+  const [preview, setPreview] = useState(false);
+  const messageList = useRef<HTMLDivElement>(null);
   const filtered = messages.filter(
-    (m) =>
-      (label === 'All' || m.label === label) &&
-      `${m.name} ${m.subject} ${m.text}`.toLowerCase().includes(query.toLowerCase()),
+    (message) =>
+      (label === 'All' || message.label === label) &&
+      `${message.name} ${message.subject} ${message.body}`
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
   );
+
   return (
-    <div className="overflow-hidden rounded-[2rem] border border-border bg-card text-card-foreground shadow-xl">
-      <div className="flex items-center justify-between gap-3 border-b border-border p-5">
-        <div className="flex items-center gap-3">
-          <img src="/images/apps/inbox.png" alt="" className="size-8 object-contain" />
-          <span className="font-display text-xl">Inbosh</span>
-        </div>
-        <span className="text-xs text-muted-foreground">Interactive illustration</span>
-      </div>
-      <div className="min-h-[400px] p-5 sm:p-8">
-        {item ? (
+    <div className="inbosh-sheets relative isolate min-w-0">
+      <div className="relative min-h-[27rem] rounded-3xl bg-card p-4 text-card-foreground sm:p-7">
+        {selected ? (
           <div>
             <Button
-              appearance="plain"
-              onPress={() => {
+              variant="ghost"
+              onClick={() => {
                 setSelected(null);
-                setSent(false);
                 setReply('');
+                setPreview(false);
+                requestAnimationFrame(() => {
+                  messageList.current
+                    ?.querySelector<HTMLElement>(
+                      `[data-message="${selected.id}"] :is([role="button"],button)`,
+                    )
+                    ?.focus();
+                });
               }}
             >
-              <RiArrowLeftLine width={18} height={18} fill="currentColor" /> Back to messages
+              <RiArrowLeftLine width={18} height={18} fill="currentColor" aria-hidden /> Back to
+              messages
             </Button>
-            <p className="mt-8 text-sm text-muted-foreground">{item.name} · Example conversation</p>
-            <h3 className="mt-3 font-display text-3xl leading-tight">{item.subject}</h3>
-            <p className="mt-6 text-base leading-relaxed">{item.body}</p>
+            <p className="mt-7 text-sm text-muted-foreground">{selected.name} · Sample message</p>
+            <h2
+              className="mt-2 scroll-mt-44 text-2xl font-semibold tracking-tight"
+              tabIndex={-1}
+              ref={focusSubject}
+            >
+              {selected.subject}
+            </h2>
+            <p className="mt-4 leading-relaxed">{selected.body}</p>
             <form
-              className="mt-8 space-y-4"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (reply.trim()) setSent(true);
+              className="mt-5 space-y-3"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (reply.trim()) setPreview(true);
               }}
             >
               <Textarea
@@ -107,80 +133,81 @@ function InboxExample() {
                 value={reply}
                 onValueChange={(next) => {
                   setReply(next);
-                  setSent(false);
+                  setPreview(false);
                 }}
                 placeholder="Write an example reply…"
-                rows={4}
+                rows={3}
               />
-              <Button
-                appearance="solid"
-                tone="accent"
-                onPress={() => {
-                  if (reply.trim()) setSent(true);
-                }}
-                disabled={!reply.trim()}
-              >
+              <Button type="submit" disabled={!reply.trim()}>
                 Preview reply
               </Button>
+              {preview && (
+                <div className="rounded-xl bg-surface p-4">
+                  <p className="mb-1 text-sm font-semibold">You</p>
+                  <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{reply}</p>
+                </div>
+              )}
               <p className="text-sm text-muted-foreground" role="status">
-                {sent
+                {preview
                   ? 'Example reply added. No message was sent.'
-                  : 'This illustration uses sample messages. It does not connect to your account.'}
+                  : 'This demo doesn’t send email.'}
               </p>
             </form>
           </div>
         ) : (
-          <div>
-            <h3 className="font-display text-3xl">A little more space.</h3>
-            <TextField style={{ marginTop: 24 }}>
+          <>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-2xl font-semibold tracking-tight">Inbox</h2>
+              <span className="text-sm text-muted-foreground">Interactive demo</span>
+            </div>
+            <TextField>
               <TextFieldIcon icon={RiSearchLine} />
               <TextFieldInput
                 label="Search example messages"
-                placeholder="Find a conversation"
+                placeholder="Search sample mail"
                 value={query}
                 onValueChange={setQuery}
               />
             </TextField>
-            <div className="my-5 flex gap-2" role="group" aria-label="Filter sample messages">
+            <fieldset className="mt-4 mb-2 flex flex-wrap gap-1">
+              <legend className="sr-only">Filter sample messages</legend>
               {['All', 'Personal', 'Work'].map((name) => (
                 <button
                   type="button"
                   key={name}
                   aria-pressed={name === label}
                   onClick={() => setLabel(name)}
-                  className={`rounded-full px-4 py-2 text-sm ${name === label ? 'bg-primary text-primary-foreground' : 'bg-surface'}`}
+                  className="min-h-10 rounded-full px-3 text-sm font-medium hover:bg-surface focus-visible:outline-2 focus-visible:outline-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                 >
                   {name}
                 </button>
               ))}
-            </div>
-            <div className="divide-y divide-border">
-              {filtered.map((m) => (
-                <button
-                  type="button"
-                  key={m.id}
-                  onClick={() => setSelected(m.id)}
-                  className="flex w-full gap-4 rounded-lg py-5 text-left transition-colors hover:bg-primary-subtle"
-                >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground">
-                    {m.name[0]}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm text-muted-foreground">{m.name}</span>
-                    <span className="mt-1 block text-base font-semibold">{m.subject}</span>
-                    <span className="mt-1 block truncate text-sm text-muted-foreground">
-                      {m.text}
-                    </span>
-                  </span>
-                </button>
+            </fieldset>
+            <div className="divide-y divide-border/50" ref={messageList}>
+              {filtered.map((message) => (
+                <div key={message.id} data-message={message.id}>
+                  <ListItem
+                    mail={{
+                      sender: { name: message.name },
+                      subject: message.subject,
+                      snippet: message.body,
+                      time: message.time,
+                      unread: message.id === 'weekend' || message.id === 'studio',
+                    }}
+                    onPress={() => setSelected(message)}
+                  />
+                </div>
               ))}
-              {!filtered.length && (
-                <p className="py-10 text-base text-muted-foreground">
-                  No example messages match. Try another search or label.
-                </p>
-              )}
             </div>
-          </div>
+            <p
+              role="status"
+              className={filtered.length ? 'sr-only' : 'py-10 text-muted-foreground'}
+            >
+              {filtered.length
+                ? `${filtered.length} matching messages`
+                : 'No matches. Try another search or label.'}
+            </p>
+          </>
         )}
       </div>
     </div>
@@ -188,114 +215,67 @@ function InboxExample() {
 }
 
 export default function InboxPageContent() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [36, -36]);
-  const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-2, 0, 2]);
   return (
     <>
-      <PageSection spacing="lg" className="inbox-theme bg-background text-foreground">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <p className="oxy-eyebrow mb-8">Inbosh by Oxy</p>
-            <h1 className="oxy-display">
-              Email.
-              <br />
-              Room to think.
-            </h1>
-            <p className="oxy-copy mt-8">
-              Your conversations, with space to read, organise and reply.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-6">
-              <a
-                href="https://inbox.oxy.so"
-                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-7 py-3 text-primary-foreground"
-              >
-                Open Inbosh <RiArrowRightLine width={20} height={20} fill="currentColor" />
-              </a>
-              <a className="oxy-link" href="#inbox-story">
-                Take a closer look
-              </a>
-            </div>
-          </div>
-          <div ref={ref}>
-            <motion.div style={reduce ? {} : { y, rotate }}>
-              <InboxExample />
-            </motion.div>
+      <PageSection
+        className="inbox-theme bg-background text-foreground"
+        innerClassName="grid items-center gap-16 lg:grid-cols-2 lg:gap-20"
+      >
+        <div className="max-lg:mx-auto max-lg:text-center">
+          <p className="mb-7 flex items-center gap-3 text-lg font-medium max-lg:justify-center">
+            <img src={BRAND_MARKS.inbox} alt="" width={40} height={40} className="rounded-xl" />
+            Inbosh by Oxy
+          </p>
+          <h1 className="font-display text-[clamp(2.8rem,6.2vw,5.75rem)] leading-[1.03] tracking-[-0.04em]">
+            Email.
+            <br />
+            Room to think.
+          </h1>
+          <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground max-lg:mx-auto md:text-xl">
+            Read and reply from your Oxy address. Organise your mail across the web and Android.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 max-lg:justify-center">
+            <Button href={APP_URL} responsive className="shadow-sm">
+              Open Inbosh{' '}
+              <RiArrowRightUpLine width={17} height={17} fill="currentColor" aria-hidden />
+            </Button>
+            <a className="oxy-link" href="#inbox-story">
+              Explore features
+            </a>
           </div>
         </div>
+        <InboxExample />
       </PageSection>
-      <BrandScope className="inbox-theme">
-        <div id="inbox-story" className="oxy-anchor inbox-theme bg-surface text-foreground">
-          <div className="container grid gap-12 py-20 lg:grid-cols-[.8fr_1.2fr]">
-            <div className="self-start lg:sticky lg:top-36">
-              <p className="oxy-eyebrow mb-6">A day in your inbox</p>
-              <h2 className="oxy-title">
-                Less searching.
-                <br />
-                More conversation.
-              </h2>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-                A familiar place for your email, built as part of Oxy.
-              </p>
-            </div>
-            <div>
-              {scenes.map((scene, index) => (
-                <section
-                  key={scene.title}
-                  className="oxy-reveal flex min-h-[55svh] flex-col justify-center border-t border-border py-16"
-                >
-                  <div className="mb-8 flex items-center justify-between">
-                    <span className="font-mono text-sm">0{index + 1}</span>
-                    <span aria-hidden="true" className="inline-flex text-primary">
-                      <scene.icon width={40} height={40} fill="currentColor" />
-                    </span>
-                  </div>
-                  <h3 className="font-display text-[clamp(2rem,4vw,4rem)] leading-tight tracking-tight">
-                    {scene.title}
-                  </h3>
-                  <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted-foreground">
-                    {scene.text}
-                  </p>
-                </section>
-              ))}
+      <PageSection
+        id="inbox-story"
+        className="inbox-theme oxy-anchor bg-card text-card-foreground"
+        innerClassName="grid gap-10 md:grid-cols-2 md:items-center md:gap-16"
+      >
+        <div>
+          <h2 className="oxy-title max-w-[14ch]">Mail on your schedule.</h2>
+          <div className="inbosh-envelope" aria-hidden="true">
+            <div className="inbosh-letter">
+              <span className="block h-1/3 w-1/4 bg-primary [mask:url(/images/apps/inbox.svg)_left_center/contain_no-repeat]" />
+              <span className="mt-[8%] block h-[4%] w-4/5 rounded-full bg-accent" />
+              <span className="mt-[4%] block h-[4%] w-3/5 rounded-full bg-accent" />
             </div>
           </div>
         </div>
-      </BrandScope>
-      <PageSection spacing="lg">
-        <p className="oxy-eyebrow mb-6">Part of Oxy</p>
-        <h2 className="oxy-title max-w-4xl">
-          Familiar foundations.
-          <br />A place of its own.
-        </h2>
-        <div className="mt-12 grid gap-10 md:grid-cols-3">
-          {[
-            ['Oxy account', 'Use your Oxy account to access Inbosh.', '/help'],
-            [
-              'Built with Bloom',
-              'A shared design foundation across the Oxy ecosystem.',
-              '/developers/docs/bloom/components',
-            ],
-            [
-              'Source-available',
-              'Explore the client, follow development and contribute.',
-              'https://github.com/OxyHQ/inbox',
-            ],
-          ].map(([a, b, url]) => (
-            <div key={a}>
-              <h3 className="text-2xl font-display">{a}</h3>
-              <p className="my-4 text-lg text-muted-foreground">{b}</p>
-              {url.startsWith('http') ? (
-                <a href={url} className="oxy-link">
-                  Explore the source
-                </a>
-              ) : (
-                <Link to={url} className="oxy-link">
-                  Learn more
-                </Link>
-              )}
+        <div className="divide-y divide-border">
+          {features.map(({ title, text, icon: Icon }) => (
+            <div
+              key={title}
+              className="oxy-reveal flex gap-4 py-7 first:pt-0 last:pb-0 md:gap-6 md:py-10"
+            >
+              <span className="mt-1 shrink-0 text-primary-text" aria-hidden="true">
+                <Icon width={28} height={28} fill="currentColor" />
+              </span>
+              <div>
+                <h3 className="text-2xl font-medium tracking-tight md:text-3xl">{title}</h3>
+                <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground md:text-lg">
+                  {text}
+                </p>
+              </div>
             </div>
           ))}
         </div>
@@ -307,33 +287,67 @@ export default function InboxPageContent() {
             title: 'Inbosh',
             items: [
               {
-                question: 'What is Inbosh?',
-                answer:
-                  'Inbosh is the email client in the Oxy ecosystem. Open the web app to access your account and see the available features.',
+                question: 'How do I sign in?',
+                answer: (
+                  <>
+                    Open{' '}
+                    <a href={APP_URL} className="underline">
+                      inbo.sh
+                    </a>{' '}
+                    and sign in with your Oxy account. Your email address is your Oxy username
+                    followed by @oxy.so.
+                  </>
+                ),
               },
               {
                 question: 'Is the example connected to my email?',
                 answer:
-                  'No. The interactive illustration uses sample messages to explain reading, searching and replying. It does not send mail or connect to an account.',
+                  'No. The demo uses sample messages. You can search, open a conversation and preview a reply without sending anything.',
+              },
+              {
+                question: 'What can AI help me with?',
+                answer:
+                  'Inbosh can summarise a thread, suggest replies or prepare a daily brief. These features send email content to Oxy to generate an answer.',
+              },
+              {
+                question: 'Where can I find the Android app?',
+                answer: (
+                  <>
+                    Download the signed Android APK from{' '}
+                    <a href={`${SOURCE_URL}/releases`} className="underline">
+                      Inbosh releases on GitHub
+                    </a>
+                    .
+                  </>
+                ),
               },
               {
                 question: 'Where can I follow development?',
-                answer:
-                  'The Inbosh client is source-available at github.com/OxyHQ/inbox. You can explore the code and follow changes there.',
+                answer: (
+                  <>
+                    Read the code for the web and Android apps in the{' '}
+                    <a href={SOURCE_URL} className="underline">
+                      Inbox repository on GitHub
+                    </a>
+                    .
+                  </>
+                ),
               },
             ],
           },
         ]}
-        className="inbox-theme bg-background"
+        className="inbox-theme bg-background py-12 md:py-20"
       />
-      <PageSection spacing="lg" className="inbox-theme bg-primary text-primary-foreground">
-        <h2 className="oxy-title max-w-4xl">
-          Make room for
-          <br />
-          your next conversation.
-        </h2>
-        <a href="https://inbox.oxy.so" className="oxy-link mt-8 text-xl">
-          Open Inbosh <RiArrowRightLine width={24} height={24} fill="currentColor" />
+      <PageSection
+        className="inbox-theme bg-primary text-primary-foreground"
+        innerClassName="flex flex-wrap items-center justify-between gap-6"
+      >
+        <h2 className="oxy-title">Back to your mail.</h2>
+        <a
+          href={APP_URL}
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary-foreground px-6 py-3 font-medium text-primary shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
+        >
+          Open Inbosh <RiArrowRightUpLine width={20} height={20} fill="currentColor" aria-hidden />
         </a>
       </PageSection>
     </>

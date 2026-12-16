@@ -357,7 +357,9 @@ export default defineConfig(({ mode }) => ({
   },
   define: {
     __DEV__: JSON.stringify(mode !== 'production'),
-    'process.env.NODE_ENV': JSON.stringify(mode),
+    'process.env.NODE_ENV': JSON.stringify(mode === 'review' ? 'development' : mode),
+    // Always use the same-origin read-only proxy in the local review session.
+    ...(mode === 'review' ? { 'import.meta.env.VITE_API_URL': JSON.stringify('') } : {}),
   },
   optimizeDeps: {
     // `react-native-svg` ships CommonJS files inside its ESM build
@@ -374,7 +376,7 @@ export default defineConfig(({ mode }) => ({
     // dev mode. For the production build the `oxc` override above handles
     // the JSX in reanimated's `lib/module/` files directly via rolldown.
     //
-    // `debug`, `expo-modules-core`, `fontfaceobserver` and `color` are CJS-only
+    // `debug`, `expo-modules-core` and `color` are CJS-only
     // packages reached through the excluded `@oxy.so/services` subtree below.
     // `exclude` stops Vite prebundling that subtree, so in dev they are served
     // unbundled and `import x from 'cjs-pkg'` fails with "does not provide an
@@ -390,7 +392,6 @@ export default defineConfig(({ mode }) => ({
       'd3-geo',
       'debug',
       'color',
-      'fontfaceobserver',
       'expo-modules-core',
       'expo-image',
       '@expo/vector-icons',
@@ -427,7 +428,24 @@ export default defineConfig(({ mode }) => ({
     host: true,
     forwardConsole: true,
     proxy: {
-      '/api': 'http://localhost:4000',
+      '/api':
+        mode === 'review'
+          ? {
+              target: 'https://website-api.oxy.so',
+              changeOrigin: true,
+              // Only anonymous reads leave this machine. Avoid forwarding
+              // session cookies, bearer tokens or other local request headers.
+              bypass(request) {
+                if (request.method !== 'GET' && request.method !== 'HEAD') return false;
+                request.headers = { accept: 'application/json' };
+              },
+              configure(proxy) {
+                proxy.on('proxyRes', (response) => {
+                  delete response.headers['set-cookie'];
+                });
+              },
+            }
+          : 'http://localhost:4000',
     },
   },
 }));

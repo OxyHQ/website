@@ -697,18 +697,18 @@ const es = {
     buildLinkCode: 'Explorar el código',
     buildLinkTeam: 'Conocer al equipo de Oxy',
     valuesHeading: 'Lo que defendemos.',
-    valueHumanTitle: 'Diseño centrado en las personas.',
+    valueHumanTitle: 'Diseño centrado en las personas',
     valueHumanDescription:
-      'Diseñamos herramientas que dan poder a las personas, no que las manipulan. Cada decisión empieza con una pregunta: ¿esto sirve al usuario?',
-    valueDataTitle: 'Tus datos siguen siendo tuyos.',
+      'Tú eliges qué ver. En Mention puedes fijar tu feed favorito y seguir también a tus amigos de Mastodon.',
+    valueDataTitle: 'Tus datos siguen siendo tuyos',
     valueDataDescription:
-      'Sin intermediarios de datos ni monetización oculta. La privacidad no es una función añadida después: es la base de todo.',
+      'Con Commons revisas cada solicitud de inicio de sesión en el móvil. Tu clave privada se queda en tu dispositivo.',
     valuePurposeTitle: 'IA con propósito.',
     valuePurposeDescription:
       'Cada producto que lanzamos busca impulsar la justicia, la inclusión o la sostenibilidad. Si no mejora lo que importa, no lo construimos.',
-    valueOpenTitle: 'Abierto por defecto.',
+    valueOpenTitle: 'Abierto por defecto',
     valueOpenDescription:
-      'La mayor parte del código de Oxy está disponible bajo la Licencia Breathe 1.0. La transparencia no es opcional: es la forma de ganarse la confianza. Inspecciona el código, haz un fork y mejóralo.',
+      'Publicamos la mayor parte de nuestro código en GitHub bajo la licencia Breathe 1.0. Así puedes ver cómo funcionan nuestras apps.',
     valuePeopleTitle: 'Las personas marcan la diferencia.',
     valuePeopleDescription:
       'La tecnología importa cuando da a las personas más autonomía, conexión y espacio para crecer juntas.',
@@ -737,6 +737,20 @@ const es = {
     aiFeaturesTitle: 'Tecnología con las personas en el centro',
     aiFeaturesDescription:
       'Herramientas abiertas, identidad compartida y tecnología responsable que puedes entender y controlar.',
+    exploreAllApps: 'Explorar todas las apps',
+    readManifesto: 'Leer nuestro manifiesto',
+    appCaptions: {
+      mention: 'Sigue a tus amigos de Mastodon',
+      allo: 'Chatea en privado',
+      homiio: 'Encuentra un lugar donde vivir',
+      mercaria: 'Compra y vende de segunda mano',
+      inbox: 'Organiza tu correo',
+      astro: 'Navega en privado',
+      alia: 'Escribe e investiga con IA',
+      oxyos: 'El sistema operativo de Oxy',
+      wholesale: 'Gestiona tus proveedores',
+      faircoin: 'Una moneda gestionada por la comunidad',
+    },
     appsFeaturesTitle: 'Apps que ponen a las personas primero',
     appsFeaturesDescription:
       'Descubre las apps de Oxy diseñadas para trabajar juntas y darte más opciones, privacidad y control en tu día a día.',
@@ -804,16 +818,16 @@ const es = {
     partnershipCta: 'Participa',
     commonsTitle: 'La app Commons de Oxy',
     commonsDescription:
-      'Una identidad bajo tu control para todo Oxy. Tus claves nunca salen de tu teléfono, así que ninguna empresa puede bloquearte, rastrearte ni vender tus datos.',
+      'Inicia sesión en las apps de Oxy con una clave que guardas en tu móvil. Revisa cada solicitud en Commons y decide si la aceptas.',
     commonsDetails:
-      'Conecta todas tus herramientas, accede a IA de código disponible y únete a una comunidad global que construye tecnología para el bien. Cada producto que creamos está pensado para servir a las personas, no para explotarlas.',
+      '¿Estás en otro dispositivo? Escanea el código QR o introduce el código de acceso en Commons.',
     commonsFree: 'Gratis y con código disponible.',
     appStore: 'Descargar en App Store',
     googlePlay: 'Disponible en Google Play',
     commonsIosSoonTitle: 'Muy pronto en iOS',
     commonsIosSoonBody:
       'Commons todavía no está en la App Store. Ya puedes descargarlo en Google Play y la versión para iOS llegará pronto.',
-    commonsImageAlt: 'Identidad bajo el control del usuario de Oxy en iOS',
+    commonsImageAlt: 'Un móvil con la tarjeta de identidad de Oxy en Commons.',
     faqHeading: 'Preguntas frecuentes.',
     faq1Question: '¿Qué es Oxy?',
     faq1Answer:
@@ -964,8 +978,9 @@ const es = {
   },
   academy: {
     title: 'Academia',
+    contributor: 'Colaborador del curso',
     subtitle:
-      'Cursos breves y prácticos sobre Oxy: desde tu primer inicio de sesión hasta construir sobre la plataforma.',
+      'Aprende a configurar tu cuenta de Oxy, a usar las aplicaciones y a recuperar el acceso a tu cuenta.',
     navLabel: 'Cursos de la Academia',
     searchLabel: 'Buscar cursos y lecciones',
     openMenu: 'Cursos',
@@ -1034,7 +1049,7 @@ const es = {
     notFoundLessonBody: 'Esta lección no existe o se ha movido.',
     backToAcademy: 'Volver a la Academia',
     seoDescription:
-      'Cursos breves sobre Oxy ID, cómo construir sobre la plataforma y cómo ejecutarla por tu cuenta, desde los primeros pasos hasta patrones de producción.',
+      'Aprende a configurar tu cuenta de Oxy, a usar las aplicaciones y a recuperar el acceso a tu cuenta.',
     seoCourseDescription: '{course}, un curso de la Academia de Oxy.',
     seoLessonTitle: '{lesson}, {course}',
   },
@@ -1138,13 +1153,13 @@ const es = {
   codea: {
     seoTitle: 'Codea',
     seoDescription:
-      'Codea — un editor de código moderno y basado en la web para el ecosistema Oxy con asistencia de IA e implementaciones instantáneas.',
+      'Pregunta por tus archivos, recibe sugerencias en línea en VS Code y haz cambios desde la terminal.',
     heroEyebrow: 'Codea',
-    heroTitle: 'Un editor de código moderno para la web.',
+    heroTitle: 'El asistente de programación de Alia para VS Code y la terminal.',
     heroSubtitle:
-      'Escribe, ejecuta y lanza código desde cualquier navegador. Asistencia de IA integrada, implementaciones instantáneas y un espacio de trabajo que te acompaña.',
-    openEditor: 'Abrir editor',
-    getExtension: 'Obtener la extensión',
+      'Pregunta por tus archivos, recibe sugerencias en línea en VS Code y haz cambios desde la terminal.',
+    openEditor: 'Explorar Codea',
+    getExtension: 'Ver extensión',
   },
   astro: {
     seoTitle: 'Navegador Astro',
@@ -1160,11 +1175,11 @@ const es = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      'Una plataforma para modelos de IA, inferencia y productos inteligentes. Una API unificada, un catálogo público de modelos, servicio gestionado y dedicado, y los productos que Oxy construye sobre ella.',
+      'Pregunta a Alia, edita código con Codea o conecta tu aplicación a modelos de IA con Oxy Inference.',
     heroEyebrow: 'Oxy AI',
-    heroTitle: 'Una plataforma para modelos de IA, inferencia y productos inteligentes.',
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Oxy Inference te da una API, una credencial y una factura para cada modelo que Oxy está autorizado a servir. Alia y Codea son lo que construimos sobre ella.',
+      'Pregunta a Alia, edita código con Codea o conecta tu aplicación a modelos de IA con Oxy Inference.',
     availability: {
       available: 'Disponible',
       beta: 'Beta',
@@ -1207,12 +1222,12 @@ const es = {
     quickstart: {
       heading: 'Una URL base, una credencial',
       description:
-        'La API es compatible con OpenAI, así que un cliente existente apunta a ella cambiando dos líneas. Las credenciales se emiten en Oxy Console y se limitan a una aplicación.',
+        'Conecta tu aplicación a Oxy Inference con un cliente compatible con OpenAI. Usa la URL base de Oxy y una clave de API de Oxy Console.',
       tabsLabel: 'Ejemplos de código',
       copy: 'Copiar',
       copied: 'Copiado',
       modelPlaceholderNote:
-        'El identificador de modelo es un marcador: no se publica ningún modelo hasta que se publique el catálogo, y un fragmento que nombrara uno se lo estaría inventando.',
+        'Sustituye <publisher>/<model> por el identificador de un modelo disponible para tu aplicación.',
       advancedHeading: 'Streaming, herramientas y salida estructurada',
       advancedDescription:
         'El primer fragmento sigue siendo lo más corto que funciona. Estas son las tres preguntas siguientes.',
@@ -1228,10 +1243,11 @@ const es = {
     models: {
       seoTitle: 'Modelos de IA',
       seoDescription:
-        'El catálogo público de modelos de Oxy AI: editor, capacidades, regiones de servicio, política de datos, precios y disponibilidad de cada modelo que Oxy está autorizado a servir.',
+        'Aprende a identificar un modelo, elegir una versión y saber qué proveedor procesa tu solicitud.',
       heading: 'Catálogo de modelos',
       lead: 'Cada modelo que Oxy está autorizado a servir públicamente, con el editor, las capacidades, las opciones de servicio, la política y el precio que le aplican.',
-      emptyTitle: 'El catálogo público aún no está publicado',
+      emptyTitle:
+        'La lista de modelos aún no es pública. Solicita acceso para saber qué modelos puedes usar.',
       emptyBody:
         'Oxy Inference está en vista previa privada, y el catálogo de modelos se publica con él. En lugar de listar modelos que nadie puede llamar todavía, esta página se queda vacía hasta que el catálogo sea real.',
       emptySecondary: 'Leer sobre Oxy Inference',
@@ -1310,12 +1326,11 @@ const es = {
     pricing: {
       seoTitle: 'Precios de Oxy Inference',
       seoDescription:
-        'Lo que cuesta Oxy Inference: precios por modelo y por unidad desde la fuente de precios de Oxy, con la versión de precios a la que pertenecen y una estimación para una carga mensual.',
+        'El coste depende del modelo y del uso que hagas de él. Los tokens de entrada y de salida pueden tener tarifas diferentes.',
       heading: 'Precios de inferencia',
-      lead: 'Se cobra por modelo y por unidad. Los precios vienen de la fuente de precios de Oxy con una versión publicada: esta página nunca repite un precio propio.',
+      lead: 'El coste depende del modelo y del uso que hagas de él. Los tokens de entrada y de salida pueden tener tarifas diferentes.',
       aliaHandoffTitle: '¿Buscas los planes de Alia?',
-      aliaHandoffBody:
-        'Alia es un producto con su propia suscripción, vendida por Alia. Sus planes no son precios de inferencia.',
+      aliaHandoffBody: 'Oxy One incluye Alia. El uso de la API se factura aparte.',
       aliaHandoffCta: 'Ver los planes de Alia',
       ecosystemHandoffTitle: '¿Buscas los planes de las apps de Oxy?',
       ecosystemHandoffBody:
@@ -1334,7 +1349,8 @@ const es = {
       estimatorTotal: 'Coste mensual estimado',
       estimatorUnpriced:
         'Sin precio publicado para: {units}. Esas unidades quedan fuera del total en lugar de contarse como gratuitas.',
-      estimatorEmpty: 'Elige un modelo para estimar una carga de trabajo.',
+      estimatorEmpty:
+        'Aún no se han publicado las tarifas de los modelos. Puedes calcular tu consumo mensual de tokens.',
       unitInputToken: 'Entrada',
       unitCachedInputToken: 'Entrada en caché',
       unitOutputToken: 'Salida',
@@ -1353,11 +1369,13 @@ const es = {
       pathSelfServe: 'Pago por uso, autoservicio',
       pathSelfServeBody: 'Añade fondos y emite una credencial en Oxy Console.',
       pathDedicated: 'Capacidad dedicada o reservada',
-      pathDedicatedBody: 'Se cobra por acuerdo, porque es capacidad y no uso.',
+      pathDedicatedBody:
+        'Cuéntanos qué modelos necesitas y cuánto tráfico esperas. Te daremos un presupuesto para la capacidad que reserves.',
       pathAlia: 'Planes de producto de Alia',
-      pathAliaBody: 'Los vende Alia, en Alia.',
+      pathAliaBody: 'Oxy One incluye Alia. El uso de la API se factura aparte.',
       pathEcosystem: 'Planes del ecosistema Oxy',
       pathEcosystemBody: 'Planes mensuales de créditos para tu cuenta Oxy.',
+      monthlyTokens: 'Tokens al mes',
     },
     inference: {
       seoTitle: 'Oxy Inference',
@@ -1381,29 +1399,28 @@ const es = {
     enterprise: {
       seoTitle: 'Oxy AI para organizaciones',
       seoDescription:
-        'Inferencia compartida, gestionada y dedicada para organizaciones: endpoints privados, capacidad reservada, política de región y proveedor, clave propia, facturación y auditoría.',
+        'Compara proveedores, despliegues gestionados y capacidad dedicada. Consulta con Oxy qué opciones tienes para tu organización.',
       heroEyebrow: 'Oxy AI',
-      heroTitle: 'Inferencia que tu revisión de seguridad puede leer.',
+      heroTitle: 'Inferencia para equipos',
       heroSubtitle:
-        'Enrutado compartido, despliegues gestionados o un endpoint privado, con el proveedor, la región y la regla de retención por escrito en lugar de supuestos.',
-      capabilitiesHeading: 'Qué hay sobre la mesa',
-      evaluationHeading: 'Empieza por una evaluación, no por un contrato',
+        '¿Dónde quieres ejecutar tu modelo? Compara las opciones con proveedores externos, infraestructura gestionada por Oxy y capacidad privada para tu equipo.',
+      capabilitiesHeading: 'Prepara tu evaluación',
+      evaluationHeading: 'Cuéntanos qué necesitas',
       evaluationBody:
-        'Una evaluación acotada con los modelos, regiones y restricciones que de verdad necesitas va antes de cualquier compromiso. Cuéntanos la carga de trabajo y te diremos si hoy la plataforma puede servirla.',
+        'Indica qué modelos quieres usar, dónde pueden procesarse las solicitudes y cuándo esperas más tráfico. Veremos qué opciones hay antes de que te comprometas.',
     },
     trust: {
       seoTitle: 'Oxy AI — datos y políticas',
       seoDescription:
-        'Qué hace Oxy con lo que envías, qué hace con ello el proveedor que sirve una petición enrutada, y a cuál de los dos se refiere cada afirmación.',
+        'Conoce cómo procesa Oxy las solicitudes de inferencia, qué depende del proveedor y qué condiciones acuerdas por contrato.',
       heroEyebrow: 'Oxy AI',
-      heroTitle: 'Datos, políticas y qué aplica dónde.',
+      heroTitle: 'Tus datos en Oxy AI',
       scopeOxy: 'Tratamiento propio de Oxy',
       scopeRoute: 'Depende de la ruta',
       scopeContract: 'Se acuerda por contrato',
       reviewedBy: 'Responsable: {owner} · revisar antes del {date}',
-      documentsHeading: 'Los documentos',
-      documentsLead:
-        'Solo los que existen. Un enlace a una política que no se ha escrito es peor que ningún enlace.',
+      documentsHeading: 'Políticas y opciones de cuenta',
+      documentsLead: 'Consulta las condiciones de tu cuenta y los pasos para eliminarla.',
     },
     aliaModels: {
       inDevelopment: 'En desarrollo',
@@ -1413,13 +1430,13 @@ const es = {
   enterprisePage: {
     seoTitle: 'Oxy para organizaciones',
     seoDescription:
-      'Lo que Oxy vende a las organizaciones — IA e inferencia, Oxy ID, la plataforma y los SDK — con el estado real de cada cosa.',
+      'Descubre cómo trabaja un equipo con las aplicaciones de Oxy y explora Oxy ID, las herramientas de desarrollo y la inferencia para tu organización.',
     heroEyebrow: 'Empresas',
-    heroTitle: 'Oxy para organizaciones.',
+    heroTitle: 'Oxy para organizaciones',
     servicesHeading: 'Servicios',
-    contactHeading: 'Habla con alguien que sepa la respuesta',
+    contactHeading: '¿Qué está creando tu equipo?',
     contactBody:
-      'Cuéntanos la carga de trabajo, las restricciones y los plazos. Recibirás una respuesta concreta y no un folleto.',
+      'Cuéntanos en qué punto está tu proyecto y qué necesitas para avanzar. Te ayudaremos a elegir las herramientas adecuadas.',
   },
   contactSales: {
     seoTitle: 'Habla con ventas de Oxy',
@@ -1512,7 +1529,7 @@ const es = {
     inboxDescription: 'Todas tus conversaciones en un solo lugar, en todos los productos Oxy.',
     aliaDescription:
       'Tu asistente de IA privado, inteligente, útil y con la privacidad por delante.',
-    codeaDescription: 'Un editor de código moderno y basado en la web con asistencia de IA.',
+    codeaDescription: 'El asistente de programación de Alia para VS Code y la terminal.',
     homiioDescription: 'Vivienda asequible accesible a través de tecnología abierta.',
     faircoinDescription:
       'Una moneda digital construida para la sostenibilidad y el intercambio justo.',
@@ -2131,11 +2148,11 @@ const es = {
     description:
       'Mention es la red social de Oxy, conectada al Fediverso y a Bluesky. Sigue a personas, comparte publicaciones y participa en conversaciones en la web y en Android.',
     heroTitle: 'Todas tus publicaciones, en un feed inteligente',
-    screensLine1: 'Tu perfil.',
-    screensLine2: 'Tu contenido.',
+    screensLine1: 'Tu feed.',
+    screensLine2: 'Tú eliges.',
     typographyList:
       'Publicaciones. Comunidades. Feeds. Fotos. Encuestas. Directos. Preguntas. Vídeos. Chat.',
-    typographyClosing: 'Todas tus cosas están en Mention.',
+    typographyClosing: 'Únete a la conversación.',
     integrationsSoon: 'Próximamente, más integraciones…',
     uniqueLinkTitle: 'Tu enlace único.',
     uniqueLinkNote: 'Por cierto, los buenos todavía están libres.',

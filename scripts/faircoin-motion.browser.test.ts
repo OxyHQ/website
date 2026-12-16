@@ -80,6 +80,38 @@ try {
     );
     assert.equal(fade.at(-1), top === 1000 ? 0 : 1);
   }
+  // Reversing halfway through the product story should restore its earlier
+  // frames. There is no timer changing the payment example while paused.
+  const fanTop = await page
+    .locator('#possibilities')
+    .evaluate((section) => section.getBoundingClientRect().top + scrollY);
+  const angle = () =>
+    page
+      .locator('[data-fan-card]')
+      .last()
+      .evaluate((card) => {
+        const matrix = new DOMMatrixReadOnly(getComputedStyle(card).transform);
+        return (Math.atan2(matrix.b, matrix.a) * 180) / Math.PI;
+      });
+  await scroll(fanTop - 600);
+  const folded = await angle();
+  await scroll(fanTop);
+  assert((await angle()) > folded + 50, 'the fan opens while scrolling into its chapter');
+  await scroll(fanTop - 600);
+  assert(Math.abs((await angle()) - folded) < 1, 'the fan folds again on the way back');
+  const gridTop = await page
+    .locator('#everyday')
+    .evaluate((section) => section.getBoundingClientRect().top + scrollY);
+  const receipt = page.locator('[data-transfer-receipt]');
+  const opacity = () => receipt.evaluate((node) => Number(getComputedStyle(node).opacity));
+  await scroll(gridTop - 480);
+  assert.equal(await opacity(), 0);
+  await scroll(gridTop);
+  assert.equal(await opacity(), 1);
+  const amount = await page.locator('[data-transfer-amount]').innerText();
+  assert((await receipt.innerText()).includes(amount.trim()));
+  await scroll(gridTop - 480);
+  assert.equal(await opacity(), 0);
   await scroll(4600);
   assert.equal(
     await page
@@ -233,6 +265,8 @@ try {
   await page.reload();
   await page.locator('h1').waitFor();
   assert.equal(await page.getByRole('dialog', { name: 'Welcome to FairCoin' }).count(), 0);
+  assert.equal(await opacity(), 1, 'the static alternative shows the full payment example');
+  assert(Math.abs((await angle()) + 15) < 1, 'the static alternative shows the open fan');
   await page.mouse.wheel(0, 150);
   await page.waitForTimeout(1200);
   assert.equal(await page.evaluate(() => scrollY), 150, 'reduced motion must use native scroll');

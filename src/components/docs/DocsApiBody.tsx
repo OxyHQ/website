@@ -2,12 +2,21 @@ import { Suspense, lazy } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { loaderFor } from './docsApiSpec';
 
-const ApiReferenceReact = lazy(() =>
-  import('@scalar/api-reference-react').then((m) => ({ default: m.ApiReferenceReact })),
-);
+const DocsApiReference = lazy(() => import('./DocsApiReference'));
+
+function LoadingReference() {
+  return (
+    <div>
+      <h1 className="text-2xl font-medium text-foreground">Oxy REST API</h1>
+      <p className="mt-3 text-sm text-muted-foreground" role="status">
+        Loading API reference…
+      </p>
+    </div>
+  );
+}
 
 export function DocsApiBody({ version }: { version: string }) {
-  const specQuery = useQuery({
+  const { data, isError, refetch } = useQuery({
     queryKey: ['docs-api-spec', version],
     queryFn: async () => {
       const loader = loaderFor(version);
@@ -18,29 +27,27 @@ export function DocsApiBody({ version }: { version: string }) {
     staleTime: Infinity,
   });
 
-  const spec = specQuery.data ?? null;
-  const error = specQuery.error instanceof Error ? specQuery.error.message : null;
-
-  if (error) {
+  if (isError) {
     return (
-      <div className="not-prose rounded-2xl border border-border bg-surface p-6">
-        <h2 className="text-lg font-semibold text-foreground mb-1">API reference unavailable</h2>
-        <p className="text-sm text-muted-foreground">
-          Run <code>bun scripts/sync-docs.ts</code> from the website root after generating the
-          OpenAPI document inside <code>packages/api</code>.
+      <div className="rounded-2xl border border-border bg-surface p-6">
+        <h1 className="text-2xl font-medium text-foreground">Oxy REST API</h1>
+        <p className="my-3 text-sm text-muted-foreground" role="alert">
+          The API reference couldn’t load.
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">Detail: {error}</p>
+        <button
+          type="button"
+          className="font-medium text-primary-text hover:underline"
+          onClick={() => void refetch()}
+        >
+          Try again
+        </button>
       </div>
     );
   }
-  if (!spec) {
-    return <div className="text-sm text-muted-foreground">Loading API reference…</div>;
-  }
+  if (!data) return <LoadingReference />;
   return (
-    <div className="-mx-6 lg:-mx-12">
-      <Suspense fallback={<div className="text-sm text-muted-foreground">Loading…</div>}>
-        <ApiReferenceReact configuration={{ content: spec }} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<LoadingReference />}>
+      <DocsApiReference key={version} spec={data} />
+    </Suspense>
   );
 }

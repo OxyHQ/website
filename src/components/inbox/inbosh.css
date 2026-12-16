@@ -1,0 +1,101 @@
+/* The demo stays level. Only the paper behind it moves as the page scrolls. */
+.inbosh-sheets {
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 0.25rem 0.75rem color-mix(in srgb, var(--foreground) 5%, transparent),
+    0 1.5rem 4rem color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.inbosh-sheets::before,
+.inbosh-sheets::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1.5% 2%;
+  border-radius: inherit;
+  background: var(--primary);
+  rotate: 5deg;
+}
+
+.inbosh-sheets::after {
+  rotate: -4deg;
+  background: var(--accent);
+}
+
+.inbosh-envelope {
+  position: relative;
+  margin: clamp(3.25rem, 8vw, 7rem) auto 0;
+  width: min(65%, 19rem);
+  aspect-ratio: 1.55;
+  background: var(--primary);
+  border-radius: 5%;
+  rotate: -8deg;
+}
+
+.inbosh-letter {
+  position: absolute;
+  top: -32%;
+  left: 6%;
+  width: 88%;
+  height: 100%;
+  padding: 8%;
+  border-radius: 5%;
+  background: var(--background);
+  rotate: 5deg;
+  box-shadow: 0 0.5rem 2rem color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.inbosh-envelope::before,
+.inbosh-envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--primary) 72%, var(--card));
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+  z-index: 1;
+}
+
+.inbosh-envelope::after {
+  background: color-mix(in srgb, var(--primary) 88%, var(--card));
+  clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+}
+
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .inbosh-sheets::before,
+    .inbosh-sheets::after {
+      animation: inbosh-stack linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .inbosh-envelope {
+      view-timeline-name: --inbosh-envelope;
+    }
+    .inbosh-letter {
+      animation: inbosh-open linear both;
+      animation-timeline: --inbosh-envelope;
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes inbosh-stack {
+  to {
+    rotate: 0deg;
+  }
+}
+
+@keyframes inbosh-open {
+  from {
+    translate: 0 25%;
+    rotate: 0deg;
+  }
+}

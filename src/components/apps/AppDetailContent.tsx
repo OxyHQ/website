@@ -1,296 +1,328 @@
-import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { RiArrowLeftSLine } from '@oxy.so/bloom/icons/RiArrowLeftSLine';
+import { RiShare2Line } from '@oxy.so/bloom/icons/RiShare2Line';
 import { Link } from '../../lib/navigation';
 import * as Skeleton from '@oxy.so/bloom/skeleton';
-import {
-  useProduct,
-  useProducts,
-  resolveProductCategoryId,
-  type ProductRecord,
-} from '../../api/hooks';
+import { errorStatus } from '../../api/client';
+import { useProduct, useProducts, type ProductRecord } from '../../api/hooks';
 import { getStaticChangelog } from '../../content/changelog-loader';
+import { useTranslation } from '../../lib/i18n';
+import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
 import Button from '../ui/Button';
 import SEO from '../SEO';
+import { publicAppListing } from '../../data/publicAppListing';
 import { APP_CARD_IMAGES } from '../../data/appCardImages';
-import { appActions, appSeoDescription } from '../../data/productSites';
+import { appSocialImage } from '../../data/appSocialImages';
 import StructuredData from '../StructuredData';
+import { appActions, appSeoDescription } from '../../data/productSites';
 import { OXY_ORGANIZATION_REF } from '../../lib/structuredData';
-import AppCard, { AppIcon, categoryLabel } from './AppCard';
+import AppCard, { AppIcon } from './AppCard';
+import { catalogueEntries, categoryKey, categoryLabel, subtitle } from './catalogue';
+import { AppRail } from './AppRail';
+import AlloPreview from './AlloPreview';
 
-/* ──────────────────────────────────────────────
- * /apps/:name
- *
- * The listing page: what the app is, pinned beside the story of what it does.
- *
- * The source template's meta column carries pricing, a star rating and a
- * review count. Oxy publishes none of those, so this one carries what the
- * record knows and what the repositories prove — category, whether it is live,
- * who builds it, and where to read the code.
- * ──────────────────────────────────────────── */
-
-/** Screenshots we actually have, by product. No entry means no gallery. */
 const SCREENSHOTS: Record<string, string[]> = {
   mention: ['/images/screenshots/mention-app.png?v=20261030'],
   alia: ['/images/screenshots/alia-app.png?v=20261030'],
-  inbox: ['/images/screenshots/inbox-app.png?v=20261030'],
+  inbox: ['/images/screenshots/inbox-app.png?v=20261030', '/images/screenshots/inbox-mobile.png'],
   homiio: ['/images/screenshots/homiio-app.png?v=20261030'],
   mercaria: ['/images/screenshots/mercaria-app.png?v=20261030'],
+  astro: ['/images/astro/window.webp', '/images/astro/split.webp', '/images/astro/privacy.webp'],
 };
 
-/**
- * The tracked repository for a product when its canonical name matches after
- * removing punctuation and casing differences.
- */
-function findRepo(product: ProductRecord): { owner: string; name: string } | null {
-  const letters = (value: string) => value.toLowerCase().replace(/[^a-z]/g, '');
-  const wanted = letters(product.productId);
-  const match = getStaticChangelog().repos.find(
-    (repo) => letters(repo.name) === wanted || letters(repo.displayName) === wanted,
-  );
-  return match ? { owner: repoOwner(match.owner), name: match.name } : null;
-}
-
-/** Repos carry their owner; fall back to the org when one is missing. */
-function repoOwner(owner: string): string {
-  return owner || 'OxyHQ';
-}
-
-/** Another site opens beside this one. */
-function newTab(href: string) {
-  return href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
-}
-
-function MetaRow({ label, children }: { label: string; children: React.ReactNode }) {
+function AppShare({ name }: { name: string }) {
+  const { t } = useTranslation();
+  const { copy } = useCopyToClipboard();
+  async function share() {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: name, url });
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
+      }
+    }
+    await copy(url, t('common.linkCopied'));
+  }
   return (
-    <div>
-      <dt className="mb-space-xs text-heading-sm sm:text-heading-xs">{label}</dt>
-      <dd className="text-body-sm text-muted-foreground">{children}</dd>
-    </div>
+    <button
+      type="button"
+      onClick={share}
+      className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 font-medium text-primary-text hover:bg-surface focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      <RiShare2Line width={18} height={18} fill="currentColor" aria-hidden />{' '}
+      {t('storeProduct.share')}
+    </button>
+  );
+}
+
+function ProductPreview({ product }: { product: ProductRecord }) {
+  if (product.productId === 'allo') {
+    return (
+      <>
+        <AlloPreview />
+        <p className="mt-2 text-sm text-muted-foreground">
+          Illustrated with sample conversations and settings.
+        </p>
+      </>
+    );
+  }
+  const shots = SCREENSHOTS[product.productId];
+  const art = appSocialImage(`/apps/${product.productId}`);
+  if (!shots)
+    return art ? (
+      <img alt="" src={art} width={1200} height={630} className="w-full max-w-3xl rounded-3xl" />
+    ) : null;
+  return (
+    <AppRail title="Screenshots" className="sm:auto-cols-[min(90%,42rem)]">
+      {shots.map((src) => (
+        <li key={src}>
+          <a
+            href={src}
+            className="block overflow-hidden rounded-2xl bg-surface focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src={src}
+              alt={`${product.name} ${src.includes('mobile') ? 'on mobile' : 'on desktop'}${product.productId === 'inbox' ? ' with sample messages' : ''}`}
+              className="aspect-[8/5] w-full object-contain"
+              decoding="async"
+            />
+          </a>
+        </li>
+      ))}
+    </AppRail>
   );
 }
 
 export default function AppDetailContent() {
   const { name = '' } = useParams<{ name: string }>();
-  const { data: product, isPending, isError } = useProduct(name);
+  const { t } = useTranslation();
+  const { data: entry, isPending, error, refetch } = useProduct(name);
+  const product = entry && publicAppListing(entry);
   const { data: products = [] } = useProducts({ surface: 'products' });
-
-  const related = useMemo(() => {
-    if (!product) return [];
-    const categoryId = resolveProductCategoryId(product);
-    return products
-      .filter((candidate) => candidate.productId !== product.productId)
-      .filter((candidate) =>
-        categoryId
-          ? resolveProductCategoryId(candidate) === categoryId
-          : candidate.section === product.section,
-      )
-      .slice(0, 4);
-  }, [products, product]);
 
   if (isPending) {
     return (
-      <div className="container py-space-2xl lg:py-space-3xl">
-        <div className="max-w-space-2xl space-y-6">
-          <Skeleton.Box width={96} height={96} borderRadius={12} />
-          <Skeleton.Box width={280} height={40} />
-          <Skeleton.Box width="100%" height={16} />
-          <Skeleton.Box width="80%" height={16} />
-        </div>
+      <div aria-busy="true" className="container space-y-6 py-12 text-foreground">
+        <h1 className="sr-only">{t('common.loading')}</h1>
+        <Skeleton.Box width={110} height={110} borderRadius={24} />
+        <Skeleton.Box width="60%" height={40} />
+        <Skeleton.Box width="100%" height={16} />
       </div>
     );
   }
 
-  if (isError || !product) {
+  if (!product) {
+    const missing = errorStatus(error) === 404;
+    const title = missing ? 'App not found' : 'App details unavailable';
     return (
-      <>
-        <SEO
-          title="App not found"
-          description="This app doesn't exist or has been renamed."
-          canonicalPath={`/apps/${name}`}
-          noIndex
-        />
-        <div className="container py-space-2xl lg:py-space-3xl">
-          <h1 className="text-heading-3xl">App not found.</h1>
-          <p className="pt-6 text-muted-foreground">
-            This app doesn&apos;t exist, or it has been renamed.
-          </p>
-          <p className="pt-8">
-            <Link to="/apps" className="underline underline-offset-4">
-              Browse every app
-            </Link>
-          </p>
-        </div>
-      </>
+      <div className="container space-y-6 py-16 text-foreground">
+        <SEO title={title} description={title} canonicalPath={`/apps/${name}`} noIndex={missing} />
+        <h1 className="text-3xl font-semibold">{title}</h1>
+        {!missing && <Button onClick={() => void refetch()}>Try again</Button>}
+        <p>
+          <Link to="/apps/" className="oxy-link">
+            Browse every app
+          </Link>
+        </p>
+      </div>
     );
   }
 
+  const id = product.productId;
   const category = categoryLabel(product);
-  const repo = findRepo(product);
-  const shots = SCREENSHOTS[product.productId] ?? [];
-  const actions = appActions(product);
+  const categorySlug = categoryKey(product);
+  const related = catalogueEntries(products)
+    .filter(
+      (item) =>
+        item.productId !== id &&
+        item.name !== product.name &&
+        item.lifecycle === 'live' &&
+        categoryKey(item) === categorySlug,
+    )
+    .slice(0, 6);
+  const live =
+    id === 'pay'
+      ? products.find((item) => item.productId === 'peable')?.lifecycle === 'live'
+      : product.lifecycle === 'live';
+  const { primary, secondary } = appActions(product);
+  const actions = [primary];
+  if (secondary && secondary.href.replace(/\/+$/, '') !== primary.href.replace(/\/+$/, '')) {
+    actions.push(secondary);
+  }
+  const repo = getStaticChangelog().repos.find(
+    (item) => item.name.toLowerCase() === id || item.displayName.toLowerCase() === id,
+  );
+  const repoUrl = repo ? `https://github.com/${repo.owner || 'OxyHQ'}/${repo.name}` : null;
+  const release =
+    repo &&
+    getStaticChangelog().entries.find(
+      (entry) =>
+        entry.repoName === repo.name &&
+        entry.repoOwner === repo.owner &&
+        // Alia also publishes SDK and CLI packages out of the app repository.
+        (id !== 'alia' || entry.tagName.startsWith('android-')),
+    );
+  const summary = product.description;
+  const tagline = subtitle(product);
+  const hasPreview = SCREENSHOTS[id] || appSocialImage(`/apps/${id}`);
 
   return (
-    <div className="container my-space-xl md:my-space-2xl lg:my-space-3xl">
+    <div className="container divide-y divide-border/60 pb-12 text-foreground [&>section]:py-8">
       <SEO
         title={`${product.name}, ${category || 'Oxy'}`}
         description={appSeoDescription(product)}
-        canonicalPath={`/apps/${product.productId}`}
-        ogImage={APP_CARD_IMAGES[`/apps/${product.productId}`]}
+        canonicalPath={`/apps/${id}`}
+        ogImage={APP_CARD_IMAGES[`/apps/${id}`]}
       />
       <StructuredData
         data={{
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',
           name: product.name,
-          description: product.description || product.tagline,
+          description: summary || product.tagline,
           applicationCategory: category || undefined,
-          url: `https://oxy.so/apps/${product.productId}/`,
+          url: `https://oxy.so/apps/${id}/`,
           publisher: OXY_ORGANIZATION_REF,
         }}
       />
-
-      <div className="grid grid-cols-12 items-start gap-space-gutter lg:gap-x-space-gutter-lg">
-        {/* ── The app itself, pinned ── */}
-        <div className="col-span-full mb-space-lg lg:sticky lg:top-[calc(var(--site-header-height)+var(--spacing-space-xl))] lg:col-span-3 lg:mb-0">
-          <section className="flex flex-col gap-space-xl xs:flex-row lg:flex-col">
-            <div className="flex grow flex-col gap-space-xl">
-              <div className="flex items-stretch gap-space-md">
-                <figure className="relative size-space-3xl shrink-0 overflow-hidden rounded-radius-8 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.1)] lg:size-space-app-icon-sm">
-                  <AppIcon product={product} />
-                </figure>
-                <div className="flex flex-col justify-center">
-                  <h1 className="text-balance text-heading-lg">{product.name}</h1>
-                </div>
-              </div>
-
-              <dl className="flex flex-col gap-space-xl border-border border-t pt-space-xl">
-                {category && (
-                  <MetaRow label="Category">
-                    <Link to="/apps" className="underline underline-offset-4">
-                      {category}
-                    </Link>
-                  </MetaRow>
-                )}
-                <MetaRow label="Availability">
-                  {product.lifecycle === 'live' ? 'Live' : 'In development'}
-                </MetaRow>
-                <MetaRow label="Built by">
-                  <Link to="/company" className="underline underline-offset-4">
-                    Oxy
-                  </Link>
-                </MetaRow>
-                {repo && (
-                  <MetaRow label="Source">
-                    <a
-                      href={`https://github.com/${repo.owner}/${repo.name}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4"
-                    >
-                      {repo.owner}/{repo.name}
-                    </a>
-                  </MetaRow>
-                )}
-              </dl>
-            </div>
-
-            <div className="flex shrink-0 flex-col gap-space-sm">
-              <Button
-                variant="primary"
-                responsive
-                href={actions.primary.href}
-                // The target is whatever the catalogue holds, which no build
-                // can vouch for: the link audit reports it without failing.
-                data-catalogue-link=""
-                className="w-full"
-                {...newTab(actions.primary.href)}
-              >
-                {actions.primary.label}
-              </Button>
-              {actions.secondary && (
-                <Button
-                  variant="outline"
-                  responsive
-                  href={actions.secondary.href}
-                  data-catalogue-link=""
-                  className="w-full"
-                  {...newTab(actions.secondary.href)}
-                >
-                  {actions.secondary.label}
-                </Button>
-              )}
-            </div>
-          </section>
-        </div>
-
-        {/* ── What it does ── */}
-        <div className="col-span-full lg:col-span-8 lg:pl-8">
-          {shots.length > 0 && (
-            <div className="mb-8 overflow-hidden rounded-sm border border-border">
-              {shots.map((src) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt={`${product.name} in use`}
-                  className="block w-full"
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-              {product.productId === 'inbox' && (
-                <p className="px-4 py-3 text-body-xs text-muted-foreground">
-                  Production interface with example messages.
-                </p>
-              )}
-            </div>
-          )}
-
-          <div className="mb-space-2xl flex flex-col gap-space-lg">
-            {product.tagline && <h2 className="text-pretty text-heading-lg">{product.tagline}</h2>}
-            {product.description && (
-              <p className="text-body-md text-muted-foreground">{product.description}</p>
+      <header className="pt-6 pb-8">
+        <Link
+          to="/apps/"
+          className="mb-6 inline-flex min-h-10 items-center gap-1 font-medium text-primary-text hover:underline"
+        >
+          <RiArrowLeftSLine width={20} height={20} fill="currentColor" aria-hidden /> Apps
+        </Link>
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-4 sm:gap-x-8">
+          <div className="size-[clamp(5rem,22vw,10rem)] text-4xl sm:row-span-2">
+            <AppIcon product={product} />
+          </div>
+          <div className="sm:self-end">
+            <h1 className="text-balance text-3xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">
+              {product.name}
+            </h1>
+            {tagline && (
+              <p className="mt-1 max-w-3xl text-pretty text-muted-foreground sm:text-xl">
+                {tagline}
+              </p>
             )}
           </div>
-
-          <div className="flex flex-col gap-6">
-            <div className="grid grid-cols-4 gap-x-space-gutter border-border border-t pt-space-sm lg:gap-x-space-gutter-lg">
-              <p className="col-span-full text-heading-sm sm:col-span-1 sm:text-heading-xs">
-                Works with
-              </p>
-              <p className="col-span-full text-body-md text-muted-foreground sm:col-span-3">
-                Your Oxy account, on every other app in the ecosystem. One sign-in, one identity,
-                and the same design system underneath.
-              </p>
-            </div>
-            <div className="grid grid-cols-4 gap-x-space-gutter border-border border-t pt-space-sm lg:gap-x-space-gutter-lg">
-              <p className="col-span-full text-heading-sm sm:col-span-1 sm:text-heading-xs">
-                Status
-              </p>
-              <p className="col-span-full text-body-md text-muted-foreground sm:col-span-3">
-                <Link to="/status" className="underline underline-offset-4">
-                  Live health for every service
-                </Link>
-              </p>
-            </div>
+          <div className="col-span-full flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-1 sm:self-start">
+            {actions.map(({ href, label }, index) => {
+              const external = href.startsWith('https://');
+              if (href === '/' || (!external && !/^\/(?!\/)/.test(href))) return null;
+              return (
+                <Button
+                  key={href}
+                  responsive
+                  variant={index === 0 ? 'primary' : 'outline'}
+                  href={href}
+                  data-catalogue-link=""
+                  className="shadow-sm"
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {label}
+                </Button>
+              );
+            })}
+            <AppShare name={product.name} />
           </div>
-
-          {related.length > 0 && (
-            <div className="mt-12 border-border border-t pt-8">
-              <h2 className="mb-space-lg text-heading-xl">More in the ecosystem</h2>
-              <div className="grid grid-cols-1 gap-space-gutter md:grid-cols-2 md:gap-space-gutter-lg">
-                {related.map((item) => (
-                  <AppCard key={item.productId} product={item} />
-                ))}
-              </div>
-              <p className="pt-8">
-                <Link to="/apps" className="underline underline-offset-4">
-                  Browse every app
-                </Link>
-              </p>
-            </div>
-          )}
         </div>
-      </div>
+      </header>
+
+      <dl className="flex divide-x divide-border/60 overflow-x-auto py-5 text-center [overflow-wrap:anywhere] [&>div]:min-w-32 [&>div]:flex-1 [&>div]:px-3 [&_dt]:mb-1 [&_dt]:text-xs [&_dt]:font-semibold [&_dt]:uppercase [&_dt]:tracking-wide [&_dt]:text-muted-foreground [&_dd]:font-medium">
+        <div>
+          <dt>Availability</dt>
+          <dd>{live ? 'Live' : 'In development'}</dd>
+        </div>
+        {category && (
+          <div>
+            <dt>Category</dt>
+            <dd>
+              <Link
+                to={`/apps/?category=${encodeURIComponent(categorySlug)}`}
+                className="hover:underline"
+              >
+                {category}
+              </Link>
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>Developer</dt>
+          <dd>
+            <Link to="/company/" className="hover:underline">
+              Oxy
+            </Link>
+          </dd>
+        </div>
+        {(id === 'allo' || id === 'inbox') && (
+          <div>
+            <dt>Platforms</dt>
+            <dd>Web, Android</dd>
+          </div>
+        )}
+        {repoUrl && (
+          <div>
+            <dt>Source</dt>
+            <dd>
+              <a href={repoUrl} className="hover:underline">
+                GitHub
+              </a>
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      {hasPreview && (
+        <section>
+          <ProductPreview product={product} />
+        </section>
+      )}
+      {summary && summary !== tagline && (
+        <section>
+          <h2 className="mb-3 text-2xl font-semibold tracking-tight">About {product.name}</h2>
+          <p className="max-w-3xl text-lg leading-relaxed">{summary}</p>
+        </section>
+      )}
+
+      {release && repoUrl && (
+        <section>
+          <h2 className="mb-3 text-2xl font-semibold tracking-tight">Version history</h2>
+          <a className="font-medium text-primary-text hover:underline" href={release.htmlUrl}>
+            {release.tagName.startsWith('android-v')
+              ? `Android ${release.tagName.slice('android-v'.length)}`
+              : release.title}
+          </a>
+          <p className="mt-2 text-sm text-muted-foreground">
+            <time dateTime={release.date}>{release.date.slice(0, 10)}</time>
+          </p>
+          <a className="oxy-link mt-2" href={`${repoUrl}/releases`}>
+            All releases
+          </a>
+        </section>
+      )}
+      <section>
+        <h2 className="mb-4 text-2xl font-semibold tracking-tight">Information</h2>
+        <div className="flex flex-wrap gap-x-7 gap-y-3 font-medium text-primary-text [&>a:hover]:underline">
+          <Link to="/transparency/legal/privacy/">Privacy policy</Link>
+          <Link to="/help/">App support</Link>
+          {product.showOnStatus && <Link to="/status/">Service status</Link>}
+        </div>
+      </section>
+      {related.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-2xl font-semibold tracking-tight">You might also like</h2>
+          <div className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <AppCard key={item.productId} product={item} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

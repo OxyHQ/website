@@ -103,7 +103,7 @@ export const aiServices: AiService[] = [
     key: 'managed-inference',
     name: 'Managed Inference',
     summary:
-      'Selected models served on infrastructure Oxy operates, for teams that need the serving path itself to be known rather than routed.',
+      'Oxy runs selected models on its own infrastructure for teams that need to know where requests are processed.',
     audience: 'organizations',
     audienceLabel: 'For teams with placement or policy constraints',
     availability: 'private_preview',
@@ -114,7 +114,7 @@ export const aiServices: AiService[] = [
     key: 'dedicated-inference',
     name: 'Dedicated Inference',
     summary:
-      'Private endpoints and reserved capacity, sized and contracted per organization rather than shared.',
+      'Reserve capacity for your organization with a private endpoint sized for your workload.',
     audience: 'organizations',
     audienceLabel: 'For production workloads with capacity commitments',
     availability: 'private_preview',
@@ -125,7 +125,7 @@ export const aiServices: AiService[] = [
     key: 'alia',
     name: 'Alia',
     summary:
-      'The assistant for people and teams. A product built on the platform, with its own plans and its own surfaces.',
+      'An assistant for people and teams. Use Alia to explore an idea, draft a document or organise your work.',
     audience: 'people',
     audienceLabel: 'For everyone',
     availability: 'available',
@@ -136,7 +136,7 @@ export const aiServices: AiService[] = [
     key: 'codea',
     name: 'Codea',
     summary:
-      'The coding and agent product: a source-available editor and a VS Code extension that read and write real repositories.',
+      'Alia’s coding assistant for VS Code and the terminal. Ask about a file, review a change or get an inline completion.',
     audience: 'people',
     audienceLabel: 'For developers writing code',
     availability: 'available',
@@ -146,7 +146,7 @@ export const aiServices: AiService[] = [
     key: 'alia-models',
     name: 'Alia Models',
     summary:
-      'A future family of Oxy-published models. Nothing is released yet, so there is no artifact, revision, benchmark or date to quote.',
+      'Oxy plans to publish its own family of models. Follow the newsroom for release updates.',
     audience: 'developers',
     audienceLabel: 'For anyone tracking what Oxy publishes itself',
     availability: 'coming_soon',

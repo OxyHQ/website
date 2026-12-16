@@ -1,4 +1,4 @@
-/* Local equivalents for the semantic classes used by the supplied marketing template. */
+/* Mercaria still uses the original shared video hero and type scale. */
 .astro-template .bg-base {
   background-color: var(--color-background);
 }
@@ -11,15 +11,6 @@
   background-color: var(--color-foreground);
 }
 
-.astro-template .text-primary,
-.astro-template [data-color-scheme="dark"] .text-primary {
-  color: var(--color-foreground);
-}
-
-.astro-template .text-secondary {
-  color: var(--color-muted-foreground);
-}
-
 .astro-template .text-light,
 .astro-template [data-color-scheme="dark"] .text-light {
   color: var(--color-foreground);
@@ -29,21 +20,19 @@
   color: var(--color-background);
 }
 
-.astro-template .border-subtle {
-  border-color: color-mix(in srgb, var(--color-foreground) 20%, transparent);
-}
-
-.astro-template .bg-subtle {
-  background-color: color-mix(in srgb, var(--color-foreground) 5%, transparent);
-}
-
 .astro-template .nimbus-headline-xl,
-.astro-template .nimbus-headline-m,
-.astro-template .nimbus-headline-s,
-.astro-template .nimbus-headline-2xs,
-.astro-template .nimbus-body,
-.astro-template .nimbus-body-s,
-.astro-template .nimbus-label-s {
+.astro-template .nimbus-headline-2xs {
+  font-family: var(--font-sans);
+}
+
+.astro-template .nimbus-headline-xl {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.06em;
+}
+
+.astro-template .nimbus-headline-2xs {
   font-family: var(--font-sans);
 }
 
@@ -75,37 +64,6 @@
   letter-spacing: -0.025em;
 }
 
-.astro-template .nimbus-body {
-  font-size: 1.125rem;
-  line-height: 1.45;
-}
-
-.astro-template .nimbus-body-s {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.astro-template .nimbus-label-s {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-}
-
-.astro-template ._root_hbqvj_1 {
-  width: 100%;
-  overflow: hidden;
-}
-
-.astro-template ._track_hbqvj_27 {
-  display: flex;
-  width: max-content;
-}
-
-.astro-template ._segment_hbqvj_40 {
-  display: flex;
-}
-
 .astro-template .astro-hero-background {
   opacity: 0.32;
 }
@@ -122,18 +80,9 @@
   top: 0;
 }
 
-.astro-template .astro-cta-background {
-  opacity: 0.32;
-}
-
-.astro-template [data-astro-parallax] {
-  transform: translate3d(0, var(--astro-parallax-y, 0px), 0);
-  will-change: transform;
-}
-
 .astro-template.astro-motion-ready [data-astro-reveal] {
   opacity: 0;
-  transform: translate3d(0, calc(24px + var(--astro-parallax-y, 0px)), 0);
+  transform: translate3d(0, 24px, 0);
   transition:
     opacity 700ms ease-out,
     transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -142,27 +91,10 @@
 
 .astro-template.astro-motion-ready [data-astro-reveal].astro-is-visible {
   opacity: 1;
-  transform: translate3d(0, var(--astro-parallax-y, 0px), 0);
-}
-
-.astro-template.astro-motion-ready [data-astro-delay="1"] {
-  transition-delay: 90ms;
-}
-
-.astro-template.astro-motion-ready [data-astro-delay="2"] {
-  transition-delay: 180ms;
-}
-
-.astro-template.astro-motion-ready [data-astro-delay="3"] {
-  transition-delay: 270ms;
-}
-
-.astro-template.astro-motion-ready [data-astro-delay="4"] {
-  transition-delay: 360ms;
+  transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .astro-template [data-astro-parallax],
   .astro-template.astro-motion-ready [data-astro-reveal],
   .astro-template.astro-motion-ready [data-astro-reveal].astro-is-visible {
     transform: none;
@@ -170,14 +102,70 @@
   }
 }
 
+.astro-intro {
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(3rem, 8vw, 8rem);
+  background: var(--background);
+}
+.astro-intro picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--background),
+    color-mix(in srgb, var(--background) 86%, transparent) 33%,
+    transparent 75%
+  );
+}
+.astro-mark {
+  mask: url("/images/apps/astro.svg") center / contain no-repeat;
+}
+.astro-band {
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+.astro-window {
+  border-radius: clamp(0.375rem, 1vw, 1rem);
+  box-shadow:
+    0 1.5rem 4rem -1rem color-mix(in srgb, var(--foreground) 23%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+.astro-plate {
+  display: grid;
+  place-items: center;
+  padding: 9%;
+  aspect-ratio: 1.3;
+  border-radius: 1.5rem;
+}
+.astro-previews {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.astro-previews img {
+  width: 100%;
+  grid-area: 1 / 1;
+}
+.astro-previews [aria-hidden="true"] {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .astro-template ._track_hbqvj_27 {
-    animation: astro-template-marquee 60s linear infinite;
+  .astro-previews img {
+    transition: opacity 350ms var(--oxy-ease-out);
+  }
+  @supports (animation-timeline: view()) {
+    .astro-intro .astro-window,
+    .astro-plate .astro-window {
+      animation: astro-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
   }
 }
-
-@keyframes astro-template-marquee {
+@keyframes astro-settle {
+  from {
+    transform: translateY(1.5rem) scale(0.96);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translateY(0) scale(1);
   }
 }

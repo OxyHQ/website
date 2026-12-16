@@ -83,3 +83,90 @@
     scroll-behavior: auto;
   }
 }
+
+/* Native scrolling throughout. In the stacked layout each scene owns its
+   picture, including at high zoom and with motion disabled. */
+.oxy-chapters {
+  display: grid;
+  gap: clamp(3rem, 7vw, 7rem);
+}
+
+.oxy-chapter {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.oxy-chapter-art {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 6 / 5;
+  border-radius: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 56rem) {
+  .oxy-chapter {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: clamp(3rem, 6vw, 7rem);
+  }
+}
+
+.oxy-chapters[data-staged="true"] {
+  --stage-height: min(66svh, 44vw, 42rem);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  grid-template-rows: repeat(var(--chapter-count), minmax(var(--stage-height), 1fr));
+  row-gap: 0;
+  & .oxy-chapter {
+    display: contents;
+  }
+  .oxy-chapter-copy {
+    grid-column: 1;
+    align-self: center;
+    padding-block: 3rem;
+    transition: color var(--oxy-motion-enter) var(--oxy-ease-out);
+  }
+  .oxy-chapter[data-active="true"] h3 {
+    color: var(--primary-text);
+  }
+  .oxy-chapter-art {
+    grid-area: 1 / 2 / -1 / 3;
+    position: sticky;
+    align-self: start;
+    top: calc((100svh - var(--stage-height)) / 2);
+    height: var(--stage-height);
+    aspect-ratio: auto;
+    pointer-events: none;
+  }
+}
+
+/* A hairline in the control's own colour keeps the edge visible on
+   tinted surfaces. Solid CTAs keep Bloom's original treatment. */
+:where(.oxy-landing, .ai-platform, .initiative-page, .tnp-theme, .docs-theme)
+  :is(.values-nav-btn, .oxy-outline-action) {
+  box-shadow:
+    0 0 0 0.5px color-mix(in srgb, var(--foreground) 11%, transparent),
+    0 1px 1px color-mix(in srgb, var(--foreground) 5%, transparent),
+    0 2px 4px color-mix(in srgb, var(--foreground) 4%, transparent);
+  transition:
+    box-shadow var(--oxy-motion-quick) ease,
+    background-color var(--oxy-motion-quick) ease;
+}
+:where(.oxy-landing, .ai-platform, .initiative-page, .tnp-theme, .docs-theme)
+  :is(.values-nav-btn, .oxy-outline-action):active {
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+.oxy-landing .values-nav-btn {
+  background: var(--card);
+  border-color: transparent;
+}
+.oxy-landing .values-nav-btn:hover {
+  background: var(--surface);
+}
+.oxy-landing .values-nav-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}

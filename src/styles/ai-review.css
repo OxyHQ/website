@@ -1,0 +1,89 @@
+.ai-scope-index a {
+  display: grid;
+  grid-template-columns: min(18%, 5.5rem) minmax(0, 1fr) auto;
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: center;
+  padding-block: clamp(1.25rem, 2vw, 2rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.ai-scope-index a:is(:hover, :focus-visible) {
+  color: var(--primary-text);
+}
+
+.ai-scope-index a > svg:first-child {
+  width: 100%;
+  color: var(--primary);
+}
+
+.ai-scope-index a:nth-child(2) > svg:first-child {
+  color: var(--chart-5);
+}
+
+.ai-scope-index a:nth-child(3) > svg:first-child {
+  color: var(--chart-6);
+}
+
+.ai-policy-links {
+  background: color-mix(in srgb, var(--primary) 9%, var(--background));
+}
+
+@media (min-width: 56rem) {
+  .ai-directory > .container {
+    display: grid;
+    align-items: start;
+    gap: clamp(3rem, 6vw, 6rem);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  }
+
+  .ai-directory > .container > div {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 56rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+  .ai-directory > .container > header {
+    position: sticky;
+    top: calc(var(--site-header-occlusion-bottom) + 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ai-scope-index a > svg:first-child {
+    transition: rotate var(--oxy-motion-enter) var(--oxy-ease-out);
+  }
+
+  .ai-scope-index a:is(:hover, :focus-visible) > svg:first-child {
+    rotate: 45deg;
+  }
+}
+
+.ai-inference-paths {
+  display: block;
+  width: min(100%, 42rem, 80svh);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ai-inference-paths g {
+      animation: ai-threads-collect linear both;
+      animation-timeline: view();
+      animation-range: exit 10% exit 100%;
+    }
+  }
+}
+
+@keyframes ai-threads-collect {
+  from {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: -80;
+  }
+}

@@ -1,35 +1,17 @@
-@font-face {
-  font-family: "Peable Display";
-  src: url("/fonts/peable/display.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Peable Text";
-  src: url("/fonts/peable/text.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Peable Text";
-  src: url("/fonts/peable/text-medium.woff2") format("woff2");
-  font-weight: 500 700;
-  font-display: swap;
-}
 .peable-page {
-  font-family: "Peable Text", Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
 }
 .peable-page .peable-display {
-  font-family: "Peable Display", Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 1.02;
 }
 .peable-page :is(a, button, summary):focus-visible {
-  outline: 2px solid var(--secondary);
-  outline-offset: 5px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 .peable-page section[id] {
   scroll-margin-top: calc(var(--site-header-height) + 32px);
@@ -40,22 +22,7 @@
 .peable-scrollbar::-webkit-scrollbar {
   display: none;
 }
-.peable-marquee {
-  animation: peable-marquee 65s linear infinite;
-}
-.peable-marquee:hover,
-.peable-marquee:focus-within {
-  animation-play-state: paused;
-}
-@keyframes peable-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .peable-marquee {
-    animation: none;
-  }
   .peable-page *,
   .peable-page *::before,
   .peable-page *::after {
@@ -72,6 +39,11 @@
   transition: opacity 400ms cubic-bezier(0, 0, 0.2, 1);
 }
 
+.peable-hero-content {
+  min-height: inherit;
+  padding-block: calc(var(--site-header-height) + var(--site-header-banner-visible-height) + 2rem)
+    clamp(3rem, 10svh, 8rem);
+}
 /* The first viewport folds into the mosaic over 60svh of native scrolling. */
 .peable-hero[data-motion="true"] {
   height: 160svh;
@@ -83,6 +55,7 @@
   height: 100svh;
   min-height: 660px;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 .peable-hero[data-motion="true"] .peable-hero-primary,
 .peable-hero[data-motion="true"] .peable-hero-mosaic {
@@ -99,9 +72,6 @@
   transform-origin: center;
   will-change: transform, clip-path;
 }
-.peable-hero[data-motion="true"] .peable-hero-media button {
-  pointer-events: auto;
-}
 .peable-hero[data-motion="true"] .peable-hero-mosaic [data-tile="11"] img {
   opacity: 0;
 }
@@ -114,7 +84,7 @@
 @media (max-width: 767px) {
   .peable-hero[data-motion="true"] .peable-hero-mosaic {
     width: 200%;
-    margin-left: -50%;
+    margin-inline-start: -50%;
   }
   .peable-hero[data-motion="true"] .peable-hero-mosaic h2 {
     max-width: 85vw;
@@ -213,4 +183,83 @@
   );
   padding-inline: var(--peable-carousel-gutter);
   scroll-padding-inline: var(--peable-carousel-gutter);
+}
+.peable-hero-shade {
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--background) 72%, transparent),
+      transparent 28%,
+      color-mix(in srgb, var(--background) 86%, transparent)
+    ),
+    linear-gradient(to right, color-mix(in srgb, var(--background) 52%, transparent), transparent);
+}
+.peable-scrollbar {
+  padding-block: 0.5rem;
+}
+.peable-scrollbar a:focus-visible {
+  outline-offset: -2px;
+}
+.peable-preview {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+.peable-preview[data-kind="reader"] {
+  background: color-mix(in srgb, var(--success) 18%, var(--background));
+}
+.peable-preview[data-kind="link"] {
+  background: color-mix(in srgb, var(--secondary) 18%, var(--background));
+}
+.peable-preview[data-kind="orbit"] {
+  background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+}
+.peable-preview::after {
+  content: "Example";
+  position: absolute;
+  bottom: 0.6rem;
+  inset-inline-end: 1rem;
+  font-size: 0.75rem;
+}
+.peable-sheet,
+.peable-reader {
+  box-shadow: 0 3cqw 6cqw -2cqw color-mix(in srgb, var(--foreground) 18%, transparent);
+  font-family: var(--font-sans);
+  font-size: 3.6cqw;
+  line-height: 1.2;
+  border-radius: 5cqw;
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: 5cqw;
+  transition: transform 450ms var(--oxy-ease-out);
+}
+.peable-reader {
+  width: 58%;
+  padding: 2cqw 2cqw 0;
+  background: var(--foreground);
+  transform: rotate(-7deg);
+}
+.peable-amount {
+  font-size: 8cqw;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peable-scrollbar a:is(:hover, :focus-visible) :is(.peable-sheet, .peable-reader) {
+    transform: translateY(-2cqw);
+  }
+}
+.peable-chapter {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  height: 100%;
+}
+.peable-chapter .peable-preview {
+  width: min(100cqh, 100cqw);
 }

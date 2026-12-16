@@ -39,7 +39,7 @@ export function magneticScroll(root: HTMLElement, sections: HTMLElement[]) {
       'input, textarea, select, [contenteditable="true"], [role="dialog"], [data-lenis-prevent]',
     );
   const wheel = (event: WheelEvent) => {
-    if (!root.contains(event.target as Node)) return;
+    if (event.defaultPrevented || !root.contains(event.target as Node)) return;
     if (
       event.ctrlKey ||
       interactive(event.target) ||
@@ -56,7 +56,12 @@ export function magneticScroll(root: HTMLElement, sections: HTMLElement[]) {
     go(currentIndex() + (event.deltaY > 0 ? 1 : -1));
   };
   const key = (event: KeyboardEvent) => {
-    if (event.target instanceof Element && event.target.closest('header, nav')) return;
+    if (
+      event.defaultPrevented ||
+      (event.target instanceof Element &&
+        event.target.closest('header, nav, button, [role="slider"]'))
+    )
+      return;
     if (event.altKey || event.metaKey || event.ctrlKey || interactive(event.target)) return;
     if (
       scrollY >= offset(last) - 5 ||
@@ -80,11 +85,13 @@ export function magneticScroll(root: HTMLElement, sections: HTMLElement[]) {
     previousY = y;
   };
   const touchStart = (event: TouchEvent) => {
-    touchY = event.touches[0]?.clientY;
+    touchY = event.touches.length === 1 ? event.touches[0].clientY : undefined;
   };
   const touchMove = (event: TouchEvent) => {
     const y = event.touches[0]?.clientY;
     if (
+      event.defaultPrevented ||
+      event.touches.length !== 1 ||
       y === undefined ||
       touchY === undefined ||
       interactive(event.target) ||

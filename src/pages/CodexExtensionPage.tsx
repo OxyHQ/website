@@ -1,30 +1,16 @@
-import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
-import Button from '../components/ui/Button';
-import CodexExtensionContent from '../components/codea/CodexExtensionPage';
+import CodeaExtensionContent from '../components/codea/CodexExtensionPage';
+import { CODEA_EXTENSION_SEO } from '../data/codea';
 
 export default function CodexExtensionPage() {
   return (
     <PageShell
-      seo={{
-        title: 'Codea for VS Code',
-        description:
-          "Bring Codea's source-available assistant into the editor you already use: reviews, refactors and completions, free to inspect and extend.",
-        canonicalPath: '/codea/extension',
-      }}
-      className="bg-background"
-      navbar={
-        <Navbar
-          rightActions={
-            <Button variant="primary" href="/codea">
-              Codea Studio
-            </Button>
-          }
-        />
-      }
+      seo={CODEA_EXTENSION_SEO}
+      className="bg-background text-foreground"
       mainClassName="flex-1"
+      hideFooterDivider
     >
-      <CodexExtensionContent />
+      <CodeaExtensionContent />
     </PageShell>
   );
 }

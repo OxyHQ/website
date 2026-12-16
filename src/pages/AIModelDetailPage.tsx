@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
-import Navbar from '../components/layout/Navbar';
+import { Link } from '../lib/navigation';
+import '../styles/ai-platform.css';
+import ModelIdGuide from '../components/ai/platform/ModelIdGuide';
+import { quickstartSamples } from '../data/ai/quickstart';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
 import Button from '../components/ui/Button';
@@ -10,9 +13,9 @@ import { CatalogFreshness } from '../components/ai/platform/CatalogNotice';
 import { useTranslation } from '../lib/i18n';
 import { useCatalog } from '../lib/ai/useCatalog';
 import { modelIdFromParams, modelPath } from '../lib/ai/modelId';
-import { displayPrice, isPerMillionUnit } from '../lib/ai/estimator';
+import { displayPrice, isPerMillionUnit, priceUnitLabelKey } from '../lib/ai/estimator';
 import { ctaIntentFor, isPurchasable } from '../lib/ai/availability';
-import { consoleLinks, INFERENCE_API_BASE } from '../data/ai/taxonomy';
+import { consoleLinks } from '../data/ai/taxonomy';
 import {
   deploymentsForEntry,
   findEntry,
@@ -39,7 +42,16 @@ export default function AIModelDetailPage() {
   if (!entry) return <NotInCatalogue id={id} />;
 
   const deployments = deploymentsForEntry(catalog, entry);
-  const regions = [...new Set(deployments.map((deployment) => deployment.region))];
+  const selfService = entry.commercial === 'public_payg' && isPurchasable(entry.availability);
+  const preview =
+    entry.availability === 'private_preview' ||
+    (entry.commercial === 'private_preview' && isPurchasable(entry.availability));
+  // Only hand out runnable code for text models. Unusual IDs still appear
+  // verbatim on the page, but never get interpolated into a shell command.
+  const showExample =
+    entry.capabilities.includes('text') &&
+    (isPurchasable(entry.availability) || preview) &&
+    /^[a-zA-Z0-9_./:@~-]+$/.test(entry.id);
   const intent = ctaIntentFor(entry.availability);
   const publisher = publisherName(catalog, entry.publisherId);
 
@@ -50,86 +62,114 @@ export default function AIModelDetailPage() {
         description: entry.description.slice(0, 300),
         canonicalPath: modelPath(entry.id) ?? '/ai/models',
       }}
-      navbar={<Navbar />}
-      mainClassName="flex-1"
+      mainClassName="ai-platform flex-1"
     >
       <ModelStructuredData catalog={catalog} entry={entry} />
-      <section className="container pt-10 pb-8">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
-            {entry.kind === 'routing_profile'
-              ? t('ai.models.typeRoutingProfile')
-              : t('ai.models.typeModel')}
-          </span>
-          <AvailabilityBadge availability={entry.availability} />
-        </div>
-        <h1 className="mt-4 text-heading-responsive-lg text-balance text-foreground">
-          {entry.name}
-        </h1>
-        <p className="mt-2 text-muted-foreground">{publisher}</p>
-        <p className="mt-1 font-mono text-sm text-muted-foreground">
-          <span className="sr-only">{t('ai.model.canonicalId')}: </span>
-          {entry.id}
-        </p>
-        {entry.kind === 'routing_profile' && (
-          <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-            {t('ai.models.routingProfileNote')}
-          </p>
-        )}
-        <p className="mt-6 max-w-3xl text-pretty text-lg text-foreground/80">{entry.description}</p>
+      <section className="bg-surface">
+        <div className={`container ai-band ${showExample ? 'ai-split' : ''}`}>
+          <div>
+            <Link to="/ai/models" className="ai-link mb-4">
+              {t('ai.model.backToCatalogue')}
+            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-medium text-muted-foreground">
+                {entry.kind === 'routing_profile'
+                  ? t('ai.models.typeRoutingProfile')
+                  : t('ai.models.typeModel')}
+              </span>
+              <AvailabilityBadge availability={entry.availability} />
+            </div>
+            <h1 className="ai-title mt-4">{entry.name}</h1>
+            <p className="mt-2 text-muted-foreground">{publisher}</p>
+            <p dir="ltr" className="mt-2 font-mono text-sm text-muted-foreground">
+              <span className="sr-only">{t('ai.model.canonicalId')}: </span>
+              {entry.id}
+            </p>
+            {entry.kind === 'routing_profile' && (
+              <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+                {t('ai.models.routingProfileNote')}
+              </p>
+            )}
+            <p className="mt-6 max-w-3xl text-pretty text-lg text-foreground/80">
+              {entry.description}
+            </p>
 
-        {entry.deprecation && (
-          <div className="mt-6 max-w-3xl rounded-2xl border border-border bg-muted p-5" role="note">
-            <p className="text-base text-foreground">{t('ai.model.deprecated')}</p>
-            {entry.deprecation.sunsetAt && (
-              <p className="mt-1 text-sm text-muted-foreground">
-                {t('ai.model.sunset', { date: entry.deprecation.sunsetAt })}
-              </p>
+            {entry.deprecation && (
+              <div className="mt-6 max-w-3xl rounded-2xl bg-card p-5" role="note">
+                <p className="text-base text-foreground">{t('ai.model.deprecated')}</p>
+                {entry.deprecation.sunsetAt && (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {t('ai.model.sunset', { date: entry.deprecation.sunsetAt })}
+                  </p>
+                )}
+                {entry.deprecation.replacementId && (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {t('ai.model.replacement', { model: entry.deprecation.replacementId })}
+                  </p>
+                )}
+                {entry.deprecation.note && (
+                  <p className="mt-1 text-sm text-muted-foreground">{entry.deprecation.note}</p>
+                )}
+              </div>
             )}
-            {entry.deprecation.replacementId && (
-              <p className="mt-1 text-sm text-muted-foreground">
-                {t('ai.model.replacement', { model: entry.deprecation.replacementId })}
-              </p>
-            )}
-            {entry.deprecation.note && (
-              <p className="mt-1 text-sm text-muted-foreground">{entry.deprecation.note}</p>
-            )}
+
+            <div className="ai-actions">
+              {selfService && (
+                <Button href={consoleLinks.createCredential}>
+                  {t(intent === 'try_beta' ? 'ai.cta.tryBeta' : 'ai.cta.startBuilding')}
+                </Button>
+              )}
+              {preview && (
+                <Button
+                  href={`/contact/sales?interest=oxy_inference&model=${encodeURIComponent(entry.id)}`}
+                >
+                  {t('ai.cta.requestAccess')}
+                </Button>
+              )}
+              {(preview ||
+                selfService ||
+                (entry.commercial === 'enterprise' && isPurchasable(entry.availability))) && (
+                <Link to="/contact/sales?interest=dedicated_inference" className="ai-link">
+                  {t('ai.cta.requestEvaluation')}
+                </Link>
+              )}
+              {intent === 'see_replacement' &&
+                entry.deprecation?.replacementId &&
+                findEntry(catalog, entry.deprecation.replacementId) && (
+                  <Link
+                    to={modelPath(entry.deprecation.replacementId) ?? '/ai/models'}
+                    className="ai-link"
+                  >
+                    {t('ai.cta.seeReplacement')}
+                  </Link>
+                )}
+            </div>
+            <div className="mt-4">
+              <CatalogFreshness catalog={catalog} />
+            </div>
           </div>
-        )}
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          {isPurchasable(entry.availability) ? (
-            <Button href={consoleLinks.createCredential}>{t('ai.cta.startBuilding')}</Button>
-          ) : (
-            intent !== 'none' && (
-              <Button
-                href={`/contact/sales?interest=oxy_inference&model=${encodeURIComponent(entry.id)}`}
-              >
-                {t('ai.cta.requestAccess')}
-              </Button>
-            )
+          {showExample && (
+            <CodeSampleTabs
+              className="ai-example"
+              caption={t('ai.model.exampleHeading')}
+              samples={quickstartSamples.map((sample) => ({
+                ...sample,
+                code: sample.code.replace('<publisher>/<model>', entry.id),
+              }))}
+            />
           )}
-          <Button href="/ai/models" variant="outline">
-            {t('ai.model.backToCatalogue')}
-          </Button>
-          <Button href="/contact/sales?interest=dedicated_inference" variant="ghost">
-            {t('ai.cta.requestEvaluation')}
-          </Button>
-        </div>
-        <div className="mt-6">
-          <CatalogFreshness catalog={catalog} />
         </div>
       </section>
 
-      <div className="container grid gap-10 pb-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-10">
+      <div className="container ai-band grid gap-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-20">
+        <div className="flex min-w-0 flex-col gap-12">
           {entry.capabilities.length > 0 && (
             <Block heading={t('ai.model.capabilities')}>
               <ul className="flex flex-wrap gap-2">
                 {entry.capabilities.map((capability) => (
                   <li
                     key={capability}
-                    className="rounded-full border border-border bg-surface px-3 py-1 text-sm text-foreground"
+                    className="rounded-full bg-surface px-4 py-2 text-sm text-foreground"
                   >
                     {capability.replace(/_/g, ' ')}
                   </li>
@@ -181,59 +221,43 @@ export default function AIModelDetailPage() {
             {deployments.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t('ai.model.noDeployments')}</p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] border-collapse text-sm">
-                  <caption className="sr-only">{t('ai.model.serving')}</caption>
-                  <thead>
-                    <tr className="border-b border-border text-left text-muted-foreground">
-                      <th scope="col" className="py-2 pe-4 font-normal">
-                        {t('ai.models.filterProvider')}
-                      </th>
-                      <th scope="col" className="py-2 pe-4 font-normal">
-                        {t('ai.model.regions')}
-                      </th>
-                      <th scope="col" className="py-2 pe-4 font-normal">
-                        {t('ai.model.retention')}
-                      </th>
-                      <th scope="col" className="py-2 font-normal">
-                        {t('ai.model.training')}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {deployments.map((deployment) => (
-                      <tr key={deployment.id} className="border-b border-border/60">
-                        <th
-                          scope="row"
-                          className="py-2 pe-4 text-start font-normal text-foreground"
-                        >
-                          {catalog.providers.find((p) => p.id === deployment.providerId)?.name ??
-                            deployment.providerId}
-                        </th>
-                        <td className="py-2 pe-4 text-foreground">{deployment.region}</td>
-                        <td className="py-2 pe-4 text-foreground">
-                          {t(`ai.model.retention${capitalise(deployment.dataPolicy.retention)}`)}
-                          {deployment.dataPolicy.retentionWindowDays !== undefined &&
-                            ` · ${deployment.dataPolicy.retentionWindowDays}d`}
-                        </td>
-                        <td className="py-2 text-foreground">
-                          {t(
-                            `ai.model.training${trainingKey(deployment.dataPolicy.trainsOnContent)}`,
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            {regions.length > 0 && (
-              <p className="mt-3 text-sm text-muted-foreground">
-                {t('ai.model.regions')}: {regions.join(', ')}
-              </p>
-            )}
-            {deployments.some((deployment) => deployment.dataPolicy.zeroRetentionAvailable) && (
-              <p className="mt-2 text-sm text-success-text">{t('ai.model.zeroRetention')}</p>
+              <ul className="grid gap-6">
+                {deployments.map(({ id, providerId, region, dataPolicy, availability }) => (
+                  <li key={id} className="rounded-3xl bg-surface p-5 sm:p-7">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                      <code>{id}</code>
+                      <AvailabilityBadge availability={availability} />
+                    </div>
+                    <dl>
+                      <Row
+                        label={t('ai.models.filterProvider')}
+                        value={
+                          catalog.providers.find((p) => p.id === providerId)?.name ?? providerId
+                        }
+                      />
+                      <Row label={t('ai.models.filterRegion')} value={region} />
+                      <Row
+                        label={t('ai.model.retention')}
+                        value={
+                          t(`ai.model.retention${capitalise(dataPolicy.retention)}`) +
+                          (dataPolicy.retentionWindowDays !== undefined
+                            ? ` · ${dataPolicy.retentionWindowDays}d`
+                            : '')
+                        }
+                      />
+                      <Row
+                        label={t('ai.model.training')}
+                        value={t(`ai.model.training${trainingKey(dataPolicy.trainsOnContent)}`)}
+                      />
+                    </dl>
+                    {dataPolicy.zeroRetentionAvailable && (
+                      <p className="mt-3 text-sm text-success-text">
+                        {t('ai.model.zeroRetention')}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
             )}
           </Block>
 
@@ -245,7 +269,9 @@ export default function AIModelDetailPage() {
                 {entry.prices.map((price) => (
                   <Row
                     key={`${price.unit}-${price.deploymentId ?? 'any'}`}
-                    label={t(`ai.pricing.unit${pascal(price.unit)}`)}
+                    label={[t(priceUnitLabelKey(price.unit)), price.deploymentId]
+                      .filter(Boolean)
+                      .join(' · ')}
                     value={`$${displayPrice(price)} ${
                       isPerMillionUnit(price.unit)
                         ? t('ai.pricing.perMillion')
@@ -266,42 +292,20 @@ export default function AIModelDetailPage() {
               </ul>
             </Block>
           )}
-
-          <Block heading={t('ai.model.exampleHeading')}>
-            <CodeSampleTabs
-              samples={[
-                {
-                  key: 'curl',
-                  label: 'cURL',
-                  language: 'bash',
-                  code: `curl ${INFERENCE_API_BASE}/chat/completions \\
-  -H "Authorization: Bearer $OXY_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "model": "${entry.id}",
-    "messages": [{ "role": "user", "content": "Hello." }]
-  }'`,
-                },
-              ]}
-            />
-          </Block>
         </div>
-
-        <aside className="flex flex-col gap-6">
-          <div className="rounded-2xl border border-border bg-card p-5">
-            <h2 className="text-base text-foreground">{t('ai.model.dataPolicy')}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Retention and training are properties of the route that serves a request, listed per
-              deployment above.
+        <aside className="ai-detail-aside flex min-w-0 flex-col gap-5">
+          <section>
+            <h2 className="text-xl font-medium">{t('ai.model.dataPolicy')}</h2>
+            <p className="mt-3 text-muted-foreground">
+              Each serving route can have a different policy for retention and training.
             </p>
-            <Button href="/ai/trust" variant="ghost" className="mt-3">
+            <Link to="/ai/trust" className="ai-link mt-3">
               {t('ai.trust.seoTitle')}
-            </Button>
-          </div>
-
+            </Link>
+          </section>
           {(entry.license || entry.attribution || entry.baseModelId) && (
-            <div className="rounded-2xl border border-border bg-card p-5">
-              <h2 className="text-base text-foreground">{t('ai.model.licence')}</h2>
+            <section>
+              <h2 className="text-xl font-medium">{t('ai.model.licence')}</h2>
               <dl className="mt-2 flex flex-col gap-2 text-sm">
                 {entry.license && <Row label={t('ai.model.licence')} value={entry.license} />}
                 {entry.attribution && (
@@ -311,12 +315,12 @@ export default function AIModelDetailPage() {
                   <Row label={t('ai.model.provenance')} value={entry.baseModelId} />
                 )}
               </dl>
-            </div>
+            </section>
           )}
 
           {(entry.modelCardUrl || entry.evaluationsUrl) && (
-            <div className="rounded-2xl border border-border bg-card p-5">
-              <h2 className="text-base text-foreground">{t('ai.model.modelCard')}</h2>
+            <section>
+              <h2 className="text-xl font-medium">{t('ai.model.modelCard')}</h2>
               <ul className="mt-2 flex flex-col gap-1 text-sm">
                 {entry.modelCardUrl && (
                   <li>
@@ -341,7 +345,7 @@ export default function AIModelDetailPage() {
                   </li>
                 )}
               </ul>
-            </div>
+            </section>
           )}
         </aside>
       </div>
@@ -361,18 +365,18 @@ function NotInCatalogue({ id }: { id: string }) {
         // URL: the page is a correct answer to a wrong request, not a document.
         noIndex: true,
       }}
-      navbar={<Navbar />}
-      mainClassName="flex-1"
+      mainClassName="ai-platform flex-1"
     >
-      <section className="container flex flex-col items-start gap-4 py-24">
-        <h1 className="text-heading-responsive-md text-foreground">
-          {t('ai.model.notFoundTitle')}
-        </h1>
-        <p className="max-w-xl text-muted-foreground">{t('ai.model.notFoundBody')}</p>
-        <p className="font-mono text-sm text-muted-foreground">{id}</p>
-        <Button href="/ai/models" variant="outline">
-          {t('ai.model.backToCatalogue')}
-        </Button>
+      <section className="container ai-intro ai-split">
+        <div className="flex flex-col items-start gap-5">
+          <h1 className="ai-title">{t('ai.model.notFoundTitle')}</h1>
+          <p className="max-w-xl text-muted-foreground">{t('ai.model.notFoundBody')}</p>
+          <p className="font-mono text-sm text-muted-foreground">{id}</p>
+          <Button href="/ai/models" variant="outline">
+            {t('ai.model.backToCatalogue')}
+          </Button>
+        </div>
+        <ModelIdGuide />
       </section>
     </PageShell>
   );
@@ -386,9 +390,11 @@ function NotInCatalogue({ id }: { id: string }) {
  * the thing is free, and search engines read it as one.
  */
 function ModelStructuredData({ catalog, entry }: { catalog: PublicCatalog; entry: CatalogEntry }) {
-  const inputPrice = entry.prices.find((price) => price.unit === 'input_token');
+  const inputPrice = entry.prices.find(
+    (price) => price.unit === 'input_token' && !price.deploymentId,
+  );
   const offer =
-    isPurchasable(entry.availability) && inputPrice
+    entry.commercial === 'public_payg' && isPurchasable(entry.availability) && inputPrice
       ? {
           offers: {
             '@type': 'Offer',
@@ -418,15 +424,15 @@ function ModelStructuredData({ catalog, entry }: { catalog: PublicCatalog; entry
 function Block({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="text-xl text-foreground">{heading}</h2>
-      <div className="mt-3">{children}</div>
+      <h2 className="text-heading-responsive-sm">{heading}</h2>
+      <div className="mt-5">{children}</div>
     </section>
   );
 }
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-border/60 py-1.5">
+    <div className="flex justify-between gap-4 py-2">
       <dt className="text-muted-foreground">{label}</dt>
       <dd className="text-end text-foreground">{value}</dd>
     </div>
@@ -435,13 +441,6 @@ function Row({ label, value }: { label: string; value: string }) {
 
 function capitalise(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
-function pascal(value: string): string {
-  return value
-    .split('_')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join('');
 }
 
 function trainingKey(value: string): string {

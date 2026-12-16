@@ -1,0 +1,250 @@
+.initiative-page :is(section, [id]) {
+  scroll-margin-top: calc(var(--site-header-occlusion-bottom) + 1.5rem);
+}
+.initiative-page a:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 5px;
+}
+.initiative-intro {
+  --nav-inset: calc(var(--site-header-height) + var(--site-header-banner-visible-height));
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: clip;
+  min-height: min(100svh, 68rem);
+  padding-block: calc(var(--nav-inset) + 1.5rem) 2rem;
+  background: var(--card);
+}
+.initiative-wheel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(90vw, clamp(39rem, 79svh, 53rem));
+  container-type: inline-size;
+}
+.initiative-hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(46cqi, 24rem);
+  text-align: center;
+  z-index: 1;
+}
+.initiative-hub .oxy-display {
+  font-size: clamp(2.5rem, 8cqi, 4rem);
+  line-height: 1;
+}
+.initiative-hub p {
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 2.35cqi, 1.2rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.initiative-dial {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  aspect-ratio: 1;
+  width: 100%;
+  direction: ltr;
+}
+.initiative-hub,
+.initiative-dial {
+  grid-area: 1 / 1;
+}
+.initiative-dial::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -70%;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle closest-side,
+    transparent 0 calc(8.333% - 1px),
+    color-mix(in srgb, var(--foreground) 9%, transparent) calc(8.333% - 1px) 8.333%
+  );
+  mask: radial-gradient(
+    circle closest-side,
+    transparent 0 41%,
+    var(--foreground) 42% 66%,
+    transparent
+  );
+}
+.initiative-dial > a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: none;
+  --offset-x: -2cqi;
+  --offset-y: -2cqi;
+}
+.initiative-dial > a:is(:nth-child(2), :nth-child(3)) {
+  --offset-x: 2cqi;
+}
+.initiative-dial > a:is(:nth-child(3), :nth-child(4)) {
+  --offset-y: 2cqi;
+}
+.initiative-dial > a:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+.initiative-dial > a > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  color: var(--area-ink);
+  overflow: visible;
+  transform-origin: 100% 100%;
+}
+.initiative-dial > a > span svg {
+  width: clamp(1.4rem, 5.5cqi, 2.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  fill: color-mix(in srgb, var(--foreground) 30%, var(--area-ink));
+}
+.initiative-dial > a:nth-child(2) > svg {
+  transform-origin: 0 100%;
+}
+.initiative-dial > a:nth-child(3) > svg {
+  transform-origin: 0 0;
+}
+.initiative-dial > a:nth-child(4) > svg {
+  transform-origin: 100% 0;
+}
+.initiative-dial > a path {
+  pointer-events: visiblePainted;
+}
+.initiative-dial > a > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--foreground);
+  font-size: clamp(0.8125rem, 2.65cqi, 1.375rem);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  pointer-events: auto;
+  translate: var(--offset-x) var(--offset-y);
+}
+.initiative-dial > a:focus-visible {
+  outline: none;
+}
+.initiative-dial > a:focus-visible > span {
+  outline: 3px solid var(--ring);
+  outline-offset: 5px;
+}
+.initiative-dial > a:is(:focus-visible, :hover) > svg path:first-child {
+  fill-opacity: 0.42;
+}
+.initiative-dial > a:is(:focus-visible, :hover) > span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.initiative-compass {
+  display: none;
+}
+.initiative-landscape {
+  --land-ink: color-mix(in srgb, var(--area-ink) 58%, var(--foreground));
+  --land-mid: color-mix(in srgb, var(--area-ink) 49%, var(--card));
+  --land-sky: color-mix(in srgb, var(--area-ink) 18%, var(--card));
+  width: 100%;
+  height: 100%;
+}
+.initiative-page .initiative-story {
+  scroll-margin-top: max(calc(var(--site-header-occlusion-bottom) + 8rem), 42svh);
+}
+.initiative-page #get-involved a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+.initiative-page #get-involved a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 44rem) {
+  .initiative-intro {
+    padding-top: calc(var(--nav-inset) + 2.75rem);
+  }
+  .initiative-wheel {
+    width: min(96vw, 28rem);
+    gap: 2rem;
+  }
+  .initiative-hub,
+  .initiative-dial {
+    grid-area: auto;
+  }
+  .initiative-hub {
+    width: 93%;
+  }
+  .initiative-hub .oxy-display {
+    max-width: 9ch;
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+  .initiative-dial::before {
+    inset: -30%;
+    mask: radial-gradient(circle closest-side, transparent 55%, var(--foreground) 66%, transparent);
+  }
+  .initiative-dial > a > span {
+    padding: 0.25rem 0.5rem;
+    background: var(--card);
+    border-radius: 0.75rem;
+  }
+  .initiative-compass {
+    display: block;
+    position: absolute;
+    inset: 38%;
+    background: var(--foreground);
+    mask: url("/images/apps/initiative.svg") center / contain no-repeat;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .initiative-dial > a > svg {
+    animation: initiative-open var(--oxy-motion-scene) var(--oxy-ease-out);
+    transition: scale 500ms var(--oxy-ease-out);
+  }
+  .initiative-dial > a path {
+    transition: fill-opacity 250ms;
+  }
+  .initiative-dial > a:is(:focus-visible, :hover) > svg {
+    scale: 1.035;
+  }
+  @keyframes initiative-open {
+    from {
+      transform: rotate(-24deg) scale(0.65);
+      opacity: 0.25;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .initiative-dial::before {
+      animation: initiative-exit linear both;
+      animation-timeline: view();
+      animation-range: exit;
+    }
+    @keyframes initiative-exit {
+      to {
+        transform: scale(1.25);
+      }
+    }
+  }
+}
+@media (min-width: 56rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+  .initiative-sun,
+  .initiative-foreground {
+    transition: transform 1.2s var(--oxy-ease-out);
+  }
+  .oxy-chapter[data-active="false"] .initiative-sun {
+    transform: translateY(60px);
+  }
+  .oxy-chapter[data-active="false"] .initiative-foreground {
+    transform: translateY(28px);
+  }
+}

@@ -4,8 +4,8 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { peableImages as images, peableVideos } from './assets';
-import { PeableActions, PeableVideo } from './PeableShared';
+import { peableImages as images } from './assets';
+import { PeableActions } from './PeableShared';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 const tiles = [
@@ -56,7 +56,7 @@ export default function PeableHero() {
       const element = root.current;
       if (!element) return;
       const media = gsap.matchMedia();
-      media.add('(prefers-reduced-motion: no-preference)', () => {
+      media.add('(prefers-reduced-motion: no-preference) and (min-height: 660px)', () => {
         element.dataset.motion = 'true';
         const stage = element.querySelector<HTMLElement>('.peable-hero-stage');
         const target = element.querySelector<HTMLElement>('[data-tile="11"]');
@@ -98,7 +98,7 @@ export default function PeableHero() {
             { y: -70, opacity: 0, stagger: 0.015, duration: 0.25, ease: 'power2.in' },
             0,
           )
-          .to('.peable-hero-actions', { opacity: 0, duration: 0.18, pointerEvents: 'none' }, 0)
+          .to('.peable-hero-actions', { autoAlpha: 0, duration: 0.18, pointerEvents: 'none' }, 0)
           .to(
             '.peable-hero-media',
             {
@@ -147,45 +147,41 @@ export default function PeableHero() {
     <section ref={root} className="peable-hero" aria-label="Peable for every kind of business">
       <div className="peable-hero-stage">
         <PeableScope mode="dark">
-          <div className="peable-hero-primary peable-dark relative isolate h-[calc(100svh-var(--site-header-height))] min-h-[660px] text-foreground">
+          <div className="peable-hero-primary peable-dark relative isolate min-h-[max(100svh,36rem)] text-foreground">
             <div className="peable-hero-media absolute inset-0 overflow-hidden bg-background">
-              <PeableVideo
-                src={peableVideos.hero}
-                poster={images.hero}
-                label="Independent businesses and their neighbourhoods"
-                className="absolute inset-0"
+              <img
+                alt=""
+                src={images.tile11}
+                fetchPriority="high"
+                className="absolute inset-0 size-full object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 bg-background/20" />
+              <div className="peable-hero-shade absolute inset-0" />
             </div>
-            <div className="peable-hero-content container pointer-events-none relative flex h-full min-h-[660px] flex-col items-center justify-center pb-24 text-center">
-              <h1 className="peable-display max-w-[1080px] text-[48px] md:text-[72px] lg:text-[88px]">
-                Your business. Your ambition.
-                <br className="hidden md:block" />
-                Make it happen with Peable.
+            <div className="peable-hero-content container relative flex h-full flex-col justify-end">
+              <h1 className="peable-display max-w-[15ch] text-balance text-[clamp(2.75rem,6.5vw,5.5rem)]">
+                Payments for the way you work.
               </h1>
-            </div>
-            <div className="peable-hero-actions container pointer-events-auto absolute inset-x-0 bottom-12">
-              <PeableActions centered hero />
+              <div className="peable-hero-actions pointer-events-auto mt-7">
+                <PeableActions hero />
+              </div>
             </div>
           </div>
         </PeableScope>
-        <>
-          <div className="peable-hero-mosaic relative grid min-h-[650px] grid-cols-9 grid-rows-5 items-center justify-items-center gap-x-3 gap-y-6 bg-card px-5 py-8 md:min-h-[1000px] md:gap-x-5">
-            {tiles.map((src, index) => (
-              <div
-                key={src}
-                data-tile={index}
-                className="aspect-square w-full max-w-[138px] overflow-hidden rounded-xl md:rounded-2xl"
-                style={{ gridColumn: positions[index][0], gridRow: positions[index][1] }}
-              >
-                <img src={src} alt="" className="size-full object-cover" />
-              </div>
-            ))}
-            <h2 className="peable-display col-span-full row-start-3 max-w-[1200px] px-2 text-center text-[28px] md:text-[44px]">
-              Whatever you’re building, make it your own.
-            </h2>
-          </div>
-        </>
+        <div className="peable-hero-mosaic relative grid min-h-[300px] grid-cols-9 grid-rows-5 items-center justify-items-center gap-x-3 gap-y-6 bg-card px-5 py-8 md:min-h-[720px] md:gap-x-5">
+          {tiles.map((src, index) => (
+            <div
+              key={src}
+              data-tile={index}
+              className="aspect-square w-full max-w-[138px] overflow-hidden rounded-xl md:rounded-2xl"
+              style={{ gridColumn: positions[index][0], gridRow: positions[index][1] }}
+            >
+              <img src={src} alt="" className="size-full object-cover" />
+            </div>
+          ))}
+          <h2 className="peable-display col-span-full row-start-3 max-w-[1200px] px-2 text-center text-[28px] md:text-[44px]">
+            From your first order to a full house.
+          </h2>
+        </div>
       </div>
     </section>
   );

@@ -1,48 +1,28 @@
 ---
-title: How Inbosh encryption works
-description: A plain-English explanation of end-to-end encryption in Inbosh.
+title: Email privacy and encryption in Inbosh
+description: How Inbosh handles email, remote images and AI requests.
 category: inbox
 order: 2
 audience: user
 featured: true
-updated: 2026-05-25
+updated: 2026-12-16
 tags: [encryption, security, privacy]
 ---
 
-When you send an email in Inbosh to another Oxy user, the message body and attachments are encrypted on your device before they leave it. Only the recipient's device can decrypt them — not Oxy, not any internet provider in between, not any government.
+Inbosh is the app you use to read and write messages. Oxy Mail stores and delivers email and attachments for your Oxy address.
 
-## How it works in three sentences
+## Is my mail end-to-end encrypted?
 
-1. Every Oxy ID has a public key — a string anyone can see.
-2. When you compose a message, your device encrypts the contents using the recipient's public key.
-3. Only the matching **private key** (which lives on the recipient's device, never on our servers) can decrypt it.
+Treat messages as regular email, even when the recipient also uses Oxy. Adding `[secure]` to the subject does not turn on encryption. If you need an end-to-end encrypted conversation, use [Allo](https://allo.you/).
 
-<Callout type="info" title='What "end-to-end" actually means'>
-  The "ends" are your device and the recipient's device. Everything between — including Oxy's servers — sees only opaque ciphertext.
-</Callout>
+## What can a sender see?
 
-## What gets encrypted
+Inbosh loads remote images through Oxy and blocks images from known trackers. A sender may still be able to tell when you open a message. You can review these protections in **Settings → Privacy**.
 
-- Message body
-- Subject line (since 2024)
-- Attachments
-- Reply context
+## What happens when I use AI?
 
-## What doesn't get encrypted
+Features such as thread summaries and suggested replies send relevant mail content to Oxy to produce a response. The daily brief uses senders, subjects and short excerpts from today’s inbox. It skips verification codes and encrypted messages.
 
-Email metadata that has to be visible for delivery:
-- Sender and recipient addresses
-- Timestamp
-- Total message size
+Read the [Oxy Privacy Policy](/transparency/legal/privacy/) for details on how Oxy handles your information.
 
-We do not log or sell this metadata.
-
-## Bridging non-Oxy contacts
-
-When you email someone who isn't on Oxy, there's no public key to encrypt to. Inbosh falls back to standard SMTP. If you need encryption, use the [Oxy Bridge](/help/inbox/compose-message) by adding `[secure]` to the subject line — the recipient gets a one-time link to read the message on a passphrase-protected page.
-
-## Key rotation
-
-We rotate per-message ephemeral keys automatically (forward secrecy). Your master identity key rotates every two years or whenever you mark a device as lost.
-
-<NextPrev next={{ href: '/help/inbox/manage-labels', title: 'Manage labels' }} />
+<NextPrev next={{ href: '/help/inbox/manage-labels/', title: 'Manage labels' }} />

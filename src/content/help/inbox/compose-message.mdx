@@ -1,38 +1,34 @@
 ---
 title: Compose a message
-description: Write and send an end-to-end encrypted email from Inbosh.
+description: Write, send or schedule an email in Inbosh.
 category: inbox
 order: 1
 audience: user
 featured: true
-updated: 2026-05-25
+updated: 2026-12-16
 tags: [compose, sending]
 ---
 
-Inbosh uses end-to-end encryption by default when the recipient is also on Oxy. For non-Oxy recipients, Inbosh falls back to standard email (still TLS-encrypted in transit).
+You can send a message to any email address from [Inbosh](https://inbo.sh/). Sign in with your Oxy account.
 
-## Send a message
+## Send an email
 
 <Steps>
-  <Step title="Tap Compose">
-    The pencil icon in the top right opens a new message.
+  <Step title="Choose Compose">
+    Enter the recipient’s address in **To**. Use **Cc** to copy someone or **Bcc** to hide their address from the other recipients.
   </Step>
-  <Step title="Pick a recipient">
-    Start typing a name or address. Oxy contacts show a lock icon to indicate end-to-end encryption.
+  <Step title="Write your message">
+    Add a subject, write the email and attach any files you want to share.
   </Step>
-  <Step title="Write and send">
-    Subject and body. Attach files via the paperclip — attachments are encrypted alongside the message body.
+  <Step title="Check the recipients">
+    Review the addresses and attachments, then choose **Send**.
   </Step>
 </Steps>
 
-## What the encryption indicator means
+## Send later
 
-| Icon | Meaning |
-|------|---------|
-| Lock (closed) | End-to-end encrypted. Only you and the recipient can read it. |
-| Lock (open) | TLS-only. Encrypted in transit but the recipient's provider can read it. |
-| No icon | Sent as plain SMTP. We do not recommend this; turn on **Settings → Privacy → Reject plain-text** to block it. |
+Open **More send options** and choose **Schedule send**. Check the date and time before confirming.
 
-<Callout type="tip">
-  Add `[secure]` to a non-Oxy recipient's subject line to send via the [Oxy Bridge](/help/inbox/encryption) — they'll get a link to read the message on a one-time secure page.
+<Callout type="info">
+  Treat this as regular email. Read about [email privacy in Inbosh](/help/inbox/encryption/) before sending sensitive information.
 </Callout>

@@ -63,8 +63,8 @@ export function LessonOutline({ headings }: { headings: MdxHeading[] }) {
       onSelect={(heading) => {
         const element = document.getElementById(heading.id);
         if (!element) return;
-        const top = element.getBoundingClientRect().top + window.scrollY - headerBottom - 16;
-        window.scrollTo({ top, behavior: 'smooth' });
+        const top = element.getBoundingClientRect().top + window.scrollY - headerBottom - 64;
+        window.scrollTo({ top });
         history.replaceState(null, '', `#${heading.id}`);
       }}
     />

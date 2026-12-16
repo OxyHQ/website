@@ -1,13 +1,13 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { AlertDialog } from '@oxy.so/bloom/alert-dialog';
+import { COMMONS_PLAY_URL } from '../commons/commonsData';
+import Button from '../ui/Button';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
 import { APP_CARD_IMAGES } from '../../data/appCardImages';
 import { useTranslation } from '../../lib/i18n';
 
 export default function CommonsAppSection() {
   const { t } = useTranslation();
-  const [iosSoonOpen, setIosSoonOpen] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
@@ -52,36 +52,13 @@ export default function CommonsAppSection() {
             </p>
 
             <div className="mt-10 flex flex-col gap-5 max-lg:items-center lg:mt-12">
-              <p className="max-w-[530px] font-[450] text-[13px] leading-relaxed tracking-wide">
-                <span className="opacity-60">{t('home.commonsDetails')}</span>{' '}
-                {t('home.commonsFree')}
+              <p className="max-w-[530px] text-sm leading-relaxed opacity-80">
+                {t('home.commonsDetails')}
               </p>
-              {/* Official store artwork, served as files. Commons is live on
-                  Google Play; there is no iOS listing yet, so the App Store
-                  badge says so instead of sending people to a dead end.
-                  The black behind each badge is Apple's and Google's own badge
-                  colour (their guidelines forbid recolouring), not a theme one. */}
               <div className="flex flex-wrap items-center gap-3 max-lg:justify-center">
-                <button
-                  type="button"
-                  onClick={() => setIosSoonOpen(true)}
-                  aria-label={t('home.appStore')}
-                  className="inline-flex w-fit cursor-pointer overflow-hidden rounded-full border-0 bg-black leading-none transition-opacity hover:opacity-80"
-                >
-                  <img
-                    className="block"
-                    src="/images/badges/app-store.svg"
-                    alt={t('home.appStore')}
-                    width={128}
-                    height={38}
-                  />
-                </button>
                 <a
-                  href="https://play.google.com/store/apps/details?id=so.oxy.commons"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t('home.googlePlay')}
-                  className="inline-flex w-fit overflow-hidden rounded-full border-0 bg-black leading-none transition-opacity hover:opacity-80"
+                  href={COMMONS_PLAY_URL}
+                  className="inline-flex min-h-11 items-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                 >
                   <img
                     className="block"
@@ -91,16 +68,12 @@ export default function CommonsAppSection() {
                     height={38}
                   />
                 </a>
+                <Button href="/commons/" variant="inverse" className="min-h-11">
+                  {t('common.learnMore')}
+                  <span className="sr-only"> Commons</span>
+                </Button>
               </div>
             </div>
-            <AlertDialog
-              open={iosSoonOpen}
-              onOpenChange={setIosSoonOpen}
-              title={t('home.commonsIosSoonTitle')}
-              description={t('home.commonsIosSoonBody')}
-              confirmLabel={t('common.close')}
-              hideCancel
-            />
           </div>
 
           <motion.div

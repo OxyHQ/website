@@ -31,6 +31,38 @@ function normalizeColor(value: string): string {
   return [...normalized.matchAll(/[\d.]+/g)].map((match) => match[0]).join(',');
 }
 
+/** Compare the opening, including the seam under the banner, across the handoff. */
+async function announcementGeometry(page: Page) {
+  const frame = await page.locator('.site-announcement').evaluate((element) => {
+    const banner = element.querySelector('.first-paint-banner, .site-banner');
+    const nav = element.nextElementSibling?.querySelector('nav');
+    if (!banner || !nav) throw new Error('Announcement or navigation missing');
+    const opening = getComputedStyle(element, '::after');
+    return {
+      seam: nav.getBoundingClientRect().top - banner.getBoundingClientRect().bottom,
+      top: opening.marginTop,
+      edge: opening.marginLeft,
+      right: opening.marginRight,
+      bottom: opening.marginBottom,
+      radius: opening.borderRadius,
+      continuous: opening.outlineColor === getComputedStyle(banner).backgroundColor,
+    };
+  });
+  invariant(frame.seam === 0 && frame.top === '0px', 'banner cuts into the opening');
+  invariant(
+    frame.continuous &&
+      Number.parseFloat(frame.edge) > 0 &&
+      frame.edge === frame.right &&
+      frame.edge === frame.bottom,
+    'announcement frame is uneven or disconnected',
+  );
+  invariant(
+    /^\d+(?:\.\d+)?px$/.test(frame.radius) && Number.parseFloat(frame.radius) > 0,
+    'the opening needs four equal circular corners',
+  );
+  return frame;
+}
+
 function readNewsroomColors(page: Page, staticView: boolean) {
   return page.evaluate((isStatic) => {
     const root = document.querySelector(isStatic ? '[data-newsroom-first-paint-theme]' : '#root');
@@ -174,6 +206,7 @@ try {
   await page.goto(origin, { waitUntil: 'load' });
   const homeNavBeforeReact = await page.locator('[data-site-first-paint] header nav').boundingBox();
   invariant(homeNavBeforeReact, 'home HTML did not send visible navigation before React');
+  const frameBeforeReact = await announcementGeometry(page);
   const articleHeaderInset = await page.evaluate(() => {
     const opening = document.createElement('div');
     opening.setAttribute('data-site-first-paint', 'page');
@@ -307,6 +340,10 @@ try {
   await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
   const homeNavAfterReact = await page.locator('#root header nav').boundingBox();
   invariant(homeNavAfterReact, 'live home navigation did not mount');
+  invariant(
+    JSON.stringify(await announcementGeometry(page)) === JSON.stringify(frameBeforeReact),
+    'announcement geometry changed during the HTML handoff',
+  );
   invariant(
     Math.abs(homeNavAfterReact.y - homeNavBeforeReact.y) <= 1 &&
       Math.abs(homeNavAfterReact.height - homeNavBeforeReact.height) <= 1,

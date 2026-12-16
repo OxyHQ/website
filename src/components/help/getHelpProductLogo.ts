@@ -15,7 +15,7 @@ const HELP_CATEGORY_LOGO: Record<HelpCategoryId, string | undefined> = {
   account: getBrandMark('accounts'),
   inbox: getBrandMark('inbox'),
   auth: getBrandMark('auth'),
-  console: undefined,
+  console: getBrandMark('console'),
   'getting-started': undefined,
 };
 

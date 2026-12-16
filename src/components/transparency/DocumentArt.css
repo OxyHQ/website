@@ -1,0 +1,21 @@
+.document-emblem {
+  width: clamp(9rem, min(19vw, 27svh), 15.5rem);
+  margin: clamp(1.25rem, 2vw, 2rem) auto 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .document-emblem .oxy-contour svg {
+    animation: oxy-unfurl 900ms var(--oxy-ease-out) both;
+  }
+}
+
+@keyframes oxy-unfurl {
+  from {
+    rotate: -22deg;
+    scale: 0.85;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
+  }
+}

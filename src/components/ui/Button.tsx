@@ -34,7 +34,11 @@ export default function Button({
   className = '',
   ...props
 }: ButtonProps) {
-  const classes = [responsive && 'max-lg:!min-h-[46px] max-lg:!px-3.5 max-lg:!text-base', className]
+  const classes = [
+    variant === 'outline' && 'oxy-outline-action',
+    responsive && 'max-lg:!min-h-[46px] max-lg:!px-3.5 max-lg:!text-base',
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
   const { appearance, tone } = VARIANT_STYLE[variant];

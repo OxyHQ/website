@@ -21,32 +21,32 @@ export const inferenceCapabilities: SurfaceCapability[] = [
   {
     key: 'text',
     title: 'Text generation',
-    description: 'Chat-completion and completion-shaped requests over the models in the catalogue.',
+    description: 'Send a conversation or a text prompt and receive a completion.',
     availability: 'private_preview',
   },
   {
     key: 'streaming',
     title: 'Streaming and cancellation',
     description:
-      'Server-sent token streams, with a cancelled request billed for what it produced rather than what it was asked for.',
+      'Read tokens as they arrive. If you cancel, you pay for the output generated up to that point.',
     availability: 'private_preview',
   },
   {
     key: 'tools',
     title: 'Tools and function calling',
-    description: 'Tool definitions and tool-call responses, in the OpenAI-compatible shape.',
+    description: 'Define the tools your application can call using the OpenAI format.',
     availability: 'private_preview',
   },
   {
     key: 'structured',
     title: 'Structured output',
-    description: 'JSON-schema-constrained responses for models that support the constraint.',
+    description: 'Ask compatible models to return JSON that follows your schema.',
     availability: 'private_preview',
   },
   {
     key: 'vision',
     title: 'Vision',
-    description: 'Image inputs, on models whose catalogue entry declares the capability.',
+    description: 'Send images alongside text to a model that can interpret both.',
     availability: 'coming_soon',
   },
   {
@@ -70,7 +70,7 @@ export const inferenceCapabilities: SurfaceCapability[] = [
   {
     key: 'batch',
     title: 'Batches',
-    description: 'Asynchronous batch submission for throughput-shaped workloads.',
+    description: 'Send a group of requests for asynchronous processing.',
     availability: 'coming_soon',
   },
 ];
@@ -91,17 +91,17 @@ export const inferenceConcepts: ConceptEntry[] = [
   {
     term: 'Model',
     definition:
-      'A published model, identified by a canonical id of the form publisher/model. The id is what you send; it does not change when the serving path does.',
+      'Use publisher/model as the ID in a request. The ID stays the same across deployments.',
   },
   {
     term: 'Revision',
     definition:
-      'An immutable version of a model. Pinning a revision is how a deployment stops changing underneath you; not pinning one means you follow the model forward.',
+      'A specific version of a model. Pin a revision to keep using the same version as new ones are released.',
   },
   {
     term: 'Serving provider',
     definition:
-      'Who runs the hardware for a request. One model can have several, and which one served a request is disclosed rather than hidden.',
+      'The organization that runs the model for your request. Several providers can serve the same model.',
   },
   {
     term: 'Deployment',
@@ -110,13 +110,12 @@ export const inferenceConcepts: ConceptEntry[] = [
   },
   {
     term: 'Routing profile',
-    definition:
-      'A policy over models — optimise for price, for latency, for throughput, or for a balance. A profile is never a model, and the catalogue renders the two differently on purpose.',
+    definition: 'A rule for choosing among models based on cost, response time or throughput.',
   },
   {
     term: 'Usage receipt',
     definition:
-      'What a response reports about itself: the request id, the model and deployment that served it, the units consumed and what they cost.',
+      'A record of the request ID, the model and deployment used, the units consumed and the cost.',
   },
 ];
 
@@ -128,38 +127,59 @@ export interface OperationalTopic {
 export const operationalTopics: OperationalTopic[] = [
   {
     title: 'Errors, retries and rate limits',
-    body: 'Errors carry a stable code and the request id, so a retry is a decision rather than a guess. Rate limits are per credential and are reported on the response before they are enforced by it.',
+    body: 'Check the error code and request ID before retrying. Each credential has its own rate limits, which you can see in the response.',
   },
   {
     title: 'Scopes and credential environments',
-    body: 'A credential is scoped to an application and to what that application is allowed to do. Separate credentials for separate environments is the supported shape; sharing one across them is not.',
+    body: 'A credential only works for the application and permissions you assign to it. Use separate credentials for development and production.',
   },
   {
     title: 'Same-model and cross-model fallback',
-    body: 'Falling back to another deployment of the same model preserves the answer. Falling back to a different model does not, so it happens only where an application has explicitly authorised it.',
+    body: 'Planned fallback options include retrying on another deployment of the same model. Switching to a different model would require permission from your application.',
   },
   {
     title: 'Bring your own key',
-    body: 'Use an existing provider contract through the same API. The commercial relationship stays yours; the integration, the attribution and the limits stay in one place.',
+    body: 'We plan to support provider credentials for teams that already have a contract with a provider.',
   },
 ];
 
 /** The account → application → credential → call path, as the reader walks it. */
 export const gettingStartedSteps: ReadonlyArray<{ title: string; body: string }> = [
   {
-    title: 'An Oxy Account',
-    body: 'The organization that owns the applications, the balance and the invoices.',
+    title: 'Sign in to Oxy',
+    body: 'Open Oxy Console and choose the organization responsible for billing.',
   },
   {
-    title: 'An Application',
-    body: 'One integration. Limits, routing constraints and usage are attributed per application, so two workloads do not share a blast radius.',
+    title: 'Create an application',
+    body: 'Use a separate application for each integration to keep usage and limits distinct.',
   },
   {
-    title: 'A credential',
-    body: 'The key the SDK sends. Issued in Oxy Console, scoped to the application, and revocable without touching the code.',
+    title: 'Issue a credential',
+    body: 'Create a key for this application in Oxy Console. Store it in your environment.',
   },
   {
-    title: 'A call',
-    body: 'Point an OpenAI-compatible client at the Oxy base URL, send a catalogue model id, and read the usage receipt that comes back.',
+    title: 'Send a request',
+    body: 'Set the base URL in your client and send the model ID with your first request.',
   },
 ];
+
+export const modelIdParts = [
+  {
+    key: 'publisher',
+    separator: '',
+    color: 'var(--chart-5)',
+    description: 'The publisher releases the model. A different provider can run it for you.',
+  },
+  {
+    key: 'model',
+    separator: '/',
+    color: 'var(--primary)',
+    description: 'Use the publisher and model name together as the model ID in your request.',
+  },
+  {
+    key: 'revision',
+    separator: '@',
+    color: 'var(--chart-6)',
+    description: 'Add a published revision to keep using a specific version of the model.',
+  },
+] as const;
