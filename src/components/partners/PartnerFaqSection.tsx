@@ -5,59 +5,34 @@ const PARTNER_FAQ_GROUPS: readonly FaqGroup[] = [
     title: 'Partner programs',
     items: [
       {
-        question: 'Which partner program is right for my team?',
+        question: 'What if my project fits more than one program?',
         answer:
-          'Source availability is for maintainers and builders extending Oxy. Community is for people growing spaces around source-available technology. Education is for classrooms and learning programs. Early product teams can apply to the Startup Program.',
+          'Send one email to partners@oxy.so and mention the programs that interest you. For example, a coding club could include both its community events and its plans for a course.',
       },
       {
-        question: 'Can a project apply to more than one program?',
+        question: 'What should I include in my proposal?',
         answer:
-          'Yes. Tell us what you are building and who it serves. We can combine support across programs when that creates a better fit for your work.',
+          'Share a short description, who will use the project and where you need help. A link to a working demo, repository or lesson plan can help us understand the idea.',
       },
       {
-        question: 'Do partner programs require exclusivity?',
+        question: 'Can I ask about a technical integration?',
         answer:
-          'No. Oxy partner programs are designed around open collaboration and do not require you to give up relationships with other platforms.',
-      },
-    ],
-  },
-  {
-    title: 'Startup program',
-    items: [
-      {
-        question: 'Who can apply to the Startup Program?',
-        answer:
-          'Early stage teams building a real product can apply. We look for a clear use case, a thoughtful team and a genuine interest in building on people first infrastructure.',
-      },
-      {
-        question: 'What does the Startup Program include?',
-        answer:
-          'Eligible teams can receive product credits, technical guidance and access to the Oxy builder community. The exact support depends on your product and stage.',
-      },
-      {
-        question: 'How do I apply as a startup?',
-        answer:
-          'Open the Startup Program card above and complete the short application. We will review the details and follow up by email.',
+          'Yes. Include the Oxy product or SDK, what you want the integration to do and any questions you have about the API.',
       },
     ],
   },
   {
-    title: 'Building with Oxy',
+    title: 'Startup Program',
     items: [
       {
-        question: 'Which products can partners build on?',
+        question: 'Who can apply?',
         answer:
-          'Partners can connect with Oxy identity, APIs, SDKs and the products listed in the ecosystem. Visit the ecosystem section above to explore the current platform surface.',
+          'Early-stage teams can apply. Explain what you are building, who it will serve and how you plan to use Oxy.',
       },
       {
-        question: 'Can Oxy help with technical integration?',
+        question: 'How do I send my application?',
         answer:
-          'Yes. Depending on the program, partners can get technical guidance, documentation support and a direct line to the teams building the platform.',
-      },
-      {
-        question: 'How does co-promotion work?',
-        answer:
-          'When there is a good story to share, we may feature partner work across Oxy channels, product surfaces, community events or the changelog. We agree on the details together.',
+          'Choose “Apply to the Startup Program” in the program list. The form prepares an email for you to review and send. If your email app does not open, send the details to partners@oxy.so.',
       },
     ],
   },
@@ -66,10 +41,9 @@ const PARTNER_FAQ_GROUPS: readonly FaqGroup[] = [
 export default function PartnerFaqSection() {
   return (
     <FaqSection
-      title="Partner questions, answered."
-      description="Everything you need to choose a program and start building with Oxy."
+      title="Partner questions"
       groups={PARTNER_FAQ_GROUPS}
-      className="partners-faq-theme flex min-h-[100svh] items-center bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]"
+      className="partners-theme bg-background py-12 md:py-20"
     />
   );
 }

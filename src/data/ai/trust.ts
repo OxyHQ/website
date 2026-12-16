@@ -1,13 +1,14 @@
 /**
  * Editorial copy for `/ai/trust`.
  *
- * Every statement on this page is one of two kinds, and the page never lets
+ * Every statement on this page is one of three kinds, and the page never lets
  * them blur:
  *
  *   • **Oxy's own handling** — what Oxy's systems do, true regardless of which
  *     model a request reaches.
  *   • **Route policy** — what the provider serving a particular request does,
  *     which is a property of that route and is disclosed per route.
+ *   • **Contract** — the terms agreed with each organization.
  *
  * The page this replaced made the first kind of statement with the second
  * kind's scope ("conversations that never train anyone else"), which is a claim
@@ -35,7 +36,7 @@ export const trustStatements: TrustStatement[] = [
     id: 'oxy-training',
     heading: 'Training on your content',
     scope: 'oxy',
-    body: 'Oxy does not use content sent through the inference API to train Oxy models. That is a statement about Oxy. It is not a statement about an upstream provider serving a routed request — that is route policy, and it is published per route.',
+    body: 'Oxy does not use content sent through the inference API to train Oxy models. Check the provider’s training policy separately for each route.',
     owner: 'Oxy Legal',
     reviewBy: '2027-03-31',
   },
@@ -51,7 +52,7 @@ export const trustStatements: TrustStatement[] = [
     id: 'route-policy',
     heading: 'Provider routing and what it implies',
     scope: 'route',
-    body: 'A routed request is served by a third party, and that party is a subprocessor for the request. Every route can disclose the serving provider, the region it serves from, the retention window that applies and whether the upstream may train on content. Those four facts are catalogue data, shown on the model, not a promise made here.',
+    body: 'A routed request is served by a third party, and that party is a subprocessor for the request. Every route can disclose the serving provider, the region it serves from, the retention window that applies and whether the upstream may train on content. Look for those details on the model page.',
     owner: 'Oxy Platform',
     reviewBy: '2027-03-31',
   },
@@ -75,7 +76,7 @@ export const trustStatements: TrustStatement[] = [
     id: 'regions',
     heading: 'Regions and data residency',
     scope: 'route',
-    body: 'Residency is a property of the deployment that serves a request. An application can be constrained to deployments in named regions; which regions exist for a given model is catalogue data, and this page does not list regions the catalogue has not published.',
+    body: 'Residency is a property of the deployment that serves a request. The catalogue lists regions for each model. An application can be restricted to deployments in specific regions.',
     owner: 'Oxy Platform',
     reviewBy: '2027-03-31',
   },
@@ -107,7 +108,7 @@ export const trustStatements: TrustStatement[] = [
     id: 'contracts',
     heading: 'Agreements and certifications',
     scope: 'contract',
-    body: 'Data processing agreements, subprocessor lists, service levels and certifications are agreed per contract and published when they exist. This page does not carry a badge for something that has not been audited.',
+    body: 'Data processing agreements, subprocessor lists, service levels and certifications are agreed per contract and published when they exist. Request the documents that apply to your agreement from the sales team.',
     owner: 'Oxy Legal',
     reviewBy: '2027-03-31',
   },
@@ -115,7 +116,7 @@ export const trustStatements: TrustStatement[] = [
     id: 'licences',
     heading: 'Model licences and attribution',
     scope: 'route',
-    body: 'A model carries its publisher, its licence and any attribution the licence requires. Those travel with the catalogue entry and are shown on the model page, because an obligation that is only in a contract is one a developer cannot comply with.',
+    body: 'A model carries its publisher, its licence and any attribution the licence requires. You’ll find these on the model page in the catalogue.',
     owner: 'Oxy Legal',
     reviewBy: '2027-03-31',
   },
@@ -123,21 +124,23 @@ export const trustStatements: TrustStatement[] = [
     id: 'security-contact',
     heading: 'Reporting a security problem',
     scope: 'oxy',
-    body: 'Security reports go to the address on the Security page (/transparency/legal/security) and are acknowledged before they are triaged.',
+    body: 'Use the contact address on the security page to report a problem. Oxy acknowledges reports before triage.',
     owner: 'Oxy Platform',
     reviewBy: '2027-03-31',
   },
 ];
 
 export const trustIntro = {
-  heading: 'Data, policy and what applies where',
-  body: 'Two different things get called "our privacy policy" on an inference platform: what Oxy does with what you send, and what the provider serving a particular request does with it. They are separate, and mixing them produces a promise nobody can keep. Each statement below says which of the two it is.',
+  heading: 'Your data in Oxy AI',
+  body: 'An inference request can involve both Oxy and an external provider. Check what Oxy handles, what depends on the route your request takes and what your organization agrees by contract.',
 };
 
 /** Legal documents linked from the page, with only the ones that exist. */
 export const trustDocumentLinks: ReadonlyArray<{ label: string; href: string }> = [
   { label: 'Privacy policy', href: '/transparency/legal/privacy' },
   { label: 'Terms and conditions', href: '/transparency/legal/terms' },
+  { label: 'Data processing agreement', href: '/transparency/legal/dpa' },
   { label: 'How Oxy uses large language models', href: '/transparency/legal/llms' },
+  { label: 'Security', href: '/transparency/legal/security' },
   { label: 'Account deletion', href: '/transparency/account-deletion' },
 ];

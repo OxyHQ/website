@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import '../../../styles/ai-platform.css';
 
 interface AiSectionProps {
   /** Anchor target. Every section has one so `/ai#enterprise` can be linked. */
@@ -30,7 +31,7 @@ export default function AiSection({
   className = '',
 }: AiSectionProps) {
   return (
-    <section id={id} className={`scroll-mt-24 py-16 sm:py-24 ${className}`}>
+    <section id={id} className={`ai-band scroll-mt-24 ${className}`}>
       <div className="container">
         <header className="flex max-w-3xl flex-col gap-3">
           {eyebrow && (
@@ -39,14 +40,14 @@ export default function AiSection({
             </p>
           )}
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-heading-responsive-md text-pretty text-foreground">{heading}</h2>
+            <h2 className="ai-title text-foreground">{heading}</h2>
             {meta}
           </div>
           {description && (
             <div className="text-pretty text-lg text-muted-foreground">{description}</div>
           )}
         </header>
-        {children && <div className="mt-10">{children}</div>}
+        {children && <div className="mt-10 md:mt-14">{children}</div>}
       </div>
     </section>
   );

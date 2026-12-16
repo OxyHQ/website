@@ -1,6 +1,12 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import Navbar from '../components/layout/Navbar';
+import { Link } from '../lib/navigation';
+import ModelIdGuide from '../components/ai/platform/ModelIdGuide';
+import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
+import FaqSection from '../components/sections/FaqSection';
+import { OXY_INFERENCE_AVAILABILITY } from '../data/ai/taxonomy';
+import { inferenceConcepts } from '../data/ai/inference';
+import '../styles/ai-platform.css';
 import PageShell from '../components/layout/PageShell';
 import Button from '../components/ui/Button';
 import ModelCard from '../components/ai/platform/ModelCard';
@@ -11,7 +17,7 @@ import {
   filtersToSearchParams,
   type ModelFilterState,
 } from '../lib/ai/modelFilters';
-import { CatalogEmptyState, CatalogFreshness } from '../components/ai/platform/CatalogNotice';
+import { CatalogFreshness } from '../components/ai/platform/CatalogNotice';
 import { useTranslation } from '../lib/i18n';
 import { useCatalog } from '../lib/ai/useCatalog';
 import { entriesForListing } from '../lib/ai/catalog';
@@ -59,26 +65,39 @@ export default function AIModelsPage() {
         description: t('ai.models.seoDescription'),
         canonicalPath: '/ai/models',
       }}
-      navbar={<Navbar />}
-      mainClassName="flex-1"
+      mainClassName="ai-platform flex-1"
     >
-      <section className="container pt-10 pb-8">
-        <h1 className="text-heading-responsive-lg text-balance text-foreground">
-          {t('ai.models.heading')}
-        </h1>
-        <p className="mt-4 max-w-3xl text-pretty text-lg text-muted-foreground">
-          {t('ai.models.lead')}
-        </p>
-        <div className="mt-4">
+      <section className={`container ai-split ${unpublished ? 'ai-intro' : 'py-16'}`}>
+        <div>
+          <div className="mb-5 flex flex-wrap items-center gap-3">
+            <Link to="/ai" className="ai-link">
+              {t('ai.heroEyebrow')}
+            </Link>
+            <AvailabilityBadge availability={OXY_INFERENCE_AVAILABILITY} />
+          </div>
+          <h1 className="oxy-display">{t('ai.models.heading')}</h1>
+          <p className="ai-lead">{t(unpublished ? 'ai.models.emptyTitle' : 'ai.models.lead')}</p>
           <CatalogFreshness catalog={catalog} />
+          <div className="ai-actions">
+            {unpublished && (
+              <Button href="/contact/sales?interest=oxy_inference">
+                {t('ai.cta.requestAccess')}
+              </Button>
+            )}
+            <Button href="/ai/inference#quickstart" variant={unpublished ? 'outline' : 'primary'}>
+              {t('ai.cta.readQuickstart')}
+            </Button>
+            <Link to="/ai/pricing" className="ai-link">
+              {t('ai.cta.viewPricing')}
+            </Link>
+          </div>
         </div>
+        <ModelIdGuide />
       </section>
-
-      <section className="container pb-24">
-        {unpublished ? (
-          <CatalogEmptyState />
-        ) : (
-          <>
+      {!unpublished && (
+        <section className="ai-band bg-surface">
+          <div className="container">
+            <h2 className="sr-only">{t('ai.sections.models')}</h2>
             <ModelFilters
               catalog={catalog}
               value={filters}
@@ -86,11 +105,11 @@ export default function AIModelsPage() {
               resultCount={entries.length}
             />
             {entries.length === 0 ? (
-              <p className="mt-8 rounded-2xl border border-border bg-card p-8 text-center text-muted-foreground">
+              <p className="mt-8 rounded-2xl bg-card p-8 text-center text-muted-foreground">
                 {t('ai.models.noMatches')}
               </p>
             ) : (
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                 {entries.map((entry) => (
                   <li key={entry.id}>
                     <ModelCard catalog={catalog} entry={entry} />
@@ -98,18 +117,22 @@ export default function AIModelsPage() {
                 ))}
               </ul>
             )}
-          </>
-        )}
-
-        <div className="mt-12 flex flex-wrap gap-3">
-          <Button href="/ai/pricing" variant="outline">
-            {t('ai.cta.viewPricing')}
-          </Button>
-          <Button href="/ai/inference" variant="ghost">
-            {t('ai.cta.readQuickstart')}
-          </Button>
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
+      <FaqSection
+        title={t('ai.inference.conceptsHeading')}
+        className="transparency-resources-theme ai-band bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]"
+        description={
+          <Link to="/ai/trust" className="ai-link">
+            {t('ai.trust.seoTitle')}
+          </Link>
+        }
+        items={inferenceConcepts.map(({ term, definition }) => ({
+          question: term,
+          answer: definition,
+        }))}
+      />
     </PageShell>
   );
 }

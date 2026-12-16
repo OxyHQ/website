@@ -10,9 +10,7 @@ interface HomiioPropertyCardProps {
  * A single rental listing tile. Used both as the centre-stage example card and,
  * cloned many times, as the spokes of the rotating hero wheel.
  *
- * These are real listings, so the tile opens the one it shows. The wheel sets
- * `pointer-events-none` on its own container, which keeps the decorative copies
- * out of the tab order without the card needing to know where it is.
+ * These are real listings, so the tile opens the one it shows. Decorative copies live inside an inert layer.
  */
 export default function HomiioPropertyCard({ listing, className = '' }: HomiioPropertyCardProps) {
   return (
@@ -30,9 +28,9 @@ export default function HomiioPropertyCard({ listing, className = '' }: HomiioPr
         draggable={false}
         className="h-[112px] w-full rounded-xl object-cover"
       />
-      <h4 className="mt-2 line-clamp-2 px-1 text-body-xs font-semibold leading-tight text-foreground">
+      <p className="mt-2 line-clamp-2 px-1 text-body-xs font-semibold leading-tight text-foreground">
         {listing.title}
-      </h4>
+      </p>
       <div className="mt-1 flex items-center gap-1 px-1 pb-1">
         <CoinGlyph className="h-4 w-4 text-foreground" />
         <span className="text-base font-extrabold tracking-tight text-foreground">

@@ -1,53 +1,82 @@
-/* TNP surface.
- *
- * The palette is derived from the TNP brand seed in `src/theme/brands.ts` and
- * written into `styles/theme.generated.css`. What stays here is what makes the
- * surface look like TNP rather than what colour it is: pill buttons, the mono
- * label, the corner dots, the code block.
- *
- * The colour half of the button overrides is gone because it had become a copy
- * of the base rule — `.button-primary` in index.css already paints
- * `--color-primary` and mixes its own hover — and a copy that names a hex cannot
- * follow the seed.
- */
-.tnp-theme .button-primary,
-.tnp-theme .button-outline {
-  border-radius: 9999px;
+.tnp-theme {
+  color: var(--foreground);
 }
 
-.tnp-theme .card,
-.tnp-theme .card-border,
-.tnp-theme .media-border-container {
-  border-color: var(--color-border);
+.tnp-intro {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3.5rem, 7vw, 8rem);
 }
-
-/* ── xAI-inspired utilities ── */
-
-/* Mono tag: bracketed section labels */
-.tnp-theme .mono-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-muted-foreground);
+.tnp-intro .oxy-display {
+  font-size: clamp(3rem, 6vw, 6.25rem);
 }
-
-/* Gradient text for hero headings */
-.tnp-theme .gradient-text {
-  background: linear-gradient(to right, var(--color-primary), var(--color-primary-text));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.tnp-globe {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+  width: min(100%, 42rem);
+  aspect-ratio: 1;
+  container-type: inline-size;
 }
-
-/* Code block styling */
-.tnp-theme .code-block {
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--color-primary-text);
-  overflow-x: auto;
+.tnp-preview {
+  position: relative;
+  width: 100%;
+  padding-block: 15%;
+  background: radial-gradient(ellipse, var(--background) 35%, transparent 73%);
+  text-align: center;
+}
+.tnp-name {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 15cqi;
+  line-height: 1.25;
+  letter-spacing: -0.06em;
+  padding-bottom: 0.75rem;
+}
+.tnp-study {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(at 20% 10%, var(--primary), var(--chart-6));
+  container-type: inline-size;
+  color: var(--background);
+}
+.tnp-study[data-step="1"] {
+  background: radial-gradient(at 80% 0%, var(--chart-3), var(--chart-7));
+}
+.tnp-study[data-step="2"] {
+  background: radial-gradient(at 40% 10%, var(--chart-5), var(--chart-4));
+}
+.tnp-record {
+  width: 78%;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 5cqi;
+  border-radius: 4cqi;
+  box-shadow: 0 3cqi 10cqi color-mix(in srgb, var(--background) 26%, transparent);
+  font-size: clamp(0.75rem, 3.2cqi, 1.375rem);
+}
+.tnp-record-name {
+  margin-block: 6cqi;
+  font-family: var(--font-display);
+  font-size: 11cqi;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.tnp-record-name span {
+  color: var(--primary);
+}
+@media (min-width: 56rem) {
+  .tnp-intro {
+    min-height: calc(100svh - var(--site-header-height) - var(--site-header-banner-visible-height));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tnp-name span:first-child {
+    animation: oxy-scroll-arrive var(--oxy-motion-enter) var(--oxy-ease-out);
+  }
 }

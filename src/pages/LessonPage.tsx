@@ -14,6 +14,7 @@ import { RiTimeLine } from '@oxy.so/bloom/icons/RiTimeLine';
 import { useNavigate } from '../lib/navigation';
 import Button from '../components/ui/Button';
 import AcademyShell from '../components/academy/AcademyShell';
+import { CourseCredits } from '../components/academy/CourseParts';
 import { LessonOutline } from '../components/academy/LessonOutline';
 import { LessonStatusMark } from '../components/academy/ProgressMarks';
 import { useAcademyProgress } from '../components/academy/useAcademyProgress';
@@ -161,12 +162,15 @@ export default function LessonPage() {
       }
       aside={<LessonOutline headings={headings} />}
     >
-      <header className="mb-8 flex flex-col gap-3 border-b border-border pb-8">
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+      <header className="mb-9 flex flex-col gap-3">
+        <h1
+          lang={lesson.locale}
+          className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+        >
           {lesson.frontmatter.title}
         </h1>
         {lesson.frontmatter.description ? (
-          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
+          <p lang={lesson.locale} className="max-w-2xl text-pretty text-lg text-muted-foreground">
             {lesson.frontmatter.description}
           </p>
         ) : null}
@@ -190,9 +194,10 @@ export default function LessonPage() {
             />
           ) : null}
         </div>
+        {course && <CourseCredits course={course} />}
       </header>
 
-      <article ref={setArticle} className="min-w-0 text-foreground">
+      <article lang={lesson.locale} ref={setArticle} className="min-w-0 max-w-3xl text-foreground">
         <MDXProvider components={mdxContentComponents}>
           <Suspense
             fallback={<div className="text-sm text-muted-foreground">{t('common.loading')}</div>}

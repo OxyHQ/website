@@ -16,6 +16,7 @@ function invariant(condition: unknown, message: string): asserts condition {
 }
 
 invariant(bloom, 'Bloom is absent from the synced docs index');
+const bloomVersion = bloom.latestVersion;
 
 const reservation = Bun.serve({ port: 0, fetch: () => new Response('reserved') });
 const port = reservation.port;
@@ -91,7 +92,7 @@ async function assertLazyMarkdownCopy(): Promise<void> {
       const name = new URL(request.url()).pathname;
       if (/\/docs-(page|source)-\d+-/.test(name)) chunks.add(name);
     });
-    await article.goto(`${origin}/developers/docs/bloom/${bloom!.latestVersion}/getting-started/`);
+    await article.goto(`${origin}/developers/docs/bloom/${bloomVersion}/getting-started/`);
     await article.locator('[data-docs-install]').first().waitFor();
     const compiled = [...chunks].filter((name) => name.includes('/docs-page-'));
     invariant(
@@ -105,7 +106,7 @@ async function assertLazyMarkdownCopy(): Promise<void> {
     await article.getByRole('button', { name: 'More actions', exact: true }).click();
     await article.getByRole('menuitem', { name: 'Copy as Markdown', exact: true }).click();
     const source = readFileSync(
-      join(ROOT, 'src/content/_synced/bloom', bloom!.latestVersion, 'getting-started.mdx'),
+      join(ROOT, 'src/content/_synced/bloom', bloomVersion, 'getting-started.mdx'),
       'utf8',
     )
       .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '')
@@ -258,11 +259,70 @@ try {
     );
   }
 
-  await openRoute('/developers/docs/api/');
-  await page.getByRole('heading', { name: 'Oxy REST API', exact: true }).waitFor();
-  // Again with the reference loaded, so the gate never depends on who was faster.
-  await assertGlobalDocsChrome(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  let firstRail: { left: number; width: number; indent: number } | undefined;
+  for (const slug of ['', 'accounts/', 'mcp/', 'api/']) {
+    await openRoute(`/developers/docs/${slug}`);
+    const currentTabs = page.locator('nav[aria-label="Documentation sections"] a[aria-current]');
+    invariant(
+      (await currentTabs.count()) === (slug === 'accounts/' ? 0 : 1),
+      `the current section is ambiguous at ${slug}`,
+    );
+    const rail = await page.locator('[data-docs-navigation] aside').evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      const first = element.querySelector('[data-docs-sidebar-scroll] button span');
+      return {
+        left: bounds.x,
+        width: bounds.width,
+        indent: first?.getBoundingClientRect().x ?? -1,
+      };
+    });
+    firstRail ??= rail;
+    invariant(rail.left <= 1 && rail.indent >= 0 && rail.width > 0, 'docs navigation is misplaced');
+    invariant(JSON.stringify(rail) === JSON.stringify(firstRail), `inconsistent rail at ${slug}`);
+  }
 
+  // Wait for Scalar, rather than the server-rendered loading title.
+  const endpoints = page.locator('.docs-api .endpoint');
+  await endpoints.first().waitFor({ state: 'attached' });
+  await page.getByRole('heading', { name: 'Oxy REST API', exact: true }).waitFor();
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const row = page.locator('.docs-api .endpoint:visible').first();
+    await row.scrollIntoViewIfNeeded();
+    const paired = await row.evaluate((element) => {
+      const method = element.querySelector('.endpoint-method')?.getBoundingClientRect();
+      const path = element.querySelector('.endpoint-path')?.getBoundingClientRect();
+      return (
+        element instanceof HTMLButtonElement &&
+        method &&
+        path &&
+        method.left > 0 &&
+        method.right < path.left &&
+        path.right < document.documentElement.clientWidth &&
+        element.scrollWidth <= element.clientWidth + 1
+      );
+    });
+    invariant(paired, `API method and path are misaligned at ${width}px`);
+    await assertGlobalDocsChrome(page);
+  }
+
+  // Locale prefixes must resolve the REST viewer and select the matching tab on a narrow screen.
+  await page.goto(`${origin}/es/developers/docs/api/`, { waitUntil: 'domcontentloaded' });
+  await appMounted(page);
+  await page.locator('.docs-api .endpoint').first().waitFor({ state: 'attached' });
+  const apiTab = page.locator(
+    'nav[aria-label="Documentation sections"] a[aria-current="page"][href="/es/developers/docs/api/"]',
+  );
+  await apiTab.waitFor();
+  invariant(
+    await apiTab.evaluate((tab) => {
+      const viewport = tab.parentElement?.getBoundingClientRect();
+      const bounds = tab.getBoundingClientRect();
+      return viewport && bounds.left >= viewport.left - 1 && bounds.right <= viewport.right + 1;
+    }),
+    'the active API tab is outside its horizontal scroller',
+  );
   await openRoute('/developers/docs/bloom/playground');
   await page.waitForURL(`${origin}/developers/docs/bloom/components/`);
   await page.getByPlaceholder('Search buttons, composers, calendars…').waitFor();
@@ -302,6 +362,12 @@ try {
     await cards.first().waitFor();
     invariant((await cards.count()) >= 36, 'catalog omits existing Bloom compositions');
     await assertCurrentSidebarLink('/developers/docs/bloom/components/');
+    const rail = await page.locator('[data-docs-navigation] aside').boundingBox();
+    const article = await page.locator('main').boundingBox();
+    invariant(
+      rail && article && rail.x <= 1 && Math.abs(rail.x + rail.width - article.x) <= 1,
+      'Bloom navigation should sit against the page edge and article column',
+    );
     invariant(
       (await page.locator('main').evaluate((node) => getComputedStyle(node).backgroundColor)) ===
         prepaint,
@@ -342,6 +408,14 @@ try {
       name: 'Documentation navigation',
       exact: true,
     });
+    await navigationToggle.click();
+    await page.getByPlaceholder('Quick search…').focus();
+    await page.keyboard.press('Escape');
+    invariant(
+      (await navigationToggle.getAttribute('aria-expanded')) === 'false' &&
+        (await navigationToggle.evaluate((button) => button === document.activeElement)),
+      'Escape should close mobile navigation and return focus',
+    );
     await navigationToggle.click();
     await page.getByPlaceholder('Quick search…').fill('Calendar');
     await page

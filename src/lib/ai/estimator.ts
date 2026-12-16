@@ -57,11 +57,10 @@ export function formatNanoUsd(nano: bigint, decimals = 2): string {
  * unit otherwise. Returned as a string so no float ever exists.
  */
 export function displayPrice(price: UnitPrice): string {
-  const nano = usdStringToNano(price.amountUsd);
-  // Token prices are small enough that two decimals hides the difference
-  // between two models; per-request and per-image prices are not.
-  const decimals = isPerMillionUnit(price.unit) ? 2 : 4;
-  return formatNanoUsd(nano, decimals);
+  // Keep every published digit. A sub-cent rate truncated to "$0.00" looks free.
+  const [whole, fraction = ''] = price.amountUsd.split('.');
+  const places = isPerMillionUnit(price.unit) ? 2 : 4;
+  return `${whole}.${fraction.padEnd(places, '0')}`;
 }
 
 /** One line of an estimate: how many of a unit, at which price. */
@@ -138,4 +137,13 @@ export function parseQuantity(raw: string, max = 100_000_000_000n): bigint {
   if (digits === '') return 0n;
   const value = BigInt(digits);
   return value > max ? max : value;
+}
+
+/** Shared by rate lists, model details and the calculator's unpriced-unit warning. */
+export function priceUnitLabelKey(unit: PriceUnit): string {
+  const suffix = unit
+    .split('_')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('');
+  return `ai.pricing.unit${suffix}`;
 }

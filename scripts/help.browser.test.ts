@@ -200,6 +200,17 @@ try {
   );
   assert.equal((await sentMessages()).length, 3);
 
+  // Article search is separate from the support composer, even while drafting.
+  const articleSearch = page.getByPlaceholder('Search help articles…');
+  await articleSearch.fill('Bitwarden');
+  await page.waitForFunction(() => document.querySelectorAll('[data-help-result]').length === 2);
+  assert.equal(new URL(page.url()).search, '?q=Bitwarden');
+  assert.equal(await composer.inputValue(), 'A dictated support question');
+  assert.equal((await sentMessages()).length, 3);
+  await page.locator('#help-results [data-testid="searchTextInputClearBtn"]').click();
+  await page.waitForFunction(() => !window.location.search);
+  assert.equal(await articleSearch.inputValue(), '');
+
   await page.goto(`${origin}/help/?q=Bitwarden`);
   await appMounted(page);
   await page.waitForFunction(() => document.querySelectorAll('[data-help-result]').length === 2);

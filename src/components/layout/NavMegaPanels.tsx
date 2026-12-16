@@ -22,7 +22,7 @@ export function NavCard({
   const { t } = useTranslation();
   const inner = (
     <>
-      <span className="block h-40 w-full overflow-hidden rounded-md bg-surface">
+      <span className="block h-40 w-full overflow-hidden rounded-lg bg-surface">
         {loadImage ? (
           <img
             src={card.image}
@@ -41,7 +41,7 @@ export function NavCard({
       </span>
     </>
   );
-  const cardClass = `group flex h-fit flex-col gap-space-sm rounded-md p-space-sm outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring active:bg-foreground/10 ${className}`;
+  const cardClass = `group flex h-fit flex-col gap-space-sm rounded-2xl p-space-sm outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring active:bg-foreground/10 ${className}`;
 
   if (card.href.startsWith('/')) {
     return (

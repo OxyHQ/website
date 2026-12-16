@@ -28,37 +28,47 @@ export interface CourseMeta {
   featured: boolean;
   /** Optional cover image (absolute URL or asset path). */
   coverImage?: string;
+  /** Public credits for contributions to the lessons. */
+  contributors?: { name: string; portrait: string }[];
   /** Free-form tags. */
   tags: string[];
 }
+
+// Original lesson contribution (b4c241e9). The portrait is also used on Company.
+const nateIsern = { name: 'Nate Isern Álvarez', portrait: '/images/landing/founder-quote.jpg' };
 
 export const ACADEMY_COURSES: CourseMeta[] = [
   {
     slug: 'getting-started',
     title: 'Getting started with Oxy',
-    summary: 'Set up your account, install the apps, and ship your first project on Oxy.',
+    summary: 'Create an account, choose how to sign in and send your first email in Inbosh.',
     level: 'beginner',
     duration: '~15 min',
+    coverImage: '/images/social/oxy.jpg?v=2',
+    contributors: [nateIsern],
     order: 10,
     featured: true,
-    tags: ['intro', 'onboarding'],
+    tags: ['intro', 'onboarding', 'inbosh', 'email'],
   },
   {
     slug: 'using-oxy-id',
     title: 'Using your Oxy ID',
-    summary: 'Your portable identity — how Oxy ID keys, sessions, and recovery work end to end.',
+    summary:
+      'Review your active sessions and make a recovery plan for your email account or Commons identity.',
     level: 'beginner',
-    duration: '~20 min',
+    duration: '~25 min',
+    coverImage: '/images/social/commons.jpg?v=2',
+    contributors: [nateIsern],
     order: 20,
     featured: true,
-    tags: ['identity', 'security'],
+    tags: ['identity', 'security', 'commons', 'recovery'],
   },
   {
     slug: 'publishing-with-mention',
     title: 'Publishing with Mention',
-    summary: 'Use Mention to publish to the fediverse, manage your audience, and grow your reach.',
+    summary: 'Write a post in Mention and choose who can see it.',
     level: 'intermediate',
-    duration: '~25 min',
+    coverImage: '/images/social/mention.jpg?v=2',
     order: 30,
     featured: false,
     tags: ['mention', 'publishing', 'fediverse'],

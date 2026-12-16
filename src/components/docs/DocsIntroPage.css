@@ -1,0 +1,33 @@
+.docs-intro-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  min-height: clamp(16rem, 36svh, 20rem);
+  margin-bottom: 1.5rem;
+  padding-block: 2.5rem;
+  text-align: center;
+}
+
+/* Keep the same proportions and full contour stack as the Charter cover.
+   Fade the whole illustration uniformly so it stays legible behind live text. */
+.docs-intro-backdrop {
+  position: absolute;
+  z-index: -1;
+  width: min(78%, 21rem);
+  max-width: 38svh;
+  pointer-events: none;
+  opacity: 0.19;
+}
+
+@container (width < 42rem) {
+  .docs-intro-hero h1 {
+    font-size: clamp(1.75rem, 10cqi, 2.625rem);
+  }
+
+  .docs-intro-hero p {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+}

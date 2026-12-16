@@ -110,6 +110,8 @@ import {
 import en, { type Translations } from '../src/lib/i18n/locales/en';
 import { HOME_HERO_POSTER_SIZES, HOME_HERO_POSTER_SRCSET } from '../src/lib/homeFirstPaint';
 import { HORIZON_SEO } from '../src/data/ecosystem/map';
+import { INITIATIVE_SEO } from '../src/data/initiative';
+import { CODEA_SEO, CODEA_EXTENSION_SEO } from '../src/data/codea';
 import { marketingCanvasClass } from '../src/lib/marketingCanvas';
 import { BLOOM_SEO } from '../src/content/bloom-landing';
 import { featureRequestDescription, featureRequestPath } from '../src/lib/featureRequest';
@@ -119,6 +121,7 @@ import { BUILD_SNAPSHOT } from '../src/lib/ai/snapshot';
 import { modelPath } from '../src/lib/ai/modelId';
 import { publisherName } from '../src/lib/ai/catalog';
 import { APP_CARD_IMAGES } from '../src/data/appCardImages';
+import { publicAppListing } from '../src/data/publicAppListing';
 import { appSocialImage } from '../src/data/appSocialImages';
 import { helpSocialImage } from '../src/data/helpSocialImages';
 import { OXY_STORE_ID } from '../src/data/store-config';
@@ -385,9 +388,9 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/apps',
   },
   '/commons': {
-    title: 'Commons, identity you actually own',
+    title: 'Commons, your Oxy ID on your phone',
     description:
-      'Oxy ID lives on your device, not in our database. Sign in across every Oxy app by proving possession of a key nobody else holds.',
+      'Use Commons to sign in to Oxy apps, review requests and manage recovery from your phone.',
     canonicalPath: '/commons',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/commons']}`,
   },
@@ -400,19 +403,19 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/peable': {
     title: 'Peable',
     description:
-      'Payments across the Oxy ecosystem, with every fee shown before you confirm. In development: nothing is open for deposits yet.',
+      'Explore Peable, the payments platform for Oxy. See how payment links, checkout and Orbit work together in a sample order.',
     canonicalPath: '/peable',
   },
   '/peable/payments': {
     title: 'Peable Payments',
     description:
-      'Explore the payment experience Peable is building for individuals, businesses and developers. In development; payments and deposits are not open yet.',
+      'Explore Peable checkout, payment links and in-person payments in a test example. Check how to prepare for live payments.',
     canonicalPath: '/peable/payments/',
   },
   '/payments': {
     title: 'Peable Payments',
     description:
-      'Explore the payment experience Peable is building for individuals, businesses and developers. In development; payments and deposits are not open yet.',
+      'Explore Peable checkout, payment links and in-person payments in a test example. Check how to prepare for live payments.',
     canonicalPath: '/peable/payments/',
   },
   '/mention': {
@@ -438,14 +441,14 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/inbox': {
     title: 'Inbosh, email with room to think',
     description:
-      'Inbosh by Oxy. Read, organise and reply to your email in a familiar, source-available client.',
+      'Read, organise and reply to email with Inbosh by Oxy on the web and Android. Try a sample mailbox and explore labels, snoozing and scheduled replies.',
     canonicalPath: '/inbox',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/inbox']}`,
   },
   '/ai': {
     title: 'Oxy AI',
     description:
-      'One platform for AI models, inference and intelligent products. A unified API, a public model catalogue, managed and dedicated serving, and the products Oxy builds on top of it.',
+      'Ask Alia a question, edit code with Codea, or connect your own app to AI models through Oxy Inference.',
     canonicalPath: '/ai',
   },
   '/ai/inference': {
@@ -457,31 +460,31 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/ai/models': {
     title: 'AI models',
     description:
-      'The public Oxy AI model catalogue: publisher, capabilities, serving regions, data policy, pricing and availability for every model Oxy is approved to serve.',
+      'Learn how to identify a model, choose a revision and understand which provider serves your request.',
     canonicalPath: '/ai/models',
   },
   '/ai/pricing': {
     title: 'Oxy Inference pricing',
     description:
-      'What Oxy Inference costs: per-model, per-unit pricing from the Oxy pricing source, with the price version it belongs to and an estimator for a monthly workload.',
+      'Your cost depends on the model you choose and how much you use it. Input and output tokens can have different rates.',
     canonicalPath: '/ai/pricing',
   },
   '/ai/enterprise': {
     title: 'Oxy AI for organizations',
     description:
-      'Shared, managed and dedicated inference for organizations: private endpoints, reserved capacity, region and provider policy, bring your own key, invoicing and auditability.',
+      'Compare routing, managed deployments and dedicated endpoints for your organization. Discuss capacity, data handling and billing with Oxy.',
     canonicalPath: '/ai/enterprise',
   },
   '/ai/trust': {
     title: 'Oxy AI — data and policy',
     description:
-      'What Oxy does with what you send, what the provider serving a routed request does with it, and which of the two any given statement is about.',
+      'See how Oxy handles inference requests, what depends on the provider and which terms you agree in your contract.',
     canonicalPath: '/ai/trust',
   },
   '/enterprise': {
     title: 'Oxy for organizations',
     description:
-      'What Oxy sells to organizations — AI and inference, Oxy ID, the platform and SDKs — with the state each of them is genuinely in.',
+      'See how a team works with Oxy apps and explore Oxy ID, developer tools and inference for your organization.',
     canonicalPath: '/enterprise',
   },
   '/contact/sales': {
@@ -505,7 +508,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/astro': {
     title: 'Astro Browser',
     description:
-      'Browse with AI beside you: instant answers, smarter suggestions and help with tasks, with the privacy controls on your side.',
+      'Astro is a Chromium browser for Mac with a sidebar, split view, separate profiles and built-in content blocking.',
     canonicalPath: '/astro',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/astro']}`,
   },
@@ -516,40 +519,29 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/mercaria',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/mercaria']}`,
   },
-  '/codea': {
-    title: 'Codea, a source-available AI code editor',
-    description:
-      'Write, review and ship in the browser, on your machine or self-hosted. A professional AI editor you can read the source of.',
-    canonicalPath: '/codea',
-  },
-  '/codea/extension': {
-    title: 'Codea for VS Code',
-    description:
-      "Bring Codea's source-available assistant into the editor you already use: reviews, refactors and completions, free to inspect and extend.",
-    canonicalPath: '/codea/extension',
-  },
+  '/codea': CODEA_SEO,
+  '/codea/extension': CODEA_EXTENSION_SEO,
   '/tnp': {
-    title: 'TNP, The Name Project',
+    title: 'TNP, The Network Protocol',
     description:
-      'Register names on .ox, .app, .com and more. DNS-only, system-wide, and fully under your control.',
+      'Register a .ox name with your Oxy account, manage DNS records and visit TNP addresses on your devices.',
     canonicalPath: '/tnp',
   },
   '/tnp/install': {
     title: 'Install TNP',
-    description:
-      'Set up TNP on macOS, Linux, Windows, iOS and Android, and resolve alternative namespaces system-wide.',
+    description: 'Set up the TNP resolver on macOS, Linux or Windows to visit .ox addresses.',
     canonicalPath: '/tnp/install',
   },
   '/status': {
     title: 'Status',
     description:
-      'Live operational status for every public Oxy service, probed independently so an outage in one is not hidden by another.',
+      'Check Oxy service availability, explore daily uptime and follow incident updates.',
     canonicalPath: '/status',
   },
   '/partners': {
     title: 'Partners',
     description:
-      'Build with Oxy: education, community and ecosystem programs, with fair revenue splits and no exclusivity traps.',
+      'Explore Oxy partner programs for developers, communities, educators and startups. Find a program and share your project with the team.',
     canonicalPath: '/partners',
   },
   '/referrals': {
@@ -558,12 +550,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
       'Refer people to Oxy and earn rewards. Get a personal referral link from your dashboard.',
     canonicalPath: '/referrals',
   },
-  '/initiative': {
-    title: 'The Oxy Initiative',
-    description:
-      'The community work Oxy funds and supports: source-available technology, digital rights, education and the people building alternatives.',
-    canonicalPath: '/initiative',
-  },
+  '/initiative': INITIATIVE_SEO,
   '/sustain': {
     title: en.sustain.seoTitle,
     description: en.sustain.seoDescription,
@@ -595,14 +582,13 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   ),
   '/company/careers': {
     title: 'Careers',
-    description:
-      'Open roles across engineering, design, community and operations. Help build software that answers to the people who use it.',
+    description: 'See open roles at Oxy, explore the products we build and find out how to apply.',
     canonicalPath: '/company/careers',
   },
   '/company/news': {
-    title: 'Engineering blog',
+    title: 'Company news',
     description:
-      'Deep dives from the people building Oxy: architecture, identity, federation and the decisions behind them.',
+      'News from the Oxy team about what we’re building, how we work and the decisions behind our products.',
     canonicalPath: '/company/news',
   },
   '/newsroom': {
@@ -631,7 +617,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/developers': {
     title: 'Developers',
     description:
-      'Build on Oxy: one identity layer, open APIs, SDKs for web and native, and a design system shared by every app.',
+      'Start building with Oxy. Set up sign-in, explore Bloom components, make an API request or learn about Oxy Inference.',
     canonicalPath: '/developers',
   },
   '/developers/docs': {
@@ -1159,6 +1145,8 @@ async function enumerateAcademyRoutes(): Promise<RouteEntry[]> {
             course: meta?.title ?? prettifySlug(course),
           }),
         canonicalPath: `/academy/${course}`,
+        ogImage: meta?.coverImage ? new URL(meta.coverImage, SITE_URL).href : undefined,
+        ogType: 'article',
       },
     };
   });
@@ -1207,7 +1195,8 @@ function buildFeatureRoutes(features: FeatureApiEntry[]): Array<{ url: string; s
 }
 
 function buildAppRoutes(products: ProductApiEntry[]): RouteEntry[] {
-  return products.map((product) => {
+  return products.map((entry) => {
+    const product = publicAppListing(entry);
     const category =
       typeof product.category === 'object' && product.category
         ? (product.category.label ?? '')
@@ -1584,7 +1573,7 @@ function firstPaintHeader(
         `<li><a href="${canonicalHref(to)}">${escapeHtml(navTextFrom(copy.nav, label))}</a></li>`,
     )
     .join('');
-  return `<div class="first-paint-banner bg-primary text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.navbar.bannerDefault)} <span aria-hidden="true">→</span></a></div>
+  return `<div class="site-announcement"><div class="first-paint-banner text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.navbar.bannerDefault)} <span aria-hidden="true">→</span></a></div></div>
     <header class="first-paint-header">
       <nav class="container relative flex min-h-12 items-center">
         <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.navbar.homepage)}">${logo}</a>

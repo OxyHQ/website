@@ -110,7 +110,7 @@ function SearchResultButton({
       onClick={() => onSelect(result)}
       className={
         compact
-          ? `flex w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[1.625rem] px-1.5 py-2 text-center transition-colors ${isActive ? 'bg-primary/15' : 'hover:bg-primary/10'}`
+          ? `flex w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl px-1.5 py-2 text-center transition-colors ${isActive ? 'bg-primary/15' : 'hover:bg-primary/10'}`
           : `block w-full cursor-pointer border-t border-primary/20 px-2.5 py-1.5 text-left transition-colors first:border-t-0 ${isActive ? 'bg-primary/10' : 'hover:bg-primary/10'}`
       }
     >
@@ -169,8 +169,8 @@ export default function NavbarSearchResults({
               <div
                 className={
                   group.group === 'apps'
-                    ? 'grid grid-flow-col auto-cols-[5.25rem] gap-1 overflow-x-auto rounded-[2rem] bg-[color-mix(in_srgb,var(--background)_84%,var(--primary))] p-1.5'
-                    : 'overflow-hidden rounded-[2rem] bg-[color-mix(in_srgb,var(--background)_84%,var(--primary))]'
+                    ? 'grid grid-flow-col auto-cols-[5.25rem] gap-1 overflow-x-auto rounded-[1.375rem] bg-[color-mix(in_srgb,var(--background)_84%,var(--primary))] p-1.5'
+                    : 'overflow-hidden rounded-2xl bg-[color-mix(in_srgb,var(--background)_84%,var(--primary))]'
                 }
               >
                 {group.items.map((result) => {

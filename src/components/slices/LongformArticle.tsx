@@ -22,6 +22,7 @@ export interface LongformArticleProps {
   readingTools?: boolean;
   /** Reserve room inside the hero when the global header overlays it. */
   headerOverlay?: boolean;
+  headerArt?: ReactNode;
   /** Closing band under the body. */
   cta?: { title: string; label: string; href: string; external?: boolean };
 }
@@ -49,15 +50,32 @@ export default function LongformArticle({
   cta,
   readingTools = true,
   headerOverlay = false,
+  headerArt,
 }: LongformArticleProps) {
   return (
     <div className="relative">
       <section
-        className="w-full bg-[color-mix(in_srgb,var(--primary)_14%,var(--background))] text-foreground"
+        className={
+          headerArt
+            ? 'w-full bg-background text-foreground'
+            : 'w-full bg-[color-mix(in_srgb,var(--primary)_14%,var(--background))] text-foreground'
+        }
         style={headerOverlay ? { paddingTop: 'var(--site-header-occlusion-bottom)' } : undefined}
       >
-        <div className="container grid grid-cols-8 items-end gap-x-2.5 pt-24 sm:grid-cols-12 sm:gap-x-5 sm:pt-32 md:gap-x-6">
-          <div className="col-span-full flex flex-col items-start sm:items-center sm:text-center">
+        <div
+          className={
+            headerArt
+              ? 'container flex flex-col items-center gap-7 pt-8 pb-5 text-center md:pt-12 md:pb-7'
+              : 'container grid grid-cols-8 items-end gap-x-2.5 pt-24 sm:grid-cols-12 sm:gap-x-5 sm:pt-32 md:gap-x-6'
+          }
+        >
+          <div
+            className={
+              headerArt
+                ? 'flex flex-col items-center'
+                : 'col-span-full flex flex-col items-start sm:items-center sm:text-center'
+            }
+          >
             {(date || eyebrow || readingTime) && (
               <div className="flex max-w-[20rem] flex-wrap justify-start gap-x-4 gap-y-1 text-body-sm text-muted-foreground sm:max-w-[80rem] sm:justify-center">
                 {date && <span>{date}</span>}
@@ -65,9 +83,16 @@ export default function LongformArticle({
                 {readingTime && <span>{readingTime}</span>}
               </div>
             )}
-            <h1 className="mt-8 max-w-[24em] text-balance text-primary text-subheading-1">
+            <h1
+              className={
+                headerArt
+                  ? 'mt-4 max-w-[22ch] text-balance font-display text-[clamp(2.3rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.04em] text-primary-text'
+                  : 'mt-8 max-w-[24em] text-balance text-primary text-subheading-1'
+              }
+            >
               {title}
             </h1>
+            {headerArt}
             {description && (
               <p className="mt-6 max-w-[46rem] text-balance text-foreground text-body-1">
                 {description}
@@ -76,7 +101,13 @@ export default function LongformArticle({
           </div>
 
           {readingTools ? (
-            <div className="col-span-full mt-16 mb-3 flex items-center justify-between gap-3 border-t border-border pt-3 lg:col-start-4 lg:col-span-6">
+            <div
+              className={
+                headerArt
+                  ? 'flex w-full max-w-[44rem] items-center justify-between gap-3 pt-3'
+                  : 'col-span-full mt-16 mb-3 flex items-center justify-between gap-3 border-t border-border pt-3 lg:col-start-4 lg:col-span-6'
+              }
+            >
               <ArticleListenControl
                 title={title}
                 resume={description ?? ''}

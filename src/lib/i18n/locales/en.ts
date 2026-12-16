@@ -714,18 +714,18 @@ const en = {
     buildLinkCode: 'Dig into the code',
     buildLinkTeam: 'Meet the Oxy team',
     valuesHeading: 'What we stand for.',
-    valueHumanTitle: 'Human-first design.',
+    valueHumanTitle: 'Human-first design',
     valueHumanDescription:
-      'We design tools that empower people, not manipulate them. Every decision starts with the question: does this serve the user?',
-    valueDataTitle: 'Your data stays yours.',
+      'You choose what fills your feed. In Mention, you can pin a feed you love and follow friends on Mastodon, too.',
+    valueDataTitle: 'Your data stays yours',
     valueDataDescription:
-      'No data brokers, no hidden monetization. Privacy isn’t a feature we bolt on. It’s the foundation everything is built on.',
+      'With Commons, you review each sign-in request on your phone. Your private key stays on your device.',
     valuePurposeTitle: 'AI with a purpose.',
     valuePurposeDescription:
       'Every product we ship is built to advance justice, inclusion, or sustainability. If it doesn’t move the needle on what matters, we don’t build it.',
-    valueOpenTitle: 'Open by default.',
+    valueOpenTitle: 'Open by default',
     valueOpenDescription:
-      'Most of our code is source-available under the Breathe License 1.0. We believe transparency is not optional, it is how you earn trust. Inspect the code, fork it, improve it.',
+      'We publish most of our source code on GitHub under the Breathe License 1.0. You can see how our apps work.',
     valuePeopleTitle: 'People make the difference.',
     valuePeopleDescription:
       'Technology matters most when it gives people more agency, connection, and room to grow together.',
@@ -754,6 +754,20 @@ const en = {
     aiFeaturesTitle: 'Technology with people at the center',
     aiFeaturesDescription:
       'Open tools, shared identity, and responsible technology you can understand and control.',
+    exploreAllApps: 'Explore all apps',
+    readManifesto: 'Read our manifesto',
+    appCaptions: {
+      mention: 'Follow friends across networks',
+      allo: 'Message friends privately',
+      homiio: 'Find a place to live',
+      mercaria: 'Buy and sell secondhand goods',
+      inbox: 'Manage your email',
+      astro: 'Browse the web privately',
+      alia: 'Write and research with AI',
+      oxyos: 'An operating system from Oxy',
+      wholesale: 'Manage your suppliers',
+      faircoin: 'A community-run currency',
+    },
     appsFeaturesTitle: 'Apps that put people first',
     appsFeaturesDescription:
       'Explore the Oxy apps built to work together, giving you more choice, privacy, and control in everyday life.',
@@ -820,16 +834,15 @@ const en = {
     partnershipCta: 'Get involved',
     commonsTitle: 'Commons app by Oxy',
     commonsDescription:
-      'Self-custody identity for everything Oxy. Your keys never leave your phone, so no company can lock you out, track you, or sell your data.',
-    commonsDetails:
-      'Connect all your tools, access source-available AI, and join a global community building technology for good. Every product we create is designed to serve people, not exploit them.',
+      'Sign in to Oxy apps with a key stored on your phone. Review each request in Commons and decide whether to approve it.',
+    commonsDetails: 'On another device? Scan the QR code or enter the sign-in code in Commons.',
     commonsFree: 'Free and source-available.',
     appStore: 'Download on the App Store',
     googlePlay: 'Get it on Google Play',
     commonsIosSoonTitle: 'Coming soon on iOS',
     commonsIosSoonBody:
       'Commons is not on the App Store yet. It is live on Google Play today, and the iOS release is on the way.',
-    commonsImageAlt: 'Oxy self-custody identity on iOS',
+    commonsImageAlt: 'A phone showing an Oxy ID card in Commons.',
     faqHeading: 'Frequently asked questions.',
     faq1Question: 'What is Oxy?',
     faq1Answer:
@@ -984,8 +997,9 @@ const en = {
   // ── Academy ───────────────────────────────────────────────
   academy: {
     title: 'Academy',
+    contributor: 'Course contributor',
     subtitle:
-      'Short, practical courses on Oxy — from your first sign-in to building on the platform.',
+      'Learn how to set up your Oxy account, use the apps and recover access to your account.',
     navLabel: 'Academy courses',
     searchLabel: 'Search courses and lessons',
     openMenu: 'Courses',
@@ -1054,7 +1068,7 @@ const en = {
     notFoundLessonBody: 'This lesson does not exist, or it has moved.',
     backToAcademy: 'Back to Academy',
     seoDescription:
-      'Short courses on Oxy ID, building on the platform and running it yourself, from first steps to production patterns.',
+      'Learn how to set up your Oxy account, use the apps and recover access to your account.',
     seoCourseDescription: '{course}, a course on Oxy Academy.',
     seoLessonTitle: '{lesson}, {course}',
   },
@@ -1163,17 +1177,17 @@ const en = {
     wallet: 'Wallet',
   },
 
-  // ── Codea (developer IDE) ─────────────────────────────────
+  // ── Codea (coding assistant) ─────────────────────────────────
   codea: {
     seoTitle: 'Codea',
     seoDescription:
-      'Codea — a modern, web-based code editor for the Oxy ecosystem with AI assistance and instant deploys.',
+      'Ask questions about your files, get inline suggestions in VS Code and work on changes from the terminal.',
     heroEyebrow: 'Codea',
-    heroTitle: 'A modern code editor for the web.',
+    heroTitle: 'Alia’s coding assistant for VS Code and the terminal.',
     heroSubtitle:
-      'Write, run, and ship code from any browser. Built-in AI assistance, instant deploys, and a workspace that travels with you.',
-    openEditor: 'Open editor',
-    getExtension: 'Get the extension',
+      'Ask questions about your files, get inline suggestions in VS Code and work on changes from the terminal.',
+    openEditor: 'Explore Codea',
+    getExtension: 'View extension',
   },
 
   // ── Astro (browser) ───────────────────────────────────────
@@ -1197,11 +1211,11 @@ const en = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      'One platform for AI models, inference and intelligent products. A unified API, a public model catalogue, managed and dedicated serving, and the products Oxy builds on top of it.',
+      'Ask Alia a question, edit code with Codea, or connect your own app to AI models through Oxy Inference.',
     heroEyebrow: 'Oxy AI',
-    heroTitle: 'One platform for AI models, inference and intelligent products.',
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Oxy Inference gives you one API, one credential and one bill for every model Oxy is approved to serve. Alia and Codea are what we built on it.',
+      'Ask Alia a question, edit code with Codea, or connect your own app to AI models through Oxy Inference.',
 
     availability: {
       available: 'Available',
@@ -1248,12 +1262,12 @@ const en = {
     quickstart: {
       heading: 'One base URL, one credential',
       description:
-        'The API is OpenAI-compatible, so an existing client points at it by changing two lines. Credentials are issued in Oxy Console and scoped to an application.',
+        'Connect your app to Oxy Inference with an OpenAI-compatible client. Use the Oxy base URL and an API key from Oxy Console.',
       tabsLabel: 'Code examples',
       copy: 'Copy',
       copied: 'Copied',
       modelPlaceholderNote:
-        'The model id is a placeholder: no model is published until the catalogue is, and a snippet naming one would be inventing it.',
+        'Replace <publisher>/<model> with a model ID available to your application.',
       advancedHeading: 'Streaming, tools and structured output',
       advancedDescription:
         'The first snippet stays the shortest thing that works. These are the next three questions.',
@@ -1272,10 +1286,11 @@ const en = {
     models: {
       seoTitle: 'AI models',
       seoDescription:
-        'The public Oxy AI model catalogue: publisher, capabilities, serving regions, data policy, pricing and availability for every model Oxy is approved to serve.',
+        'Learn how to identify a model, choose a revision and understand which provider serves your request.',
       heading: 'Model catalogue',
       lead: 'Every model Oxy is approved to serve publicly, with the publisher, the capabilities, the serving options, the policy and the price that apply to it.',
-      emptyTitle: 'The public catalogue is not published yet',
+      emptyTitle:
+        'The list of models isn’t public yet. Request access to find out which models you can use.',
       emptyBody:
         'Oxy Inference is in private preview, and the model catalogue is published with it. Rather than list models nobody can call yet, this page stays empty until the catalogue is real.',
       emptySecondary: 'Read about Oxy Inference',
@@ -1356,12 +1371,11 @@ const en = {
     pricing: {
       seoTitle: 'Oxy Inference pricing',
       seoDescription:
-        'What Oxy Inference costs: per-model, per-unit pricing from the Oxy pricing source, with the price version it belongs to and an estimator for a monthly workload.',
+        'Your cost depends on the model you choose and how much you use it. Input and output tokens can have different rates.',
       heading: 'Inference pricing',
-      lead: 'Priced per model and per unit. Prices come from the Oxy pricing source with a published price version — this page never restates one of its own.',
+      lead: 'Your cost depends on the model you choose and how much you use it. Input and output tokens can have different rates.',
       aliaHandoffTitle: 'Looking for Alia plans?',
-      aliaHandoffBody:
-        'Alia is a product with its own subscription, sold by Alia. Its plans are not inference pricing.',
+      aliaHandoffBody: 'Alia is included in Oxy One. API usage is billed separately.',
       aliaHandoffCta: 'See Alia plans',
       ecosystemHandoffTitle: 'Looking for Oxy app plans?',
       ecosystemHandoffBody: 'Per-seat plans for the Oxy apps are priced separately from inference.',
@@ -1379,7 +1393,7 @@ const en = {
       estimatorTotal: 'Estimated monthly cost',
       estimatorUnpriced:
         'No published price for: {units}. Those units are left out of the total rather than counted as free.',
-      estimatorEmpty: 'Pick a model to estimate a workload.',
+      estimatorEmpty: 'Model rates are not public yet. You can still estimate monthly token usage.',
       unitInputToken: 'Input',
       unitCachedInputToken: 'Cached input',
       unitOutputToken: 'Output',
@@ -1398,11 +1412,13 @@ const en = {
       pathSelfServe: 'Pay as you go, self-service',
       pathSelfServeBody: 'Add funds and issue a credential in Oxy Console.',
       pathDedicated: 'Dedicated or reserved capacity',
-      pathDedicatedBody: 'Priced per agreement, because it is capacity rather than usage.',
+      pathDedicatedBody:
+        'Tell us which models you need and how much traffic you expect. We’ll quote a price for the capacity you reserve.',
       pathAlia: 'Alia product plans',
-      pathAliaBody: 'Sold by Alia, on Alia.',
+      pathAliaBody: 'Alia is included in Oxy One. API usage is billed separately.',
       pathEcosystem: 'Oxy ecosystem plans',
       pathEcosystemBody: 'Monthly credit plans for your Oxy account.',
+      monthlyTokens: 'Monthly token usage',
     },
 
     inference: {
@@ -1428,30 +1444,29 @@ const en = {
     enterprise: {
       seoTitle: 'Oxy AI for organizations',
       seoDescription:
-        'Shared, managed and dedicated inference for organizations: private endpoints, reserved capacity, region and provider policy, bring your own key, invoicing and auditability.',
+        'Compare routing, managed deployments and dedicated endpoints for your organization. Discuss capacity, data handling and billing with Oxy.',
       heroEyebrow: 'Oxy AI',
-      heroTitle: 'Inference your security review can read.',
+      heroTitle: 'Inference for teams',
       heroSubtitle:
-        'Shared routing, managed deployments or a private endpoint, with the provider, the region and the retention rule written down rather than assumed.',
-      capabilitiesHeading: 'What is on the table',
-      evaluationHeading: 'Start with an evaluation, not a contract',
+        'Where should your model run? Compare providers, infrastructure managed by Oxy and private capacity for your team.',
+      capabilitiesHeading: 'Plan your evaluation',
+      evaluationHeading: 'Bring us a workload',
       evaluationBody:
-        'A scoped evaluation with the models, regions and constraints you actually need comes before any commitment. Tell us the workload and we will tell you whether the platform can serve it today.',
+        'Tell us which models you need, where requests can run and when you expect peak traffic. We’ll check which options are available before you commit.',
     },
 
     trust: {
       seoTitle: 'Oxy AI — data and policy',
       seoDescription:
-        'What Oxy does with what you send, what the provider serving a routed request does with it, and which of the two any given statement is about.',
+        'See how Oxy handles inference requests, what depends on the provider and which terms you agree in your contract.',
       heroEyebrow: 'Oxy AI',
-      heroTitle: 'Data, policy and what applies where.',
+      heroTitle: 'Your data in Oxy AI',
       scopeOxy: "Oxy's own handling",
       scopeRoute: 'Depends on the route',
       scopeContract: 'Agreed per contract',
-      reviewedBy: 'Owned by {owner} · reviewed by {date}',
-      documentsHeading: 'The documents',
-      documentsLead:
-        'Only the ones that exist. A link to a policy that has not been written is worse than no link.',
+      reviewedBy: '{owner} · Review due {date}',
+      documentsHeading: 'Policies and account options',
+      documentsLead: 'Read the terms that apply to your account and find out how to delete it.',
     },
 
     aliaModels: {
@@ -1465,13 +1480,13 @@ const en = {
   enterprisePage: {
     seoTitle: 'Oxy for organizations',
     seoDescription:
-      'What Oxy sells to organizations — AI and inference, Oxy ID, the platform and SDKs — with the state each of them is genuinely in.',
+      'See how a team works with Oxy apps and explore Oxy ID, developer tools and inference for your organization.',
     heroEyebrow: 'Enterprise',
-    heroTitle: 'Oxy for organizations.',
+    heroTitle: 'Oxy for organizations',
     servicesHeading: 'Services',
-    contactHeading: 'Talk to someone who knows the answer',
+    contactHeading: 'What is your team building?',
     contactBody:
-      'Tell us the workload, the constraints and the timeline. You will get a scoped answer rather than a brochure.',
+      'Tell us where you are in the project and what you need to get started. We’ll help you find the right tools.',
   },
 
   // ── Sales and private-evaluation requests ─────────────────
@@ -1566,7 +1581,7 @@ const en = {
     alloDescription: 'End-to-end encrypted messaging with group chats, voice, and media.',
     inboxDescription: 'All your conversations in one place, across every Oxy product.',
     aliaDescription: 'Your private AI assistant, intelligent, helpful, and privacy first.',
-    codeaDescription: 'A modern web-based code editor with AI assistance.',
+    codeaDescription: 'Alia’s coding assistant for VS Code and the terminal.',
     homiioDescription: 'Affordable housing made accessible through open technology.',
     faircoinDescription: 'A digital currency built for sustainability and fair exchange.',
     mercariaDescription: 'An open marketplace for fair, human-centered commerce.',
@@ -2176,10 +2191,10 @@ const en = {
     description:
       "Mention is Oxy's social network, connected to the Fediverse and Bluesky. Follow people, share posts and join conversations on the web and Android.",
     heroTitle: 'Every one of your posts displayed in an intelligent feed',
-    screensLine1: 'Your profile.',
-    screensLine2: 'Your content.',
+    screensLine1: 'Your feed.',
+    screensLine2: 'Your call.',
     typographyList: 'Posts. Communities. Feeds. Photos. Polls. Streams. Questions. Videos. Chat.',
-    typographyClosing: 'All your things are in Mention.',
+    typographyClosing: 'Join the conversation.',
     integrationsSoon: 'Integrations coming soon…',
     uniqueLinkTitle: 'Your unique link.',
     uniqueLinkNote: 'And btw, the good ones are still free.',

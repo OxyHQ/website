@@ -467,9 +467,38 @@ const hi: Translations = {
     ...en.home,
     heroCompanyParagraph:
       'Oxy वह कंपनी है जो Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria और Syra बनाती है। एक Oxy अकाउंट से आप इन सभी में साइन इन कर सकते हैं।',
+    commonsDescription:
+      'अपने फ़ोन पर सेव की गई कुंजी से Oxy ऐप्स में साइन इन करें। Commons में हर अनुरोध की जाँच करें और तय करें कि उसे मंज़ूर करना है या नहीं।',
+    commonsDetails:
+      'किसी दूसरे डिवाइस पर साइन इन कर रहे हैं? Commons में QR कोड स्कैन करें या साइन इन कोड डालें।',
+    commonsImageAlt: 'फ़ोन पर Commons में दिख रहा Oxy आईडी कार्ड।',
     commonsIosSoonTitle: 'iOS पर जल्द आ रहा है',
     commonsIosSoonBody:
       'Commons अभी App Store पर नहीं है। यह Google Play पर उपलब्ध है और iOS संस्करण जल्द आ रहा है।',
+    valuesHeading: 'हमारे सिद्धांत।',
+    valueHumanTitle: 'लोगों के लिए डिज़ाइन',
+    valueHumanDescription:
+      'आप तय करते हैं कि आपको क्या देखना है। Mention में आप अपनी पसंदीदा फ़ीड पिन कर सकते हैं और Mastodon पर दोस्तों को भी फ़ॉलो कर सकते हैं।',
+    valueDataTitle: 'आपका डेटा आपका ही रहता है',
+    valueDataDescription:
+      'Commons में आप अपने फ़ोन पर साइन इन के हर अनुरोध की जाँच करते हैं। आपकी निजी कुंजी आपके डिवाइस पर ही रहती है।',
+    valueOpenTitle: 'खुलापन हमारी बुनियाद है',
+    valueOpenDescription:
+      'हम अपना ज़्यादातर सोर्स कोड Breathe License 1.0 के तहत GitHub पर प्रकाशित करते हैं। आप ख़ुद देख सकते हैं कि हमारे ऐप्स कैसे काम करते हैं।',
+    exploreAllApps: 'सभी ऐप्स देखें',
+    readManifesto: 'हमारा घोषणापत्र पढ़ें',
+    appCaptions: {
+      mention: 'दूसरे नेटवर्क के दोस्तों से जुड़ें',
+      allo: 'दोस्तों को निजी संदेश भेजें',
+      homiio: 'अपने लिए घर ढूँढें',
+      mercaria: 'पुराना सामान खरीदें और बेचें',
+      inbox: 'अपने ईमेल व्यवस्थित करें',
+      astro: 'निजता के साथ वेब ब्राउज़ करें',
+      alia: 'AI से लिखें और शोध करें',
+      oxyos: 'Oxy का ऑपरेटिंग सिस्टम',
+      wholesale: 'आपूर्तिकर्ताओं से जुड़ें',
+      faircoin: 'समुदाय की अपनी मुद्रा',
+    },
     appsFeaturesTitle: 'लोगों को सबसे पहले रखने वाले ऐप्स',
     appsFeaturesDescription:
       'Oxy के उन ऐप्स को जानें जो साथ मिलकर काम करते हैं और रोज़मर्रा की ज़िंदगी में आपको अधिक विकल्प, निजता और नियंत्रण देते हैं।',
@@ -539,15 +568,25 @@ const hi: Translations = {
     platformActivity: 'प्लेटफ़ॉर्म गतिविधि',
     metricDetail: '{metric} की गणना वास्तविक डेटा से होती है और यह अपने आप अपडेट होता है।',
   },
+  codea: {
+    seoTitle: 'Codea',
+    seoDescription: 'अपनी फ़ाइलों के बारे में सवाल पूछें, VS Code में इनलाइन सुझाव पाएँ और टर्मिनल में बदलाव करें।',
+    heroEyebrow: 'Codea',
+    heroTitle: 'VS Code और टर्मिनल के लिए Alia का कोडिंग सहायक।',
+    heroSubtitle: 'अपनी फ़ाइलों के बारे में सवाल पूछें, VS Code में इनलाइन सुझाव पाएँ और टर्मिनल में बदलाव करें।',
+    openEditor: 'Codea देखें',
+    getExtension: 'एक्सटेंशन देखें',
+  },
+  products: { ...en.products, codeaDescription: 'VS Code और टर्मिनल के लिए Alia का कोडिंग सहायक।' },
   ai: {
     ...en.ai,
     seoTitle: 'Oxy AI',
     seoDescription:
-      'एआई मॉडल, इन्फ़रेंस और बुद्धिमान उत्पादों के लिए एक ही प्लेटफ़ॉर्म: एकीकृत API, सार्वजनिक मॉडल कैटलॉग, प्रबंधित और समर्पित सर्विंग, और उस पर बने Oxy के उत्पाद।',
+      'Alia से सवाल पूछें, Codea में कोड संपादित करें या Oxy Inference के ज़रिए अपने ऐप को एआई मॉडल से जोड़ें।',
     heroEyebrow: 'Oxy AI',
-    heroTitle: 'एआई मॉडल, इन्फ़रेंस और बुद्धिमान उत्पादों के लिए एक प्लेटफ़ॉर्म।',
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Oxy Inference आपको हर उस मॉडल के लिए एक API, एक क्रेडेंशियल और एक बिल देता है जिसे परोसने की अनुमति Oxy के पास है। Alia और Codea वही हैं जो हमने इसके ऊपर बनाया।',
+      'Alia से सवाल पूछें, Codea में कोड संपादित करें या Oxy Inference के ज़रिए अपने ऐप को एआई मॉडल से जोड़ें।',
     availability: {
       ...en.ai.availability,
       available: 'उपलब्ध',
@@ -590,23 +629,36 @@ const hi: Translations = {
       aliaModels: 'Alia Models',
       news: 'Oxy AI की ताज़ा ख़बरें',
     },
+    quickstart: {
+      ...en.ai.quickstart,
+      description:
+        'OpenAI के साथ काम करने वाले क्लाइंट से अपने ऐप को Oxy Inference से जोड़ें। Oxy के बेस URL और Oxy Console की API कुंजी का इस्तेमाल करें।',
+      modelPlaceholderNote: '<publisher>/<model> की जगह अपने ऐप के लिए उपलब्ध मॉडल का आईडी डालें।',
+    },
     models: {
       ...en.ai.models,
       seoTitle: 'एआई मॉडल',
       seoDescription:
-        'Oxy AI का सार्वजनिक मॉडल कैटलॉग: हर उस मॉडल का प्रकाशक, क्षमताएँ, सर्विंग क्षेत्र, डेटा नीति, मूल्य और उपलब्धता जिसे परोसने की अनुमति Oxy के पास है।',
+        'जानें कि मॉडल को कैसे पहचानें, उसका संस्करण कैसे चुनें और अनुरोध को संसाधित करने वाले प्रदाता का पता कैसे लगाएँ।',
       heading: 'मॉडल कैटलॉग',
-      emptyTitle: 'सार्वजनिक कैटलॉग अभी प्रकाशित नहीं हुआ है',
+      emptyTitle:
+        'मॉडल की सूची अभी सार्वजनिक नहीं है। उपलब्ध मॉडलों के बारे में जानने के लिए ऐक्सेस का अनुरोध करें।',
       emptyBody:
         'Oxy Inference निजी प्रीव्यू में है, और मॉडल कैटलॉग उसी के साथ प्रकाशित होगा। ऐसे मॉडल गिनाने के बजाय जिन्हें अभी कोई कॉल नहीं कर सकता, यह पृष्ठ तब तक खाली रहेगा जब तक कैटलॉग असल में मौजूद न हो।',
       emptySecondary: 'Oxy Inference के बारे में पढ़ें',
     },
     pricing: {
       ...en.ai.pricing,
+      pathDedicatedBody:
+        'हमें बताएँ कि आपको कौन से मॉडल चाहिए और कितना ट्रैफ़िक आने की उम्मीद है। हम आरक्षित क्षमता की कीमत बताएँगे।',
       seoTitle: 'Oxy Inference के मूल्य',
       seoDescription:
-        'Oxy Inference की लागत: Oxy के मूल्य स्रोत से प्रति मॉडल और प्रति इकाई मूल्य, उनके मूल्य संस्करण के साथ, और मासिक वर्कलोड का अनुमान लगाने वाला कैलकुलेटर।',
+        'लागत आपके चुने हुए मॉडल और उसके इस्तेमाल पर निर्भर है। इनपुट और आउटपुट टोकन की दरें अलग हो सकती हैं।',
       heading: 'इन्फ़रेंस के मूल्य',
+      lead: 'लागत आपके चुने हुए मॉडल और उसके इस्तेमाल पर निर्भर है। इनपुट और आउटपुट टोकन की दरें अलग हो सकती हैं।',
+      monthlyTokens: 'हर महीने टोकन का इस्तेमाल',
+      estimatorEmpty: 'मॉडल की दरें अभी सार्वजनिक नहीं हैं। आप मासिक टोकन उपयोग का अनुमान लगा सकते हैं।',
+      aliaHandoffBody: 'Oxy One में Alia शामिल है। API के इस्तेमाल का बिल अलग आता है।',
     },
     inference: {
       ...en.ai.inference,
@@ -688,7 +740,8 @@ const hi: Translations = {
   },
   academy: {
     title: 'अकादमी',
-    subtitle: 'Oxy पर छोटे, व्यावहारिक कोर्स — पहले साइन-इन से लेकर प्लेटफ़ॉर्म पर निर्माण तक।',
+    contributor: 'पाठ्यक्रम में योगदान',
+    subtitle: 'अपना Oxy खाता सेट करना, ऐप इस्तेमाल करना और खाते का ऐक्सेस वापस पाना सीखें।',
     navLabel: 'अकादमी के कोर्स',
     searchLabel: 'कोर्स और पाठ खोजें',
     openMenu: 'कोर्स',
@@ -755,8 +808,7 @@ const hi: Translations = {
     notFoundLesson: 'पाठ नहीं मिला',
     notFoundLessonBody: 'यह पाठ मौजूद नहीं है या हटा दिया गया है।',
     backToAcademy: 'अकादमी पर वापस जाएँ',
-    seoDescription:
-      'Oxy ID, प्लेटफ़ॉर्म पर निर्माण और उसे स्वयं चलाने पर छोटे कोर्स — पहले कदम से लेकर प्रोडक्शन पैटर्न तक।',
+    seoDescription: 'अपना Oxy खाता सेट करना, ऐप इस्तेमाल करना और खाते का ऐक्सेस वापस पाना सीखें।',
     seoCourseDescription: '{course} — Oxy अकादमी का एक कोर्स।',
     seoLessonTitle: '{lesson} — {course}',
   },

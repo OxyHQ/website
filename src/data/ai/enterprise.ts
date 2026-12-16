@@ -20,60 +20,56 @@ export const enterpriseInferenceCapabilities: EnterpriseCapability[] = [
     key: 'shared',
     title: 'Shared inference',
     description:
-      'The same routed service the API offers, with organization-level limits, attribution and invoicing on top.',
+      'Discuss organization limits, usage reports and invoicing for requests routed through the API.',
   },
   {
     key: 'managed',
     title: 'Managed deployments',
-    description:
-      'Selected models served on infrastructure Oxy operates, so the serving path is a known quantity rather than a routing decision.',
+    description: 'Ask which models Oxy can host directly and where they can run.',
   },
   {
     key: 'dedicated',
     title: 'Private endpoints',
-    description: 'An endpoint scoped to one organization, not shared with other tenants.',
+    description: 'Identify workloads that need an endpoint for your organization alone.',
   },
   {
     key: 'reserved',
     title: 'Reserved capacity',
-    description:
-      'Capacity committed ahead of time for workloads that cannot absorb a queue, priced as capacity rather than as usage.',
+    description: 'Estimate how much capacity you need to reserve for periods of peak demand.',
   },
   {
     key: 'policy',
     title: 'Model, provider and region policy',
-    description:
-      'Allowlists, denylists and region constraints applied per application, enforced by the router rather than documented as guidance.',
+    description: 'List the models, providers and regions each application is allowed to use.',
   },
   {
     key: 'byok',
     title: 'Bring your own key',
-    description:
-      'Keep an existing provider contract and route it through the same API, attribution and limits.',
+    description: 'Ask whether you can use your existing provider agreement through the API.',
   },
   {
     key: 'invoicing',
     title: 'Invoicing and volume agreements',
     description:
-      'Invoiced billing and negotiated volume terms, agreed per organization in the Oxy control plane.',
+      'Share your expected usage to discuss invoicing and volume terms for your organization.',
   },
   {
     key: 'permissions',
     title: 'Account, team and application permissions',
     description:
-      'Who can create applications, issue credentials, change routing and see usage — decided per account, in Oxy Console.',
+      'Decide who should be able to create applications, manage credentials and view usage in Oxy Console.',
   },
   {
     key: 'audit',
     title: 'Auditability and usage reporting',
     description:
-      'Usage attributed per application and credential, exportable for the people who have to reconcile it.',
+      'Identify which reports your team needs to reconcile costs by application and credential.',
   },
   {
     key: 'onboarding',
     title: 'Technical onboarding and evaluation',
     description:
-      'A scoped evaluation with the models, regions and constraints you actually need, before a commitment exists.',
+      'Choose the requests, regions and performance targets you want to test before rollout.',
   },
 ];
 
@@ -84,8 +80,8 @@ export const enterpriseInferenceCapabilities: EnterpriseCapability[] = [
  * there is not one, rather than assuming the page forgot.
  */
 export const enterpriseUndefinedTerms = {
-  heading: 'What we are not publishing yet',
-  body: 'Support levels, service-level agreements and compliance certifications are agreed per contract. We are not publishing platform-wide figures for them, because a number on this page would be a commitment nobody signed. Ask, and you will get the current, scoped answer with the evidence behind it.',
+  heading: 'Support and compliance',
+  body: 'Support levels, service agreements and compliance requirements vary by contract. Ask which terms and supporting documents apply to your deployment.',
 };
 
 export interface EnterpriseService {
@@ -111,7 +107,7 @@ export const enterpriseServices: EnterpriseService[] = [
     key: 'ai',
     name: 'AI and inference',
     description:
-      'Shared, managed and dedicated inference, with policy controls, attribution and invoicing per organization.',
+      'Compare shared, managed and dedicated deployments for running models in your applications.',
     availability: 'private_preview',
     salesInterest: 'dedicated_inference',
     href: '/ai/enterprise',
@@ -119,8 +115,7 @@ export const enterpriseServices: EnterpriseService[] = [
   {
     key: 'oxy-id',
     name: 'Oxy ID',
-    description:
-      'The identity layer every Oxy app signs in with, available to applications outside Oxy through the same platform.',
+    description: 'Let people sign in to your app with the account they already use for Oxy.',
     availability: 'available',
     salesInterest: 'enterprise_platform',
     href: '/commons',
@@ -128,8 +123,7 @@ export const enterpriseServices: EnterpriseService[] = [
   {
     key: 'platform',
     name: 'Platform and SDKs',
-    description:
-      'The documented REST API and the TypeScript, React and React Native SDKs the Oxy products themselves are built on.',
+    description: 'Use the REST API or start with an SDK for TypeScript, React or React Native.',
     availability: 'available',
     salesInterest: 'enterprise_platform',
     href: '/developers',
@@ -137,8 +131,7 @@ export const enterpriseServices: EnterpriseService[] = [
   {
     key: 'peable',
     name: 'Peable',
-    description:
-      'Payments across the Oxy ecosystem. In development — nothing is open for deposits yet, and this card will say so until that changes.',
+    description: 'Peable is developing payments for Oxy apps. Deposits are not open yet.',
     availability: 'coming_soon',
     href: '/peable',
   },
@@ -146,7 +139,7 @@ export const enterpriseServices: EnterpriseService[] = [
 
 export const enterpriseHubIntro = {
   heading: 'Oxy for organizations',
-  body: 'What Oxy sells to companies, and the state each of it is genuinely in. If you are looking for how Oxy itself makes money and where that money goes, that is a different page.',
+  body: 'Use Oxy apps to plan a project with your team. Build your own tools with Oxy ID and the same SDKs our apps use.',
   businessLinkLabel: 'How our business works',
   businessLinkHref: '/transparency/business',
 };

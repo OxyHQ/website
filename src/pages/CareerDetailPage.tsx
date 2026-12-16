@@ -6,7 +6,7 @@ export default function CareerDetailPage() {
   return (
     <div className="flex min-h-screen max-w-screen flex-col overflow-x-clip bg-background">
       <Navbar />
-      <main className="pt-[var(--site-header-height)]">
+      <main className="flex-1">
         <CareerDetailContent />
       </main>
       <Footer />

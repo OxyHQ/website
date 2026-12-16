@@ -1,17 +1,17 @@
+import { useMemo, useState } from 'react';
 import { Link } from '../../lib/navigation';
-import { useReducedMotion } from 'framer-motion';
-import { useLottie } from 'lottie-react';
-import docsHeroAnimation from '../../assets/lottie/docs-hero.json';
+import ContourArt, { type ContourShape } from '../brand/ContourArt';
 import { buildDocsHref, getPackages } from '../../content/docs-loader';
 import type { SyncedPackage } from '../../../scripts/types';
 import DocsSubNav from './DocsSubNav';
 import { DocsPackageSidebar, buildSidebar } from './DocsPackageSidebar';
 import { getPackageLogo } from './getPackageLogo';
-import { AnimatedTitle } from '../ui/AnimatedTitle';
+import './DocsIntroPage.css';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 
 interface CategoryConfig {
   category: SyncedPackage['category'];
+  shape: ContourShape;
   title: string;
   description: string;
 }
@@ -19,20 +19,28 @@ interface CategoryConfig {
 const categoryOrder: CategoryConfig[] = [
   {
     category: 'ui-library',
+    shape: 'bloom',
     title: 'UI Library',
     description: 'Cross-platform components and theming primitives.',
   },
   {
     category: 'sdk',
+    shape: 'diamond',
     title: 'SDKs',
     description: 'TypeScript clients, React hooks, and React Native components.',
   },
   {
     category: 'app',
+    shape: 'spark',
     title: 'Apps',
     description: 'Guides for the Oxy product surface: accounts, inbox, console, auth.',
   },
-  { category: 'service', title: 'Services', description: 'Backend services and REST APIs.' },
+  {
+    category: 'service',
+    shape: 'ripple',
+    title: 'Services',
+    description: 'Backend services and REST APIs.',
+  },
 ];
 
 const categoryVisuals: Record<SyncedPackage['category'], { icon: string; hover: string }> = {
@@ -66,18 +74,9 @@ function pageHref(pkg: SyncedPackage): string {
 /* ─── Main Component ─── */
 export default function DocsIntroPage() {
   const packages = getPackages();
-  const sections = buildSidebar();
-  const reduceMotion = useReducedMotion();
-  const { View: docsHeroAnimationView } = useLottie(
-    {
-      animationData: docsHeroAnimation,
-      loop: !reduceMotion,
-      autoplay: !reduceMotion,
-      renderer: 'svg',
-      rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
-    },
-    { width: '100%', height: '100%' },
-  );
+  const sections = useMemo(() => buildSidebar(), []);
+  const [hovered, setHovered] = useState<ContourShape>();
+  const [focused, setFocused] = useState<ContourShape>();
 
   return (
     <div className="relative antialiased bg-[color-mix(in_srgb,var(--primary)_5%,var(--background))]">
@@ -85,42 +84,32 @@ export default function DocsIntroPage() {
 
       {/* Sidebar (shared with detail pages) + Content */}
       <div className="flex w-full">
-        <DocsPackageSidebar sections={sections} overview />
+        <DocsPackageSidebar
+          sections={sections}
+          overview
+          onCategoryPreview={(category) =>
+            setHovered(categoryOrder.find((item) => item.category === category)?.shape)
+          }
+        />
 
         {/* Main content */}
         <main className="relative grow box-border flex-col w-full min-w-0 bg-[color-mix(in_srgb,var(--primary)_5%,var(--background))] py-6">
-          {/* Decorative background animation, bundled with the docs route so
-              the hero has no runtime dependency on lottie.host. */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-14 left-1/2 aspect-[652/470] w-full max-w-[652px] -translate-x-1/2"
-            data-docs-hero-animation
-          >
-            <div className="size-full opacity-80" data-docs-hero-lottie>
-              {docsHeroAnimationView}
+          <header className="docs-intro-hero">
+            <div className="docs-intro-backdrop build-theme" data-docs-hero-animation aria-hidden>
+              <ContourArt shape={focused ?? hovered ?? 'book'} compact />
             </div>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-[color-mix(in_srgb,var(--primary)_5%,var(--background))]"
-              data-docs-hero-fade
-            />
-          </div>
-
-          <div className="container relative z-10">
-            {/* Hero content */}
-            <div className="mx-auto w-full max-w-3xl py-12 lg:py-20 lg:pb-10">
-              <AnimatedTitle
-                as="h1"
-                className="block text-heading-responsive-lg text-center font-semibold text-foreground"
-              >
+            <div className="container">
+              <h1 className="text-heading-responsive-lg font-semibold text-foreground">
                 Documentation
-              </AnimatedTitle>
-              <div className="max-w-xl mx-auto px-4 mt-4 text-lg text-center text-muted-foreground">
+              </h1>
+              <p className="mx-auto mt-4 max-w-[42ch] text-balance text-body-lg text-muted-foreground">
                 Everything you need to build on the Oxy platform: source-available, no vendor
                 lock-in.
-              </div>
+              </p>
             </div>
+          </header>
 
+          <div className="container">
             {/* Category sections */}
             <div className="w-full space-y-8 pb-14">
               {categoryOrder.map((cfg) => {
@@ -147,6 +136,10 @@ export default function DocsIntroPage() {
                           <Link
                             key={pkg.shortName}
                             to={pageHref(pkg)}
+                            onMouseEnter={() => setHovered(cfg.shape)}
+                            onMouseLeave={() => setHovered(undefined)}
+                            onFocus={() => setFocused(cfg.shape)}
+                            onBlur={() => setFocused(undefined)}
                             className={`group grid grid-cols-[2rem_minmax(0,1fr)_1.5rem] items-center gap-x-2 overflow-hidden rounded-2xl bg-card px-2 py-1.5 text-card-foreground transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${visual.hover}`}
                             data-docs-package-card
                           >

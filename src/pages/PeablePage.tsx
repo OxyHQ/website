@@ -10,7 +10,7 @@ export default function PeablePage() {
       seo={{
         title: 'Peable',
         description:
-          'Payments across the Oxy ecosystem, with every fee shown before you confirm. In development: nothing is open for deposits yet.',
+          'Explore Peable, the payments platform for Oxy. See how payment links, checkout and Orbit work together in a sample order.',
         canonicalPath: '/peable/',
       }}
       mainClassName="flex-1"

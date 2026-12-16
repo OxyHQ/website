@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { Link } from '../../lib/navigation';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import gsap from 'gsap';
@@ -75,6 +76,7 @@ export default function HomeHero() {
   const { t, locale } = useTranslation();
   const { data: hero } = useHero();
   const setHeroVisible = usePageChromeStore((s) => s.setHeroVisible);
+  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [heroInView, setHeroInView] = useState(false);
   const [buildSectionInView, setBuildSectionInView] = useState(false);
   const [loadPanelVideo, setLoadPanelVideo] = useState(false);
@@ -127,8 +129,7 @@ export default function HomeHero() {
   const scrollToBuildForEveryone = () => {
     const target = document.getElementById('build-for-everyone');
     if (!target) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' });
+    target.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
   };
 
   useEffect(() => {
@@ -146,7 +147,9 @@ export default function HomeHero() {
 
   useEffect(() => {
     if (loadPanelVideo) return;
-    const desktop = window.matchMedia('(min-width: 1024px)');
+    const desktop = window.matchMedia(
+      '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+    );
     const activate = () => {
       if (desktop.matches) setLoadPanelVideo(true);
     };
@@ -274,7 +277,7 @@ export default function HomeHero() {
 
       const media = gsap.matchMedia();
 
-      media.add('(min-width: 1024px)', () => {
+      media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
         build();
 
         /*
@@ -317,7 +320,7 @@ export default function HomeHero() {
   return (
     <motion.section
       ref={sectionRef}
-      className="block w-full bg-background max-lg:min-h-svh lg:min-h-[200dvh]"
+      className="block w-full bg-background max-lg:min-h-svh motion-safe:lg:min-h-[200dvh]"
       onViewportEnter={() => {
         setHeroVisible(true);
         setHeroInView(true);
@@ -329,13 +332,13 @@ export default function HomeHero() {
       viewport={{ amount: 0 }}
     >
       <AnimatePresence initial={false}>
-        {heroInView && !buildSectionInView && (
+        {heroInView && !reduce && !buildSectionInView && (
           <div className="pointer-events-none fixed inset-x-0 bottom-7 z-40 flex justify-center px-4">
             <motion.button
               type="button"
               onClick={scrollToBuildForEveryone}
               aria-label={t('home.heroScrollCta')}
-              style={{ y: scrollCtaY }}
+              style={reduce ? undefined : { y: scrollCtaY }}
               className="pointer-events-auto inline-flex cursor-pointer animate-[hero-scroll-cta_2.2s_cubic-bezier(0.22,1,0.36,1)_infinite] items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-[15px] font-medium text-black shadow-lg motion-reduce:animate-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
             >
               <span>{t('home.heroScrollCta')}</span>
@@ -349,10 +352,10 @@ export default function HomeHero() {
           </div>
         )}
       </AnimatePresence>
-      <div className="w-full max-w-none px-0 lg:min-h-[200dvh]">
+      <div className="w-full max-w-none px-0 motion-safe:lg:min-h-[200dvh]">
         <div
           ref={stickyRef}
-          className="sticky top-0 flex h-auto overflow-hidden bg-background max-lg:min-h-svh max-lg:flex-col lg:min-h-dvh lg:flex-wrap"
+          className="motion-safe:sticky top-0 flex h-auto overflow-hidden bg-background max-lg:min-h-svh max-lg:flex-col lg:min-h-dvh lg:flex-wrap"
         >
           {/* Top band — 60dvh */}
           <div className="flex w-full max-lg:flex-1 max-lg:pt-28 lg:h-[60dvh]">
@@ -448,14 +451,13 @@ export default function HomeHero() {
                 the copy readable once it is showing.
 
               */}
-                <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
-                  {loadPanelVideo ? (
+                <div inert className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
+                  {loadPanelVideo && !reduce ? (
                     <video
                       autoPlay
                       loop
                       muted
                       playsInline
-                      aria-hidden="true"
                       preload="none"
                       poster={PANEL_POSTER}
                       className="size-full object-cover"
@@ -583,7 +585,7 @@ function ScrollArrow({
   return (
     <span
       aria-hidden="true"
-      className={`relative block ${sizeClass} ${animated ? 'animate-[hero-scroll-arrow_1.5s_ease-in-out_infinite]' : ''} ${className}`}
+      className={`relative block ${sizeClass} ${animated ? 'motion-safe:animate-[hero-scroll-arrow_1.5s_ease-in-out_infinite]' : ''} ${className}`}
       style={{ animationDelay: `${delay}s` }}
     >
       <svg aria-hidden="true" viewBox="0 0 30 30" fill="none">
@@ -600,9 +602,18 @@ function ScrollArrow({
 }
 
 function FeaturedNews() {
+  const { t } = useTranslation();
   const { data } = useNewsroomPosts({ limit: 1 });
   const post = data?.posts?.[0];
-  if (!post) return null;
+  if (!post)
+    return (
+      <Link
+        className="inline-flex min-h-11 items-center text-lg underline underline-offset-4"
+        to="/newsroom"
+      >
+        {t('home.buildLinkNewsroom')}
+      </Link>
+    );
 
   return (
     <div className="flex w-full overflow-hidden bg-background">

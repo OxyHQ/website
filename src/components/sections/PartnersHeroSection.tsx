@@ -1,73 +1,77 @@
-import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
-import { usePage, type PageSection } from '../../api/hooks';
+import { LogoIcon } from '@oxy.so/services/ui/client';
+import { RiArrowDownLine } from '@oxy.so/bloom/icons/RiArrowDownLine';
+import { usePage } from '../../api/hooks';
 import Button from '../ui/Button';
-import { AnimatedTitle } from '../ui/AnimatedTitle';
+import PageSection from '../layout/PageSection';
 
-const DEFAULT_HERO_BADGE = 'Partner programs';
-const DEFAULT_HERO_TITLE = 'Build the open, ethical web with us.';
-const DEFAULT_HERO_SUBTITLE =
-  'Oxy is an ecosystem of ethical technology for social, AI, identity, and everyday tools. We work with developers, communities, and educators who want to ship privacy-first products people can actually trust.';
+const PETALS = [
+  { rotation: 0, color: 'var(--primary)' },
+  { rotation: 90, color: 'var(--secondary)' },
+  { rotation: 180, color: 'var(--chart-3)' },
+  { rotation: 270, color: 'var(--tertiary)' },
+];
 
-function sectionValue(
-  sections: PageSection[],
-  type: string,
-  key: 'heading' | 'subheading' | 'content',
-  fallback: string,
-): string {
-  return sections.find((section) => section.type === type)?.[key] || fallback;
+const STRANDS = Array.from(
+  { length: 12 },
+  (_, index) => `rotate(${index * 3}) translate(0 ${index * 5})`,
+);
+
+/** Each of the four programs has a strand in the shared mark. */
+function PartnerMark() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative mx-auto grid w-full max-w-[min(75vw,31rem)] place-items-center"
+    >
+      <svg viewBox="-254 -254 508 508" className="partner-mark w-full" fill="none" aria-hidden>
+        {PETALS.map(({ rotation, color }) => (
+          <g key={color} transform={`rotate(${rotation})`} stroke={color} strokeWidth={3}>
+            {STRANDS.map((transform) => (
+              <path
+                key={transform}
+                transform={transform}
+                d="M 0 -34 C -60 -62 -109 -113 -109 -163 C -109 -271 92 -264 92 -148 C 92 -96 44 -61 0 -34 Z"
+              />
+            ))}
+          </g>
+        ))}
+      </svg>
+      <div className="absolute grid aspect-square w-[31%] place-items-center rounded-full bg-card [&_svg]:!h-auto [&_svg]:!w-[65%]">
+        <LogoIcon height={42} color="var(--primary)" letterColor="var(--primary-foreground)" />
+      </div>
+    </div>
+  );
 }
 
 export default function PartnersHeroSection() {
   const { data: pageData } = usePage('partners');
-  const sections = pageData?.sections ?? [];
-  const heroBadge = sectionValue(sections, 'hero', 'content', DEFAULT_HERO_BADGE);
-  const heroTitle = sectionValue(sections, 'hero', 'heading', DEFAULT_HERO_TITLE);
-  const heroSubtitle = sectionValue(sections, 'hero', 'subheading', DEFAULT_HERO_SUBTITLE);
+  const hero = pageData?.sections?.find(({ type }) => type === 'hero');
 
   return (
-    <section className="relative flex w-full max-w-screen flex-col items-center justify-center overflow-x-clip bg-linear-to-b from-surface to-background">
-      <div className="container">
-        <div className="relative grid min-h-[calc(100vh-64px)] w-full justify-center gap-9 py-16 lg:grid-rows-[1fr_auto] lg:gap-12 lg:px-6 lg:py-18">
-          <header className="relative z-10 flex flex-col items-center justify-end text-center">
-            <p className="text-sm font-medium uppercase tracking-wide text-primary-text">
-              {heroBadge}
-            </p>
-            <AnimatedTitle
-              as="h1"
-              className="mt-6 max-w-[14ch] text-center text-title-md text-primary-text md:text-title-lg"
-            >
-              {heroTitle}
-            </AnimatedTitle>
-            <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
-              {heroSubtitle}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
-              <Button variant="primary" responsive href="#become-a-partner">
-                Become a partner{' '}
-                <RiArrowRightUpLine width={17} height={17} fill="currentColor" aria-hidden />
-              </Button>
-              <Button variant="outline" responsive href="#programs">
-                Explore programs
-              </Button>
-            </div>
-          </header>
-          <div className="relative z-10 flex w-full items-start justify-center px-0 lg:px-0">
-            <div className="relative aspect-[16/7] w-full max-w-5xl overflow-hidden rounded-3xl bg-surface">
-              <img
-                src="/images/landing/partnerships-banner.avif"
-                alt=""
-                aria-hidden="true"
-                width={1600}
-                height={700}
-                loading="eager"
-                decoding="async"
-                className="size-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_25%,color-mix(in_srgb,var(--background)_55%,transparent)_100%)]" />
-            </div>
-          </div>
+    <PageSection
+      className="bg-card text-card-foreground"
+      innerClassName="grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
+    >
+      <header className="max-lg:mx-auto max-lg:text-center">
+        <p className="oxy-eyebrow mb-6 text-primary-text">{hero?.content || 'Partner programs'}</p>
+        <h1 className="font-display text-[clamp(3rem,7.5vw,7rem)] leading-[1.02] tracking-[-0.045em] text-balance">
+          {hero?.heading || 'Partner with Oxy.'}
+        </h1>
+        <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-muted-foreground max-lg:mx-auto md:text-xl">
+          {hero?.subheading ||
+            'Bring Oxy into a classroom, host a community workshop or build an integration for your app.'}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:justify-center">
+          <Button responsive href="#programs" className="shadow-sm">
+            Explore programs{' '}
+            <RiArrowDownLine width={17} height={17} fill="currentColor" aria-hidden />
+          </Button>
+          <a className="oxy-link" href="#become-a-partner">
+            Get in touch
+          </a>
         </div>
-      </div>
-    </section>
+      </header>
+      <PartnerMark />
+    </PageSection>
   );
 }

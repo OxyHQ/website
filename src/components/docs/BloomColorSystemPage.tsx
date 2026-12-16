@@ -11,7 +11,7 @@ export default function BloomColorSystemPage() {
   const pkg = getPackage('bloom');
   const resolvedVersion = pkg ? resolveVersion(pkg, params.version) : undefined;
   const versionString = resolvedVersion?.version ?? pkg?.latestVersion ?? params.version ?? 'main';
-  const sections = pkg && resolvedVersion ? buildSidebar(pkg, resolvedVersion) : null;
+  const sections = buildSidebar(pkg, resolvedVersion);
 
   return (
     <PageShell

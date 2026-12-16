@@ -1,0 +1,705 @@
+.mention-landing {
+  --mention-shadow: color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.dark .mention-landing {
+  --mention-shadow: color-mix(in srgb, var(--background) 48%, transparent);
+}
+
+.mention-scene {
+  position: relative;
+  isolation: isolate;
+  height: 350svh;
+}
+
+.mention-stage,
+.mention-finale {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  text-align: center;
+  background-color: var(--background);
+}
+
+.mention-stage > * {
+  grid-area: 1 / 1;
+}
+
+.mention-sky,
+.mention-finale::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 125%;
+  background:
+    linear-gradient(to bottom, var(--background), transparent 38%, var(--background) 99%),
+    url("/images/landing/hero-panel-14953520-poster.webp") center / cover;
+  opacity: 0.72;
+}
+
+:where(.dark) .mention-sky,
+:where(.dark) .mention-finale::before {
+  background:
+    linear-gradient(to bottom, var(--background), transparent 68%, var(--background) 99%),
+    url("/images/landing/hero-panel-14953520-poster.webp") center / cover,
+    var(--primary);
+  background-blend-mode: normal, multiply, normal;
+  opacity: 0.82;
+}
+
+.mention-intro {
+  position: relative;
+  z-index: 2;
+  padding-top: 3rem;
+}
+
+.mention-intro h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(5rem, min(12.7vw, 22svh), 15rem);
+  line-height: 0.97;
+  letter-spacing: -0.05em;
+  margin-inline-end: 0.05em;
+}
+
+.mention-intro p {
+  font-size: clamp(1.125rem, 1.9vw, 1.8rem);
+  max-width: min(36vw, 30ch);
+  margin: clamp(1rem, 2.4svh, 1.75rem) auto 0;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.mention-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.6rem;
+  margin-top: clamp(1.5rem, 4svh, 2.75rem);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  background-color: var(--foreground);
+  color: var(--background);
+  box-shadow: 0 3px 10px var(--mention-shadow);
+  border-radius: 100vw;
+}
+
+.mention-action:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 5px;
+}
+
+.mention-collage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mention-float {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(21vw, 35svh, 23rem);
+  container-type: inline-size;
+}
+
+.mention-float:nth-child(1) {
+  --dx: -34vw;
+  --dy: -14svh;
+  --angle: -9deg;
+}
+
+.mention-float:nth-child(2) {
+  --dx: 34vw;
+  --dy: 20svh;
+  --angle: 7deg;
+}
+
+.mention-float:nth-child(3) {
+  --dx: -28vw;
+  --dy: 26svh;
+  --angle: 6deg;
+  width: min(16vw, 25svh, 19rem);
+}
+
+.mention-float:nth-child(4) {
+  --dx: 32vw;
+  --dy: -19svh;
+  --angle: 9deg;
+  width: min(16.5vw, 26svh, 19rem);
+}
+
+.mention-float .mention-post {
+  border-radius: 1.45em;
+  font-size: 4.45cqw;
+  box-shadow:
+    0 2cqw 5cqw var(--mention-shadow),
+    0 7cqw 25cqw var(--mention-shadow);
+}
+
+.mention-statement {
+  position: absolute;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100%;
+  gap: min(45svh, 29rem, 47vw);
+  font-family: var(--font-display);
+  font-size: min(6.75vw, 10svh);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.mention-device {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 500 / 1046;
+  width: min(82vw, 39svh, 26rem);
+  container-type: inline-size;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Scaled from Mention Home at 390px. The device, not the browser, is the
+   container. Keep the status area and home indicator clear of the frame. */
+.mention-display {
+  position: absolute;
+  /* The transparent aperture in phone.png is x=27…475, y=23…996.
+     Let the panel bleed one source pixel under the bezel. */
+  inset: 2.1% 4.6% 4.6% 5.2%;
+  display: grid;
+  grid-template-rows: 6.6% auto minmax(0, 1fr);
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 14cqw;
+  background: var(--mention-panel);
+  color: var(--foreground);
+  box-shadow: 0 8cqw 20cqw var(--mention-shadow);
+  --mention-panel: color-mix(in srgb, var(--card) 88%, var(--surface));
+  /* Bloom's mobile glass, with its 3.1px blur scaled to the 390pt display. */
+  --mention-glass: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--background), var(--foreground) 7%) 72%,
+    transparent
+  );
+  --mention-glass-body: blur(0.795cqw) saturate(1.9048) contrast(0.4406) brightness(1.43);
+}
+
+:where(.dark) .mention-display {
+  --mention-glass: color-mix(in srgb, var(--background) 12%, transparent);
+  --mention-glass-body: blur(0.795cqw) saturate(2.1667) contrast(0.6102) brightness(0.9833);
+}
+
+.mention-symbol {
+  display: block;
+  background: var(--primary);
+  mask: url("/images/apps/mention.svg") center / contain no-repeat;
+}
+
+.mention-status,
+.mention-toolbar,
+.mention-tabs,
+.mention-tabbar,
+.mention-dock,
+.mention-prompt {
+  display: flex;
+  align-items: center;
+}
+
+.mention-status {
+  font-size: 3.8cqw;
+  padding: 2cqw 10cqw 0 12cqw;
+  font-weight: 650;
+  justify-content: space-between;
+}
+
+.mention-status div {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4cqw;
+}
+
+.mention-status i {
+  background: currentColor;
+  width: 0.86cqw;
+  border-radius: 0.35cqw;
+  height: 1.3cqw;
+}
+
+.mention-status i:nth-child(2) {
+  height: 1.9cqw;
+}
+.mention-status i:nth-child(3) {
+  height: 2.5cqw;
+}
+.mention-status i:nth-child(4) {
+  height: 3.1cqw;
+}
+
+.mention-status svg {
+  width: 4cqw;
+  height: 4cqw;
+  margin-inline: 0.55cqw;
+  align-self: center;
+  margin-bottom: -0.45cqw;
+}
+
+.mention-status b {
+  width: 5.4cqw;
+  height: 2.85cqw;
+  border: 0.26cqw solid;
+  border-radius: 0.8cqw;
+  padding: 0.28cqw;
+  background: currentColor content-box;
+}
+
+.mention-toolbar {
+  position: relative;
+  height: 15.385cqw;
+  gap: 2.05cqw;
+  padding-inline: 3.077cqw;
+}
+
+/* The fill and the inner rim sample the feed separately as it scrolls. */
+.mention-glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: 100vw;
+}
+
+.mention-glass::before,
+.mention-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.mention-glass::before {
+  z-index: -2;
+  background: var(--mention-glass);
+  backdrop-filter: var(--mention-glass-body);
+}
+
+.mention-glass::after {
+  z-index: -1;
+  padding: 0.2564cqw;
+  backdrop-filter: saturate(1.29) contrast(0.756) brightness(1.2059);
+  mask:
+    linear-gradient(currentColor 0 0) padding-box,
+    linear-gradient(currentColor 0 0) content-box;
+  mask-composite: subtract;
+}
+
+.mention-toolbar span,
+.mention-write {
+  display: grid;
+  place-items: center;
+}
+
+.mention-toolbar span {
+  min-width: 9.23cqw;
+  height: 9.23cqw;
+}
+
+.mention-toolbar span:last-child {
+  width: 20cqw;
+  font-size: 3.59cqw;
+  margin-left: auto;
+}
+
+.mention-toolbar span:last-child::after {
+  background: conic-gradient(
+    from 255deg,
+    transparent,
+    var(--chart-3),
+    var(--chart-6),
+    var(--chart-9),
+    transparent 39%
+  );
+}
+
+.mention-toolbar .mention-symbol {
+  position: absolute;
+  left: 49%;
+  translate: -50%;
+  width: 7.18cqw;
+  height: 7.18cqw;
+  background: var(--foreground);
+}
+
+:where(.dark) .mention-toolbar .mention-symbol {
+  background: var(--tertiary);
+}
+
+.mention-toolbar svg,
+.mention-dock :is(svg, img, i),
+.mention-attach {
+  width: 5.13cqw;
+  height: 5.13cqw;
+}
+
+.mention-viewport {
+  --story-height: 25.64cqw;
+  --strip-height: 10cqw;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.mention-viewport [data-mention-posts] {
+  padding-block: calc(var(--story-height) + var(--strip-height)) 24cqw;
+}
+
+.mention-feed-head {
+  position: absolute;
+  inset: 0 0 auto;
+  background: var(--mention-panel);
+}
+
+.mention-stories {
+  height: var(--story-height);
+  padding: 3.35cqw 5.38cqw;
+  display: flex;
+}
+
+.mention-stories span {
+  position: relative;
+  font-size: 3.08cqw;
+}
+
+.mention-stories img {
+  width: 14.36cqw;
+  height: 14.36cqw;
+  border-radius: 50%;
+  margin-bottom: 1.7cqw;
+}
+
+.mention-stories span::after {
+  content: "+";
+  position: absolute;
+  right: -1cqw;
+  top: 10.5cqw;
+  border-radius: 50%;
+  width: 4.7cqw;
+  line-height: 4.7cqw;
+  outline: 0.5cqw solid var(--mention-panel);
+  background: var(--chart-4);
+  color: var(--background);
+  font-size: 4cqw;
+}
+
+.mention-tabs {
+  height: var(--strip-height);
+  border-bottom: 0.26cqw solid var(--border);
+  padding-inline: 3.077cqw;
+  gap: 7.18cqw;
+  white-space: nowrap;
+  font-size: 3.846cqw;
+  font-weight: 500;
+  mask: linear-gradient(to right, var(--foreground) 92%, transparent);
+}
+
+.mention-tabs span:first-child {
+  display: grid;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.mention-tabs span:first-child::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.8cqw;
+  background: var(--primary);
+  border-radius: 1cqw 1cqw 0 0;
+}
+
+.mention-prompt {
+  margin: 3.077cqw;
+  border-radius: 100vw;
+  padding-inline: 3.077cqw 4.1cqw;
+  height: 14.36cqw;
+  gap: 3.077cqw;
+  background: var(--surface);
+  color: var(--muted-foreground);
+  font-size: 4.103cqw;
+}
+
+.mention-prompt img {
+  width: 8.205cqw;
+  border-radius: 50%;
+}
+
+.mention-attach {
+  background: currentColor;
+  mask: url("../../assets/mention/glyphs/threads_media.svg") center / contain no-repeat;
+  margin-left: auto;
+}
+
+.mention-tabbar {
+  position: absolute;
+  inset: auto 3.077cqw 6cqw;
+  gap: 2.56cqw;
+  height: 15.9cqw;
+}
+
+.mention-dock {
+  /* Keep the small labels readable over bright photos at the landing's scale. */
+  --mention-glass: color-mix(in srgb, var(--mention-panel) 80%, transparent);
+  height: 100%;
+  padding: 1.02cqw;
+  width: 75.38cqw;
+}
+
+.mention-dock span {
+  display: grid;
+  flex: 1;
+  height: 100%;
+  justify-items: center;
+  align-content: center;
+  gap: 0.77cqw;
+  border-radius: 100vw;
+  color: var(--primary-text);
+}
+
+.mention-dock span:first-child {
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.mention-dock small {
+  line-height: 3.33cqw;
+  font-weight: 600;
+  font-size: 2.436cqw;
+}
+
+.mention-dock img {
+  border-radius: 50%;
+}
+
+.mention-dock i {
+  background: currentColor;
+  mask: var(--glyph) center / contain no-repeat;
+}
+
+.mention-home {
+  --glyph: url("../../assets/mention/glyphs/homeprism.fill.svg");
+}
+
+.mention-clips {
+  --glyph: url("../../assets/mention/glyphs/clip_tall.svg");
+}
+
+.mention-write {
+  width: 15.9cqw;
+  height: 15.9cqw;
+  border-radius: 4.35cqw;
+  color: var(--primary-foreground);
+  --mention-glass: color-mix(in srgb, var(--primary) 72%, transparent);
+}
+
+.mention-write svg {
+  width: 6.66cqw;
+  height: 6.66cqw;
+}
+
+.mention-tabbar[data-collapsed="true"] .mention-dock {
+  translate: 9.23cqw;
+  height: 11.28cqw;
+  align-self: end;
+}
+
+.mention-tabbar[data-collapsed="true"] small {
+  opacity: 0;
+  line-height: 0;
+}
+
+.mention-tabbar[data-collapsed="true"] .mention-write {
+  opacity: 0;
+  translate: 6cqw 5cqw;
+  scale: 0.85;
+}
+
+.mention-display::after {
+  content: "";
+  position: absolute;
+  bottom: 2.5cqw;
+  inset-inline: 32%;
+  height: 1.25cqw;
+  border-radius: 2cqw;
+  background: var(--foreground);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .mention-glass {
+    --mention-glass: var(--surface);
+    --mention-glass-body: none;
+  }
+  .mention-glass::after {
+    content: none;
+  }
+  .mention-write {
+    --mention-glass: var(--primary);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mention-dock,
+  .mention-write,
+  .mention-dock small {
+    transition:
+      translate 230ms ease-out,
+      opacity 170ms ease,
+      scale 230ms ease-out,
+      height 230ms ease-out,
+      line-height 230ms ease-out;
+  }
+}
+
+.mention-finale {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding: clamp(5rem, 10vw, 10rem) var(--layout-gutter);
+}
+
+.mention-finale::before {
+  content: "";
+}
+
+.mention-finale .mention-symbol {
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 51.99rem) and (orientation: portrait), (max-width: 39.99rem) {
+  .mention-intro {
+    align-self: start;
+    padding-top: max(
+      calc(var(--site-header-height) + var(--site-header-banner-visible-height) + 2rem),
+      16svh
+    );
+    padding-inline: 1.25rem;
+  }
+
+  .mention-intro h1 {
+    font-size: min(23vw, 15svh);
+  }
+
+  .mention-intro p {
+    max-width: 28ch;
+    font-size: clamp(1rem, 4.5vw, 1.35rem);
+  }
+
+  .mention-float {
+    width: min(48vw, 34svh);
+  }
+
+  .mention-float:nth-child(1) {
+    --dx: -20vw;
+    --dy: 20svh;
+    --angle: -8deg;
+  }
+
+  .mention-float:nth-child(2) {
+    --dx: 19vw;
+    --dy: 27svh;
+    --angle: 9deg;
+  }
+
+  .mention-float:nth-child(n + 3),
+  .mention-statement {
+    display: none;
+  }
+}
+
+@media (max-width: 51.99rem) and (max-height: 49rem) {
+  .mention-intro h1 {
+    font-size: min(22vw, 12svh);
+  }
+  .mention-intro p {
+    font-size: 1rem;
+    margin-top: 0.75rem;
+  }
+  .mention-intro .mention-action {
+    margin-top: 1.25rem;
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 39.99rem) and (max-height: 42rem) {
+  .mention-intro {
+    padding-top: calc(var(--site-header-height) + var(--site-header-banner-visible-height) + 1rem);
+  }
+  .mention-float {
+    width: min(47vw, 29svh);
+  }
+  .mention-float:nth-child(1) {
+    --dy: 23svh;
+  }
+}
+
+.mention-scene[data-motion="false"] {
+  height: auto;
+}
+
+.mention-scene[data-motion="false"] .mention-stage {
+  position: relative;
+  height: auto;
+  padding: calc(var(--site-header-occlusion-bottom) + 3rem) var(--layout-gutter) 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 2.5rem;
+}
+
+.mention-scene[data-motion="false"] .mention-intro {
+  align-self: center;
+  padding: 0;
+}
+
+.mention-scene[data-motion="false"] .mention-intro h1 {
+  font-size: clamp(4rem, 11vw, 12rem);
+}
+
+@media (max-width: 51.99rem) {
+  .mention-scene[data-motion="false"] .mention-stage {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mention-action {
+    transition: transform 350ms var(--oxy-ease-out);
+  }
+  .mention-action:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+  }
+
+  .mention-float .mention-post {
+    animation: mention-arrive 800ms var(--oxy-ease-out) both;
+  }
+}
+
+@keyframes mention-arrive {
+  from {
+    opacity: 0;
+    translate: 0 1.75rem;
+    scale: 0.94;
+  }
+}

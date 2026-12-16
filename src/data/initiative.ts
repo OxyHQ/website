@@ -1,120 +1,70 @@
-// --- Types ---
-
-export interface InitiativeNavLink {
-  label: string;
-  href: string;
-}
-
-export interface InitiativePillar {
-  number: string;
-  label: string;
-  title: string;
-  description: string;
-  emoji: string;
-}
-
-export interface EngagementPathway {
-  title: string;
-  description: string;
-  ctaText: string;
-  ctaHref: string;
-  iconType: 'idea' | 'volunteer' | 'donate' | 'community';
-}
-
-// --- Section Data ---
-
-export const introSection = {
-  tagline: 'Dream it. Build it. Share it.',
+export const INITIATIVE_SEO = {
+  title: 'The Oxy Initiative',
   description:
-    'The Oxy Initiative turns community ideas into practical projects. We support people building open, useful and sustainable alternatives, then give those ideas room to grow.',
-  navLinks: [
-    { label: 'Who we are', href: '#who-we-are' },
-    { label: 'Our ecosystem', href: '/apps' },
-    { label: 'Our company', href: '/company' },
-    { label: 'Get involved', href: '#get-involved' },
-    { label: 'Explore', href: '#explore' },
-  ] as InitiativeNavLink[],
+    'Explore Oxy’s community work in education, agriculture, clean water and the environment, and find ways to take part.',
+  canonicalPath: '/initiative',
 };
 
-export const pillarsSection = {
-  heading: 'Ideas that become infrastructure.',
-  subtitle:
-    'We back the people doing the patient work: strengthening communities, protecting shared resources and making useful technology available to more people.',
-  pillars: [
-    {
-      number: '01',
-      label: 'Community',
-      title: 'Strengthening local communities',
-      description:
-        'Support for education, healthcare, disaster relief and local projects that give people more room to thrive.',
-      emoji: '\u{1F91D}',
-    },
-    {
-      number: '02',
-      label: 'Agriculture',
-      title: 'Growing food with care',
-      description:
-        'Sustainable agriculture initiatives that help local growers build healthier soil, stronger livelihoods and food security.',
-      emoji: '\u{1F331}',
-    },
-    {
-      number: '03',
-      label: 'Water',
-      title: 'Protecting access to water',
-      description:
-        'Clean water projects that improve everyday health and give communities a stronger foundation for the future.',
-      emoji: '\u{1F4A7}',
-    },
-    {
-      number: '04',
-      label: 'Environment',
-      title: 'Restoring shared environments',
-      description:
-        'Community-led action to protect beaches, marine ecosystems and the places people rely on every day.',
-      emoji: '\u{1F30A}',
-    },
-  ] as InitiativePillar[],
-};
+// These are examples of the four areas of work, not a list of funded projects.
+export const initiativeAreas = [
+  {
+    id: 'community',
+    name: 'Community',
+    color: 'var(--chart-2)',
+    title: 'A place to learn together',
+    focus:
+      'Local groups know where people need help, from education and health to recovery after a disaster.',
+    idea: 'A library could host a weekly drop-in session where neighbours help each other use online public services.',
+  },
+  {
+    id: 'agriculture',
+    name: 'Agriculture',
+    color: 'var(--success)',
+    title: 'A harvest that travels less',
+    focus:
+      'Sustainable agriculture starts with healthy soil and a dependable way for growers to reach people nearby.',
+    idea: 'A group of small farms could publish a shared harvest calendar so local kitchens can plan meals around what’s in season.',
+  },
+  {
+    id: 'water',
+    name: 'Water',
+    color: 'var(--chart-5)',
+    title: 'A shorter walk for water',
+    focus:
+      'Reliable access to clean water depends on people knowing where to find it and who maintains each water point.',
+    idea: 'Residents could map public fountains, note which ones are out of service and share the list with local maintenance teams.',
+  },
+  {
+    id: 'environment',
+    name: 'Environment',
+    color: 'var(--chart-1)',
+    title: 'A cleaner shoreline',
+    focus: 'People who live near the coast can spot changes that a single visit misses.',
+    idea: 'A beach cleanup group could record the waste it collects each month and use the results to work with nearby businesses on reducing packaging.',
+  },
+] as const;
 
-export const engagementSection = {
-  heading: 'There is more than one way to move an idea forward.',
-  pathways: [
-    {
-      title: 'Submit Your Idea',
-      description:
-        'Have a concrete proposal for a better product, community or public good? Put it in front of the people who can help shape it.',
-      ctaText: 'Open feature board',
-      ctaHref: '/features',
-      iconType: 'idea',
-    },
-    {
-      title: 'Contribute your skills',
-      description:
-        'Code, design, write, research or help a partner project turn a good idea into something people can use.',
-      ctaText: 'Explore partnerships',
-      ctaHref: '/partners',
-      iconType: 'volunteer',
-    },
-    {
-      title: 'Donate',
-      description:
-        'Help keep Oxy independent and make room for projects that put people, privacy and long-term impact first.',
-      ctaText: 'Support the work',
-      ctaHref: 'https://opencollective.com/oxy',
-      iconType: 'donate',
-    },
-    {
-      title: 'Join Our Community',
-      description:
-        'Follow the work, open an issue, share feedback and help shape what Oxy builds next in the open.',
-      ctaText: 'Open GitHub',
-      ctaHref: 'https://github.com/OxyHQ',
-      iconType: 'community',
-    },
-  ] as EngagementPathway[],
-};
+export type InitiativeArea = (typeof initiativeAreas)[number];
 
-export const closingSection = {
-  heading: 'Build with others, for everyone.',
-  body: 'The best future is built in public: people bringing different skills, experiences and perspectives to the same table. The Oxy Initiative creates space for that work, from the first proposal to the projects that make a lasting difference. Your contribution can be the next useful connection in the chain.',
-};
+export const participation = [
+  {
+    title: 'Bring a project',
+    body: 'Tell us who you work with, the problem you’re trying to solve and where Oxy could help.',
+    href: '/partners/#become-a-partner',
+  },
+  {
+    title: 'Suggest a product change',
+    body: 'Use the feature board to describe what your community needs from an Oxy app.',
+    href: '/features/',
+  },
+  {
+    title: 'Volunteer your skills',
+    body: 'Read an issue, improve a guide or offer a fix in one of Oxy’s public repositories.',
+    href: 'https://github.com/OxyHQ',
+  },
+  {
+    title: 'Support Oxy',
+    body: 'See the ways you can help maintain the software and infrastructure behind Oxy.',
+    href: '/sustain/',
+  },
+];

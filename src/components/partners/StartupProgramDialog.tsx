@@ -103,8 +103,8 @@ export default function StartupProgramDialog({ control }: StartupProgramDialogPr
     event.preventDefault();
     if (!requiredFieldsReady) return;
 
+    // Keep the details available if the device has no mail handler.
     openHref(encodeMailto(application));
-    control.close();
   }
 
   return (
@@ -117,13 +117,13 @@ export default function StartupProgramDialog({ control }: StartupProgramDialogPr
       onClose={resetApplication}
     >
       <div className="relative w-full p-4 text-start sm:p-6">
-        <div className="flex flex-col space-y-1.5 text-center sm:text-start">
-          <h2 className="text-lg font-medium leading-none tracking-tight text-foreground">
+        <div className="flex flex-col space-y-2 pe-10 text-start">
+          <h2 className="text-xl font-medium leading-tight tracking-tight text-foreground">
             Apply to the Startup Program
           </h2>
           <p className="text-sm text-muted-foreground">
-            Tell us what you&rsquo;re building and how Oxy could help. We&rsquo;ll review your
-            application and get in touch.
+            Review and send your application in your email app. If it doesn’t open, send these
+            details to partners@oxy.so.
           </p>
         </div>
 
@@ -209,6 +209,7 @@ export default function StartupProgramDialog({ control }: StartupProgramDialogPr
 
           <Field label="What are you building?" required>
             <Textarea
+              label="What are you building?"
               placeholder="Tell us about your product, who it serves and how you plan to use Oxy."
               rows={4}
               value={application.useCase}
@@ -223,13 +224,13 @@ export default function StartupProgramDialog({ control }: StartupProgramDialogPr
           />
 
           <Button className="w-full" disabled={!requiredFieldsReady} type="submit">
-            Submit application
+            Continue to email
           </Button>
         </form>
 
         <button
           aria-label="Close"
-          className="absolute right-4 top-4 rounded-sm text-foreground/60 transition-opacity hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="absolute end-2 top-2 grid size-11 place-items-center rounded-full text-foreground/60 transition-opacity hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           type="button"
           onClick={() => control.close()}
         >

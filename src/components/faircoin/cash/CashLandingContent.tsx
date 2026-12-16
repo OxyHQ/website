@@ -1,30 +1,21 @@
 import { BrandScope } from '../../../theme/BrandScope';
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from 'framer-motion';
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Button } from '@oxy.so/bloom/button';
 import { useFairCoinCopy, useFairCoinHref } from '../copy';
 import { Link } from '../../../lib/navigation';
 import LandingPhone from './LandingPhone';
+import { FairCoinMark } from './FairWalletGlyph';
 import ExplorerStats from './ExplorerStats';
 import { useLandingMotion } from './useLandingMotion';
-import './fonts.css';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import ParticipationChapter from '../participation/ParticipationChapter';
 
-// The reference caps its twelve content columns at 1440px; backgrounds stay full width.
-const GUTTER = 'px-4 lg:px-[max(20px,calc((100%_-_1440px)/2))]';
 const TITLE =
-  'text-balance text-[length:calc(var(--landing-type)*1.75)] font-normal leading-[1.1] tracking-[-.03em] min-[760px]:text-[length:calc(var(--landing-type)*2)] lg:text-[length:calc(var(--landing-type)*2.5)]';
+  'text-balance font-display text-[clamp(2.25rem,3.5vw,3.5rem)] font-medium leading-[1.05] tracking-[-.035em]';
 const HERO_TITLE =
-  'text-[length:calc(var(--landing-type)*2.5)] leading-[.95] tracking-[-.03em] min-[760px]:text-[length:calc(var(--landing-type)*3.25)] lg:text-[length:calc(var(--landing-type)*3.5)]';
-const COPY =
-  'text-[length:var(--landing-type)] leading-[1.4] tracking-[-.025em] min-[760px]:text-[length:calc(var(--landing-type)*1.125)]';
+  'text-balance font-display text-[clamp(3.25rem,6vw,5.5rem)] font-medium leading-[1.02] tracking-[-.045em]';
+const COPY = 'text-pretty text-[length:var(--landing-type)] leading-[1.55] tracking-[-.01em]';
 
 /** The reference's 12-column composition: 3 columns copy, 4 media, 3 copy.
  * Each desktop chapter occupies one viewport. Mobile places the media first.
@@ -50,30 +41,31 @@ function Stage({
   paused: boolean;
   toggle: () => void;
 }) {
+  const { motion: motionCopy } = useFairCoinCopy();
   const section = useRef<HTMLElement>(null);
   // A fixed phone stays geometrically in view even when its mask is hidden.
   // Playback must follow its chapter, not the phone's viewport coordinates.
   const inView = useInView(section, { amount: 0.75 });
-  const { motion: motionCopy } = useFairCoinCopy();
   const content = typeof visual === 'function' ? visual(paused || !inView) : visual;
   return (
-    <BrandScope
-      className={`${dark ? 'faircoin-editorial-dark bg-primary-foreground' : 'faircoin-editorial bg-card'} ${GUTTER} relative py-[60px] text-foreground lg:h-svh lg:min-h-[600px] lg:py-[10svh]`}
-    >
+    <BrandScope className={dark ? 'faircoin-editorial-dark' : 'faircoin-editorial'}>
       <section
         ref={section}
         id={id}
         data-phone-stage
         data-phone-exit={exit}
         data-section-tone={dark ? 'dark' : 'light'}
-        className={`${dark ? 'faircoin-editorial-dark bg-primary-foreground' : 'faircoin-editorial bg-card'} ${GUTTER} relative py-[60px] text-foreground lg:h-svh lg:min-h-[600px] lg:py-[10svh]`}
+        className={`${dark ? 'faircoin-editorial-dark bg-primary-foreground' : 'faircoin-editorial bg-card'} layout-px-bleed relative py-[60px] text-foreground lg:h-svh lg:min-h-[600px] lg:py-[10svh]`}
       >
-        <div className="grid items-center gap-x-5 lg:mx-0.5 lg:h-full lg:grid-cols-12 lg:gap-x-6">
-          <div className="relative order-first mb-[clamp(24px,7vh,54px)] flex h-[50svh] items-center justify-center lg:order-none lg:col-span-4 lg:col-start-5 lg:row-start-1 lg:mb-0 lg:h-full">
+        <div className="grid items-center gap-x-5 lg:h-full lg:grid-cols-12 lg:gap-x-6">
+          <div className="relative order-first mb-[clamp(24px,7vh,54px)] flex h-[min(50svh,140vw)] items-center justify-center lg:order-none lg:col-span-4 lg:col-start-5 lg:row-start-1 lg:mb-0 lg:h-full">
             {free ? (
               content
             ) : (
-              <div data-phone-anchor className="relative aspect-[.462] h-full max-w-full">
+              <div
+                data-phone-anchor
+                className="relative aspect-[.462] h-full max-w-full lg:max-h-[min(56vw,58rem)]"
+              >
                 <div data-scroll-phone className="relative size-full">
                   <div data-phone-mask className="size-full overflow-hidden rounded-[44px]">
                     {content}
@@ -84,7 +76,7 @@ function Stage({
                       onClick={toggle}
                       aria-label={paused ? motionCopy.play : motionCopy.pause}
                       aria-pressed={paused}
-                      className="absolute -right-10 bottom-0 hidden lg:flex"
+                      className="absolute -right-3 bottom-0 sm:-right-10 motion-reduce:hidden!"
                     >
                       {paused ? '▶' : 'Ⅱ'}
                     </button>
@@ -95,13 +87,13 @@ function Stage({
           </div>
           <h2
             data-stage-copy
-            className={`${TITLE} mb-[1em] lg:col-span-3 lg:col-start-1 lg:row-start-1`}
+            className={`${TITLE} mb-5 lg:mb-0 lg:col-span-3 lg:col-start-1 lg:row-start-1`}
           >
             {title}
           </h2>
           <div
             data-stage-copy
-            className={`${COPY} lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:-mx-5 [&_p]:mb-8 [&_ul]:mb-8 [&_li]:mb-1.5 [&_ul]:list-disc [&_ul]:pl-5`}
+            className={`${COPY} lg:col-span-3 lg:col-start-10 lg:row-start-1 [&_p]:mb-8`}
           >
             {children}
           </div>
@@ -111,40 +103,29 @@ function Stage({
   );
 }
 
-function CardFan({ paused }: { paused: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 1 });
-  const colors = [
-    'bg-ring',
-    'bg-secondary',
-    'bg-card',
-    'bg-chart-5',
-    'bg-ring',
-    'bg-primary-foreground',
+function CardFan() {
+  const cards = [
+    { angle: -82.5, color: 'bg-ring' },
+    { angle: -75, color: 'bg-secondary' },
+    { angle: -60, color: 'bg-card' },
+    { angle: -45, color: 'bg-chart-5' },
+    { angle: -30, color: 'bg-ring' },
+    { angle: -15, color: 'bg-primary-foreground' },
   ];
   return (
     <div
-      ref={ref}
+      data-card-fan
       aria-hidden="true"
-      className="faircoin-editorial-green relative aspect-[1.67] w-full max-w-[480px]"
+      className="faircoin-editorial-green relative aspect-[1.67] w-[min(85%,39svh)] lg:w-full lg:max-w-[min(480px,56svh)]"
     >
-      {colors.map((color, i) => (
-        <motion.div
-          key={['green', 'pink', 'paper', 'yellow', 'lime', 'cover'][i]}
-          className={`absolute left-1/2 top-1/2 aspect-[1.58] w-full overflow-hidden rounded-[5%] border border-foreground/10 p-[5%] text-primary-foreground shadow-xl ${color}`}
-          initial={false}
-          animate={{
-            rotate: paused || inView ? [-82.5, -75, -60, -45, -30, -15][i] : -90,
-            x: '-50%',
-            y: '-50%',
-          }}
-          transition={{
-            duration: paused ? 0 : 0.4,
-            ease: 'easeInOut',
-          }}
-          style={{ transformOrigin: '50% 50%' }}
+      {cards.map(({ color, angle }, i) => (
+        <div
+          key={angle}
+          data-fan-card={angle}
+          className={`absolute left-1/2 top-1/2 aspect-[1.58] w-full -translate-1/2 overflow-hidden rounded-[5%] border border-foreground/10 p-[5%] text-primary-foreground shadow-xl ${color}`}
+          style={{ transform: `rotate(${angle}deg)` }}
         >
-          {i === 5 ? (
+          {i === cards.length - 1 ? (
             <>
               <img
                 src="/faircoin/objects/city-helmet.webp"
@@ -166,7 +147,7 @@ function CardFan({ paused }: { paused: boolean }) {
           ) : (
             <span className="float-right text-[clamp(12px,1.4vw,22px)]">FairCoin</span>
           )}
-        </motion.div>
+        </div>
       ))}
     </div>
   );
@@ -209,44 +190,11 @@ function ObjectFilm({ paused }: { paused: boolean }) {
   );
 }
 
-function TransferAmount({ paused }: { paused: boolean }) {
-  const value = useMotionValue(200);
-  const formatted = useTransform(value, (amount) => String(Math.round(amount)));
-  const width = useTransform(value, [0, 200], ['32%', '80%']);
-  useEffect(() => {
-    if (paused) {
-      value.set(200);
-      return;
-    }
-    const playback = animate(value, [0, 75, 75, 150, 150, 200, 200, 0], {
-      duration: 4,
-      times: [0, 0.125, 0.25, 0.375, 0.5, 0.75, 0.95, 1],
-      repeat: Infinity,
-      ease: 'easeInOut',
-    });
-    return () => playback.stop();
-  }, [paused, value]);
-  return (
-    <div
-      aria-hidden="true"
-      className="faircoin-editorial relative flex h-[32cqw] w-full items-center justify-center text-primary"
-    >
-      <motion.div className="absolute left-[10.5%] h-full rounded-full bg-card" style={{ width }} />
-      <span className="relative flex items-baseline text-[24cqw] leading-none tracking-[-.04em]">
-        <span>⊜</span>
-        <motion.span>{formatted}</motion.span>
-      </span>
-    </div>
-  );
-}
-
-function EverydayGrid({ paused }: { paused: boolean }) {
-  const section = useRef<HTMLElement>(null);
-  const visible = useInView(section, { amount: 0.4 });
-  const [transferPaused, setTransferPaused] = useState(false);
-  const { landing, motion: motionCopy } = useFairCoinCopy();
+function EverydayGrid() {
+  const { landing, formatLocale } = useFairCoinCopy();
   const href = useFairCoinHref();
   const copy = landing.everyday;
+  const sampleAmount = (12.5).toLocaleString(formatLocale, { minimumFractionDigits: 2 });
   const items = [
     {
       label: copy.send,
@@ -258,18 +206,15 @@ function EverydayGrid({ paused }: { paused: boolean }) {
     { label: copy.receive, href: href('/wallet/'), type: 'notification' },
   ];
   return (
-    <BrandScope
-      className={`faircoin-editorial-dark ${GUTTER} relative overflow-hidden bg-primary-foreground py-[60px] text-foreground lg:h-svh lg:min-h-[700px] lg:py-[10svh]`}
-    >
+    <BrandScope className="faircoin-editorial-dark">
       <section
-        ref={section}
         id="everyday"
         data-section-tone="dark"
         data-parallax-grid
-        className={`faircoin-editorial-dark ${GUTTER} relative overflow-hidden bg-primary-foreground py-[60px] text-foreground lg:h-svh lg:min-h-[700px] lg:py-[10svh]`}
+        className="faircoin-editorial-dark layout-px-bleed relative overflow-hidden bg-primary-foreground py-[60px] text-foreground lg:min-h-[max(700px,100svh)] lg:py-[7svh] lg:grid lg:content-center"
       >
         <div className="lg:flex lg:h-full lg:flex-col lg:justify-center lg:pt-10">
-          <div className="mb-12 flex flex-col items-start justify-between gap-7 lg:mb-[clamp(32px,9vh,84px)] lg:flex-row lg:items-end">
+          <div className="mb-12 flex flex-col items-start justify-between gap-7 lg:mb-[clamp(24px,5vh,60px)] lg:flex-row lg:items-end">
             <div>
               <h2 className={TITLE}>{copy.title}</h2>
               <p className={`${COPY} mt-[1.75em] text-balance min-[760px]:mt-[1.111em]`}>
@@ -293,10 +238,16 @@ function EverydayGrid({ paused }: { paused: boolean }) {
                 >
                   <div
                     aria-hidden="true"
-                    className={`relative flex aspect-[.863402] items-center justify-center overflow-hidden rounded-[15.9%/13%] [container-type:inline-size] ${item.type === 'keys' ? 'faircoin-editorial bg-card text-foreground' : 'faircoin-editorial-green bg-ring text-primary-foreground'}`}
+                    className={`relative flex aspect-[.863402] lg:max-h-[48svh] items-center justify-center overflow-hidden rounded-[15.9%/13%] [container-type:inline-size] ${item.type === 'keys' ? 'faircoin-editorial bg-card text-foreground' : 'faircoin-editorial-green bg-ring text-primary-foreground'}`}
                   >
                     {item.type === 'amount' && (
-                      <TransferAmount paused={paused || transferPaused || !visible} />
+                      <div
+                        data-transfer-amount
+                        className="faircoin-editorial flex w-[84%] items-center justify-center gap-[3cqw] rounded-full bg-card py-[4cqw] text-[19cqw] leading-none tracking-tight text-foreground tabular-nums"
+                      >
+                        <FairCoinMark className="size-[14cqw]!" />
+                        {sampleAmount}
+                      </div>
                     )}
                     {item.type === 'keys' && (
                       <div className="grid h-[76%] w-[84%] grid-cols-3 grid-rows-2 gap-x-[5cqw] gap-y-[9cqw]">
@@ -327,14 +278,17 @@ function EverydayGrid({ paused }: { paused: boolean }) {
                           <div className="faircoin-editorial-green absolute -left-[5%] -top-[10%] h-[70%] w-[40%] rotate-[-25deg] rounded-full bg-ring" />
                           <div className="faircoin-editorial-green absolute -right-[10%] top-[10%] h-[90%] w-[45%] rotate-[-25deg] rounded-full bg-ring" />
                         </div>
-                        <div className="faircoin-editorial relative mx-[7%] flex w-full items-center gap-[3cqw] rounded-[5cqw] bg-card px-[4%] py-[7%] text-foreground shadow-sm">
+                        <div
+                          data-transfer-receipt
+                          className="faircoin-editorial relative mx-[7%] flex w-full items-center gap-[3cqw] rounded-[5cqw] bg-card px-[4%] py-[7%] text-foreground shadow-sm"
+                        >
                           <span className="faircoin-editorial-green flex size-[15cqw] shrink-0 items-center justify-center rounded-full bg-ring text-[6cqw] text-primary-foreground">
                             ↓
                           </span>
                           <span className="text-[4.8cqw] leading-tight">
                             {copy.received}
                             <span className="mt-1 block text-[.75em] text-muted-foreground">
-                              {copy.receivedDetail}
+                              {sampleAmount} FAIR · {copy.example}
                             </span>
                           </span>
                         </div>
@@ -343,22 +297,6 @@ function EverydayGrid({ paused }: { paused: boolean }) {
                   </div>
                   <p className={`${COPY} mt-2 lg:w-4/5 lg:text-balance`}>{item.label}</p>
                 </Link>
-                {item.type === 'amount' && (
-                  <Button asChild appearance="outline" tone="neutral" iconOnly size="sm">
-                    <button
-                      type="button"
-                      disabled={paused}
-                      aria-label={
-                        transferPaused ? motionCopy.playTransfer : motionCopy.pauseTransfer
-                      }
-                      aria-pressed={transferPaused}
-                      onClick={() => setTransferPaused((value) => !value)}
-                      className="absolute right-[6%] top-[calc(100cqw/0.863402_-_13cqw)]"
-                    >
-                      {paused || transferPaused ? '▶' : 'Ⅱ'}
-                    </button>
-                  </Button>
-                )}
               </div>
             ))}
           </div>
@@ -377,29 +315,31 @@ export default function CashLandingContent({
   ready: boolean;
   onToneChange: (dark: boolean) => void;
 }) {
+  const { landing, motion: motionCopy } = useFairCoinCopy();
+  const href = useFairCoinHref();
   const root = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [paused, setPaused] = useState(false);
-  const motionPaused = paused || !!reduce;
+  const motionPaused = paused || reduce;
+  const showingIntro = useRef(!ready);
+  useLayoutEffect(() => {
+    if (ready && showingIntro.current) {
+      showingIntro.current = false;
+      root.current?.querySelector('h1')?.focus({ preventScroll: true });
+    }
+  }, [ready]);
   const toggle = () => setPaused((p) => !p);
   useLandingMotion(root, motionPaused, ready, onToneChange);
   const controls = { paused: motionPaused, toggle };
-  const { landing, closingTitle, motion: motionCopy } = useFairCoinCopy();
-  const href = useFairCoinHref();
+  const heroClass = `faircoin-editorial-green layout-px-bleed relative overflow-hidden pb-[70px] pt-[calc(var(--site-header-height)+var(--hero-banner)+2rem)] text-primary-foreground lg:h-svh lg:min-h-[600px] lg:pb-0 lg:pt-[calc(var(--site-header-height)+var(--hero-banner))] [--hero-banner:0px] [body:has(.site-banner)_&]:[--hero-banner:var(--site-header-banner-visible-height)] ${motionPaused ? '' : 'lg:[@media(min-height:700px)]:overflow-visible'}`;
   return (
     <div
       ref={root}
-      className="faircoin-editorial relative isolate bg-card text-foreground [font-family:'FairCoin_Editorial',sans-serif] [--landing-type:clamp(13.76px,calc(0.464328px_+_4.1549vw),32px)] min-[760px]:[--landing-type:clamp(16px,2.10545vw,21.5584px)] lg:[--landing-type:clamp(11.3776px,1.11115vw,16px)] [&_h1]:font-normal [&_h2]:font-normal"
+      className="faircoin-editorial relative isolate bg-card font-sans text-foreground [&_h2]:font-display [--landing-type:clamp(1rem,1.32vw,1.25rem)]"
     >
       <div data-landing-canvas className="pointer-events-none fixed inset-0 -z-10 bg-card" />
-      <BrandScope
-        className={`faircoin-editorial-green ${GUTTER} relative overflow-hidden pb-[70px] pt-[max(120px,calc(var(--site-header-occlusion-bottom,90px)+32px))] text-primary-foreground lg:h-svh lg:min-h-[600px] lg:overflow-visible lg:pb-0 lg:pt-20`}
-      >
-        <section
-          data-faircoin-hero
-          data-section-tone="light"
-          className={`faircoin-editorial-green ${GUTTER} relative overflow-hidden pb-[70px] pt-[max(120px,calc(var(--site-header-occlusion-bottom,90px)+32px))] text-primary-foreground lg:h-svh lg:min-h-[600px] lg:overflow-visible lg:pb-0 lg:pt-20`}
-        >
+      <BrandScope className={heroClass}>
+        <section data-faircoin-hero data-section-tone="light" className={heroClass}>
           <div data-hero-background className="pointer-events-none absolute inset-0 bg-ring" />
           <div
             data-hero-content
@@ -437,7 +377,7 @@ export default function CashLandingContent({
               onClick={toggle}
               aria-label={paused ? motionCopy.play : motionCopy.pause}
               aria-pressed={paused}
-              className="absolute bottom-5 left-5"
+              className="absolute bottom-5 left-5 motion-reduce:hidden!"
             >
               {paused ? '▶' : 'Ⅱ'}
             </button>
@@ -459,21 +399,17 @@ export default function CashLandingContent({
       <Stage
         id="possibilities"
         title={landing.values.title}
-        visual={<CardFan paused={motionPaused} />}
+        visual={<CardFan />}
         dark
         free
         {...controls}
       >
-        <ul>
-          {landing.values.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <p>{landing.values.body}</p>
         <Button asChild appearance="solid" size="lg">
           <Link to={href('/buy/')}>{landing.values.cta}</Link>
         </Button>
       </Stage>
-      <EverydayGrid paused={motionPaused} />
+      <EverydayGrid />
       <Stage
         id="values"
         title={landing.meaning.title}
@@ -502,11 +438,7 @@ export default function CashLandingContent({
         visual={(paused) => <LandingPhone screen="send" paused={paused} />}
         {...controls}
       >
-        <ul>
-          {landing.send.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <p>{landing.send.body}</p>
         <Button asChild appearance="solid" size="lg">
           <Link to={href('/wallet/')}>{landing.send.cta}</Link>
         </Button>
@@ -544,19 +476,13 @@ export default function CashLandingContent({
           <a href="https://github.com/FairCoinOfficial">{landing.community.cta}</a>
         </Button>
       </Stage>
-      <BrandScope
-        className={`faircoin-editorial-dark ${GUTTER} relative bg-primary-foreground py-[60px] text-foreground lg:flex lg:h-svh lg:min-h-[650px] lg:flex-col lg:justify-center lg:py-[10svh]`}
-      >
+      <BrandScope className="faircoin-editorial-dark">
         <section
           id="get-started"
           data-section-tone="dark"
-          className={`faircoin-editorial-dark ${GUTTER} relative bg-primary-foreground py-[60px] text-foreground lg:flex lg:h-svh lg:min-h-[650px] lg:flex-col lg:justify-center lg:py-[10svh]`}
+          className="faircoin-editorial-dark layout-px-bleed relative bg-primary-foreground py-[60px] text-foreground lg:flex lg:min-h-[max(650px,100svh)] lg:flex-col lg:justify-center lg:py-[10svh]"
         >
-          <h2 className={`${HERO_TITLE} mb-12 max-w-[600px] lg:mb-[18svh]`}>
-            {closingTitle[0]}
-            <br />
-            {closingTitle[1]}
-          </h2>
+          <h2 className={`${HERO_TITLE} mb-12 max-w-4xl lg:mb-[10svh]`}>{landing.numbersTitle}</h2>
           <ExplorerStats />
         </section>
       </BrandScope>

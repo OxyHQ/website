@@ -288,10 +288,8 @@
   --breakpoint-xs: 500px;
 
   /* Spacing */
-  /* The header measures itself and republishes this at runtime (see Navbar);
-   * this value is only what prerendered HTML uses before the app mounts, so it
-   * is the real height of the bar on a phone rather than a rounder number. */
-  --site-header-height: 55px;
+  /* Match the first-paint nav until Navbar measures the actual row. */
+  --site-header-height: var(--header-cell-size);
   --site-header-banner-visible-height: 40px;
   --color-banner-background: var(--color-primary);
 
@@ -353,36 +351,86 @@ body {
   pointer-events: none;
 }
 
-.first-paint-banner,
-.first-paint-header {
+/* One viewport for the announcement and its opening. Only the banner is
+   interactive. The document keeps its native scroll and sticky positioning. */
+.site-announcement {
   position: fixed;
-  inset-inline: 0;
-  z-index: 50;
+  inset: var(--bloom-connection-notice-height, 0px) 0 0;
+  z-index: 51;
+  display: grid;
+  grid-template-rows: var(--site-banner-inset) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.site-announcement[inert] {
+  visibility: hidden;
+}
+
+.site-banner,
+.first-paint-banner {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  height: var(--site-header-banner-visible-height);
+  background: var(--primary);
+  pointer-events: auto;
+}
+
+/* The radius describes the inside of the opening. The outline runs outwards
+   underneath the announcement and is clipped at the viewport's square edges.
+   Both the inset and the radius retract with the visible part of the banner. */
+.site-announcement::after {
+  content: "";
+  --rim: calc(var(--site-banner-inset) / 8);
+  --curve: calc(var(--site-banner-inset) * 0.35);
+  margin: 0 var(--rim) var(--rim);
+  border-radius: var(--curve);
+  outline: calc(var(--curve) + var(--rim)) solid var(--primary);
+}
+
+@media (max-width: 639px) {
+  .site-announcement::after {
+    --rim: calc(var(--site-banner-inset) / 10);
+    --curve: calc(var(--site-banner-inset) / 4);
+  }
 }
 
 .first-paint-banner {
-  inset-block-start: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: var(--site-header-banner-visible-height);
   padding-inline: var(--layout-gutter);
 }
 
 .first-paint-header {
-  inset-block-start: var(--site-header-banner-visible-height);
+  position: fixed;
+  inset: var(--bloom-connection-notice-height, 0px) 0 auto;
+  z-index: 50;
+  padding-block-start: var(--site-banner-inset);
   background: var(--background);
 }
 
 /* React's static article renderer can emit an image preload before the main. */
 [data-site-first-paint="page"] .first-paint-header ~ main {
-  padding-block-start: calc(var(--site-header-banner-visible-height) + var(--header-cell-size));
+  padding-block-start: var(--site-header-chrome-height);
+}
+
+.first-paint-brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.first-paint-nav {
+  max-width: calc(50% - 2rem);
 }
 
 .first-paint-nav a {
   display: inline-flex;
   align-items: center;
-  padding-inline: 0.75rem;
+  padding-inline: clamp(0.375rem, 4vw - 2.25rem, 0.75rem);
   min-height: var(--header-cell-size);
 }
 
@@ -398,14 +446,6 @@ body {
   }
   [data-home-first-paint] [data-hero-icon] {
     visibility: hidden;
-  }
-  .first-paint-brand {
-    position: absolute;
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
-  }
-  [dir="rtl"] .first-paint-brand {
-    transform: translateX(50%);
   }
 }
 
@@ -433,20 +473,10 @@ body {
   --layout-max-width: 90rem; /* 1440px */
   --layout-gutter: 1.25rem;
   --site-header-occlusion-bottom: var(--site-header-chrome-height);
-  --site-header-chrome-height: calc(
-    var(--site-header-banner-visible-height) +
-    var(--site-header-height)
-  );
+  --site-banner-inset: var(--site-header-banner-visible-height);
+  --site-header-chrome-height: calc(var(--site-banner-inset) + var(--site-header-height));
 
-  /*
-   * One square, used three times: the brand cell that opens the header, the
-   * space that closes it, and — from `lg` up — the page gutter. So the mark, the
-   * controls at the other end and a page's first column all sit the same
-   * distance from their edge, and every cell in the bar is the same square.
-   *
-   * It is the bar's own height, which is what makes the cells square rather
-   * than merely equal.
-   */
+  /* The navigation row height also sets the desktop page gutter. */
   --header-cell-size: 3rem;
 }
 @media (min-width: 640px) {
@@ -814,23 +844,16 @@ body {
   left: 0;
 }
 
-/* ──────────────────────────────────────────────
- * Oxy AI routing diagram.
- *
- * The dashes travel along the request path on `/ai`. Declared here rather than
- * in a component `<style>` block so the keyframes exist once for the document
- * and the reduced-motion opt-out lives beside every other motion rule.
- * ──────────────────────────────────────────── */
-@keyframes ai-routing-dash {
-  to {
-    stroke-dashoffset: -32;
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  [data-hero-panel-copy] {
+    padding: 0 var(--layout-gutter) 2.5rem 0;
   }
-}
-.ai-routing-flow {
-  animation: ai-routing-dash 3s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ai-routing-flow {
-    animation: none;
+  [data-hero-panel-copy] [data-hero-sentence] {
+    font-size: clamp(1rem, 1.35vw, 1.5rem);
+    white-space: normal;
+    line-height: 1.2;
+  }
+  [data-hero-panel-copy] [data-hero-icon] {
+    visibility: hidden;
   }
 }

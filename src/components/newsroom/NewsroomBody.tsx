@@ -51,6 +51,7 @@ interface NewsroomBodyProps {
   category?: string;
   /** Override the hero title (defaults to the `newsroom` CMS page's hero heading). */
   heroTitle?: string;
+  heroDescription?: string;
   /** Target href for the recent-news "View more" link. Defaults to /newsroom (or /company/news when `category === 'Company'`). */
   recentNewsHref?: string;
 }
@@ -68,7 +69,12 @@ interface NewsroomBodyProps {
  *    the unscoped /newsroom page (carousels are themed by category, so they're
  *    redundant on a category-scoped page).
  * ────────────────────────────────────────────── */
-export default function NewsroomBody({ category, heroTitle, recentNewsHref }: NewsroomBodyProps) {
+export default function NewsroomBody({
+  category,
+  heroTitle,
+  heroDescription,
+  recentNewsHref,
+}: NewsroomBodyProps) {
   // Both pages reuse the `newsroom` CMS page for shared copy (UI strings, headings).
   const { data: pageData } = usePage('newsroom');
 
@@ -96,7 +102,11 @@ export default function NewsroomBody({ category, heroTitle, recentNewsHref }: Ne
   return (
     <main className="flex flex-col gap-12 pb-20 md:gap-16 md:pb-28">
       {/* 1. Hero + featured grid */}
-      <NewsroomHeroSection title={resolvedHeroTitle} category={category} />
+      <NewsroomHeroSection
+        title={resolvedHeroTitle}
+        description={heroDescription}
+        category={category}
+      />
 
       {/* 2. Article listing grid with filter/sort + load more */}
       <ArticleGridSection ui={ui} category={category} />

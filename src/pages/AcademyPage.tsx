@@ -1,21 +1,19 @@
-import { useMemo, useState, type ComponentProps } from 'react';
+import { useMemo, useState } from 'react';
 import { Card } from '@oxy.so/bloom/card';
-import { Badge } from '@oxy.so/bloom/badge';
 import { Item } from '@oxy.so/bloom/item';
 import { Search } from '@oxy.so/bloom/search';
 import { EmptyState } from '@oxy.so/bloom/empty-state';
-import { IconCircle } from '@oxy.so/bloom/icon-circle';
 import { RiSearchLine } from '@oxy.so/bloom/icons/RiSearchLine';
 import { RiArrowRightSLine } from '@oxy.so/bloom/icons/RiArrowRightSLine';
 import { Link } from '../lib/navigation';
 import Button from '../components/ui/Button';
 import AcademyShell from '../components/academy/AcademyShell';
-import { useStatusLabel, useTrackLabels } from '../components/academy/academyLabels';
+import { useStatusLabel } from '../components/academy/academyLabels';
 import { CourseCard, CourseProgressBar } from '../components/academy/CourseParts';
 import { LessonStatusMark } from '../components/academy/ProgressMarks';
 import {
   academyTotals,
-  groupByTrack,
+  isCourseAvailable,
   lessonPath,
   lessonStatus,
   pickResume,
@@ -31,7 +29,7 @@ import type { CourseProgress } from '../components/academy/progressStorage';
  * /academy/ — the catalog.
  *
  * A page header, the learner's next step (resume where they left off, or the
- * course a newcomer starts with), then every course grouped by track. The
+ * course a newcomer starts with), then the illustrated course catalog. The
  * rail's search filters this page too: a query swaps the catalog for its
  * matching courses and lessons.
  * ──────────────────────────────────────────── */
@@ -48,15 +46,11 @@ function ContinueCard({
   const resume = pickResume(courses, progress);
   if (!resume) return null;
   const { course, lesson, summary } = resume;
-  // `subtle`, not `solid`: the card sits on the page's content panel, which
-  // is already the `card` colour, so a solid card was the same fill with only
-  // `shadow-s` for an edge — a dark smudge in dark mode. `subtle` is Bloom's
-  // surface for sitting ON a card, set apart by its fill with no shadow.
   return (
     <Card appearance="subtle" radius="radius-20">
       <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-6">
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <span className="text-xs font-semibold text-primary">
+          <span className="text-xs font-semibold text-primary-text">
             {t('academy.continueLearning')}
           </span>
           <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
@@ -94,60 +88,26 @@ function Catalog({
   // Only a learner with nothing started is pointed at a first course.
   const starter =
     academyTotals(courses, progress).coursesStarted === 0 ? pickStarterCourse(courses) : null;
-  const trackLabels = useTrackLabels();
   return (
-    <div className="flex flex-col gap-12">
-      {groupByTrack(courses).map(({ track, courses: trackCourses }) => {
-        const { label, blurb } = trackLabels(track);
-        const soon = trackCourses.length === 0;
-        return (
-          <section
-            key={track.key}
-            aria-labelledby={`academy-track-${track.key}`}
-            className={soon ? 'opacity-70' : undefined}
-          >
-            <div className="mb-5 flex items-center gap-4">
-              <IconCircle
-                icon={track.Icon as ComponentProps<typeof IconCircle>['icon']}
-                size="lg"
-              />
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2
-                    id={`academy-track-${track.key}`}
-                    className="text-lg font-semibold tracking-tight text-foreground"
-                  >
-                    {label}
-                  </h2>
-                  {soon ? (
-                    <Badge
-                      content={t('academy.comingSoon')}
-                      appearance="subtle"
-                      tone="neutral"
-                      size="label-small"
-                    />
-                  ) : null}
-                </div>
-                <p className="text-sm text-muted-foreground">{blurb}</p>
-              </div>
-            </div>
-            {soon ? null : (
-              <ul className="grid gap-3">
-                {trackCourses.map((course) => (
-                  <li key={course.slug}>
-                    <CourseCard
-                      course={course}
-                      progress={progress[course.slug]}
-                      startHere={course.slug === starter?.slug}
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        );
-      })}
-    </div>
+    <section aria-labelledby="academy-courses">
+      <h2
+        id="academy-courses"
+        className="mb-5 text-2xl font-semibold tracking-tight text-foreground"
+      >
+        {t('academy.courses')}
+      </h2>
+      <ul className="grid gap-10 md:grid-cols-2 md:gap-x-7">
+        {courses.map((course) => (
+          <li key={course.slug} className={isCourseAvailable(course) ? undefined : 'md:col-span-2'}>
+            <CourseCard
+              course={course}
+              progress={progress[course.slug]}
+              startHere={course.slug === starter?.slug}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -199,9 +159,12 @@ function SearchResults({
         <h2 id="academy-results-courses" className="mb-4 text-sm font-semibold text-foreground">
           {t('academy.courses')}
         </h2>
-        <ul className="grid gap-3">
+        <ul className="grid gap-10 md:grid-cols-2 md:gap-x-7">
           {matchedCourses.map((course) => (
-            <li key={course.slug}>
+            <li
+              key={course.slug}
+              className={isCourseAvailable(course) ? undefined : 'md:col-span-2'}
+            >
               <CourseCard course={course} progress={progress[course.slug]} />
             </li>
           ))}
@@ -266,11 +229,13 @@ export default function AcademyPage() {
       onQueryChange={setQuery}
       context={t('academy.title')}
     >
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+      <header className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+        <h1 className="text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-tight tracking-tight text-foreground">
           {t('academy.title')}
         </h1>
-        <p className="max-w-2xl text-base text-muted-foreground">{t('academy.subtitle')}</p>
+        <p className="max-w-lg text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {t('academy.subtitle')}
+        </p>
       </header>
 
       {/* The rail — and its search — is a sheet below lg; the catalog's own filter stays on the page. */}
@@ -283,7 +248,7 @@ export default function AcademyPage() {
         />
       </div>
 
-      <div className="mt-8">
+      <div className="mt-10 sm:mt-12">
         {searching ? (
           <SearchResults
             courses={courses}

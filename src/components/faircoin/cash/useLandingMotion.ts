@@ -5,6 +5,8 @@ import { magneticScroll } from './magneticScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const LANDING_MOTION =
+  '(min-width: 64rem) and (min-height: 700px) and (prefers-reduced-motion: no-preference)';
 const PHONE_MASK = 'url("/faircoin/phone-mask.svg")';
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -29,24 +31,18 @@ export function useLandingMotion(
       });
       onToneChange((active?.dataset.sectionTone ?? active?.dataset.staticSectionTone) === 'dark');
     };
-    const media = gsap.matchMedia();
-    media.add('(max-width: 1023px), (prefers-reduced-motion: reduce)', () => {
+    const trackStaticHeader = () => {
       window.addEventListener('scroll', syncHeader, { passive: true });
       syncHeader();
       return () => window.removeEventListener('scroll', syncHeader);
-    });
-    if (paused) {
-      window.addEventListener('scroll', syncHeader, { passive: true });
-      syncHeader();
-      return () => {
-        media.revert();
-        window.removeEventListener('scroll', syncHeader);
-      };
-    }
+    };
+    if (paused) return trackStaticHeader();
+    const media = gsap.matchMedia();
+    media.add(`not all and ${LANDING_MOTION}`, trackStaticHeader);
     // The intro reveals this already-rendered hero. Do not replay its entrance
     // or rebuild the scroll timelines when the transparent overlay unmounts.
     media.add(
-      '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+      LANDING_MOTION,
       () => {
         // Editorial additions scroll freely, but their header must still be
         // readable. They never join the phone timelines or magnetic chapters.
@@ -92,17 +88,18 @@ export function useLandingMotion(
             return rect.top <= innerHeight / 2 && rect.bottom > innerHeight / 2;
           }) || sections[0],
         );
-        // Match the reference's visibility thresholds and time-based theme fade.
-        const observers = sections.map((section) => {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) if (entry.isIntersecting) paint(section);
+        // Only the scene crossing the centre may change the palette. Two
+        // independent observers can otherwise repaint the outgoing scene last.
+        for (const section of sections) {
+          ScrollTrigger.create({
+            trigger: section,
+            start: 'top center',
+            end: 'bottom center',
+            onToggle: (trigger) => {
+              if (trigger.isActive) paint(section);
             },
-            { threshold: [0.51, 0.75, 1] },
-          );
-          observer.observe(section);
-          return observer;
-        });
+          });
+        }
         syncStaticHeader();
         const hero = element.querySelector<HTMLElement>('[data-faircoin-hero]');
         const background = element.querySelector<HTMLElement>('[data-hero-background]');
@@ -199,6 +196,25 @@ export function useLandingMotion(
           });
           update();
         });
+        const fan = element.querySelector<HTMLElement>('[data-card-fan]');
+        if (fan) {
+          gsap.fromTo(
+            fan.querySelectorAll('[data-fan-card]'),
+            { rotation: -90 },
+            {
+              rotation: (_, card: HTMLElement) => Number(card.dataset.fanCard),
+              stagger: 0.05,
+              duration: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: fan,
+                start: 'top bottom',
+                end: 'center 52%',
+                scrub: true,
+              },
+            },
+          );
+        }
         element.querySelectorAll<HTMLElement>('[data-parallax-grid]').forEach((section) => {
           const timeline = gsap.timeline({
             scrollTrigger: {
@@ -213,10 +229,24 @@ export function useLandingMotion(
             const distance = ((i - 0.2) / 3) * 280;
             timeline.fromTo(card, { y: distance }, { y: -distance, duration: 2 }, 0);
           });
+          // At time 1 the grid is centred. Complete the example by then so
+          // neither the amount nor the receipt keeps changing while reading.
+          timeline
+            .fromTo(
+              section.querySelector('[data-transfer-amount]'),
+              { scale: 0.8, yPercent: 45 },
+              { scale: 1, yPercent: 0, duration: 0.42, ease: 'power2.out' },
+              0.3,
+            )
+            .fromTo(
+              section.querySelector('[data-transfer-receipt]'),
+              { opacity: 0, yPercent: 90 },
+              { opacity: 1, yPercent: 0, duration: 0.32, ease: 'power2.out' },
+              0.65,
+            );
         });
         return () => {
           window.removeEventListener('scroll', syncStaticHeader);
-          for (const observer of observers) observer.disconnect();
         };
       },
       element,
@@ -236,7 +266,7 @@ export function useLandingMotion(
     const element = root.current;
     if (!element || paused || !ready) return;
     const media = gsap.matchMedia();
-    media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () =>
+    media.add(LANDING_MOTION, () =>
       magneticScroll(element, [...element.querySelectorAll<HTMLElement>('[data-section-tone]')]),
     );
     return () => media.revert();

@@ -1,24 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
 /**
- * Where the site header ends, in viewport pixels.
- *
- * Anything that sticks inside a page needs this number, and it cannot be
- * written down. `--site-header-height` says 46px; the header actually renders
- * 59px at desktop widths and 55px on a phone, so a sticky offset derived from
- * the variable tucks the panel's own header under the site's. Measured here
- * instead, from the element itself.
- *
- * It also MOVES. The promo banner above the header is fixed at the top and
- * scrolls away over its first 40px (`Navbar`'s `bannerOffset`), carrying the
- * header down with it, so a value read once at mount is wrong for the first
- * 40px of every page. Tracking the bottom edge rather than the height makes the
- * panel chrome follow the header down and settle under it, instead of sliding
- * beneath it for the first fifth of a scroll.
- *
- * Same shape as `useMediaQuery`: one module-level store behind
- * `useSyncExternalStore`, so every consumer shares one observer and one
- * listener, and nothing needs an effect.
+ * Bottom edge of the fixed header in viewport pixels. Its top padding holds
+ * the visible part of the banner. Closing the banner changes the border box
+ * even if the navigation row and the document scroll position stay the same.
+ * All sticky rails share this measurement.
  */
 
 type Listener = () => void;
@@ -62,7 +48,7 @@ function subscribe(listener: Listener): () => void {
     const header = findSiteHeader();
     if (header && typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(scheduleMeasure);
-      observer.observe(header);
+      observer.observe(header, { box: 'border-box' });
     }
   }
   listeners.add(listener);

@@ -471,9 +471,38 @@ const ja = {
     ...en.home,
     heroCompanyParagraph:
       'Oxyは、Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria、Syraを手がける会社です。1つのOxyアカウントですべてにサインインできます。',
+    commonsDescription:
+      'スマートフォンに保存した鍵で Oxy のアプリにログインできます。Commons でリクエストを一件ずつ確認し、承認するかどうかを決められます。',
+    commonsDetails:
+      '別の端末からログインするには、Commons で QR コードを読み取るか、ログインコードを入力してください。',
+    commonsImageAlt: 'スマートフォンの Commons に表示された Oxy の ID カード。',
     commonsIosSoonTitle: 'iOS版は近日公開',
     commonsIosSoonBody:
       'Commons はまだ App Store にありません。Google Play では公開中で、iOS 版も近日中に登場します。',
+    valuesHeading: '私たちが大切にしていること。',
+    valueHumanTitle: '人を中心に考えるデザイン',
+    valueHumanDescription:
+      '何を読むかはあなたが決められます。Mention ではお気に入りのフィードを固定したり、Mastodon の友だちをフォローしたりできます。',
+    valueDataTitle: 'あなたのデータはあなたのもの',
+    valueDataDescription:
+      'Commons では、スマートフォンでログインのリクエストを一件ずつ確認できます。秘密鍵は端末内に保管されます。',
+    valueOpenTitle: '公開が原則',
+    valueOpenDescription:
+      'ソースコードの大部分を Breathe License 1.0 のもとで GitHub に公開しています。アプリの仕組みを自分の目で確かめられます。',
+    exploreAllApps: 'すべてのアプリを見る',
+    readManifesto: 'マニフェストを読む',
+    appCaptions: {
+      mention: 'SNS を越えて友だちをフォロー',
+      allo: '友だちとプライベートチャット',
+      homiio: '新しい住まいを探す',
+      mercaria: '中古品を売り買いする',
+      inbox: 'メールを整理する',
+      astro: 'プライバシーを守ってウェブを閲覧',
+      alia: 'AI で文章作成や調べもの',
+      oxyos: 'Oxy のオペレーティングシステム',
+      wholesale: '仕入れ先を管理する',
+      faircoin: 'コミュニティが運営する通貨',
+    },
     appsFeaturesTitle: '人を第一に考えるアプリ',
     appsFeaturesDescription:
       '日々の暮らしに、より多くの選択肢とプライバシー、コントロールをもたらす、連携して使えるOxyのアプリをご紹介します。',
@@ -595,8 +624,9 @@ const ja = {
   },
   academy: {
     title: 'アカデミー',
+    contributor: 'コース協力者',
     subtitle:
-      '最初のサインインからプラットフォーム上での開発まで、Oxy を学べる短く実践的なコース。',
+      'Oxy アカウントの設定方法、アプリの使い方、アカウントへのアクセスを回復する方法を学びましょう。',
     navLabel: 'アカデミーのコース',
     searchLabel: 'コースとレッスンを検索',
     openMenu: 'コース',
@@ -665,7 +695,7 @@ const ja = {
     notFoundLessonBody: 'このレッスンは存在しないか、移動されました。',
     backToAcademy: 'アカデミーに戻る',
     seoDescription:
-      'Oxy ID、プラットフォーム上での開発、そしてセルフホストでの運用について学べる短いコース。最初の一歩から本番運用のパターンまで。',
+      'Oxy アカウントの設定方法、アプリの使い方、アカウントへのアクセスを回復する方法を学びましょう。',
     seoCourseDescription: '{course}：Oxy アカデミーのコース。',
     seoLessonTitle: '{course}：{lesson}',
   },
@@ -761,13 +791,13 @@ const ja = {
   codea: {
     seoTitle: 'Codea',
     seoDescription:
-      'Codea — Oxyエコシステム向けの、AIアシスタンスとインスタントデプロイを備えた、モダンなWebベースのコードエディタ。',
+      'ファイルについて質問したり、VS Code でインラインの提案を受けたり、ターミナルでコードを変更したりできます。',
     heroEyebrow: 'Codea',
-    heroTitle: 'Webのためのモダンなコードエディタ。',
+    heroTitle: 'VS Code とターミナルで使える Alia のコーディングアシスタント。',
     heroSubtitle:
-      'どのブラウザからでもコードを書き、実行し、出荷できます。組み込みのAIアシスタンス、インスタントデプロイ、そしてあなたと一緒に旅するワークスペース。',
-    openEditor: 'エディタを開く',
-    getExtension: '拡張機能を入手',
+      'ファイルについて質問したり、VS Code でインラインの提案を受けたり、ターミナルでコードを変更したりできます。',
+    openEditor: 'Codea を見る',
+    getExtension: '拡張機能を見る',
   },
   astro: {
     seoTitle: 'Astroブラウザ',
@@ -783,11 +813,11 @@ const ja = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      'AIモデル、推論、そしてインテリジェントな製品のための一つのプラットフォーム。統一API、公開モデルカタログ、マネージド／専有サービング、そしてその上にOxyが構築した製品。',
+      'Alia に質問したり、Codea でコードを編集したり、Oxy Inference で自分のアプリに AI モデルを接続したりできます。',
     heroEyebrow: 'Oxy AI',
-    heroTitle: 'AIモデル、推論、インテリジェントな製品を一つのプラットフォームで。',
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Oxy Inference なら、Oxyが提供を認められたすべてのモデルに、一つのAPI、一つの認証情報、一つの請求書でアクセスできます。AliaとCodeaは、その上に私たちが作ったものです。',
+      'Alia に質問したり、Codea でコードを編集したり、Oxy Inference で自分のアプリに AI モデルを接続したりできます。',
     availability: {
       available: '提供中',
       beta: 'ベータ',
@@ -830,12 +860,12 @@ const ja = {
     quickstart: {
       heading: '一つのベースURL、一つの認証情報',
       description:
-        'APIはOpenAI互換なので、既存のクライアントは2行変えるだけで接続できます。認証情報は Oxy Console で発行し、アプリケーション単位で有効です。',
+        'OpenAI 互換のクライアントでアプリを Oxy Inference に接続できます。Oxy のベース URL と Oxy Console で発行した API キーを使用してください。',
       tabsLabel: 'コード例',
       copy: 'コピー',
       copied: 'コピーしました',
       modelPlaceholderNote:
-        'モデルIDはプレースホルダーです。カタログの公開前にモデルは公開されず、具体名を書いたサンプルはそれを捏造することになります。',
+        '<publisher>/<model> をアプリで利用できるモデルの ID に置き換えてください。',
       advancedHeading: 'ストリーミング、ツール、構造化出力',
       advancedDescription:
         '最初のサンプルは、動く最小限のままにしてあります。こちらが次に来る3つの疑問です。',
@@ -851,10 +881,11 @@ const ja = {
     models: {
       seoTitle: 'AIモデル',
       seoDescription:
-        'Oxy AI の公開モデルカタログ。Oxyが提供を認められた各モデルの発行元、機能、提供リージョン、データポリシー、料金、提供状況。',
+        'モデルの識別方法、バージョンの選び方、リクエストを処理するプロバイダーの確認方法を紹介します。',
       heading: 'モデルカタログ',
       lead: 'Oxyが公開提供を認められたすべてのモデルを、発行元、機能、提供方式、ポリシー、料金とともに掲載します。',
-      emptyTitle: '公開カタログはまだ公開されていません',
+      emptyTitle:
+        'モデル一覧はまだ公開されていません。利用可能なモデルについては、アクセスをリクエストしてください。',
       emptyBody:
         'Oxy Inference はプライベートプレビュー中で、モデルカタログはそれと同時に公開されます。まだ誰も呼び出せないモデルを並べる代わりに、このページはカタログが実在するまで空のままにしています。',
       emptySecondary: 'Oxy Inference について読む',
@@ -935,12 +966,11 @@ const ja = {
     pricing: {
       seoTitle: 'Oxy Inference の料金',
       seoDescription:
-        'Oxy Inference の料金。Oxyの料金ソースに基づくモデル別・単位別の価格と、その価格バージョン、そして月間ワークロードの試算。',
+        '費用はモデルと使用量によって決まります。入力と出力でトークン単価が異なる場合があります。',
       heading: '推論の料金',
-      lead: 'モデル別・単位別の課金です。料金は価格バージョン付きでOxyの料金ソースから取得され、このページが独自の価格を書き足すことはありません。',
+      lead: '費用はモデルと使用量によって決まります。入力と出力でトークン単価が異なる場合があります。',
       aliaHandoffTitle: 'Alia のプランをお探しですか？',
-      aliaHandoffBody:
-        'Alia は独自のサブスクリプションを持つ製品で、販売元は Alia です。そのプランは推論の料金ではありません。',
+      aliaHandoffBody: 'Oxy One には Alia が含まれます。API の利用料は別途請求されます。',
       aliaHandoffCta: 'Alia のプランを見る',
       ecosystemHandoffTitle: 'Oxy アプリのプランをお探しですか？',
       ecosystemHandoffBody: 'Oxy アプリのシート単位プランは、推論とは別に課金されます。',
@@ -958,7 +988,8 @@ const ja = {
       estimatorTotal: '月額見込み',
       estimatorUnpriced:
         '次の単位には公開価格がありません：{units}。これらは無料として数えるのではなく、合計から除外しています。',
-      estimatorEmpty: 'ワークロードを試算するにはモデルを選んでください。',
+      estimatorEmpty:
+        'モデルの料金はまだ公開されていません。月間トークン使用量は今すぐ試算できます。',
       unitInputToken: '入力',
       unitCachedInputToken: 'キャッシュ入力',
       unitOutputToken: '出力',
@@ -977,11 +1008,13 @@ const ja = {
       pathSelfServe: '従量課金・セルフサービス',
       pathSelfServeBody: 'Oxy Console で残高を追加し、認証情報を発行します。',
       pathDedicated: '専有または予約キャパシティ',
-      pathDedicatedBody: '利用量ではなくキャパシティなので、契約ごとに価格を決めます。',
+      pathDedicatedBody:
+        '必要なモデルと想定トラフィックをお知らせください。予約する処理能力に応じてお見積もりします。',
       pathAlia: 'Alia の製品プラン',
-      pathAliaBody: 'Alia が Alia 上で販売しています。',
+      pathAliaBody: 'Oxy One には Alia が含まれます。API の利用料は別途請求されます。',
       pathEcosystem: 'Oxy エコシステムのプラン',
       pathEcosystemBody: 'Oxyアカウント向けの月額クレジットプラン。',
+      monthlyTokens: '月間トークン使用量',
     },
     inference: {
       seoTitle: 'Oxy Inference',
@@ -1135,7 +1168,7 @@ const ja = {
     inboxDescription: 'すべてのOxy製品の会話を、ひとつの場所に。',
     aliaDescription:
       'あなたのプライベートAIアシスタント。インテリジェントで、役に立ち、プライバシーを重視します。',
-    codeaDescription: 'AIアシスタンス付きの、モダンなWebベースのコードエディタ。',
+    codeaDescription: 'VS Code とターミナルで使える Alia のコーディングアシスタント。',
     homiioDescription: 'オープンテクノロジーで、手の届く住まいを身近に。',
     faircoinDescription: '持続可能性と公正な交換のために設計されたデジタル通貨。',
     mercariaDescription: '公正で人を中心にした商取引のためのオープンなマーケットプレイス。',

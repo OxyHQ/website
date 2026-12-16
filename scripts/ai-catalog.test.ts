@@ -21,11 +21,13 @@ import {
   splitModelId,
 } from '../src/lib/ai/modelId';
 import {
+  displayPrice,
   estimateMonthlyCost,
   formatNanoUsd,
   parseQuantity,
   usdStringToNano,
 } from '../src/lib/ai/estimator';
+import { applyFilters, EMPTY_FILTERS } from '../src/lib/ai/modelFilters';
 import { BUILD_SNAPSHOT } from '../src/lib/ai/snapshot';
 import { aiServices } from '../src/data/ai/taxonomy';
 import snapshotJson from '../src/data/ai/catalog-snapshot.json';
@@ -111,6 +113,29 @@ function fixture(): unknown {
     ],
   };
 }
+
+test('provider, region and retention filters must all match one deployment', () => {
+  const catalog = toCustomerSafeCatalog(parsePublicCatalog(fixture()));
+  const first = catalog.deployments[0];
+  catalog.deployments.push({
+    ...first,
+    id: 'dep-second',
+    providerId: 'prov-b',
+    region: 'test-b',
+    dataPolicy: { ...first.dataPolicy, zeroRetentionAvailable: false },
+  });
+  catalog.entries[0].deploymentIds.push('dep-second');
+  const filters = { ...EMPTY_FILTERS, region: 'test-b' };
+  expect(
+    applyFilters(catalog, catalog.entries, { ...filters, provider: first.providerId }),
+  ).toHaveLength(0);
+  expect(
+    applyFilters(catalog, catalog.entries, { ...filters, zeroRetentionOnly: true }),
+  ).toHaveLength(0);
+  expect(applyFilters(catalog, catalog.entries, { ...filters, provider: 'prov-b' })).toHaveLength(
+    1,
+  );
+});
 
 describe('availability is one vocabulary', () => {
   test('every state maps to exactly one call-to-action intent', () => {
@@ -298,6 +323,13 @@ describe('cost arithmetic is exact', () => {
     expect(parseQuantity('abc')).toBe(0n);
     expect(parseQuantity('-5')).toBe(5n);
     expect(parseQuantity('999999999999999999999')).toBe(100_000_000_000n);
+  });
+
+  test('catalogue rates preserve sub-cent precision in lists and model details', () => {
+    expect(displayPrice({ unit: 'input_token', amountUsd: '0.00275' })).toBe('0.00275');
+    expect(displayPrice({ unit: 'output_token', amountUsd: '1' })).toBe('1.00');
+    expect(displayPrice({ unit: 'request', amountUsd: '0.00005' })).toBe('0.00005');
+    expect(displayPrice({ unit: 'image', amountUsd: '0.2' })).toBe('0.2000');
   });
 
   test('formatting truncates rather than rounding the price up', () => {

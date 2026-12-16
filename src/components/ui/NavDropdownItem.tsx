@@ -100,7 +100,7 @@ interface NavDropdownItemProps {
  * ring is Bloom's outline recipe on its `ring` role; the row had none.
  */
 const linkClass =
-  'group block h-fit w-full rounded-full outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring active:bg-foreground/10';
+  'group block h-fit min-w-0 w-full rounded-2xl outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring active:bg-foreground/10';
 
 /*
  * `Item`'s own geometry is a settings row's (16px inset, 44px floor, centred).
@@ -114,8 +114,8 @@ const itemStyle = {
   gap: 8,
   paddingLeft: 8,
   paddingRight: 8,
-  paddingTop: 4,
-  paddingBottom: 4,
+  paddingTop: 8,
+  paddingBottom: 8,
   minHeight: 0,
 } as const;
 

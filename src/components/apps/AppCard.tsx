@@ -1,118 +1,62 @@
+import { useState } from 'react';
 import { Link } from '../../lib/navigation';
 import { resolveProductLogoUrl, type ProductRecord } from '../../api/hooks';
+import { useTranslation } from '../../lib/i18n';
+import { previewIcon, subtitle } from './catalogue';
 
-/* ──────────────────────────────────────────────
- * The row every apps surface is built from: icon, name, one meta line and the
- * tagline.
- *
- * The source template puts a star rating and a review count on that meta line.
- * Oxy publishes neither, so the line carries what the record actually knows —
- * the category and whether the app is live — rather than a number nobody
- * counted.
- * ──────────────────────────────────────────── */
-
-function appPath(product: ProductRecord): string {
-  return `/apps/${product.productId}`;
-}
-
-/** Category label when the record carries a populated category, else ''. */
-// biome-ignore lint/style/useComponentExportOnlyModules: pure helper co-located with the card component; fast refresh has no state to preserve here
-export function categoryLabel(product: ProductRecord): string {
-  const category = product.category;
-  if (!category || typeof category === 'string') return '';
-  return category.label ?? '';
-}
-
-export function AppIcon({
-  product,
-  className = '',
-}: {
-  product: ProductRecord;
-  className?: string;
-}) {
-  const logo = resolveProductLogoUrl(product);
-  if (logo) {
-    return (
-      <img
-        src={logo}
-        alt=""
-        aria-hidden="true"
-        className={`block size-full rounded-sm ${product.productId === 'kaana' ? 'object-contain' : 'object-cover'} ${className}`}
-        loading="lazy"
-        decoding="async"
-      />
-    );
-  }
-  // The store has no icon for this app yet: a neutral tile with its initial
-  // stands in, so an empty hole never reads as a broken image.
+export function AppIcon({ product }: { product: ProductRecord }) {
+  const [failed, setFailed] = useState('');
+  // The public API joins Atlas listings. The CMS preview lacks the join.
+  const source =
+    resolveProductLogoUrl(product) || (product.appIconUrl === undefined && previewIcon(product));
+  const logo = source && source !== failed ? source : undefined;
+  // Preserve the original artwork on a contrasting plate in both themes.
+  const backing =
+    logo && /^\/images\/apps\/faircoin(?:-wallet)?\.svg/.test(logo)
+      ? 'bg-foreground dark:bg-background'
+      : 'bg-background dark:bg-foreground';
+  const fit = product.productId === 'kaana' ? 'object-contain' : 'object-cover';
   return (
     <span
-      aria-hidden="true"
-      className={`flex size-full items-center justify-center rounded-sm bg-muted font-display text-[1.25em] text-muted-foreground ${className}`}
+      className={`grid size-full place-items-center overflow-hidden rounded-[23%] ring-1 ring-foreground/10 ${logo ? backing : 'bg-background'}`}
+      aria-hidden
     >
-      {product.name.charAt(0).toUpperCase()}
+      {logo ? (
+        <img
+          src={logo}
+          alt=""
+          className={`block size-full min-h-0 min-w-0 ${logo === '/images/apps/oxy-ai.svg' ? 'object-contain p-[7%]' : fit}`}
+          decoding="async"
+          onError={() => setFailed(logo)}
+        />
+      ) : (
+        <span className="font-display text-[1.5em] leading-none text-primary-text">
+          {product.name.charAt(0).toUpperCase()}
+        </span>
+      )}
     </span>
   );
 }
 
-export default function AppCard({
-  product,
-  inverted = false,
-}: {
-  product: ProductRecord;
-  inverted?: boolean;
-}) {
-  const category = categoryLabel(product);
-
-  // Sizes and gaps are the template's own steps, not approximations of them:
-  // a 52px icon (`app-icon-sm`), 12px from icon to text (`gap-space-md`), and 1px
-  // between the three lines (`gap-space-3xs`) — the lines are meant to read as one
-  // block, which they stop doing at the 4px this used to use.
+export default function AppCard({ product }: { product: ProductRecord }) {
+  const { t } = useTranslation();
   return (
-    <div className="w-full">
-      <Link
-        to={appPath(product)}
-        className={`group relative flex cursor-pointer items-start gap-space-md ${inverted ? 'text-background' : 'text-foreground'}`}
-      >
-        <figure
-          className={`relative w-space-app-icon-sm shrink-0 overflow-hidden rounded-radius-8 transition-transform group-hover:scale-[1.025] ${
-            inverted ? 'inset-ring inset-ring-background/10' : 'inset-ring inset-ring-foreground/10'
-          }`}
-        >
-          <span className="block aspect-square">
-            <AppIcon product={product} />
-          </span>
-        </figure>
-
-        <div className="flex w-full min-w-0 flex-col items-start gap-space-3xs">
-          {/* The optical lift the template gives the name so its cap-height
-              lines up with the top of the icon rather than its line box. */}
-          <div className="text-body-sm font-medium transition-colors group-hover:opacity-80 md:-mt-[0.1em] lg:-mt-[0.2em]">
-            {product.name}
-          </div>
-
-          <div
-            className={`relative flex items-center gap-space-xs self-stretch text-body-xs ${
-              inverted ? 'text-background/70' : 'text-muted-foreground'
-            }`}
-          >
-            {category && <span>{category}</span>}
-            {category && <span className={inverted ? 'text-background/40' : 'text-border'}>•</span>}
-            <span className="overflow-hidden text-ellipsis whitespace-nowrap">
-              {product.lifecycle === 'live' ? 'Live' : 'In development'}
-            </span>
-          </div>
-
-          {/* The template's description line runs to about sixty characters and
-              wraps rather than clipping, so the tagline falls back to the
-              longer description when a record has one. */}
-          <div
-            className={`line-clamp-2 text-body-xs ${inverted ? 'text-background/70' : 'text-muted-foreground'}`}
-          >
-            {product.tagline || product.description}
-          </div>
-        </div>
-      </Link>
-    </div>
+    <Link
+      to={`/apps/${product.productId}/`}
+      className="group flex min-w-0 items-center gap-3 rounded-xl px-1 py-3 hover:bg-surface/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+    >
+      <span className="size-14 shrink-0">
+        <AppIcon product={product} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-semibold tracking-tight">{product.name}</span>
+        <span className="block truncate text-sm text-muted-foreground">
+          {product.lifecycle !== 'live' ? 'In development' : subtitle(product)}
+        </span>
+      </span>
+      <span className="rounded-full bg-surface px-4 py-1.5 text-sm font-semibold text-primary-text group-hover:bg-primary group-hover:text-primary-foreground">
+        {t('common.explore')}
+      </span>
+    </Link>
   );
 }

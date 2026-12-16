@@ -22,8 +22,7 @@ interface ModelFiltersProps {
  *
  * Every option list is derived from the catalogue that is actually loaded, so
  * the form can never offer a publisher, provider, region or capability with no
- * models behind it. With an empty catalogue the whole bar collapses to the
- * search box, and the page's empty state carries the explanation.
+ * models behind it. The page only shows the bar with a published catalogue.
  */
 export default function ModelFilters({ catalog, value, onChange, resultCount }: ModelFiltersProps) {
   const { t } = useTranslation();
@@ -47,16 +46,16 @@ export default function ModelFilters({ catalog, value, onChange, resultCount }: 
   const update = (patch: Partial<ModelFilterState>) => onChange({ ...value, ...patch });
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4">
+    <div className="grid gap-5">
       <div className="flex flex-wrap items-end gap-3">
-        <label className="flex min-w-60 flex-1 flex-col gap-1">
+        <label className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
           <span className="text-sm text-muted-foreground">{t('ai.models.searchLabel')}</span>
           <input
             type="search"
             value={value.query}
             onChange={(event) => update({ query: event.target.value })}
             placeholder={t('ai.models.searchPlaceholder')}
-            className="h-10 rounded-full border border-border bg-background px-4 text-sm text-foreground"
+            className="h-12 rounded-xl bg-card px-4 text-base text-foreground"
           />
         </label>
         <Select
@@ -72,83 +71,86 @@ export default function ModelFilters({ catalog, value, onChange, resultCount }: 
         />
       </div>
 
-      <fieldset className="flex flex-wrap items-end gap-3">
-        <legend className="sr-only">{t('ai.models.filtersLabel')}</legend>
-        {options.publishers.length > 0 && (
+      <details>
+        <summary className="cursor-pointer py-2 font-medium">{t('ai.models.filtersLabel')}</summary>
+        <fieldset className="mt-3 grid min-w-0 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <legend className="sr-only">{t('ai.models.filtersLabel')}</legend>
+          {options.publishers.length > 0 && (
+            <Select
+              label={t('ai.models.filterPublisher')}
+              value={value.publisher}
+              onChange={(next) => update({ publisher: next })}
+              options={options.publishers.map((publisher) => ({
+                value: publisher.id,
+                label: publisher.name,
+              }))}
+              allLabel={t('ai.models.all')}
+            />
+          )}
+          {options.capabilities.length > 0 && (
+            <Select
+              label={t('ai.models.filterCapability')}
+              value={value.capability}
+              onChange={(next) => update({ capability: next })}
+              options={options.capabilities.map((capability) => ({
+                value: capability,
+                label: capability.replace(/_/g, ' '),
+              }))}
+              allLabel={t('ai.models.all')}
+            />
+          )}
           <Select
-            label={t('ai.models.filterPublisher')}
-            value={value.publisher}
-            onChange={(next) => update({ publisher: next })}
-            options={options.publishers.map((publisher) => ({
-              value: publisher.id,
-              label: publisher.name,
-            }))}
+            label={t('ai.models.filterType')}
+            value={value.kind}
+            onChange={(next) => update({ kind: next })}
+            options={[
+              { value: 'model', label: t('ai.models.typeModel') },
+              { value: 'routing_profile', label: t('ai.models.typeRoutingProfile') },
+            ]}
             allLabel={t('ai.models.all')}
           />
-        )}
-        {options.capabilities.length > 0 && (
-          <Select
-            label={t('ai.models.filterCapability')}
-            value={value.capability}
-            onChange={(next) => update({ capability: next })}
-            options={options.capabilities.map((capability) => ({
-              value: capability,
-              label: capability.replace(/_/g, ' '),
-            }))}
-            allLabel={t('ai.models.all')}
-          />
-        )}
-        <Select
-          label={t('ai.models.filterType')}
-          value={value.kind}
-          onChange={(next) => update({ kind: next })}
-          options={[
-            { value: 'model', label: t('ai.models.typeModel') },
-            { value: 'routing_profile', label: t('ai.models.typeRoutingProfile') },
-          ]}
-          allLabel={t('ai.models.all')}
-        />
-        {options.availabilities.length > 0 && (
-          <Select
-            label={t('ai.models.filterAvailability')}
-            value={value.availability}
-            onChange={(next) => update({ availability: next })}
-            options={options.availabilities.map((state) => ({
-              value: state,
-              label: t(`ai.availability.${camel(state)}`),
-            }))}
-            allLabel={t('ai.models.all')}
-          />
-        )}
-        {options.providers.length > 0 && (
-          <Select
-            label={t('ai.models.filterProvider')}
-            value={value.provider}
-            onChange={(next) => update({ provider: next })}
-            options={options.providers.map((provider) => ({
-              value: provider.id,
-              label: provider.name,
-            }))}
-            allLabel={t('ai.models.all')}
-          />
-        )}
-        {options.regions.length > 0 && (
-          <Select
-            label={t('ai.models.filterRegion')}
-            value={value.region}
-            onChange={(next) => update({ region: next })}
-            options={options.regions.map((region) => ({ value: region, label: region }))}
-            allLabel={t('ai.models.all')}
-          />
-        )}
-        <div className="flex h-10 items-center">
-          <Checkbox
-            label={t('ai.models.filterZeroRetention')}
-            checked={value.zeroRetentionOnly}
-            onCheckedChange={(zeroRetentionOnly) => update({ zeroRetentionOnly })}
-          />
-        </div>
-      </fieldset>
+          {options.availabilities.length > 0 && (
+            <Select
+              label={t('ai.models.filterAvailability')}
+              value={value.availability}
+              onChange={(next) => update({ availability: next })}
+              options={options.availabilities.map((state) => ({
+                value: state,
+                label: t(`ai.availability.${camel(state)}`),
+              }))}
+              allLabel={t('ai.models.all')}
+            />
+          )}
+          {options.providers.length > 0 && (
+            <Select
+              label={t('ai.models.filterProvider')}
+              value={value.provider}
+              onChange={(next) => update({ provider: next })}
+              options={options.providers.map((provider) => ({
+                value: provider.id,
+                label: provider.name,
+              }))}
+              allLabel={t('ai.models.all')}
+            />
+          )}
+          {options.regions.length > 0 && (
+            <Select
+              label={t('ai.models.filterRegion')}
+              value={value.region}
+              onChange={(next) => update({ region: next })}
+              options={options.regions.map((region) => ({ value: region, label: region }))}
+              allLabel={t('ai.models.all')}
+            />
+          )}
+          <div className="flex min-h-11 items-center">
+            <Checkbox
+              label={t('ai.models.filterZeroRetention')}
+              checked={value.zeroRetentionOnly}
+              onCheckedChange={(zeroRetentionOnly) => update({ zeroRetentionOnly })}
+            />
+          </div>
+        </fieldset>
+      </details>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
@@ -186,7 +188,7 @@ function Select({
   // The visible caption is a plain span: the trigger is not a labelable
   // element, so it takes the same words as its accessible name instead.
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex min-w-0 flex-col gap-2">
       <span className="text-sm text-muted-foreground" aria-hidden="true">
         {label}
       </span>
@@ -195,7 +197,7 @@ function Select({
         value={value}
         onValueChange={onChange}
         options={includeAll ? [{ value: '', label: allLabel ?? '' }, ...options] : options}
-        className="min-w-36"
+        className="min-w-0"
       />
     </div>
   );

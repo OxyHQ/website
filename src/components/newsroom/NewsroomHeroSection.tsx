@@ -8,6 +8,7 @@ import { AnimatedTitle } from '../ui/AnimatedTitle';
 
 interface NewsroomHeroSectionProps {
   title?: string;
+  description?: string;
   /**
    * When set, scopes the hero (featured + sidebar) to a single category and
    * hides the category tab nav. Used by /company/news.
@@ -49,6 +50,7 @@ function CategoryNav() {
  * ────────────────────────────────────────────── */
 export default function NewsroomHeroSection({
   title = 'Newsroom',
+  description,
   category,
 }: NewsroomHeroSectionProps) {
   // Featured: prefer a `featured: true` post in scope; fall back to the latest
@@ -76,6 +78,11 @@ export default function NewsroomHeroSection({
         <AnimatedTitle as="h1" className="shrink-0 text-heading-responsive-lg text-foreground">
           {title}
         </AnimatedTitle>
+        {description && (
+          <p className="mt-4 max-w-[55ch] text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
+            {description}
+          </p>
+        )}
       </div>
 
       {/* ── Category nav ──

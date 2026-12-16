@@ -1,329 +1,232 @@
+import { useId } from 'react';
+import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { useTranslation } from '../../../lib/i18n';
 import { Link } from '../../../lib/navigation';
 import Button from '../../ui/Button';
-import RecentNewsSection from '../../newsroom/RecentNewsSection';
-import AIResearchSection from '../AIResearchSection';
-import AiSection from './AiSection';
 import AgentInterfaceSection from '../../bloom/AgentInterfaceSection';
+import RecentNewsSection from '../../newsroom/RecentNewsSection';
+import FaqSection from '../../sections/FaqSection';
 import AvailabilityBadge from './AvailabilityBadge';
 import ServiceCard from './ServiceCard';
 import CodeSampleTabs from './CodeSampleTabs';
 import ModelCard from './ModelCard';
-import RoutingDiagram from './RoutingDiagram';
-import { CatalogEmptyState, CatalogFreshness } from './CatalogNotice';
+import { CatalogFreshness } from './CatalogNotice';
 import { useCatalog } from '../../../lib/ai/useCatalog';
 import { entriesForListing } from '../../../lib/ai/catalog';
 import { aiServices, OXY_INFERENCE_AVAILABILITY, consoleLinks } from '../../../data/ai/taxonomy';
 import { quickstartSamples } from '../../../data/ai/quickstart';
-import {
-  aliaModelsPreview,
-  infrastructureTiers,
-  pricingSummary,
-  productsOnPlatform,
-  routingCapabilities,
-  trustSummary,
-} from '../../../data/ai/landing';
-import { enterpriseInferenceCapabilities } from '../../../data/ai/enterprise';
-import { ctaIntentFor } from '../../../lib/ai/availability';
+import { routingCapabilities, trustSummary } from '../../../data/ai/landing';
+import { researchCtaHref } from '../../../data/ai/research';
+import { ctaIntentFor, isPubliclyListable } from '../../../lib/ai/availability';
+import '../../../styles/ai-platform.css';
 
-/** How many catalogue entries the landing previews before sending people on. */
-const PREVIEW_COUNT = 6;
+// Three folds in one continuous ring. Scroll turns the group as a single layer.
+const threads = Array.from({ length: 111 }, (_, i) => {
+  const angle = (360 * i) / 111;
+  return {
+    angle,
+    x: 151 + 14 * Math.cos((3 * angle * Math.PI) / 180),
+  };
+});
 
-/**
- * `/ai` — the Oxy AI umbrella.
- *
- * The page answers, in order: what is this, what is it made of, how do I call
- * it, what can I call, what happens in between, where does it run, what about
- * my organization, what about my data, what does it cost, what did you build on
- * it, and what are you publishing yourselves.
- *
- * Two things it deliberately does not do. It does not run inference from the
- * hero: an anonymous prompt box on a marketing page is an unmetered, unowned
- * call to a paid third party, and it would need an abuse design, hard limits
- * and a named cost owner before it earned its place. And it does not put
- * documentation in the product chooser — docs are a link on the service they
- * document.
- */
+function ThreadRing() {
+  const id = useId();
+  return (
+    <svg aria-hidden="true" viewBox="-275 -275 550 550" className="ai-thread-ring">
+      <defs>
+        <linearGradient id={id} x1="0%" x2="100%" y1="0%" y2="70%">
+          <stop stopColor="var(--chart-5)" />
+          <stop offset=".38" stopColor="var(--primary)" />
+          <stop offset=".72" stopColor="var(--chart-6)" />
+          <stop offset="1" stopColor="var(--vivid)" />
+        </linearGradient>
+      </defs>
+      <g stroke={`url(#${id})`} strokeWidth="1.6" fill="none">
+        {threads.map(({ angle, x }) => (
+          <ellipse
+            key={angle}
+            cx={x}
+            cy="0"
+            rx="95"
+            ry="35"
+            transform={`rotate(${angle}) rotate(${1.5 * angle + 16} 160 0)`}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+const selfServe = ctaIntentFor(OXY_INFERENCE_AVAILABILITY) === 'start_building';
+const services = aiServices.filter((service) => isPubliclyListable(service.availability));
+const products = services.filter((service) => service.audience === 'people');
+const hosting = services.filter((service) => service.audience === 'organizations');
+const futureModels = services.find((service) => service.key === 'alia-models');
+
 export default function AiLanding() {
   const { t } = useTranslation();
   const { catalog } = useCatalog();
-  const entries = entriesForListing(catalog).slice(0, PREVIEW_COUNT);
-  const inferenceIntent = ctaIntentFor(OXY_INFERENCE_AVAILABILITY);
-  const primaryHref =
-    inferenceIntent === 'start_building'
-      ? consoleLinks.createApplication
-      : '/contact/sales?interest=oxy_inference';
+  const entries = entriesForListing(catalog).slice(0, 3);
 
   return (
-    <>
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="container pt-24 pb-12 sm:pt-32">
-        <div className="flex max-w-4xl flex-col gap-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-              {t('ai.heroEyebrow')}
-            </p>
-            <AvailabilityBadge availability={OXY_INFERENCE_AVAILABILITY} />
-          </div>
-          <h1 className="text-heading-responsive-lg text-balance text-foreground">
-            {t('ai.heroTitle')}
-          </h1>
-          <p className="max-w-2xl text-pretty text-lg text-muted-foreground">
-            {t('ai.heroSubtitle')}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button href={primaryHref} responsive>
-              {t(
-                `ai.cta.${inferenceIntent === 'start_building' ? 'startBuilding' : 'requestAccess'}`,
-              )}
+    <div className="ai-platform">
+      <section className="container ai-split ai-intro">
+        <div>
+          <h1 className="oxy-display">{t('ai.heroEyebrow')}</h1>
+          <p className="ai-lead">{t('ai.heroSubtitle')}</p>
+          <div className="ai-actions">
+            <Button href="/ai/inference" responsive>
+              {t('ai.inference.heroEyebrow')}
             </Button>
-            <Button href="/ai/models" variant="outline" responsive>
-              {t('ai.cta.exploreModels')}
-            </Button>
-            <Button href="/contact/sales" variant="ghost" responsive>
-              {t('ai.cta.talkToSales')}
+            <Button
+              href={entries.length ? '/ai/models' : '/ai/pricing'}
+              variant="outline"
+              responsive
+            >
+              {t(entries.length ? 'ai.cta.exploreModels' : 'ai.cta.viewPricing')}
             </Button>
           </div>
         </div>
-        <RoutingDiagram className="mt-14" />
+        <ThreadRing />
       </section>
 
-      {/* ── What Oxy AI is made of ───────────────────────────────────── */}
-      <AiSection
-        id="services"
-        heading={t('ai.sections.services')}
-        description={t('ai.sections.servicesLead')}
-      >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {aiServices.map((service) => (
-            <ServiceCard key={service.key} service={service} />
-          ))}
+      <section id="products" className="ai-band bg-surface">
+        <div id="services" className="container ai-split">
+          <h2 className="ai-title">{t('ai.sections.products')}</h2>
+          <div className="divide-y divide-border">
+            {products.map((service) => (
+              <ServiceCard key={service.key} service={service} />
+            ))}
+          </div>
         </div>
-      </AiSection>
+      </section>
 
-      <AgentInterfaceSection presentation="presets" />
-
-      {/* ── Quickstart ───────────────────────────────────────────────── */}
-      <AiSection
-        id="quickstart"
-        heading={t('ai.quickstart.heading')}
-        description={t('ai.quickstart.description')}
-        meta={<AvailabilityBadge availability={OXY_INFERENCE_AVAILABILITY} />}
-      >
-        <CodeSampleTabs
-          samples={quickstartSamples}
-          caption={t('ai.quickstart.modelPlaceholderNote')}
-        />
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button href="/ai/inference#quickstart" variant="outline">
-            {t('ai.cta.readQuickstart')}
-          </Button>
-          <Button href={consoleLinks.root} variant="ghost">
-            {t('ai.cta.openConsole')}
-          </Button>
+      <section id="quickstart" className="ai-band">
+        <div className="container ai-split">
+          <div>
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              <Link className="ai-link" to="/ai/inference">
+                {t('ai.inference.heroEyebrow')}
+                <RiArrowRightLine aria-hidden width={18} height={18} fill="currentColor" />
+              </Link>
+              <AvailabilityBadge availability={OXY_INFERENCE_AVAILABILITY} />
+            </div>
+            <h2 className="ai-title">{t('ai.quickstart.heading')}</h2>
+            <p className="ai-lead">{t('ai.quickstart.description')}</p>
+            <div className="ai-actions">
+              <Button
+                href={
+                  selfServe
+                    ? consoleLinks.createApplication
+                    : '/contact/sales?interest=oxy_inference'
+                }
+              >
+                {t(selfServe ? 'ai.cta.startBuilding' : 'ai.cta.requestAccess')}
+              </Button>
+              <Link className="ai-link" to="/ai/inference#quickstart">
+                {t('ai.cta.readQuickstart')}
+              </Link>
+            </div>
+          </div>
+          <CodeSampleTabs
+            className="ai-example"
+            samples={quickstartSamples}
+            caption={t('ai.quickstart.modelPlaceholderNote')}
+          />
         </div>
-      </AiSection>
+      </section>
 
-      {/* ── Model preview ────────────────────────────────────────────── */}
-      <AiSection
-        id="models"
-        heading={t('ai.sections.models')}
-        description={t('ai.models.lead')}
-        meta={<CatalogFreshness catalog={catalog} />}
-      >
-        {entries.length === 0 ? (
-          <CatalogEmptyState />
-        ) : (
-          <>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section id="models" className="ai-band bg-card">
+        <div className="container">
+          <div className="ai-split">
+            <div>
+              <h2 className="ai-title">{t('ai.models.heading')}</h2>
+              <p className="ai-lead">
+                {entries.length ? t('ai.models.lead') : t('ai.models.emptyTitle')}
+              </p>
+              <CatalogFreshness catalog={catalog} />
+              <div id="pricing" className="ai-actions">
+                <Button href="/ai/pricing">{t('ai.cta.viewPricing')}</Button>
+                <Link to="/ai/models" className="ai-link">
+                  {t(entries.length ? 'ai.cta.viewAllModels' : 'ai.models.heading')}
+                </Link>
+              </div>
+            </div>
+            {futureModels && <ServiceCard service={futureModels} />}
+          </div>
+          {entries.length > 0 && (
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
               {entries.map((entry) => (
                 <ModelCard key={entry.id} catalog={catalog} entry={entry} />
               ))}
             </div>
-            <div className="mt-6">
-              <Button href="/ai/models" variant="outline">
-                {t('ai.cta.viewAllModels')}
-              </Button>
-            </div>
-          </>
-        )}
-      </AiSection>
-
-      {/* ── Routing and control ──────────────────────────────────────── */}
-      <AiSection id="routing" heading={t('ai.sections.routing')} description={t('ai.routing.lead')}>
-        <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {routingCapabilities.map((capability) => (
-            <li key={capability.key} className="flex flex-col gap-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base text-foreground">{capability.title}</h3>
-                <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
-                  {capability.state === 'implemented'
-                    ? t('ai.routing.implemented')
-                    : t('ai.routing.planned')}
-                </span>
-              </div>
-              <p className="text-sm text-muted-foreground">{capability.description}</p>
-            </li>
-          ))}
-        </ul>
-      </AiSection>
-
-      {/* ── Routed, managed, dedicated ───────────────────────────────── */}
-      <AiSection
-        id="managed"
-        heading={t('ai.sections.infrastructure')}
-        description={t('ai.infrastructure.lead')}
-      >
-        <div className="grid gap-4 md:grid-cols-3">
-          {infrastructureTiers.map((tier) => (
-            <div key={tier.key} className="rounded-2xl border border-border bg-card p-6">
-              <h3 className="text-lg text-foreground">{tier.title}</h3>
-              <p className="mt-2 text-pretty text-sm text-muted-foreground">{tier.description}</p>
-            </div>
-          ))}
+          )}
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button href="/ai/enterprise" variant="outline">
-            {t('ai.enterprise.seoTitle')}
-          </Button>
-          <Button href="/contact/sales?interest=dedicated_inference" variant="ghost">
-            {t('ai.cta.requestEvaluation')}
-          </Button>
-        </div>
-      </AiSection>
-
-      {/* ── For organizations ────────────────────────────────────────── */}
-      <AiSection
-        id="enterprise"
-        heading={t('ai.sections.enterprise')}
-        description={t('ai.enterprise.heroSubtitle')}
-      >
-        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-          {enterpriseInferenceCapabilities.slice(0, 8).map((capability) => (
-            <li key={capability.key} className="flex flex-col gap-1">
-              <h3 className="text-base text-foreground">{capability.title}</h3>
-              <p className="text-sm text-muted-foreground">{capability.description}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button href="/ai/enterprise" variant="outline">
-            {t('common.learnMore')}
-          </Button>
-          <Button href="/contact/sales">{t('ai.cta.talkToSales')}</Button>
-        </div>
-      </AiSection>
-
-      {/* ── Data and policy ──────────────────────────────────────────── */}
-      <AiSection id="trust" heading={t('ai.sections.trust')} description={trustSummary.heading}>
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            trustSummary.oxyStatement,
-            trustSummary.routeStatement,
-            trustSummary.constraintStatement,
-          ].map((statement) => (
-            <p
-              key={statement.slice(0, 24)}
-              className="rounded-2xl border border-border bg-card p-6 text-pretty text-sm text-foreground/80"
-            >
-              {statement}
-            </p>
-          ))}
-        </div>
-        <div className="mt-6">
-          <Button href="/ai/trust" variant="outline">
-            {t('common.readMore')}
-          </Button>
-        </div>
-      </AiSection>
-
-      {/* ── Pricing summary ──────────────────────────────────────────── */}
-      <AiSection id="pricing" heading={t('ai.sections.pricing')} description={pricingSummary.payg}>
-        <p className="max-w-3xl text-pretty text-muted-foreground">{pricingSummary.enterprise}</p>
-        <p className="mt-4 max-w-3xl text-pretty text-sm text-muted-foreground">
-          {pricingSummary.aliaNote}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button href="/ai/pricing" variant="outline">
-            {t('ai.cta.viewPricing')}
-          </Button>
-          <Button href="/one/" variant="ghost">
-            {t('ai.pricing.aliaHandoffCta')}
-          </Button>
-        </div>
-      </AiSection>
-
-      {/* ── Products built on the platform ───────────────────────────── */}
-      {/*
-        Links rather than a second set of service cards. Alia and Codea are
-        already in the chooser above; repeating the same two cards halfway down
-        the page reads as a layout mistake, not as emphasis. What this section
-        adds is the SENTENCE — that Oxy builds its own products on the platform
-        it sells, and that neither of them owns the infrastructure.
-      */}
-      <AiSection
-        id="products"
-        heading={t('ai.sections.products')}
-        description={productsOnPlatform.body}
-      >
-        <ul className="flex flex-wrap gap-x-8 gap-y-3">
-          {aiServices
-            .filter((service) => service.audience === 'people')
-            .map((service) => (
-              <li key={service.key}>
-                {service.external ? (
-                  <a
-                    className="text-base text-foreground underline underline-offset-4 hover:text-muted-foreground"
-                    href={service.href}
-                    rel="noreferrer"
-                  >
-                    {service.name}
-                  </a>
-                ) : (
-                  <Link
-                    className="text-base text-foreground underline underline-offset-4 hover:text-muted-foreground"
-                    to={service.href}
-                  >
-                    {service.name}
-                  </Link>
-                )}
-                <span className="ms-2 text-sm text-muted-foreground">{service.audienceLabel}</span>
-              </li>
-            ))}
-        </ul>
-      </AiSection>
-
-      {/* ── Alia Models ──────────────────────────────────────────────── */}
-      <AiSection
-        id="alia-models"
-        heading={t('ai.sections.aliaModels')}
-        meta={<AvailabilityBadge availability="coming_soon" />}
-        description={aliaModelsPreview.body}
-      >
-        <p className="max-w-3xl text-pretty text-muted-foreground">
-          {aliaModelsPreview.commitment}
-        </p>
-        <p className="mt-6 text-sm text-muted-foreground">
-          <Link to="/newsroom" className="underline underline-offset-4 hover:text-foreground">
-            {t('ai.sections.news')}
-          </Link>
-        </p>
-      </AiSection>
-
-      {/* ── Research ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden py-16 sm:py-24">
-        <AIResearchSection />
       </section>
 
-      {/* ── News ─────────────────────────────────────────────────────── */}
-      <section className="py-16 sm:py-24">
+      <AgentInterfaceSection presentation="presets" />
+
+      <section id="enterprise" className="ai-band bg-surface">
+        <div id="managed" className="container ai-split">
+          <div>
+            <h2 className="ai-title">{t('ai.sections.enterprise')}</h2>
+            <div className="ai-actions">
+              <Button href="/ai/enterprise">{t('ai.enterprise.seoTitle')}</Button>
+              <Link className="ai-link" to="/contact/sales">
+                {t('ai.cta.talkToSales')}
+              </Link>
+            </div>
+          </div>
+          <div className="divide-y divide-border">
+            {hosting.map((service) => (
+              <ServiceCard key={service.key} service={service} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <FaqSection
+        id="routing"
+        title={t('ai.sections.routing')}
+        description={t('ai.routing.lead')}
+        className="transparency-resources-theme ai-band bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]"
+        groups={[
+          ...(['implemented', 'planned'] as const).flatMap((state) => {
+            const items = routingCapabilities
+              .filter((item) => item.state === state)
+              .map((item) => ({ question: item.title, answer: item.description }));
+            return items.length ? [{ title: t(`ai.routing.${state}`), items }] : [];
+          }),
+          {
+            id: 'trust',
+            title: t('ai.sections.trust'),
+            content: (
+              <div className="space-y-4 p-6">
+                <p>{trustSummary.oxyStatement}</p>
+                <p>{trustSummary.routeStatement}</p>
+                <Link className="ai-link" to="/ai/trust">
+                  {t('ai.trust.seoTitle')}
+                  <RiArrowRightLine aria-hidden width={18} height={18} fill="currentColor" />
+                </Link>
+              </div>
+            ),
+          },
+        ]}
+      />
+      <div className="ai-band">
         <RecentNewsSection
           title={t('ai.sections.news')}
           linkText={t('common.viewAll')}
           search="AI"
           href="/newsroom"
         />
-      </section>
-    </>
+        <div className="container">
+          <Link className="ai-link" to={researchCtaHref}>
+            {t('home.researchTitle')}
+            <RiArrowRightLine aria-hidden width={18} height={18} fill="currentColor" />
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }

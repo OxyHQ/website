@@ -1,13 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Chip } from '@oxy.so/bloom/chip';
-import { Divider } from '@oxy.so/bloom/divider';
-import { Pagination } from '@oxy.so/bloom/pagination';
+import { Button } from '@oxy.so/bloom/button';
+import { Search } from '@oxy.so/bloom/search';
+import { RiArrowDownSLine } from '@oxy.so/bloom/icons/RiArrowDownSLine';
+import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
 import { getStaticChangelog, type StaticChangelogEntry } from '../../content/changelog-loader';
+import { getBrandMark } from '../../data/brand-assets';
+import { useTranslation } from '../../lib/i18n';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
+import OptionSelect from '../ui/OptionSelect';
+import Logo from '../ui/Logo';
+import { groupReleases, productKey, releaseDay, releaseLabel } from './releases';
+import './changelog.css';
 
-const PAGE_SIZE = 10;
+const DAY_BATCH = 5;
 
 /**
  * A release body is written for GitHub, so its relative links point inside the
@@ -46,361 +53,268 @@ function withoutLeadingTitle(content: string): string {
     .replace(/^\s+/, '');
 }
 
-interface ChangelogMonth {
-  /** Anchor id, e.g. `june-2026`. */
-  id: string;
-  /** Full label for the aside, e.g. `June`. */
-  month: string;
-  year: number;
-  /** Short label for the rail, e.g. `Jun 26`. */
-  rail: string;
-  entries: StaticChangelogEntry[];
-}
-
-/**
- * The releases, grouped by the month they went out.
- *
- * A changelog is read by when things happened, so the month is the structure
- * and the entries hang off it. Built from the page being shown rather than from
- * every entry: the aside links to anchors, and an anchor on another page is a
- * link that goes nowhere.
- */
-function groupByMonth(entries: StaticChangelogEntry[]): ChangelogMonth[] {
-  const groups = new Map<string, ChangelogMonth>();
-  for (const entry of entries) {
-    const date = new Date(entry.date);
-    const month = date.toLocaleDateString('en-US', { month: 'long' });
-    const year = date.getFullYear();
-    const id = `${month.toLowerCase()}-${year}`;
-    const group = groups.get(id) ?? {
-      id,
-      month,
-      year,
-      rail: `${date.toLocaleDateString('en-US', { month: 'short' })} ${String(year).slice(2)}`,
-      entries: [],
-    };
-    group.entries.push(entry);
-    groups.set(id, group);
-  }
-  return [...groups.values()];
-}
-
-export default function ChangelogContent() {
-  const { entries: allEntries, repos } = getStaticChangelog();
-
-  const [selectedRepo, setSelectedRepo] = useState<string | undefined>(undefined);
-  const [currentPage, setCurrentPage] = useState(1);
-
-  // React Compiler memoizes these derived values automatically; manual
-  // `useMemo` here trips the immutability rule because the compiler
-  // can't prove that `allEntries` won't be mutated downstream.
-  const filtered = selectedRepo
-    ? allEntries.filter((e) => {
-        const [owner, name] = selectedRepo.split('/');
-        return e.repoOwner === owner && e.repoName === name;
-      })
-    : allEntries;
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const safePage = Math.min(Math.max(1, currentPage), totalPages);
-  const entries = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-  const months = groupByMonth(entries);
-  const years = [...new Set(months.map((m) => m.year))].sort((a, b) => b - a);
-
+function ReleaseBody({ entry, expanded }: { entry: StaticChangelogEntry; expanded: boolean }) {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        {/*
-          The dot field and the closing gradient span the page; only the copy is
-          held by the container. Inside it, both stopped at the gutter and the
-          section read as a panel floating in the middle of the page.
-        */}
-        <div className="relative">
-          <div className="relative isolate">
-            <div
-              className="absolute bottom-0 left-0 z-10 w-full h-[200px] bg-[linear-gradient(to_bottom,transparent,var(--color-border))]"
-              aria-hidden="true"
-            />
-            {/* Dot pattern background */}
-            <svg
-              aria-hidden="true"
-              width="100%"
-              height="100%"
-              className="mask-t-to-50% absolute inset-0 text-muted"
-            >
-              <defs>
-                <pattern
-                  id="changelog-hero-dots"
-                  width="10"
-                  height="10"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <rect x="5.5" y="5.5" width="1" height="1" fill="currentColor" />
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#changelog-hero-dots)" />
-            </svg>
-
-            <div className="container relative z-20">
-              {/*
-                Split row, vertical rules only: a horizontal one here would run
-                straight into the gradient that closes the section.
-              */}
-              <div className="flex w-full flex-col border-border lg:flex-row lg:border-x">
-                <div className="flex w-full flex-col justify-end gap-10 p-10 pt-30 max-xl:pt-25 max-lg:p-6 max-lg:pt-20 lg:w-[70%] lg:border-r lg:border-border">
-                  <p className="font-mono text-xs uppercase text-muted-foreground">Changelog</p>
-
-                  <AnimatedTitle as="h1" className="text-heading-responsive-lg">
-                    What&apos;s new?
-                  </AnimatedTitle>
-                </div>
-
-                <div className="flex flex-col justify-end gap-6 p-10 pb-30 max-lg:p-6 max-lg:pb-16 max-lg:pt-0 lg:w-[30%]">
-                  <p className="text-balance text-lg text-foreground lg:text-xl">
-                    A rundown of the latest Oxy feature releases, product enhancements, design
-                    updates, and important bug fixes.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Separator */}
-      <div className="container">
-        <Divider />
-      </div>
-
-      {/* Repo filter bar */}
-      {repos.length > 0 && (
-        <div className="container">
-          <div>
-            <div className="grid grid-cols-12">
-              <div
-                role="radiogroup"
-                aria-label="Filter by repository"
-                className="col-span-full flex flex-wrap gap-2 py-6"
-              >
-                <Chip
-                  variant="inverted"
-                  role="radio"
-                  selected={!selectedRepo}
-                  onPress={() => {
-                    setSelectedRepo(undefined);
-                    setCurrentPage(1);
-                  }}
-                >
-                  All
-                </Chip>
-                {repos.map((r) => {
-                  const key = `${r.owner}/${r.name}`;
-                  return (
-                    <Chip
-                      key={key}
-                      variant="inverted"
-                      role="radio"
-                      selected={selectedRepo === key}
-                      onPress={() => {
-                        setSelectedRepo(key);
-                        setCurrentPage(1);
-                      }}
-                    >
-                      {r.displayName}
-                    </Chip>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+      {/* Parse a long GitHub document only once the reader opens it. Even
+          without scripting, each summary keeps a direct link to the source. */}
+      {expanded && (
+        <div
+          className="release-body prose prose-sm max-w-none leading-7 text-muted-foreground prose-headings:text-foreground prose-a:text-primary-text prose-strong:text-foreground prose-code:text-foreground"
+          lang="en"
+          dir="auto"
+        >
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              a: ({ href, children }) => (
+                <a href={resolveReleaseLink(href, entry)} target="_blank" rel="noopener noreferrer">
+                  {children}
+                </a>
+              ),
+              h1: ({ children }) => <h4>{children}</h4>,
+              h2: ({ children }) => <h4>{children}</h4>,
+              h3: ({ children }) => <h4>{children}</h4>,
+              img: ({ alt }) => <>{alt}</>,
+            }}
+          >
+            {withoutLeadingTitle(entry.content)}
+          </ReactMarkdown>
         </div>
       )}
-
-      {/* ─── Timeline ─── */}
-      {/*
-        Two columns from `xl`: the month label rides along on the left while its
-        releases scroll past on the right, so you always know where in the year
-        you are. Below that width the label sits above its entries instead —
-        there is no room for a rail and prose side by side.
-      */}
-      <div className="container flex gap-10 pb-[60px] lg:pb-[90px]">
-        <div className="min-w-0 flex-1">
-          {entries.length === 0 && (
-            <div className="py-20 text-center text-muted-foreground">
-              <p className="text-lg">No changelog entries yet.</p>
-            </div>
-          )}
-
-          {months.map((group) => (
-            <section
-              key={group.id}
-              id={group.id}
-              className="scroll-mt-[calc(var(--site-header-height)+2rem)] xl:grid xl:grid-cols-[max-content_minmax(0,1fr)]"
-            >
-              <h3 className="hidden xl:block">
-                <span className="sticky top-[calc(var(--site-header-height)+2rem)] block pr-6 pt-1 text-right font-mono text-label-sm font-semibold uppercase tracking-wider text-primary">
-                  {group.rail}
-                </span>
-              </h3>
-
-              <div className="min-w-0">
-                {group.entries.map((entry) => (
-                  <article key={entry._id} className="flex">
-                    {/*
-                      The dot marks the release and the line carries the eye to
-                      the next one. It is `aria-hidden` because the date beside
-                      it already says everything the drawing does.
-                    */}
-                    <div className="relative flex items-start" aria-hidden="true">
-                      <span className="z-10 inline-block size-3 translate-y-2 bg-primary" />
-                      <div className="absolute left-1/2 top-3 h-full w-px -translate-x-1/2 bg-gradient-to-b from-primary/50 to-foreground/10" />
-                    </div>
-
-                    <div className="ml-4 flex-1 pb-14 xl:ml-6">
-                      <div className="flex flex-wrap items-center gap-3 pb-6">
-                        <h2 className="text-title-sm text-foreground" id={entry._id}>
-                          {new Date(entry.date).toLocaleDateString('en-US', {
-                            month: 'long',
-                            day: 'numeric',
-                          })}
-                        </h2>
-                        <span className="font-mono text-label-sm uppercase tracking-wider text-muted-foreground">
-                          {group.year}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2 pb-4">
-                        {entry.repoDisplayName && (
-                          <span className="rounded-sm border border-border px-2 py-0.5 font-mono text-label-sm uppercase tracking-wider text-muted-foreground">
-                            {entry.repoDisplayName}
-                          </span>
-                        )}
-                        {entry.tagName && (
-                          <span className="rounded-sm border border-border px-2 py-0.5 font-mono text-label-sm text-muted-foreground">
-                            {entry.tagName}
-                          </span>
-                        )}
-                        {entry.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-sm px-2 py-0.5 font-mono text-label-sm font-semibold uppercase tracking-wider text-background"
-                            style={{ backgroundColor: tagColor(tag) }}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <h4 className="pb-3 text-heading-lg text-foreground">{entry.title}</h4>
-
-                      <div className="prose prose-sm max-w-none font-normal leading-6.5 text-muted-foreground prose-headings:text-foreground prose-a:text-[var(--color-blue-500)] prose-code:rounded-md prose-code:bg-surface prose-code:px-1 prose-code:text-foreground prose-li:marker:text-muted-foreground">
-                        <ReactMarkdown
-                          remarkPlugins={[remarkGfm]}
-                          components={{
-                            a: ({ href, children }) => (
-                              <a
-                                href={resolveReleaseLink(href, entry)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {children}
-                              </a>
-                            ),
-                          }}
-                        >
-                          {withoutLeadingTitle(entry.content)}
-                        </ReactMarkdown>
-                      </div>
-
-                      {entry.htmlUrl && (
-                        <a
-                          href={entry.htmlUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                          View on GitHub &rarr;
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-
-        {/* Where you are in the year, and a way to jump. */}
-        {months.length > 0 && (
-          <aside className="hidden w-56 shrink-0 xl:block">
-            <nav className="sticky top-[calc(var(--site-header-height)+3rem)] space-y-4">
-              <h3 className="font-mono text-label-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                Year
-              </h3>
-              <div className="flex">
-                <div className="w-4">
-                  <div className="h-[calc(100%-1rem)] w-px translate-y-1 bg-border" />
-                </div>
-                <ul className="flex flex-col gap-3">
-                  {years.map((year) => (
-                    <li key={year}>
-                      <p className="relative w-fit px-2.5 py-0.5 text-sm font-medium text-foreground">
-                        <span className="absolute -left-5 top-1 z-10 inline-block size-2 bg-primary" />
-                        {year}
-                      </p>
-                      <ul className="ml-2.5 space-y-1 pt-1">
-                        {months
-                          .filter((m) => m.year === year)
-                          .map((m) => (
-                            <li key={m.id}>
-                              <a
-                                href={`#${m.id}`}
-                                className="block py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                              >
-                                {m.month}
-                              </a>
-                            </li>
-                          ))}
-                      </ul>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </nav>
-          </aside>
-        )}
-      </div>
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="container">
-          <div>
-            <div className="grid grid-cols-12">
-              <div className="col-span-full mx-auto w-full max-w-md py-10">
-                <Pagination page={safePage} totalPages={totalPages} onChange={setCurrentPage} />
-              </div>
-            </div>
-          </div>
-        </div>
+      {entry.htmlUrl && (
+        <a
+          href={entry.htmlUrl}
+          className="mb-4 mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary-text underline underline-offset-4"
+        >
+          GitHub <RiArrowRightUpLine size={16} />
+        </a>
       )}
     </>
   );
 }
 
-/** Map tag name strings to colors for entries */
-function tagColor(tag: string): string {
-  const colors: Record<string, string> = {
-    Feature: 'var(--info-text)',
-    Enhancement: 'var(--primary-text)',
-    Design: 'var(--warning-text)',
-    Fix: 'var(--success-text)',
-    Reports: 'var(--success-text)',
-    'Bug Fix': 'var(--success-text)',
-    Breaking: 'var(--error-text)',
-    Docs: 'var(--muted-foreground)',
-    Performance: 'var(--tertiary-text)',
-    Security: 'var(--error-text)',
-  };
-  return colors[tag] || 'var(--muted-foreground)';
+function ReleaseNote({ entry, target }: { entry: StaticChangelogEntry; target: string }) {
+  const [expanded, setExpanded] = useState(target === entry._id);
+  return (
+    <details
+      id={entry._id}
+      className="release-note"
+      open={expanded}
+      onToggle={(event) => setExpanded(event.currentTarget.open)}
+    >
+      <summary className="flex min-h-12 items-center justify-between gap-4 py-3 font-medium">
+        <bdi>{entry.title}</bdi>
+        <span className="release-chevron">
+          <RiArrowDownSLine size={18} />
+        </span>
+      </summary>
+      <ReleaseBody entry={entry} expanded={expanded} />
+    </details>
+  );
+}
+
+function ProductReleases({ notes, target }: { notes: StaticChangelogEntry[]; target: string }) {
+  const { t, locale } = useTranslation();
+  const latest = notes[0];
+  const single = notes.length === 1;
+  const mark = getBrandMark(latest.repoName.toLowerCase());
+  const [expanded, setExpanded] = useState(notes.some((note) => note._id === target));
+  return (
+    <details
+      id={single ? latest._id : undefined}
+      className="release-product"
+      open={expanded}
+      onToggle={(event) => setExpanded(event.currentTarget.open)}
+    >
+      <summary className="flex items-center gap-3 py-5 sm:gap-5">
+        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center sm:size-11">
+          {mark ? (
+            <img src={mark} width={40} height={40} alt="" className="rounded-xl object-contain" />
+          ) : (
+            <Logo className="w-10" />
+          )}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-xl font-medium tracking-tight sm:text-2xl">
+            {latest.repoDisplayName || latest.repoName}
+          </span>
+          <bdi className="mt-1 block text-sm leading-6 text-muted-foreground">
+            {releaseLabel(notes)}
+          </bdi>
+        </span>
+        {!single && (
+          <span className="text-sm tabular-nums text-muted-foreground">
+            <span className="sr-only">{t('bloom.table.results')} </span>
+            {notes.length.toLocaleString(locale)}
+          </span>
+        )}
+        <span className="release-chevron">
+          <RiArrowDownSLine size={22} />
+        </span>
+      </summary>
+      <div className="release-notes">
+        {single ? (
+          <ReleaseBody entry={latest} expanded={expanded} />
+        ) : (
+          notes.map((entry) => <ReleaseNote key={entry._id} entry={entry} target={target} />)
+        )}
+      </div>
+    </details>
+  );
+}
+
+const archive = getStaticChangelog();
+const availableProducts = new Set(archive.entries.map(productKey));
+const monthKeys = [...new Set(archive.entries.map((entry) => releaseDay(entry).slice(0, 7)))];
+
+export default function ChangelogContent() {
+  const { t, locale } = useTranslation();
+  const title = t('changelog.heading');
+  const allProducts = t('bloom.table.products');
+  const anyMonth = t('bloom.month');
+  const [repo, setRepo] = useState('');
+  const [month, setMonth] = useState('');
+  const [query, setQuery] = useState('');
+  const [target, setTarget] = useState('');
+  const [limit, setLimit] = useState(DAY_BATCH);
+  const { days, count } = groupReleases(archive.entries, repo, month, query);
+  const monthLabel = new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const dayLabel = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+
+  // Existing release URLs use #gh-<id>. Reveal the appropriate day and
+  // product before scrolling, even when the entry is outside the first batch.
+  useEffect(() => {
+    let frame = 0;
+    function followRelease() {
+      const id = window.location.hash.slice(1);
+      const entry = archive.entries.find((release) => release._id === id);
+      if (!entry) return;
+      setMonth(releaseDay(entry).slice(0, 7));
+      setRepo(productKey(entry));
+      setQuery('');
+      setLimit(Number.POSITIVE_INFINITY);
+      setTarget(id);
+      frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    }
+    followRelease();
+    window.addEventListener('hashchange', followRelease);
+    return () => {
+      window.removeEventListener('hashchange', followRelease);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  function resetBatch() {
+    setLimit(DAY_BATCH);
+    setTarget('');
+  }
+  function search(value: string) {
+    setQuery(value);
+    resetBatch();
+  }
+  function showMore() {
+    const nextDay = days[limit].date;
+    setLimit(limit + DAY_BATCH);
+    requestAnimationFrame(() => {
+      const heading = document.getElementById(`day-${nextDay}`);
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  return (
+    <article className="release-archive text-foreground">
+      <header className="container grid items-end gap-6 py-14 md:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <AnimatedTitle
+          as="h1"
+          static={title.split(' ').some((word) => word.length > 12)}
+          className="min-w-0 font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[1.06] tracking-[-0.045em] [overflow-wrap:anywhere] hyphens-auto"
+        >
+          {title}
+        </AnimatedTitle>
+        <p className="max-w-lg text-balance text-lg leading-relaxed text-muted-foreground lg:text-xl">
+          {t('changelog.subheading')}
+        </p>
+      </header>
+      <div className="bg-card py-10 sm:py-16">
+        <div className="container">
+          {/* The select shows a raw value before hydration. Use the readable
+              labels for the two defaults so the initial frame matches. */}
+          <div className="release-filters">
+            <OptionSelect
+              label={t('navbar.products')}
+              value={repo || allProducts}
+              onValueChange={(value) => {
+                setRepo(value === allProducts ? '' : value);
+                resetBatch();
+              }}
+              options={[
+                { value: allProducts, label: allProducts },
+                ...archive.repos
+                  .filter((item) => availableProducts.has(`${item.owner}/${item.name}`))
+                  .map((item) => ({
+                    value: `${item.owner}/${item.name}`,
+                    label: item.displayName,
+                  })),
+              ]}
+            />
+            <OptionSelect
+              label={anyMonth}
+              value={month || anyMonth}
+              onValueChange={(value) => {
+                setMonth(value === anyMonth ? '' : value);
+                resetBatch();
+              }}
+              options={[
+                { value: anyMonth, label: anyMonth },
+                ...monthKeys.map((key) => ({
+                  value: key,
+                  label: monthLabel.format(new Date(`${key}-01`)),
+                })),
+              ]}
+            />
+            <div className="release-search">
+              <Search
+                label={t('common.search')}
+                accessibilityLabel={t('common.search')}
+                placeholder={t('common.search')}
+                value={query}
+                onChangeText={search}
+                onClearText={() => search('')}
+              />
+            </div>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground" role="status">
+            {count
+              ? `${t('bloom.table.results')} · ${count.toLocaleString(locale)}`
+              : t('changelog.noResults')}
+          </p>
+          {days.slice(0, limit).map(({ date, products }) => (
+            <section key={date} className="release-day" aria-labelledby={`day-${date}`}>
+              <h2 id={`day-${date}`} tabIndex={-1} className="release-date">
+                <time dateTime={date}>{dayLabel.format(new Date(date))}</time>
+              </h2>
+              <div className="min-w-0">
+                {Array.from(products, ([key, notes]) => (
+                  <ProductReleases key={`${key}-${target}`} notes={notes} target={target} />
+                ))}
+              </div>
+            </section>
+          ))}
+          {days.length > limit && (
+            <div className="mt-12 flex justify-center">
+              <Button appearance="outline" tone="neutral" size="lg" onPress={showMore}>
+                {t('common.viewMore')}
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
 }

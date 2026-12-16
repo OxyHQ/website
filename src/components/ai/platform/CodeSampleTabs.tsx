@@ -41,18 +41,20 @@ export default function CodeSampleTabs({ samples, caption, className = '' }: Cod
     <figure className={`overflow-hidden rounded-2xl border border-border bg-card ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2">
         {samples.length > 1 ? (
-          <SegmentedControl
-            type="tabs"
-            label={caption ?? t('ai.quickstart.tabsLabel')}
-            value={activeSample.key}
-            onValueChange={setActive}
-          >
-            {samples.map((sample) => (
-              <SegmentedControlItem key={sample.key} value={sample.key}>
-                <SegmentedControlItemText>{sample.label}</SegmentedControlItemText>
-              </SegmentedControlItem>
-            ))}
-          </SegmentedControl>
+          <div className="max-w-full overflow-x-auto">
+            <SegmentedControl
+              type="tabs"
+              label={caption ?? t('ai.quickstart.tabsLabel')}
+              value={activeSample.key}
+              onValueChange={setActive}
+            >
+              {samples.map((sample) => (
+                <SegmentedControlItem key={sample.key} value={sample.key}>
+                  <SegmentedControlItemText>{sample.label}</SegmentedControlItemText>
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+          </div>
         ) : (
           <span className="px-1 text-sm text-muted-foreground">{activeSample.label}</span>
         )}
@@ -71,8 +73,9 @@ export default function CodeSampleTabs({ samples, caption, className = '' }: Cod
       {samples.map((sample) => (
         <div
           key={sample.key}
-          role={samples.length > 1 ? 'tabpanel' : undefined}
-          aria-label={sample.label}
+          dir="ltr"
+          className="overflow-x-auto"
+          {...(samples.length > 1 && { role: 'tabpanel', 'aria-label': sample.label })}
           hidden={sample.key !== activeSample.key}
         >
           <CodeLines

@@ -6,8 +6,7 @@ export default function TNPInstallPage() {
     <PageShell
       seo={{
         title: 'Install TNP',
-        description:
-          'Install TNP on macOS, Linux, or Windows. One command to resolve .ox, .app, and custom TNP domains natively on your device.',
+        description: 'Set up the TNP resolver on macOS, Linux or Windows to visit .ox addresses.',
         canonicalPath: '/tnp/install',
       }}
       className="tnp-theme bg-background"

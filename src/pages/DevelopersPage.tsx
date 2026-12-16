@@ -1,318 +1,263 @@
-import { Link } from '../lib/navigation';
-import Navbar from '../components/layout/Navbar';
-import Footer from '../components/layout/Footer';
-import SEO from '../components/SEO';
-import PageSection from '../components/layout/PageSection';
-import SectionHeading from '../components/layout/SectionHeading';
-import Card from '../components/layout/Card';
-import Button from '../components/ui/Button';
+import { useState, type ReactNode } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import Lottie from 'lottie-react';
+import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
-import { buildDocsHref, getPackages } from '../content/docs-loader';
-import type { SyncedPackage } from '../../scripts/types';
-import {
-  heroEyebrow,
-  heroTitle,
-  heroDescription,
-  heroPrimaryCta,
-  heroSecondaryCta,
-  sdkCategories,
-  sdksHeading,
-  sdksDescription,
-  quickStartEyebrow,
-  quickStartHeading,
-  quickStartDescription,
-  quickStartInstall,
-  quickStartUsage,
-  apiEyebrow,
-  apiHeading,
-  apiDescription,
-  apiCta,
-  aiEyebrow,
-  aiSectionHeading,
-  aiSectionDescription,
-  aiEntryPoints,
-  resourcesHeading,
-  resources,
-  ctaHeading,
-  ctaDescription,
-} from '../data/developers';
+import { RiBankCardLine } from '@oxy.so/bloom/icons/RiBankCardLine';
+import { RiPlugLine } from '@oxy.so/bloom/icons/RiPlugLine';
+import { RiSparklingLine } from '@oxy.so/bloom/icons/RiSparklingLine';
+import docsHeroAnimation from '../assets/lottie/docs-hero.json';
+import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
+import { DocsInstall } from '../components/docs/DocsInstall';
+import { buildSidebar, DocsPackageSidebar } from '../components/docs/DocsPackageSidebar';
+import DocsSubNav from '../components/docs/DocsSubNav';
+import { getPackageLogo } from '../components/docs/getPackageLogo';
+import PageShell from '../components/layout/PageShell';
 import { AnimatedTitle } from '../components/ui/AnimatedTitle';
-import { consoleLinks } from '../data/ai/taxonomy';
+import Button from '../components/ui/Button';
+import OptionSelect from '../components/ui/OptionSelect';
+import { consoleLinks, OXY_INFERENCE_AVAILABILITY } from '../data/ai/taxonomy';
+import { developerKits, developerResources, signInGuides } from '../data/developers';
+import { isPubliclyListable } from '../lib/ai/availability';
+import { Link } from '../lib/navigation';
 
-/**
- * Canonical landing URL for a package card. Mirrors `pageHref` in
- * DocsIntroPage so both surfaces deep-link to the same package landing.
- */
-function pageHref(pkg: SyncedPackage): string {
-  return buildDocsHref(pkg, pkg.latestVersion, '');
-}
-
-/* ─── Hero ─── */
 function DevelopersHero() {
+  const reducedMotion = useReducedMotion();
   return (
-    <PageSection spacing="lg">
-      <div className="flex max-w-3xl flex-col gap-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-          {heroEyebrow}
-        </p>
-        <AnimatedTitle as="h1" className="text-balance text-heading-responsive-lg text-foreground">
-          {heroTitle}
-        </AnimatedTitle>
-        <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
-          {heroDescription}
-        </p>
-        <div className="mt-2 flex flex-wrap items-center gap-3">
-          <Button variant="primary" href={heroPrimaryCta.href}>
-            {heroPrimaryCta.label}
-          </Button>
-          <Button variant="outline" href={heroSecondaryCta.href}>
-            {heroSecondaryCta.label}
-          </Button>
+    <header className="relative isolate overflow-hidden px-6 py-14 text-center lg:pt-24">
+      {/* The same artwork as Docs Overview, played once before the guides. */}
+      {!reducedMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-14 left-1/2 -z-10 aspect-[652/470] w-full max-w-[652px] -translate-x-1/2 opacity-80 motion-reduce:hidden"
+        >
+          <Lottie
+            animationData={docsHeroAnimation}
+            initialSegment={[0, 280]}
+            loop={false}
+            className="size-full"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[color-mix(in_srgb,var(--primary)_5%,var(--background))]" />
         </div>
+      )}
+      <AnimatedTitle as="h1" className="text-heading-responsive-lg font-semibold text-foreground">
+        Build with Oxy
+      </AnimatedTitle>
+      <p className="mx-auto mt-4 max-w-xl text-balance text-lg leading-relaxed text-muted-foreground">
+        Give people a way to sign in with Oxy, build your interface with Bloom or connect to the
+        API.
+      </p>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <Button responsive href={consoleLinks.root}>
+          Open Oxy Console <RiArrowRightUpLine size={17} aria-hidden />
+        </Button>
+        <Button responsive variant="outline" href="/developers/docs/">
+          Browse the docs
+        </Button>
       </div>
-    </PageSection>
+    </header>
   );
 }
 
-/* ─── SDK grid grouped by category, driven by synced docs index ─── */
-function SDKGrid({ packages }: { packages: SyncedPackage[] }) {
-  const sections = sdkCategories
-    .map((cfg) => ({
-      ...cfg,
-      items: packages.filter((p) => p.category === cfg.category),
-    }))
-    .filter((s) => s.items.length > 0);
-
+function GuideGroup({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
   return (
-    <PageSection spacing="md" tone="surface">
-      <SectionHeading title={sdksHeading} description={sdksDescription} />
-      <div className="mt-12 space-y-16">
-        {sections.map((section) => (
-          <div key={section.category}>
-            <div className="mb-6 flex flex-col gap-1">
-              <h3 className="text-xl font-semibold text-foreground">{section.title}</h3>
-              <p className="text-sm text-muted-foreground">{section.description}</p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {section.items.map((pkg) => (
-                <Link
-                  key={pkg.shortName}
-                  to={pageHref(pkg)}
-                  className="group flex h-full flex-col gap-3 rounded-2xl border border-border bg-background p-6 transition-colors hover:border-primary/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-base font-semibold text-foreground">
-                      {pkg.displayName}
-                    </span>
-                    {pkg.versioned ? (
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        v{pkg.latestVersion}
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="font-mono text-xs text-muted-foreground">{pkg.package}</div>
-                  {pkg.description ? (
-                    <p className="text-sm text-muted-foreground">{pkg.description}</p>
-                  ) : null}
-                  <div className="mt-auto flex items-center gap-1.5 pt-2 text-sm text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                    Read docs{' '}
-                    <RiArrowRightUpLine width={14} height={14} fill="currentColor" aria-hidden />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
+    <section className="grid gap-4 xl:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] xl:gap-8">
+      <div className="self-start xl:py-2">
+        <h2 className="text-2xl font-semibold tracking-tight text-primary-text">{title}</h2>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{description}</p>
       </div>
-    </PageSection>
+      <div className="min-w-0">{children}</div>
+    </section>
   );
 }
 
-/* ─── Quick start ─── */
-function QuickStart() {
+function GuideLink({
+  title,
+  description,
+  href,
+  icon,
+  badge,
+}: {
+  title: string;
+  description: string;
+  href: string;
+  icon: ReactNode;
+  badge?: ReactNode;
+}) {
   return (
-    <PageSection spacing="md">
-      <SectionHeading
-        eyebrow={quickStartEyebrow}
-        title={quickStartHeading}
-        description={quickStartDescription}
-      />
-      <div className="mt-10 grid gap-4 lg:grid-cols-5">
-        <div className="lg:col-span-2">
-          <div className="rounded-2xl border border-border bg-surface p-6">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Install
-            </p>
-            <pre className="overflow-x-auto font-mono text-sm leading-relaxed text-foreground">
-              <code>{quickStartInstall}</code>
-            </pre>
-          </div>
-        </div>
-        <div className="lg:col-span-3">
-          <div className="rounded-2xl border border-border bg-surface p-6">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Use it
-            </p>
-            <pre className="overflow-x-auto font-mono text-sm leading-relaxed text-foreground">
-              <code>{quickStartUsage}</code>
-            </pre>
-          </div>
-        </div>
-      </div>
-    </PageSection>
+    <Link
+      to={href}
+      className="group grid min-w-0 grid-cols-[2rem_minmax(0,1fr)_1.5rem] items-start gap-3 rounded-2xl bg-card p-4 text-card-foreground hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:transition-colors"
+    >
+      <span
+        aria-hidden="true"
+        className="grid size-8 place-items-center rounded-full bg-primary/10 text-sm font-semibold text-primary-text"
+      >
+        {icon}
+      </span>
+      <span>
+        <span className="flex flex-wrap items-center gap-2 font-semibold tracking-tight">
+          {title}
+          {badge}
+        </span>
+        <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+          {description}
+        </span>
+      </span>
+      <span
+        aria-hidden="true"
+        className="mt-1 grid size-6 place-items-center rounded-full bg-background text-muted-foreground group-hover:bg-primary group-hover:text-primary-foreground motion-safe:transition-colors rtl:rotate-180"
+      >
+        <RiArrowRightLine size={15} />
+      </span>
+    </Link>
   );
 }
 
-/* ─── Build with AI ─── */
-function BuildWithAI() {
+function InstallKit() {
+  const [name, setName] = useState(developerKits[0].name);
+  const kit = developerKits.find((item) => item.name === name) ?? developerKits[0];
   return (
-    <PageSection spacing="md" tone="surface">
-      <SectionHeading
-        eyebrow={aiEyebrow}
-        title={aiSectionHeading}
-        description={aiSectionDescription}
-      />
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {aiEntryPoints.map((entry) => (
+    <GuideGroup
+      title="Install an SDK"
+      description="Choose your stack and package manager to get the install command."
+    >
+      <div className="rounded-2xl bg-card p-3 sm:p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <OptionSelect
+            className="w-full max-w-xs"
+            label="Development stack"
+            value={kit.name}
+            onValueChange={setName}
+            options={developerKits.map(({ name }) => ({ value: name, label: name }))}
+          />
           <Link
-            key={entry.title}
-            to={entry.href}
-            className="group rounded-2xl border border-border bg-background p-5 transition-colors hover:bg-accent/40"
+            to={kit.href}
+            className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <h3 className="flex items-center gap-1.5 text-base text-foreground">
-              {entry.title}
-              <span
-                aria-hidden="true"
-                className="inline-flex opacity-0 transition-opacity group-hover:opacity-100"
-              >
-                <RiArrowRightUpLine width={14} height={14} fill="currentColor" />
-              </span>
-            </h3>
-            <p className="mt-2 text-sm text-muted-foreground">{entry.description}</p>
+            {kit.guide}{' '}
+            <span className="rtl:rotate-180" aria-hidden>
+              <RiArrowRightLine size={16} />
+            </span>
           </Link>
-        ))}
-      </div>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Button href="/ai/inference" variant="outline">
-          Oxy Inference
-        </Button>
-        {/*
-          Creating an application, issuing a credential and adding funds are
-          Oxy Console operations. This page links to them; it never implements
-          one, and it never claims one happened.
-        */}
-        <Button href={consoleLinks.createApplication} variant="ghost">
-          Create an application in Oxy Console
-        </Button>
-        <Button href={consoleLinks.playground} variant="ghost">
-          Open the playground
-        </Button>
-      </div>
-    </PageSection>
-  );
-}
-
-/* ─── REST API promo ─── */
-function APIPromo() {
-  return (
-    <PageSection spacing="md" tone="surface">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
-        <SectionHeading eyebrow={apiEyebrow} title={apiHeading} description={apiDescription} />
-        <div className="flex flex-col items-start gap-4 lg:items-end">
-          <div className="w-full rounded-2xl border border-border bg-background p-6">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Example
-            </p>
-            <pre className="overflow-x-auto font-mono text-sm leading-relaxed text-foreground">
-              <code>{`curl https://api.oxy.so/users/me \\
-  -H "Authorization: Bearer $OXY_TOKEN"`}</code>
-            </pre>
-          </div>
-          <Button variant="primary" href={apiCta.href}>
-            {apiCta.label}{' '}
-            <RiArrowRightUpLine width={14} height={14} fill="currentColor" aria-hidden />
-          </Button>
         </div>
-      </div>
-    </PageSection>
-  );
-}
-
-/* ─── Resources grid ─── */
-function Resources() {
-  return (
-    <PageSection spacing="md">
-      <SectionHeading title={resourcesHeading} />
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {resources.map((item) => {
-          const external = Boolean(item.external);
-          return (
-            <Card
-              key={item.title}
-              variant="outline"
-              href={item.href}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noopener noreferrer' : undefined}
-              className="flex h-full flex-col gap-2"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-base font-semibold text-foreground">{item.title}</span>
-                <span aria-hidden="true" className="inline-flex text-muted-foreground">
-                  <RiArrowRightUpLine width={14} height={14} fill="currentColor" />
-                </span>
-              </div>
-              <p className="text-sm text-muted-foreground">{item.description}</p>
-            </Card>
-          );
-        })}
-      </div>
-    </PageSection>
-  );
-}
-
-/* ─── Final CTA ─── */
-function FinalCTA() {
-  return (
-    <PageSection spacing="lg" tone="surface">
-      <div className="flex flex-col items-center gap-6 text-center">
-        <AnimatedTitle as="h2" className="text-balance text-heading-responsive-lg text-foreground">
-          {ctaHeading}
-        </AnimatedTitle>
-        <p className="max-w-xl text-pretty text-lg text-muted-foreground">{ctaDescription}</p>
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-          <Button variant="primary" href={heroPrimaryCta.href}>
-            {heroPrimaryCta.label}
-          </Button>
-          <Button variant="outline" href={heroSecondaryCta.href}>
-            {heroSecondaryCta.label}
-          </Button>
+        <div dir="ltr" className="min-w-0 overflow-x-auto">
+          <DocsInstall packageName={kit.packages} />
         </div>
+        <p role="status" className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          {kit.summary}
+        </p>
       </div>
-    </PageSection>
+    </GuideGroup>
+  );
+}
+
+function Integrations() {
+  return (
+    <GuideGroup
+      title="Integrations"
+      description="Add a checkout, connect tools or explore an API example."
+    >
+      <div className="grid gap-2 sm:grid-cols-2">
+        <GuideLink
+          title="Bloom components"
+          description="Try a component and copy its code."
+          href="/developers/docs/bloom/components/"
+          icon={
+            <img
+              alt=""
+              src={getPackageLogo('bloom')}
+              width={32}
+              height={32}
+              className="rounded-full"
+            />
+          }
+        />
+        <GuideLink
+          title="Peable Checkout"
+          description="Take a test payment on a hosted checkout page."
+          href="/developers/docs/peable/quickstart/"
+          icon={<RiBankCardLine size={18} />}
+        />
+        <GuideLink
+          title="Oxy MCP"
+          description="Connect your MCP client to Oxy and make a first tool call."
+          href="/developers/docs/mcp/quickstart/"
+          icon={<RiPlugLine size={18} />}
+        />
+        {isPubliclyListable(OXY_INFERENCE_AVAILABILITY) && (
+          <GuideLink
+            title="Oxy Inference"
+            description="Read a sample request and see how access works."
+            href="/ai/inference/#quickstart"
+            icon={<RiSparklingLine size={18} />}
+            badge={<AvailabilityBadge availability={OXY_INFERENCE_AVAILABILITY} />}
+          />
+        )}
+      </div>
+    </GuideGroup>
   );
 }
 
 export default function DevelopersPage() {
-  const packages = getPackages();
-
   return (
-    <div className="flex min-h-screen max-w-screen flex-col overflow-x-clip bg-background text-foreground">
-      <SEO
-        title="Developers"
-        description="Build on Oxy: one identity layer, open APIs, SDKs for web and native, one inference API for every approved model, and a design system shared by every app."
-        canonicalPath="/developers"
-      />
-      <Navbar />
-      <main className="flex-1">
-        <DevelopersHero />
-        <SDKGrid packages={packages} />
-        <QuickStart />
-        <BuildWithAI />
-        <APIPromo />
-        <Resources />
-        <FinalCTA />
-      </main>
-      <Footer />
-    </div>
+    <PageShell
+      seo={{
+        title: 'Developers',
+        description:
+          'Start building with Oxy. Set up sign-in, explore Bloom components, make an API request or learn about Oxy Inference.',
+        canonicalPath: '/developers',
+      }}
+      className="docs-theme bg-background"
+      mainClassName="relative flex-1 bg-[color-mix(in_srgb,var(--primary)_5%,var(--background))] text-foreground antialiased"
+      mainAsDiv
+    >
+      <DocsSubNav />
+      <div className="flex w-full flex-col lg:flex-row">
+        <DocsPackageSidebar sections={buildSidebar()} />
+        <main className="min-w-0 grow">
+          <DevelopersHero />
+          <div className="container space-y-10 pb-16 lg:space-y-14">
+            <GuideGroup
+              title="Sign in with Oxy"
+              description="Let people use their Oxy account in your app."
+            >
+              <ol className="grid gap-2 md:grid-cols-3 lg:grid-cols-1 min-[90rem]:grid-cols-3">
+                {signInGuides.map((guide, index) => (
+                  <li key={guide.href} className="grid min-w-0">
+                    <GuideLink {...guide} icon={index + 1} />
+                  </li>
+                ))}
+              </ol>
+            </GuideGroup>
+            <InstallKit />
+            <Integrations />
+            <nav
+              aria-label="Developer resources"
+              className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium"
+            >
+              {developerResources.map(({ title, href }) => (
+                <Link
+                  key={href}
+                  to={href}
+                  className="inline-flex min-h-11 items-center gap-1 text-primary-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  {title}{' '}
+                  {href.startsWith('https:') && <RiArrowRightUpLine size={15} aria-hidden />}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </main>
+      </div>
+    </PageShell>
   );
 }

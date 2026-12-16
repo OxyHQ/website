@@ -1,0 +1,86 @@
+.oxy-contour {
+  --ink-start: var(--chart-3);
+  --ink-mid: var(--chart-2);
+  --ink-end: var(--chart-6);
+}
+
+.oxy-contour[data-shape="shield"] {
+  --ink-start: var(--chart-9);
+  --ink-mid: var(--chart-5);
+  --ink-end: var(--chart-1);
+}
+
+.oxy-contour[data-shape="book"] {
+  --ink-start: var(--chart-6);
+  --ink-mid: var(--chart-1);
+  --ink-end: var(--chart-5);
+}
+
+.oxy-contour svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.oxy-contour[data-shape="bloom"] {
+  --ink-start: var(--chart-2);
+  --ink-mid: var(--chart-6);
+  --ink-end: var(--primary);
+}
+
+.oxy-contour-cover {
+  display: grid;
+  aspect-ratio: 8 / 5;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--background);
+}
+
+.oxy-contour-cover .oxy-contour {
+  width: 65%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .oxy-contour stop {
+    transition: stop-color 550ms ease;
+  }
+
+  /* Scroll, quiet motion at rest and pointer interaction each own a distinct
+     transform. SVG user coordinates (0, 0) are the centre of the viewBox. */
+  .oxy-contour g > g,
+  .oxy-contour use {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+
+  .oxy-contour g > g {
+    transform: rotate(calc(var(--twist) * var(--contour-scroll, 0)));
+    animation: oxy-contour-drift 9s ease-in-out -2s infinite alternate paused;
+  }
+
+  .oxy-contour[data-in-view="true"] g > g {
+    animation-play-state: running;
+  }
+
+  .oxy-contour-card .oxy-contour use {
+    transition: rotate 520ms cubic-bezier(0.22, 0.65, 0.28, 1);
+  }
+
+  .oxy-contour-card:is(:hover, :focus-visible) .oxy-contour g > g {
+    animation-play-state: paused;
+  }
+
+  .oxy-contour-card:is(:hover, :focus-visible) .oxy-contour use {
+    rotate: calc(-1.8 * (var(--twist) + 9deg));
+  }
+}
+
+@keyframes oxy-contour-drift {
+  from {
+    rotate: calc(-0.55 * var(--twist));
+  }
+  to {
+    rotate: calc(0.55 * var(--twist));
+  }
+}

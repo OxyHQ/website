@@ -1,48 +1,26 @@
 ---
-title: Cómo funciona el cifrado de Inbosh
-description: Una explicación en lenguaje claro del cifrado de extremo a extremo en Inbosh.
+title: Privacidad y cifrado del correo en Inbosh
+description: Cómo gestiona Inbosh el correo, las imágenes remotas y las consultas a la IA.
 category: inbox
 order: 2
 audience: user
 featured: true
-updated: 2026-05-25
+updated: 2026-12-16
 tags: [cifrado, seguridad, privacidad]
 ---
 
-Cuando envías un correo en Inbosh a otro usuario de Oxy, el cuerpo del mensaje y los archivos adjuntos se cifran en tu dispositivo antes de salir de él. Solo el dispositivo del destinatario puede descifrarlos — no Oxy, ningún proveedor de internet por el medio, ningún gobierno.
+Inbosh es la aplicación que usas para leer y escribir mensajes. Oxy Mail almacena y entrega los correos y archivos adjuntos de tu dirección de Oxy.
 
-## Cómo funciona en tres frases
+## ¿Mis correos tienen cifrado de extremo a extremo?
 
-1. Cada Oxy ID tiene una clave pública — una cadena que cualquiera puede ver.
-2. Cuando redactas un mensaje, tu dispositivo cifra el contenido usando la clave pública del destinatario.
-3. Solo la **clave privada** correspondiente (que vive en el dispositivo del destinatario, nunca en nuestros servidores) puede descifrarlo.
+Trátalos como correos electrónicos convencionales, aunque el destinatario también use Oxy. Añadir `[secure]` al asunto no activa el cifrado. Para una conversación cifrada de extremo a extremo, usa [Allo](https://allo.you/).
 
-<Callout type="info" title='Qué significa "de extremo a extremo"'>
-  Los "extremos" son tu dispositivo y el del destinatario. Todo lo que hay entre medio — incluidos los servidores de Oxy — solo ve texto cifrado opaco.
-</Callout>
+## ¿Qué puede ver el remitente?
 
-## Qué se cifra
+Inbosh carga las imágenes remotas a través de Oxy y bloquea las de servicios de seguimiento conocidos. Aun así, el remitente podría saber cuándo abres un mensaje. Puedes consultar estas medidas en **Ajustes → Privacidad**.
 
-- Cuerpo del mensaje
-- Asunto (desde 2024)
-- Archivos adjuntos
-- Contexto de la respuesta
+## ¿Qué ocurre cuando uso la IA?
 
-## Qué no se cifra
+Los resúmenes de conversaciones y las respuestas sugeridas envían a Oxy el contenido del correo que necesitan para generar una respuesta. El resumen diario usa remitentes, asuntos y fragmentos de los mensajes del día. Excluye los códigos de verificación y los mensajes cifrados.
 
-Metadatos del correo que tienen que ser visibles para la entrega:
-- Direcciones del remitente y destinatario
-- Marca de tiempo
-- Tamaño total del mensaje
-
-No registramos ni vendemos estos metadatos.
-
-## Puentes a contactos fuera de Oxy
-
-Cuando envías correo a alguien que no está en Oxy, no hay clave pública con la que cifrar. Inbosh usa SMTP estándar como respaldo. Si necesitas cifrado, usa el [Puente de Oxy](/help/inbox/compose-message) añadiendo `[secure]` al asunto — el destinatario recibe un enlace de un solo uso para leer el mensaje en una página protegida con frase.
-
-## Rotación de claves
-
-Rotamos automáticamente las claves efímeras por mensaje (forward secrecy). Tu clave de identidad maestra rota cada dos años o cuando marcas un dispositivo como perdido.
-
-<NextPrev next={{ href: '/help/inbox/manage-labels', title: 'Gestionar etiquetas' }} />
+Consulta la [Política de privacidad de Oxy](/es/transparency/legal/privacy/) para saber cómo se tratan tus datos.

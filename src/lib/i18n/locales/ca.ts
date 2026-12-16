@@ -679,19 +679,19 @@ const ca = {
     buildLinkDocs: 'Cerca a la documentació',
     buildLinkCode: 'Explora el codi',
     buildLinkTeam: 'Coneix l’equip d’Oxy',
-    valuesHeading: 'El que defensem.',
-    valueHumanTitle: 'Disseny centrat en les persones.',
+    valuesHeading: 'Què defensem.',
+    valueHumanTitle: 'Disseny centrat en les persones',
     valueHumanDescription:
-      'Dissenyem eines que empoderen les persones, no que les manipulen. Cada decisió comença amb una pregunta: serveix això a qui l’utilitza?',
-    valueDataTitle: 'Les teves dades són teves.',
+      'Tu tries què vols veure. A Mention pots fixar el teu canal preferit i seguir també els teus amics de Mastodon.',
+    valueDataTitle: 'Les teves dades són teves',
     valueDataDescription:
-      'Sense intermediaris de dades ni monetització oculta. La privadesa no és una funció que afegim després: és la base de tot.',
+      'Amb Commons revises cada sol·licitud d’inici de sessió des del mòbil. La clau privada es queda al teu dispositiu.',
     valuePurposeTitle: 'IA amb un propòsit.',
     valuePurposeDescription:
       'Cada producte que llancem està pensat per fer avançar la justícia, la inclusió o la sostenibilitat. Si no mou la balança en el que importa, no el construïm.',
-    valueOpenTitle: 'Obert per defecte.',
+    valueOpenTitle: 'Obert per defecte',
     valueOpenDescription:
-      'La major part del nostre codi està disponible sota la Llicència Breathe 1.0. Creiem que la transparència no és opcional: és la manera de guanyar-se la confiança. Inspecciona el codi, fes-ne un fork i millora’l.',
+      'Publiquem la major part del codi font a GitHub amb la llicència Breathe 1.0. Així pots veure com funcionen les nostres aplicacions.',
     useCasesHeading: 'Les persones fan servir Oxy per a',
     useCase1: 'Recerca i descobriment',
     useCase2: 'Converses privades',
@@ -782,13 +782,13 @@ const ca = {
     partnershipCta: 'Participa-hi',
     commonsTitle: 'L’app Commons d’Oxy',
     commonsDescription:
-      'Identitat de custòdia pròpia per a tot Oxy. Les teves claus no surten mai del telèfon, de manera que cap empresa et pot bloquejar l’accés, rastrejar-te ni vendre les teves dades.',
+      'Inicia la sessió a les aplicacions d’Oxy amb una clau que deses al mòbil. Revisa cada sol·licitud a Commons i decideix si l’acceptes.',
     commonsDetails:
-      'Connecta totes les teves eines, accedeix a IA de codi públic i uneix-te a una comunitat global que construeix tecnologia per al bé comú. Cada producte que creem està pensat per servir les persones, no per explotar-les.',
+      'Fas servir un altre dispositiu? Escaneja el codi QR o introdueix el codi d’accés a Commons.',
     commonsFree: 'Gratuïta i de codi públic.',
     appStore: 'Descarrega-la a l’App Store',
     googlePlay: 'Disponible a Google Play',
-    commonsImageAlt: 'Identitat de custòdia pròpia d’Oxy a iOS',
+    commonsImageAlt: 'Un mòbil amb la targeta d’identitat d’Oxy a Commons.',
     faqHeading: 'Preguntes freqüents.',
     faq1Question: 'Què és Oxy?',
     faq1Answer:
@@ -838,6 +838,20 @@ const ca = {
     commonsIosSoonTitle: 'Molt aviat a iOS',
     commonsIosSoonBody:
       'Commons encara no és a l’App Store. Ja el pots descarregar a Google Play i la versió per a iOS arribarà aviat.',
+    exploreAllApps: 'Explora totes les aplicacions',
+    readManifesto: 'Llegeix el nostre manifest',
+    appCaptions: {
+      mention: 'Segueix amics d’altres xarxes',
+      allo: 'Xateja en privat',
+      homiio: 'Troba un lloc on viure',
+      mercaria: 'Compra i ven de segona mà',
+      inbox: 'Organitza el correu',
+      astro: 'Navega en privat',
+      alia: 'Escriu i investiga amb IA',
+      oxyos: 'El sistema operatiu d’Oxy',
+      wholesale: 'Gestiona els proveïdors',
+      faircoin: 'Una moneda gestionada per la comunitat',
+    },
     appsFeaturesTitle: 'Aplicacions que posen les persones al davant',
     appsFeaturesDescription:
       'Descobreix les aplicacions d’Oxy dissenyades per treballar juntes i donar-te més opcions, privadesa i control en el dia a dia.',
@@ -960,8 +974,9 @@ const ca = {
   },
   academy: {
     title: 'Acadèmia',
+    contributor: 'Col·laborador del curs',
     subtitle:
-      'Cursos breus i pràctics sobre Oxy: des del teu primer inici de sessió fins a construir sobre la plataforma.',
+      'Aprèn a configurar el compte d’Oxy, a utilitzar les aplicacions i a recuperar l’accés al compte.',
     navLabel: "Cursos de l'Acadèmia",
     searchLabel: 'Cerca cursos i lliçons',
     openMenu: 'Cursos',
@@ -1030,7 +1045,7 @@ const ca = {
     notFoundLessonBody: "Aquesta lliçó no existeix o s'ha mogut.",
     backToAcademy: "Torna a l'Acadèmia",
     seoDescription:
-      'Cursos breus sobre Oxy ID, com construir sobre la plataforma i com executar-la pel teu compte, des dels primers passos fins als patrons de producció.',
+      'Aprèn a configurar el compte d’Oxy, a utilitzar les aplicacions i a recuperar l’accés al compte.',
     seoCourseDescription: '{course}, un curs de l’Acadèmia d’Oxy.',
     seoLessonTitle: '{lesson}, {course}',
   },
@@ -1134,13 +1149,13 @@ const ca = {
   codea: {
     seoTitle: 'Codea',
     seoDescription:
-      "Codea — un editor de codi modern basat en web per a l'ecosistema Oxy amb assistència d'IA i desplegaments instantanis.",
+      'Fes preguntes sobre els teus fitxers, rep suggeriments en línia al VS Code i fes canvis des del terminal.',
     heroEyebrow: 'Codea',
-    heroTitle: 'Un editor de codi modern per al web.',
+    heroTitle: 'L’assistent de programació d’Alia per al VS Code i el terminal.',
     heroSubtitle:
-      "Escriu, executa i envia codi des de qualsevol navegador. Assistència d'IA integrada, desplegaments instantanis i un espai de treball que viatja amb tu.",
-    openEditor: "Obre l'editor",
-    getExtension: "Obtén l'extensió",
+      'Fes preguntes sobre els teus fitxers, rep suggeriments en línia al VS Code i fes canvis des del terminal.',
+    openEditor: 'Explora Codea',
+    getExtension: 'Mostra l’extensió',
   },
   astro: {
     seoTitle: 'Navegador Astro',
@@ -1156,11 +1171,11 @@ const ca = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      "Una plataforma per a models d'IA, inferència i productes intel·ligents. Una API unificada, un catàleg públic de models, servei gestionat i dedicat, i els productes que Oxy hi construeix a sobre.",
+      'Pregunta a Alia, edita codi amb Codea o connecta la teva aplicació a models d’IA amb Oxy Inference.',
     heroEyebrow: 'Oxy AI',
-    heroTitle: "Una plataforma per a models d'IA, inferència i productes intel·ligents.",
+    heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Oxy Inference et dona una API, una credencial i una factura per a cada model que Oxy està autoritzada a servir. Alia i Codea són el que hi hem construït a sobre.',
+      'Pregunta a Alia, edita codi amb Codea o connecta la teva aplicació a models d’IA amb Oxy Inference.',
     availability: {
       available: 'Disponible',
       beta: 'Beta',
@@ -1203,12 +1218,12 @@ const ca = {
     quickstart: {
       heading: 'Un URL base, una credencial',
       description:
-        "L'API és compatible amb OpenAI, així que un client existent hi apunta canviant dues línies. Les credencials s'emeten a l'Oxy Console i queden limitades a una aplicació.",
+        'Connecta la teva aplicació a Oxy Inference amb un client compatible amb OpenAI. Fes servir l’URL base d’Oxy i una clau d’API d’Oxy Console.',
       tabsLabel: 'Exemples de codi',
       copy: 'Copia',
       copied: 'Copiat',
       modelPlaceholderNote:
-        "L'identificador de model és un marcador: no es publica cap model abans que el catàleg, i un fragment que en nomenés un se l'estaria inventant.",
+        'Substitueix <publisher>/<model> per l’identificador d’un model disponible per a la teva aplicació.',
       advancedHeading: 'Streaming, eines i sortida estructurada',
       advancedDescription:
         'El primer fragment continua sent el més curt que funciona. Aquestes són les tres preguntes següents.',
@@ -1224,10 +1239,11 @@ const ca = {
     models: {
       seoTitle: "Models d'IA",
       seoDescription:
-        "El catàleg públic de models d'Oxy AI: editor, capacitats, regions de servei, política de dades, preus i disponibilitat de cada model que Oxy està autoritzada a servir.",
+        'Aprèn a identificar un model, triar una versió i saber quin proveïdor processa la sol·licitud.',
       heading: 'Catàleg de models',
       lead: "Tots els models que Oxy està autoritzada a servir públicament, amb l'editor, les capacitats, les opcions de servei, la política i el preu que s'hi apliquen.",
-      emptyTitle: 'El catàleg públic encara no està publicat',
+      emptyTitle:
+        'La llista de models encara no és pública. Demana accés per saber quins models pots utilitzar.',
       emptyBody:
         'Oxy Inference és en vista prèvia privada, i el catàleg de models es publica amb ell. En lloc de llistar models que encara ningú no pot cridar, aquesta pàgina es queda buida fins que el catàleg sigui real.',
       emptySecondary: 'Llegeix sobre Oxy Inference',
@@ -1306,12 +1322,11 @@ const ca = {
     pricing: {
       seoTitle: "Preus d'Oxy Inference",
       seoDescription:
-        "Què costa Oxy Inference: preus per model i per unitat des de la font de preus d'Oxy, amb la versió de preus a què pertanyen i un estimador per a una càrrega mensual.",
+        'El cost depèn del model que triïs i de l’ús que en facis. Els tokens d’entrada i de sortida poden tenir tarifes diferents.',
       heading: "Preus d'inferència",
-      lead: "Es cobra per model i per unitat. Els preus vénen de la font de preus d'Oxy amb una versió publicada: aquesta pàgina no repeteix mai un preu propi.",
+      lead: 'El cost depèn del model que triïs i de l’ús que en facis. Els tokens d’entrada i de sortida poden tenir tarifes diferents.',
       aliaHandoffTitle: "Busques els plans d'Alia?",
-      aliaHandoffBody:
-        "Alia és un producte amb la seva pròpia subscripció, venuda per Alia. Els seus plans no són preus d'inferència.",
+      aliaHandoffBody: 'Oxy One inclou Alia. L’ús de l’API es factura a part.',
       aliaHandoffCta: "Mira els plans d'Alia",
       ecosystemHandoffTitle: "Busques els plans de les apps d'Oxy?",
       ecosystemHandoffBody:
@@ -1330,7 +1345,8 @@ const ca = {
       estimatorTotal: 'Cost mensual estimat',
       estimatorUnpriced:
         'Sense preu publicat per a: {units}. Aquestes unitats queden fora del total en lloc de comptar com a gratuïtes.',
-      estimatorEmpty: 'Tria un model per estimar una càrrega de treball.',
+      estimatorEmpty:
+        'Les tarifes dels models encara no són públiques. Pots calcular el consum mensual de tokens.',
       unitInputToken: 'Entrada',
       unitCachedInputToken: 'Entrada en memòria cau',
       unitOutputToken: 'Sortida',
@@ -1349,11 +1365,13 @@ const ca = {
       pathSelfServe: 'Pagament per ús, autoservei',
       pathSelfServeBody: "Afegeix fons i emet una credencial a l'Oxy Console.",
       pathDedicated: 'Capacitat dedicada o reservada',
-      pathDedicatedBody: 'Es cobra per acord, perquè és capacitat i no ús.',
+      pathDedicatedBody:
+        'Explica’ns quins models necessites i quant trànsit esperes. Et prepararem un pressupost per a la capacitat que reservis.',
       pathAlia: "Plans de producte d'Alia",
-      pathAliaBody: 'Els ven Alia, a Alia.',
+      pathAliaBody: 'Oxy One inclou Alia. L’ús de l’API es factura a part.',
       pathEcosystem: "Plans de l'ecosistema Oxy",
       pathEcosystemBody: 'Plans mensuals de crèdits per al teu compte Oxy.',
+      monthlyTokens: 'Tokens al mes',
     },
     inference: {
       seoTitle: 'Oxy Inference',
@@ -1507,7 +1525,7 @@ const ca = {
     inboxDescription: 'Totes les teves converses en un sol lloc, a tots els productes Oxy.',
     aliaDescription:
       "El teu assistent d'IA privat, intel·ligent, útil i amb la privadesa per davant.",
-    codeaDescription: "Un editor de codi modern basat en web amb assistència d'IA.",
+    codeaDescription: 'L’assistent de programació d’Alia per al VS Code i el terminal.',
     homiioDescription: 'Habitatge assequible fet accessible amb tecnologia oberta.',
     faircoinDescription:
       'Una moneda digital construïda per a la sostenibilitat i l’intercanvi just.',
@@ -2100,11 +2118,11 @@ const ca = {
     description:
       "Mention és la xarxa social d'Oxy, connectada al Fedivers i a Bluesky. Segueix persones, comparteix publicacions i participa en converses al web i a Android.",
     heroTitle: 'Totes les teves publicacions, en un feed intel·ligent',
-    screensLine1: 'El teu perfil.',
-    screensLine2: 'El teu contingut.',
+    screensLine1: 'El teu feed.',
+    screensLine2: 'Tu tries.',
     typographyList:
       'Publicacions. Comunitats. Feeds. Fotos. Enquestes. Directes. Preguntes. Vídeos. Xat.',
-    typographyClosing: 'Totes les teves coses són a Mention.',
+    typographyClosing: 'Uneix-te a la conversa.',
     integrationsSoon: 'Aviat, més integracions…',
     uniqueLinkTitle: 'El teu enllaç únic.',
     uniqueLinkNote: 'Per cert, els bons encara són lliures.',

@@ -1,6 +1,6 @@
 ---
 title: Key management
-description: Where your keys live, how they're stored, and how to add new devices safely.
+description: Recognize sign-in requests and review where your account is open.
 course: using-oxy-id
 order: 2
 duration: 8 min
@@ -8,43 +8,30 @@ level: beginner
 tags: [keys, devices, security]
 ---
 
-Your private key is a secret. The Accounts app stores it for you, but you should know where it lives, what protects it, and what to do when something goes wrong.
+Suppose you use a shared computer to check your mail. Signing in gives the browser a session. If you used Commons to approve the request, your private key stays on your phone.
 
-## Where the key lives
+## Review a Commons request
 
-Depending on your device:
+<Steps>
+  <Step title="Start on a device you trust">
+    Choose Commons in the sign-in screen. Scan the QR code with Commons or enter the sign-in code in the app.
+  </Step>
+  <Step title="Check the request">
+    Read the request on your phone. Does it match the sign-in you just started? If you didn’t start it, choose **This wasn’t me**.
+  </Step>
+  <Step title="Approve your own sign-in">
+    Choose **Confirm identity** and unlock with your phone’s biometrics or passcode. The requesting app receives proof of your approval.
+  </Step>
+</Steps>
 
-- **iOS / iPadOS** — in the Secure Enclave (hardware-protected). The key never leaves the chip.
-- **Android** — in the Hardware-backed Keystore where available, fallback to the StrongBox or software keystore.
-- **macOS** — in the Keychain.
-- **Windows** — in the Credential Manager.
-- **Linux** — in libsecret (Gnome Keyring, KWallet).
-- **Browser (web)** — in `IndexedDB` with the WebCrypto-backed encryption key in a non-extractable form.
+## If you sign in with email
 
-In every case, the operating system protects the key from other apps reading it.
+Enter a code only in the sign-in flow you started. If you receive a code you didn’t request, don’t share it or follow an unexpected sign-in link. You can open [Accounts](https://accounts.oxy.so/) directly to review activity.
 
-## Adding a new device
+## Review your sessions
 
-When you sign in on a new device, that device needs your key too. You have two options:
+Open [Sessions](https://accounts.oxy.so/sessions). Identify the devices you still use, then sign out of any sessions you no longer need. If you used a shared computer, check that its session has ended.
 
-### Option A — paste your recovery phrase
-
-The safest if you have your 24-word phrase handy. The new device re-derives your key from the phrase. The phrase is never transmitted.
-
-### Option B — scan a QR code from an existing device
-
-Faster. On your existing device: **Accounts → Devices → Add device**. A QR code appears, expiring in 60 seconds. Scan it with the new device's camera. The keys are transferred over an end-to-end encrypted channel.
-
-<Callout type="warning" title="Never share your QR code">
-  The Add Device QR is a one-time, time-limited token but it still transfers your identity. Don't put it on a screenshare. Don't post it.
+<Callout type="info" title="Before replacing a phone">
+  Check your recovery options while you still have the old device. Closing a browser session won’t transfer your Commons identity to a new phone.
 </Callout>
-
-## Removing a device
-
-If you sell a device or it gets stolen, revoke it from **Accounts → Devices → Revoke**. The revocation is signed by your master key and broadcast to every other device. The revoked device's session becomes invalid immediately.
-
-After revocation, that device can't decrypt new messages — but it can still read messages it already decrypted (because those were stored locally on the device). This is why marking a device as **lost/stolen** also triggers a key-rotation: new messages use a new key the old device doesn't have.
-
-## Backing up
-
-The recovery phrase IS the backup. There's no separate "export key" file. If you have your phrase written down and stored securely, you have a full backup.

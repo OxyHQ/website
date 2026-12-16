@@ -14,7 +14,12 @@ import {
   useStatusLabel,
   useTrackLabels,
 } from '../components/academy/academyLabels';
-import { CourseMeta, CourseProgressBar } from '../components/academy/CourseParts';
+import {
+  CourseCover,
+  CourseCredits,
+  CourseMeta,
+  CourseProgressBar,
+} from '../components/academy/CourseParts';
 import { LessonStatusMark } from '../components/academy/ProgressMarks';
 import { useAcademyProgress } from '../components/academy/useAcademyProgress';
 import {
@@ -110,50 +115,59 @@ export default function CourseDetailPage() {
       activeCourse={course.slug}
       context={course.title}
     >
-      <header className="flex flex-col gap-3">
-        {track ? (
-          <span className="text-xs font-semibold text-primary">{trackLabels(track).label}</span>
-        ) : null}
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          {course.title}
-        </h1>
-        {course.summary ? (
-          <p className="max-w-2xl text-pretty text-base text-muted-foreground">{course.summary}</p>
-        ) : null}
-        <div className="mt-1">
-          <CourseMeta course={course} />
-        </div>
-      </header>
+      <div className="grid items-center gap-8 xl:grid-cols-2">
+        <div className="min-w-0">
+          <header className="flex flex-col gap-3">
+            {track ? (
+              <span className="text-sm font-semibold text-primary-text">
+                {trackLabels(track).label} · {t('newsroom.by', { author: 'Oxy Academy' })}
+              </span>
+            ) : null}
+            <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              {course.title}
+            </h1>
+            {course.summary ? (
+              <p className="max-w-2xl text-pretty text-base text-muted-foreground">
+                {course.summary}
+              </p>
+            ) : null}
+            <div className="mt-1">
+              <CourseMeta course={course} />
+            </div>
+            <CourseCredits course={course} />
+          </header>
 
-      <div className="mt-7 flex flex-col gap-5">
-        {summary.status !== 'not-started' ? (
-          <CourseProgressBar
-            completed={summary.completed}
-            total={summary.total}
-            className="max-w-md"
-          />
-        ) : null}
-        <div className="flex flex-wrap items-center gap-3">
-          {cta ? (
-            <Button href={cta.to} variant="primary" className="max-w-full">
-              <span className="truncate">{cta.label}</span>
-            </Button>
-          ) : null}
-          <ShareWithMention
-            title={course.title}
-            url={`${origin}${coursePath(course.slug)}`}
-            hashtags={['oxyacademy']}
-            via="oxy"
-          />
+          <div className="mt-7 flex flex-col gap-5">
+            {summary.status !== 'not-started' ? (
+              <CourseProgressBar
+                completed={summary.completed}
+                total={summary.total}
+                className="max-w-md"
+              />
+            ) : null}
+            <div className="flex flex-wrap items-center gap-3">
+              {cta ? (
+                <Button href={cta.to} variant="primary" className="max-w-full">
+                  <span className="truncate">{cta.label}</span>
+                </Button>
+              ) : null}
+              <ShareWithMention
+                title={course.title}
+                url={`${origin}${coursePath(course.slug)}`}
+                hashtags={['oxyacademy']}
+                via="oxy"
+              />
+            </div>
+          </div>
         </div>
+        <CourseCover course={course} />
       </div>
-
       {course.lessons.length > 0 ? (
         <section aria-labelledby="academy-curriculum" className="mt-12">
-          <div className="mb-4 flex items-baseline justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
             <h2
               id="academy-curriculum"
-              className="text-lg font-semibold tracking-tight text-foreground"
+              className="text-2xl font-semibold tracking-tight text-foreground"
             >
               {t('academy.curriculum')}
             </h2>
@@ -203,8 +217,8 @@ export default function CourseDetailPage() {
                         }
                         style={{ paddingTop: 12, paddingBottom: 12 }}
                       >
-                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span className="text-sm font-medium text-foreground group-hover:text-primary">
+                        <span lang={lesson.locale} className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <span className="text-sm font-medium text-foreground group-hover:text-primary-text">
                             <span className="mr-2 tabular-nums text-muted-foreground">
                               {index + 1}.
                             </span>

@@ -1,0 +1,136 @@
+/* Mention's PostItemLayout, scaled from a 390pt display. One em is the app's
+   15pt body. The outer gutter is 12pt, the avatar 36pt, the media inset 64pt. */
+.mention-post {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  column-gap: 0.8em;
+  padding: 0.8em;
+  background: var(--mention-panel, var(--background));
+  color: var(--foreground);
+  font-size: calc(100cqw / 26);
+  line-height: 1.333;
+  text-align: left;
+  letter-spacing: normal;
+}
+
+.mention-post + .mention-post {
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.mention-author {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface);
+  align-self: start;
+  grid-row: 1 / 3;
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.mention-author img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mention-post header {
+  display: flex;
+  gap: 0.33em;
+  align-items: center;
+  line-height: 1.2;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.mention-post strong,
+.mention-post header span:first-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mention-post strong {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.mention-post header svg:not(:last-child) {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: var(--foreground);
+}
+
+.mention-post header svg:last-child {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-inline: auto 0.333em;
+}
+
+.mention-post p {
+  margin-top: 0.267em;
+  padding-right: 1.35em;
+  overflow-wrap: anywhere;
+}
+
+.mention-media,
+.mention-post-actions {
+  grid-column: 1 / -1;
+  margin: 0.8em 0 0 3.467em;
+}
+
+.mention-media {
+  width: calc(100% - 3.467em);
+  max-height: 30em;
+  object-fit: cover;
+  border-radius: 1em;
+}
+
+.mention-post-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  height: 1.6em;
+  color: var(--muted-foreground);
+}
+
+.mention-post-actions span {
+  font-size: 0.867em;
+  margin-left: -0.615em;
+}
+
+.mention-post-actions :is(i, svg) {
+  width: 1.333em;
+  height: 1.333em;
+}
+
+.mention-post-actions i {
+  display: block;
+  background-color: currentColor;
+  mask: var(--glyph) center / contain no-repeat;
+}
+
+/* Bloom runtime glyphs used by Mention, not exported by the React package yet. */
+.mention-like {
+  --glyph: url("../../assets/mention/glyphs/threads_like.svg");
+}
+.mention-reply {
+  --glyph: url("../../assets/mention/glyphs/threads_reply.svg");
+}
+.mention-translate {
+  --glyph: url("../../assets/mention/glyphs/translate.svg");
+}
+.mention-repost {
+  --glyph: url("../../assets/mention/glyphs/resharepano.svg");
+}
+.mention-send {
+  --glyph: url("../../assets/mention/glyphs/directprism.svg");
+}
+.mention-save {
+  --glyph: url("../../assets/mention/glyphs/saveprism.svg");
+  margin-left: auto;
+}

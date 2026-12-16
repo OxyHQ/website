@@ -1,4 +1,4 @@
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { Navigate } from '../../lib/navigation';
 import { buildDocsHref, getPackage, getPage, resolveVersion } from '../../content/docs-loader';
 import { DocsApiBody } from './DocsApiBody';
@@ -11,24 +11,16 @@ import { resolveDocsRoute } from './resolveDocsRoute';
 
 export default function DocsPage() {
   const params = useParams<DocsRouteParams>();
-  const location = useLocation();
-
-  // `/developers/docs/api[/:version]` — Scalar-rendered REST reference.
-  const onApiRoute = location.pathname.startsWith('/developers/docs/api');
-
-  if (onApiRoute) {
+  // Only the dedicated REST routes omit :package, including their locale-prefixed mirrors.
+  if (params.package === undefined) {
     const apiPkg = getPackage('api');
     const requestedVersion = typeof params.version === 'string' ? params.version : '';
     const resolvedVersion = apiPkg ? resolveVersion(apiPkg, requestedVersion) : undefined;
     const version = resolvedVersion?.version ?? apiPkg?.latestVersion ?? 'main';
-    // Scalar renders its own tag/operation/search sidebar inside ApiReference,
-    // so we mount this route without our own sidebar — otherwise we ship two
-    // nav rails plus the surrounding shell aside and Scalar gets squeezed
-    // into a ~750px column with empty bands on either side.
     return (
       <DocsShell
-        sections={null}
-        hideSidebar
+        sections={buildSidebar(apiPkg, resolvedVersion)}
+        wideContent
         eyebrow="REST API"
         title="API Reference"
         pkg={apiPkg}
