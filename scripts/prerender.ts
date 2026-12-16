@@ -44,20 +44,31 @@
 import { readFile, writeFile, mkdir, stat, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { build as viteBuild } from 'vite';
 import { fetchPrerender } from './prerender-fetch';
 import {
-  NEWSROOM_FIRST_PAINT_LOGO,
+  MAX_PROSE_CHARS,
+  appShellDocument,
+  applyHtmlLang,
+  firstPaintFooter,
+  firstPaintHeader,
+  injectFirstPaint,
+  injectHead,
+  limitProse,
+  stripExistingMeta,
+} from './prerender-document';
+import {
   renderNewsroomFirstPaintTheme,
   renderNewsroomCardFirstPaintThemes,
 } from './newsroom-first-paint-theme';
+import { NEWSROOM_FIRST_PAINT_LOGO } from './newsroom-first-paint-logo';
 import { parseFrontmatter, stripFrontmatter } from './mdx-frontmatter';
 import { buildStatementRoutes, readStatementFiles } from './statements-routes';
 import { renderFaircoinParticipation } from './faircoin-participation-prerender';
 import { faircoinParticipationRoute } from '../src/lib/faircoin-participation-routes';
 import { localizedSeoCopy } from './localized-seo';
-import { appSeoDescription, PRODUCT_SITES } from '../src/data/productSites';
-import { navTextFrom } from '../src/data/navCopy';
+import { appSeoDescription } from '../src/data/productSites';
 import {
   assertDeploymentFileBudget,
   countDeploymentFiles,
@@ -78,10 +89,8 @@ import { splitPageHtml } from './page-html.ts';
 import { loadPageStyles } from './page-styles.ts';
 import { buildLlmsFull, LLMS_PRODUCT_PATHS, type LlmsPage } from './llms-full.ts';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
-import { canonicalHref } from '../src/lib/canonicalPath';
 import { MENTION_DESCRIPTION, MENTION_TITLE } from '../src/components/mention/copy';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
-import type { AppColorName } from '@oxy.so/bloom/color-presets';
 import { newsroomThemeFor } from '../src/lib/newsroom-theme';
 import { INITIAL_NEWSROOM_ARTICLE_COUNT, orderNewsroomSummaries } from '../src/lib/newsroom-index';
 import { buildRedirectsFile } from './redirects.ts';
@@ -100,13 +109,7 @@ import { escapeHtml } from './escape-html';
 import type { SeoData } from '../src/lib/seo';
 import type { SEOLocaleSeed } from '../src/entry-server';
 import type { RenderedPage } from '../src/entry-pages';
-import {
-  DEFAULT_LOCALE,
-  SUPPORTED_LOCALES,
-  interpolate,
-  isRtlLocale,
-  type Locale,
-} from '../src/lib/i18n/types';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, interpolate, type Locale } from '../src/lib/i18n/types';
 import en, { type Translations } from '../src/lib/i18n/locales/en';
 import { HOME_HERO_POSTER_SIZES, HOME_HERO_POSTER_SRCSET } from '../src/lib/homeFirstPaint';
 import { HORIZON_SEO } from '../src/data/ecosystem/map';
@@ -137,6 +140,7 @@ import {
   renderNewsroomIndexBootstrapTemplate,
 } from './newsroom-prerender';
 import { buildNewsroomRss } from './newsroom-feed';
+import { renderNewsroomPostDocument } from './newsroom-document';
 import { buildNewsroomCollectionStructuredData } from '../src/lib/newsroomSeo';
 import {
   careerEmploymentLabel,
@@ -331,6 +335,80 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
     renderStructuredData: mod.renderStructuredData,
     renderPage: mod.renderPage,
   };
+}
+
+/* ── Newsroom edge renderer ───────────────────────────────────────── */
+
+const NEWSROOM_EDGE_BUNDLE = path.join(WEBSITE_ROOT, 'dist-edge', 'newsroom-edge.generated.js');
+
+type NewsroomEdgeBundle = {
+  renderNewsroomPostPage: (request: {
+    appShell: string;
+    post: NewsroomApiPost;
+    locale?: Locale;
+    localeSeed: SEOLocaleSeed[];
+    seoData: SeoData | null;
+  }) => Promise<string>;
+};
+
+let newsroomEdgeBundle: Promise<NewsroomEdgeBundle> | undefined;
+let edgeMatches = 0;
+
+/**
+ * The bundle `functions/_middleware.ts` renders a post published after this
+ * deploy with. Missing is a failed build: deploying without it would not fail
+ * (Wrangler bundles the middleware from it, and would stop at its absence) but
+ * a stale copy would quietly serve documents this build no longer writes.
+ */
+function loadNewsroomEdgeBundle(): Promise<NewsroomEdgeBundle> {
+  newsroomEdgeBundle ??= (async () => {
+    if (!existsSync(NEWSROOM_EDGE_BUNDLE)) {
+      throw new Error(
+        '[prerender] dist-edge/newsroom-edge.generated.js is missing — run `bun scripts/build-newsroom-edge.ts` first',
+      );
+    }
+    return (await import(pathToFileURL(NEWSROOM_EDGE_BUNDLE).href)) as NewsroomEdgeBundle;
+  })();
+  return newsroomEdgeBundle;
+}
+
+/**
+ * Prove, for every Newsroom document this build writes, that the edge renderer
+ * writes the same bytes from the same post. A post published tomorrow is served
+ * from that bundle, so a build whose bundle drifted from its own output (a
+ * dependency resolved differently in the Worker build, say) fails here and not
+ * in front of a crawler.
+ */
+async function assertEdgeRendersSameDocument(
+  job: RenderJob,
+  html: string,
+  shell: string,
+  localeSeed: SEOLocaleSeed[],
+  seoData: SeoData | null,
+): Promise<void> {
+  const slug = job.seo.canonicalPath.slice('/newsroom/'.length);
+  const post = newsroomSources.get(`${job.locale ?? ''}:${slug}`);
+  // A mirror the API did not serve a post for has no source to compare.
+  if (!post) return;
+  const edge = await loadNewsroomEdgeBundle();
+  const fromEdge = await edge.renderNewsroomPostPage({
+    appShell: appShellDocument(shell),
+    post,
+    locale: job.locale,
+    localeSeed,
+    seoData,
+  });
+  if (fromEdge === html) {
+    edgeMatches++;
+    return;
+  }
+  let at = 0;
+  while (at < html.length && html[at] === fromEdge[at]) at++;
+  throw new Error(
+    `the edge renderer writes a different document for ${job.url} (first difference at ${at}):\n` +
+      `  build: ${JSON.stringify(html.slice(Math.max(0, at - 40), at + 80))}\n` +
+      `  edge:  ${JSON.stringify(fromEdge.slice(Math.max(0, at - 40), at + 80))}`,
+  );
 }
 
 /* ── Static route SEO props ───────────────────────────────────────── */
@@ -735,6 +813,12 @@ interface NewsroomApiResponse {
   posts: NewsroomApiPost[];
 }
 
+/**
+ * The posts exactly as the API served them, by locale and slug: what the edge
+ * renderer is given for the same post, to prove it writes the same document.
+ */
+const newsroomSources = new Map<string, NewsroomApiPost>();
+
 async function fetchNewsroomPosts(locale?: Locale): Promise<NewsroomApiPost[]> {
   try {
     const res = await fetchPrerender(locale ? `${NEWSROOM_API}&locale=${locale}` : NEWSROOM_API);
@@ -743,7 +827,9 @@ async function fetchNewsroomPosts(locale?: Locale): Promise<NewsroomApiPost[]> {
       return [];
     }
     const data = (await res.json()) as NewsroomApiResponse;
-    return data.posts.filter((p) => (p.status ?? 'published') === 'published' && p.slug);
+    const posts = data.posts.filter((p) => (p.status ?? 'published') === 'published' && p.slug);
+    for (const post of posts) newsroomSources.set(`${locale ?? ''}:${post.slug}`, post);
+    return posts;
   } catch (err) {
     console.warn('[prerender] newsroom fetch failed:', (err as Error).message);
     return [];
@@ -1483,125 +1569,16 @@ async function loadShellHtml(): Promise<string> {
 }
 
 /**
- * Tag-level regex set for the head fragments we override. Static tags
- * outside this set (favicon, manifest, preconnects, host-meta and
- * theme-fouc inline scripts, structured data) stay in place — they're shared across
- * every page and don't depend on the route.
+ * Every capped page is reported at the end of the build — a bound nothing
+ * announces reads as full coverage to whoever looks next. The cut itself is
+ * `limitProse`, shared with the edge.
  */
-const STRIP_PATTERNS: ReadonlyArray<RegExp> = [
-  /<title[^>]*>[\s\S]*?<\/title>\s*/gi,
-  /<meta\b[^>]*\sname=["']description["'][^>]*>\s*/gi,
-  /<meta\b[^>]*\sproperty=["']og:[^"']*["'][^>]*>\s*/gi,
-  /<meta\b[^>]*\sname=["']twitter:[^"']*["'][^>]*>\s*/gi,
-  /<link\b[^>]*\srel=["']canonical["'][^>]*>\s*/gi,
-  /<link\b[^>]*\srel=["']alternate["'][^>]*hreflang=[^>]*>\s*/gi,
-  /<meta\b[^>]*\sproperty=["']article:[^"']*["'][^>]*>\s*/gi,
-  /<meta\b[^>]*\sname=["']robots["'][^>]*>\s*/gi,
-];
-
-function stripExistingMeta(shell: string): string {
-  let out = shell;
-  for (const pattern of STRIP_PATTERNS) out = out.replace(pattern, '');
-  return out;
-}
-
-/**
- * Localize the shell's `<html lang dir>` for a locale mirror.
- *
- * `<SEO>` sets these via helmet's `htmlAttributes`, but the prerender only
- * splices `<title>/<meta>/<link>` into the static shell — attributes on the
- * `<html>` element itself are not part of that fragment. Without this a
- * prerendered `/es/...` page ships `lang="en"`, which is what crawlers and
- * screen readers read before hydration.
- */
-function applyHtmlLang(shell: string, locale: Locale): string {
-  const dir = isRtlLocale(locale) ? 'rtl' : 'ltr';
-  return shell.replace(/<html\b[^>]*>/i, (tag) =>
-    tag
-      .replace(/\slang=(["'])[^"']*\1/i, ` lang="${locale}"`)
-      .replace(/\sdir=(["'])[^"']*\1/i, ` dir="${dir}"`),
-  );
-}
-
-/**
- * How much prose one document may carry.
- *
- * The generated API references are the reason there is a limit at all: one
- * typedoc class page is 200 kB of markdown and renders to nearly a megabyte of
- * HTML, which is a disproportionate thing to send ahead of a bundle that will
- * replace it. The cut is on a blank line so it never lands mid-sentence, and
- * every capped page is reported at the end of the build — a bound nothing
- * announces reads as full coverage to whoever looks next.
- */
-const MAX_PROSE_CHARS = 40_000;
 const cappedRoutes: Array<{ url: string; chars: number }> = [];
 
 function capProse(markdown: string, url: string): string {
-  if (markdown.length <= MAX_PROSE_CHARS) return markdown;
-  const head = markdown.slice(0, MAX_PROSE_CHARS);
-  const boundary = head.lastIndexOf('\n\n');
-  cappedRoutes.push({ url, chars: markdown.length });
-  return boundary > MAX_PROSE_CHARS / 2 ? head.slice(0, boundary) : head;
-}
-
-/**
- * Put a route's content inside `#root`. `src/main.tsx` lifts the wrapper out
- * beside the root before React mounts, so the reader keeps it until the route
- * has painted.
- */
-function injectFirstPaint(
-  shell: string,
-  view: string,
-  bootstrap = '',
-  isHome = false,
-  newsroomTheme?: AppColorName,
-): string {
-  const root = '<div id="root"></div>';
-  const idx = shell.indexOf(root);
-  if (idx < 0) throw new Error('[prerender] shell missing an empty #root container');
-  const theme = newsroomTheme ? ` data-newsroom-first-paint-theme="${newsroomTheme}"` : '';
-  // The home marker is also what `HomeHero` and the FairCoin edge rewrite read.
-  const kind = isHome ? 'home" data-home-first-paint="' : 'page';
-  const firstPaint = view ? `<div data-site-first-paint="${kind}"${theme}>${view}</div>` : '';
-  return `${shell.slice(0, idx)}<div id="root">${firstPaint}</div>${bootstrap}${shell.slice(idx + root.length)}`;
-}
-
-function firstPaintHeader(
-  copy: Translations,
-  logo = '<img src="/logo-mark.svg" width="28" height="28" alt="">',
-): string {
-  const links = (
-    [
-      ['About', '/company'],
-      ['Platform', '/apps'],
-      ['AI', '/ai'],
-      ['Resources', '/developers'],
-      ['Newsroom', '/newsroom'],
-    ] as const
-  )
-    .map(
-      ([label, to]) =>
-        `<li><a href="${canonicalHref(to)}">${escapeHtml(navTextFrom(copy.nav, label))}</a></li>`,
-    )
-    .join('');
-  return `<div class="first-paint-banner bg-primary text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.navbar.bannerDefault)} <span aria-hidden="true">→</span></a></div>
-    <header class="first-paint-header">
-      <nav class="container relative flex min-h-12 items-center">
-        <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.navbar.homepage)}">${logo}</a>
-        <ul class="first-paint-nav hidden items-center gap-1 lg:flex">${links}</ul>
-      </nav>
-    </header>`;
-}
-
-/**
- * The footer's product links, for the documents whose static view is prose and
- * not the page's component tree (which carries the whole footer).
- */
-function firstPaintFooter(copy: Translations): string {
-  const links = PRODUCT_SITES.map(
-    ({ name, url }) => `<li><a href="${url}">${escapeHtml(name)}</a></li>`,
-  ).join('');
-  return `<footer class="container py-10 text-sm text-muted-foreground"><h2 class="pb-2 font-medium text-primary-text">${escapeHtml(copy.footer.columns.products)}</h2><ul class="flex flex-wrap gap-x-4 gap-y-2">${links}</ul></footer>`;
+  const { text, capped } = limitProse(markdown);
+  if (capped) cappedRoutes.push({ url, chars: markdown.length });
+  return text;
 }
 
 /** The slug of a legal document with a source in `content/legal/`, from its bare path. */
@@ -1622,24 +1599,6 @@ function renderBody(body: PageBody, url: string, renderMarkdownBody: RenderMarkd
     `<div class="mt-10">${renderMarkdownBody(capProse(body.markdown.replace(/^\s*# .*\n/, ''), url))}</div>`,
   ];
   return `<main><article class="mx-auto w-full max-w-[46rem] px-4 py-16">${parts.join('')}</article></main>`;
-}
-
-/**
- * Mark every spliced tag `data-static-seo`. The app renders its own `<title>`,
- * OG and Twitter tags once React mounts, and it drops the marked ones at boot
- * — without the marker a prerendered page serves two of each to any crawler
- * that runs JavaScript.
- */
-function markStaticSeo(headHtml: string): string {
-  return headHtml.replace(/<(title|meta|link|script)\b/gi, '<$1 data-static-seo');
-}
-
-/** `assets` stay for the life of the document; only the SEO tags are replaced. */
-function injectHead(shell: string, headHtml: string, assets = ''): string {
-  const idx = shell.indexOf('</head>');
-  if (idx < 0) throw new Error('[prerender] shell missing </head>');
-  const head = [markStaticSeo(headHtml), assets].filter(Boolean).join('\n    ');
-  return `${shell.slice(0, idx)}    ${head}\n  ${shell.slice(idx)}`;
 }
 
 function assertSafeRoutePath(routePath: string): string {
@@ -1783,6 +1742,31 @@ async function writeRoute(
     // CMS SEO is keyed on the bare canonical path — a locale mirror shares the
     // same entry rather than looking up a `/es/...` key that does not exist.
     const seoData = await fetchSeoData(job.seo.canonicalPath);
+    if (job.prerenderKind === 'newsroom-post') {
+      // The one document builder the Pages edge also calls for a post published
+      // after this deploy; see `newsroom-document.ts`.
+      const { html, capped } = renderNewsroomPostDocument({
+        appShell: appShellDocument(shell),
+        route: job,
+        locale: job.locale,
+        copy:
+          job.locale && job.locale !== DEFAULT_LOCALE
+            ? (await import(`../src/lib/i18n/locales/${job.locale}.ts`)).default
+            : en,
+        localeSeed,
+        seoData,
+        logo: NEWSROOM_FIRST_PAINT_LOGO,
+        renderers: ssr,
+      });
+      if (capped) {
+        cappedRoutes.push({ url: job.url, chars: job.body?.markdown.length ?? 0 });
+      }
+      await assertEdgeRendersSameDocument(job, html, shell, localeSeed, seoData);
+      const outFile = pathToFile(job.url);
+      await mkdir(path.dirname(outFile), { recursive: true });
+      await writeFile(outFile, html, 'utf8');
+      return true;
+    }
     const { head } = ssr.renderSEO(job.seo, seoData, { locale: job.locale, locales: localeSeed });
     if (!head) {
       console.warn(`[prerender] empty head for ${job.url}`);
@@ -2079,13 +2063,7 @@ async function writeNewsroomFeed(routes: readonly RouteEntry[]): Promise<void> {
 async function writeFallbackDocuments(shell: string): Promise<void> {
   const bare = stripExistingMeta(shell);
 
-  const appShell = injectHead(
-    bare,
-    [
-      '<title>Oxy</title>',
-      '<meta name="description" content="Oxy, an ecosystem of ethical technology.">',
-    ].join('\n    '),
-  );
+  const appShell = appShellDocument(shell);
   await writeFile(path.join(DIST_DIR, 'app-shell.html'), appShell, 'utf8');
 
   const notFoundHead = [
@@ -2136,6 +2114,8 @@ async function main(): Promise<void> {
   if (!existsSync(DIST_DIR)) {
     throw new Error(`[prerender] dist missing at ${DIST_DIR} — run vite build first`);
   }
+  // Before the minutes of rendering, not after them.
+  await loadNewsroomEdgeBundle();
 
   const startTime = Date.now();
 
@@ -2221,6 +2201,9 @@ async function main(): Promise<void> {
 
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
   console.log(`[prerender] wrote ${succeeded} routes (${failed} failed) in ${elapsed}s`);
+  console.log(
+    `[prerender] the edge renderer wrote the same bytes for ${edgeMatches} Newsroom documents`,
+  );
   if (cappedRoutes.length > 0) {
     const worst = cappedRoutes.reduce((a, b) => (b.chars > a.chars ? b : a));
     console.log(

@@ -69,6 +69,34 @@ code runs Cloudflare has already looked for one and not found it. Neither
 fallback document carries a static `<meta name="robots">` — Helmet only manages
 tags it emits, so a baked-in `noindex` would survive React's mount forever.
 
+### A Newsroom post published after the deploy
+
+The build prerenders the posts the CMS had when it ran. A post published or
+edited afterwards has no document, so `/newsroom/<slug>/` fell through to the
+app shell: a crawler or a link preview read a 7 KB page with no title, no Open
+Graph and no text, until the next deploy happened to include it.
+
+`functions/_middleware.ts` now renders it. When a Newsroom detail URL reaches the
+shell, it asks the API for the post (404 is still a real 404, an API failure
+still serves the shell) and calls the document builder the build itself uses,
+`scripts/newsroom-document.ts`: title, description, Open Graph, canonical,
+hreflang, article JSON-LD, the bootstrap template and the article text, in every
+locale the build would have mirrored. The React renderers it needs are bundled
+by `scripts/build-newsroom-edge.ts` into `dist-edge/newsroom-edge.generated.js`
+(about 2 MB, 0.7 MB gzipped) from `src/ssr/newsroomEdge.tsx`, and the middleware
+loads that bundle only when it has a post to render. One edge location keeps the
+result for 60 seconds.
+
+Because the edge and the build run the same builder, they cannot drift in what
+they say about a post; `prerender.ts` checks that the bundle also writes the
+same bytes for every post and locale the build writes, and fails the build if it
+does not. The shell the document is built on is `app-shell.html`, in both.
+
+What stays out of the edge: the sitemap and `newsroom.xml`. `sitemap-pages.xml`
+lists every route of the site, and only the build knows the others, so a post
+published after the deploy appears there at the next deploy. The document
+itself is complete for whoever requests it; only the announcement waits.
+
 **Never add a `200` rewrite to `_redirects` over a prefix that has documents.**
 `scripts/seo-contract.test.ts` fails on any `200` rule in that file at all.
 
