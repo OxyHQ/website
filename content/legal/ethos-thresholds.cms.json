@@ -1,0 +1,68 @@
+{
+ "slug": "legal-ethos-thresholds",
+ "title": "Ethos by Oxy — dynamic thresholds",
+ "description": "The exact rule for the minimum Ethos by Oxy that posting links, messaging people who do not follow you and creating communities ask for. Versioned, with its change log.",
+ "sections": [
+  {
+   "type": "text",
+   "order": 0,
+   "content": "<p><strong>Version 1.0</strong> — rule version date 14 December 2026; published on oxy.so and last updated 16 December 2026 (Europe/Madrid). Public document. This page is the exact rule for the minimum Ethos by Oxy that a few extras ask for. Anything that cites this page (the Terms, a statement of reasons under Digital Services Act art. 14) should cite the section number and the version date. Published by <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p><p>The numbers on this page are the constants the code applies, and <a href=\"https://api.oxy.so/ethos/thresholds\">https://api.oxy.so/ethos/thresholds</a> serves them live.</p>",
+   "heading": "Ethos by Oxy — dynamic thresholds"
+  },
+  {
+   "type": "text",
+   "order": 1,
+   "content": "<p>A few <strong>extras</strong> ask for a minimum Ethos: posting links, messaging people who do not follow you, and creating communities. The minimum is not a fixed number. It is a percentile of the Ethos of the people who are active, so it follows the community instead of being set by hand, and it is bounded so it cannot run away.</p><p><strong>Posting is not an extra.</strong> An account can always post while its Ethos is 0 or more, whatever the thresholds are. An account starts at Ethos 0 and is never locked out of posting by this rule. Only an Ethos <strong>below 0</strong> closes posting.</p>",
+   "heading": "1. What it decides"
+  },
+  {
+   "type": "text",
+   "order": 2,
+   "content": "<p>For each extra, once a day:</p><p><code>threshold = clamp( percentile_p( Ethos of active accounts ), floor, cap )</code></p><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody><tr><td>Active account</td><td>A local, active, personal account (not archived, not an organization or a managed project, not a federated account) with a session used in the last <strong>30 days</strong>.</td></tr><tr><td>Ethos of an account</td><td>Its signed balance in the Ethos ledger. An account the ledger has never touched counts at 0.</td></tr><tr><td><code>percentile_p</code></td><td>The smallest balance that at least <code>p</code>% of active accounts are at or below (a discrete percentile: SQL <code>percentile_disc(p/100)</code>).</td></tr><tr><td><code>floor</code></td><td><strong>0</strong>. A threshold is never below 0.</td></tr><tr><td><code>cap</code></td><td>The most a threshold can ask for, however the distribution moves.</td></tr><tr><td><code>clamp(x, floor, cap)</code></td><td><code>x</code> held between <code>floor</code> and <code>cap</code>.</td></tr></tbody></table><table><thead><tr><th>Extra</th><th><code>p</code> (percentile)</th><th><code>cap</code></th></tr></thead><tbody><tr><td>Links</td><td>20 (above the bottom 20% of active accounts)</td><td>5</td></tr><tr><td>Messaging people who do not follow you</td><td>30 (above the bottom 30%)</td><td>10</td></tr><tr><td>Creating communities</td><td>40 (above the bottom 40%)</td><td>20</td></tr></tbody></table><p>An account may use an extra when its Ethos is <strong>at or above</strong> the threshold for that extra.</p>",
+   "heading": "2. The formula"
+  },
+  {
+   "type": "text",
+   "order": 3,
+   "content": "<ul><li><strong>At most 1 point per day.</strong> However far the percentile moves, the threshold moves toward it by at most 1 in a daily run, up or down.</li><li><strong>Not on a small population.</strong> With fewer than <strong>1,000</strong> active accounts the run moves nothing.</li><li><strong>At most one run a day.</strong> A second run within 20 hours is refused.</li><li><strong>Constants are code.</strong> The numbers on this page are changed only by a published change of this page, never by a setting.</li></ul>",
+   "heading": "3. Bounds that keep it predictable"
+  },
+  {
+   "type": "text",
+   "order": 4,
+   "content": "<ul><li>A <strong>decrease applies immediately</strong>.</li><li>A <strong>raise is announced first.</strong> It is stored as <em>pending</em>, with the date it takes effect, <strong>7 days</strong> after the announcement. Until that date the threshold in force is unchanged, and the live endpoint and each person's standing show the pending value and its date.</li><li>When a raise is announced, every active account that would lose an extra (its Ethos is at or above the threshold in force and below the pending value) is <strong>notified</strong> in Oxy, once per announcement, with the new minimum, its own Ethos and the date.</li><li>A raise already announced is never made higher or later: if the percentile falls back, the pending value is lowered (keeping its date) or dropped.</li><li>A raise that comes due while Ethos scoring is off is not applied: it is announced again from the day scoring resumes, with a new 7 days.</li></ul>",
+   "heading": "4. The notice for a raise"
+  },
+  {
+   "type": "text",
+   "order": 5,
+   "content": "<p>While the 20th, 30th and 40th percentiles of active accounts are <strong>0</strong>, every threshold is 0, and an account at exactly 0 has every extra: nothing changes for it.</p><p>The percentile rises above 0 only when <strong>less than that share of active accounts is at or below 0</strong>: for example, when fewer than 30% of active accounts are at 0 or below, the 30th percentile is above 0. From then on an account at exactly 0 would lose the extras whose threshold is above 0, after the 7-day notice, and keep posting. It regains an extra by earning Ethos up to the threshold. An account <strong>below 0</strong> has no extra and cannot post, as before.</p>",
+   "heading": "5. An account at exactly 0"
+  },
+  {
+   "type": "text",
+   "order": 6,
+   "content": "<p>Nothing on this page binds anyone. The daily run measures and records what the formula would say, but moves no threshold and notifies nobody, and the standing read answers that every extra is open and posting is allowed. The same holds if the settings cannot be read.</p>",
+   "heading": "6. While Ethos scoring is off"
+  },
+  {
+   "type": "text",
+   "order": 7,
+   "content": "<ul><li><strong>Live:</strong> <a href=\"https://api.oxy.so/ethos/thresholds\">https://api.oxy.so/ethos/thresholds</a> (public, no personal data): the thresholds in force and pending with their dates, the formula parameters above, and when it was last measured.</li><li><strong>History:</strong> every daily run is recorded, including the runs that changed nothing: the measured percentile, the target after the bounds, and the action taken.</li></ul>",
+   "heading": "7. Where the numbers are"
+  },
+  {
+   "type": "text",
+   "order": 8,
+   "content": "<p>A person who disagrees with their standing can appeal it; a jury of other people reviews it. The threshold itself is a rule applied to everyone alike, not a decision about a person.</p>",
+   "heading": "8. Appeals"
+  },
+  {
+   "type": "text",
+   "order": 9,
+   "content": "<ul><li><strong>16 December 2026</strong> — published on oxy.so at this address, in English, Spanish and Catalan. The rule is unchanged from version 1.0.</li><li><strong>14 December 2026</strong> — version 1.0, first published.</li></ul><p>Changes to this page are listed here with their date.</p>",
+   "heading": "9. Version history"
+  }
+ ],
+ "promptPhrases": []
+}

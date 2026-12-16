@@ -1,0 +1,69 @@
+{
+  "slug": "legal-ethos-thresholds",
+  "locale": "es",
+  "sourceHash": "dfdaed23e232da43d9d543de305f706494296f978b30340b6314ee35d84a5d46",
+  "title": "Ethos de Oxy — umbrales dinámicos",
+  "description": "La regla exacta del mínimo de Ethos de Oxy que piden publicar enlaces, enviar mensajes a personas que no te siguen y crear comunidades. Con versión y historial de cambios.",
+  "sections": [
+    {
+      "type": "text",
+      "order": 0,
+      "content": "<p><strong>Versión 1.0</strong> — fecha de versión de la regla: 14 de diciembre de 2026; publicada en oxy.so y actualizada por última vez el 16 de diciembre de 2026 (Europe/Madrid). Documento público. Esta página es la regla exacta del mínimo de Ethos de Oxy que piden algunas funciones adicionales. Todo lo que cite esta página (los Términos, una exposición de motivos conforme al art. 14 de la Ley de Servicios Digitales) debe citar el número de sección y la fecha de versión. Publicada por <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p><p>Los números de esta página son las constantes que aplica el código, y <a href=\"https://api.oxy.so/ethos/thresholds\">https://api.oxy.so/ethos/thresholds</a> los sirve en directo.</p>",
+      "heading": "Ethos de Oxy — umbrales dinámicos"
+    },
+    {
+      "type": "text",
+      "order": 1,
+      "content": "<p>Algunas <strong>funciones adicionales</strong> piden un Ethos mínimo: publicar enlaces, enviar mensajes a personas que no te siguen y crear comunidades. El mínimo no es un número fijo. Es un percentil del Ethos de las personas que están activas, de modo que sigue a la comunidad en lugar de fijarse a mano, y está acotado para que no se descontrole.</p><p><strong>Publicar no es una función adicional.</strong> Una cuenta siempre puede publicar mientras su Ethos sea 0 o más, sean cuales sean los umbrales. Una cuenta empieza con Ethos 0 y esta regla nunca le impide publicar. Solo un Ethos <strong>inferior a 0</strong> cierra la publicación.</p>",
+      "heading": "1. Qué decide"
+    },
+    {
+      "type": "text",
+      "order": 2,
+      "content": "<p>Para cada función adicional, una vez al día:</p><p><code>umbral = acotar( percentil_p( Ethos de las cuentas activas ), suelo, tope )</code></p><table><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody><tr><td>Cuenta activa</td><td>Una cuenta personal local y activa (no archivada, que no sea una organización ni un proyecto gestionado, ni una cuenta federada) con una sesión usada en los últimos <strong>30 días</strong>.</td></tr><tr><td>Ethos de una cuenta</td><td>Su saldo con signo en el libro de Ethos. Una cuenta que el libro nunca ha tocado cuenta como 0.</td></tr><tr><td><code>percentil_p</code></td><td>El menor saldo tal que al menos el <code>p</code> % de las cuentas activas tiene un saldo igual o inferior (un percentil discreto: <code>percentile_disc(p/100)</code> de SQL).</td></tr><tr><td><code>suelo</code></td><td><strong>0</strong>. Un umbral nunca es inferior a 0.</td></tr><tr><td><code>tope</code></td><td>Lo máximo que puede pedir un umbral, por mucho que se mueva la distribución.</td></tr><tr><td><code>acotar(x, suelo, tope)</code></td><td><code>x</code> mantenido entre <code>suelo</code> y <code>tope</code>.</td></tr></tbody></table><table><thead><tr><th>Función adicional</th><th><code>p</code> (percentil)</th><th><code>tope</code></th></tr></thead><tbody><tr><td>Enlaces</td><td>20 (por encima del 20 % inferior de las cuentas activas)</td><td>5</td></tr><tr><td>Enviar mensajes a personas que no te siguen</td><td>30 (por encima del 30 % inferior)</td><td>10</td></tr><tr><td>Crear comunidades</td><td>40 (por encima del 40 % inferior)</td><td>20</td></tr></tbody></table><p>Una cuenta puede usar una función adicional cuando su Ethos es <strong>igual o superior</strong> al umbral de esa función.</p>",
+      "heading": "2. La fórmula"
+    },
+    {
+      "type": "text",
+      "order": 3,
+      "content": "<ul><li><strong>Como máximo 1 punto al día.</strong> Por lejos que se mueva el percentil, el umbral se mueve hacia él como máximo 1 en una ejecución diaria, al alza o a la baja.</li><li><strong>No sobre una población pequeña.</strong> Con menos de <strong>1.000</strong> cuentas activas, la ejecución no mueve nada.</li><li><strong>Como máximo una ejecución al día.</strong> Se rechaza una segunda ejecución en menos de 20 horas.</li><li><strong>Las constantes son código.</strong> Los números de esta página solo cambian mediante un cambio publicado de esta página, nunca mediante un ajuste.</li></ul>",
+      "heading": "3. Límites que lo hacen predecible"
+    },
+    {
+      "type": "text",
+      "order": 4,
+      "content": "<ul><li>Una <strong>bajada se aplica de inmediato</strong>.</li><li>Una <strong>subida se anuncia antes.</strong> Se guarda como <em>pendiente</em>, con la fecha en que entra en vigor, <strong>7 días</strong> después del anuncio. Hasta esa fecha el umbral en vigor no cambia, y el punto de acceso en directo y la situación de cada persona muestran el valor pendiente y su fecha.</li><li>Cuando se anuncia una subida, se <strong>notifica</strong> en Oxy a toda cuenta activa que perdería una función adicional (su Ethos es igual o superior al umbral en vigor e inferior al valor pendiente), una vez por anuncio, con el nuevo mínimo, su propio Ethos y la fecha.</li><li>Una subida ya anunciada nunca se hace mayor ni posterior: si el percentil retrocede, el valor pendiente se reduce (manteniendo su fecha) o se descarta.</li><li>Una subida que vence mientras la puntuación de Ethos está desactivada no se aplica: se anuncia de nuevo desde el día en que se reanude la puntuación, con 7 días nuevos.</li></ul>",
+      "heading": "4. El aviso previo a una subida"
+    },
+    {
+      "type": "text",
+      "order": 5,
+      "content": "<p>Mientras los percentiles 20, 30 y 40 de las cuentas activas sean <strong>0</strong>, todos los umbrales son 0 y una cuenta con exactamente 0 tiene todas las funciones adicionales: para ella nada cambia.</p><p>El percentil sube por encima de 0 solo cuando <strong>menos de esa proporción de las cuentas activas tiene 0 o menos</strong>: por ejemplo, cuando menos del 30 % de las cuentas activas tiene 0 o menos, el percentil 30 es superior a 0. A partir de ahí, una cuenta con exactamente 0 perdería las funciones adicionales cuyo umbral sea superior a 0, tras el aviso de 7 días, y seguiría pudiendo publicar. Recupera una función adicional ganando Ethos hasta alcanzar el umbral. Una cuenta <strong>por debajo de 0</strong> no tiene ninguna función adicional y no puede publicar, como hasta ahora.</p>",
+      "heading": "5. Una cuenta con exactamente 0"
+    },
+    {
+      "type": "text",
+      "order": 6,
+      "content": "<p>Nada de esta página obliga a nadie. La ejecución diaria mide y registra lo que diría la fórmula, pero no mueve ningún umbral y no notifica a nadie, y la lectura de la situación responde que todas las funciones adicionales están abiertas y que se puede publicar. Lo mismo ocurre si no se pueden leer los ajustes.</p>",
+      "heading": "6. Mientras la puntuación de Ethos está desactivada"
+    },
+    {
+      "type": "text",
+      "order": 7,
+      "content": "<ul><li><strong>En directo:</strong> <a href=\"https://api.oxy.so/ethos/thresholds\">https://api.oxy.so/ethos/thresholds</a> (público, sin datos personales): los umbrales en vigor y pendientes con sus fechas, los parámetros de la fórmula anteriores y cuándo se midió por última vez.</li><li><strong>Historial:</strong> se registra cada ejecución diaria, incluidas las que no cambiaron nada: el percentil medido, el objetivo tras los límites y la acción realizada.</li></ul>",
+      "heading": "7. Dónde están los números"
+    },
+    {
+      "type": "text",
+      "order": 8,
+      "content": "<p>Una persona que no esté de acuerdo con su situación puede recurrirla; la revisa un jurado de otras personas. El umbral en sí es una regla que se aplica a todas las personas por igual, no una decisión sobre una persona.</p>",
+      "heading": "8. Recursos"
+    },
+    {
+      "type": "text",
+      "order": 9,
+      "content": "<ul><li><strong>16 de diciembre de 2026</strong> — publicada en oxy.so en esta dirección, en inglés, español y catalán. La regla no cambia respecto a la versión 1.0.</li><li><strong>14 de diciembre de 2026</strong> — versión 1.0, primera publicación.</li></ul><p>Los cambios de esta página se enumeran aquí con su fecha.</p>",
+      "heading": "9. Historial de versiones"
+    }
+  ]
+}
