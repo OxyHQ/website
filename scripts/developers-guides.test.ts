@@ -26,6 +26,18 @@ describe('developer landing', () => {
         'utf8',
       );
       expect(page.file.startsWith(`${kit.id}/`)).toBe(true);
+      if (kit.id === 'services') {
+        // The current guide specifies the React major. Its installation instructions
+        // ship in the README of that release, since Services 17 only ships Bloom UI.
+        const manifest = new URL(import.meta.resolve('@oxy.so/services/package.json'));
+        const { version } = JSON.parse(readFileSync(manifest, 'utf8'));
+        const major = version.split('.')[0];
+        expect(source).toContain(`React and Expo apps stay on \`@oxy.so/services\` ${major}.x`);
+        expect(kit.packages).toBe(`@oxy.so/services@${major} @oxy.so/core`);
+        const setup = readFileSync(new URL('README.md', manifest), 'utf8');
+        expect(setup.split('\n')).toContain('bun add @oxy.so/services @oxy.so/core');
+        return;
+      }
       expect(source.split('\n')).toContain(`bun add ${kit.packages}`);
     });
   }

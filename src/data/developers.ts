@@ -11,9 +11,10 @@ export const developerKits = [
   {
     id: 'services',
     name: 'Expo and React Native',
-    packages: '@oxy.so/services @oxy.so/core',
-    summary: 'Check the native dependencies for your Expo SDK, then wrap your app in OxyProvider.',
-    guide: 'Set up the app SDK',
+    packages: '@oxy.so/services@15 @oxy.so/core',
+    summary:
+      'React and Expo apps use Services 15.x. Install its native peer dependencies before adding OxyProvider. Services 17 and later are for Bloom apps.',
+    guide: 'Check Services compatibility',
     href: '/developers/docs/services/',
   },
   {
