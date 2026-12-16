@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { docsNavigationPrefix } from '../src/components/docs/docsNavigation';
 import { developerKits, signInGuides } from '../src/data/developers';
 import type { SyncedIndex } from './types';
 import synced from '../src/content/_synced/index.json';
@@ -15,6 +16,14 @@ function latestGuide(href: string) {
 }
 
 describe('developer landing', () => {
+  test('localized landings link straight to the shared Docs tree', () => {
+    for (const prefix of ['', '/es', '/ca']) {
+      expect(docsNavigationPrefix(`${prefix}/developers/`)).toBe('');
+      expect(docsNavigationPrefix(`${prefix}/developers/docs/`)).toBe(prefix);
+      expect(docsNavigationPrefix(`${prefix}/developers/docs/api/`)).toBe(prefix);
+    }
+  });
+
   test('sign-in guides resolve to published pages', () => {
     for (const guide of signInGuides) expect(latestGuide(guide.href).file).toBeTruthy();
   });

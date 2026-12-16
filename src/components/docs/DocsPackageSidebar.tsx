@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Search } from '@oxy.so/bloom/search';
 import { GuideSidebar } from './GuideLayout';
 import { useLocation } from 'react-router-dom';
-import { localeFromPath } from '../../lib/i18n/locale-preference';
+import { docsNavigationPrefix } from './docsNavigation';
 import { Link } from '../../lib/navigation';
 import { buildDocsHref, getPackages } from '../../content/docs-loader';
 import type { SyncedPackage, SyncedPage, SyncedVersion } from '../../../scripts/types';
@@ -539,8 +539,7 @@ export function DocsPackageSidebar({
   onCategoryPreview?: (category?: SyncedPackage['category']) => void;
 }) {
   const { pathname } = useLocation();
-  const locale = localeFromPath(pathname);
-  const prefix = locale ? `/${locale}` : '';
+  const prefix = docsNavigationPrefix(pathname);
   const [query, setQuery] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const panelId = useId();

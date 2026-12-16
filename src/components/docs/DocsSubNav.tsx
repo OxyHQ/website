@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
-import { localeFromPath } from '../../lib/i18n/locale-preference';
+import { docsNavigationPrefix } from './docsNavigation';
 import { Link } from '../../lib/navigation';
 import { GuideBar } from './GuideLayout';
 
@@ -44,8 +44,7 @@ const tabs: DocsTab[] = [
 
 export default function DocsSubNav({ overview = false }: { overview?: boolean }) {
   const { pathname } = useLocation();
-  const locale = localeFromPath(pathname);
-  const prefix = locale ? `/${locale}` : '';
+  const prefix = docsNavigationPrefix(pathname);
   const path = pathname.slice(prefix.length).replace(/\/+$/, '');
   const active = tabs.find((tab) => tab.isActive(path));
   const bar = useRef<HTMLElement>(null);
