@@ -724,15 +724,19 @@ export function DocsPackageSidebar({
         )
       }
     >
-      <div ref={searchRef} className="shrink-0">
-        <Search
-          label="Search documentation"
-          accessibilityLabel="Search documentation"
-          placeholder="Quick search…"
-          value={query}
-          onChangeText={setQuery}
-          onClearText={() => setQuery('')}
-        />
+      <div ref={searchRef} className="min-h-9 shrink-0">
+        {/* Bloom's search field needs its browser styles. Keep the static links
+            unobstructed before the client starts or when scripts are blocked. */}
+        {typeof window !== 'undefined' && (
+          <Search
+            label="Search documentation"
+            accessibilityLabel="Search documentation"
+            placeholder="Quick search…"
+            value={query}
+            onChangeText={setQuery}
+            onClearText={() => setQuery('')}
+          />
+        )}
       </div>
       <div className="min-h-0 overflow-y-auto text-sm leading-6" data-docs-sidebar-scroll>
         {query.trim() ? (

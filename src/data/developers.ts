@@ -47,6 +47,7 @@ export const signInGuides = [
 ];
 
 export const developerResources = [
+  { title: 'Bloom color system', href: '/developers/docs/bloom/color-system/' },
   { title: 'Academy', href: '/academy/' },
   { title: 'Changelog', href: '/changelog/' },
   { title: 'System status', href: '/status/' },
