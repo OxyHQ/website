@@ -220,7 +220,7 @@ try {
         27,
         'section-25',
         '24. Payments for merchants and wallets',
-        '14 December 2026',
+        '16 December 2026',
       ],
       ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '14 December 2026'],
     ] as const) {
