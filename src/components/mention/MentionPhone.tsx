@@ -1,11 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import {
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useTransform,
-  type MotionValue,
-} from 'framer-motion';
+import { useLayoutEffect, useRef } from 'react';
+import { motion, useMotionValue, useTransform, type MotionValue } from 'framer-motion';
 import { useTheme } from '@oxy.so/bloom/theme';
 import { RiSearchLine } from '@oxy.so/bloom/icons/RiSearchLine';
 import { RiQuillPenLine } from '@oxy.so/bloom/icons/RiQuillPenLine';
@@ -13,23 +7,52 @@ import { RiWifiLine } from '@oxy.so/bloom/icons/RiWifiLine';
 import { MenuIcon } from '@oxy.so/bloom/icons/MenuIcon';
 import { recipeStyle } from '../brand/recipe-style';
 import phoneFrame from '../../assets/mention/phone.png';
-import avatar from '../../assets/mention/avatar-nate.jpg';
-import { MENTION_POSTS } from './data';
+import { MENTION_POSTS, profiles } from './data';
 import MentionPostCard from './MentionPostCard';
+import { Clips, WatchVideo } from './MentionFilms';
+import SocialStory from './SocialStory';
+import type { useMentionEntrance } from './useMentionEntrance';
+
+function PhoneStatus() {
+  return (
+    <div className="mention-status">
+      <span>9:41</span>
+      <div>
+        <i />
+        <i />
+        <i />
+        <i />
+        <RiWifiLine fill="currentColor" />
+        <b />
+      </div>
+    </div>
+  );
+}
 
 function HomeBar({ offset, animate }: { offset: MotionValue<number>; animate: boolean }) {
-  const [collapsed, collapse] = useState(false);
-  const previous = useRef(0);
-  // The bar follows the reading direction. Accumulate small trackpad events
-  // before switching states, so a tiny reversal won't toggle the bar.
-  useMotionValueEvent(offset, 'change', (next) => {
-    const delta = next - previous.current;
-    if (Math.abs(delta) < 6 && next < 0) return;
-    previous.current = next;
-    collapse(next < 0 && delta < 0);
-  });
+  const bar = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const element = bar.current;
+    if (!element) return;
+    element.dataset.collapsed = 'false';
+    if (!animate) return;
+
+    // Accumulate small trackpad events before changing direction. The bar
+    // follows the Motion value directly, including when the phone resizes.
+    let previous = 0;
+    const update = (next: number) => {
+      const delta = next - previous;
+      if (Math.abs(delta) < 6 && next < 0) return;
+      previous = next;
+      const collapsed = String(next < 0 && delta < 0);
+      if (element.dataset.collapsed !== collapsed) element.dataset.collapsed = collapsed;
+    };
+    update(offset.get());
+    return offset.on('change', update);
+  }, [animate, offset]);
+
   return (
-    <div className="mention-tabbar" data-collapsed={animate && collapsed}>
+    <div className="mention-tabbar" ref={bar}>
       <div className="mention-glass mention-dock">
         <span>
           <i className="mention-home" />
@@ -44,7 +67,7 @@ function HomeBar({ offset, animate }: { offset: MotionValue<number>; animate: bo
           <small>Activity</small>
         </span>
         <span>
-          <img src={avatar} alt="" />
+          <img src={profiles.nate.avatar} alt="" />
           <small>Profile</small>
         </span>
       </div>
@@ -58,43 +81,45 @@ function HomeBar({ offset, animate }: { offset: MotionValue<number>; animate: bo
 export default function MentionPhone({
   progress,
   animate,
+  toolbarMark,
+  device,
+  docked,
 }: {
   progress: MotionValue<number>;
   animate: boolean;
-}) {
+} & Pick<ReturnType<typeof useMentionEntrance>, 'toolbarMark' | 'device' | 'docked'>) {
   const { isDark } = useTheme();
   const screen = useRef<HTMLDivElement>(null);
   const feed = useRef<HTMLDivElement>(null);
-  const stories = useRef<HTMLDivElement>(null);
   const distance = useMotionValue(0);
-  const storyHeight = useMotionValue(0);
-  const rise = useTransform(progress, [0.105, 0.365], ['105svh', '0svh'], {
-    ease: (v) => 1 - (1 - v) ** 3,
-  });
-  const tilt = useTransform(progress, [0.11, 0.36], [-9, 0]);
-  const x = useTransform(progress, [0.11, 0.36], ['-20%', '0%']);
-  const scroll = useTransform(progress, [0.405, 0.99], [0, 1]);
+  const scroll = useTransform(progress, [0.405, 0.9], [0, 1]);
+  const cover = useTransform(progress, [1, 1.035, 1.105], [0, 0.74, 1]);
+  const bezel = useTransform(progress, [3.58, 3.64], [1, 0]);
   const y = useTransform(() => -distance.get() * scroll.get());
-  const tabsY = useTransform(() => Math.max(-storyHeight.get(), y.get()));
+  // Track the actual post offset, including on single-frame scroll jumps.
+  const tabs = useTransform(
+    y,
+    (offset) => `translateY(max(calc(-1 * var(--story-height)), ${offset}px))`,
+  );
+  const manualTabs = useTransform(progress, (p) =>
+    p ? 'translateY(calc(-1 * var(--story-height)))' : 'none',
+  );
 
   // Measure layout heights before the phone's entry rotation. ResizeObserver
   // also catches portrait changes, late font swaps and image decoding.
   useLayoutEffect(() => {
     const viewport = screen.current;
     const list = feed.current;
-    const story = stories.current;
-    if (!viewport || !list || !story || !animate) return;
+    if (!animate || !viewport || !list) return;
     const measure = () => {
       distance.set(Math.max(0, list.offsetHeight - viewport.clientHeight));
-      storyHeight.set(story.offsetHeight);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(viewport);
     observer.observe(list);
-    observer.observe(story);
     measure();
     return () => observer.disconnect();
-  }, [animate, distance, storyHeight]);
+  }, [animate, distance]);
 
   return (
     <motion.div
@@ -104,25 +129,16 @@ export default function MentionPhone({
       data-sample-content
       className="mention-device"
       role="img"
-      aria-label="Example of Mention Home. Stories scroll away, the selected For You tab stays pinned and photo posts move through the feed."
-      style={animate ? { x, y: rise, rotate: tilt } : undefined}
+      tabIndex={-1}
+      aria-label="Mention on mobile. Sample posts, a video in Watch, a question for Alia, translation, coauthors, a Fediverse thread and Clips."
+      style={{ transform: animate ? device : 'none' }}
     >
       <div
         className="mention-display"
         aria-hidden="true"
         style={recipeStyle('ember', isDark ? 'dark' : 'light')}
       >
-        <div className="mention-status">
-          <span>9:41</span>
-          <div>
-            <i />
-            <i />
-            <i />
-            <i />
-            <RiWifiLine fill="currentColor" />
-            <b />
-          </div>
-        </div>
+        <PhoneStatus />
         <div className="mention-toolbar">
           <span className="mention-glass">
             <MenuIcon fill="currentColor" />
@@ -130,13 +146,17 @@ export default function MentionPhone({
           <span className="mention-glass">
             <RiSearchLine fill="currentColor" />
           </span>
-          <i className="mention-symbol" />
+          <motion.i
+            ref={toolbarMark}
+            className="mention-symbol"
+            style={{ opacity: animate ? docked : 1 }}
+          />
           <span className="mention-glass">Ask Alia</span>
         </div>
         <div className="mention-viewport" ref={screen}>
           <motion.div ref={feed} data-mention-posts style={animate ? { y } : undefined}>
             <div className="mention-prompt">
-              <img src={avatar} alt="" />
+              <img src={profiles.nate.avatar} alt="" />
               What's new?
               <i className="mention-attach" />
             </div>
@@ -144,10 +164,13 @@ export default function MentionPhone({
               <MentionPostCard key={post.time} post={post} />
             ))}
           </motion.div>
-          <motion.div className="mention-feed-head" style={animate ? { y: tabsY } : undefined}>
-            <div className="mention-stories" ref={stories}>
+          <motion.div
+            className="mention-feed-head"
+            style={{ transform: animate ? tabs : manualTabs }}
+          >
+            <div className="mention-stories">
               <span>
-                <img src={avatar} alt="" />
+                <img src={profiles.nate.avatar} alt="" />
                 Your story
               </span>
             </div>
@@ -161,8 +184,20 @@ export default function MentionPhone({
           </motion.div>
         </div>
         <HomeBar offset={y} animate={animate} />
+        <motion.div className="mention-watch-backdrop" style={{ opacity: cover }} />
+        <WatchVideo progress={progress} animate={animate} feed={feed} />
+        <SocialStory progress={progress} />
       </div>
-      <img className="absolute inset-0 size-full" src={phoneFrame} alt="" draggable={false} />
+      <Clips progress={progress} animate={animate}>
+        <PhoneStatus />
+      </Clips>
+      <motion.img
+        className="mention-bezel"
+        style={{ opacity: bezel }}
+        src={phoneFrame}
+        alt=""
+        draggable={false}
+      />
     </motion.div>
   );
 }

@@ -1,0 +1,224 @@
+.mention-watch-backdrop {
+  position: absolute;
+  inset: 6.6% 0 0;
+  z-index: 1;
+  background: var(--mention-panel);
+}
+
+.mention-watch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.mention-watch-video {
+  position: absolute;
+  inset: 7% 0 auto;
+  z-index: 3;
+  aspect-ratio: 16 / 9;
+  transform-origin: 0 0;
+  transform: translate3d(
+      calc(var(--poster-x, 0px) * var(--at-post, 0)),
+      calc(var(--poster-y, 0px) * var(--at-post, 0)),
+      0
+    )
+    scale(calc(1 - var(--poster-shrink, 0) * var(--at-post, 0)));
+  background: var(--background);
+  color: var(--foreground);
+  overflow: hidden;
+}
+
+.mention-footage {
+  display: block;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.mention-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 16cqw;
+  height: 16cqw;
+  background-color: color-mix(in srgb, var(--background) 56%, transparent);
+  border-radius: 50%;
+}
+
+.mention-video-play svg {
+  width: 8cqw;
+  height: 8cqw;
+}
+
+.mention-video-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3cqw;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--background) 65%, transparent),
+    transparent 35%,
+    transparent 72%,
+    color-mix(in srgb, var(--background) 48%, transparent)
+  );
+}
+
+.mention-video-controls div {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  font-size: 3.5cqw;
+  font-variant-numeric: tabular-nums;
+}
+
+.mention-video-controls span {
+  margin-right: auto;
+}
+
+.mention-video-controls svg {
+  width: 5.4cqw;
+  height: 5.4cqw;
+}
+
+/* This layer starts under the bezel in the same aperture as Home. Its
+   containing block is the device itself, so one film can grow beyond it. */
+.mention-reels {
+  --open: 0;
+  position: absolute;
+  top: calc(2.1% + (47.9% - 50svh) * var(--open));
+  left: calc(5.2% + (44.8% - 50vw) * var(--open));
+  width: calc(90.2% + (100vw - 90.2%) * var(--open));
+  height: calc(93.3% + (100svh - 93.3%) * var(--open));
+  overflow: hidden;
+  border-radius: calc(14cqw * (1 - var(--open)));
+  color: var(--foreground);
+  background: var(--background);
+  z-index: 2;
+  container-type: inline-size;
+}
+
+.mention-reel-strip,
+.mention-reel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mention-reel-ui,
+.mention-reel-status,
+.mention-reel-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.mention-reel-ui,
+.mention-reel-status {
+  display: var(--reel-ui, block);
+}
+
+.mention-reel-status {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--background) 65%, transparent),
+    transparent 26%
+  );
+}
+
+.mention-reel-status .mention-status {
+  height: 6.6%;
+}
+
+.mention-reel-shade {
+  background-color: var(--mention-closing-sky);
+}
+
+.mention-reel-ui {
+  background:
+    linear-gradient(
+      to left,
+      color-mix(in srgb, var(--background) 40%, transparent),
+      transparent 28%
+    ),
+    linear-gradient(to top, color-mix(in srgb, var(--background) 76%, transparent), transparent 45%);
+  text-align: start;
+  font-size: 4.1cqw;
+  line-height: 1.3;
+}
+
+.mention-reel-heading,
+.mention-reel-credits div,
+.mention-reel-credits small {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+.mention-reel-heading {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 16cqw 4cqw 0;
+  justify-content: space-between;
+  font-size: 4.7cqw;
+}
+
+.mention-reel-ui svg,
+.mention-reel-rail i {
+  width: 7cqw;
+  height: 7cqw;
+}
+
+.mention-reel-rail {
+  display: grid;
+  justify-items: center;
+  position: absolute;
+  bottom: 12cqw;
+  right: 4cqw;
+  font-size: 3.4cqw;
+  font-weight: 600;
+}
+
+.mention-reel-rail i {
+  background: currentColor;
+  mask: var(--glyph) center / contain no-repeat;
+  margin: 5cqw 0 1cqw;
+}
+
+.mention-reel-rail svg {
+  margin-top: 5cqw;
+}
+
+.mention-reel-credits {
+  position: absolute;
+  bottom: 13cqw;
+  left: 4cqw;
+}
+
+.mention-reel-credits img {
+  width: 10cqw;
+  height: 10cqw;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.mention-reel-credits span {
+  padding: 1cqw 3cqw;
+  border: 1px solid;
+  border-radius: 99cqw;
+  font-size: 3.5cqw;
+  font-weight: 600;
+}
+.mention-reel-credits p {
+  margin: 2.5cqw 0;
+}
+.mention-reel-credits small svg {
+  width: 4cqw;
+  height: 4cqw;
+}

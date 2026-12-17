@@ -1,0 +1,237 @@
+/* Mention Watch uses 12pt gutters and gaps on a 390pt screen. All the
+   controls are drawn in the same container as the posts above them. */
+.mention-watch-detail {
+  --watch-gap: 3.077cqw;
+  position: absolute;
+  inset: calc(7% + 56.25cqw) 0 0;
+  transform: translateY(calc(var(--details-y, 0px) * var(--at-post, 0)));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--watch-gap);
+  padding: var(--watch-gap);
+  background: var(--mention-panel);
+  overflow: hidden;
+  text-align: left;
+  font-size: 3.59cqw;
+  line-height: 1.43;
+}
+
+.mention-watch-detail > * {
+  flex-shrink: 0;
+}
+
+.mention-watch-detail svg,
+.mention-watch-actions i {
+  flex: none;
+  width: 5.13cqw;
+  height: 5.13cqw;
+  fill: currentColor;
+}
+
+.mention-watch-title {
+  font-size: 5.13cqw;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.mention-watch-channel,
+.mention-watch-actions,
+.mention-watch-actions span,
+.mention-watch-reply,
+.mention-watch-replies,
+.mention-alia-header,
+.mention-alia-actions,
+.mention-alia-composer {
+  display: flex;
+  align-items: center;
+  gap: 2.05cqw;
+}
+
+.mention-watch-channel {
+  gap: var(--watch-gap);
+  font-size: 4.1cqw;
+  line-height: 1.375;
+}
+
+.mention-watch-channel img,
+.mention-watch-reply img {
+  width: 10.26cqw;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.mention-watch-channel small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 3.08cqw;
+  line-height: 1.33;
+}
+
+.mention-watch-channel span {
+  margin-left: auto;
+  border-radius: 100vw;
+  padding: 1.54cqw 3.59cqw;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  font-size: 3.59cqw;
+  font-weight: 600;
+}
+
+.mention-watch-actions span,
+.mention-alia-header > svg {
+  height: 9.23cqw;
+  min-width: 9.23cqw;
+  padding-inline: 2.05cqw;
+  border-radius: 100vw;
+  background: var(--surface);
+}
+
+.mention-watch-actions span {
+  justify-content: center;
+  font-weight: 500;
+}
+
+.mention-watch-actions span:where(:has(i), :nth-child(2)) {
+  flex: 1 0 auto;
+}
+
+.mention-watch-ask {
+  color: var(--primary-text);
+}
+
+.mention-watch-actions i {
+  margin: 0;
+  background: currentColor;
+  mask: var(--glyph) center / contain no-repeat;
+}
+
+.mention-watch-card {
+  border-radius: 4.1cqw;
+  padding: var(--watch-gap);
+  background: var(--surface);
+}
+
+.mention-watch-card p {
+  margin-top: 1.03cqw;
+}
+
+.mention-watch-replies {
+  margin-bottom: 2.05cqw;
+  color: var(--muted-foreground);
+}
+
+.mention-watch-replies strong {
+  color: var(--foreground);
+  font-size: 3.85cqw;
+}
+
+.mention-watch-replies svg,
+.mention-alia-composer svg:where(:last-child) {
+  margin-left: auto;
+}
+
+.mention-watch-reply img {
+  width: 6.15cqw;
+}
+
+.mention-watch-next {
+  position: relative;
+}
+
+.mention-watch-next img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4.1cqw;
+}
+
+.mention-watch-next span {
+  position: absolute;
+  right: 3.08cqw;
+  bottom: 3.08cqw;
+  padding: 0.26cqw 1.54cqw;
+  font-size: 3.08cqw;
+  font-weight: 600;
+  border-radius: 1.54cqw;
+  background: var(--mention-panel);
+}
+
+.mention-watch-shade,
+.mention-alia-sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+}
+
+.mention-alia-sheet {
+  display: flex;
+  flex-direction: column;
+  padding: 0 4.1cqw 9.23cqw;
+  border-radius: 10.26cqw 10.26cqw 0 0;
+  background: var(--mention-panel);
+  font-size: 4.36cqw;
+  line-height: 1.45;
+}
+
+.mention-alia-sheet::before {
+  content: "";
+  margin: 2.56cqw auto;
+  width: 10.26cqw;
+  height: 1.03cqw;
+  border-radius: 100vw;
+  background: var(--border);
+}
+
+.mention-alia-header {
+  justify-content: space-between;
+  margin-bottom: 7.18cqw;
+}
+
+.mention-alia-header > svg {
+  padding-block: 2.05cqw;
+}
+
+.mention-alia-header strong {
+  display: grid;
+  justify-items: center;
+  gap: 0.77cqw;
+  font-size: 3.59cqw;
+}
+
+.mention-alia-header img {
+  width: 9.23cqw;
+}
+
+.mention-alia-question {
+  transform-origin: bottom right;
+  align-self: flex-end;
+  min-height: 12.31cqw;
+  margin-bottom: 6.15cqw;
+  padding: 3.08cqw 4.1cqw;
+  background: var(--surface);
+  border-radius: 6.15cqw;
+  font-size: 4.1cqw;
+  white-space: nowrap;
+}
+
+.mention-alia-actions {
+  gap: 4.1cqw;
+  margin-top: 3.08cqw;
+  color: var(--muted-foreground);
+}
+
+.mention-alia-composer {
+  margin-top: auto;
+  padding: 3.59cqw 4.1cqw;
+  gap: var(--watch-gap);
+  background: var(--surface);
+  border-radius: 100vw;
+  font-size: 4.1cqw;
+  color: var(--muted-foreground);
+}
+
+.mention-alia-composer svg {
+  color: var(--foreground);
+}

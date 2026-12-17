@@ -1261,6 +1261,24 @@ const id: Translations = {
     readSpanish: 'Baca teks asli bahasa Spanyol',
     languages: 'Bahasa dokumen',
   },
+  mentionTour: {
+    scrollToExplore: 'Gulir untuk menjelajah',
+    watchTitle: 'Lanjut menonton.',
+    watchDetail: 'Buka video dari feed dan video akan terus diputar di Mention Watch.',
+    aliaTitle: 'Tanya Alia.',
+    aliaDetail: 'Ajukan pertanyaan tentang video sambil menonton.',
+    translateTitle: 'Baca dalam bahasamu.',
+    translateDetail: 'Terjemahkan postingan ke bahasamu dengan sekali ketuk.',
+    collabTitle: 'Dua nama. Satu post.',
+    collabDetail:
+      'Ajak teman menulis bersama. Jika setuju, nama kalian berdua akan muncul di postingan.',
+    beyondTitle: 'Satu percakapan.',
+    beyondDetail: 'Balas pengguna Mastodon tanpa meninggalkan Mention.',
+    clipsTitle: 'Lebih dekat.',
+    clipsDetail: 'Geser layar di Clips untuk beralih antarvideo dalam mode layar penuh.',
+    translationSample: 'Danau itu terlihat seperti sepotong kecil langit.',
+    tourLabel: 'Jelajahi Mention',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Daftar isi',

@@ -1645,6 +1645,23 @@ const ja = {
     readSpanish: 'スペイン語の原文を読む',
     languages: '文書の言語',
   },
+  mentionTour: {
+    scrollToExplore: 'スクロールして見る',
+    watchTitle: 'そのまま続きを。',
+    watchDetail: 'フィードの動画を開くと、Mention Watch で続きが再生されます。',
+    aliaTitle: 'Alia に質問。',
+    aliaDetail: '動画を見ながら、気になったことを聞いてみましょう。',
+    translateTitle: '自分の言葉で。',
+    translateDetail: 'ワンタップで投稿を自分の言語に翻訳できます。',
+    collabTitle: 'ひとつの投稿にふたりの名前。',
+    collabDetail: '共同投稿に招待して相手が承認すると、投稿にふたりの名前が表示されます。',
+    beyondTitle: 'ひとつの会話。',
+    beyondDetail: 'Mention から直接 Mastodon のユーザーに返信できます。',
+    clipsTitle: 'もっと間近に。',
+    clipsDetail: 'Clips でスワイプして、全画面で次の動画へ。',
+    translationSample: '湖が小さな空のかけらみたい。',
+    tourLabel: 'Mention を探索',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: '目次',

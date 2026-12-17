@@ -1679,6 +1679,23 @@ const de = {
     readSpanish: 'Spanisches Original lesen',
     languages: 'Sprachen des Dokuments',
   },
+  mentionTour: {
+    scrollToExplore: 'Zum Entdecken scrollen',
+    watchTitle: 'Schau weiter.',
+    watchDetail: 'Öffne ein Video aus deinem Feed. Es läuft in Mention Watch weiter.',
+    aliaTitle: 'Frag Alia.',
+    aliaDetail: 'Stell beim Anschauen eine Frage zum Video.',
+    translateTitle: 'In deiner Sprache.',
+    translateDetail: 'Übersetze einen Beitrag mit einem Tipp in deine Sprache.',
+    collabTitle: 'Zwei Namen. Ein Post.',
+    collabDetail: 'Lade jemanden zum Mitschreiben ein. Nach der Zusage stehen beide Namen am Post.',
+    beyondTitle: 'Ein Gespräch.',
+    beyondDetail: 'Antworte Leuten auf Mastodon, ohne Mention zu verlassen.',
+    clipsTitle: 'Näher dran.',
+    clipsDetail: 'Wische in Clips von einem Vollbildvideo zum nächsten.',
+    translationSample: 'Der See sieht aus wie ein kleines Stück Himmel.',
+    tourLabel: 'Mention entdecken',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Inhaltsverzeichnis',

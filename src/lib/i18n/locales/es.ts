@@ -2194,6 +2194,23 @@ const es = {
     faq9Answer:
       'Sí. Mention está conectada al Fediverso mediante ActivityPub, así que puedes seguir y responder a personas en Mastodon y otros servidores del Fediverso, y las publicaciones y los perfiles de Bluesky también llegan a Mention mediante un puente.',
   },
+  mentionTour: {
+    scrollToExplore: 'Baja para explorar',
+    watchTitle: 'Sigue viendo.',
+    watchDetail: 'Abre un vídeo de tu feed y seguirá reproduciéndose en Mention Watch.',
+    aliaTitle: 'Pregunta a Alia.',
+    aliaDetail: 'Hazle una pregunta sobre el vídeo mientras lo ves.',
+    translateTitle: 'En tu idioma.',
+    translateDetail: 'Traduce una publicación a tu idioma con un toque.',
+    collabTitle: 'Dos firmas. Un post.',
+    collabDetail: 'Invita a alguien a publicar contigo. Si acepta, aparecerán los dos nombres.',
+    beyondTitle: 'Una conversación.',
+    beyondDetail: 'Responde a gente de Mastodon sin salir de Mention.',
+    clipsTitle: 'Más de cerca.',
+    clipsDetail: 'En Clips, desliza para pasar de un vídeo a otro a pantalla completa.',
+    translationSample: 'El lago parece un pedacito de cielo.',
+    tourLabel: 'Explora Mention',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Índice',

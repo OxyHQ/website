@@ -1559,6 +1559,23 @@ const zh = {
     readSpanish: '阅读西班牙语原文',
     languages: '文档语言',
   },
+  mentionTour: {
+    scrollToExplore: '向下滚动探索',
+    watchTitle: '接着看。',
+    watchDetail: '打开信息流中的视频，即可在 Mention Watch 中接着看。',
+    aliaTitle: '问问 Alia。',
+    aliaDetail: '边看视频，边就内容提问。',
+    translateTitle: '用自己的语言读。',
+    translateDetail: '轻点一下，将帖子翻译成你的语言。',
+    collabTitle: '一篇帖子，两人署名。',
+    collabDetail: '邀请对方共同创作。对方接受后，帖子上会显示你们两人的名字。',
+    beyondTitle: '同一场对话。',
+    beyondDetail: '在 Mention 里就能回复 Mastodon 用户。',
+    clipsTitle: '近在眼前。',
+    clipsDetail: '在 Clips 中滑动切换全屏视频。',
+    translationSample: '湖面像一小片天空。',
+    tourLabel: '探索 Mention',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: '目录',
