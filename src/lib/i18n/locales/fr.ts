@@ -1677,6 +1677,24 @@ const fr = {
     readSpanish: 'Lire l’original en espagnol',
     languages: 'Langues du document',
   },
+  mentionTour: {
+    scrollToExplore: 'Défiler pour découvrir',
+    watchTitle: 'Gardez le fil.',
+    watchDetail: 'Ouvrez une vidéo de votre fil. La lecture continue dans Mention Watch.',
+    aliaTitle: 'Demandez à Alia.',
+    aliaDetail: 'Posez une question sur la vidéo pendant que vous la regardez.',
+    translateTitle: 'Dans votre langue.',
+    translateDetail: 'Traduisez un post dans votre langue en un geste.',
+    collabTitle: 'Deux noms. Un post.',
+    collabDetail:
+      'Invitez une personne à écrire avec vous. Si elle accepte, vos deux noms apparaissent.',
+    beyondTitle: 'Une conversation.',
+    beyondDetail: 'Répondez aux gens sur Mastodon sans quitter Mention.',
+    clipsTitle: 'Au plus près.',
+    clipsDetail: 'Dans Clips, balayez l’écran pour passer d’une vidéo en plein écran à l’autre.',
+    translationSample: 'Le lac ressemble à un petit bout de ciel.',
+    tourLabel: 'Explorer Mention',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Table des matières',

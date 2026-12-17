@@ -1205,6 +1205,23 @@ const bn: Translations = {
     readSpanish: 'স্প্যানিশ মূল পাঠ পড়ুন',
     languages: 'নথির ভাষা',
   },
+  mentionTour: {
+    scrollToExplore: 'ঘুরে দেখতে স্ক্রল করুন',
+    watchTitle: 'দেখতে থাকুন।',
+    watchDetail: 'ফিড থেকে ভিডিও খুললে সেটি Mention Watch-এ চলতে থাকবে।',
+    aliaTitle: 'Alia-কে জিজ্ঞেস করুন।',
+    aliaDetail: 'ভিডিও দেখতে দেখতেই সেটি নিয়ে প্রশ্ন করুন।',
+    translateTitle: 'নিজের ভাষায় পড়ুন।',
+    translateDetail: 'এক ট্যাপে পোস্ট নিজের ভাষায় অনুবাদ করুন।',
+    collabTitle: 'দুটি নাম। এক পোস্ট।',
+    collabDetail: 'কাউকে সহলেখক হিসেবে আমন্ত্রণ জানান। তিনি রাজি হলে পোস্টে দুজনেরই নাম থাকবে।',
+    beyondTitle: 'একই কথোপকথন।',
+    beyondDetail: 'Mention থেকেই Mastodon ব্যবহারকারীদের উত্তর দিন।',
+    clipsTitle: 'আরও কাছ থেকে।',
+    clipsDetail: 'Clips-এ পুরো পর্দায় এক ভিডিও থেকে আরেকটিতে যেতে সোয়াইপ করুন।',
+    translationSample: 'হ্রদটা যেন এক টুকরো আকাশ।',
+    tourLabel: 'Mention ঘুরে দেখুন',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'সূচিপত্র',

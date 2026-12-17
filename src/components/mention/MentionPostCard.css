@@ -85,6 +85,7 @@
 
 .mention-media {
   width: calc(100% - 3.467em);
+  height: auto;
   max-height: 30em;
   object-fit: cover;
   border-radius: 1em;

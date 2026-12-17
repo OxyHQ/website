@@ -1623,6 +1623,23 @@ const ko = {
     readSpanish: '스페인어 원문 읽기',
     languages: '문서 언어',
   },
+  mentionTour: {
+    scrollToExplore: '스크롤하여 둘러보기',
+    watchTitle: '이어서 보세요.',
+    watchDetail: '피드에서 동영상을 열면 Mention Watch에서 이어서 재생돼요.',
+    aliaTitle: 'Alia에게 물어보세요.',
+    aliaDetail: '동영상을 보면서 궁금한 점을 물어보세요.',
+    translateTitle: '내 언어로 읽기.',
+    translateDetail: '한 번의 탭으로 게시물을 내 언어로 번역하세요.',
+    collabTitle: '두 이름, 하나의 게시물.',
+    collabDetail: '함께 쓸 사람을 초대하세요. 상대가 수락하면 게시물에 두 사람의 이름이 표시돼요.',
+    beyondTitle: '하나로 이어진 대화.',
+    beyondDetail: 'Mention에서 바로 Mastodon 사용자에게 답글을 보내세요.',
+    clipsTitle: '더 가까이.',
+    clipsDetail: 'Clips에서 화면을 쓸어넘기며 동영상을 전체 화면으로 감상하세요.',
+    translationSample: '호수가 마치 하늘 한 조각 같아요.',
+    tourLabel: 'Mention 둘러보기',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: '목차',

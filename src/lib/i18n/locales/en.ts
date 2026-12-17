@@ -2235,6 +2235,23 @@ const en = {
     faq9Answer:
       'Yes. Mention is connected to the Fediverse over ActivityPub, so you can follow and reply to people on Mastodon and other Fediverse servers, and Bluesky posts and profiles are bridged in too.',
   },
+  mentionTour: {
+    scrollToExplore: 'Scroll to explore',
+    watchTitle: 'Keep watching.',
+    watchDetail: 'Open a video from your feed and it keeps playing in Mention Watch.',
+    aliaTitle: 'Ask Alia.',
+    aliaDetail: 'Ask a question about the video while you watch.',
+    translateTitle: 'Read it your way.',
+    translateDetail: 'Translate a post into your language with a tap.',
+    collabTitle: 'Two names. One post.',
+    collabDetail: 'Invite a coauthor. Once they accept, you both get credit.',
+    beyondTitle: 'One conversation.',
+    beyondDetail: 'Reply to people on Mastodon without leaving Mention.',
+    clipsTitle: 'Get closer.',
+    clipsDetail: 'Swipe through full-screen videos in Clips.',
+    translationSample: 'The lake looks like a little piece of sky.',
+    tourLabel: 'Explore Mention',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Table of contents',

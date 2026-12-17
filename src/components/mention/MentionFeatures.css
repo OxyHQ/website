@@ -1,235 +1,172 @@
-.mention-feature {
+.mention-anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* A manual deep link should frame the controls and their preview together. */
+.mention-stage > .mention-anchor {
+  grid-area: 2 / 1;
+  position: static;
+  align-self: start;
+}
+
+.mention-stage > .mention-anchor,
+.mention-static-tour {
+  scroll-margin-block-start: calc(var(--site-header-occlusion-bottom) + 0.5rem);
+}
+
+.mention-device {
+  --tour-x: min(20vw, 22rem);
+  --tour-y: 0px;
+  --tour-shrink: 0;
+}
+
+:where(.mention-stage:dir(rtl)) .mention-device {
+  --tour-x: max(-20vw, -22rem);
+}
+
+.mention-tour-copy {
+  width: min(80vw, 88rem);
   display: grid;
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  pointer-events: none;
+  text-align: start;
 }
 
-.mention-feature-copy {
-  max-width: 29rem;
+.mention-caption {
+  grid-area: 1 / 1;
+  width: 44%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
-.mention-feature-copy .oxy-title {
-  max-width: 11ch;
+.mention-caption h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, min(4.9vw, 9.5svh), 6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
 
-.mention-feature-copy p {
-  font-size: clamp(1.0625rem, 1.55vw, 1.375rem);
-  line-height: 1.5;
-  color: var(--muted-foreground);
-  text-wrap: pretty;
-  margin-block-start: 1.25rem;
+.mention-caption p {
+  max-width: 32ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
-#feeds,
-#beyond {
-  scroll-margin-top: var(--site-header-occlusion-bottom);
-}
-
-.mention-pins .mention-feature-copy {
-  width: 100%;
-  max-width: 26rem;
-}
-
-.mention-feature :is(button, a, [role="tabpanel"]):focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 4px;
-}
-
-.mention-directory {
+.mention-static-tour {
   display: grid;
   min-width: 0;
-  margin-top: clamp(1rem, 2.5vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  grid-area: 2 / 1;
+  gap: 0.25rem;
+  text-align: start;
+  max-width: 31rem;
 }
 
-.mention-directory button {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 2.25rem 1fr 2rem;
-  gap: 0.75rem;
-  padding-block: 0.85rem;
+.mention-static-tour button {
   cursor: pointer;
-  text-align: left;
+  text-align: inherit;
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
 }
 
-.mention-directory :where(button) + button {
-  border-top: 1px solid color-mix(in srgb, var(--border) 58%, transparent);
+.mention-static-tour button:is(:hover, [aria-pressed="true"]) {
+  background: var(--surface);
 }
 
-.mention-directory strong {
+.mention-static-tour button:focus-visible {
+  outline: 2px solid var(--foreground);
+}
+
+.mention-static-tour span {
   display: block;
+  margin-top: 0.25rem;
   font-size: 0.9375rem;
-  font-weight: 600;
+  line-height: 1.35;
 }
 
-.mention-directory strong + span {
-  display: block;
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
-.mention-feed-icon,
-.mention-feed-toggle {
-  display: grid;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--primary-text);
-  background: var(--surface);
-}
-
-.mention-feed-icon::after,
-.mention-feed-toggle::after {
-  content: "";
-  width: 1.25rem;
-  height: 1.25rem;
-  background: currentColor;
-  mask: var(--glyph) center / contain no-repeat;
-}
-
-.mention-directory [data-feed="Following"] {
-  --glyph: url("../../assets/mention/glyphs/userspano.svg");
-}
-
-.mention-directory [data-feed="Trending"] {
-  --glyph: url("../../assets/mention/glyphs/local_fire_department.svg");
-}
-
-.mention-directory [data-feed="Discover"] {
-  --glyph: url("../../assets/mention/glyphs/globe.svg");
-}
-
-.mention-feed-toggle {
-  --glyph: url("../../assets/mention/glyphs/add.svg");
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-
-.mention-directory [data-pinned="true"] .mention-feed-toggle {
-  --glyph: url("../../assets/mention/glyphs/checkpano.svg");
-  background: var(--surface);
-  color: var(--foreground);
-}
-
-.mention-feed-toggle::after {
-  width: 1rem;
-  height: 1rem;
-}
-
-.mention-home-preview {
-  --mention-panel: var(--card);
-  container-type: inline-size;
-  position: relative;
-  justify-self: center;
-  width: min(100%, 36rem);
-  color: var(--card-foreground);
-  background: var(--mention-panel);
-  border-radius: clamp(1.375rem, 3vw, 2.25rem);
-  box-shadow:
-    0 1.75rem 4rem var(--mention-shadow),
-    0 0 6rem var(--primary-subtle);
-  padding: clamp(0.5rem, 1.25vw, 1.25rem) clamp(0.25rem, 1vw, 0.875rem);
-}
-
-.mention-home-tabs {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.5rem, 4cqw, 1.75rem);
-  flex-wrap: wrap;
-  padding-inline: 3.077cqw;
-  border-bottom: 1px solid var(--border);
-}
-
-.mention-home-tabs button {
-  position: relative;
-  min-height: max(44px, 10cqw);
-  color: var(--muted-foreground);
-  font-size: clamp(0.8125rem, 3.65cqw, 1.25rem);
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.mention-home-tabs button[aria-selected="true"] {
-  color: var(--primary-text);
-  font-weight: 700;
-}
-
-.mention-home-tabs button span {
-  position: absolute;
-  inset: auto 0 0;
-  height: max(3px, 0.8cqw);
-  border-radius: 1cqw 1cqw 0 0;
-  background: var(--primary);
-}
-
-.mention-home-posts .mention-post {
-  font-size: clamp(0.875rem, 3.846cqw, 1.25rem);
-}
-
-.mention-home-posts .mention-author {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-
-.mention-home-posts .mention-post + .mention-post .mention-author {
-  background: var(--tertiary);
-  color: var(--tertiary-foreground);
-}
-
-.mention-home-posts .mention-post p {
-  min-height: 2lh;
-}
-
-@container (width < 21rem) {
-  .mention-home-posts .mention-post p {
-    min-height: 3lh;
+@media (min-width: 40rem) and (min-height: 540px) {
+  .mention-static-tour {
+    align-self: start;
   }
 }
 
-@media (width < 52rem) {
-  .mention-pins .mention-feature-copy {
-    max-width: 36rem;
-    justify-self: center;
+@media (max-width: 51.99rem), (max-aspect-ratio: 1 / 1) {
+  .mention-device {
+    --tour-x: 0px;
+    --tour-y: 15svh;
+    --tour-shrink: 0.27;
   }
-
-  .mention-pins .oxy-title {
-    max-width: none;
+  .mention-tour-copy {
+    align-self: start;
+    text-align: center;
+    width: min(90%, 34rem);
+    height: 34svh;
+    padding-top: calc(var(--site-header-height) + 1.5svh);
   }
-}
-
-@media (min-width: 52rem) {
-  .mention-feature {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  .mention-caption {
+    width: 100%;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mention-feed-toggle {
-    transition:
-      scale 200ms ease,
-      background-color 200ms ease,
-      color 200ms ease;
+  .mention-caption h2 {
+    font-size: clamp(1.4rem, min(8.4vw, 4.8svh), 2.75rem);
   }
-
-  .mention-directory button:is(:hover, :focus-visible) .mention-feed-toggle {
-    scale: 1.1;
-  }
-
-  .mention-home-posts .mention-post,
-  .mention-home-tabs button {
-    animation: mention-pin-in 380ms var(--oxy-ease-out) both;
-  }
-
-  .mention-home-posts .mention-post + .mention-post {
-    animation-delay: 55ms;
+  .mention-caption p {
+    margin: 0.6rem auto 0;
+    font-size: clamp(0.875rem, min(4.1vw, 2.3svh), 1.125rem);
+    max-width: 36ch;
+    line-height: 1.3;
   }
 }
 
-@keyframes mention-pin-in {
-  from {
-    opacity: 0;
-    translate: 0 0.75rem;
+@media (min-height: 43rem) and ((max-width: 51.99rem) or (max-aspect-ratio: 1 / 1)) {
+  .mention-device {
+    --tour-y: 13.5svh;
+    --tour-shrink: 0.22;
+  }
+}
+
+@media (max-width: 39.99rem), (max-height: 539px) {
+  .mention-static-tour button {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+.mention-static-tour > p {
+  display: none;
+}
+@media (max-width: 56rem), (max-height: 54rem) {
+  .mention-static-tour {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    width: 100%;
+  }
+  .mention-static-tour button {
+    padding: 0.5rem;
+    text-align: center;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .mention-static-tour button span {
+    display: none;
+  }
+  .mention-static-tour > p {
+    display: block;
+    text-align: center;
+    text-wrap: balance;
+    grid-column: 1 / -1;
+    padding-top: 0.5rem;
+    min-height: 4.5em;
+    font-size: 0.9375rem;
+    line-height: 1.35;
   }
 }

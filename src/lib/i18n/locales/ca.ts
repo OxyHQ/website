@@ -2164,6 +2164,23 @@ const ca = {
     faq9Answer:
       'Sí. Mention està connectada al Fedivers mitjançant ActivityPub, de manera que pots seguir i respondre persones a Mastodon i a altres servidors del Fedivers, i les publicacions i els perfils de Bluesky també hi arriben mitjançant un pont.',
   },
+  mentionTour: {
+    scrollToExplore: 'Baixa per explorar',
+    watchTitle: 'Continua mirant.',
+    watchDetail: 'Obre un vídeo del feed i es continuarà reproduint a Mention Watch.',
+    aliaTitle: 'Pregunta a l’Alia.',
+    aliaDetail: 'Fes-li una pregunta sobre el vídeo mentre el mires.',
+    translateTitle: 'En la teva llengua.',
+    translateDetail: 'Tradueix una publicació a la teva llengua amb un toc.',
+    collabTitle: 'Dues firmes. Un post.',
+    collabDetail: 'Convida algú a publicar amb tu. Si accepta, hi sortiran tots dos noms.',
+    beyondTitle: 'Una conversa.',
+    beyondDetail: 'Respon a gent de Mastodon sense sortir de Mention.',
+    clipsTitle: 'Més de prop.',
+    clipsDetail: 'A Clips, llisca el dit per passar d’un vídeo a l’altre a pantalla completa.',
+    translationSample: 'El llac sembla un trosset de cel.',
+    tourLabel: 'Explora Mention',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Índex',

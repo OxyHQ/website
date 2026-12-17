@@ -1209,6 +1209,23 @@ const hi: Translations = {
     readSpanish: 'स्पेनिश मूल पाठ पढ़ें',
     languages: 'दस्तावेज़ की भाषाएँ',
   },
+  mentionTour: {
+    scrollToExplore: 'देखने के लिए स्क्रॉल करें',
+    watchTitle: 'देखते रहें।',
+    watchDetail: 'फ़ीड से वीडियो खोलें। वह Mention Watch में चलता रहेगा।',
+    aliaTitle: 'Alia से पूछें।',
+    aliaDetail: 'वीडियो देखते हुए उसके बारे में सवाल पूछें।',
+    translateTitle: 'अपनी भाषा में पढ़ें।',
+    translateDetail: 'एक टैप में पोस्ट का अपनी भाषा में अनुवाद करें।',
+    collabTitle: 'दो नाम। एक पोस्ट।',
+    collabDetail: 'साथ लिखने के लिए किसी को बुलाएँ। उनकी हामी के बाद पोस्ट पर दोनों के नाम दिखेंगे।',
+    beyondTitle: 'एक ही बातचीत।',
+    beyondDetail: 'Mention से ही Mastodon पर लोगों को जवाब दें।',
+    clipsTitle: 'और करीब से।',
+    clipsDetail: 'Clips में फ़ुल स्क्रीन पर अगला वीडियो देखने के लिए स्वाइप करें।',
+    translationSample: 'झील आसमान के एक छोटे से टुकड़े जैसी लगती है।',
+    tourLabel: 'Mention को जानें',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'विषय सूची',

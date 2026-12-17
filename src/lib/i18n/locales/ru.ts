@@ -1260,6 +1260,23 @@ const ru: Translations = {
     readSpanish: 'Читать испанский оригинал',
     languages: 'Языки документа',
   },
+  mentionTour: {
+    scrollToExplore: 'Прокрутите вниз',
+    watchTitle: 'Смотрите дальше.',
+    watchDetail: 'Откройте видео из ленты, и оно продолжится в Mention Watch.',
+    aliaTitle: 'Спросите Alia.',
+    aliaDetail: 'Задайте вопрос о видео прямо во время просмотра.',
+    translateTitle: 'На вашем языке.',
+    translateDetail: 'Переведите пост на свой язык одним касанием.',
+    collabTitle: 'Два имени. Один пост.',
+    collabDetail: 'Пригласите соавтора. Когда он согласится, в посте появятся оба имени.',
+    beyondTitle: 'Один разговор.',
+    beyondDetail: 'Отвечайте людям в Mastodon, не выходя из Mention.',
+    clipsTitle: 'Ещё ближе.',
+    clipsDetail: 'Листайте видео в Clips в полноэкранном режиме.',
+    translationSample: 'Озеро похоже на маленький кусочек неба.',
+    tourLabel: 'Знакомство с Mention',
+  },
   // ── Long-document furniture: contents and listen control ──
   longform: {
     toc: 'Содержание',
