@@ -6,7 +6,7 @@
   {
    "type": "text",
    "order": 0,
-   "content": "<p><strong>Version 1.0</strong> — 14 December 2026 (Europe/Madrid). This page summarises the binding legal rules for apps, sites and other services that send events to CrowdSource or read Ethos by Oxy. The full texts are the CrowdSource Terms, the CrowdSource Privacy Notice, the API Terms and DPA, and the Points Catalog legal rules, published by <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
+   "content": "<p><strong>Version 1.0</strong> — 14 December 2026 (Europe/Madrid). Last updated: 17 December 2026 (Europe/Madrid). This page summarises the binding legal rules for apps, sites and other services that send events to CrowdSource or read Ethos by Oxy. The full texts are the CrowdSource Terms, the CrowdSource Privacy Notice, the API Terms and DPA, and the Points Catalog legal rules, published by <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
    "heading": "Ethos by Oxy — legal rules for CrowdSource integrators"
   },
   {
@@ -42,7 +42,7 @@
   {
    "type": "text",
    "order": 6,
-   "content": "<p><strong>Every deduction needs a 5-person random jury, deciding 3 of 5.</strong> Users can appeal within 30 days to a new jury. If an appeal succeeds, you must reverse your downstream action within 7 days of the webhook. Where the Digital Services Act applies, you must issue a <strong>statement of reasons</strong> (art. 17). Case content is deleted after 30 days; the ledger keeps no case content.</p><p>A report alone does not deduct points. A rejected report deducts from the reporter only for <strong>clear bad faith</strong> (DSA art. 23), not for an honest mistake or mere repetition. Persons under 14 receive <strong>no deductions</strong>.</p>",
+   "content": "<p><strong>Every deduction needs a 5-person random jury, deciding 3 of 5.</strong> Users can appeal to a new jury for at least six months from the decision. If an appeal succeeds, you must reverse your downstream action within 7 days of the webhook. Where the Digital Services Act applies, you must issue a <strong>statement of reasons</strong> (art. 17). Case content is deleted 7 months after the person is notified of the decision, or 30 days after an appeal is finally resolved if later; the ledger keeps no case content.</p><p>A report alone does not deduct points. A rejected report deducts from the reporter only for <strong>clear bad faith</strong> (DSA art. 23), not for an honest mistake or mere repetition. Persons under 14 receive <strong>no deductions</strong>.</p>",
    "heading": "6. Juries, appeals and notices"
   },
   {

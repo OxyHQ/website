@@ -1,14 +1,14 @@
 {
   "slug": "legal-crowdsource-integrators",
   "locale": "es",
-  "sourceHash": "18b51bc99d3effec6a48b02d5426b45eaec989aa5f56147ffade4f29b407d71b",
+  "sourceHash": "03d2a60687e769d92cd1e691ee64b8c86fff30da8788ead047424a20d4b2a835",
   "title": "Ethos de Oxy — reglas legales para integradores de CrowdSource",
   "description": "Las reglas legales vinculantes para las apps, sitios y servicios que envían eventos a CrowdSource o leen Ethos de Oxy.",
   "sections": [
     {
       "type": "text",
       "order": 0,
-      "content": "<p><strong>Versión 1.0</strong> — 14 de diciembre de 2026 (Europe/Madrid). Esta página resume las reglas legales vinculantes para las apps, sitios y otros servicios que envían eventos a CrowdSource o leen Ethos de Oxy. Los textos completos son los Términos de CrowdSource, el Aviso de privacidad de CrowdSource, los Términos de API y el Encargo de tratamiento, y las reglas legales del Catálogo de puntos, publicados por <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
+      "content": "<p><strong>Versión 1.0</strong> — 14 de diciembre de 2026 (Europe/Madrid). Última actualización: 17 de diciembre de 2026 (Europe/Madrid). Esta página resume las reglas legales vinculantes para las apps, sitios y otros servicios que envían eventos a CrowdSource o leen Ethos de Oxy. Los textos completos son los Términos de CrowdSource, el Aviso de privacidad de CrowdSource, los Términos de API y el Encargo de tratamiento, y las reglas legales del Catálogo de puntos, publicados por <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
       "heading": "Ethos de Oxy — reglas legales para integradores de CrowdSource"
     },
     {
@@ -44,7 +44,7 @@
     {
       "type": "text",
       "order": 6,
-      "content": "<p><strong>Toda resta necesita un jurado de 5 personas elegidas al azar, que decide por 3 de 5.</strong> Los usuarios pueden apelar en un plazo de 30 días ante un nuevo jurado. Si una apelación prospera, debes revertir la medida que hayas aplicado en un plazo de 7 días desde el webhook. Cuando se aplique el Reglamento de Servicios Digitales, debes emitir una <strong>exposición de motivos</strong> (art. 17). El contenido de los casos se borra a los 30 días; el libro no conserva contenido del caso.</p><p>Un reporte por sí solo no resta puntos. Un reporte desestimado solo resta al denunciante por <strong>mala fe clara</strong> (DSA art. 23), no por un error honesto ni por la mera reiteración. Las personas menores de 14 años no reciben <strong>ninguna resta</strong>.</p>",
+      "content": "<p><strong>Toda resta necesita un jurado de 5 personas elegidas al azar, que decide por 3 de 5.</strong> Los usuarios pueden apelar ante un nuevo jurado durante al menos seis meses desde la decisión. Si una apelación prospera, debes revertir la medida que hayas aplicado en un plazo de 7 días desde el webhook. Cuando se aplique el Reglamento de Servicios Digitales, debes emitir una <strong>exposición de motivos</strong> (art. 17). El contenido de los casos se borra a los 7 meses de la fecha en que se notifica la decisión a la persona, o a los 30 días de resolverse definitivamente una apelación si es posterior; el libro no conserva contenido del caso.</p><p>Un reporte por sí solo no resta puntos. Un reporte desestimado solo resta al denunciante por <strong>mala fe clara</strong> (DSA art. 23), no por un error honesto ni por la mera reiteración. Las personas menores de 14 años no reciben <strong>ninguna resta</strong>.</p>",
       "heading": "6. Jurados, apelaciones y avisos"
     },
     {

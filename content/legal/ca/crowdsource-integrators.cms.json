@@ -1,14 +1,14 @@
 {
   "slug": "legal-crowdsource-integrators",
   "locale": "ca",
-  "sourceHash": "18b51bc99d3effec6a48b02d5426b45eaec989aa5f56147ffade4f29b407d71b",
+  "sourceHash": "03d2a60687e769d92cd1e691ee64b8c86fff30da8788ead047424a20d4b2a835",
   "title": "Ethos d'Oxy — regles legals per a integradors de CrowdSource",
   "description": "Les regles legals vinculants per a les aplicacions, els llocs web i els serveis que envien esdeveniments a CrowdSource o llegeixen Ethos d'Oxy.",
   "sections": [
     {
       "type": "text",
       "order": 0,
-      "content": "<p><strong>Versió 1.0</strong> — 14 de desembre de 2026 (Europe/Madrid). Aquesta pàgina resumeix les regles legals vinculants per a les aplicacions, els llocs web i altres serveis que envien esdeveniments a CrowdSource o llegeixen Ethos d'Oxy. Els textos complets són els Termes de CrowdSource, l'Avís de privadesa de CrowdSource, els Termes de l'API i el DPA, i les regles legals del Catàleg de punts, publicats per <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
+      "content": "<p><strong>Versió 1.0</strong> — 14 de desembre de 2026 (Europe/Madrid). Darrera actualització: 17 de desembre de 2026 (Europe/Madrid). Aquesta pàgina resumeix les regles legals vinculants per a les aplicacions, els llocs web i altres serveis que envien esdeveniments a CrowdSource o llegeixen Ethos d'Oxy. Els textos complets són els Termes de CrowdSource, l'Avís de privadesa de CrowdSource, els Termes de l'API i el DPA, i les regles legals del Catàleg de punts, publicats per <strong>Oxy Platforms, Inc.</strong>, 2810 N Church St, STE 91894, Wilmington, DE 19802, USA, <a href=\"mailto:legal@oxy.so\">legal@oxy.so</a>.</p>",
       "heading": "Ethos d'Oxy — regles legals per a integradors de CrowdSource"
     },
     {
@@ -44,7 +44,7 @@
     {
       "type": "text",
       "order": 6,
-      "content": "<p><strong>Cada deducció necessita un jurat aleatori de 5 persones, que decideix per 3 de 5.</strong> Els usuaris poden apel·lar en el termini de 30 dies davant d'un nou jurat. Si una apel·lació prospera, has de revertir la teva acció posterior en el termini de 7 dies des del webhook. Quan s'apliqui el Reglament de Serveis Digitals, has d'emetre una <strong>exposició de motius</strong> (art. 17). El contingut dels casos se suprimeix al cap de 30 dies; el llibre de registre no conserva contingut dels casos.</p><p>Una denúncia per si sola no resta punts. Una denúncia rebutjada només resta punts al denunciant en cas de <strong>mala fe manifesta</strong> (art. 23 del DSA), no per un error de bona fe ni per la mera repetició. Les persones menors de 14 anys <strong>no reben cap deducció</strong>.</p>",
+      "content": "<p><strong>Cada deducció necessita un jurat aleatori de 5 persones, que decideix per 3 de 5.</strong> Els usuaris poden apel·lar davant d'un nou jurat durant almenys sis mesos des de la decisió. Si una apel·lació prospera, has de revertir la teva acció posterior en el termini de 7 dies des del webhook. Quan s'apliqui el Reglament de Serveis Digitals, has d'emetre una <strong>exposició de motius</strong> (art. 17). El contingut dels casos se suprimeix als 7 mesos de la data en què es notifica la decisió a la persona, o als 30 dies de resoldre's definitivament una apel·lació si és posterior; el llibre de registre no conserva contingut dels casos.</p><p>Una denúncia per si sola no resta punts. Una denúncia rebutjada només resta punts al denunciant en cas de <strong>mala fe manifesta</strong> (art. 23 del DSA), no per un error de bona fe ni per la mera repetició. Les persones menors de 14 anys <strong>no reben cap deducció</strong>.</p>",
       "heading": "6. Jurats, apel·lacions i avisos"
     },
     {
