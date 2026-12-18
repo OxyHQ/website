@@ -465,6 +465,22 @@ try {
   }, TOKENS);
   await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
   await checkHomeTypography(page);
+  const footerOrder = await page.locator('footer').evaluate((footer) => {
+    const groups = [...footer.querySelectorAll('ul')];
+    const logo = footer.querySelector('a[href="/"]')?.getBoundingClientRect();
+    const legal = footer.querySelector('a[href="/sitemap.xml"]')?.getBoundingClientRect();
+    return (
+      logo &&
+      legal &&
+      groups.length > 0 &&
+      groups.every((group) => group.getBoundingClientRect().bottom <= logo.top) &&
+      logo.bottom <= legal.top
+    );
+  });
+  invariant(
+    footerOrder,
+    'Home footer must show navigation above the logo and legal links below it',
+  );
   await checkPhoneFrame(page.locator('#home-apps .phone-frame'));
   const homeNavAfterReact = await page.locator('#root header nav').boundingBox();
   invariant(homeNavAfterReact, 'live home navigation did not mount');
