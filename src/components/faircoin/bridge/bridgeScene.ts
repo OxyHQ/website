@@ -87,6 +87,7 @@ export function mountBridge(canvas: HTMLCanvasElement, progress: MotionValue<num
   });
   if (!gl) return;
   const renderer = new WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
+  renderer.setClearAlpha(0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
   const colors = getComputedStyle(canvas);

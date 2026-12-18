@@ -51,7 +51,6 @@ body:has(.site-banner) .bridge-story {
   grid-column: 1;
   overflow: clip;
   pointer-events: none;
-  background: var(--card);
 }
 .bridge-landscape canvas {
   position: absolute;
@@ -84,6 +83,9 @@ body:has(.site-banner) .bridge-story {
     will-change: transform;
     top: 0;
   }
+  .bridge-chapter:has(:focus-visible) {
+    opacity: 1 !important;
+  }
   .bridge-landscape {
     position: sticky;
     grid-row: 1 / 4;
@@ -92,8 +94,6 @@ body:has(.site-banner) .bridge-story {
     top: var(--copy-height);
     height: calc(100svh - var(--copy-height));
     z-index: 1;
-    /* Feather the incoming chapter before its type reaches the bridge. */
-    box-shadow: 0 -0.5rem 1rem 0.25rem var(--card);
   }
 }
 @media (max-height: 45rem) {
