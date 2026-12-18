@@ -12,6 +12,7 @@ export const props: BloomSurfaceProps = {
         { name: 'onValueChange', type: '(value: string) => void', optional: false },
         { name: 'activeProgress', type: 'SharedValue<number>', optional: true, description: 'Optional continuous selection supplied by a swipe pager, in item-index space.' },
         { name: 'onValueLongPress', type: '(value: string) => void', optional: true, description: 'Long press on a destination (for example an account switcher).' },
+        { name: 'onValuePressIn', type: '(value: string) => void', optional: true, description: 'A finger landing on a destination, before release: a hint to get it ready (`TabBarProps.onIndexPressIn`). Not a selection; nothing may follow it.' },
         { name: 'action', type: 'ReactNode', optional: true, description: 'Static action sibling; outside the navigation scrub detector.' },
         { name: 'actionPlacement', type: "'auto' | 'beside' | 'above'", options: ['auto', 'beside', 'above'], optional: true, description: 'Auto places the action above navigation when side-by-side targets would be cramped.' },
         { name: 'actionSizing', type: "'intrinsic' | 'fill' | 'adaptive'", options: ['intrinsic', 'fill', 'adaptive'], optional: true, description: 'Intrinsic keeps natural width; fill lends the available lane; adaptive lets Search borrow a full row until its closing motion finishes.' },

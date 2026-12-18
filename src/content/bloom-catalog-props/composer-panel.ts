@@ -58,6 +58,7 @@ export const props: BloomSurfaceProps = {
         { name: 'onAllUploaded', type: '() => void', optional: true, description: 'Fires once every queued file has landed.' },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
         { name: 'testID', type: 'string', optional: true },
+        { name: 'disabled', type: 'boolean', optional: true, description: 'Greys out send while a turn is in flight. Never reaches the stop control.' },
         { name: 'value', type: 'string', optional: true, description: 'Controlled draft.' },
         { name: 'defaultValue', type: 'string', optional: true, description: 'Initial draft when uncontrolled.' },
         { name: 'onValueChange', type: '(value: string) => void', optional: true },
@@ -65,7 +66,6 @@ export const props: BloomSurfaceProps = {
         { name: 'onStop', type: '() => void', optional: true, description: 'Stop the turn in flight. With `busy`, send becomes a stop control that ignores `disabled` — cancelling has to stay possible while typing is not. Without a handler `busy` draws no stop, so the control is never inert.' },
         { name: 'busy', type: 'boolean', optional: true, description: 'A turn is running: send becomes stop (given `onStop`) and Enter no longer submits.' },
         { name: 'showVoice', type: 'boolean', optional: true, description: 'Show the microphone control. Default true; hide when the host has no voice integration.' },
-        { name: 'disabled', type: 'boolean', optional: true, description: 'Greys out send while a turn is in flight. Never reaches the stop control.' },
         { name: 'placeholder', type: 'string', optional: true, description: "`'Hi, what do you need today?'` in English." },
         { name: 'addMenu', type: 'ReadonlyArray<ComposerPanelAddMenuGroup>', optional: true, description: 'The add menu\'s groups. Defaults to "Add" and "Plugins" rows (in the locale\'s language); `[]` hides the button.' },
         { name: 'onAddMenuSelect', type: '(rowId: string) => void', optional: true, description: 'A row of the add menu was chosen. The menu closes itself.' },
@@ -121,6 +121,10 @@ export const props: BloomSurfaceProps = {
     },
     'ComposerPillProps': {
       props: [
+        { name: 'layout', type: "'pill' | 'chat'", options: ['pill', 'chat'], optional: true, description: "Use the messaging bar of ChatComposer with the same field, menus and actions. Defaults to 'pill'." },
+        { name: 'replyPreview', type: 'ReactNode', optional: true, description: 'With chat layout, the draft’s quote inside the messaging surface.' },
+        { name: 'renderEmojiPicker', type: "(insertEmoji: ComposerEmojiButtonProps['onSelectEmoji']) => ReactNode", optional: true, description: 'A picker inside the chat capsule. Picking inserts at the current selection.' },
+        { name: 'renderChatSurface', type: '(content: ReactNode, radius: number) => ReactNode', optional: true, description: 'Wrap just the chat field in a material, for example a ComposerLoader.' },
         { name: 'showVoice', type: 'boolean', optional: true, description: 'Show the microphone control. Default true; hide when the host has no voice integration.' },
         { name: 'value', type: 'string', optional: true, description: 'Controlled field value.' },
         { name: 'defaultValue', type: 'string', optional: true, description: 'Initial value when uncontrolled.' },

@@ -9,6 +9,12 @@ export const props: BloomSurfaceProps = {
       props: [],
       inheritsFrom: ['React.PropsWithChildren<object>'],
     },
+    'PropsWithChildren<{ container?: HTMLElement | undefined; }>': {
+      props: [
+        { name: 'container', type: 'HTMLElement', optional: true, description: 'Web container for a panel-local portal. Native uses its nearest outlet.' },
+      ],
+      inheritsFrom: ['React.PropsWithChildren<{ container?: HTMLElement; }>'],
+    },
     'OverlayInertBoundaryProps': {
       props: [
         { name: 'children', type: 'ReactNode', optional: true, description: "The app's own content — everything EXCEPT the `PortalOutlet`." },
@@ -20,7 +26,7 @@ export const props: BloomSurfaceProps = {
   components: [
     { name: 'PortalProvider', propsType: 'PropsWithChildren<object>' },
     { name: 'PortalOutlet' },
-    { name: 'Portal', propsType: 'PropsWithChildren<object>' },
+    { name: 'Portal', propsType: 'PropsWithChildren<{ container?: HTMLElement | undefined; }>' },
     { name: 'OverlayInertBoundary', propsType: 'OverlayInertBoundaryProps' },
   ],
 }

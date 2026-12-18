@@ -44,7 +44,7 @@ export const props: BloomSurfaceProps = {
     'FollowButtonProps': {
       props: [
         { name: 'appearance', type: "ButtonProps['appearance']", options: ['solid', 'subtle', 'outline', 'plain'], optional: true, description: 'Shared Button surface; defaults to subtle.' },
-        { name: 'material', type: "ButtonProps['material']", options: ['surface', 'flat', 'shared', 'lens'], optional: true, description: "Shared Button material; a follow toggle is a pill on the lens by default (`'lens'`), Bloom's floating size." },
+        { name: 'material', type: "ButtonProps['material']", options: ['surface', 'flat', 'shared', 'lens'], optional: true, description: "Shared Button material. Without one the toggle takes its region's: a button of the content at its `size` (default `sm`) in a list or a card, Bloom's floating size in a floating header or a bar." },
         { name: 'tone', type: 'BloomTone', options: ['neutral', 'accent', 'vivid', 'support', 'action', 'success', 'warning', 'danger', 'info'], optional: true, description: 'Shared Button tone. Defaults to support (secondary).' },
         { name: 'iconOnly', type: 'boolean', optional: true, description: 'Compact toggle with icons and the same accessible name.' },
         { name: 'following', type: 'boolean', optional: false },

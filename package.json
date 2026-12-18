@@ -84,7 +84,7 @@
     "@mdx-js/react": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "@mercaria.co/sdk": "~0.2.0",
-    "@oxy.so/bloom": "23.9.1",
+    "@oxy.so/bloom": "24.5.0",
     "@oxy.so/bloom-data": "0.1.2",
     "@oxy.so/contracts": "7.5.0",
     "@oxy.so/core": "7.51.0",
@@ -195,7 +195,7 @@
     "@oxy.so/core": "7.51.0",
     "@oxy.so/services": "15.0.0",
     "@oxy.so/mcp": "1.5.1",
-    "@oxy.so/bloom": "23.9.1",
+    "@oxy.so/bloom": "24.5.0",
     "@oxy.so/contracts": "7.5.0",
     "@oxy.so/telemetry": "2.2.0"
   }

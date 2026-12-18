@@ -24,13 +24,25 @@ export const props: BloomSurfaceProps = {
         { name: 'onReady', type: '() => void', optional: true, description: 'The first picture of the character has been painted. Fires once per mounted renderer.' },
         { name: 'onLoadingChange', type: '(loading: boolean) => void', optional: true, description: 'Reports selected geometry preparation; paint-only changes do not reload.' },
         { name: 'catalog', type: 'VectorAssetLoader', optional: true, description: "The vector assets to draw from, overriding the provider's. See `createVectorAssetLoader`." },
+        { name: 'halo', type: 'VectorHalo', optional: true, description: "A gap cut around the character's silhouette, in the surface's colour, drawn with the character so it follows every pose. It overflows the avatar's box by `width`. For overlapping characters." },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
         { name: 'accessibilityLabel', type: 'string', optional: true },
         { name: 'testID', type: 'string', optional: true },
       ],
     },
+    'AgentAvatarSelectionProps': {
+      props: [
+        { name: 'character', type: 'AvatarCharacter', optional: false },
+        { name: 'catalog', type: 'VectorAssetLoader', optional: true },
+        { name: 'testID', type: 'string', optional: true },
+        { name: 'size', type: 'number', optional: false, description: "The avatar's own display size and silhouette." },
+        { name: 'checked', type: 'boolean', optional: false },
+        { name: 'disabled', type: 'boolean', optional: true },
+      ],
+    },
     'AgentAvatarProviderProps': {
       props: [
+        { name: 'followPointer', type: 'boolean', optional: true, description: 'Let animated characters follow the mouse within their own row, card or control. Inherits when omitted.' },
         { name: 'runtimeUrl', type: 'string', optional: true },
         { name: 'stillStorage', type: 'BloomThemeStorage', optional: true },
         { name: 'catalog', type: 'VectorAssetLoader', optional: true, description: "The vector assets this app ships (`createVectorAssetLoader`). Unset: the catalog of the provider round this one, else Bloom's full catalog, linked lazily; drop it from the bundle as docs/agent-avatar.mdx describes." },
@@ -40,6 +52,7 @@ export const props: BloomSurfaceProps = {
   },
   components: [
     { name: 'AgentAvatar', propsType: 'AgentAvatarProps' },
+    { name: 'AgentAvatarSelection', propsType: 'AgentAvatarSelectionProps' },
     { name: 'AgentAvatarProvider', propsType: 'AgentAvatarProviderProps' },
   ],
 }

@@ -14,6 +14,7 @@ export const props: BloomSurfaceProps = {
         { name: 'blur', type: 'boolean', optional: true, description: 'Optional screen-edge blur band; disabled by default.' },
         { name: 'minimizeProgress', type: 'SharedValue<number>', optional: true },
         { name: 'onValueLongPress', type: '(value: string) => void', optional: true, description: 'Long press on a destination (for example an account switcher).' },
+        { name: 'onValuePressIn', type: '(value: string) => void', optional: true, description: 'A finger landing on a destination, before release: a hint to get it ready (`TabBarProps.onIndexPressIn`). Not a selection; nothing may follow it.' },
         { name: 'actionPlacement', type: "'auto' | 'beside' | 'above'", options: ['auto', 'beside', 'above'], optional: true, description: 'Auto places the action above navigation when side-by-side targets would be cramped.' },
         { name: 'actionSizing', type: "'intrinsic' | 'fill' | 'adaptive'", options: ['intrinsic', 'fill', 'adaptive'], optional: true, description: 'Intrinsic keeps natural width; fill lends the available lane; adaptive lets Search borrow a full row until its closing motion finishes.' },
         { name: 'actionBehavior', type: "'hide' | 'visible' | 'dock'", options: ['hide', 'visible', 'dock'], optional: true, description: '`hide` fades the accessory on scroll (default), `visible` retains it. `dock` keeps one editable action: above expanded navigation, beside the active destination when minimized. It stays mounted with the keyboard.' },

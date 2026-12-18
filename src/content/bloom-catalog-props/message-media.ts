@@ -186,6 +186,7 @@ export const props: BloomSurfaceProps = {
         { name: 'multiple', type: 'boolean', optional: true, description: 'Allows more than one pick, and switches the marks to checkboxes.' },
         { name: 'anonymous', type: 'boolean', optional: true, description: 'Draws the "Anonymous voting" label.' },
         { name: 'quiz', type: 'boolean', optional: true, description: 'Draws the "Quiz" label and the right/wrong marks once answered.' },
+        { name: 'busy', type: 'boolean', optional: true, description: 'A ballot is being saved. Prevents another vote until the request completes.' },
         { name: 'voted', type: 'boolean', optional: true, description: 'The viewer has voted: results (bars + percentages) replace the marks.' },
         { name: 'showResults', type: 'boolean', optional: true, description: 'Reveals the bars without the viewer having voted (a closed poll).' },
         { name: 'onVote', type: '(ids: string[]) => void', optional: true, description: 'Called with the ids the viewer picked.' },

@@ -43,6 +43,7 @@ export const props: BloomSurfaceProps = {
     },
     'AgentReplyBubbleProps': {
       props: [
+        { name: 'lineFitWidth', type: 'number', optional: true, description: 'Width of the available row, for reflow when a containing panel changes size.' },
         { name: 'children', type: 'ReactNode', optional: false },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
         { name: 'text', type: '{ fontSize: number; lineHeight: number; }', optional: true, description: "The font size and line height (px) of the text inside, so the top and bottom padding looks as wide as the sides. Default Bloom's body, 14 on 20." },

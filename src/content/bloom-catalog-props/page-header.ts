@@ -14,7 +14,7 @@ export const props: BloomSurfaceProps = {
         { name: 'titleVisual', type: 'ReactNode', optional: true, description: 'Identity visual beside the label or above it, such as an Avatar or AvatarGroup.' },
         { name: 'titleLayout', type: "'inline' | 'stacked'", options: ['inline', 'stacked'], optional: true, description: 'Placement of titleVisual relative to the label. Stacked also aligns side controls at the top. Default inline.' },
         { name: 'titleAppearance', type: "'plain' | 'capsule'", options: ['plain', 'capsule'], optional: true, description: 'Shared material capsule around the title and subtitle. Default plain.' },
-        { name: 'onPressTitle', type: '() => void', optional: true, description: 'Makes the complete identity one standard Button, including its visual.' },
+        { name: 'onPressTitle', type: '() => void', optional: true, description: 'Makes the complete identity one button. A centered portrait paints feedback on its name capsule.' },
         { name: 'titleAccessibilityLabel', type: 'string', optional: true, description: 'Accessible identity button name. Defaults to a string title. Required for a custom title node.' },
         { name: 'titleAlign', type: 'PageHeaderTitleAlign', options: ['start', 'center'], optional: true, description: 'Default `start`.' },
         { name: 'headingLevel', type: '1 | 2 | 3 | 4 | 5 | 6', optional: true, description: "The title's heading level. Default 1." },

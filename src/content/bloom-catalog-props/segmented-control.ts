@@ -38,6 +38,7 @@ export const props: BloomSurfaceProps = {
       props: [
         { name: 'children', type: 'React.ReactNode', optional: false },
         { name: 'style', type: 'StyleProp<TextStyle>', optional: true },
+        { name: 'fitLines', type: 'boolean', optional: true, description: 'Inside a chat bubble, size this paragraph to its longest wrapped line.' },
       ],
       inheritsFrom: ['{ children: React.ReactNode; style?: StyleProp<TextStyle>; } & Omit<React.Compo…'],
     },

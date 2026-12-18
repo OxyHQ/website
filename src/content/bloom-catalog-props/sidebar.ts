@@ -8,6 +8,7 @@ export const props: BloomSurfaceProps = {
     'SidebarProps': {
       props: [
         { name: 'header', type: 'ReactNode | ((state: { collapsed: boolean; }) => ReactNode)', optional: true, description: 'Replaces the account/logo header row (logo, account, the collapse control). The panel still owns its fixed chrome and scroll area. `false` draws no header row at all.' },
+        { name: 'contextualHeader', type: 'SidebarContextualHeader', optional: true, description: "Replace the expanded PageHeader's identity and add actions, while keeping the sidebar's collapse or drawer-close control. The normal identity returns in a collapsed panel. `header` takes precedence when it replaces the whole row." },
         { name: 'toolbar', type: 'ReactNode | ((state: { collapsed: boolean; }) => ReactNode)', optional: true, description: 'A sticky row UNDER the header, above the modes and quick search: the header (logo, account, collapse control) stays. A conversations sidebar puts its search and tools here.' },
         { name: 'contentPadding', type: 'number', optional: true, description: "Expanded panel inset, also used to measure app-owned scroll content. Defaults to the size's inset." },
         { name: 'contentAlignment', type: "'start' | 'center'", options: ['start', 'center'], optional: true, description: '`center` is the preset that centres the logo, the destinations and the primary action as one group in the room above the persistent footer; `start` (default) pins the logo at the top and the primary action above the footer. Say `arrangement` for a part-by-part choice.' },
@@ -62,6 +63,7 @@ export const props: BloomSurfaceProps = {
         { name: 'team', type: 'SidebarTeam', optional: true },
         { name: 'teamPlacement', type: "'header' | 'footer'", options: ['header', 'footer'], optional: true, description: 'Which identity leads. `footer` (the default): the account switcher heads the panel and the team is the card at its foot — a product whose person comes first. `header`: the team (the workspace you are in) is the switcher at the top and the account becomes the card at the foot — a workspace app, where changing workspace is the first thing in the panel.' },
         { name: 'tree', type: 'SidebarTree | ReadonlyArray<SidebarTree>', optional: true, description: 'Labelled sections under the primary rows: each lists its own rows directly (a "Recently viewed" list) and/or expandable folders (the AI chat\'s "Repositories", a user\'s saved folders). One section or several, in order. Quick search filters them too. With a tree, the header and search stay put and only the rows scroll. Hidden while collapsed.' },
+        { name: 'beforeTree', type: 'ReactNode', optional: true, description: 'Content that scrolls above the expanded tree sections, such as pinned destinations.' },
         { name: 'selectedTreeItem', type: 'string', optional: true, description: 'Key of the selected tree row, in any section.' },
         { name: 'onTreeItemPress', type: '((item: SidebarTreeItem, folder?: SidebarTreeFolder | undefined) => void) | undefined', optional: true, description: "A tree row was pressed. `folder` is the row's folder, absent for a row listed directly under its section label." },
         { name: 'onTreeItemDrop', type: '((drop: SidebarTreeDrop) => void) | undefined', optional: true, description: 'A `draggable` tree row was dropped. Enables dragging: on web the row is an HTML drag source; on touch a long press lifts it and it follows the finger. Native also offers the moves as accessibility actions and web as Alt+Shift+Arrow keys on the focused row. The sidebar only reports where the row landed; the app moves it (and re-renders the tree).' },
@@ -167,6 +169,15 @@ export const props: BloomSurfaceProps = {
         { name: 'testID', type: 'string', optional: true },
       ],
     },
+    'SidebarSectionProps': {
+      props: [
+        { name: 'title', type: 'string', optional: false },
+        { name: 'children', type: 'ReactNode', optional: false },
+        { name: 'actions', type: 'ReactNode', optional: true },
+        { name: 'testID', type: 'string', optional: true },
+        { name: 'headingTestID', type: 'string', optional: true, description: 'Test target for the heading row, including any actions.' },
+      ],
+    },
     'SidebarTeamMenuProps': {
       props: [
         { name: 'team', type: 'SidebarTeam', optional: false },
@@ -208,6 +219,7 @@ export const props: BloomSurfaceProps = {
     { name: 'SidebarPlanCard', propsType: 'SidebarPlanCardProps' },
     { name: 'SidebarOnboardingCard', propsType: 'SidebarOnboardingCardProps' },
     { name: 'SidebarRailItem', propsType: 'SidebarRailItemProps' },
+    { name: 'SidebarSection', propsType: 'SidebarSectionProps' },
     { name: 'SidebarTeamMenu', propsType: 'SidebarTeamMenuProps' },
     { name: 'SidebarAccountMenuContent', propsType: 'SidebarAccountMenuContent' },
     { name: 'SidebarUserMenu', propsType: 'SidebarUserMenuProps' },
