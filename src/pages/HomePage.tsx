@@ -71,7 +71,7 @@ function BuildForEveryoneSection() {
     <PageSection
       id="build-for-everyone"
       className="build-theme scroll-mt-[var(--site-header-height)] bg-[color-mix(in_srgb,var(--primary)_10%,var(--background))]"
-      innerClassName="grid items-start gap-10 lg:grid-cols-2 lg:gap-16"
+      innerClassName="grid items-start gap-10 lg:grid-cols-2 lg:gap-x-(--layout-column-gap)"
     >
       <SectionHeading
         title={

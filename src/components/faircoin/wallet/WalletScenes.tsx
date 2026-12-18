@@ -9,6 +9,12 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
+import { RiArrowLeftLine } from '@oxy.so/bloom/icons/RiArrowLeftLine';
+import { RiArrowLeftSLine } from '@oxy.so/bloom/icons/RiArrowLeftSLine';
+import { RiCloseLine } from '@oxy.so/bloom/icons/RiCloseLine';
+import { RiHomeLine } from '@oxy.so/bloom/icons/RiHomeLine';
+import { RiQuestionLine } from '@oxy.so/bloom/icons/RiQuestionLine';
+import { RiTimeLine } from '@oxy.so/bloom/icons/RiTimeLine';
 import { RiQrCodeLine } from '@oxy.so/bloom/icons/RiQrCodeLine';
 import { RiSearchLine } from '@oxy.so/bloom/icons/RiSearchLine';
 import { RiLockLine } from '@oxy.so/bloom/icons/RiLockLine';
@@ -18,7 +24,10 @@ import { RiPauseFill } from '@oxy.so/bloom/icons/RiPauseFill';
 import { RiPlayFill } from '@oxy.so/bloom/icons/RiPlayFill';
 import { usePrefersReducedMotion } from '@oxy.so/bloom/hooks';
 import { useTranslation } from '../../../lib/i18n';
+import { PhoneFrame } from '../../brand/PhoneFrame';
 import { FILL_BOX } from '../../ui/iconBox';
+import { useFairCoinCopy, type FairCoinCopy } from '../copy';
+import BridgeLandscape from '../bridge/BridgeLandscape';
 
 export type WalletScene =
   | 'send'
@@ -60,14 +69,6 @@ function CoinMark({ className = '' }: { className?: string }) {
     />
   );
 }
-function StatusBar() {
-  return (
-    <div className="flex justify-between px-[12%] pt-[5%] text-[4.3cqw] font-semibold">
-      <span>9:41</span>
-      <span>▂▄▆ ▰</span>
-    </div>
-  );
-}
 /** The reference uses soft, grainy fields of colour, not hard diagonal stripes. */
 function SoftBackdrop() {
   const grainId = useId();
@@ -91,12 +92,16 @@ function SoftBackdrop() {
   );
 }
 
-const SCENE_DURATION: Partial<Record<WalletScene, number>> = {
+type AnimatedScene = keyof FairCoinCopy['motion']['scenes'];
+function isAnimatedScene(scene: WalletScene): scene is AnimatedScene {
+  return scene in SCENE_DURATION;
+}
+const SCENE_DURATION: Record<AnimatedScene, number> = {
   send: 20,
   pockets: 10.133333,
   review: 4.033333,
   unlock: 4.666667,
-  bridge: 5,
+  bridge: 8,
 };
 
 function PocketPortrait({ time, index }: { time: MotionValue<number>; index: number }) {
@@ -136,59 +141,39 @@ function PocketPortrait({ time, index }: { time: MotionValue<number>; index: num
   );
 }
 
-/** Source track: four designs, 31.25cqw apart, one upward pass and full flip per five seconds.
- * A second copy covers the cropped top/bottom while a card wraps; both faces stay continuous.
- */
-function BridgeCard({ time, index }: { time: MotionValue<number>; index: number }) {
-  const { t } = useTranslation();
-  const design = index % 4;
-  const network = t(design % 2 ? 'faircoinDemo.wrappedNetwork' : 'faircoinDemo.mainnet');
-  const position = useTransform(time, (t) => {
-    const wrapped = ((((design * 31.25 - t * 25 + 62.5) % 125) + 125) % 125) - 62.5;
-    return index < 4 ? wrapped : wrapped + (wrapped >= 0 ? -125 : 125);
-  });
-  const y = useTransform(position, (value) => `${value}cqw`);
-  const rotateX = useTransform(position, (value) => (-value * 360) / 125);
-  const theme =
-    design === 1
-      ? 'faircoin-editorial-dark bg-primary-foreground text-foreground'
-      : design === 2
-        ? 'faircoin-editorial-green bg-ring text-primary-foreground'
-        : 'faircoin-editorial bg-card text-foreground';
+/** One continuous out-and-back pass. Velocity reaches zero at both ends. */
+function WalletBridge({
+  time,
+  duration,
+  reduce,
+}: {
+  time: MotionValue<number>;
+  duration: number;
+  reduce: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const nearby = useInView(ref, { once: true, margin: '320px 0px' });
+  const progress = useTransform(
+    time,
+    (seconds) => (1 - Math.cos((2 * Math.PI * seconds) / duration)) / 2,
+  );
+  const fair = useTransform(progress, [0, 1], [1, 0.7]);
+  const wrapped = useTransform(progress, [0, 1], [0.7, 1]);
   return (
-    <motion.div
-      data-bridge-card
-      data-bridge-design={design}
-      style={{ y, rotateX }}
-      className="absolute left-[19%] top-1/2 aspect-[1.6] w-[62%] -translate-y-1/2 [transform-style:preserve-3d]"
-    >
+    <div ref={ref} className="faircoin-editorial absolute inset-0 bg-card text-foreground">
       <div
-        data-bridge-front
-        className={`${theme} absolute inset-0 overflow-hidden rounded-[2.3cqw] px-[7%] py-[5%] [backface-visibility:hidden]`}
+        data-bridge-endpoints
+        className="absolute inset-x-[14%] top-[9%] grid grid-cols-2 justify-items-center text-[clamp(.625rem,4.5cqw,1rem)] font-medium leading-label"
       >
-        <div
-          className={`absolute inset-0 opacity-30 ${design % 2 ? 'bg-[repeating-linear-gradient(25deg,transparent_0_9%,currentColor_10%_10.5%,transparent_11%_18%)]' : 'bg-[repeating-radial-gradient(ellipse_at_70%_40%,transparent_0_7%,currentColor_7.5%_8%,transparent_8.5%_14%)]'}`}
-        />
-        <div className="relative flex items-center justify-between">
-          <span className="text-[4.5cqw] font-semibold">{design % 2 ? 'WFAIR' : 'FAIR'}</span>
-          <CoinMark className="size-[6cqw]" />
-        </div>
-        <p className="relative mt-[24%] text-[3cqw]">{network}</p>
+        <motion.span style={{ opacity: fair }}>FAIR</motion.span>
+        <motion.span style={{ opacity: wrapped }}>WFAIR</motion.span>
       </div>
-      <div
-        data-bridge-back
-        className="faircoin-editorial absolute inset-0 overflow-hidden rounded-[2.3cqw] bg-muted text-foreground [backface-visibility:hidden] [transform:rotateY(180deg)]"
-      >
-        <div className="mt-[8%] h-[20%] bg-primary/85" />
-        <div className="px-[7%] pt-[8%] text-right text-[2.8cqw]">
-          <p>{network}</p>
-          <p className="mt-[5%] text-[2.3cqw] text-muted-foreground">
-            {t('faircoinDemo.yourKeys')}
-          </p>
-        </div>
-        <CoinMark className="absolute bottom-[9%] left-[7%] size-[6cqw]" />
-      </div>
-    </motion.div>
+      <BridgeLandscape
+        progress={progress}
+        enabled={nearby && !reduce}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[75%] overflow-clip"
+      />
+    </div>
   );
 }
 
@@ -267,14 +252,18 @@ export default function WalletScenes({
   const [paused, setPaused] = useState(false);
   const time = useMotionValue(0);
   const controls = useRef<ReturnType<typeof animate> | null>(null);
-  const duration = SCENE_DURATION[scene] ?? 1;
-  const animated = scene in SCENE_DURATION;
+  const {
+    motion: { scenes },
+  } = useFairCoinCopy();
+  const animated = isAnimatedScene(scene);
+  const duration = animated ? SCENE_DURATION[scene] : 1;
   useEffect(() => {
+    if (!animated) return;
     const clock = animate(time, [0, duration], { duration, repeat: Infinity, ease: 'linear' });
     clock.pause();
     controls.current = clock;
     return () => clock.stop();
-  }, [time, duration]);
+  }, [animated, time, duration]);
   useEffect(() => {
     if (visible && !paused && !reduce && animated) controls.current?.play();
     else controls.current?.pause();
@@ -324,23 +313,28 @@ export default function WalletScenes({
     [0, 1.2, 1.6, 3.5, 3.9, 4.666667],
     ['0%', '0%', '77%', '77%', '0%', '0%'],
   );
-  const theme = ['activity', 'unlock', 'balance', 'bridge'].includes(scene)
-    ? 'faircoin-editorial-dark bg-primary-foreground text-foreground'
-    : scene === 'review'
-      ? 'faircoin-editorial-green bg-ring text-primary-foreground'
-      : 'faircoin-editorial bg-background text-foreground';
+  const theme =
+    scene === 'bridge'
+      ? 'faircoin-editorial-green [--bridge-lime:var(--ring)]'
+      : ['activity', 'unlock', 'balance'].includes(scene)
+        ? 'faircoin-editorial-dark bg-primary-foreground text-foreground'
+        : scene === 'review'
+          ? 'faircoin-editorial-green bg-ring text-primary-foreground'
+          : 'faircoin-editorial bg-background text-foreground';
   return (
     <div
       ref={ref}
       data-wallet-scene={scene}
       data-paused={paused || reduce || !visible}
-      className={`relative isolate w-full overflow-hidden rounded-[12px] lg:rounded-[20px] [container-type:inline-size] ${square ? 'aspect-square' : 'aspect-square lg:aspect-[1.3187]'} ${theme}`}
+      className={`relative isolate w-full overflow-hidden ${scene === 'bridge' ? '' : 'rounded-[12px] lg:rounded-[20px]'} [container-type:inline-size] ${square ? 'aspect-square' : 'aspect-square lg:aspect-[1.3187]'} ${theme}`}
     >
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
         {(scene === 'receive' || scene === 'lock') && <SoftBackdrop />}
         {scene === 'send' && (
-          <div className="faircoin-editorial-green absolute left-1/2 top-[5.5%] aspect-[.462] w-[41%] -translate-x-1/2 overflow-hidden rounded-[14%/6.5%] bg-ring text-primary-foreground [container-type:inline-size] lg:w-[31.4%]">
-            <StatusBar />
+          <PhoneFrame
+            className="absolute left-1/2 top-1/2 w-[43%] -translate-1/2 lg:w-[32.6%]"
+            screenClassName="faircoin-editorial-green bg-ring text-primary-foreground"
+          >
             <div className="mt-[9%] flex items-center justify-between px-[8%] text-[7cqw]">
               <span className="flex size-[7cqw]">
                 <RiQrCodeLine fill="currentColor" style={FILL_BOX} />
@@ -354,9 +348,12 @@ export default function WalletScenes({
               ⊜<motion.span>{sendAmount}</motion.span>
             </p>
             <div className="mt-[16%] grid grid-cols-3 gap-y-[8cqw] px-[4%] text-center text-[7cqw]">
-              {['1', '2', '3', '4', '5', '6', '7', '8', '9', '·', '0', '‹'].map((n) => (
+              {['1', '2', '3', '4', '5', '6', '7', '8', '9', '·', '0'].map((n) => (
                 <span key={n}>{n}</span>
               ))}
+              <span className="flex place-self-center size-[8cqw]">
+                <RiArrowLeftSLine fill="currentColor" style={FILL_BOX} />
+              </span>
             </div>
             <div className="mt-[15%] flex gap-[2%] px-[4%] text-center text-[4.3cqw]">
               <span className="flex-1 rounded-full bg-primary-foreground/10 py-[5%]">
@@ -366,23 +363,32 @@ export default function WalletScenes({
                 {t('faircoinDemo.send')}
               </span>
             </div>
-            <div className="mt-[7%] flex justify-around text-[6cqw]">
-              <span>⌂</span>
+            <div className="mt-[7%] flex items-center justify-around">
+              <span className="flex size-[6cqw]">
+                <RiHomeLine fill="currentColor" style={FILL_BOX} />
+              </span>
               <CoinMark className="size-[7cqw]" />
-              <span>◷</span>
+              <span className="flex size-[6cqw]">
+                <RiTimeLine fill="currentColor" style={FILL_BOX} />
+              </span>
             </div>
             <motion.div
               style={{ y: sheetY }}
               className="faircoin-editorial absolute inset-x-0 bottom-0 h-[65%] rounded-t-[10cqw] bg-card p-[4%] text-foreground"
             >
               <div className="mx-auto h-[1.5cqw] w-[9cqw] rounded-full bg-muted-foreground/50" />
-              <span className="mt-[6%] block text-[8cqw]">×</span>
+              <span className="flex mt-[6%] size-[8cqw]">
+                <RiCloseLine fill="currentColor" style={FILL_BOX} />
+              </span>
               <p className="mt-[6%] text-[8cqw] font-semibold">
                 {t('faircoinDemo.sendAmount', { amount: 65 })}{' '}
                 <span className="text-muted-foreground">{t('faircoinDemo.sendAmountTo')}</span>
               </p>
-              <div className="mt-[5%] rounded-full bg-background px-[5%] py-[5%] text-[4cqw] text-muted-foreground">
-                ⌕ {t('faircoinDemo.nameOrAddress')}
+              <div className="mt-[5%] flex items-center gap-[2cqw] rounded-full bg-background px-[5%] py-[5%] text-[4cqw] text-muted-foreground">
+                <span className="flex size-[5cqw]">
+                  <RiSearchLine fill="currentColor" style={FILL_BOX} />
+                </span>
+                {t('faircoinDemo.nameOrAddress')}
               </div>
               {FRIENDS.slice(0, 3).map(([name], i) => (
                 <div key={name} className="mt-[8%] flex items-center gap-[5%]">
@@ -427,22 +433,22 @@ export default function WalletScenes({
                 </p>
               </motion.div>
             </motion.div>
-          </div>
+          </PhoneFrame>
         )}
         {scene === 'activity' && (
-          <div className="absolute left-1/2 top-[10.2%] w-[77%] -translate-x-1/2 space-y-[1cqw] lg:w-[58.6%]">
+          <div className="absolute left-1/2 top-1/2 w-[81%] -translate-1/2 space-y-[1.2cqw] lg:w-[64%]">
             {FRIENDS.map(([name, note, value, day], i) => (
               <div
                 key={name}
-                className="faircoin-editorial flex h-[20cqw] items-start gap-[3cqw] rounded-[3cqw] bg-card px-[2cqw] py-[1.8cqw] text-foreground lg:h-[15cqw]"
+                className="faircoin-editorial flex items-center gap-[3cqw] rounded-[3cqw] bg-card px-[2cqw] py-[1.7cqw] text-foreground lg:py-[1.4cqw]"
               >
                 <Avatar person={i} className="mt-[.2cqw] size-[12cqw] lg:size-[8.8cqw]" />
-                <div className="min-w-0 flex-1 text-[3.9cqw] leading-[1.35] lg:text-[3cqw]">
+                <div className="min-w-0 flex-1 text-[3.9cqw] leading-[1.22] lg:text-[3cqw]">
                   <p className="whitespace-nowrap font-semibold">{name}</p>
-                  <p className="mt-[.4cqw] whitespace-nowrap text-[3.2cqw] text-muted-foreground lg:text-[2.5cqw]">
+                  <p className="my-[.35cqw] whitespace-nowrap text-[3.1cqw] text-muted-foreground lg:text-[2.35cqw]">
                     {t(`faircoinDemo.${note}`)}
                   </p>
-                  <p className="text-[3.2cqw] text-muted-foreground lg:text-[2.5cqw]">
+                  <p className="text-[2.8cqw] text-muted-foreground lg:text-[2.1cqw]">
                     {t(`faircoinDemo.${day}`)}
                   </p>
                 </div>
@@ -457,14 +463,20 @@ export default function WalletScenes({
           </div>
         )}
         {scene === 'receive' && (
-          <div className="faircoin-editorial absolute left-1/2 top-[8.8%] aspect-[.462] w-[43%] -translate-x-1/2 overflow-hidden rounded-[12%/5.5%] bg-card text-foreground [container-type:inline-size] lg:w-[29%]">
-            <StatusBar />
-            <div className="mt-[7%] flex justify-between px-[6%] text-[8cqw]">
-              <span>←</span>
-              <span>?</span>
+          <PhoneFrame
+            className="absolute left-1/2 top-1/2 w-[43%] -translate-1/2 lg:w-[32.6%]"
+            screenClassName="faircoin-editorial flex flex-col bg-card text-foreground"
+          >
+            <div className="mt-[7%] flex justify-between px-[6%]">
+              <span className="flex size-[8cqw]">
+                <RiArrowLeftLine fill="currentColor" style={FILL_BOX} />
+              </span>
+              <span className="flex size-[8cqw]">
+                <RiQuestionLine fill="currentColor" style={FILL_BOX} />
+              </span>
             </div>
-            <div className="px-[7%]">
-              <p className="mt-[14%] text-[8cqw] font-semibold leading-tight">
+            <div className="flex min-h-0 flex-1 flex-col px-[7%] pb-[10%]">
+              <p className="mt-[9%] text-[8cqw] font-semibold leading-tight">
                 {t('faircoinDemo.receiveTitle')}
               </p>
               <p className="mt-[5%] text-[4.5cqw] text-muted-foreground">
@@ -474,18 +486,19 @@ export default function WalletScenes({
                 value="FAIRWallet illustrative preview — not a payment address"
                 bgColor="var(--card)"
                 fgColor="var(--foreground)"
-                className="mx-auto my-[18%] h-auto w-[88%]"
+                className="mx-auto my-auto h-auto w-[83%] shrink-0"
               />
               <p className="text-center text-[4.5cqw] text-muted-foreground">
                 {t('faircoinDemo.preview')}
               </p>
-              <div className="mt-[16%] rounded-full bg-primary py-[7%] text-center text-[5cqw] text-primary-foreground">
+              <div className="mt-[9%] rounded-full bg-primary py-[7%] text-center text-[5cqw] text-primary-foreground">
                 {t('faircoinDemo.copyAddress')}
               </div>
-              <p className="mt-[7%] text-center text-[4.8cqw]">{t('faircoinDemo.sharePayment')}</p>
+              <p className="mt-[6%] text-center text-[4.5cqw] leading-tight">
+                {t('faircoinDemo.sharePayment')}
+              </p>
             </div>
-            <div className="absolute bottom-[1.5%] left-[34%] h-[1cqw] w-[32%] rounded-full bg-primary" />
-          </div>
+          </PhoneFrame>
         )}
         {scene === 'pockets' && (
           <>
@@ -652,19 +665,15 @@ export default function WalletScenes({
             </div>
           </div>
         )}
-        {scene === 'bridge' && (
-          <div className="absolute inset-0 [perspective:180cqw] [transform-style:preserve-3d]">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((index) => (
-              <BridgeCard key={index} time={time} index={index} />
-            ))}
-          </div>
-        )}
+        {scene === 'bridge' && <WalletBridge time={time} duration={duration} reduce={reduce} />}
       </div>
       {animated && !reduce && (
-        <Button asChild appearance="outline" tone="neutral" iconOnly size="sm">
+        <Button asChild appearance="outline" tone="neutral" iconOnly size="md">
           <button
             type="button"
-            aria-label={t(paused ? 'faircoinDemo.playScene' : 'faircoinDemo.pauseScene')}
+            aria-label={t(paused ? 'faircoinDemo.playScene' : 'faircoinDemo.pauseScene', {
+              animation: scenes[scene],
+            })}
             aria-pressed={paused}
             onClick={() => setPaused(!paused)}
             className="absolute bottom-[2.5%] left-[2%] z-10"

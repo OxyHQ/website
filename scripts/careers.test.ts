@@ -8,7 +8,46 @@ import {
   careerSeoDescription,
   careerTeam,
   DEFAULT_CAREER_TEAM,
+  filterCareerJobs,
+  type JobListing,
 } from '../src/lib/careers';
+
+describe('careers filters', () => {
+  const jobs: JobListing[] = [
+    {
+      title: 'Diseñador de producto',
+      team: 'Diseño',
+      location: 'Hybrid · Málaga, ES',
+      employment: 'Full-time',
+      href: '/company/careers/a',
+    },
+    {
+      title: 'Product Designer',
+      team: DEFAULT_CAREER_TEAM,
+      location: 'Remote',
+      href: '/company/careers/b',
+    },
+  ];
+
+  test('all words must match one listing across its visible fields in any order', () => {
+    expect(filterCareerJobs(jobs, '  MALAGA   full producto diseño  ', '', '')).toEqual([jobs[0]]);
+    expect(filterCareerJobs(jobs, 'diseñador remote', '', '')).toEqual([]);
+    expect(filterCareerJobs(jobs, 'désigner', '', '')).toEqual([jobs[1]]);
+  });
+
+  test('each selected option matches exactly and narrows the search', () => {
+    expect(filterCareerJobs(jobs, 'product', 'Diseño', 'Hybrid · Málaga, ES')).toEqual([jobs[0]]);
+    expect(filterCareerJobs(jobs, 'product', 'Diseño', 'Remote')).toEqual([]);
+    expect(filterCareerJobs(jobs, '', '', 'Hybrid')).toEqual([]);
+    expect(filterCareerJobs(jobs, '', DEFAULT_CAREER_TEAM, '')).toEqual([jobs[1]]);
+  });
+
+  test('empty searches keep listing order and hidden fallback labels are not searchable', () => {
+    expect(filterCareerJobs(jobs, '   ', '', '')).toEqual(jobs);
+    expect(filterCareerJobs(jobs, DEFAULT_CAREER_TEAM, '', '')).toEqual([]);
+    expect(filterCareerJobs(jobs, 'undefined', '', '')).toEqual([]);
+  });
+});
 
 describe('careers presentation', () => {
   test('a role is addressed by its Clarity id', () => {

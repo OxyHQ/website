@@ -1,0 +1,109 @@
+/* One pixel of bleed under the 500 × 1046 bezel. The artwork's transparent
+   screen runs from (27, 23) to (475, 996), with the camera in the PNG. */
+@layer components {
+  :root {
+    --oxy-phone-ratio: calc(500 / 1046);
+  }
+  .phone-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--oxy-phone-ratio);
+    isolation: isolate;
+    container-type: inline-size;
+    pointer-events: none;
+    user-select: none;
+    --phone-top: 2.1%;
+    --phone-left: 5.2%;
+    --phone-width: 90.2%;
+    --phone-height: 93.3%;
+    --phone-radius: 12cqw;
+    --phone-status-height: 6.6%;
+  }
+  .phone-screen {
+    position: absolute;
+    z-index: 1;
+    top: var(--phone-top);
+    left: var(--phone-left);
+    width: var(--phone-width);
+    height: var(--phone-height);
+    border-radius: var(--phone-radius);
+    overflow: hidden;
+    container-type: inline-size;
+    box-shadow: 0 8cqw 20cqw var(--phone-shadow, color-mix(in srgb, black 18%, transparent));
+  }
+}
+/* Keep the bezel in the same stacking context as the display. */
+.phone-bezel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+.phone-home-indicator {
+  z-index: 6;
+  position: absolute;
+  bottom: 2.5cqw;
+  inset-inline: 32%;
+  height: 1.25cqw;
+  border-radius: 2cqw;
+  background: currentColor;
+}
+
+.phone-status {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--phone-status-height);
+  font-size: 3.8cqw;
+  padding: 2cqw 10cqw 0 12cqw;
+  font-weight: 650;
+  justify-content: space-between;
+}
+
+.phone-status div {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4cqw;
+}
+
+.phone-status i {
+  background: currentColor;
+  width: 0.86cqw;
+  border-radius: 0.35cqw;
+  height: 1.3cqw;
+}
+
+.phone-status i:where(:nth-child(2)) {
+  height: 1.9cqw;
+}
+.phone-status i:where(:nth-child(3)) {
+  height: 2.5cqw;
+}
+.phone-status i:where(:nth-child(4)) {
+  height: 3.1cqw;
+}
+
+.phone-status svg {
+  width: 4cqw;
+  height: 4cqw;
+  margin-inline: 0.55cqw;
+  align-self: center;
+  margin-bottom: -0.45cqw;
+}
+
+.phone-status b {
+  width: 5.4cqw;
+  height: 2.85cqw;
+  border: 0.26cqw solid;
+  border-radius: 0.8cqw;
+  padding: 0.28cqw;
+  background: currentColor content-box;
+}
+
+.phone-status small {
+  margin-inline-start: 1cqw;
+  font-size: 2.3cqw;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}

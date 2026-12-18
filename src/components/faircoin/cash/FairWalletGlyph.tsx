@@ -20,9 +20,6 @@ const glyphs = {
   'account-outline': '\udb80\udc13',
   fingerprint: '\udb80\ude37',
   'backspace-outline': '\udb82\udf5c',
-  wifi: '\udb81\udda9',
-  signal: '\udb81\udca2',
-  battery: '\udb80\udc79',
   'shield-key-outline': '\udb82\udfc5',
 } as const;
 export function WalletGlyph({

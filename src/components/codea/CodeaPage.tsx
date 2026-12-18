@@ -17,14 +17,14 @@ export default function CodeaPage() {
       <PageSection id="terminal" tone="surface" innerClassName="codea-split">
         <div>
           <h2 className="oxy-title">Work in the terminal.</h2>
-          <p className="oxy-copy mt-5 text-muted-foreground">
+          <p className="oxy-copy mt-(--oxy-heading-gap) text-muted-foreground">
             Open Codea in your project folder. Ask it to read a file, edit a function or run a test.
             The CLI requires Node.js 22 or later.
           </p>
           {canInstallCodea && (
             <Button
               href={`${CODEA_SOURCE}/tree/main/packages/cli#installation`}
-              className="mt-7"
+              className="mt-(--oxy-action-gap)"
               responsive
             >
               Read the CLI guide

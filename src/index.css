@@ -208,7 +208,7 @@ body {
 
 /* Only slow loads need a cue. A fast handoff removes this with the opening
  * surface, without waiting for a timer or adding a second animation. */
-[data-site-opening]:not(.faircoin-editorial, .oxy-ecosystem)::after {
+[data-site-opening]:not(.faircoin-editorial, .faircoin-editorial-dark, .oxy-ecosystem)::after {
   content: "";
   width: 2rem;
   height: 2rem;
@@ -351,25 +351,28 @@ body {
 }
 
 :root {
-  --layout-max-width: 90rem; /* 1440px */
-  --layout-gutter: 1.25rem;
+  --layout-max-width: 82rem;
+  --layout-gutter: clamp(1.25rem, 8vw - 2rem, 4.5rem);
+  --layout-column-gap: clamp(2rem, 4vw, 3.5rem);
   --site-header-occlusion-bottom: var(--site-header-chrome-height);
   --site-banner-inset: var(--site-header-banner-visible-height);
   --site-header-chrome-height: calc(var(--site-banner-inset) + var(--site-header-height));
-
-  /* The navigation row height also sets the desktop page gutter. */
   --header-cell-size: 3rem;
 }
+
+/* Wide canvases and sidebar layouts keep their existing working area. */
+.site-window[data-layout="wide"] {
+  --layout-max-width: 90rem;
+  --layout-gutter: 1.25rem;
+}
 @media (min-width: 640px) {
-  :root {
+  .site-window[data-layout="wide"] {
     --layout-gutter: 1.5rem;
   }
 }
 @media (min-width: 1024px) {
-  :root {
-    /* Below `lg` the nav is a hamburger and there are no cells to line up with,
-     * and a 61px gutter on a phone would leave the content under 300px wide. */
-    --layout-gutter: var(--header-cell-size);
+  .site-window[data-layout="wide"] {
+    --layout-gutter: 3rem;
   }
 }
 

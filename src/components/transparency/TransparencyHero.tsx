@@ -30,7 +30,7 @@ export default function TransparencyHero({
       <div
         className={
           gallery
-            ? 'container grid gap-10 py-12 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-28'
+            ? 'container grid gap-10 py-12 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-x-(--layout-column-gap) lg:py-28'
             : 'container flex flex-col items-center gap-12 pt-8 pb-16 md:pt-12 md:pb-24'
         }
       >

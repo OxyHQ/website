@@ -1,6 +1,7 @@
 /** Run with WEBSITE_TEST_ORIGIN=http://127.0.0.1:5173 bun scripts/mention-motion.browser.test.ts */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { checkPhoneFrame } from './phone-frame.browser';
 import { chapters, TOUR_LENGTH } from '../src/components/mention/tour';
 
 const origin = process.env.WEBSITE_TEST_ORIGIN || 'http://localhost:5173';
@@ -278,6 +279,7 @@ try {
     assert.equal(page.url(), originalUrl);
     assert(await phone.evaluate((el) => el === document.activeElement));
     assert.equal(await page.locator('.mention-sky').count(), 1);
+    await checkPhoneFrame(phone);
     // Normalize the mockup back to the 390px mobile web reference.
     const geometry = await page.locator('.mention-display').evaluate((display) => {
       const screen = display.getBoundingClientRect();

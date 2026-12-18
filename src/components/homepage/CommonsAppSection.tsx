@@ -39,8 +39,8 @@ export default function CommonsAppSection() {
       {/* No bottom padding on the right: the phone is meant to rise out of the
           band's lower edge rather than float in the middle of it. */}
       <div className="container pt-20 lg:pt-28">
-        <div className="grid grid-cols-12 items-end gap-6">
-          <div className="col-span-full pb-20 text-foreground max-lg:text-center lg:col-span-5 lg:pb-28">
+        <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-x-(--layout-column-gap)">
+          <div className="text-foreground max-lg:text-center lg:pb-28">
             <AnimatedTitle
               as="h2"
               className="mb-5 font-display text-section font-medium tracking-tight"
@@ -76,10 +76,7 @@ export default function CommonsAppSection() {
             </div>
           </div>
 
-          <motion.div
-            style={reduce ? undefined : { y: phoneY }}
-            className="col-span-full self-end max-lg:mt-4 lg:col-span-6 lg:col-start-7"
-          >
+          <motion.div style={reduce ? undefined : { y: phoneY }} className="self-end max-lg:mt-4">
             <img
               src={APP_CARD_IMAGES['/commons']}
               alt={t('home.commonsImageAlt')}

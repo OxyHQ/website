@@ -1,0 +1,89 @@
+.currency-controls {
+  --sketch: clamp(2.75rem, 4.3vw, 3.75rem);
+  --sketch-gap: clamp(0.625rem, 1.1vw, 1rem);
+  width: 100%;
+  min-width: 0;
+}
+
+.currency-controls button {
+  display: grid;
+  grid-template-columns: var(--sketch) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sketch-gap);
+  padding-block: 0.75rem;
+  width: 100%;
+  text-align: start;
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+@media (max-width: 41.99rem) {
+  .currency-controls button {
+    grid-template-columns: var(--sketch) minmax(0, max-content) auto;
+    justify-content: start;
+  }
+}
+
+.wallet-vignette {
+  width: 100%;
+  overflow: visible;
+}
+
+.wallet-inlay {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.currency-controls button[aria-expanded="true"] .wallet-deposit {
+  transform: translate(-2px, 11px) rotate(30deg);
+}
+
+.currency-controls button[aria-expanded="true"] .wallet-transfer {
+  transform: translate(10px, -3px) rotate(30deg);
+}
+
+.currency-controls button[aria-expanded="true"] .wallet-shackle {
+  transform: translateY(6px);
+}
+
+.currency-controls button[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.wallet-panel-copy {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding-inline-start: calc(var(--sketch) + var(--sketch-gap));
+  padding-bottom: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.wallet-panel-copy[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  padding-bottom: 0;
+}
+
+.wallet-panel-copy p {
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .currency-controls:not([data-static]) {
+    & .wallet-inlay,
+    & button > svg {
+      transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    & .wallet-panel-copy {
+      transition:
+        grid-template-rows 260ms ease,
+        padding-bottom 260ms ease,
+        opacity 180ms;
+    }
+    & button:is(:hover, :focus-visible) .wallet-vignette {
+      transform: scale(1.08);
+    }
+  }
+}

@@ -16,7 +16,7 @@ export default function FairCoinButton({
   return (
     <Button
       variant={variant}
-      className={`!min-h-12 !rounded-full !border !px-6 !text-sm !font-normal !shadow-none ![font-family:'FairCoin_Editorial',sans-serif] [&::before]:!hidden ${palette} ${className}`}
+      className={`!min-h-12 !rounded-full !border !px-6 !text-sm !font-normal !shadow-none !font-sans [&::before]:!hidden ${palette} ${className}`}
       {...props}
     />
   );

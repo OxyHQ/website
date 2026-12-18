@@ -112,7 +112,6 @@ export default function FairCoinIntro({
           height: destinationRect.height,
           scale: initialScale,
           transformOrigin: '50% 50%',
-          borderRadius: 10 / initialScale,
         });
         const sequence = gsap.timeline({ onComplete });
         timeline = sequence;
@@ -192,7 +191,6 @@ export default function FairCoinIntro({
                 return rect.y + rect.height / 2;
               },
               scale: 1,
-              borderRadius: () => parseFloat(getComputedStyle(destination).borderTopLeftRadius),
               duration: 0.9,
               ease: 'power3.inOut',
             },
@@ -258,12 +256,9 @@ export default function FairCoinIntro({
       <div
         data-intro-phone
         aria-hidden="true"
-        className="faircoin-editorial-green pointer-events-none absolute left-0 top-0 overflow-hidden bg-ring will-change-transform"
+        className="pointer-events-none absolute left-0 top-0 will-change-transform"
       >
-        <div
-          data-intro-screen
-          className="size-full rounded-[inherit] [&>[data-faircoin-phone]]:h-full [&>[data-faircoin-phone]]:rounded-[inherit]"
-        >
+        <div data-intro-screen className="size-full">
           <LandingPhone paused />
         </div>
       </div>

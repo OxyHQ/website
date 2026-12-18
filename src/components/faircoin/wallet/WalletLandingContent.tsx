@@ -1,78 +1,89 @@
-import { BrandScope } from '../../../theme/BrandScope';
-import { useEffect, useId, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { RiArrowUpLine } from '@oxy.so/bloom/icons/RiArrowUpLine';
-import { RiQrCodeLine } from '@oxy.so/bloom/icons/RiQrCodeLine';
-import { RiShieldCheckLine } from '@oxy.so/bloom/icons/RiShieldCheckLine';
-import { RiWallet3Line } from '@oxy.so/bloom/icons/RiWallet3Line';
+import { useFairCoinHeader } from '../useFairCoinHeader';
+import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { useFairCoinCopy, useFairCoinHref } from '../copy';
 import { Link } from '../../../lib/navigation';
-import { Button } from '@oxy.so/bloom/button';
 import ExplorerStats from '../cash/ExplorerStats';
-import WalletScenes, { type WalletScene } from './WalletScenes';
-import '../cash/fonts.css';
-import { FILL_BOX } from '../../ui/iconBox';
-import { usePrefersReducedMotion } from '@oxy.so/bloom/hooks';
+import FairCoinSculpture from '../coin/FairCoinSculpture';
+import { BrandScope } from '../../../theme/BrandScope';
+import FaqSection, { FAQ_SURFACE } from '../../sections/FaqSection';
+import WalletScenes from './WalletScenes';
+import { DOWNLOAD, WalletHero } from './WalletHero';
+import './wallet.css';
 
-const DOWNLOAD = 'https://github.com/FairCoinOfficial/FAIRWallet/releases/latest';
-const GUTTER = 'px-[5px] lg:px-5';
-const INNER = 'mx-auto w-full lg:w-[calc(75%_-_.175vw)]';
-const HEADING = 'text-subtitle tracking-[-.02em]';
-const FEATURES: WalletScene[] = ['send', 'activity', 'receive', 'pockets', 'lock'];
+const features = ['send', 'receive', 'activity', 'pockets', 'lock'] as const;
+const security = ['review', 'recovery', 'unlock'] as const;
 
-function WalletFaq() {
-  const [open, setOpen] = useState<number | null>(null);
-  const id = useId();
-  const reduce = usePrefersReducedMotion();
+function WalletFeatures() {
   const { walletPage: copy } = useFairCoinCopy();
   return (
-    <section
-      id="wallet-questions"
-      className={`${GUTTER} scroll-mt-24 py-[15vw] lg:py-[7vw]`}
-      aria-labelledby={`${id}-title`}
-    >
-      <h2 id={`${id}-title`} className={`${HEADING} mb-6 lg:mb-8`}>
-        {copy.faqTitle}
-      </h2>
-      <div className="border-t border-border">
-        {copy.faq.map(([question, answer], index) => (
-          <div key={question} className="border-b border-border">
-            <h3>
-              <Button asChild appearance="plain" tone="neutral">
-                <button
-                  type="button"
-                  id={`${id}-q-${index}`}
-                  aria-expanded={open === index}
-                  aria-controls={`${id}-a-${index}`}
-                  onClick={() => setOpen(open === index ? null : index)}
-                  className="h-auto w-full justify-between whitespace-normal py-5 text-left"
-                >
-                  {question}
-                  <span
-                    aria-hidden="true"
-                    className={`relative size-8 shrink-0 text-foreground transition-transform motion-reduce:transition-none lg:size-10 ${open === index ? 'rotate-45' : ''}`}
-                  >
-                    <span className="absolute inset-y-[8%] left-1/2 w-[1.5px] bg-current" />
-                    <span className="absolute inset-x-[8%] top-1/2 h-[1.5px] bg-current" />
-                  </span>
-                </button>
-              </Button>
-            </h3>
-            <section id={`${id}-a-${index}`} aria-labelledby={`${id}-q-${index}`}>
-              <AnimatePresence initial={false}>
-                {open === index && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: reduce ? 0 : 0.25 }}
-                    className="overflow-hidden"
-                  >
-                    <p className="max-w-[850px] pb-7 pr-10 text-body-lg leading-prose">{answer}</p>
-                  </motion.div>
+    <div className="wallet-feature-list container">
+      {features.map((scene) => (
+        <section key={scene} data-wallet-feature={scene}>
+          <div>
+            <h2 className={scene === 'send' ? 'text-section' : 'text-heading-lg-fluid'}>
+              {copy.features[scene].title}
+            </h2>
+            <p className="text-body-lg text-muted-foreground">{copy.features[scene].body}</p>
+          </div>
+          <WalletScenes scene={scene} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function WalletSecurity() {
+  const { walletPage: copy } = useFairCoinCopy();
+  return (
+    <section id="wallet-security" className="wallet-band bg-background">
+      <div className="container">
+        <div className="wallet-pair">
+          <h2 className="text-section">{copy.securityTitle}</h2>
+          <a className="wallet-more" href="#wallet-questions">
+            {copy.learnSecurity}
+            <RiArrowRightLine aria-hidden width={20} height={20} fill="currentColor" />
+          </a>
+        </div>
+        <div className="wallet-triptych">
+          {security.map((scene) => (
+            <div key={scene}>
+              <WalletScenes scene={scene} square />
+              <h3 className="text-intro font-medium">{copy[scene]}</h3>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WalletExplore() {
+  const { walletPage: copy } = useFairCoinCopy();
+  const href = useFairCoinHref();
+  return (
+    <section className="wallet-band container">
+      <h2 className="text-section">{copy.exploreTitle}</h2>
+      <div className="wallet-triptych">
+        {(['home', 'buy', 'bridge'] as const).map((art) => (
+          <div key={art}>
+            {art === 'bridge' ? (
+              <WalletScenes scene="bridge" square />
+            ) : (
+              <div className="faircoin-editorial-dark wallet-illustration bg-primary-foreground text-foreground">
+                {art === 'home' ? (
+                  <div data-faircoin-signature className="wallet-signature">
+                    <FairCoinSculpture pose="signature" className="relative size-full" />
+                  </div>
+                ) : (
+                  <FairCoinSculpture className="absolute inset-[16%]" />
                 )}
-              </AnimatePresence>
-            </section>
+              </div>
+            )}
+            <h3 className="text-intro font-medium">{copy.explore[art].label}</h3>
+            <Link className="wallet-more" to={href(art === 'home' ? '/' : `/${art}/`)}>
+              {copy.explore[art].cta}
+              <RiArrowRightLine aria-hidden width={19} height={19} fill="currentColor" />
+            </Link>
           </div>
         ))}
       </div>
@@ -80,228 +91,42 @@ function WalletFaq() {
   );
 }
 
-/** Same gallery grid, media ratios, mobile stagger and section rhythm as /send. */
 export default function WalletLandingContent({
   onToneChange,
 }: {
   onToneChange: (dark: boolean) => void;
 }) {
-  const finalSection = useRef<HTMLElement>(null);
+  const page = useFairCoinHeader(onToneChange);
   const { walletPage: copy, closingTitle } = useFairCoinCopy();
-  const href = useFairCoinHref();
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = finalSection.current?.getBoundingClientRect();
-        onToneChange(!!rect && rect.top <= 80 && rect.bottom > 80);
-      });
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, [onToneChange]);
   return (
     <div
+      ref={page}
       data-wallet-landing
-      className="faircoin-editorial mx-auto max-w-[2600px] bg-card [--wallet-banner-height:0px] [body:has(.site-banner)_&]:[--wallet-banner-height:var(--site-header-banner-visible-height)] pt-[calc(var(--site-header-height)+var(--wallet-banner-height)+32px)] min-[760px]:pt-[calc(var(--site-header-height)+var(--wallet-banner-height)+48px)] lg:pt-[calc(var(--site-header-height)+var(--wallet-banner-height)+64px)] text-foreground [font-family:'FairCoin_Editorial',sans-serif] [--wallet-type:clamp(11.94px,calc(2.522864px+2.94286vw),14px)] min-[391px]:[--wallet-type:clamp(14px,calc(8.475008px+1.41304vw),19.2px)] min-[760px]:[--wallet-type:clamp(16px,calc(3.343072px+1.66538vw),20.33px)] lg:[--wallet-type:clamp(13.6px,calc(-1.31714px+1.46246vw),36.7069px)]"
+      className="faircoin-editorial bg-card font-sans text-foreground"
     >
-      <section className={`${GUTTER} relative lg:pb-2`} aria-labelledby="wallet-title">
-        <h1
-          id="wallet-title"
-          className="mb-6 text-balance text-page tracking-[-.015em] min-[760px]:mb-8 lg:mb-[clamp(32px,3vw,56px)] lg:max-w-[calc(62.5%_-_.2625vw)]"
-        >
-          {copy.title[0]} <br className="hidden lg:block" />
-          {copy.title[1]}
-        </h1>
-        <img
-          src="/faircoin/wallet/send-hero.webp"
-          alt={copy.heroAlt}
-          fetchPriority="high"
-          width={1774}
-          height={887}
-          className="aspect-[.7616] w-full rounded-[calc(var(--wallet-type)*.75)] object-cover object-[72%_center] lg:aspect-[2.0467] lg:rounded-[clamp(18px,var(--wallet-type),22px)] lg:object-center"
-        />
-        <p className="mt-2 max-w-[700px] lg:absolute lg:top-full lg:max-w-[calc(50%_-_20px)] text-caption leading-body tracking-[-.02em] text-muted-foreground">
-          {copy.note}
-        </p>
-      </section>
-      <div className={GUTTER}>
+      <WalletHero />
+      <WalletFeatures />
+      <WalletSecurity />
+      <FaqSection
+        className={`faircoin-editorial ${FAQ_SURFACE}`}
+        id="wallet-questions"
+        title={copy.faqTitle}
+        items={copy.faq.map(([question, answer]) => ({ question, answer }))}
+      />
+      <WalletExplore />
+      <BrandScope className="faircoin-editorial-dark">
         <section
-          className={`${INNER} py-[15vw] min-[760px]:max-lg:w-[calc(60%_-_1.1vw)] lg:py-[7vw]`}
-          aria-labelledby="wallet-quick-hits"
-        >
-          <h2 id="wallet-quick-hits" className={`${HEADING} mb-6 text-balance`}>
-            {copy.quickTitle}
-          </h2>
-          <div className="grid gap-[calc(17.1429px+2.14286vw)] rounded-[12px] border border-border px-[calc(16px+1.25vw)] py-[calc(5.71429px+4.46429vw)] min-[760px]:grid-cols-2 lg:rounded-[20px]">
-            {[
-              { icon: RiArrowUpLine, text: copy.quick.send },
-              { icon: RiQrCodeLine, text: copy.quick.receive },
-              { icon: RiShieldCheckLine, text: copy.quick.review },
-              { icon: RiWallet3Line, text: copy.quick.keys },
-            ].map(({ icon: Icon, text }) => (
-              <div
-                key={text}
-                className="flex items-start gap-[calc(8.28571px+.535714vw)] min-[760px]:mr-[calc(14.2857px+1.78571vw)]"
-              >
-                <span className="faircoin-editorial-green mt-1 flex size-[calc(12px+2.5vw)] shrink-0 text-ring">
-                  <Icon fill="currentColor" style={FILL_BOX} />
-                </span>
-                <p className="text-body-lg leading-body">{text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-        <div className={`${INNER} space-y-[15vw] lg:space-y-[50px]`}>
-          {FEATURES.map((scene, i) => (
-            <section
-              key={scene}
-              data-wallet-feature={scene}
-              className={`grid w-[calc(80%_-_.55vw)] items-center gap-y-6 lg:w-full lg:grid-cols-6 ${i % 2 === 0 ? 'ml-auto' : 'mr-auto lg:gap-x-[.7vw]'}`}
-            >
-              <div
-                className={i % 2 ? 'lg:col-start-5 lg:col-span-2 lg:row-start-1' : 'lg:col-span-2'}
-              >
-                <h2 className="mb-[calc(.571429px+1.07143vw)] text-caption text-muted-foreground">
-                  {copy.features[scene as keyof typeof copy.features].title}
-                </h2>
-                <p className="text-intro leading-heading tracking-[-.02em]">
-                  {copy.features[scene as keyof typeof copy.features].body}
-                </p>
-                {scene === 'pockets' && (
-                  <>
-                    <Button asChild appearance="solid" size="lg">
-                      <a href="#wallet-download" className="mt-6 hidden lg:inline-flex">
-                        {copy.explorePockets}
-                      </a>
-                    </Button>
-                    <a
-                      href="#wallet-download"
-                      className="mt-2 block text-sm font-semibold lg:hidden"
-                    >
-                      {copy.explorePockets} →
-                    </a>
-                  </>
-                )}
-              </div>
-              <div
-                className={
-                  i % 2
-                    ? 'lg:col-start-1 lg:col-span-4 lg:row-start-1 lg:mr-[calc(67.56px+.1vw)]'
-                    : 'lg:col-span-4 lg:ml-[calc(67.56px+.1vw)]'
-                }
-              >
-                <WalletScenes scene={scene} />
-              </div>
-            </section>
-          ))}
-        </div>
-      </div>
-      <section
-        id="wallet-security"
-        className={`${GUTTER} mt-[15vw] scroll-mt-24 bg-background py-[28px] lg:mt-[7vw] lg:py-20`}
-        aria-labelledby="wallet-security-title"
-      >
-        <div className="grid gap-[10px] lg:grid-cols-4">
-          <div>
-            <h2
-              id="wallet-security-title"
-              className="text-subtitle tracking-[-.02em] lg:max-w-[290px]"
-            >
-              {copy.securityTitle[0]}
-              <br className="hidden lg:block" /> {copy.securityTitle[1]}
-              <br className="hidden lg:block" /> {copy.securityTitle[2]}
-            </h2>
-            <Button asChild appearance="solid" size="lg">
-              <a href="#wallet-questions" className="hidden lg:mt-6 lg:inline-flex">
-                {copy.learnSecurity}
-              </a>
-            </Button>
-            <a href="#wallet-questions" className="mt-2 mb-2 block text-sm font-semibold lg:hidden">
-              {copy.learnSecurity} →
-            </a>
-          </div>
-          {[
-            { scene: 'review' as const, label: copy.review },
-            { scene: 'recovery' as const, label: copy.recovery },
-            { scene: 'unlock' as const, label: copy.unlock },
-          ].map(({ scene, label }) => (
-            <div key={scene} className="grid grid-cols-[40%_1fr] items-start gap-2 lg:block">
-              <WalletScenes scene={scene} square />
-              <h3 className="text-intro leading-heading tracking-[-.02em] lg:mt-4">{label}</h3>
-            </div>
-          ))}
-        </div>
-      </section>
-      <WalletFaq />
-      <section
-        className={`${GUTTER} bg-background py-[30px] lg:py-20`}
-        aria-labelledby="wallet-explore-title"
-      >
-        <div className={INNER}>
-          <h2 id="wallet-explore-title" className="mb-4 text-subtitle tracking-[-.02em] lg:mb-6">
-            {copy.exploreTitle}
-          </h2>
-          <div className="grid gap-[10px] lg:grid-cols-3">
-            {[
-              { href: href('/'), ...copy.explore.home, art: 'wallet' },
-              { href: href('/buy/'), ...copy.explore.buy, art: 'coin' },
-              { href: href('/bridge/'), ...copy.explore.bridge, art: 'bridge' },
-            ].map(({ href, label, cta, art }) => (
-              <div key={art} className="grid grid-cols-[40%_1fr] items-start gap-x-2 lg:block">
-                <div className="faircoin-editorial-dark relative block row-span-2 aspect-square overflow-hidden rounded-[12px] bg-primary-foreground text-foreground lg:rounded-[20px]">
-                  {art === 'coin' ? (
-                    <div className="faircoin-editorial-green absolute inset-[28%] bg-ring [mask-image:url('/images/apps/faircoin.svg')] [mask-size:contain] [mask-repeat:no-repeat] [mask-position:center]" />
-                  ) : (
-                    <WalletScenes scene={art === 'wallet' ? 'balance' : 'bridge'} square />
-                  )}
-                </div>
-                <h3 className="text-intro leading-heading tracking-[-.02em] lg:mb-6 lg:mt-4 lg:max-w-[85%]">
-                  {label}
-                </h3>
-                <Button asChild appearance="solid" size="lg">
-                  <Link to={href} className="hidden lg:inline-flex lg:mt-0">
-                    {cta}
-                  </Link>
-                </Button>
-                <Link to={href} className="mt-1 self-start text-sm font-semibold lg:hidden">
-                  {cta} →
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <BrandScope
-        className={`faircoin-editorial-dark ${GUTTER} bg-primary-foreground pb-20 pt-[100px] text-foreground lg:pt-[180px]`}
-      >
-        <section
-          ref={finalSection}
+          data-faircoin-dark
           id="wallet-download"
-          className={`faircoin-editorial-dark ${GUTTER} bg-primary-foreground pb-20 pt-[100px] text-foreground lg:pt-[180px]`}
+          className="faircoin-editorial-dark wallet-band bg-surface text-foreground"
         >
-          <h2 className="mb-[100px] text-section tracking-[-.03em] lg:mb-[200px]">
-            {closingTitle[0]}
-            <br />
-            {closingTitle[1]}
-          </h2>
-          <ExplorerStats ctaHref={DOWNLOAD} ctaLabel={copy.getWallet} />
+          <div className="container">
+            <h2 className="text-section">{closingTitle.join(' ')}</h2>
+            <p className="wallet-release text-body-lg text-muted-foreground">{copy.note}</p>
+            <ExplorerStats ctaHref={DOWNLOAD} ctaLabel={copy.getWallet} />
+          </div>
         </section>
       </BrandScope>
-      <div className="faircoin-editorial fixed inset-x-0 bottom-0 z-30 flex justify-center bg-card px-4 pb-[max(24px,env(safe-area-inset-bottom))] pt-6 lg:hidden">
-        <span>
-          <Button asChild appearance="solid" size="lg">
-            <a href={DOWNLOAD}>{copy.download}</a>
-          </Button>
-        </span>
-      </div>
     </div>
   );
 }

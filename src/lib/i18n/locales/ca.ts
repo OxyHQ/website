@@ -2089,8 +2089,8 @@ const ca = {
     myWalletTitle: 'FAIR · El meu moneder',
     balanceTitle: 'Saldo de FAIR',
     myWallet: 'El meu moneder',
-    playScene: 'Reprodueix l’animació',
-    pauseScene: 'Pausa l’animació',
+    playScene: 'Reprodueix l’animació {animation}',
+    pauseScene: 'Pausa l’animació {animation}',
   },
   legalDocument: {
     eyebrow: 'Legal',

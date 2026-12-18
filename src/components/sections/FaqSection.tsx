@@ -137,7 +137,7 @@ export default function FaqSection({
     <BrandScope className={className}>
       <section id={id} className={`w-full ${className}`}>
         <div className="container">
-          <div className="grid w-full gap-10 py-16 md:gap-10 md:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
+          <div className="grid w-full gap-10 py-16 md:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-(--layout-column-gap)">
             <div className="min-w-0 self-start lg:pt-2 motion-safe:lg:sticky motion-safe:lg:top-[max(var(--site-header-occlusion-bottom),28svh)]">
               <AnimatedTitle
                 as={as}

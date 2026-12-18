@@ -1,9 +1,9 @@
 import { useId } from 'react';
 import { motion, type MotionValue, useMotionTemplate, useTransform } from 'framer-motion';
 
-const lime = 'var(--bridge-lime, var(--vivid))';
+import { CoinRelief } from '../coin/CoinRelief';
+
 const arch = 'M0 308H538V650H512V591a243 243 0 0 0-486 0v59H0Z';
-const mark = 'M-70 -31L61 -54L64 -27L-67 -4ZM-64 27L67 4L70 31L-61 54Z';
 
 /** The server-rendered relief stays on screen when WebGL is unavailable. */
 export default function BridgeRelief({ progress }: { progress: MotionValue<number> }) {
@@ -50,18 +50,6 @@ export default function BridgeRelief({ progress }: { progress: MotionValue<numbe
             <stop stopColor="var(--foreground)" stopOpacity=".64" />
             <stop offset="1" stopColor="var(--foreground)" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id={`${id}-edge`} x2=".7" y2="1">
-            <stop stopColor="var(--primary-foreground)" />
-            <stop offset=".25" stopColor={lime} />
-            <stop offset=".7" stopColor="var(--primary)" />
-            <stop offset="1" stopColor="var(--foreground)" />
-          </linearGradient>
-          <radialGradient id={`${id}-face`} cx=".27" cy=".15" r="1">
-            <stop stopColor="var(--card)" />
-            <stop offset=".42" stopColor={lime} />
-            <stop offset=".83" stopColor={lime} />
-            <stop offset="1" stopColor="var(--primary)" />
-          </radialGradient>
         </defs>
         <g transform="rotate(-1.6 0 277)">
           <motion.g style={{ x: deck }}>
@@ -81,24 +69,9 @@ export default function BridgeRelief({ progress }: { progress: MotionValue<numbe
             <ellipse cx="34" cy="278" rx="112" ry="13" fill={paint('shadow')} />
             <ellipse cy="277" rx="34" ry="4" fill={paint('shadow')} />
             <g transform="translate(-5 160) scale(.96 1.045)">
-              <circle cx="12" r="112" fill={paint('edge')} />
-              <circle
-                cx="6"
-                r="106"
-                fill="none"
-                stroke="var(--foreground)"
-                strokeWidth="12"
-                strokeOpacity=".39"
-                strokeDasharray="1.5 3.7"
-              />
-              <circle r="112" fill={paint('edge')} />
-              <circle r="107" fill={paint('face')} />
-              <circle r="98" fill={paint('edge')} />
-              <circle r="95" fill={paint('face')} />
-              <motion.g style={{ rotate }}>
-                <path d={mark} transform="translate(1 3)" fill="var(--primary)" />
-                <path d={mark} fill="var(--foreground)" />
-              </motion.g>
+              <svg x="-119" y="-119" width="238" height="238">
+                <CoinRelief rotate={rotate} />
+              </svg>
             </g>
           </g>
         </g>

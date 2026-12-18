@@ -74,9 +74,7 @@ export default function ScrollChapters({ chapters }: { chapters: readonly Chapte
         <div key={title} className="oxy-chapter" data-active={!staged || index === active}>
           <div className="oxy-chapter-copy">
             <h3 className="text-heading-responsive-md text-balance">{title}</h3>
-            <div className="mt-5 max-w-[40ch] text-pretty text-lg leading-relaxed md:text-xl">
-              {body}
-            </div>
+            <div className="mt-(--oxy-heading-gap) max-w-[40ch] text-pretty text-intro">{body}</div>
           </div>
           {staged ? (
             <Scene

@@ -535,7 +535,7 @@ try {
     await page.setViewportSize({ width, height: 900 });
     for (const [routePath, surface] of [
       ['/faircoin/', '.faircoin-editorial'],
-      ['/faircoin/wallet/', '.faircoin-editorial'],
+      ['/faircoin/wallet/', '[data-wallet-hero]'],
       ['/faircoin/bridge/', '.bridge-story'],
       ['/horizon/', '.oxy-ecosystem'],
       ['/mention/', '.mention-stage'],

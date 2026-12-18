@@ -1,0 +1,288 @@
+.careers-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  text-align: center;
+  padding-block: clamp(4rem, 9svh, 7.5rem) clamp(6rem, 11vw, 10rem);
+}
+.careers-hero h1 {
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.careers-hero p {
+  margin: var(--oxy-heading-gap) auto 0;
+  max-width: 47ch;
+  text-wrap: balance;
+  color: var(--muted-foreground);
+}
+.careers-weave {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(7rem, 19vw, 22rem);
+  z-index: -1;
+  pointer-events: none;
+}
+.careers-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: var(--oxy-action-gap);
+}
+.careers-actions a,
+.careers-link,
+.jobs-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  font-weight: 500;
+  line-height: var(--leading-label);
+  cursor: pointer;
+}
+.careers-actions a:first-child {
+  background: var(--foreground);
+  color: var(--background);
+  border-radius: 999px;
+  padding: 0.9rem 1.4rem;
+}
+.careers-actions a:first-child:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.careers-actions a:last-child:hover,
+.careers-link:hover,
+.jobs-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+:is(.careers-actions, .jobs-section, .careers-work) :is(button, a):focus-visible,
+.jobs-search:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.jobs-section,
+.careers-work {
+  scroll-margin-top: var(--site-header-occlusion-bottom);
+  padding-block: clamp(3.5rem, 6vw, 6.5rem);
+}
+.jobs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.jobs-count {
+  font-weight: 400;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.jobs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.jobs-search {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--surface);
+  border-radius: 999px;
+  padding-inline: 1.15rem;
+  min-height: 2.75rem;
+  cursor: text;
+}
+.jobs-search input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  width: 12rem;
+  color: var(--foreground);
+}
+.jobs-search input::placeholder {
+  color: var(--muted-foreground);
+}
+.job-filter {
+  min-width: 12.5rem;
+}
+.job-filter [data-bloom-select-field] {
+  --bloom-select-paint: var(--surface);
+  --bloom-select-shadow: 0 0 transparent !important;
+  border-color: transparent;
+}
+.job-filter [data-bloom-select-field]:hover {
+  --bloom-select-paint: var(--bloom-select-bg-hover);
+}
+.jobs-results li {
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+.jobs-results li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+.jobs-results a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.55fr) auto;
+  gap: 0.4rem 1.5rem;
+  padding-block: 1.4rem;
+  overflow-wrap: anywhere;
+  scroll-margin-top: calc(var(--site-header-occlusion-bottom) + 1rem);
+}
+.job-metadata {
+  display: contents;
+}
+.job-name {
+  font-size: var(--text-body-xl);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+}
+.job-type,
+.job-location {
+  color: var(--muted-foreground);
+}
+.jobs-results a:is(:hover, :focus-visible) :is(.job-name, .job-arrow) {
+  color: var(--primary);
+}
+.jobs-more {
+  display: flex;
+  margin: 1.5rem auto 0;
+}
+.careers-work {
+  background: color-mix(in srgb, var(--primary) 9%, var(--background));
+}
+.careers-work > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--layout-column-gap);
+}
+.careers-work > .container > div:first-child {
+  container-type: inline-size;
+}
+.careers-examples {
+  display: grid;
+}
+.careers-examples article {
+  grid-area: 1 / 1;
+  max-width: 56ch;
+}
+.careers-examples article[aria-hidden="true"] {
+  visibility: hidden;
+}
+.careers-work article p {
+  margin-block: var(--oxy-heading-gap) 1rem;
+  color: var(--muted-foreground);
+}
+.careers-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--oxy-action-gap);
+  gap: 0.375rem;
+}
+.careers-switch button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  cursor: pointer;
+  border-radius: 999px;
+}
+.careers-switch button:hover {
+  background: color-mix(in srgb, var(--background) 55%, transparent);
+}
+.careers-switch button[aria-pressed="true"] {
+  background: var(--background);
+}
+.careers-switch img {
+  border-radius: 26%;
+}
+@media (max-width: 63.99rem) {
+  .careers-work > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 47.99rem) {
+  .jobs-tools {
+    width: 100%;
+  }
+  .jobs-tools > * {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  .jobs-results a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.5rem;
+    padding-block: 1.1rem;
+  }
+  .job-arrow {
+    grid-area: 1 / 2;
+  }
+  .job-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    font-size: var(--text-sm);
+    grid-column: 1 / -1;
+  }
+  .job-location:not(:empty) + .job-type:not(:empty)::before {
+    content: "·";
+    margin-inline: 0.35em;
+  }
+  .job-type:empty,
+  .job-location:empty {
+    display: none;
+  }
+}
+@container (max-width: 24rem) {
+  .careers-switch button {
+    font-size: var(--text-sm);
+    padding-inline: 0.5rem;
+    gap: 0.35rem;
+  }
+}
+@container (max-width: 21rem) {
+  .careers-switch {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .careers-switch button {
+    flex-direction: column;
+    padding: 0.65rem 0;
+    border-radius: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .careers-weave path {
+    stroke-dasharray: 1;
+    animation: weave-in 1.15s cubic-bezier(0.22, 0.65, 0.28, 1) backwards;
+  }
+  .careers-examples article[aria-hidden="false"] {
+    animation: example-in 0.35s ease-out;
+  }
+  .job-arrow {
+    transition: transform 0.25s ease;
+  }
+  .jobs-results a:is(:hover, :focus-visible) .job-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+@keyframes weave-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes example-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

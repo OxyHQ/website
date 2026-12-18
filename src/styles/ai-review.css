@@ -35,7 +35,7 @@
   .ai-directory > .container {
     display: grid;
     align-items: start;
-    gap: clamp(3rem, 6vw, 6rem);
+    column-gap: var(--layout-column-gap);
     grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   }
 

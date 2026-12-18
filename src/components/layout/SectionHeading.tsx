@@ -44,7 +44,7 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   const alignClasses =
     align === 'center' ? 'mx-auto items-center text-center' : 'items-start text-left';
-  const classes = ['flex max-w-3xl flex-col gap-4', alignClasses, className]
+  const classes = ['flex max-w-3xl flex-col gap-(--oxy-heading-gap)', alignClasses, className]
     .filter(Boolean)
     .join(' ');
 
@@ -57,9 +57,7 @@ export default function SectionHeading({
       ) : null}
       <h2 className={`text-balance text-foreground ${SIZE[size]}`}>{title}</h2>
       {description ? (
-        <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
-          {description}
-        </p>
+        <p className="text-pretty text-intro text-muted-foreground">{description}</p>
       ) : null}
     </div>
   );

@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test';
-import { marketingCanvasClass } from '../src/lib/marketingCanvas';
+import { marketingCanvasClass, siteLayout } from '../src/lib/marketingCanvas';
 
 describe('marketing opening surfaces', () => {
   test('keeps FairCoin white on both host route trees and locale mirrors', () => {
     for (const path of [
       '/faircoin',
       '/faircoin/',
-      '/es/faircoin/wallet/',
+      '/es/faircoin/bridge/',
       '/ca/faircoin/',
       '/faircoin/buy/',
       '/es/faircoin/buy/',
@@ -14,9 +14,19 @@ describe('marketing opening surfaces', () => {
       expect(marketingCanvasClass(path)).toBe('faircoin-editorial bg-card');
     }
     expect(marketingCanvasClass('/', true)).toBe('faircoin-editorial bg-card');
-    expect(marketingCanvasClass('/wallet/', true)).toBe('faircoin-editorial bg-card');
+    expect(marketingCanvasClass('/bridge/', true)).toBe('faircoin-editorial bg-card');
     expect(marketingCanvasClass('/buy/', true)).toBe('faircoin-editorial bg-card');
     expect(marketingCanvasClass('/es/buy/', true)).toBe('faircoin-editorial bg-card');
+  });
+  test('gives the wallet its own opening on both domains', () => {
+    for (const lang of ['', '/es', '/ca']) {
+      expect(marketingCanvasClass(lang + '/faircoin/wallet/')).toBe(
+        'faircoin-editorial-dark bg-surface',
+      );
+      expect(marketingCanvasClass(lang + '/wallet/', true)).toBe(
+        'faircoin-editorial-dark bg-surface',
+      );
+    }
   });
   test('uses the scene surface for localized scroll landings', () => {
     expect(marketingCanvasClass('/es/mention/')).toBe('mention-theme mention-opening');
@@ -30,4 +40,20 @@ describe('marketing opening surfaces', () => {
       expect(marketingCanvasClass(path)).toBe('');
     }
   });
+});
+
+test('localized landings share the editorial width without changing wide pages', () => {
+  for (const path of ['/', '/company/news/', '/es/ai/', '/ca/faircoin/participate/', '/bridge/']) {
+    expect(siteLayout(path)).toBe('editorial');
+  }
+  for (const path of [
+    '/newsroom/',
+    '/es/horizon/',
+    '/bloom',
+    '/ca/mercaria/',
+    '/developers/docs/api/',
+    '/apps/allo/',
+  ]) {
+    expect(siteLayout(path)).toBe('wide');
+  }
 });

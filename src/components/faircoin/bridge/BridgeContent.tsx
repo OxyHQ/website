@@ -1,3 +1,6 @@
+import type { CSSProperties } from 'react';
+import FairCoinSculpture from '../coin/FairCoinSculpture';
+import { finish } from '../coin/coinDesign';
 import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { RiFileCopyLine } from '@oxy.so/bloom/icons/RiFileCopyLine';
@@ -14,6 +17,11 @@ import { WFAIR_ADDRESS, WFAIR_DECIMALS } from '../../../lib/wfair-contract';
 import { useFairCoinHref } from '../copy';
 import BridgeStory from './BridgeStory';
 import './bridge.css';
+
+const palette = {
+  '--bridge-forest': finish.deep,
+  '--bridge-spring': finish.rim,
+} as CSSProperties;
 
 const origin = getBridgeBaseUrl();
 const source = 'https://github.com/FairCoinOfficial/faircoin-bridge';
@@ -48,13 +56,13 @@ function ReserveSnapshot() {
   const { locale } = useTranslation();
   const { data, isPending, isFetching, isError, refetch } = useBridgeReserves();
   return (
-    <section id="reserves" className="faircoin-editorial-dark bg-background text-foreground">
+    <section id="reserves" className="faircoin-editorial-dark bridge-reserves text-foreground">
       <div className="bridge-split container">
         <div>
           <h2 className="bridge-heading text-section">Bridge reserves</h2>
           <p className="text-body-lg text-muted-foreground">
-            The operator holds FAIR in custody and issues one WFAIR on Base for every FAIR
-            deposited. Compare both balances at the same point in time.
+            The operator holds FAIR in custody. Compare the balance it reports with the supply of
+            WFAIR on Base at the same point in time.
           </p>
           <div className="bridge-links">
             <ExternalLink href={origin + reserves}>Snapshot data</ExternalLink>
@@ -207,13 +215,13 @@ function EndpointRow({ endpoint }: { endpoint: Endpoint }) {
 
 function DeveloperReference() {
   return (
-    <section id="api" className="bg-card">
+    <section id="api" className="bridge-api">
       <div className="bridge-split container">
         <div>
           <h2 className="bridge-heading text-section">Bridge API</h2>
           <p className="text-body-lg text-muted-foreground">
-            Open an endpoint to see its request. Replace the example addresses and IDs with your own
-            before running a command.
+            Choose a request to see the cURL example. Replace the addresses and IDs before you run
+            it.
           </p>
           <div className="bridge-links">
             <ExternalLink href={source}>Source code</ExternalLink>
@@ -237,10 +245,10 @@ export default function BridgeContent() {
   const page = useSceneAnchor<HTMLDivElement>();
   const href = useFairCoinHref();
   return (
-    <div ref={page} className="faircoin-bridge font-sans text-foreground">
+    <div ref={page} className="faircoin-bridge font-sans text-foreground" style={palette}>
       <BridgeStory />
       <ReserveSnapshot />
-      <section className="bg-background" id="contract">
+      <section className="bridge-contract" id="contract">
         <div className="bridge-split container">
           <div>
             <h2 className="bridge-heading text-section">WFAIR on Base</h2>
@@ -268,10 +276,11 @@ export default function BridgeContent() {
         </div>
       </section>
       <DeveloperReference />
-      <div className="bridge-ending faircoin-editorial-green bg-ring text-primary-foreground">
-        <h2 className="bridge-heading text-section">More from FairCoin</h2>
+      <div id="explore" className="bridge-ending faircoin-editorial-dark text-foreground">
+        <FairCoinSculpture pose="signature" className="bridge-signature" />
+        <h2 className="bridge-heading text-page">More from FairCoin</h2>
         <div className="bridge-links">
-          <Link to={href('/')} className="bridge-link">
+          <Link to={href('/')} className="bridge-button">
             Explore FairCoin
             <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
           </Link>
