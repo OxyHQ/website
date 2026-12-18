@@ -2,15 +2,8 @@ import { useEffect, useRef, useState, type Ref } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { useTranslation } from '../../../lib/i18n';
 import { PhoneFrame } from '../../brand/PhoneFrame';
-import {
-  WalletHome,
-  WalletLock,
-  WalletNavigation,
-  WalletPockets,
-  WalletSendSheet,
-} from './FairWalletDemoScreens';
-import '../../../styles/faircoin-theme.css';
-import './fairwallet-demo.css';
+import { WalletLock, WalletPockets, WalletSendSheet } from './FairWalletDemoScreens';
+import WalletCanvas from './WalletCanvas';
 
 export type PhoneScreen = 'wallet' | 'send' | 'pockets' | 'security';
 
@@ -32,17 +25,6 @@ export default function LandingPhone({
   const visible = useInView(inner, { amount: 0.65 });
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState(0);
-  const [frame, setFrame] = useState({ scale: 1, height: 788 });
-  useEffect(() => {
-    const element = inner.current;
-    if (!element) return;
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      if (width > 0) setFrame({ scale: width / 390, height: (height * 390) / width });
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
   useEffect(() => {
     if (!visible || reduce || paused || (screen !== 'wallet' && screen !== 'security')) return;
     const timer = window.setInterval(
@@ -61,41 +43,32 @@ export default function LandingPhone({
       screenClassName="flex flex-col bg-background text-start text-foreground"
       statusLabel={t('faircoinDemo.demoBadge')}
     >
-      <div ref={inner} className="relative min-h-0 flex-1 overflow-hidden">
-        <div
-          className="fairwallet-demo absolute top-0 left-0 flex w-[390px] origin-top-left flex-col bg-background text-foreground"
-          style={{ height: frame.height, transform: `scale(${frame.scale})` }}
-        >
-          <div className="min-h-0 flex-1 overflow-hidden">
-            <WalletHome activity={phase !== 1 || screen !== 'wallet'} />
-          </div>
-          <WalletNavigation />
-          {screen === 'pockets' && <WalletPockets />}
-          {screen === 'security' && <WalletLock filled={reduce || paused ? 3 : phase} />}
-          <AnimatePresence initial={false}>
-            {send && (
+      <WalletCanvas viewport={inner} activity={phase !== 1 || screen !== 'wallet'}>
+        {screen === 'pockets' && <WalletPockets />}
+        {screen === 'security' && <WalletLock filled={reduce || paused ? 3 : phase} />}
+        <AnimatePresence initial={false}>
+          {send && (
+            <motion.div
+              key="send"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduce || paused ? 0 : 0.2 }}
+              className="absolute inset-0 bg-background/55"
+            >
               <motion.div
-                key="send"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reduce || paused ? 0 : 0.2 }}
-                className="absolute inset-0 bg-background/55"
+                initial={{ y: '100%' }}
+                animate={{ y: 0 }}
+                exit={{ y: '100%' }}
+                transition={{ duration: reduce || paused ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-card pb-4 shadow-xl"
               >
-                <motion.div
-                  initial={{ y: '100%' }}
-                  animate={{ y: 0 }}
-                  exit={{ y: '100%' }}
-                  transition={{ duration: reduce || paused ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-card pb-4 shadow-xl"
-                >
-                  <WalletSendSheet />
-                </motion.div>
+                <WalletSendSheet />
               </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </WalletCanvas>
     </PhoneFrame>
   );
 }

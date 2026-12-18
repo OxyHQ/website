@@ -43,6 +43,7 @@ interface FaqSectionProps {
   groups?: readonly FaqGroup[];
   /** Heading level. One `h1` per page, so a section defaults to `h2`. */
   as?: 'h2' | 'h3';
+  staticTitle?: boolean;
   className?: string;
 }
 
@@ -126,6 +127,7 @@ export default function FaqSection({
   items,
   groups: groupsProp,
   as = 'h2',
+  staticTitle,
   className = '',
 }: FaqSectionProps) {
   const groups = groupsProp ?? [{ items: items ?? [] }];
@@ -141,6 +143,7 @@ export default function FaqSection({
             <div className="faq-intro min-w-0 self-start lg:pt-2 motion-safe:lg:sticky motion-safe:lg:top-[max(var(--site-header-occlusion-bottom),28svh)]">
               <AnimatedTitle
                 as={as}
+                static={staticTitle}
                 className="text-heading-responsive-lg text-balance [overflow-wrap:anywhere] font-medium text-tertiary-text [&>p]:font-medium"
               >
                 {title}

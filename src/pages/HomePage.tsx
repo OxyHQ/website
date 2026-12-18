@@ -1,50 +1,39 @@
-import { RiBugLine } from '@oxy.so/bloom/icons/RiBugLine';
-import { RiCodeLine } from '@oxy.so/bloom/icons/RiCodeLine';
-import { RiHandHeartLine } from '@oxy.so/bloom/icons/RiHandHeartLine';
-import { RiTeamLine } from '@oxy.so/bloom/icons/RiTeamLine';
-import { RiBookOpenLine } from '@oxy.so/bloom/icons/RiBookOpenLine';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import HomePrinciples from '../components/homepage/HomePrinciples';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 import CommonsAppSection from '../components/homepage/CommonsAppSection';
 import HomeHero from '../components/homepage/HomeHero';
-import HomeMission from '../components/homepage/HomeMission';
 import HomeUpdates from '../components/homepage/HomeUpdates';
 import FaqSection, { FAQ_SURFACE } from '../components/sections/FaqSection';
-import { ResourceLinks } from '../components/sections/ResourceLinksSection';
+import HomeInvitation from '../components/homepage/HomeInvitation';
 import '../styles/landing.css';
 import HomeApps from '../components/homepage/HomeApps';
 import { useSceneAnchor } from '../hooks/useSceneAnchor';
 import { useTranslation } from '../lib/i18n';
 
-function PartnershipSection() {
-  const { t } = useTranslation();
-  const links = [
-    { label: t('home.buildLinkDocs'), href: '/developers/docs/', icon: RiBookOpenLine },
-    { label: t('home.partnershipBugs'), href: '/features', icon: RiBugLine },
-    {
-      label: t('home.partnershipContribute'),
-      href: 'https://github.com/OxyHQ',
-      icon: RiCodeLine,
-      external: true,
-    },
-    { label: t('home.partnershipVolunteer'), href: '/initiative', icon: RiTeamLine },
-    { label: t('home.partnershipCta'), href: '/sustain', icon: RiHandHeartLine },
-  ];
-  return (
-    <FaqSection
-      title={t('home.partnershipTitle')}
-      description={t('home.partnershipDescription')}
-      className={`home-band build-theme ${FAQ_SURFACE}`}
-      groups={[{ content: <ResourceLinks links={links} /> }]}
-    />
-  );
-}
-
 export default function HomePage({ archived = false }: { archived?: boolean }) {
   const { t } = useTranslation();
   const page = useSceneAnchor<HTMLElement>();
+  // Keep the scroll distance stable when a phone hides
+  // its browser controls. Measure the same small viewport used by the CSS.
+  const ruler = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState(
+    () => typeof window !== 'undefined' && !!window.matchMedia?.('(min-height: 38rem)').matches,
+  );
+  const moving = useMediaQuery('(prefers-reduced-motion: no-preference)') && room;
+  useLayoutEffect(() => {
+    const element = ruler.current;
+    if (!element) return;
+    const measure = () => setRoom(element.offsetHeight === 0);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   const homeFaqs = [
     { question: t('home.faq1Question'), answer: t('home.faq1Answer') },
     { question: t('home.faq2Question'), answer: t('home.faq2Answer') },
@@ -71,13 +60,15 @@ export default function HomePage({ archived = false }: { archived?: boolean }) {
           in the page's ink rather than the light type a dark hero takes. */}
       <Navbar transparent transparentOn="light" />
       <main ref={page} className="oxy-landing">
+        <div className="home-viewport-shortfall" ref={ruler} aria-hidden="true" />
         <HomeHero />
-        <HomeMission />
-        <HomeApps withPhotos={!archived} />
-        <HomePrinciples />
+        <HomeApps moving={moving} withPreview={!archived} />
+        <HomePrinciples moving={moving} />
+        <CommonsAppSection feature />
         <HomeUpdates />
-        <PartnershipSection />
         <FaqSection
+          id="home-faq"
+          staticTitle
           title={t('home.faqHeading')}
           groups={[
             {
@@ -99,7 +90,7 @@ export default function HomePage({ archived = false }: { archived?: boolean }) {
           ]}
           className={`home-band faq-theme ${FAQ_SURFACE}`}
         />
-        <CommonsAppSection />
+        <HomeInvitation />
       </main>
       <Footer hideTopDivider />
     </>

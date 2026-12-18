@@ -674,24 +674,25 @@ const ca = {
     heroIconSeedling: 'Plançó',
     heroIconGlobe: 'Globus terraqüi amb les Amèriques',
     heroNewsroom: 'Sala de premsa',
-    heroScrollCta: 'Construir per a tothom',
     buildLinkNewsroom: 'Sala de premsa d’Oxy',
     buildLinkDocs: 'Cerca a la documentació',
     buildLinkCode: 'Explora el codi',
     buildLinkTeam: 'Coneix l’equip d’Oxy',
-    valuesHeading: 'Què defensem.',
+    valuesHeading: 'El que defensem.',
+    valuesIntro:
+      'Creiem que hauries de poder decidir com fas servir una app i veure com està feta.',
     valueHumanTitle: 'Disseny centrat en les persones',
     valueHumanDescription:
-      'Tu tries què vols veure. A Mention pots fixar el teu canal preferit i seguir també els teus amics de Mastodon.',
+      'A Mention tries quin canal vols veure primer i pots seguir els teus amics de Mastodon.',
     valueDataTitle: 'Les teves dades són teves',
     valueDataDescription:
-      'Amb Commons revises cada sol·licitud d’inici de sessió des del mòbil. La clau privada es queda al teu dispositiu.',
+      'Aproves cada inici de sessió amb Commons. La clau privada es queda al mòbil.',
     valuePurposeTitle: 'IA amb un propòsit.',
     valuePurposeDescription:
       'Cada producte que llancem està pensat per fer avançar la justícia, la inclusió o la sostenibilitat. Si no mou la balança en el que importa, no el construïm.',
     valueOpenTitle: 'Obert per defecte',
     valueOpenDescription:
-      'Publiquem la major part del codi font a GitHub amb la llicència Breathe 1.0. Així pots veure com funcionen les nostres aplicacions.',
+      'Pots veure com funcionen les nostres apps. Publiquem la major part del codi a GitHub amb la llicència Breathe 1.0.',
     useCasesHeading: 'Les persones fan servir Oxy per a',
     useCase1: 'Recerca i descobriment',
     useCase2: 'Converses privades',
@@ -841,16 +842,16 @@ const ca = {
     exploreAllApps: 'Explora totes les aplicacions',
     readManifesto: 'Llegeix el nostre manifest',
     appCaptions: {
-      mention: 'Segueix amics d’altres xarxes',
+      mention: 'Tria el teu feed i segueix els amics d’altres xarxes.',
       allo: 'Xateja en privat',
-      homiio: 'Troba un lloc on viure',
+      homiio: 'Busca pis i desa els anuncis que t’agradin.',
       mercaria: 'Compra i ven de segona mà',
-      inbox: 'Organitza el correu',
+      inbox: 'Llegeix i respon els correus des d’una sola bústia.',
       astro: 'Navega en privat',
       alia: 'Escriu i investiga amb IA',
       oxyos: 'El sistema operatiu d’Oxy',
       wholesale: 'Gestiona els proveïdors',
-      faircoin: 'Una moneda gestionada per la comunitat',
+      faircoin: 'Envia FairCoin a un altre moneder.',
     },
     appsFeaturesTitle: 'Aplicacions que posen les persones al davant',
     appsFeaturesDescription:
@@ -860,10 +861,6 @@ const ca = {
       'La tecnologia importa més quan dona a les persones més autonomia, connexió i espai per créixer juntes.',
     heroTitleDefault:
       'Creant un futur on la tecnologia empodera les persones\nper viure vides connectades, plenes i sostenibles.',
-    allInOneHeadingLine1: 'Construït per a tothom,',
-    allInOneHeadingLine2: 'no només per a tu.',
-    allInOneBody:
-      'Oxy existeix perquè creiem que la tecnologia ha de servir la humanitat, no explotar-la. A través de projectes comunitaris i eines de codi públic, demostrem que ajudar les persones i construir sistemes sostenibles no són objectius oposats.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Tot això és al teu abast.',

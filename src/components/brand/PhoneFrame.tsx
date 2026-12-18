@@ -9,14 +9,15 @@ type PhoneFrameProps = Omit<ComponentPropsWithRef<typeof motion.div>, 'children'
   screenClassName?: string;
   screenStyle?: CSSProperties;
   statusLabel?: string;
+  statusClassName?: string;
   overlay?: ReactNode;
   bezelOpacity?: MotionValue<number>;
 };
 
-export function PhoneStatus({ label }: { label?: string }) {
+export function PhoneStatus({ label, className = '' }: { label?: string; className?: string }) {
   return (
     <>
-      <div className="phone-status">
+      <div className={`phone-status ${className}`.trim()}>
         <span>9:41{label && <small>{label}</small>}</span>
         <div>
           <i />
@@ -27,7 +28,7 @@ export function PhoneStatus({ label }: { label?: string }) {
           <b />
         </div>
       </div>
-      <span className="phone-home-indicator" />
+      <span className={`phone-home-indicator ${className}`.trim()} />
     </>
   );
 }
@@ -42,12 +43,13 @@ export function PhoneFrame({
   overlay,
   bezelOpacity,
   statusLabel,
+  statusClassName,
   ...props
 }: PhoneFrameProps) {
   return (
     <motion.div dir="ltr" {...props} className={`phone-frame ${className}`}>
       <div className={`phone-screen ${screenClassName}`} aria-hidden="true" style={screenStyle}>
-        <PhoneStatus label={statusLabel} />
+        <PhoneStatus label={statusLabel} className={statusClassName} />
         {children}
       </div>
       {overlay}

@@ -695,10 +695,6 @@ const en = {
       'Creating a future where technology empowers individuals\nto live connected, fulfilling, and sustainable lives.',
     heroCompanyParagraph:
       'Oxy is the company behind Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria and Syra. One Oxy account signs you in to all of them.',
-    allInOneHeadingLine1: 'Build for everyone,',
-    allInOneHeadingLine2: 'not just yourself.',
-    allInOneBody:
-      'Oxy exists because we believe technology should serve humanity, not exploit it. Through community-driven projects and source-available tools, we prove that helping people and building sustainable systems are not competing goals.',
 
     // ── Current homepage sections ──────────────────────────
     heroPanelSentence1: 'Practical alternatives to',
@@ -708,24 +704,23 @@ const en = {
     heroIconSeedling: 'Seedling',
     heroIconGlobe: 'Globe showing the Americas',
     heroNewsroom: 'Newsroom',
-    heroScrollCta: 'Build for everyone',
     buildLinkNewsroom: 'Oxy Newsroom',
     buildLinkDocs: 'Search documentation',
     buildLinkCode: 'Dig into the code',
     buildLinkTeam: 'Meet the Oxy team',
     valuesHeading: 'What we stand for.',
-    valueHumanTitle: 'Human-first design',
+    valuesIntro: 'You should be able to decide how an app works for you and see how it was built.',
+    valueHumanTitle: 'Human‑first design',
     valueHumanDescription:
-      'You choose what fills your feed. In Mention, you can pin a feed you love and follow friends on Mastodon, too.',
+      'In Mention, you choose which feed opens first and can follow friends on Mastodon.',
     valueDataTitle: 'Your data stays yours',
-    valueDataDescription:
-      'With Commons, you review each sign-in request on your phone. Your private key stays on your device.',
+    valueDataDescription: 'You approve sign-ins in Commons. Your private key stays on your phone.',
     valuePurposeTitle: 'AI with a purpose.',
     valuePurposeDescription:
       'Every product we ship is built to advance justice, inclusion, or sustainability. If it doesn’t move the needle on what matters, we don’t build it.',
     valueOpenTitle: 'Open by default',
     valueOpenDescription:
-      'We publish most of our source code on GitHub under the Breathe License 1.0. You can see how our apps work.',
+      'You can see how our apps work. We publish most of our code on GitHub under the Breathe License 1.0.',
     valuePeopleTitle: 'People make the difference.',
     valuePeopleDescription:
       'Technology matters most when it gives people more agency, connection, and room to grow together.',
@@ -757,16 +752,16 @@ const en = {
     exploreAllApps: 'Explore all apps',
     readManifesto: 'Read our manifesto',
     appCaptions: {
-      mention: 'Follow friends across networks',
+      mention: 'Choose your feed and follow friends across networks.',
       allo: 'Message friends privately',
-      homiio: 'Find a place to live',
+      homiio: 'Find a place to live and save the homes you like.',
       mercaria: 'Buy and sell secondhand goods',
-      inbox: 'Manage your email',
+      inbox: 'Read and reply to emails from one inbox.',
       astro: 'Browse the web privately',
       alia: 'Write and research with AI',
       oxyos: 'An operating system from Oxy',
       wholesale: 'Manage your suppliers',
-      faircoin: 'A community-run currency',
+      faircoin: 'Send FairCoin to another wallet.',
     },
     appsFeaturesTitle: 'Apps that put people first',
     appsFeaturesDescription:

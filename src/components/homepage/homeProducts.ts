@@ -1,33 +1,41 @@
-import { APP_CARD_IMAGES } from '../../data/appCardImages';
 import { BRAND_MARKS } from '../../data/brand-assets';
 
-export const homeProducts = [
+export const featuredApps = [
   {
     id: 'mention',
+    travel: 101,
     icon: BRAND_MARKS.mention,
     name: 'Mention',
     href: '/mention/',
-    photo: APP_CARD_IMAGES['/mention'],
+    statusTheme: '',
   },
   {
     id: 'homiio',
+    travel: 75,
     icon: BRAND_MARKS.homiio,
     name: 'Homiio',
     href: '/homiio/',
-    photo: APP_CARD_IMAGES['/homiio'],
-  },
-  {
-    id: 'faircoin',
-    icon: BRAND_MARKS.faircoin,
-    name: 'FairCoin',
-    href: '/faircoin/',
+    statusTheme: 'homiio-theme',
   },
   {
     id: 'inbox',
+    travel: 66,
     icon: BRAND_MARKS.inbox,
     name: 'Inbosh',
     href: '/inbox/',
+    statusTheme: 'force-dark',
   },
+  {
+    id: 'faircoin',
+    travel: 62,
+    icon: BRAND_MARKS.faircoin,
+    name: 'FairCoin',
+    href: '/faircoin/',
+    statusTheme: 'fairwallet-app-demo',
+  },
+] as const;
+
+export const moreApps = [
   { id: 'allo', icon: BRAND_MARKS.allo, name: 'Allo', href: '/apps/allo/' },
   {
     id: 'astro',

@@ -37,7 +37,7 @@ function fallback(
 }
 
 /** The deck the hero falls back to before the live listings arrive. */
-const HOMIIO_LISTINGS: readonly HomiioListing[] = [
+export const HOMIIO_LISTINGS: readonly HomiioListing[] = [
   fallback('teresa-pamies', 'Apartment in Barcelona', 482, teresaPamies),
   fallback('torrent-olla', 'Apartment in Barcelona', 1385, torrentOlla),
   fallback('sant-antoni', 'Apartment in Sant Antoni', 440, santAntoni),

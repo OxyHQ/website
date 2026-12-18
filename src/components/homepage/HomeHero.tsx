@@ -23,8 +23,8 @@ import {
 /* ──────────────────────────────────────────────
  * HomeHero
  *
- * Two viewports tall, with one viewport of it pinned. The top band is 60dvh
- * and the bottom 40dvh; the left 70% carries the headline and the ambient
+ * Two viewports tall, with one viewport of it pinned. The top band is 60svh
+ * and the bottom 40svh; the left 70% carries the headline and the ambient
  * video, the right 30% a panel that grows to swallow the whole hero as you
  * scroll.
  *
@@ -59,8 +59,7 @@ const PANEL_POSTER = LANDING_FILM.poster;
  * candidate and is left out on purpose — a single skin tone on a fist reads as
  * a specific signal rather than as "everyone".
  */
-/** How the icons enter once the panel has begun to open. */
-const ICON_ANIMATION = { duration: 1, ease: 'power4.out' };
+const DESKTOP_MOTION = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
 const SCROLL_CTA_TOP_THRESHOLD = 32;
 const SCROLL_CTA_SCROLL_DISTANCE = 80;
 
@@ -77,10 +76,14 @@ export default function HomeHero() {
   const { data: hero } = useHero();
   const setHeroVisible = usePageChromeStore((s) => s.setHeroVisible);
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const desktopMotion = useMediaQuery(DESKTOP_MOTION);
   const [heroInView, setHeroInView] = useState(false);
-  const [buildSectionInView, setBuildSectionInView] = useState(false);
+  const [appsInView, setAppsInView] = useState(false);
   const [loadPanelVideo, setLoadPanelVideo] = useState(false);
   const { scrollY } = useScroll();
+  const cueVisibility = useTransform(scrollY, (y) =>
+    y >= SCROLL_CTA_TOP_THRESHOLD ? 'hidden' : 'visible',
+  );
   const scrollCtaY = useTransform(
     scrollY,
     [0, SCROLL_CTA_TOP_THRESHOLD],
@@ -102,11 +105,6 @@ export default function HomeHero() {
   ];
   const poster = heroMediaUrl(hero?.backgroundPoster) || HOME_HERO_POSTER;
   const usesDefaultPoster = poster === HOME_HERO_POSTER;
-  // A direct visit already shows this title in the opening HTML. Only animate
-  // on client-side entry so the real heading never disappears at handoff.
-  const [hasServerHeading] = useState(
-    () => typeof document !== 'undefined' && !!document.querySelector('[data-home-first-paint]'),
-  );
 
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -117,6 +115,7 @@ export default function HomeHero() {
   const rightTopInnerRef = useRef<HTMLDivElement>(null);
   const panelCopyRef = useRef<HTMLDivElement>(null);
   const panelBackdropRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const arrowsRef = useRef<HTMLButtonElement>(null);
   const newsRef = useRef<HTMLDivElement>(null);
 
@@ -126,40 +125,48 @@ export default function HomeHero() {
    * follows it frame for frame — and `auto` for anyone who asked for less
    * motion, since the whole point of the trip is the animation.
    */
-  const scrollToBuildForEveryone = () => {
-    const target = document.getElementById('build-for-everyone');
+  const scrollToApps = () => {
+    const target = document.getElementById('home-apps');
     if (!target) return;
+    document.getElementById('home-apps-title')?.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
   };
 
   useEffect(() => {
-    const target = document.getElementById('build-for-everyone');
+    const target = document.getElementById('home-apps');
     if (!target) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setBuildSectionInView(entry.isIntersecting),
-      { rootMargin: '0px 0px 144px 0px', threshold: 0.01 },
-    );
+    const observer = new IntersectionObserver(([entry]) => setAppsInView(entry.isIntersecting), {
+      rootMargin: '0px 0px 144px 0px',
+      threshold: 0.01,
+    });
     observer.observe(target);
 
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (loadPanelVideo) return;
-    const desktop = window.matchMedia(
-      '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-    );
-    const activate = () => {
-      if (desktop.matches) setLoadPanelVideo(true);
-    };
+    if (!desktopMotion || loadPanelVideo) return;
+    const activate = () => setLoadPanelVideo(true);
     const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
     for (const event of events)
       window.addEventListener(event, activate, { once: true, passive: true });
     return () => {
       for (const event of events) window.removeEventListener(event, activate);
     };
-  }, [loadPanelVideo]);
+  }, [desktopMotion, loadPanelVideo]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !loadPanelVideo || !desktopMotion) return;
+    if (!heroInView) {
+      video.pause();
+      return;
+    }
+    void video.play().catch(() => {
+      // Playback can be blocked or interrupted. The poster is the same first frame.
+    });
+  }, [desktopMotion, heroInView, loadPanelVideo]);
 
   useGSAP(
     () => {
@@ -197,17 +204,17 @@ export default function HomeHero() {
        * scale that fits them is whatever the ratio happens to be — and each
        * line's own offset is what centres it independently of the others.
        */
+      const sentences = gsap.utils.toArray<HTMLElement>('[data-hero-sentence]', copy);
+      const icons = gsap.utils.toArray<HTMLElement>('[data-hero-icon]', copy);
       const measure = () => {
         const stickyBox = sticky.getBoundingClientRect();
         const copyBox = copy.getBoundingClientRect();
-        const sentences = gsap.utils.toArray<HTMLElement>('[data-hero-sentence]', copy);
 
         return {
           width: stickyBox.width,
           scale: rightTop.clientWidth / copyBox.width,
           x: (stickyBox.width - Math.floor(copyBox.width)) * 0.5,
           y: -(stickyBox.height - Math.floor(copyBox.height)) * 0.5,
-          sentences,
           sentenceX: sentences.map((sentence) => {
             const box = sentence.getBoundingClientRect();
             return (copyBox.width - (box.width + (box.left - copyBox.left) * 2)) * 0.5;
@@ -221,9 +228,6 @@ export default function HomeHero() {
         // Measuring under the previous timeline's transforms would compound
         // them into the new one.
         gsap.set(animated, { clearProps: 'all' });
-
-        const icons = gsap.utils.toArray<HTMLElement>('[data-hero-icon]', copy);
-        gsap.set(icons, { y: '100%' });
 
         const geometry = measure();
 
@@ -241,9 +245,9 @@ export default function HomeHero() {
           // Pinning the measured width first: the column collapses to 0 beside
           // it, and a percentage width would collapse with it.
           .set(heading, { width: heading.offsetWidth })
-          .to(heading, { y: '-50dvh', duration: 1 }, 0)
-          .to([leftTop, leftBottom], { width: 0, y: '-50dvh', duration: 1 }, 0)
-          .to(rightTopInner, { width: geometry.width, height: '100dvh', duration: 1 }, 0)
+          .to(heading, { y: '-50svh', duration: 1 }, 0)
+          .to([leftTop, leftBottom], { width: 0, y: '-50svh', duration: 1 }, 0)
+          .to(rightTopInner, { width: geometry.width, height: '100svh', duration: 1 }, 0)
           .fromTo(
             copy,
             { x: 0, y: 0, scale: geometry.scale },
@@ -251,61 +255,40 @@ export default function HomeHero() {
             0,
           )
           .fromTo(backdrop, { opacity: 1 }, { opacity: 0, duration: 1 }, 0)
-          .to(
-            geometry.sentences,
-            { x: (index: number) => geometry.sentenceX[index], duration: 1 },
-            0,
-          )
+          .to(sentences, { x: (index: number) => geometry.sentenceX[index], duration: 1 }, 0)
           .fromTo(arrows, { y: '0%' }, { y: '-100%', duration: 1 }, 0)
           .fromTo(news, { y: '0%' }, { y: '100%', duration: 1 }, 0)
+          // Reversing the scroll reverses the icons from their current positions.
+          .to(icons, { yPercent: 0, duration: 0.4, stagger: 0.05, ease: 'power2.out' }, 0.25)
           // The second half, and the reason this reads as two moves rather than
           // one: the copy alone comes back down while everything else is done.
-          .to(copy, { y: '0%', duration: 1 }, 1)
-          .call(
-            () => {
-              const goingDown = (timeline?.scrollTrigger?.direction ?? 1) > -1;
-              gsap.fromTo(
-                icons,
-                { y: goingDown ? '100%' : '0%' },
-                { y: goingDown ? '0%' : '100%', stagger: { amount: 0.1 }, ...ICON_ANIMATION },
-              );
-            },
-            [],
-            0.25,
-          );
+          .to(copy, { y: '0%', duration: 1 }, 1);
+        timeline.scrollTrigger?.refresh();
       };
 
       const media = gsap.matchMedia();
 
-      media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      media.add(DESKTOP_MOTION, () => {
+        // A delayed stagger only initialises its first item until the first
+        // scroll. Give every icon the same origin, including on a resize.
+        gsap.set(icons, { y: 0, yPercent: 100 });
         build();
 
-        /*
-         * Both rebuild triggers exist for the same reason: every number above
-         * is a measurement. A resize changes the column widths; a font landing
-         * changes the sentence widths, which is the one that decides where each
-         * line comes to rest.
-         */
-        let frame = 0;
-        const rebuild = () => {
-          frame = 0;
+        // Observe untransformed sizes. This also catches webfont changes without
+        // resetting every scroller when only the browser chrome has moved.
+        const targets = [sticky, ...sentences];
+        const sizes = () => targets.flatMap((el) => [el.offsetWidth, el.offsetHeight]);
+        let previous = sizes();
+        const resize = new ResizeObserver(() => {
+          const next = sizes();
+          if (next.every((value, index) => value === previous[index])) return;
+          previous = next;
           build();
-          ScrollTrigger.refresh();
-        };
-        const onResize = () => {
-          if (frame === 0) frame = window.requestAnimationFrame(rebuild);
-        };
-        window.addEventListener('resize', onResize);
-
-        let live = true;
-        document.fonts?.ready.then(() => {
-          if (live) rebuild();
         });
+        for (const element of targets) resize.observe(element);
 
         return () => {
-          live = false;
-          window.removeEventListener('resize', onResize);
-          if (frame !== 0) window.cancelAnimationFrame(frame);
+          resize.disconnect();
           timeline?.revert();
           timeline?.kill();
           timeline = null;
@@ -314,13 +297,17 @@ export default function HomeHero() {
 
       return () => media.revert();
     },
-    { scope: sectionRef, dependencies: [locale, title, panelSentenceSignature] },
+    {
+      scope: sectionRef,
+      dependencies: [locale, title, panelSentenceSignature],
+      revertOnUpdate: true,
+    },
   );
 
   return (
     <motion.section
       ref={sectionRef}
-      className="block w-full bg-background max-lg:min-h-svh motion-safe:lg:min-h-[200dvh]"
+      className="block w-full bg-background max-lg:min-h-svh motion-safe:lg:min-h-[200svh]"
       onViewportEnter={() => {
         setHeroVisible(true);
         setHeroInView(true);
@@ -332,16 +319,16 @@ export default function HomeHero() {
       viewport={{ amount: 0 }}
     >
       <AnimatePresence initial={false}>
-        {heroInView && !reduce && !buildSectionInView && (
+        {heroInView && !reduce && !appsInView && (
           <div className="pointer-events-none fixed inset-x-0 bottom-7 z-40 flex justify-center px-4">
             <motion.button
               type="button"
-              onClick={scrollToBuildForEveryone}
-              aria-label={t('home.heroScrollCta')}
-              style={reduce ? undefined : { y: scrollCtaY }}
+              onClick={scrollToApps}
+              aria-label={t('one.exploreApps')}
+              style={{ y: scrollCtaY, visibility: cueVisibility }}
               className="pointer-events-auto inline-flex cursor-pointer animate-[hero-scroll-cta_2.2s_cubic-bezier(0.22,1,0.36,1)_infinite] items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-caption font-medium text-black shadow-lg motion-reduce:animate-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
             >
-              <span>{t('home.heroScrollCta')}</span>
+              <span>{t('one.exploreApps')}</span>
               <ScrollArrow
                 delay={0}
                 className="text-black"
@@ -352,23 +339,17 @@ export default function HomeHero() {
           </div>
         )}
       </AnimatePresence>
-      <div className="w-full max-w-none px-0 motion-safe:lg:min-h-[200dvh]">
+      <div className="w-full max-w-none px-0 motion-safe:lg:min-h-[200svh]">
         <div
           ref={stickyRef}
-          className="motion-safe:sticky top-0 flex h-auto overflow-hidden bg-background max-lg:min-h-svh max-lg:flex-col lg:min-h-dvh lg:flex-wrap"
+          className="motion-safe:sticky top-0 flex h-auto overflow-hidden bg-background max-lg:min-h-svh max-lg:flex-col lg:min-h-svh lg:flex-wrap"
         >
-          {/* Top band — 60dvh */}
-          <div className="flex w-full max-lg:flex-1 max-lg:pt-28 lg:h-[max(60dvh,22rem)]">
+          {/* Top band — 60svh */}
+          <div className="flex w-full max-lg:flex-1 max-lg:pt-28 lg:h-[max(60svh,22rem)]">
             <div ref={leftTopRef} className="w-full shrink-0 lg:w-[70%]">
               <div className="flex size-full flex-col justify-end">
                 <div ref={titleRef} className={HOME_HERO_TITLE_INSET}>
-                  <AnimatedTitle
-                    as="h1"
-                    randomness={1}
-                    grow
-                    static={hasServerHeading}
-                    className={HOME_HERO_TITLE}
-                  >
+                  <AnimatedTitle static as="h1" className={HOME_HERO_TITLE}>
                     {title}
                   </AnimatedTitle>
                   <p className="mt-5 max-w-[620px] text-pretty text-body-md text-muted-foreground">
@@ -452,9 +433,9 @@ export default function HomeHero() {
 
               */}
                 <div inert className="pointer-events-none absolute inset-0 z-[3] overflow-hidden">
-                  {loadPanelVideo && !reduce ? (
+                  {loadPanelVideo && desktopMotion ? (
                     <video
-                      autoPlay
+                      ref={videoRef}
                       loop
                       muted
                       playsInline
@@ -483,8 +464,8 @@ export default function HomeHero() {
             </div>
           </div>
 
-          {/* Bottom band — 40dvh */}
-          <div className="flex w-full max-lg:h-[32svh] lg:h-[40dvh]">
+          {/* Bottom band — 40svh */}
+          <div className="flex w-full max-lg:h-[32svh] lg:h-[40svh]">
             <div
               ref={leftBottomRef}
               className="h-full w-full shrink-0 will-change-transform lg:w-[70%]"
@@ -505,7 +486,7 @@ export default function HomeHero() {
                   sizes={usesDefaultPoster ? HOME_HERO_POSTER_SIZES : undefined}
                   alt=""
                   aria-hidden="true"
-                  className="absolute left-0 top-0 z-[2] h-full w-full object-cover lg:h-dvh"
+                  className="absolute left-0 top-0 z-[2] h-full w-full object-cover lg:h-svh"
                   width={1920}
                   height={1080}
                   fetchPriority="high"
@@ -542,8 +523,8 @@ export default function HomeHero() {
                 <button
                   ref={arrowsRef}
                   type="button"
-                  onClick={scrollToBuildForEveryone}
-                  aria-label={t('home.heroScrollCta')}
+                  onClick={scrollToApps}
+                  aria-label={t('one.exploreApps')}
                   className="hidden w-fit cursor-pointer flex-col gap-2 p-10 transition-opacity will-change-transform hover:opacity-70 lg:flex"
                 >
                   <ScrollArrow delay={0} />

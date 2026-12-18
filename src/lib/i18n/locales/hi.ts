@@ -475,7 +475,9 @@ const hi: Translations = {
     commonsIosSoonTitle: 'iOS पर जल्द आ रहा है',
     commonsIosSoonBody:
       'Commons अभी App Store पर नहीं है। यह Google Play पर उपलब्ध है और iOS संस्करण जल्द आ रहा है।',
+    buildLinkTeam: 'Oxy की टीम से मिलें',
     valuesHeading: 'हमारे सिद्धांत।',
+    valuesIntro: 'किसी ऐप को कैसे इस्तेमाल करना है, यह आप तय कर सकें और जान सकें कि वह कैसे बना है।',
     valueHumanTitle: 'लोगों के लिए डिज़ाइन',
     valueHumanDescription:
       'आप तय करते हैं कि आपको क्या देखना है। Mention में आप अपनी पसंदीदा फ़ीड पिन कर सकते हैं और Mastodon पर दोस्तों को भी फ़ॉलो कर सकते हैं।',
@@ -488,16 +490,16 @@ const hi: Translations = {
     exploreAllApps: 'सभी ऐप्स देखें',
     readManifesto: 'हमारा घोषणापत्र पढ़ें',
     appCaptions: {
-      mention: 'दूसरे नेटवर्क के दोस्तों से जुड़ें',
+      mention: 'अपनी फ़ीड चुनें और दूसरे नेटवर्क के दोस्तों को फ़ॉलो करें।',
       allo: 'दोस्तों को निजी संदेश भेजें',
-      homiio: 'अपने लिए घर ढूँढें',
+      homiio: 'घर खोजें और पसंद आने वाले घरों की लिस्टिंग सेव करें।',
       mercaria: 'पुराना सामान खरीदें और बेचें',
-      inbox: 'अपने ईमेल व्यवस्थित करें',
+      inbox: 'एक ही इनबॉक्स में ईमेल पढ़ें और जवाब दें।',
       astro: 'निजता के साथ वेब ब्राउज़ करें',
       alia: 'AI से लिखें और शोध करें',
       oxyos: 'Oxy का ऑपरेटिंग सिस्टम',
       wholesale: 'आपूर्तिकर्ताओं से जुड़ें',
-      faircoin: 'समुदाय की अपनी मुद्रा',
+      faircoin: 'दूसरे वॉलेट में FairCoin भेजें।',
     },
     appsFeaturesTitle: 'लोगों को सबसे पहले रखने वाले ऐप्स',
     appsFeaturesDescription:

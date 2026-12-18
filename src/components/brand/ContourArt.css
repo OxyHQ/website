@@ -42,7 +42,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .oxy-contour stop {
+  .oxy-contour:not(.oxy-contour-sequence) stop {
     transition: stop-color 550ms ease;
   }
 
@@ -54,13 +54,18 @@
     transform-origin: 0 0;
   }
 
-  .oxy-contour g > g {
+  .oxy-contour:not(.oxy-contour-sequence) g > g {
     transform: rotate(calc(var(--twist) * var(--contour-scroll, 0)));
     animation: oxy-contour-drift 9s ease-in-out -2s infinite alternate paused;
   }
 
   .oxy-contour[data-in-view="true"] g > g {
     animation-play-state: running;
+  }
+
+  /* One slow drift for the whole drawing, independent of the path morph. */
+  .oxy-contour-sequence svg {
+    animation: contour-sway 9s ease-in-out infinite alternate;
   }
 
   .oxy-contour-card .oxy-contour use {
@@ -82,5 +87,14 @@
   }
   to {
     rotate: calc(0.55 * var(--twist));
+  }
+}
+
+@keyframes contour-sway {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
   }
 }
