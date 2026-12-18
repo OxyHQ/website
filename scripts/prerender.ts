@@ -70,6 +70,7 @@ import { buildStatementRoutes, readStatementFiles } from './statements-routes';
 import { renderFaircoinParticipation } from './faircoin-participation-prerender';
 import { faircoinParticipationRoute } from '../src/lib/faircoin-participation-routes';
 import { localizedSeoCopy } from './localized-seo';
+import { faircoinCopy } from '../src/components/faircoin/copy/dictionaries';
 import { appSeoDescription } from '../src/data/productSites';
 import {
   assertDeploymentFileBudget,
@@ -755,9 +756,8 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: ACCOUNT_DELETION_PAGE.path,
   },
   '/faircoin': {
-    title: 'FairCoin — ethical, community-run currency',
-    description:
-      'An ethical currency for everyday exchange, local communities and shared projects. Explore FairCoin and manage your own coins with FAIRWallet.',
+    title: faircoinCopy('en').seo.landingTitle,
+    description: faircoinCopy('en').seo.landingDescription,
     canonicalPath: '/faircoin',
   },
   '/faircoin/participate': {
