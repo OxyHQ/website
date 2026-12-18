@@ -225,7 +225,7 @@ export default function CourseDetailPage() {
                             {lesson.frontmatter.title}
                           </span>
                           {lesson.frontmatter.description ? (
-                            <span className="line-clamp-1 text-[13px] text-muted-foreground">
+                            <span className="line-clamp-1 text-sm text-muted-foreground">
                               {lesson.frontmatter.description}
                             </span>
                           ) : null}

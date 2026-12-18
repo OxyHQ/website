@@ -7,7 +7,7 @@ import { peableImages as images } from './assets';
 import './peable.css';
 
 export const pageContainer = 'container';
-export const displayTitle = 'peable-display text-[38px] md:text-[56px] lg:text-[64px]';
+export const displayTitle = 'peable-display text-section';
 
 export function PeableLink({
   children,
@@ -174,7 +174,7 @@ export function PeableClosing({ dark = false }: { dark?: boolean }) {
           className={`${pageContainer} relative z-10 flex ${dark ? 'flex-col items-center justify-center' : 'flex-wrap items-center justify-between gap-8'}`}
         >
           <h2
-            className={`${dark ? 'mb-8 max-w-[440px] text-center text-[64px] md:text-[80px]' : 'text-[48px] md:text-[64px]'} peable-display`}
+            className={`${dark ? 'mb-8 max-w-[440px] text-center text-page' : 'text-section'} peable-display`}
           >
             {dark ? 'Build with Peable' : 'Meet Peable'}
           </h2>
@@ -217,7 +217,7 @@ export function PeableQuestions() {
         type="multiple"
         items={peableFaqs.map(([question, answer]) => ({ question, answer }))}
         questionClassName="text-lg font-medium"
-        answerClassName="max-w-3xl pb-7 pr-10 text-base leading-7 text-muted-foreground"
+        answerClassName="max-w-3xl pb-7 pr-10 text-base leading-prose text-muted-foreground"
       />
     </section>
   );

@@ -92,10 +92,7 @@ export default function HelpPageContent() {
         className="container py-16 text-center sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-[848px]">
-          <h1
-            id="help-title"
-            className="text-balance text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.08] tracking-tight"
-          >
+          <h1 id="help-title" className="text-balance text-section font-medium tracking-tight">
             {t('help.welcome')}
           </h1>
           <div className="mx-auto mt-7 max-w-[780px] text-start" aria-busy={sending}>
@@ -183,7 +180,7 @@ export default function HelpPageContent() {
                   />
                 )}
               </span>
-              <span className="text-lg leading-tight [overflow-wrap:anywhere] xl:text-xl">
+              <span className="text-lg leading-heading [overflow-wrap:anywhere] xl:text-xl">
                 {category.label}
               </span>
             </Link>
@@ -195,7 +192,7 @@ export default function HelpPageContent() {
             >
               <RiStackLine width={36} height={36} fill="currentColor" />
             </span>
-            <span className="text-lg leading-tight xl:text-xl">Oxy One</span>
+            <span className="text-lg leading-heading xl:text-xl">Oxy One</span>
           </Link>
         </div>
       </section>
@@ -254,7 +251,7 @@ export default function HelpPageContent() {
                     <div className="min-w-0 [overflow-wrap:anywhere]">
                       <h3
                         lang={article.locale}
-                        className="text-xl font-medium leading-tight group-hover:underline group-hover:underline-offset-4 sm:text-2xl"
+                        className="text-xl font-medium leading-heading group-hover:underline group-hover:underline-offset-4 sm:text-2xl"
                       >
                         {article.frontmatter.title}
                       </h3>

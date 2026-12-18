@@ -738,7 +738,7 @@ export function DocsPackageSidebar({
           />
         )}
       </div>
-      <div className="min-h-0 overflow-y-auto text-sm leading-6" data-docs-sidebar-scroll>
+      <div className="min-h-0 overflow-y-auto text-sm leading-body" data-docs-sidebar-scroll>
         {query.trim() ? (
           <div>
             <p className="px-2 py-2 text-xs text-muted-foreground" role="status">

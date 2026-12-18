@@ -71,7 +71,8 @@
  */
 .faircoin-theme .mono-tag {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
+  line-height: var(--leading-label);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-muted-foreground);
@@ -100,7 +101,8 @@
   border-radius: 12px;
   padding: 1rem 1.25rem;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-prose);
   color: var(--color-primary);
   overflow-x: auto;
 }

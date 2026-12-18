@@ -66,16 +66,16 @@
 
 .home-product-copy h3 {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.4vw, 5.5rem);
+  font-size: var(--text-page);
   letter-spacing: -0.04em;
-  line-height: 1.02;
+  line-height: var(--leading-display);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 
 .home-product-copy p {
-  font-size: clamp(1.125rem, 1.8vw, 1.75rem);
-  line-height: 1.3;
+  font-size: var(--text-intro);
+  line-height: var(--leading-body);
   text-wrap: balance;
   margin-block-start: 0.7rem;
 }
@@ -85,8 +85,8 @@
   align-items: center;
   gap: 0.625rem;
   margin-block-start: clamp(1.5rem, 3vw, 3rem);
-  font-size: 1rem;
-  line-height: 1.25;
+  font-size: var(--text-base);
+  line-height: var(--leading-heading);
   min-height: 46px;
   padding: 0.7em 1.25em;
   border-radius: 100vw;
@@ -326,17 +326,17 @@
 
 .home-card-heading h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3.1vw, 3rem);
+  font-size: var(--text-heading-lg-fluid);
   overflow-wrap: anywhere;
   font-weight: 500;
-  line-height: 1.05;
+  line-height: var(--leading-title);
   letter-spacing: -0.035em;
 }
 
 .home-product-card p {
   color: var(--foreground);
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  line-height: 1.3;
+  font-size: var(--text-body-xl);
+  line-height: var(--leading-body);
   text-wrap: pretty;
   margin-top: 0.5rem;
 }

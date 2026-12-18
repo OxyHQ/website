@@ -60,7 +60,7 @@ function ReleaseBody({ entry, expanded }: { entry: StaticChangelogEntry; expande
           without scripting, each summary keeps a direct link to the source. */}
       {expanded && (
         <div
-          className="release-body prose prose-sm max-w-none leading-7 text-muted-foreground prose-headings:text-foreground prose-a:text-primary-text prose-strong:text-foreground prose-code:text-foreground"
+          className="release-body prose prose-sm max-w-none leading-prose text-muted-foreground prose-headings:text-foreground prose-a:text-primary-text prose-strong:text-foreground prose-code:text-foreground"
           lang="en"
           dir="auto"
         >
@@ -139,7 +139,7 @@ function ProductReleases({ notes, target }: { notes: StaticChangelogEntry[]; tar
           <span className="block text-xl font-medium tracking-tight sm:text-2xl">
             {latest.repoDisplayName || latest.repoName}
           </span>
-          <bdi className="mt-1 block text-sm leading-6 text-muted-foreground">
+          <bdi className="mt-1 block text-sm leading-body text-muted-foreground">
             {releaseLabel(notes)}
           </bdi>
         </span>
@@ -233,7 +233,7 @@ export default function ChangelogContent() {
         <AnimatedTitle
           as="h1"
           static={title.split(' ').some((word) => word.length > 12)}
-          className="min-w-0 font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[1.06] tracking-[-0.045em] [overflow-wrap:anywhere] hyphens-auto"
+          className="min-w-0 font-display text-page tracking-[-0.045em] [overflow-wrap:anywhere] hyphens-auto"
         >
           {title}
         </AnimatedTitle>

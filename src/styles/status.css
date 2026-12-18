@@ -3,7 +3,6 @@
 }
 
 .status-page .oxy-title {
-  font-size: clamp(2.5rem, 5vw, 4.75rem);
   max-width: 20ch;
 }
 

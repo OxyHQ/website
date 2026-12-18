@@ -34,7 +34,7 @@ export default function FeatureMarkdown({ content }: { content: string }) {
   //     `pre` full of `code`, so without the reset every line inside one gets
   //     its own pill background and padding.
   return (
-    <div className="prose prose-sm max-w-none font-normal leading-6.5 text-muted-foreground prose-headings:text-foreground prose-a:text-[var(--color-blue-500)] prose-code:text-foreground prose-code:bg-surface prose-code:px-1 prose-code:rounded-md prose-li:marker:text-muted-foreground prose-strong:text-foreground prose-blockquote:text-muted-foreground prose-blockquote:border-border [&_pre_code]:rounded-none [&_pre_code]:bg-transparent [&_pre_code]:p-0">
+    <div className="prose prose-sm max-w-none font-normal leading-prose text-muted-foreground prose-headings:text-foreground prose-a:text-[var(--color-blue-500)] prose-code:text-foreground prose-code:bg-surface prose-code:px-1 prose-code:rounded-md prose-li:marker:text-muted-foreground prose-strong:text-foreground prose-blockquote:text-muted-foreground prose-blockquote:border-border [&_pre_code]:rounded-none [&_pre_code]:bg-transparent [&_pre_code]:p-0">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

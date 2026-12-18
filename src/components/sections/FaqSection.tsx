@@ -63,8 +63,8 @@ export function FaqList({
   type = 'single',
   value: controlledValue,
   onValueChange,
-  questionClassName = 'text-lg font-medium leading-snug text-primary-text md:text-xl',
-  answerClassName = 'max-w-2xl pb-3 pe-6 text-base leading-7 text-foreground/75 md:pb-4 md:text-lg',
+  questionClassName = 'text-lg font-medium leading-label text-primary-text md:text-xl',
+  answerClassName = 'max-w-2xl pb-3 pe-6 text-base leading-prose text-foreground/75 md:pb-4 md:text-lg',
   itemStyle,
 }: {
   items: readonly FaqEntry[];
@@ -141,7 +141,7 @@ export default function FaqSection({
                 {title}
               </AnimatedTitle>
               {description && (
-                <div className="mt-5 max-w-lg text-base leading-7 text-foreground/75 md:text-lg">
+                <div className="mt-5 max-w-lg text-base leading-prose text-foreground/75 md:text-lg">
                   {description}
                 </div>
               )}
@@ -155,7 +155,7 @@ export default function FaqSection({
                   key={group.title ?? `faq-group-${groupIndex}`}
                 >
                   {group.title && (
-                    <h3 className="mb-3 px-1 text-base font-medium leading-6 tracking-normal text-foreground">
+                    <h3 className="mb-3 px-1 text-base font-medium leading-label tracking-normal text-foreground">
                       {group.title}
                     </h3>
                   )}

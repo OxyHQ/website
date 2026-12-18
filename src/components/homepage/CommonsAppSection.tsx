@@ -43,16 +43,16 @@ export default function CommonsAppSection() {
           <div className="col-span-full pb-20 text-foreground max-lg:text-center lg:col-span-5 lg:pb-28">
             <AnimatedTitle
               as="h2"
-              className="mb-5 text-heading-responsive-lg lg:text-[4rem] lg:leading-[1.05]"
+              className="mb-5 font-display text-section font-medium tracking-tight"
             >
               {t('home.commonsTitle')}
             </AnimatedTitle>
-            <p className="max-w-[500px] text-lg leading-relaxed opacity-80 lg:text-xl max-lg:mx-auto">
+            <p className="max-w-[500px] text-lg leading-body opacity-80 lg:text-xl max-lg:mx-auto">
               {t('home.commonsDescription')}
             </p>
 
             <div className="mt-10 flex flex-col gap-5 max-lg:items-center lg:mt-12">
-              <p className="max-w-[530px] text-sm leading-relaxed opacity-80">
+              <p className="max-w-[530px] text-sm leading-body opacity-80">
                 {t('home.commonsDetails')}
               </p>
               <div className="flex flex-wrap items-center gap-3 max-lg:justify-center">

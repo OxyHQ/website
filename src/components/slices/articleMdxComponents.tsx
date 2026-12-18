@@ -99,13 +99,13 @@ export const articleMdxComponents = {
   ul: (props: ComponentPropsWithoutRef<'ul'>) => (
     <ul
       {...props}
-      className={`${ARTICLE_BLOCK} mt-4 grid list-disc ps-5 text-foreground text-blog-body leading-[140%]`}
+      className={`${ARTICLE_BLOCK} mt-4 grid list-disc ps-5 text-foreground text-blog-body leading-prose`}
     />
   ),
   ol: (props: ComponentPropsWithoutRef<'ol'>) => (
     <ol
       {...props}
-      className={`${ARTICLE_BLOCK} mt-4 grid list-decimal ps-5 text-foreground text-blog-body leading-[140%]`}
+      className={`${ARTICLE_BLOCK} mt-4 grid list-decimal ps-5 text-foreground text-blog-body leading-prose`}
     />
   ),
   li: (props: ComponentPropsWithoutRef<'li'>) => <li {...props} className="mb-2 last:mb-0" />,

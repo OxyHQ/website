@@ -44,7 +44,7 @@ export default function WalletHeroSection() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut', delay: 0.05 }}
-              className="mt-6 text-balance text-[44px] font-semibold leading-[1.05] tracking-tight text-foreground sm:text-[60px] lg:text-[72px]"
+              className="mt-6 text-balance text-page font-semibold tracking-tight text-foreground"
             >
               <span className="block bg-gradient-to-br from-foreground via-foreground/85 to-primary bg-clip-text text-transparent">
                 Your FairCoin wallet.

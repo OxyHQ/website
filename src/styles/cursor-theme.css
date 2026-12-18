@@ -17,17 +17,17 @@
  * so the page speaks the same token vocabulary as every other page —
  * `bg-background`, `bg-card`, `text-muted-foreground`, `border-border` — and
  * follows the ecosystem's colour engine instead of ten hand-picked hexes. What
- * stays below is what makes this surface ITS OWN: type scale, vertical rhythm,
+ * stays below is what makes this surface ITS OWN: vertical rhythm and
  * grid gutters. */
 .cursor-theme {
-  /* Typography scale */
-  --type-sm: clamp(0.8125rem, 0.75rem + 0.25vw, 0.875rem);
-  --type-base: clamp(0.9375rem, 0.875rem + 0.25vw, 1.0625rem);
-  --type-md: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  --type-md-lg: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --type-lg: clamp(2rem, 1.5rem + 2vw, 3rem);
-  --type-xl: clamp(2.5rem, 2rem + 2vw, 3.5rem);
-  --type-2xl: clamp(3rem, 2.5rem + 2.5vw, 4.5rem);
+  /* The original type utility names are local aliases for the site scale. */
+  --type-sm: var(--text-sm);
+  --type-base: var(--text-body-lg);
+  --type-md: var(--text-intro);
+  --type-md-lg: var(--text-card-title);
+  --type-lg: var(--text-subtitle);
+  --type-xl: var(--text-section);
+  --type-2xl: var(--text-page);
 
   /* Spacing – v (vertical rhythm) */
   --v1: clamp(1rem, 0.75rem + 1vw, 1.5rem);
@@ -58,48 +58,48 @@
 /* ── Typography ── */
 .cursor-theme .type-sm {
   font-size: var(--type-sm);
-  line-height: 1.5;
+  line-height: var(--leading-body);
 }
 .cursor-theme .type-base {
   font-size: var(--type-base);
-  line-height: 1.5;
+  line-height: var(--leading-body);
 }
 .cursor-theme .type-md {
   font-size: var(--type-md);
-  line-height: 1.3;
+  line-height: var(--leading-heading);
 }
 .cursor-theme .type-md-lg {
   font-size: var(--type-md-lg);
-  line-height: 1.2;
+  line-height: var(--leading-heading);
 }
 .cursor-theme .type-lg {
   font-size: var(--type-lg);
-  line-height: 1.1;
+  line-height: var(--leading-title);
 }
 .cursor-theme .type-xl {
   font-size: var(--type-xl);
-  line-height: 1.05;
+  line-height: var(--leading-title);
 }
 .cursor-theme .type-2xl {
   font-size: var(--type-2xl);
-  line-height: 1;
+  line-height: var(--leading-display);
 }
 
 /* Responsive type overrides */
 @media (min-width: 768px) {
   .cursor-theme .md\:type-md {
     font-size: var(--type-md);
-    line-height: 1.3;
+    line-height: var(--leading-heading);
   }
   .cursor-theme .md\:type-sm {
     font-size: var(--type-sm);
-    line-height: 1.5;
+    line-height: var(--leading-body);
   }
 }
 @media (min-width: 640px) {
   .cursor-theme .sm\:type-2xl {
     font-size: var(--type-2xl);
-    line-height: 1;
+    line-height: var(--leading-display);
   }
 }
 
@@ -157,7 +157,8 @@
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
   border-radius: 8px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-label);
   font-weight: 500;
   background: var(--color-foreground);
   color: var(--color-background);

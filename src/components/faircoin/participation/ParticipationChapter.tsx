@@ -24,14 +24,12 @@ export default function ParticipationChapter() {
         <div className="grid gap-10 pt-12 lg:grid-cols-12 lg:gap-6">
           <h2
             id="participation-title"
-            className="text-balance text-[length:calc(var(--landing-type)*1.75)] font-normal leading-[1.1] tracking-[-.03em] min-[760px]:text-[length:calc(var(--landing-type)*2)] lg:col-span-6 lg:text-[length:calc(var(--landing-type)*2.5)]"
+            className="text-balance text-subtitle font-normal tracking-[-.03em] lg:col-span-6"
           >
             {t('faircoinParticipation.title')}
           </h2>
           <div className="space-y-8 lg:col-span-4 lg:col-start-9">
-            <p className="text-[length:var(--landing-type)] leading-[1.4] tracking-[-.025em] min-[760px]:text-[length:calc(var(--landing-type)*1.125)]">
-              {t('faircoinParticipation.body')}
-            </p>
+            <p className="text-intro tracking-[-.025em]">{t('faircoinParticipation.body')}</p>
             <p className="text-base leading-relaxed">{t('faircoinParticipation.state')}</p>
             <div className="flex flex-wrap items-start gap-4">
               <Button asChild appearance="solid" size="lg">

@@ -99,7 +99,7 @@ export default function PeablePaymentsPage() {
       <article ref={root} className="peable-page bg-card text-foreground">
         <section className="container py-16 text-center md:py-24">
           <p className="mb-6 font-medium text-muted-foreground">Peable Payments</p>
-          <h1 className="peable-display mx-auto max-w-[18ch] text-balance text-[clamp(2.75rem,6.5vw,5.5rem)]">
+          <h1 className="peable-display mx-auto max-w-[18ch] text-balance text-page">
             A checkout that fits your business.
           </h1>
           <div className="mt-8">

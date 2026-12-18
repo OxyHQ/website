@@ -188,3 +188,35 @@ describe('Bloom theme contract', () => {
     ).toBe(false);
   });
 });
+
+describe('shared typography', () => {
+  const typography = readFileSync(join(import.meta.dir, '..', 'src/styles/typography.css'), 'utf8');
+  const tokens = new Map(
+    [...typography.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]),
+  );
+
+  test('line heights remain proportional from display to long-form copy', () => {
+    const roles = ['display', 'title', 'heading', 'label', 'body', 'prose'];
+    const ratios = roles.map((name) => Number(tokens.get(`--leading-${name}`)));
+    expect(ratios.every(Number.isFinite)).toBe(true);
+    expect(ratios[0]).toBeGreaterThanOrEqual(1.1);
+    expect(ratios[4]).toBeGreaterThanOrEqual(1.5);
+    expect(ratios).toEqual([...ratios].sort((a, b) => a - b));
+  });
+
+  test('each shared size includes a line height, including Tailwind display sizes', () => {
+    const sizes = [...tokens.keys()].filter((key) => /^--text-(?!.*--)/.test(key));
+    for (const size of [
+      ...sizes,
+      '--text-5xl',
+      '--text-6xl',
+      '--text-7xl',
+      '--text-8xl',
+      '--text-9xl',
+    ]) {
+      const value = tokens.get(`${size}--line-height`);
+      expect(value).toMatch(/^var\(--leading-[a-z]+\)$/);
+      expect(tokens.has(value?.slice(4, -1) ?? '')).toBe(true);
+    }
+  });
+});

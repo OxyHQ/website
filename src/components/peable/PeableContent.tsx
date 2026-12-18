@@ -84,14 +84,14 @@ export default function PeableContent() {
           <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
             Peable by Oxy
           </p>
-          <h2 className="peable-display max-w-[500px] text-[40px] md:text-[48px] lg:text-[56px]">
+          <h2 className="peable-display max-w-[500px] text-section">
             One order, from checkout to receipt.
           </h2>
-          <p className="mt-6 max-w-[420px] text-base leading-7 text-muted-foreground">
+          <p className="mt-6 max-w-[420px] text-base leading-prose text-muted-foreground">
             Send a payment link, add checkout to your site or take a card at the counter. Follow
             each payment in Orbit, your merchant workspace.
           </p>
-          <p className="mt-4 max-w-[420px] text-sm leading-6 text-muted-foreground">
+          <p className="mt-4 max-w-[420px] text-sm leading-body text-muted-foreground">
             Explore in test mode. Live access for businesses outside Oxy requires approval.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -131,9 +131,7 @@ export default function PeableContent() {
           <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
             Illustrative previews · Test mode
           </p>
-          <h2 className="peable-display text-[40px] md:text-[48px]">
-            How would you like to get paid?
-          </h2>
+          <h2 className="peable-display text-subtitle">How would you like to get paid?</h2>
         </div>
         <Carousel label="payment previews" fullBleed itemClassName="w-[88%] sm:w-[46%] lg:w-[31%]">
           {checkoutScenes.map((item) => (
@@ -154,9 +152,7 @@ export default function PeableContent() {
             <p className="mb-6 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
               Payment tools
             </p>
-            <h2 className="peable-display mb-10 max-w-[420px] text-[40px] md:text-[48px]">
-              Peable in practice
-            </h2>
+            <h2 className="peable-display mb-10 max-w-[420px] text-subtitle">Peable in practice</h2>
             {features.map((item, index) => (
               <div key={item.title} className="border-b border-border">
                 <h3>
@@ -209,9 +205,7 @@ export default function PeableContent() {
               <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
                 For the work you do
               </p>
-              <h2 className="peable-display text-[40px] md:text-[48px]">
-                Big ideas. Everyday businesses.
-              </h2>
+              <h2 className="peable-display text-subtitle">Big ideas. Everyday businesses.</h2>
             </div>
             <div
               data-industry-stage

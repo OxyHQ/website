@@ -60,7 +60,7 @@ function RailTitle({
 }) {
   return (
     <span
-      className={`min-w-0 flex-1 text-pretty leading-snug text-foreground [overflow-wrap:anywhere] ${small ? 'text-[13px]' : 'text-sm'} ${strong ? 'font-semibold' : 'font-medium'}`}
+      className={`min-w-0 flex-1 text-pretty leading-snug text-foreground [overflow-wrap:anywhere] ${small ? 'text-body-sm' : 'text-sm'} ${strong ? 'font-semibold' : 'font-medium'}`}
     >
       {children}
     </span>

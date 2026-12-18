@@ -13,7 +13,7 @@
 }
 
 .home-apps-heading .oxy-title {
-  font-size: clamp(2.15rem, 4.4vw, 4rem);
+  font-size: var(--text-section);
 }
 
 .home-apps-heading .home-story-link {
@@ -108,14 +108,14 @@
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.025em;
-  line-height: 1.2;
-  font-size: clamp(1.25rem, 1.85vw, 1.875rem);
+  line-height: var(--leading-heading);
+  font-size: var(--text-card-title);
 }
 
 .home-product-list p {
   margin-top: 0.25rem;
-  font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
-  line-height: 1.35;
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body);
   color: var(--muted-foreground);
 }
 
@@ -124,7 +124,7 @@
   color: var(--primary-text);
   border-radius: 100vw;
   padding: 0.5rem 1.125rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-caption);
   font-weight: 600;
 }
 
@@ -149,7 +149,7 @@
 
 @media (max-width: 39.99rem) {
   .home-product-list a > span:last-child {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     padding: 0.5rem 0.8rem;
   }
 

@@ -11,11 +11,9 @@ import { useLandingMotion } from './useLandingMotion';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import ParticipationChapter from '../participation/ParticipationChapter';
 
-const TITLE =
-  'text-balance font-display text-[clamp(2.25rem,3.5vw,3.5rem)] font-medium leading-[1.05] tracking-[-.035em]';
-const HERO_TITLE =
-  'text-balance font-display text-[clamp(3.25rem,6vw,5.5rem)] font-medium leading-[1.02] tracking-[-.045em]';
-const COPY = 'text-pretty text-[length:var(--landing-type)] leading-[1.55] tracking-[-.01em]';
+const TITLE = 'text-balance font-display text-subtitle font-medium tracking-[-.035em]';
+const HERO_TITLE = 'text-balance font-display text-page font-medium tracking-[-.045em]';
+const COPY = 'text-pretty text-body-lg leading-body tracking-[-.01em]';
 
 /** The reference's 12-column composition: 3 columns copy, 4 media, 3 copy.
  * Each desktop chapter occupies one viewport. Mobile places the media first.
@@ -335,7 +333,7 @@ export default function CashLandingContent({
   return (
     <div
       ref={root}
-      className="faircoin-editorial relative isolate bg-card font-sans text-foreground [&_h2]:font-display [--landing-type:clamp(1rem,1.32vw,1.25rem)]"
+      className="faircoin-editorial relative isolate bg-card font-sans text-foreground [&_h2]:font-display"
     >
       <div data-landing-canvas className="pointer-events-none fixed inset-0 -z-10 bg-card" />
       <BrandScope className={heroClass}>

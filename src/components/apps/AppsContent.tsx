@@ -54,7 +54,7 @@ function Featured({ products }: { products: ProductRecord[] }) {
               <p className="text-xs font-semibold uppercase tracking-wider">
                 {categoryLabel(product) || product.name}
               </p>
-              <h3 className="mt-2 max-w-[15ch] text-balance text-[clamp(1.6rem,2.6vw,2.6rem)] leading-[1.06] font-bold tracking-tight">
+              <h3 className="mt-2 max-w-[15ch] text-balance text-subtitle font-bold tracking-tight">
                 {title}
               </h3>
             </div>

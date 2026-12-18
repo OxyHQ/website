@@ -9,28 +9,28 @@
 }
 .oxy-display {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 8rem);
+  font-size: var(--text-hero);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: var(--leading-display);
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .oxy-title {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 5rem);
+  font-size: var(--text-page);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: var(--leading-title);
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .oxy-copy {
   max-width: 42rem;
-  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
-  line-height: 1.55;
+  font-size: var(--text-intro);
+  line-height: var(--leading-body);
 }
 .oxy-eyebrow {
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  line-height: var(--leading-label);
   font-weight: 600;
 }
 .oxy-anchor {

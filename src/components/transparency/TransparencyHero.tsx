@@ -35,10 +35,7 @@ export default function TransparencyHero({
         }
       >
         <div className={gallery ? 'contents' : 'flex flex-col items-center text-center'}>
-          <h1
-            id="transparency-title"
-            className="text-[clamp(2rem,11vw,5rem)] font-medium leading-[1.02] tracking-[-0.045em] lg:text-[clamp(3rem,5.6vw,5rem)]"
-          >
+          <h1 id="transparency-title" className="text-page font-medium tracking-[-0.045em]">
             {titleLines[0]} <span className={gallery ? 'block' : undefined}>{titleLines[1]}</span>
           </h1>
           {headerArt}

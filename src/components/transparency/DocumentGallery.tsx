@@ -21,7 +21,7 @@ export default function DocumentGallery({
             className="oxy-contour-card oxy-reveal group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <DocumentArt path={path} cover />
-            <span className="mt-5 flex items-start justify-between gap-4 text-xl font-medium leading-tight tracking-tight sm:text-2xl">
+            <span className="mt-5 flex items-start justify-between gap-4 text-xl font-medium leading-heading tracking-tight sm:text-2xl">
               {title}
               <span className="mt-1 inline-flex shrink-0 rtl:rotate-180" aria-hidden>
                 <RiArrowRightLine width={21} height={21} fill="currentColor" />

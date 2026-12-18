@@ -33,7 +33,7 @@ interface CalloutProps {
 export function Callout({ variant = 'info', title, children }: CalloutProps) {
   const type = variant === 'danger' ? 'error' : variant === 'success' ? 'tip' : variant;
   return (
-    <div className="not-prose my-6 text-sm leading-[22px]" role="note">
+    <div className="not-prose my-6 text-sm leading-body" role="note">
       <AdmonitionRoot type={type} style={{ borderRadius: 16, padding: 16 }}>
         <AdmonitionRow>
           <AdmonitionIcon />

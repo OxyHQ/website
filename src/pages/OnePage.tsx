@@ -64,10 +64,7 @@ export default function OnePage() {
         </div>
         <div id="pricing-hero-title" className="container relative">
           <div className="max-w-3xl">
-            <AnimatedTitle
-              as="h1"
-              className="text-[clamp(3rem,6vw,6rem)] leading-[1.04] tracking-tight"
-            >
+            <AnimatedTitle as="h1" className="text-page tracking-tight">
               {t('one.oneH1')}
             </AnimatedTitle>
             <p className="mt-6 max-w-xl text-pretty text-xl leading-relaxed sm:text-2xl">

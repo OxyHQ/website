@@ -1,13 +1,13 @@
 .peable-page {
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
 }
+/* Heading size utilities supply their own leading, including on multiline copy. */
 .peable-page .peable-display {
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -0.045em;
-  line-height: 1.02;
 }
 .peable-page :is(a, button, summary):focus-visible {
   outline: 2px solid currentColor;
@@ -157,13 +157,13 @@
   padding: 2rem 12%;
 }
 .peable-industry-title {
-  font-size: clamp(18px, 8cqi, 36px);
-  line-height: 1.2;
+  font-size: clamp(var(--text-lg), 8cqi, var(--text-4xl));
+  line-height: var(--leading-heading);
   overflow-wrap: anywhere;
 }
 .peable-industry-line {
-  font-size: clamp(24px, 9cqi, 46px);
-  line-height: 1.12;
+  font-size: clamp(var(--text-2xl), 9cqi, var(--text-5xl));
+  line-height: var(--leading-display);
   overflow-wrap: anywhere;
 }
 .peable-industry-card[aria-expanded="false"] .peable-industry-copy {
@@ -171,7 +171,7 @@
 }
 @media (max-width: 767px) {
   .peable-industry-card[aria-expanded="false"] .peable-industry-title {
-    font-size: 22px;
+    font-size: var(--text-card-title);
   }
 }
 
@@ -224,7 +224,7 @@
   position: absolute;
   bottom: 0.6rem;
   inset-inline-end: 1rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 .peable-sheet,
 .peable-reader {

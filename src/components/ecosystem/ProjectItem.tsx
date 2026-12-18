@@ -30,7 +30,7 @@ export default function ProjectItem({ project }: { project: EcosystemProject }) 
           <RiTeamLine aria-hidden width={36} height={36} fill="currentColor" />
         )}
       </span>
-      <span className="w-full text-center text-[13px] font-medium leading-snug">
+      <span className="w-full text-center text-sm font-medium leading-snug">
         {project.name}
         {!project.href && (
           <span className="mt-0.5 block text-xs font-normal text-muted-foreground">Our vision</span>

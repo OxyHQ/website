@@ -210,7 +210,7 @@ export default function ReferralsPage() {
             <header className="grid grid-cols-12 pt-40 pb-20 max-xl:pt-30 max-xl:pb-16 max-lg:pt-25 max-lg:pb-15 justify-items-center">
               <div className="col-span-full flex flex-col items-center gap-4 text-center">
                 {hasValidCode && referral && (
-                  <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-[13px]/[1.4em] font-medium text-primary">
+                  <div className="mb-2 inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-sm leading-label font-medium text-primary">
                     <span className="relative flex size-2">
                       <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
                       <span className="relative inline-flex size-2 rounded-full bg-primary" />
@@ -218,7 +218,7 @@ export default function ReferralsPage() {
                     Welcome via {referral.name}
                   </div>
                 )}
-                <div className="mb-6 inline-block w-fit rounded-[13px] border border-border bg-background px-3 py-1.5 text-[13px]/[1.4em] font-medium text-foreground">
+                <div className="mb-6 inline-block w-fit rounded-[13px] border border-border bg-background px-3 py-1.5 text-sm leading-label font-medium text-foreground">
                   {heroBadge}
                 </div>
                 <AnimatedTitle
@@ -384,7 +384,7 @@ export default function ReferralsPage() {
 
             <div className="relative z-10 grid grid-cols-12">
               <div className="col-span-full flex flex-col items-center pt-25 pb-25 text-center max-xl:pt-20 max-xl:pb-20 max-lg:pt-16 max-lg:pb-16">
-                <p className="mb-6 inline-block w-fit rounded-[13px] border border-border bg-background px-3 py-1.5 text-[13px]/[1.4em] font-medium text-foreground">
+                <p className="mb-6 inline-block w-fit rounded-[13px] border border-border bg-background px-3 py-1.5 text-sm leading-label font-medium text-foreground">
                   Become a partner
                 </p>
                 <AnimatedTitle

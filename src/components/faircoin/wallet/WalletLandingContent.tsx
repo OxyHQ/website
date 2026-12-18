@@ -17,8 +17,7 @@ import { usePrefersReducedMotion } from '@oxy.so/bloom/hooks';
 const DOWNLOAD = 'https://github.com/FairCoinOfficial/FAIRWallet/releases/latest';
 const GUTTER = 'px-[5px] lg:px-5';
 const INNER = 'mx-auto w-full lg:w-[calc(75%_-_.175vw)]';
-const HEADING =
-  'text-[calc(var(--wallet-type)*2)] leading-[1.1] tracking-[-.02em] lg:text-[calc(var(--wallet-type)*2.43)]';
+const HEADING = 'text-subtitle tracking-[-.02em]';
 const FEATURES: WalletScene[] = ['send', 'activity', 'receive', 'pockets', 'lock'];
 
 function WalletFaq() {
@@ -69,9 +68,7 @@ function WalletFaq() {
                     transition={{ duration: reduce ? 0 : 0.25 }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-[850px] pb-7 pr-10 text-[calc(var(--wallet-type)*1)] leading-[1.4]">
-                      {answer}
-                    </p>
+                    <p className="max-w-[850px] pb-7 pr-10 text-body-lg leading-prose">{answer}</p>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -118,7 +115,7 @@ export default function WalletLandingContent({
       <section className={`${GUTTER} relative lg:pb-2`} aria-labelledby="wallet-title">
         <h1
           id="wallet-title"
-          className="mb-6 text-balance text-[calc(var(--wallet-type)*2.57143)] leading-[1.08] tracking-[-.015em] min-[760px]:mb-8 lg:mb-[clamp(32px,3vw,56px)] lg:max-w-[calc(62.5%_-_.2625vw)] lg:text-[calc(var(--wallet-type)*3.25)]"
+          className="mb-6 text-balance text-page tracking-[-.015em] min-[760px]:mb-8 lg:mb-[clamp(32px,3vw,56px)] lg:max-w-[calc(62.5%_-_.2625vw)]"
         >
           {copy.title[0]} <br className="hidden lg:block" />
           {copy.title[1]}
@@ -131,7 +128,7 @@ export default function WalletLandingContent({
           height={887}
           className="aspect-[.7616] w-full rounded-[calc(var(--wallet-type)*.75)] object-cover object-[72%_center] lg:aspect-[2.0467] lg:rounded-[clamp(18px,var(--wallet-type),22px)] lg:object-center"
         />
-        <p className="mt-2 max-w-[700px] lg:absolute lg:top-full lg:max-w-[calc(50%_-_20px)] text-[calc(var(--wallet-type)*.85)] leading-[1.2] tracking-[-.02em] text-muted-foreground lg:text-[calc(var(--wallet-type)*.75)]">
+        <p className="mt-2 max-w-[700px] lg:absolute lg:top-full lg:max-w-[calc(50%_-_20px)] text-caption leading-body tracking-[-.02em] text-muted-foreground">
           {copy.note}
         </p>
       </section>
@@ -157,7 +154,7 @@ export default function WalletLandingContent({
                 <span className="faircoin-editorial-green mt-1 flex size-[calc(12px+2.5vw)] shrink-0 text-ring">
                   <Icon fill="currentColor" style={FILL_BOX} />
                 </span>
-                <p className="text-[length:var(--wallet-type)] leading-[1.4]">{text}</p>
+                <p className="text-body-lg leading-body">{text}</p>
               </div>
             ))}
           </div>
@@ -172,10 +169,10 @@ export default function WalletLandingContent({
               <div
                 className={i % 2 ? 'lg:col-start-5 lg:col-span-2 lg:row-start-1' : 'lg:col-span-2'}
               >
-                <h2 className="mb-[calc(.571429px+1.07143vw)] text-[length:var(--wallet-type)] leading-[1.2] text-muted-foreground lg:text-[calc(var(--wallet-type)*.75)]">
+                <h2 className="mb-[calc(.571429px+1.07143vw)] text-caption text-muted-foreground">
                   {copy.features[scene as keyof typeof copy.features].title}
                 </h2>
-                <p className="text-[calc(var(--wallet-type)*1.28571)] leading-[1.1] tracking-[-.02em]">
+                <p className="text-intro leading-heading tracking-[-.02em]">
                   {copy.features[scene as keyof typeof copy.features].body}
                 </p>
                 {scene === 'pockets' && (
@@ -216,7 +213,7 @@ export default function WalletLandingContent({
           <div>
             <h2
               id="wallet-security-title"
-              className="text-[calc(var(--wallet-type)*1.57143)] leading-[1.1] tracking-[-.02em] lg:max-w-[290px] lg:text-[calc(var(--wallet-type)*2.43)]"
+              className="text-subtitle tracking-[-.02em] lg:max-w-[290px]"
             >
               {copy.securityTitle[0]}
               <br className="hidden lg:block" /> {copy.securityTitle[1]}
@@ -238,9 +235,7 @@ export default function WalletLandingContent({
           ].map(({ scene, label }) => (
             <div key={scene} className="grid grid-cols-[40%_1fr] items-start gap-2 lg:block">
               <WalletScenes scene={scene} square />
-              <h3 className="text-[calc(var(--wallet-type)*1.28571)] leading-[1.1] tracking-[-.02em] lg:mt-4">
-                {label}
-              </h3>
+              <h3 className="text-intro leading-heading tracking-[-.02em] lg:mt-4">{label}</h3>
             </div>
           ))}
         </div>
@@ -251,10 +246,7 @@ export default function WalletLandingContent({
         aria-labelledby="wallet-explore-title"
       >
         <div className={INNER}>
-          <h2
-            id="wallet-explore-title"
-            className="mb-4 text-[calc(var(--wallet-type)*1.57143)] leading-[1.1] tracking-[-.02em] lg:mb-6 lg:text-[calc(var(--wallet-type)*2.43)]"
-          >
+          <h2 id="wallet-explore-title" className="mb-4 text-subtitle tracking-[-.02em] lg:mb-6">
             {copy.exploreTitle}
           </h2>
           <div className="grid gap-[10px] lg:grid-cols-3">
@@ -271,7 +263,7 @@ export default function WalletLandingContent({
                     <WalletScenes scene={art === 'wallet' ? 'balance' : 'bridge'} square />
                   )}
                 </div>
-                <h3 className="text-[calc(var(--wallet-type)*1.28571)] leading-[1.1] tracking-[-.02em] lg:mb-6 lg:mt-4 lg:max-w-[85%]">
+                <h3 className="text-intro leading-heading tracking-[-.02em] lg:mb-6 lg:mt-4 lg:max-w-[85%]">
                   {label}
                 </h3>
                 <Button asChild appearance="solid" size="lg">
@@ -295,7 +287,7 @@ export default function WalletLandingContent({
           id="wallet-download"
           className={`faircoin-editorial-dark ${GUTTER} bg-primary-foreground pb-20 pt-[100px] text-foreground lg:pt-[180px]`}
         >
-          <h2 className="mb-[100px] text-[calc(var(--wallet-type)*2.57143)] leading-[.95] tracking-[-.03em] lg:mb-[200px] lg:text-[calc(var(--wallet-type)*2.75)]">
+          <h2 className="mb-[100px] text-section tracking-[-.03em] lg:mb-[200px]">
             {closingTitle[0]}
             <br />
             {closingTitle[1]}

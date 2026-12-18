@@ -23,7 +23,7 @@ export default function CtaSection() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="mx-auto flex max-w-2xl flex-col items-center text-center"
         >
-          <h2 className="text-balance text-[40px] font-semibold leading-[1.05] tracking-tight text-foreground sm:text-[56px]">
+          <h2 className="text-balance text-section font-semibold tracking-tight text-foreground">
             <span className="block bg-gradient-to-br from-foreground via-foreground/85 to-primary bg-clip-text text-transparent">
               Pitch in.
             </span>

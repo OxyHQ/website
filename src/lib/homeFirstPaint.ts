@@ -1,5 +1,5 @@
 export const HOME_HERO_TITLE =
-  'w-full max-w-[760px] text-balance font-display text-[clamp(2.25rem,3.6vw,4rem)] font-medium leading-[0.95] tracking-[-0.04em]';
+  'w-full max-w-[760px] text-balance font-display text-home-title font-medium tracking-[-0.04em]';
 export const HOME_HERO_TITLE_INSET =
   'flex flex-col justify-end px-[var(--layout-gutter)] will-change-transform lg:px-0 lg:pb-10 lg:pe-0 lg:ps-[max(var(--layout-gutter),calc((100vw-var(--layout-max-width))/2+var(--layout-gutter)))]';
 

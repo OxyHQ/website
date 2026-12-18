@@ -31,6 +31,36 @@ function normalizeColor(value: string): string {
   return [...normalized.matchAll(/[\d.]+/g)].map((match) => match[0]).join(',');
 }
 
+/** The mixed layout and type scale must be present before the application starts. */
+async function checkHomeTypography(page: Page) {
+  const apps = page.locator('#home-apps');
+  invariant((await apps.locator('.home-product-photo img').count()) === 2, 'Missing featured apps');
+  invariant(
+    (await apps.locator('.home-apps-review').count()) === 0,
+    'Published local app selector',
+  );
+  for (const [selector, role] of [
+    ['.oxy-landing h1', 'display'],
+    ['#home-apps h2', 'title'],
+    ['#home-apps li h3', 'heading'],
+    ['#home-apps li p', 'body'],
+  ] as const) {
+    const matches = await page
+      .locator(selector)
+      .first()
+      .evaluate((element, name) => {
+        const style = getComputedStyle(element);
+        const ratio = Number.parseFloat(style.getPropertyValue(`--leading-${name}`));
+        return (
+          Math.abs(
+            Number.parseFloat(style.lineHeight) / Number.parseFloat(style.fontSize) - ratio,
+          ) < 0.01
+        );
+      }, role);
+    invariant(matches, `${selector} no longer follows the ${role} line height`);
+  }
+}
+
 /** Hold the entry rather than aborting it. An aborted module must restore the readable page. */
 async function checkOpening(page: Page, url: string) {
   const entry = /\/assets\/[^/]+\/main-[^/]+\.js$/;
@@ -289,6 +319,7 @@ try {
     await firstHeading.isVisible(),
     'home HTML did not send a visible headline before React',
   );
+  await checkHomeTypography(page);
   const homeHeading = (await firstHeading.textContent())?.trim();
   invariant(homeHeading, 'the home HTML headline is empty');
   const homeCanonical = await page.locator('head link[rel="canonical"]').getAttribute('href');
@@ -400,6 +431,7 @@ try {
     );
   }, TOKENS);
   await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
+  await checkHomeTypography(page);
   const homeNavAfterReact = await page.locator('#root header nav').boundingBox();
   invariant(homeNavAfterReact, 'live home navigation did not mount');
   invariant(

@@ -230,7 +230,7 @@ export default function AcademyPage() {
       context={t('academy.title')}
     >
       <header className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-tight tracking-tight text-foreground">
+        <h1 className="text-page font-semibold leading-title tracking-tight text-foreground">
           {t('academy.title')}
         </h1>
         <p className="max-w-lg text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">

@@ -120,7 +120,7 @@ export function DocsShell({
                     <div className="space-y-2.5">
                       <div className="text-xs text-muted-foreground">{eyebrow}</div>
                       <div className="flex flex-wrap items-center gap-3">
-                        <h1 className="text-2xl leading-8 font-medium text-foreground [overflow-wrap:anywhere]">
+                        <h1 className="text-2xl leading-heading font-medium text-foreground [overflow-wrap:anywhere]">
                           {title}
                         </h1>
                         {showVersionSelector && pkg && currentVersion && (
@@ -130,7 +130,7 @@ export function DocsShell({
                       </div>
                     </div>
                     {subtitle ? (
-                      <div className="max-w-[900px] text-base leading-[22px] text-muted-foreground">
+                      <div className="max-w-[900px] text-base leading-body text-muted-foreground">
                         <p>{subtitle}</p>
                       </div>
                     ) : null}
