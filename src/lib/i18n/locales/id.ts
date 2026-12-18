@@ -478,7 +478,7 @@ const id: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy adalah perusahaan di balik Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, dan Syra. Satu akun Oxy bisa dipakai untuk masuk ke semuanya.',
+      'Dengan satu akun Oxy, ikuti teman di Mention, cari tempat tinggal di Homiio, dan kelola email di Inbosh.',
     commonsDescription:
       'Masuk ke aplikasi Oxy dengan kunci yang tersimpan di ponsel Anda. Periksa setiap permintaan di Commons dan putuskan apakah Anda ingin menyetujuinya.',
     commonsDetails:

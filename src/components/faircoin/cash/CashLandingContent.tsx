@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { RiPauseFill } from '@oxy.so/bloom/icons/RiPauseFill';
@@ -19,6 +20,11 @@ import './currency.css';
 
 type IntroProps = { phoneRef: RefObject<HTMLDivElement | null>; ready: boolean };
 
+function walletScreen(hash: string): PhoneScreen {
+  const id = hash.slice(1);
+  return id === 'pockets' || id === 'send' || id === 'security' ? id : 'wallet';
+}
+
 function Opening({
   phoneRef,
   ready,
@@ -29,7 +35,15 @@ function Opening({
   const href = useFairCoinHref();
   const hero = useRef<HTMLDivElement>(null);
   const wasIntro = useRef(!ready);
-  const [screen, setScreen] = useState<PhoneScreen>('wallet');
+  // Restore a linked disclosure before the router scrolls to its button.
+  // After navigation the reader can still switch screens or close the panel.
+  const { hash } = useLocation();
+  const [lastHash, setLastHash] = useState(hash);
+  const [screen, setScreen] = useState(() => walletScreen(hash));
+  if (lastHash !== hash) {
+    setLastHash(hash);
+    setScreen(walletScreen(hash));
+  }
   const landscape = useMediaQuery('(min-width: 64rem)');
   const canAnimate = useMediaQuery(
     '(min-height: 42rem) and (prefers-reduced-motion: no-preference)',
@@ -51,7 +65,10 @@ function Opening({
   }, [ready]);
 
   return (
-    <div className="currency-opening" data-static={(paused && canAnimate) || undefined}>
+    <div
+      className="currency-opening [&_.currency-controls_button]:scroll-mt-[max(35svh,var(--site-header-occlusion-bottom))]"
+      data-static={(paused && canAnimate) || undefined}
+    >
       <div data-faircoin-hero className="currency-hero" ref={hero}>
         <motion.div
           aria-hidden="true"

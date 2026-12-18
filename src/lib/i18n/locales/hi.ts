@@ -466,7 +466,7 @@ const hi: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy वह कंपनी है जो Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria और Syra बनाती है। एक Oxy अकाउंट से आप इन सभी में साइन इन कर सकते हैं।',
+      'एक ही Oxy खाते से Mention पर दोस्तों को फ़ॉलो करें, Homiio पर घर खोजें और Inbosh में ईमेल संभालें।',
     commonsDescription:
       'अपने फ़ोन पर सेव की गई कुंजी से Oxy ऐप्स में साइन इन करें। Commons में हर अनुरोध की जाँच करें और तय करें कि उसे मंज़ूर करना है या नहीं।',
     commonsDetails:

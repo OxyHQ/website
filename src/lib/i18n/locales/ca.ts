@@ -667,13 +667,6 @@ const ca = {
   },
   home: {
     ...en.home,
-    heroPanelSentence1: 'Alternatives pràctiques als',
-    heroPanelSentence2: 'sistemes basats en l’extracció.',
-    heroPanelSentence3: 'Comencem per la tecnologia.',
-    heroIconHandshake: 'Encaixada de mans',
-    heroIconSeedling: 'Plançó',
-    heroIconGlobe: 'Globus terraqüi amb les Amèriques',
-    heroNewsroom: 'Sala de premsa',
     heroScrollCta: 'Construir per a tothom',
     buildLinkNewsroom: 'Sala de premsa d’Oxy',
     buildLinkDocs: 'Cerca a la documentació',
@@ -834,7 +827,7 @@ const ca = {
     seoDescription:
       'Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo i altres apps que comparteixen un sol compte d’Oxy. La major part del codi està disponible sota la Llicència Breathe 1.0.',
     heroCompanyParagraph:
-      'Oxy és l’empresa que hi ha darrere de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria i Syra. Amb un sol compte d’Oxy inicies la sessió a totes.',
+      'Amb un compte d’Oxy pots seguir els amics a Mention, buscar casa a Homiio i gestionar el correu a Inbosh.',
     commonsIosSoonTitle: 'Molt aviat a iOS',
     commonsIosSoonBody:
       'Commons encara no és a l’App Store. Ja el pots descarregar a Google Play i la versió per a iOS arribarà aviat.',
@@ -863,7 +856,7 @@ const ca = {
     allInOneHeadingLine1: 'Construït per a tothom,',
     allInOneHeadingLine2: 'no només per a tu.',
     allInOneBody:
-      'Oxy existeix perquè creiem que la tecnologia ha de servir la humanitat, no explotar-la. A través de projectes comunitaris i eines de codi públic, demostrem que ajudar les persones i construir sistemes sostenibles no són objectius oposats.',
+      'Tu tries quines publicacions veus i quines sol·licituds d’accés aproves. Dissenyem les aplicacions perquè puguis decidir i publiquem el codi que ho fa possible.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Tot això és al teu abast.',

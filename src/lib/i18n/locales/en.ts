@@ -694,20 +694,13 @@ const en = {
     heroTitleDefault:
       'Creating a future where technology empowers individuals\nto live connected, fulfilling, and sustainable lives.',
     heroCompanyParagraph:
-      'Oxy is the company behind Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria and Syra. One Oxy account signs you in to all of them.',
+      'Use one Oxy account to follow friends on Mention, find a home on Homiio and manage your email in Inbosh.',
     allInOneHeadingLine1: 'Build for everyone,',
     allInOneHeadingLine2: 'not just yourself.',
     allInOneBody:
-      'Oxy exists because we believe technology should serve humanity, not exploit it. Through community-driven projects and source-available tools, we prove that helping people and building sustainable systems are not competing goals.',
+      'A feed you can choose. A sign-in you can decline. We build these choices into our apps and publish the code behind them.',
 
     // ── Current homepage sections ──────────────────────────
-    heroPanelSentence1: 'Practical alternatives to',
-    heroPanelSentence2: 'systems built on extraction.',
-    heroPanelSentence3: 'Technology is where we start.',
-    heroIconHandshake: 'Handshake',
-    heroIconSeedling: 'Seedling',
-    heroIconGlobe: 'Globe showing the Americas',
-    heroNewsroom: 'Newsroom',
     heroScrollCta: 'Build for everyone',
     buildLinkNewsroom: 'Oxy Newsroom',
     buildLinkDocs: 'Search documentation',

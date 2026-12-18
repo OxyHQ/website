@@ -2,26 +2,20 @@ import { useTranslation } from '../../lib/i18n';
 import { Link } from '../../lib/navigation';
 import PressLogoRow from './PressLogoRow';
 
-/** The home page's "Featured in" row, under the hero. */
 export default function PressStrip() {
   const { t } = useTranslation();
   return (
-    <section aria-labelledby="press-strip-heading" className="bg-background">
-      <div className="container flex flex-col items-center gap-4 py-10">
-        <h2
-          id="press-strip-heading"
-          className="font-mono text-label-sm uppercase text-muted-foreground"
-        >
-          {t('press.featuredIn')}
-        </h2>
-        <PressLogoRow variant="muted" className="justify-center" />
-        <Link
-          to="/press"
-          className="text-body-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
-        >
-          {t('press.allCoverage')}
-        </Link>
+    <div className="home-press">
+      <div className="flex flex-wrap items-center gap-x-3">
+        <h3 className="text-body-md font-medium">{t('press.featuredIn')}</h3>
+        <PressLogoRow variant="muted" className="[&_img]:size-12" />
       </div>
-    </section>
+      <Link
+        to="/press/"
+        className="inline-flex min-h-11 items-center text-body-md text-muted-foreground underline-offset-4 hover:underline"
+      >
+        {t('press.allCoverage')}
+      </Link>
+    </div>
   );
 }

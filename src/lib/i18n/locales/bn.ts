@@ -466,7 +466,7 @@ const bn: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria এবং Syra-র পেছনের কোম্পানি হলো Oxy। একটি Oxy অ্যাকাউন্ট দিয়েই আপনি সবগুলোতে সাইন ইন করতে পারেন।',
+      'একটি Oxy অ্যাকাউন্ট দিয়ে Mention-এ বন্ধুদের অনুসরণ করুন, Homiio-তে বাড়ি খুঁজুন আর Inbosh-এ ইমেল সামলান।',
     commonsDescription:
       'ফোনে রাখা চাবি দিয়ে Oxy অ্যাপে সাইন ইন করুন। Commons-এ প্রতিটি অনুরোধ যাচাই করে ঠিক করুন, অনুমতি দেবেন কি না।',
     commonsDetails: 'অন্য ডিভাইসে সাইন ইন করছেন? Commons-এ QR কোড স্ক্যান করুন বা সাইন ইন কোড লিখুন।',

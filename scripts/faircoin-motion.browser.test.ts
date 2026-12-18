@@ -201,6 +201,25 @@ async function checkWallet(width: number, height: number) {
   );
 }
 
+async function checkWalletLinks() {
+  await page.goto(`${origin}/faircoin/#pockets`);
+  await page.reload();
+  for (const screen of ['pockets', 'send', 'security']) {
+    if (screen !== 'pockets') {
+      await page.evaluate((id) => {
+        window.location.hash = id;
+      }, screen);
+    }
+    const button = page.locator(`#wallet #${screen}[aria-expanded="true"]`);
+    await button.waitFor();
+    await page.locator(`[data-hero-device] [data-faircoin-phone="${screen}"]`).waitFor();
+    await page.locator(`#${screen}-detail:not([inert])`).waitFor();
+    assert.equal(await page.locator('#wallet [aria-expanded="true"]').count(), 1);
+    await button.click();
+    await page.locator(`#${screen}-detail[inert]`).waitFor();
+  }
+}
+
 async function checkCoin(noWebGL: boolean) {
   await jump('#possibilities');
   const canvas = sculpture.locator('canvas');
@@ -292,6 +311,7 @@ try {
     await checkIntro(width);
     await checkWallet(width, height);
     await checkCoin(noWebGL);
+    await checkWalletLinks();
     await jump(0);
   }
 

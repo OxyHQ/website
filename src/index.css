@@ -315,21 +315,6 @@ body {
   min-height: var(--header-cell-size);
 }
 
-@media (min-width: 1024px) {
-  /* GSAP scales the home hero's side copy into its column once the app runs.
-   * Until then it wraps, at a size the column holds, with its icons unrevealed. */
-  [data-home-first-paint] [data-hero-panel-copy] {
-    padding: clamp(1rem, 3.4vw, 3.5rem);
-  }
-  [data-home-first-paint] [data-hero-sentence] {
-    white-space: normal;
-    font-size: clamp(0.8rem, 1.35vw, 1.5rem);
-  }
-  [data-home-first-paint] [data-hero-icon] {
-    visibility: hidden;
-  }
-}
-
 /* ─── The site's one content width ───
  *
  * Every full-width surface — page sections, the navbar, the footer — is capped
@@ -472,49 +457,6 @@ body {
 }
 
 /* ─── Animations ─── */
-
-/* The hero's three scroll arrows, each one a beat behind the last. */
-@keyframes hero-scroll-arrow {
-  0%,
-  100% {
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes hero-scroll-cta {
-  0%,
-  18% {
-    translate: 0 0;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  34% {
-    translate: 0 6px;
-    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  46% {
-    translate: 0 9px;
-    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  58% {
-    translate: 0 5px;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  69% {
-    translate: 0 1px;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  77% {
-    translate: 0 -1px;
-    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  84%,
-  100% {
-    translate: 0 0;
-  }
-}
 
 /* Enter animation for `animate-in`, tuned by the `--tw-enter-*` variables */
 .animate-in {
@@ -702,18 +644,4 @@ body {
 [dir="rtl"] .right-0 {
   right: auto;
   left: 0;
-}
-
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
-  [data-hero-panel-copy] {
-    padding: 0 var(--layout-gutter) 2.5rem 0;
-  }
-  [data-hero-panel-copy] [data-hero-sentence] {
-    font-size: clamp(1rem, 1.35vw, 1.5rem);
-    white-space: normal;
-    line-height: var(--leading-heading);
-  }
-  [data-hero-panel-copy] [data-hero-icon] {
-    visibility: hidden;
-  }
 }

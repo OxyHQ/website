@@ -186,7 +186,7 @@ const es: FairCoinCopy = {
         body: 'Paga USDC en Base y recibe FAIR en la cadena de FairCoin.',
       },
       redeem: { title: 'Canjear WFAIR', body: 'Quema WFAIR en Base a cambio de FAIR nativo.' },
-      wallet: { title: 'Consigue un monedero', body: 'FAIRWallet: Android, iOS y escritorio.' },
+      wallet: { title: 'Consigue un monedero', body: 'Envía y recibe FAIR con FAIRWallet.' },
       masternode: {
         title: 'Monta un masternode',
         body: 'Bloquea 5.000 FAIR en staking y gana recompensas por bloque.',
@@ -200,7 +200,7 @@ const es: FairCoinCopy = {
       contract: { title: 'Contrato WFAIR', body: 'Verificado en la red principal de Base.' },
       fairwallet: {
         title: 'FAIRWallet',
-        body: 'Monedero de autocustodia para todas las plataformas.',
+        body: 'Un monedero que guarda tus claves en tu dispositivo.',
       },
       fairnode: { title: 'FAIRNode', body: 'Nodo completo de escritorio, instalado con un clic.' },
       core: { title: 'FairCoin Core', body: 'El daemon de referencia, compílalo desde el código.' },

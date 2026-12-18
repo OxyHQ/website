@@ -456,7 +456,7 @@ const zh = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy 是 Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria 和 Syra 背后的公司。一个 Oxy 账户即可登录所有这些应用。',
+      '只需一个 Oxy 账号，即可在 Mention 上关注好友，在 Homiio 上找房，在 Inbosh 中管理邮件。',
     commonsDescription:
       '使用保存在手机上的密钥登录 Oxy 应用。在 Commons 中查看每次登录请求，再决定是否批准。',
     commonsDetails: '在其他设备上登录？请用 Commons 扫描二维码或输入登录码。',
@@ -496,7 +496,7 @@ const zh = {
     allInOneHeadingLine1: '为所有人构建,',
     allInOneHeadingLine2: '不仅仅是为你自己。',
     allInOneBody:
-      'Oxy 之所以存在,是因为我们相信技术应服务于人类,而不是剥削人类。通过社区驱动的项目和可获取的工具,我们证明了帮助人们和建立可持续系统并非互相竞争的目标。',
+      '查看哪些帖子、批准哪些登录请求，都由你决定。我们把这些选择融入应用，并公开实现这些功能的代码。',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: '这里的一切，都属于你。',
