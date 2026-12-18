@@ -30,6 +30,18 @@
   grid-area: 1 / 1;
 }
 
+.mention-opening {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--background);
+}
+
+.mention-opening::before {
+  content: "";
+}
+
+.mention-opening::before,
 .mention-sky,
 .mention-finale::before {
   position: absolute;
@@ -42,6 +54,7 @@
   opacity: 0.72;
 }
 
+:where(.dark) .mention-opening::before,
 :where(.dark) .mention-sky,
 :where(.dark) .mention-finale::before {
   background:

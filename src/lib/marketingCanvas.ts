@@ -5,6 +5,8 @@ export function marketingCanvasClass(pathname: string, faircoinHost = false): st
   const segments = pathname.split('/').filter(Boolean);
   if (SUPPORTED_LOCALES.some((locale) => locale === segments[0])) segments.shift();
   const path = `/${segments.join('/')}`;
+  if (path === '/mention') return 'mention-theme mention-opening';
+  if (path === '/homiio') return 'homiio-landing-theme bg-secondary';
   if (
     path === '/faircoin' ||
     path === '/faircoin/wallet' ||

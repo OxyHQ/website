@@ -73,6 +73,14 @@ export function limitProse(markdown: string): { text: string; capped: boolean } 
   return { text: boundary > MAX_PROSE_CHARS / 2 ? head.slice(0, boundary) : head, capped: true };
 }
 
+/** A different layout is useful without JS, but must never double as a loading screen. */
+export function withStaticFallback(view: string, surface = 'bg-background'): string {
+  return (
+    `<div data-site-opening aria-hidden="true" class="${escapeHtml(surface)}"></div>` +
+    `<div data-site-fallback>${view}</div>`
+  );
+}
+
 /**
  * Put a route's content inside `#root`. `src/main.tsx` lifts the wrapper out
  * beside the root before React mounts, so the reader keeps it until the route

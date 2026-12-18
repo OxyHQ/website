@@ -13,9 +13,13 @@ export function SiteFirstPaintHandoff() {
     const firstPaint = document.querySelector('[data-site-first-paint]');
     const root = document.getElementById('root');
 
-    if (!firstPaint) return;
+    if (!firstPaint) {
+      document.documentElement.removeAttribute('data-site-boot');
+      return;
+    }
     const finish = () => {
       firstPaint.remove();
+      document.documentElement.removeAttribute('data-site-boot');
       document.getElementById('newsroom-first-paint-style')?.remove();
       root?.removeAttribute('inert');
       // The browser may have reached an anchor in the static view before
@@ -36,8 +40,8 @@ export function SiteFirstPaintHandoff() {
       return;
     }
 
-    // A prose route can resolve its outer route chunk before its article.
-    // Leave the readable HTML in place until that inner boundary commits too.
+    // A prose route can resolve its outer chunk before the article. Keep
+    // the opening surface (or an already matching article) until both commit.
     const observer = new MutationObserver(() => {
       if (!bodyIsLoading()) {
         observer.disconnect();

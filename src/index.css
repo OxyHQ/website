@@ -341,6 +341,27 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+[data-site-opening] {
+  min-height: 100dvh;
+  place-items: center;
+}
+
+/* Only slow loads need a cue. A fast handoff removes this with the opening
+ * surface, without waiting for a timer or adding a second animation. */
+[data-site-opening]:not(.faircoin-editorial, .oxy-ecosystem)::after {
+  content: "";
+  width: 2rem;
+  height: 2rem;
+  background: url("/logo-mark.svg") center / contain no-repeat;
+  animation: show-opening-mark 0s 650ms backwards;
+}
+
+@keyframes show-opening-mark {
+  from {
+    visibility: hidden;
+  }
+}
+
 /* Keep the first HTML view in flow while React lays out the real route behind
  * it. Taking the root out of flow avoids duplicating the document's height. */
 [data-site-first-paint] + #root {

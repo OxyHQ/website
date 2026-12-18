@@ -136,7 +136,7 @@ export default function MentionPhone({
       <div
         className="mention-display"
         aria-hidden="true"
-        style={recipeStyle('ember', isDark ? 'dark' : 'light')}
+        style={recipeStyle('blue', isDark ? 'dark' : 'light')}
       >
         <PhoneStatus />
         <div className="mention-toolbar">

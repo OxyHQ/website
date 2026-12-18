@@ -5,6 +5,11 @@
 <html lang="en" dir="ltr" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <style>
+      [data-site-opening] { display: none; }
+      html[data-site-boot] [data-site-fallback] { display: none; }
+      html[data-site-boot] [data-site-opening] { display: grid; }
+    </style>
     <!-- Brand-aware tags. Defaults are Oxy; the inline script below swaps them on FairCoin hosts before React mounts. -->
     <link id="site-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link id="site-manifest" rel="manifest" href="/manifest.webmanifest" />
@@ -19,6 +24,18 @@
     -->
     <script>
       (() => {
+        // Opt in before parsing the body. With scripts disabled, or if the
+        // module graph fails, the document itself is the readable page.
+        const html = document.documentElement;
+        html.setAttribute('data-site-boot', '');
+        const recover = (event) => {
+          const entryFailed = event.target instanceof HTMLScriptElement && event.target.type === 'module';
+          const startupFailed = event instanceof ErrorEvent && event.filename.startsWith(location.origin + '/assets/');
+          if (entryFailed || startupFailed) html.removeAttribute('data-site-boot');
+        };
+        window.addEventListener('error', recover, true);
+        window.addEventListener('load', () => window.removeEventListener('error', recover, true), { once: true });
+
         var host = location.hostname;
         if (host !== 'fairco.in' && host !== 'www.fairco.in') return;
         // Selects the FairCoin palette out of styles/theme.generated.css. Without

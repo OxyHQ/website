@@ -120,6 +120,7 @@ describe('a rendered page is divided into its document', () => {
   const sheet = '<style data-bloom-server-style="b">.a>b{content:"<"}</style>';
   const divided = splitPageHtml(
     '<link rel="preload" as="image" href="/a.png"/><title>T</title><meta name="x" content="y"/>' +
+      '<style data-bloom-server-style="bloom-fonts">@font-face{font-display:swap}</style>' +
       `<main>${sheet}${sheet}<form action="/x"></form>` +
       '<script type="application/ld+json">{"@type":"FAQPage","a":"<p>"}</script>' +
       '<script id="breadcrumbs" type="application/ld+json">{}</script><h1>H</h1></main>',

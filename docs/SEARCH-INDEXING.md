@@ -249,6 +249,14 @@ same hashed font assets used by Bloom at runtime. This gives prerendered text
 its actual brand typography before the application loads, without maintaining
 a separate list of font families or weights.
 
+A static document can be readable without matching the first interactive
+frame. Use `withStaticFallback` for a generic markdown reader or a scroll scene
+with a different static layout. The shell opts into the opening surface before
+the body is parsed. The full document stays available without scripting and
+when the entry module fails. Matched layouts such as the home hero, Newsroom
+and legal documents can paint directly. Keep the handoff inside the route
+boundary so the opening survives lazy article imports and deep links.
+
 Regression checks:
 
 - `bun test scripts/seo-metadata.test.ts scripts/pages-middleware.test.ts scripts/seo-contract.test.ts`
