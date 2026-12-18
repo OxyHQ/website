@@ -413,6 +413,7 @@ body:has(.site-banner) .currency-opening {
 }
 
 .currency-project {
+  scroll-margin-block-start: var(--site-header-height);
   position: relative;
   z-index: 2;
   min-height: 100svh;
