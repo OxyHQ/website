@@ -5,13 +5,11 @@ export function marketingCanvasClass(pathname: string, faircoinHost = false): st
   const segments = pathname.split('/').filter(Boolean);
   if (SUPPORTED_LOCALES.some((locale) => locale === segments[0])) segments.shift();
   const path = `/${segments.join('/')}`;
-  if (path === '/faircoin/bridge' || (faircoinHost && path === '/bridge')) {
-    return 'faircoin-editorial-green bg-ring';
-  }
   if (path === '/mention') return 'mention-theme mention-opening';
   if (path === '/homiio') return 'homiio-landing-theme bg-secondary';
   if (
     path === '/faircoin' ||
+    path === '/faircoin/bridge' ||
     path === '/faircoin/wallet' ||
     path === '/faircoin/buy' ||
     path === '/faircoin/participate' ||
@@ -19,6 +17,7 @@ export function marketingCanvasClass(pathname: string, faircoinHost = false): st
     (faircoinHost &&
       (path === '/' ||
         path === '/wallet' ||
+        path === '/bridge' ||
         path === '/buy' ||
         path === '/participate' ||
         path === '/pilot'))

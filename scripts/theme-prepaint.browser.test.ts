@@ -536,7 +536,7 @@ try {
     for (const [routePath, surface] of [
       ['/faircoin/', '.faircoin-editorial'],
       ['/faircoin/wallet/', '.faircoin-editorial'],
-      ['/faircoin/bridge/', '.bridge-intro'],
+      ['/faircoin/bridge/', '.bridge-story'],
       ['/horizon/', '.oxy-ecosystem'],
       ['/mention/', '.mention-stage'],
     ]) {

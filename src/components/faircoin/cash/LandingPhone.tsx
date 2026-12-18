@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, useState, type Ref } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { useTranslation } from '../../../lib/i18n';
 import { WalletGlyph } from './FairWalletGlyph';
@@ -19,12 +19,10 @@ export type PhoneScreen = 'wallet' | 'send' | 'pockets' | 'security';
  * fonts/spacings. This preserves the same proportions in every landing section.
  */
 export default function LandingPhone({
-  children,
   screen = 'wallet',
   phoneRef,
-  paused = children !== undefined,
+  paused = false,
 }: {
-  children?: ReactNode;
   screen?: PhoneScreen;
   phoneRef?: Ref<HTMLDivElement>;
   paused?: boolean;
@@ -81,14 +79,10 @@ export default function LandingPhone({
             </span>
           </div>
           <div className="relative min-h-0 flex-1 overflow-hidden">
-            {children ?? (
-              <>
-                <WalletHome activity={phase !== 1 || screen !== 'wallet'} />
-                <WalletNavigation />
-                {screen === 'pockets' && <WalletPockets />}
-                {screen === 'security' && <WalletLock filled={reduce || paused ? 3 : phase} />}
-              </>
-            )}
+            <WalletHome activity={phase !== 1 || screen !== 'wallet'} />
+            <WalletNavigation />
+            {screen === 'pockets' && <WalletPockets />}
+            {screen === 'security' && <WalletLock filled={reduce || paused ? 3 : phase} />}
           </div>
           <span className="pointer-events-none absolute bottom-1.5 left-1/2 h-1 w-[110px] -translate-x-1/2 rounded-full bg-foreground/40" />
           <AnimatePresence initial={false}>
