@@ -22,7 +22,7 @@
 }
 
 .footer-external::before {
-  content: '\00a0';
+  content: "\00a0";
 }
 
 @container footer (width < 17rem) {
