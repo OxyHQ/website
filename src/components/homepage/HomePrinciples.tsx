@@ -1,9 +1,9 @@
-import { useId, useState } from 'react';
-import ContourArt from '../brand/ContourArt';
+import { useState } from 'react';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { useTranslation } from '../../lib/i18n';
 import { Link } from '../../lib/navigation';
-import PageSection from '../layout/PageSection';
+import ContourArt from '../brand/ContourArt';
+import FaqSection, { FAQ_SURFACE, FaqList } from '../sections/FaqSection';
 
 const principles = [
   { key: 'Human', shape: 'heart' },
@@ -13,57 +13,46 @@ const principles = [
 
 export default function HomePrinciples() {
   const { t } = useTranslation();
-  const id = useId();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState<(typeof principles)[number]>(principles[0]);
   const [open, setOpen] = useState(true);
 
   return (
-    <PageSection
+    <FaqSection
       id="principles"
-      className="home-principles partnership-theme text-foreground"
-      innerClassName="principle-layout"
-      spacing="none"
-    >
-      <h2 className="oxy-title">{t('home.valuesHeading')}</h2>
-      <ContourArt className="principle-art" shape={principles[active].shape} />
-      <div className="principle-copy">
-        {principles.map(({ key }, index) => {
-          const expanded = open && active === index;
-          const panelId = `${id}-${key}`;
-          return (
-            <div className="principle" key={key}>
-              <h3>
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  aria-controls={panelId}
-                  onClick={() => {
-                    setOpen(!expanded);
-                    setActive(index);
-                  }}
-                >
-                  {t(`home.value${key}Title`)}
-                  <span aria-hidden="true" />
-                </button>
-              </h3>
-              <div
-                id={panelId}
-                className="principle-detail"
-                inert={!expanded}
-                aria-hidden={!expanded}
-              >
-                <div>
-                  <p>{t(`home.value${key}Description`)}</p>
-                </div>
+      title={t('home.valuesHeading')}
+      className={`partnership-theme ${FAQ_SURFACE}`}
+      description={
+        <ContourArt className="mx-auto w-44 sm:w-52 lg:ms-0 lg:w-60" shape={active.shape} />
+      }
+      groups={[
+        {
+          content: (
+            <div className="px-5 py-2">
+              <FaqList
+                idPrefix="principle"
+                items={principles.map(({ key }) => ({
+                  value: key,
+                  question: t(`home.value${key}Title`),
+                  answer: t(`home.value${key}Description`),
+                }))}
+                value={open ? active.key : undefined}
+                onValueChange={(value) => {
+                  const next = principles.find(({ key }) => key === value);
+                  setOpen(Boolean(next));
+                  // Collapsing a row leaves its illustration in place.
+                  if (next) setActive(next);
+                }}
+              />
+              <div className="border-t border-input px-1 py-2">
+                <Link to="/transparency/manifesto/" className="home-story-link">
+                  {t('home.readManifesto')}
+                  <RiArrowRightLine width={19} height={19} fill="currentColor" aria-hidden />
+                </Link>
               </div>
             </div>
-          );
-        })}
-        <Link to="/transparency/manifesto/" className="home-story-link">
-          {t('home.readManifesto')}
-          <RiArrowRightLine width={19} height={19} fill="currentColor" aria-hidden />
-        </Link>
-      </div>
-    </PageSection>
+          ),
+        },
+      ]}
+    />
   );
 }

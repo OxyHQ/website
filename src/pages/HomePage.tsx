@@ -12,11 +12,13 @@ import SEO from '../components/SEO';
 import CommonsAppSection from '../components/homepage/CommonsAppSection';
 import HomeHero from '../components/homepage/HomeHero';
 import PressStrip from '../components/press/PressStrip';
-import FaqSection from '../components/sections/FaqSection';
+import FaqSection, { FAQ_SURFACE } from '../components/sections/FaqSection';
+import { ResourceLinks } from '../components/sections/ResourceLinksSection';
 import { usePage, type PageSection as CmsSection } from '../api/hooks';
 import '../styles/landing.css';
 import HomeApps from '../components/homepage/HomeApps';
 import { Link } from '../lib/navigation';
+import { useSceneAnchor } from '../hooks/useSceneAnchor';
 import { useTranslation } from '../lib/i18n';
 
 /**
@@ -119,42 +121,30 @@ function BuildForEveryoneSection() {
 
 function PartnershipSection() {
   const { t } = useTranslation();
-  const paths = [
-    { text: t('home.partnershipBugs'), href: '/features', Icon: RiBugLine },
-    { text: t('home.partnershipContribute'), href: 'https://github.com/OxyHQ', Icon: RiCodeLine },
-    { text: t('home.partnershipVolunteer'), href: '/initiative', Icon: RiTeamLine },
-    { text: t('home.partnershipCta'), href: '/sustain', Icon: RiHandHeartLine },
+  const links = [
+    { label: t('home.partnershipBugs'), href: '/features', icon: RiBugLine },
+    {
+      label: t('home.partnershipContribute'),
+      href: 'https://github.com/OxyHQ',
+      icon: RiCodeLine,
+      external: true,
+    },
+    { label: t('home.partnershipVolunteer'), href: '/initiative', icon: RiTeamLine },
+    { label: t('home.partnershipCta'), href: '/sustain', icon: RiHandHeartLine },
   ];
   return (
-    <PageSection innerClassName="grid gap-10 lg:grid-cols-2 lg:gap-16">
-      <SectionHeading
-        title={t('home.partnershipTitle')}
-        description={t('home.partnershipDescription')}
-      />
-      <ul className="divide-y divide-border">
-        {paths.map(({ text, href, Icon }) => (
-          <li key={href}>
-            <Link
-              to={href}
-              className="group flex min-h-16 items-center gap-4 py-5 text-lg font-medium leading-snug hover:text-primary-text focus-visible:outline-2 focus-visible:outline-ring md:text-xl"
-            >
-              <span className="shrink-0 text-primary-text">
-                <Icon width={24} height={24} fill="currentColor" aria-hidden />
-              </span>
-              <span className="grow">{text}</span>
-              <span className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">
-                <RiArrowRightUpLine width={20} height={20} fill="currentColor" aria-hidden />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </PageSection>
+    <FaqSection
+      title={t('home.partnershipTitle')}
+      description={t('home.partnershipDescription')}
+      className={`build-theme ${FAQ_SURFACE}`}
+      groups={[{ content: <ResourceLinks links={links} /> }]}
+    />
   );
 }
 
 export default function HomePage({ archived = false }: { archived?: boolean }) {
   const { t } = useTranslation();
+  const page = useSceneAnchor<HTMLElement>();
   const homeFaqs = [
     { question: t('home.faq1Question'), answer: t('home.faq1Answer') },
     { question: t('home.faq2Question'), answer: t('home.faq2Answer') },
@@ -180,7 +170,7 @@ export default function HomePage({ archived = false }: { archived?: boolean }) {
       {/* The hero's top band is the page's own background, so the bar writes
           in the page's ink rather than the light type a dark hero takes. */}
       <Navbar transparent transparentOn="light" />
-      <main className="oxy-landing">
+      <main ref={page} className="oxy-landing">
         <HomeHero />
         <PressStrip />
         <BuildForEveryoneSection />
@@ -207,7 +197,7 @@ export default function HomePage({ archived = false }: { archived?: boolean }) {
               items: [homeFaqs[5], homeFaqs[10], homeFaqs[11]],
             },
           ]}
-          className="faq-theme flex min-h-[100svh] items-center bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]"
+          className={`faq-theme flex min-h-[100svh] items-center ${FAQ_SURFACE}`}
         />
         <CommonsAppSection />
       </main>
