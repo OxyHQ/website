@@ -158,7 +158,7 @@ export default function PeableHero() {
               <div className="peable-hero-shade absolute inset-0" />
             </div>
             <div className="peable-hero-content container relative flex h-full flex-col justify-end">
-              <h1 className="peable-display max-w-[15ch] text-balance text-[clamp(2.75rem,6.5vw,5.5rem)]">
+              <h1 className="peable-display max-w-[15ch] text-balance text-page">
                 Payments for the way you work.
               </h1>
               <div className="peable-hero-actions pointer-events-auto mt-7">
@@ -178,7 +178,7 @@ export default function PeableHero() {
               <img src={src} alt="" className="size-full object-cover" />
             </div>
           ))}
-          <h2 className="peable-display col-span-full row-start-3 max-w-[1200px] px-2 text-center text-[28px] md:text-[44px]">
+          <h2 className="peable-display col-span-full row-start-3 max-w-[1200px] px-2 text-center text-subtitle">
             From your first order to a full house.
           </h2>
         </div>

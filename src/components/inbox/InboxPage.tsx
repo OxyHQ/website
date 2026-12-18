@@ -226,7 +226,7 @@ export default function InboxPageContent() {
             <img src={BRAND_MARKS.inbox} alt="" width={40} height={40} className="rounded-xl" />
             Inbosh by Oxy
           </p>
-          <h1 className="font-display text-[clamp(2.8rem,6.2vw,5.75rem)] leading-[1.03] tracking-[-0.04em]">
+          <h1 className="font-display text-page tracking-[-0.04em]">
             Email.
             <br />
             Room to think.

@@ -32,6 +32,7 @@ export const props: BloomSurfaceProps = {
         { name: 'background', type: 'ReactNode', optional: true, description: "A layer filling the container, drawn ABOVE its own surface and BELOW every turn, header and composer — a host's wallpaper, gradient or animated field. It is clipped to the container's radius and never interactive (`pointerEvents: 'none'`), so an opaque node needs nothing else." },
         { name: 'surface', type: 'boolean', optional: true, description: "Paint the container's own background-secondary surface. Default `true`; `false` leaves the root transparent." },
         { name: 'floatingChrome', type: 'boolean', optional: true, description: 'Float the header and the composer OVER the transcript instead of stacking them around it. Default `false`: header row, thread, footer, as siblings.' },
+        { name: 'composerScrimExtent', type: "PageFooterProps['scrimExtent']", options: ['edge', 'toolbar'], optional: true, description: 'Extent of the fade behind the composer, including when attachments or a reply expand it.' },
         { name: 'labels', type: 'AiChatContainerLabels', optional: true },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
         { name: 'testID', type: 'string', optional: true },
@@ -97,6 +98,7 @@ export const props: BloomSurfaceProps = {
       props: [
         { name: 'sidebar', type: 'ReactNode | ((props: SidebarProps) => ReactNode)', optional: false, description: 'The floating sidebar shown from `lg` (1024).' },
         { name: 'sidebarWidth', type: 'number', optional: true, description: "The in-flow sidebar's column width from `lg` up. Omit and the sidebar sizes itself, as it always has." },
+        { name: 'frameInset', type: "AppShellProps['frameInset']", optional: true, description: "Outer edges of the shared panel frame. Unspecified edges retain AppShell's gutter." },
         { name: 'sidebarCollapsed', type: 'boolean', optional: true, description: "Control the in-flow sidebar's collapsed state. Omitted with a function `sidebar`, the shell owns it; omitted with a node it is `false`." },
         { name: 'sidebarSurface', type: 'SidebarSurface', options: ['card', 'plain', 'docked'], optional: true, description: "The in-flow sidebar's panel. `plain` (default) runs it flush to the window edge on the page; `card` frames it as a raised panel, and the shell then keeps the gutter around it and between it and the conversation that a card needs. The shell lays out by this value, so a sidebar that draws a different surface than it declares gets the wrong gaps." },
         { name: 'sidebarScrollbarSide', type: "SidebarProps['scrollbarSide']", options: ['start', 'end'], optional: true, description: "Which inline edge the in-flow sidebar's scrollbar sits on (the sidebar's `scrollbarSide`). Omit for the default, the end edge; `start` keeps it off the conversation beside a flush `plain` sidebar. A `sidebar` function receives it in its props; a node draws its own." },
@@ -117,7 +119,7 @@ export const props: BloomSurfaceProps = {
         { name: 'onPanelOpenChange', type: '(open: boolean) => void', optional: true },
         { name: 'background', type: 'ReactNode', optional: true, description: "A layer filling the shell, drawn ABOVE its own background-full and BELOW the sidebar, workspace and drawers. Not interactive (`pointerEvents: 'none'`)." },
         { name: 'surface', type: 'boolean', optional: true, description: "Paint the shell's own background-full, on its root and on the workspace. Default `true`; `false` leaves both transparent." },
-        { name: 'safeArea', type: 'boolean', optional: true, description: 'Own all four native device safe-area edges in the shell frame and drawers. Default false; web is unchanged. Use PageHeader safeArea={false} inside this shell. BottomBar automatically excludes the bottom inset supplied here; modal descendants retain the original device inset context.' },
+        { name: 'safeArea', type: "boolean | 'top'", optional: true, description: 'Use true for all native safe-area edges, or "top" when bottom chrome owns the home indicator. Default false; web is unchanged. Use PageHeader safeArea={false} inside this shell. BottomBar automatically excludes the bottom inset supplied here; modal descendants retain the original device inset context.' },
         { name: 'scroll', type: "'container' | 'document'", options: ['container', 'document'], optional: true, description: "What scrolls the page — `AppShell`'s contract." },
         { name: 'labels', type: 'AiChatShellLabels', optional: true },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
@@ -147,6 +149,7 @@ export const props: BloomSurfaceProps = {
     'AiChatThreadProps': {
       props: [
         { name: 'children', type: 'ReactNode', optional: false, description: 'The turns. The thread follows the newest one with a smooth scroll as it grows.' },
+        { name: 'contentLayout', type: "'reading' | 'full-width'", options: ['reading', 'full-width'], optional: true, description: 'Defaults to a centered reading column with side gutters. Use full-width for rows that supply their own reading column or scroll edge to edge.' },
         { name: 'autoFollow', type: 'boolean', optional: true, description: "Follow the newest turn as the content grows. Default `true` — the thread's behaviour since it shipped. `false` leaves every scroll to the host (and to the `ref`)." },
         { name: 'followAnimated', type: 'boolean', optional: true, description: 'Animate the follow. Default `true`; `false` for a restore that must not be seen travelling.' },
         { name: 'followThreshold', type: 'number', optional: true, description: 'Follow only while the reader is within this many px of the bottom, measured before the growth. Omit to follow every growth (the default), which is what the thread has always done.' },

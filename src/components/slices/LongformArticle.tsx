@@ -86,7 +86,7 @@ export default function LongformArticle({
             <h1
               className={
                 headerArt
-                  ? 'mt-4 max-w-[22ch] text-balance font-display text-[clamp(2.3rem,4.8vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.04em] text-primary-text'
+                  ? 'mt-4 max-w-[22ch] text-balance font-display text-page font-medium tracking-[-0.04em] text-primary-text'
                   : 'mt-8 max-w-[24em] text-balance text-primary text-subheading-1'
               }
             >

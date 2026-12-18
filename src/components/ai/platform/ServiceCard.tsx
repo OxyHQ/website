@@ -35,7 +35,7 @@ export default function ServiceCard({ service }: { service: AiService }) {
         </h3>
         <AvailabilityBadge availability={service.availability} />
       </div>
-      <p className="mt-3 max-w-xl text-pretty text-base leading-6 text-muted-foreground md:text-lg">
+      <p className="mt-3 max-w-xl text-pretty text-base leading-body text-muted-foreground md:text-lg">
         {service.key === 'alia'
           ? t('one.aliaBody')
           : service.key === 'codea'

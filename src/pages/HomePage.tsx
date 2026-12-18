@@ -15,15 +15,9 @@ import PressStrip from '../components/press/PressStrip';
 import FaqSection from '../components/sections/FaqSection';
 import { usePage, type PageSection as CmsSection } from '../api/hooks';
 import '../styles/landing.css';
-import { lazy, Suspense } from 'react';
 import HomeApps from '../components/homepage/HomeApps';
 import { Link } from '../lib/navigation';
 import { useTranslation } from '../lib/i18n';
-
-const HomeAppsReview =
-  import.meta.env.DEV && !import.meta.env.SSR
-    ? lazy(() => import('../components/homepage/HomeAppsReview'))
-    : null;
 
 /**
  * Pulls a heading, subheading or content string out of a Page document's
@@ -190,13 +184,7 @@ export default function HomePage({ archived = false }: { archived?: boolean }) {
         <HomeHero />
         <PressStrip />
         <BuildForEveryoneSection />
-        {HomeAppsReview && !archived ? (
-          <Suspense fallback={<HomeApps />}>
-            <HomeAppsReview />
-          </Suspense>
-        ) : (
-          <HomeApps />
-        )}
+        <HomeApps withPhotos={!archived} />
         <HomePrinciples />
         <PartnershipSection />
         <FaqSection

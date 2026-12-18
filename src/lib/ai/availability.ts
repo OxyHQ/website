@@ -22,6 +22,11 @@ export const AVAILABILITY_STATES = [
 
 export type Availability = (typeof AVAILABILITY_STATES)[number];
 
+export function availabilityLabelKey(state: Availability): string {
+  const name = state.replace(/_([a-z])/g, (_, char: string) => char.toUpperCase());
+  return `ai.availability.${name}`;
+}
+
 /**
  * What a visitor is allowed to be asked to do next, given a state.
  *

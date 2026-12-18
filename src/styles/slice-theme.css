@@ -1,9 +1,8 @@
 /* Slice theme — the tokens the reusable marketing slices are built on.
  *
  * `src/components/slices/` is a set of full-width, content-driven page sections
- * (hero, media, card grid, logo marquee, carousel, FAQ, promo, CTA). They share
- * one type ramp, one neutral ramp and one set of layout paddings, defined once
- * here so a page composes slices without re-deciding its own scale.
+ * (hero, media, card grid, logo marquee, carousel, FAQ, promo, CTA). Their
+ * typography follows the site scale alongside the slice palette and gutters.
  *
  * Consumers: `/commons`, `/initiative`. Any page opts in by putting
  * `slice-theme` on its root — see `PageShell`'s `className`.
@@ -22,84 +21,6 @@
 .slice-theme {
   --header-height: var(--site-header-height);
   --nav-height: 3rem;
-}
-
-/* Type scale, read off the source design system's own stylesheet.
- *
- * The ramp is RESPONSIVE: `:root` redefines the size of every step at 640,
- * 768, 1024 and 1440, and only the size moves — line height, tracking and
- * weight stay put, so each step keeps one utility name at every width. A
- * heading is `text-heading-2` everywhere and grows on its own.
- *
- * That is why these live here as plain custom properties rather than inside
- * `@theme`: the theme block below points each Tailwind token at the matching
- * `-fs` property, and unlayered rules like these outrank `@layer theme`, so a
- * breakpoint override lands whatever order the sheet is assembled in.
- *
- * Getting this wrong is invisible on a phone and obvious on a laptop — with
- * only the base column defined, every desktop heading renders at its mobile
- * size. */
-:root {
-  --text-heading-1-fs: 3.25rem;
-  --text-heading-2-fs: 2.75rem;
-  --text-heading-3-fs: 2.375rem;
-  --text-heading-4-fs: 2.125rem;
-  --text-heading-5-fs: 1.875rem;
-  --text-subheading-1-fs: 1.75rem;
-  --text-subheading-2-fs: 1.5rem;
-  --text-subheading-3-fs: 1.25rem;
-  --text-body-1-fs: 1.125rem;
-  --text-body-2-fs: 1.0625rem;
-  --text-body-3-fs: 1rem;
-  --text-body-4-fs: 0.875rem;
-  --text-body-5-fs: 0.75rem;
-  --text-blog-body-fs: 1.0625rem;
-}
-
-@media (width >= 40rem) {
-  :root {
-    --text-heading-1-fs: 4.625rem;
-    --text-heading-2-fs: 3.875rem;
-    --text-heading-3-fs: 3.125rem;
-    --text-heading-4-fs: 2.625rem;
-    --text-heading-5-fs: 2.375rem;
-    --text-subheading-1-fs: 2.25rem;
-    --text-subheading-2-fs: 1.75rem;
-    --text-subheading-3-fs: 1.5rem;
-    --text-body-1-fs: 1.25rem;
-    --text-body-2-fs: 1.125rem;
-  }
-}
-
-@media (width >= 48rem) {
-  :root {
-    --text-heading-1-fs: 5.125rem;
-    --text-heading-2-fs: 4rem;
-    --text-heading-3-fs: 3.25rem;
-    --text-heading-4-fs: 2.75rem;
-    --text-heading-5-fs: 2.5rem;
-    --text-subheading-1-fs: 2.375rem;
-    --text-subheading-2-fs: 2rem;
-  }
-}
-
-@media (width >= 64rem) {
-  :root {
-    --text-heading-1-fs: 5.375rem;
-    --text-heading-2-fs: 4.25rem;
-    --text-heading-3-fs: 3.5rem;
-  }
-}
-
-@media (width >= 90rem) {
-  :root {
-    --text-heading-1-fs: 6rem;
-    --text-heading-2-fs: 5rem;
-    --text-heading-3-fs: 4rem;
-    --text-heading-4-fs: 3.5rem;
-    --text-heading-5-fs: 3rem;
-    --text-subheading-1-fs: 2.5rem;
-  }
 }
 
 @theme {
@@ -124,80 +45,70 @@
   --color-alt-gray-e1: var(--muted-foreground);
   --color-alt-gray-e2: color-mix(in srgb, var(--muted-foreground) 75%, var(--background));
 
-  /* Every step points at the responsive size defined above; leading, tracking
-   * and weight are fixed and live here. Two vocabularies resolve to the same
-   * property so neither can drift: the source's own names, which the pasted
-   * layouts are written in, and our shorter ones.
-   *
-   *   h1 heading-1 · h2 heading-2 · h2b heading-3 · h3 heading-4 · h4/h5 heading-5
-   *   h5b subheading-1 · h6 subheading-2 · h7 subheading-3
-   *   b1 body-1 · b2 body-2 · b3 body-3 · b4 body-4
-   */
-  --text-heading-1: var(--text-heading-1-fs);
-  --text-heading-1--line-height: 100%;
+  /* Keep the public slice class names and light editorial weight. Sizes and
+   * line heights come from the same fluid scale as the rest of the site. */
+  --text-heading-1: var(--text-display-1);
+  --text-heading-1--line-height: var(--leading-display);
   --text-heading-1--letter-spacing: -0.02em;
   --text-heading-1--font-weight: 400;
 
-  --text-heading-2: var(--text-heading-2-fs);
-  --text-heading-2--line-height: 110%;
+  --text-heading-2: var(--text-page);
+  --text-heading-2--line-height: var(--leading-display);
   --text-heading-2--letter-spacing: -0.02em;
   --text-heading-2--font-weight: 400;
 
-  --text-heading-3: var(--text-heading-3-fs);
-  --text-heading-3--line-height: 110%;
+  --text-heading-3: var(--text-section);
+  --text-heading-3--line-height: var(--leading-title);
   --text-heading-3--letter-spacing: -0.02em;
   --text-heading-3--font-weight: 400;
 
-  --text-heading-4: var(--text-heading-4-fs);
-  --text-heading-4--line-height: 120%;
+  --text-heading-4: var(--text-display-5);
+  --text-heading-4--line-height: var(--leading-title);
   --text-heading-4--letter-spacing: -0.02em;
   --text-heading-4--font-weight: 400;
 
-  --text-heading-5: var(--text-heading-5-fs);
-  --text-heading-5--line-height: 120%;
+  --text-heading-5: var(--text-display-6);
+  --text-heading-5--line-height: var(--leading-title);
   --text-heading-5--letter-spacing: -0.02em;
   --text-heading-5--font-weight: 400;
 
-  --text-subheading-1: var(--text-subheading-1-fs);
-  --text-subheading-1--line-height: 130%;
+  --text-subheading-1: var(--text-subtitle);
+  --text-subheading-1--line-height: var(--leading-heading);
   --text-subheading-1--letter-spacing: -0.02em;
   --text-subheading-1--font-weight: 400;
 
-  --text-subheading-2: var(--text-subheading-2-fs);
-  --text-subheading-2--line-height: 130%;
+  --text-subheading-2: var(--text-card-title);
+  --text-subheading-2--line-height: var(--leading-heading);
   --text-subheading-2--letter-spacing: -0.02em;
   --text-subheading-2--font-weight: 400;
 
-  --text-subheading-3: var(--text-subheading-3-fs);
-  --text-subheading-3--line-height: 130%;
+  --text-subheading-3: var(--text-intro);
+  --text-subheading-3--line-height: var(--leading-heading);
   --text-subheading-3--letter-spacing: -0.01em;
   --text-subheading-3--font-weight: 400;
 
-  --text-body-1: var(--text-body-1-fs);
-  --text-body-1--line-height: 140%;
+  --text-body-1: var(--text-body-xl);
+  --text-body-1--line-height: var(--leading-body);
   --text-body-1--font-weight: 400;
 
-  --text-body-2: var(--text-body-2-fs);
-  --text-body-2--line-height: 140%;
+  --text-body-2: var(--text-body-lg);
+  --text-body-2--line-height: var(--leading-body);
   --text-body-2--font-weight: 400;
 
-  --text-body-3: var(--text-body-3-fs);
-  --text-body-3--line-height: 140%;
+  --text-body-3: var(--text-base);
+  --text-body-3--line-height: var(--leading-body);
   --text-body-3--font-weight: 400;
 
-  --text-body-4: var(--text-body-4-fs);
-  --text-body-4--line-height: 140%;
+  --text-body-4: var(--text-sm);
+  --text-body-4--line-height: var(--leading-body);
   --text-body-4--font-weight: 400;
 
-  --text-body-5: var(--text-body-5-fs);
-  --text-body-5--line-height: 140%;
+  --text-body-5: var(--text-xs);
+  --text-body-5--line-height: var(--leading-label);
   --text-body-5--font-weight: 400;
 
-  /* Long-form reading size: a step below body-1 on much looser leading,
-   * because an article paragraph is read in bulk rather than scanned. It is
-   * the one step that does not grow with the viewport. */
-  --text-blog-body: var(--text-blog-body-fs);
-  --text-blog-body--line-height: 160%;
+  --text-blog-body: var(--text-lg);
+  --text-blog-body--line-height: var(--leading-prose);
   --text-blog-body--font-weight: 400;
 
   --text-h1: var(--text-heading-1);

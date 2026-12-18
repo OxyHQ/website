@@ -9,28 +9,28 @@
 }
 .oxy-display {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 8rem);
+  font-size: var(--text-hero);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: var(--leading-display);
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .oxy-title {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 5rem);
+  font-size: var(--text-page);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: var(--leading-title);
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .oxy-copy {
   max-width: 42rem;
-  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
-  line-height: 1.55;
+  font-size: var(--text-intro);
+  line-height: var(--leading-body);
 }
 .oxy-eyebrow {
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  line-height: var(--leading-label);
   font-weight: 600;
 }
 .oxy-anchor {
@@ -145,8 +145,7 @@
 
 /* A hairline in the control's own colour keeps the edge visible on
    tinted surfaces. Solid CTAs keep Bloom's original treatment. */
-:where(.oxy-landing, .ai-platform, .initiative-page, .tnp-theme, .docs-theme)
-  :is(.values-nav-btn, .oxy-outline-action) {
+:where(.oxy-landing, .ai-platform, .initiative-page, .tnp-theme, .docs-theme) .oxy-outline-action {
   box-shadow:
     0 0 0 0.5px color-mix(in srgb, var(--foreground) 11%, transparent),
     0 1px 1px color-mix(in srgb, var(--foreground) 5%, transparent),
@@ -156,17 +155,6 @@
     background-color var(--oxy-motion-quick) ease;
 }
 :where(.oxy-landing, .ai-platform, .initiative-page, .tnp-theme, .docs-theme)
-  :is(.values-nav-btn, .oxy-outline-action):active {
+  .oxy-outline-action:active {
   box-shadow: inset 0 1px 2px color-mix(in srgb, var(--foreground) 10%, transparent);
-}
-.oxy-landing .values-nav-btn {
-  background: var(--card);
-  border-color: transparent;
-}
-.oxy-landing .values-nav-btn:hover {
-  background: var(--surface);
-}
-.oxy-landing .values-nav-btn:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 4px;
 }

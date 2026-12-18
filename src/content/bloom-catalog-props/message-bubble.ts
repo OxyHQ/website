@@ -5,10 +5,24 @@ import type { BloomSurfaceProps } from '../bloom-catalog'
 export const props: BloomSurfaceProps = {
   subpath: 'message-bubble',
   propTypes: {
+    'ReactionDock': {
+      props: [
+        { name: 'children', type: 'ReactNode', optional: false },
+        { name: 'reactions', type: 'readonly MessageReaction[]', optional: false },
+        { name: 'direction', type: 'MessageDirection', options: ['incoming', 'outgoing'], optional: false },
+        { name: 'onToggle', type: '(emoji: string) => void', optional: true },
+        { name: 'onAdd', type: '() => void', optional: true },
+        { name: 'addLabel', type: 'string', optional: true },
+        { name: 'tailSpace', type: 'number', optional: true },
+        { name: 'overlap', type: 'boolean', optional: true, description: 'Keep reactions below content that has no surface to overlap, such as standalone emoji.' },
+        { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
+      ],
+    },
     'MessageBubbleProps': {
       props: [
         { name: 'direction', type: 'MessageDirection', options: ['incoming', 'outgoing'], optional: false },
         { name: 'position', type: 'MessagePosition', options: ['single', 'first', 'middle', 'last'], optional: true, description: "Default `'single'`. See MessagePosition." },
+        { name: 'shape', type: "'grouped' | 'rounded'", options: ['grouped', 'rounded'], optional: true, description: "'rounded' keeps all four corners round throughout the run, including its final bubble." },
         { name: 'text', type: 'string', optional: true, description: 'The message text. Ignored when `children` is given.' },
         { name: 'children', type: 'ReactNode', optional: true, description: 'Arbitrary bubble content, in place of `text`.' },
         { name: 'media', type: 'ReactNode', optional: true, description: "The rich-media slot — an image, a voice note, a file row, a poll. It is rendered ABOVE the text; `mediaFit` decides whether it bleeds to the bubble's radius or keeps its padding." },
@@ -34,6 +48,7 @@ export const props: BloomSurfaceProps = {
         { name: 'failed', type: 'boolean', optional: true, description: 'Negative tint plus a retry affordance.' },
         { name: 'onRetry', type: '() => void', optional: true },
         { name: 'selected', type: 'boolean', optional: true, description: 'Selection mode. `undefined` means the transcript is not in selection mode; `true`/`false` draw the full-row band and make the bubble a toggle.' },
+        { name: 'rowInsets', type: 'boolean', optional: true, description: 'Keep the built-in gutter around a standalone row. Set false inside a transcript that spaces its own rows. Default true.' },
         { name: 'highlighted', type: 'boolean', optional: true, description: 'The flash after jumping to a message.' },
         { name: 'deleted', type: 'boolean', optional: true, description: 'Replaces the content with the "This message was deleted" line.' },
         { name: 'onPress', type: '() => void', optional: true },
@@ -42,6 +57,7 @@ export const props: BloomSurfaceProps = {
         { name: 'onDoublePress', type: '() => void', optional: true },
         { name: 'onSwipeReply', type: '() => void', optional: true, description: 'Native only — a short drag towards the reply direction.' },
         { name: 'maxWidth', type: 'DimensionValue', optional: true, description: "How wide the bubble may grow. Default `'78%'`." },
+        { name: 'lineFitWidth', type: 'number', optional: true, description: 'Width of the available row, for reflow when a containing panel changes size.' },
         { name: 'labels', type: 'Partial<MessageBubbleLabels>', optional: true },
         { name: 'accessibilityLabel', type: 'string', optional: true, description: 'Names the bubble for assistive tech. Composed from its parts by default.' },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true, description: 'The ROW — the full-width band, not the bubble.' },
@@ -132,6 +148,7 @@ export const props: BloomSurfaceProps = {
     },
   },
   components: [
+    { name: 'ReactionDock', propsType: 'ReactionDock' },
     { name: 'MessageBubble', propsType: 'MessageBubbleProps' },
     { name: 'MessageGroup', propsType: 'MessageGroupProps' },
     { name: 'MessageList', propsType: 'MessageListProps' },

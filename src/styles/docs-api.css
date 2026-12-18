@@ -75,12 +75,14 @@
   border-radius: 0.375rem;
   padding-block: 0.125rem;
   background: color-mix(in srgb, currentColor 9%, transparent);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
+  line-height: var(--leading-label);
   font-weight: 600;
 }
 
 .docs-api .scalar-api-reference .endpoint-path {
   display: block;
+  line-height: var(--leading-body);
   margin-inline-start: 0;
   min-width: 0;
   overflow-wrap: anywhere;

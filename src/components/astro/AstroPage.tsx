@@ -104,7 +104,7 @@ function AstroLanding() {
           </p>
           <AnimatedTitle
             as="h1"
-            className="mt-6 max-w-[17ch] text-balance font-display text-[clamp(2.5rem,5.3vw,4.75rem)] leading-[1.03] tracking-[-0.045em]"
+            className="mt-6 max-w-[17ch] text-balance font-display text-page tracking-[-0.045em]"
           >
             A browser with a little more space.
           </AnimatedTitle>

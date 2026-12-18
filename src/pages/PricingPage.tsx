@@ -61,10 +61,7 @@ export default function PricingPage() {
       <section className="container pt-[calc(var(--site-header-occlusion-bottom)+64px)] pb-12 sm:pt-[calc(var(--site-header-occlusion-bottom)+96px)] sm:pb-20">
         <p className="mb-6 text-sm font-medium text-muted-foreground">{t('navbar.pricing')}</p>
         <div className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-          <AnimatedTitle
-            as="h1"
-            className="max-w-3xl text-[clamp(3.5rem,7vw,7rem)] leading-[1.02] tracking-tight"
-          >
+          <AnimatedTitle as="h1" className="max-w-3xl text-hero tracking-tight">
             {t('pricingHub.pricingH1')}
           </AnimatedTitle>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl lg:pb-1">
@@ -140,12 +137,12 @@ export default function PricingPage() {
         <div className="grid gap-6 border-t border-border pt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pt-14">
           <h2
             id="pricing-free-title"
-            className="max-w-xl text-3xl leading-tight tracking-tight sm:text-4xl"
+            className="max-w-xl text-3xl leading-title tracking-tight sm:text-4xl"
           >
             {t('pricingHub.freeTitle')}
           </h2>
           <div className="max-w-xl">
-            <p className="text-base leading-7 text-muted-foreground sm:text-lg">
+            <p className="text-base leading-body text-muted-foreground sm:text-lg">
               {t('pricingHub.freeBody')}
             </p>
             <Link

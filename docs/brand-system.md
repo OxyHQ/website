@@ -152,10 +152,28 @@ brand surface as a seed in `brands.ts`, then generate the CSS. Never keep a
 second palette in a product component. Text, controls and status cues use their
 semantic roles; success and error must not change meaning with a recipe.
 
-Bloom provides the shared type families. The brand guide uses the shared sans
-family at an editorial scale; expressive product scenes retain their deliberate
-display treatments. Code and precise data use the shared monospace family. Web headlines have their own fluid composition scale; compact app
-heading tokens must not accidentally shrink a marketing heading at a breakpoint.
+## Typography
+
+Bloom supplies the display, sans and monospace families. The shared scale in
+`src/styles/typography.css` pairs each size with a unitless line height. Use the
+same role in the opening HTML, the React component and each locale. Choose a
+role for the text before adjusting its container. Reserve monospace for code
+and precise data.
+
+| Content | Utility | Line height |
+| --- | --- | --- |
+| Product hero or page title | `text-hero`, `text-page` | 1.12 |
+| Section title or subtitle | `text-section`, `text-subtitle` | 1.18 |
+| Card heading | `text-card-title` | 1.28 |
+| Label or caption | `text-caption` | 1.35 |
+| Introduction or body | `text-intro`, `text-body-md` | 1.55 |
+| Reading column | `text-base leading-prose` | 1.65 |
+
+Tailwind sets the pair together. In a CSS rule use the corresponding
+`--text-*` and `--text-*--line-height` variables. Compact labels, code samples
+and scaled device screens can retain their own proportions. Check wrapping
+in translations and at text zoom before using a fixed height.
+
 Use sentence case. Capitalisation in existing expressive compositions can be
 retained when it is deliberate and readable.
 

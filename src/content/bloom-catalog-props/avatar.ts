@@ -42,6 +42,16 @@ export const props: BloomSurfaceProps = {
         { name: 'liveLabel', type: 'string', optional: true, description: "Text shown inside the live badge — the locale's word (`'LIVE'` in English), via `BloomProvider locale`. Set it to override; keep it extremely short (≈4 characters) as there is very little room." },
         { name: 'liveColor', type: 'string', optional: true, description: 'Override color for the live ring and badge background. Defaults to the theme `negative` token. Prefer the theme default; only override for brand-specific live treatments.' },
         { name: 'ring', type: 'AvatarRingConfig', optional: true, description: 'Decorative inner border: one color or a gradient. Does not change layout size.' },
+        { name: 'halo', type: '{ color: string; width: number; }', optional: true, description: "A gap cut around a character's silhouette, in `color` (the surface behind), `width` pixels wide. For characters that overlap, as in an `AvatarGroup`; it overflows the avatar's box and does nothing for an avatar that is not a character." },
+        { name: 'testID', type: 'string', optional: true },
+      ],
+    },
+    'AvatarSelectionProps': {
+      props: [
+        { name: 'size', type: 'number', optional: false, description: "The avatar's own display size and silhouette." },
+        { name: 'shape', type: 'Shape', optional: true },
+        { name: 'checked', type: 'boolean', optional: false },
+        { name: 'disabled', type: 'boolean', optional: true },
         { name: 'testID', type: 'string', optional: true },
       ],
     },
@@ -52,6 +62,7 @@ export const props: BloomSurfaceProps = {
   },
   components: [
     { name: 'Avatar', propsType: 'AvatarProps' },
+    { name: 'AvatarSelection', propsType: 'AvatarSelectionProps' },
     { name: 'AvatarPlaceholderProvider', propsType: 'ProviderProps<AvatarPlaceholderConfig | null>' },
   ],
 }

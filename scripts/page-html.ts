@@ -63,7 +63,11 @@ export async function splitPageHtml(html: string): Promise<PageParts> {
       text(chunk) {
         css += chunk.text;
         if (!chunk.lastInTextNode) return;
-        componentStyles.add(`<style data-bloom-server-style="${styleId}">${css}</style>`);
+        // The entry stylesheet already contains these exact font assets. A
+        // second @font-face in the body would override its display policy.
+        if (styleId !== 'bloom-fonts') {
+          componentStyles.add(`<style data-bloom-server-style="${styleId}">${css}</style>`);
+        }
         css = '';
       },
     })

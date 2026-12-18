@@ -18,6 +18,12 @@ describe('marketing opening surfaces', () => {
     expect(marketingCanvasClass('/buy/', true)).toBe('faircoin-editorial bg-card');
     expect(marketingCanvasClass('/es/buy/', true)).toBe('faircoin-editorial bg-card');
   });
+  test('uses the scene surface for localized scroll landings', () => {
+    expect(marketingCanvasClass('/es/mention/')).toBe('mention-theme mention-opening');
+    expect(marketingCanvasClass('/ca/homiio/')).toBe('homiio-landing-theme bg-secondary');
+    expect(marketingCanvasClass('/apps/mention/')).toBe('');
+  });
+
   test('isolates Horizon without recolouring the Oxy home or unrelated routes', () => {
     expect(marketingCanvasClass('/horizon/')).toBe('oxy-ecosystem bg-background');
     for (const path of ['/', '/old/', '/wallet/', '/buy/', '/horizon/missing/', '/xx/faircoin/']) {

@@ -166,21 +166,21 @@ export default function DocsIntroPage() {
                               </span>
                             )}
                             <div className="min-w-0" data-docs-package-copy>
-                              <div className="truncate text-base font-semibold leading-5 tracking-tight text-card-foreground">
+                              <div className="truncate text-base font-semibold leading-heading tracking-tight text-card-foreground">
                                 {pkg.displayName}
                               </div>
                               <div className="flex min-h-[15px] min-w-0 items-center gap-1.5">
-                                <span className="min-w-0 truncate font-mono text-xs leading-4 text-muted-foreground">
+                                <span className="min-w-0 truncate font-mono text-xs leading-label text-muted-foreground">
                                   {pkg.package}
                                 </span>
                                 {pkg.versioned ? (
-                                  <span className="shrink-0 rounded-full bg-background/70 px-1.5 py-0.5 text-[11px] font-medium uppercase leading-4 tracking-wider text-muted-foreground">
+                                  <span className="shrink-0 rounded-full bg-background/70 px-1.5 py-0.5 text-xs font-medium uppercase leading-label tracking-wider text-muted-foreground">
                                     v{pkg.latestVersion}
                                   </span>
                                 ) : null}
                               </div>
                               {pkg.description ? (
-                                <p className="mt-0.5 truncate text-sm leading-[15px] text-muted-foreground">
+                                <p className="mt-0.5 truncate text-sm leading-label text-muted-foreground">
                                   {pkg.description}
                                 </p>
                               ) : null}

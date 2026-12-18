@@ -20,28 +20,12 @@ import { TranslationFields } from '../TranslationEditor';
 import MediaPicker from '../MediaPicker';
 import OptionSelect from '../../ui/OptionSelect';
 import { AdminField } from '../AdminField';
-
-function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-function mediaIdString(cover: unknown): string {
-  if (!cover) return '';
-  if (typeof cover === 'string') return cover;
-  if (typeof cover === 'object' && cover !== null && '_id' in cover) {
-    const id = (cover as { _id?: unknown })._id;
-    return typeof id === 'string' ? id : '';
-  }
-  return '';
-}
+import { mediaId, slugify } from '../editorValues';
 
 function stripRefsForEditing(article: HelpArticleRecord): HelpArticleRecord {
   return {
     ...article,
-    coverImage: mediaIdString(article.coverImage) || null,
+    coverImage: mediaId(article.coverImage) || null,
     category: resolveHelpArticleCategoryId(article) || null,
   };
 }
@@ -86,7 +70,7 @@ function toPayload(article: HelpArticleRecord): SavePayload {
     content: article.content,
     category: resolveHelpArticleCategoryId(article) || null,
     icon: article.icon ?? '',
-    coverImage: mediaIdString(article.coverImage) || null,
+    coverImage: mediaId(article.coverImage) || null,
     tags: article.tags,
     featured: article.featured,
     status: article.status,
@@ -211,7 +195,7 @@ export default function HelpAdmin() {
           />
 
           <MediaPicker
-            value={mediaIdString(editing.coverImage) || undefined}
+            value={mediaId(editing.coverImage) || undefined}
             onChange={(id) => setEditing({ ...editing, coverImage: id ?? null })}
             label="Cover image (optional)"
             folder="help"

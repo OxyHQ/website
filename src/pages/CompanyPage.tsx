@@ -77,7 +77,7 @@ function HeroSection() {
         </ul>
 
         <div className="flex flex-col items-center gap-4 px-4 md:px-0">
-          <h1 className="font-display text-[2.75rem]/[1.05] tracking-[-0.02em] md:text-[4rem]/[1.05] lg:text-[5rem]/[1.02]">
+          <h1 className="font-display text-page tracking-[-0.02em]">
             It starts with
             <br />a refusal.
           </h1>
@@ -155,7 +155,7 @@ function MissionSection() {
         <p className="font-mono text-muted-foreground text-xs uppercase tracking-wider">
           Our mission
         </p>
-        <h2 className="mt-8 max-w-[16ch] font-display text-[2.25rem]/[1.1] tracking-[-0.02em] md:text-[3.5rem]/[1.05] lg:text-[4.25rem]/[1.03]">
+        <h2 className="mt-8 max-w-[16ch] font-display text-section tracking-[-0.02em]">
           Software you can inspect, leave and hold to account.
         </h2>
         <p className="mt-8 max-w-[56ch] text-lg text-muted-foreground md:text-xl">
@@ -177,7 +177,7 @@ function MissionSection() {
               i < 2 ? 'border-b md:border-b-0' : ''
             } ${i % 2 === 0 ? 'border-r' : 'md:border-r'} ${i === 3 ? 'md:border-r-0' : ''}`}
           >
-            <span className="block font-display text-[2.5rem]/[1] tracking-[-0.03em] md:text-[4rem]/[1]">
+            <span className="block font-display text-section leading-display tracking-[-0.03em]">
               <RollingNumber value={stat.value} active={inView} />
             </span>
             <span className="mt-3 block text-muted-foreground text-sm md:text-base">
@@ -443,7 +443,7 @@ function HistorySection() {
                     }}
                     type="button"
                     onClick={() => select(item.index)}
-                    className={`pr-6 font-display text-[clamp(3.5rem,9vw,8rem)]/[1] tracking-[-0.02em] transition-opacity duration-500 md:pr-10 ${
+                    className={`pr-6 font-display text-hero tracking-[-0.02em] transition-opacity duration-500 md:pr-10 ${
                       distance === 0
                         ? 'opacity-100'
                         : distance === 1
@@ -564,7 +564,7 @@ function QuoteSection() {
 
         <div className="container relative flex flex-1 flex-col justify-end py-10 text-foreground md:py-20">
           <div className="flex flex-col gap-10 md:ml-auto md:max-w-[38rem]">
-            <blockquote className="font-display text-[1.75rem]/[1.15] tracking-[-0.01em] md:text-[2.75rem]/[1.1] lg:text-[3.25rem]/[1.08]">
+            <blockquote className="font-display text-subtitle tracking-[-0.01em]">
               I built a lot of infrastructure. Now I need to build the human structure around it.
             </blockquote>
             <figcaption>
@@ -633,7 +633,7 @@ function CareersCtaSection() {
             <p className="font-mono text-xs uppercase tracking-wider">
               Ready to build the alternative?
             </p>
-            <p className="font-display text-[2rem]/[1.1] tracking-[-0.02em] md:text-[2.75rem]/[1.08]">
+            <p className="font-display text-subtitle tracking-[-0.02em]">
               Explore the open roles, read the charter you would be working under, and see what is
               already running.
             </p>

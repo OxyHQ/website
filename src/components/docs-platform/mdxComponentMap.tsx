@@ -59,7 +59,7 @@ export const mdxComponents = {
   p: (props: ComponentPropsWithoutRef<'p'>) => (
     <p
       {...props}
-      className={cn('my-3 text-base leading-[24px] text-muted-foreground', props.className)}
+      className={cn('my-3 text-base leading-prose text-muted-foreground', props.className)}
     />
   ),
   ul: (props: ComponentPropsWithoutRef<'ul'>) => (
@@ -75,7 +75,7 @@ export const mdxComponents = {
     />
   ),
   li: (props: ComponentPropsWithoutRef<'li'>) => (
-    <li {...props} className={cn('leading-6 [&>ul]:my-1 [&>ol]:my-1', props.className)} />
+    <li {...props} className={cn('leading-prose [&>ul]:my-1 [&>ol]:my-1', props.className)} />
   ),
   a: (props: ComponentPropsWithoutRef<'a'>) => (
     <a
@@ -88,7 +88,7 @@ export const mdxComponents = {
     <blockquote
       {...props}
       className={cn(
-        'not-prose my-6 rounded-2xl border border-border bg-surface p-4 text-sm leading-[22px] text-muted-foreground',
+        'not-prose my-6 rounded-2xl border border-border bg-surface p-4 text-sm leading-body text-muted-foreground',
         props.className,
       )}
     />

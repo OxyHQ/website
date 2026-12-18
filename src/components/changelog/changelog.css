@@ -36,14 +36,14 @@
   position: relative;
   font-weight: 500;
   color: var(--primary-text);
-  line-height: 1.5rem;
+  line-height: var(--leading-heading);
   scroll-margin-top: calc(var(--site-header-occlusion-bottom) + 2rem);
 }
 .release-date::before {
   position: absolute;
   content: "";
   inset-inline-start: calc(var(--rail-offset) - var(--rail-gutter) - 0.275rem);
-  top: 0.45rem;
+  top: calc(0.5lh - 0.3rem);
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
@@ -131,7 +131,7 @@
     top: calc(var(--site-header-occlusion-bottom) + 2rem);
     padding-inline-end: 1rem;
     margin-block-start: 2.5rem;
-    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    font-size: var(--text-intro);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

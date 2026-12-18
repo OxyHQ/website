@@ -88,7 +88,7 @@ function GrayInset({ children, className = '' }: { children: ReactNode; classNam
 
 function SceneHeading({ children }: { children: ReactNode }) {
   return (
-    <h2 className="font-display text-[clamp(1.35rem,2.6vw,2rem)] font-semibold uppercase leading-tight tracking-tight text-foreground">
+    <h2 className="font-display text-card-title font-semibold uppercase tracking-tight text-foreground">
       {children}
     </h2>
   );
@@ -96,7 +96,7 @@ function SceneHeading({ children }: { children: ReactNode }) {
 
 function SceneText({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-3 max-w-[15rem] text-base leading-snug text-muted-foreground">{children}</p>
+    <p className="mt-3 max-w-[15rem] text-base leading-body text-muted-foreground">{children}</p>
   );
 }
 
@@ -151,8 +151,8 @@ function TrustCard({ listing, ok }: { listing: HomiioListing; ok: boolean }) {
 
 function HeroScene() {
   return (
-    <h1 className="mx-auto max-w-[calc(var(--wheel-r)*1.48)] text-balance text-center font-display text-[clamp(1.375rem,calc(var(--wheel-r)*0.11),3.6rem)] font-semibold uppercase leading-[1.05] tracking-tight text-secondary-foreground">
-      <span className="homiio-landing-accent-theme block text-[clamp(2.5rem,calc(var(--wheel-r)*0.22),6.5rem)] leading-[0.95] text-primary-text">
+    <h1 className="mx-auto max-w-[calc(var(--wheel-r)*1.48)] text-balance text-center font-display text-[clamp(1.375rem,calc(var(--wheel-r)*0.11),3.6rem)] font-semibold uppercase leading-display tracking-tight text-secondary-foreground">
+      <span className="homiio-landing-accent-theme block text-[clamp(2.5rem,calc(var(--wheel-r)*0.22),6.5rem)] leading-display text-primary-text">
         Homiio.
       </span>{' '}
       Rental made easy

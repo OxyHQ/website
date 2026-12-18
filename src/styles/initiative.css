@@ -33,13 +33,13 @@
   z-index: 1;
 }
 .initiative-hub .oxy-display {
-  font-size: clamp(2.5rem, 8cqi, 4rem);
-  line-height: 1;
+  font-size: clamp(var(--text-4xl), 8cqi, var(--text-section));
+  line-height: var(--leading-display);
 }
 .initiative-hub p {
   color: var(--muted-foreground);
-  font-size: clamp(1rem, 2.35cqi, 1.2rem);
-  line-height: 1.4;
+  font-size: clamp(var(--text-base), 2.35cqi, var(--text-xl));
+  line-height: var(--leading-body);
   text-wrap: pretty;
 }
 .initiative-dial {
@@ -127,7 +127,8 @@
   justify-content: center;
   min-height: 44px;
   color: var(--foreground);
-  font-size: clamp(0.8125rem, 2.65cqi, 1.375rem);
+  font-size: clamp(var(--text-sm), 2.65cqi, var(--text-xl));
+  line-height: var(--leading-label);
   font-weight: 550;
   letter-spacing: -0.02em;
   pointer-events: auto;
@@ -187,7 +188,7 @@
   }
   .initiative-hub .oxy-display {
     max-width: 9ch;
-    font-size: clamp(2.75rem, 12vw, 4rem);
+    font-size: var(--text-hero);
   }
   .initiative-dial::before {
     inset: -30%;

@@ -21,30 +21,14 @@ import { useConfirmAction } from '../useConfirmAction';
 import MediaPicker from '../MediaPicker';
 import OptionSelect from '../../ui/OptionSelect';
 import { AdminField } from '../AdminField';
+import { mediaId, slugify } from '../editorValues';
 
 const RESOURCE_TYPES: ResourceType[] = ['guide', 'paper', 'video', 'tool', 'template', 'link'];
-
-function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-function mediaIdString(cover: unknown): string {
-  if (!cover) return '';
-  if (typeof cover === 'string') return cover;
-  if (typeof cover === 'object' && cover !== null && '_id' in cover) {
-    const id = (cover as { _id?: unknown })._id;
-    return typeof id === 'string' ? id : '';
-  }
-  return '';
-}
 
 function stripRefsForEditing(resource: ResourceRecord): ResourceRecord {
   return {
     ...resource,
-    coverImage: mediaIdString(resource.coverImage) || null,
+    coverImage: mediaId(resource.coverImage) || null,
     category: resolveResourceCategoryId(resource) || null,
   };
 }
@@ -89,7 +73,7 @@ function toPayload(resource: ResourceRecord): SavePayload {
     title: resource.title,
     summary: resource.summary,
     type: resource.type,
-    coverImage: mediaIdString(resource.coverImage) || null,
+    coverImage: mediaId(resource.coverImage) || null,
     category: resolveResourceCategoryId(resource) || null,
     href: resource.href,
     external: resource.external,
@@ -233,7 +217,7 @@ export default function ResourcesAdmin() {
           </div>
 
           <MediaPicker
-            value={mediaIdString(editing.coverImage) || undefined}
+            value={mediaId(editing.coverImage) || undefined}
             onChange={(id) => setEditing({ ...editing, coverImage: id ?? null })}
             label="Cover image"
             folder="academy"

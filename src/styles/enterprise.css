@@ -1,5 +1,5 @@
 .ai-intro.studio-intro .oxy-display {
-  font-size: clamp(2.25rem, 6.15vw, 5.75rem);
+  font-size: var(--text-page);
 }
 
 .studio-editions {
@@ -101,12 +101,6 @@
     0 2px 6px color-mix(in srgb, var(--foreground) 5%, transparent),
     0 1.375rem 3.5rem color-mix(in srgb, var(--foreground) 14%, transparent);
   container-type: inline-size;
-}
-
-@media (max-width: 55.999rem) {
-  .ai-intro.studio-intro .oxy-display {
-    font-size: clamp(2rem, 11vw, 5rem);
-  }
 }
 
 @media (max-width: 35rem), (max-height: 37.999rem) {

@@ -11,10 +11,10 @@ export function ParticipationExplanation({ page }: { page: 'participate' | 'pilo
   if (page === 'participate') {
     return (
       <section className="mx-auto mb-7 max-w-[800px] px-5 text-center lg:mb-10">
-        <h1 className="text-balance text-[clamp(36px,5vw,72px)] font-normal leading-[1.08] tracking-[-.015em]">
+        <h1 className="text-balance text-page font-normal tracking-[-.015em]">
           {t('faircoinParticipation.participateTitle')}
         </h1>
-        <p className="mx-auto mt-4 max-w-[590px] text-balance text-[clamp(16px,1.4vw,21px)] leading-[1.4] text-muted-foreground">
+        <p className="mx-auto mt-4 max-w-[590px] text-balance text-body-xl leading-body text-muted-foreground">
           {t('faircoinParticipation.participateDescription')}
         </p>
       </section>

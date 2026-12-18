@@ -36,7 +36,7 @@ export const props: BloomSurfaceProps = {
     'CarouselItemProps': {
       props: [
         { name: 'children', type: 'ReactNode', optional: false },
-        { name: 'width', type: 'number', optional: true, description: "Slide width. Defaults to the track's full width, so exactly one slide is in view; pass a smaller number for a gallery that peeks the next slide." },
+        { name: 'width', type: 'number', optional: true, description: "Slide width. Defaults to the width between the track's insets, so one slide is in view; pass a smaller number for a gallery that peeks the next slide." },
         { name: 'accessibilityLabel', type: 'string', optional: true, description: 'Overrides the default "N of M" accessible name.' },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
         { name: 'testID', type: 'string', optional: true },

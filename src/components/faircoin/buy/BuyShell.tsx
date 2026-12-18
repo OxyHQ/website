@@ -28,14 +28,11 @@ export default function BuyShell({
     >
       <section aria-labelledby="buy-title" className="px-[5px] lg:px-5">
         <div className="mx-auto mb-7 max-w-[820px] px-4 text-center lg:mb-10">
-          <h1
-            id="buy-title"
-            className="text-balance text-[clamp(36px,5vw,80px)] font-normal leading-[1.08] tracking-[-.015em]"
-          >
+          <h1 id="buy-title" className="text-balance text-page font-normal tracking-[-.015em]">
             {title}
           </h1>
           {subtitle && (
-            <p className="mx-auto mt-4 max-w-[540px] text-balance text-[clamp(16px,1.4vw,21px)] leading-[1.4] text-muted-foreground">
+            <p className="mx-auto mt-4 max-w-[540px] text-balance text-body-xl leading-body text-muted-foreground">
               {subtitle}
             </p>
           )}
@@ -85,7 +82,7 @@ export default function BuyShell({
       >
         <h2
           id="buy-how-title"
-          className="mb-8 text-balance text-[clamp(28px,3.2vw,46px)] leading-[1.08] tracking-[-.02em] lg:mb-12"
+          className="mb-8 text-balance text-subtitle tracking-[-.02em] lg:mb-12"
         >
           From Base to your wallet.
         </h2>
@@ -109,7 +106,7 @@ export default function BuyShell({
           ].map(([number, heading, copy]) => (
             <div key={number}>
               <span className="mb-4 block text-sm text-muted-foreground">{number}</span>
-              <h3 className="mb-3 text-[24px] leading-[1.1] tracking-[-.02em]">{heading}</h3>
+              <h3 className="mb-3 text-2xl leading-heading tracking-[-.02em]">{heading}</h3>
               <p className="max-w-[330px] text-base leading-relaxed text-muted-foreground">
                 {copy}
               </p>

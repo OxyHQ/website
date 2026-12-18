@@ -41,7 +41,7 @@ export default function HomiioFeatureCards() {
     >
       <h2
         id="homiio-sindi"
-        className="mb-9 scroll-mt-28 text-center font-display text-[clamp(2rem,5vw,4.5rem)] font-semibold uppercase leading-tight tracking-tight"
+        className="mb-9 scroll-mt-28 text-center font-display text-section font-semibold uppercase tracking-tight"
       >
         Meet Sindi
       </h2>
@@ -49,7 +49,7 @@ export default function HomiioFeatureCards() {
         {features.map(({ title, description, shape, theme }) => (
           <article key={title} className="oxy-contour-card">
             <ContourCover shape={shape} theme={theme} />
-            <h3 className="mt-5 text-xl font-medium leading-tight tracking-tight lg:text-2xl">
+            <h3 className="mt-5 text-xl font-medium leading-heading tracking-tight lg:text-2xl">
               {title}
             </h3>
             <p className="mt-2 max-w-[38ch] text-pretty text-base leading-relaxed text-muted-foreground">

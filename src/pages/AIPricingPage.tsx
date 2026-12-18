@@ -83,7 +83,7 @@ export default function AIPricingPage() {
         <div className="container ai-split">
           <h2 className="ai-title">{t('ai.pricing.pathDedicated')}</h2>
           <div>
-            <p className="max-w-xl text-lg leading-7">{t('ai.pricing.pathDedicatedBody')}</p>
+            <p className="max-w-xl text-lg leading-body">{t('ai.pricing.pathDedicatedBody')}</p>
             <div className="ai-actions">
               <Button href="/contact/sales?interest=dedicated_inference">
                 {t('ai.cta.talkToSales')}

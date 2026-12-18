@@ -54,7 +54,7 @@ export default function PartnersHeroSection() {
     >
       <header className="max-lg:mx-auto max-lg:text-center">
         <p className="oxy-eyebrow mb-6 text-primary-text">{hero?.content || 'Partner programs'}</p>
-        <h1 className="font-display text-[clamp(3rem,7.5vw,7rem)] leading-[1.02] tracking-[-0.045em] text-balance">
+        <h1 className="font-display text-hero tracking-[-0.045em] text-balance">
           {hero?.heading || 'Partner with Oxy.'}
         </h1>
         <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-muted-foreground max-lg:mx-auto md:text-xl">

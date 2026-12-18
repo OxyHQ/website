@@ -10,13 +10,13 @@
   text-wrap: balance;
 }
 .pilot-story h1 {
-  font-size: clamp(38px, 4.1vw, 56px);
-  line-height: 1.04;
+  font-size: var(--text-display-5);
+  line-height: var(--leading-title);
   letter-spacing: -0.03em;
 }
 .pilot-story h2 {
-  font-size: clamp(32px, 3vw, 40px);
-  line-height: 1.1;
+  font-size: var(--text-subtitle);
+  line-height: var(--leading-title);
   letter-spacing: -0.03em;
 }
 .pilot-story p {
@@ -53,16 +53,16 @@ body:has(.site-banner) .pilot-hero {
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
   letter-spacing: -0.015em;
 }
 .pilot-copy p {
   max-width: 540px;
 }
 .pilot-copy .pilot-secondary-copy {
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
 }
 .pilot-hero .pilot-visual {
   order: 3;
@@ -92,8 +92,8 @@ body:has(.site-banner) .pilot-hero {
   border-radius: 999px;
   background: var(--primary);
   color: var(--primary-foreground);
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: var(--text-base);
+  line-height: var(--leading-label);
   transition: transform 0.25s ease;
 }
 .pilot-action span {
@@ -104,14 +104,14 @@ body:has(.site-banner) .pilot-hero {
   color: var(--foreground);
 }
 .pilot-copy .pilot-state {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
   max-width: 280px;
 }
 .pilot-eyebrow {
   margin-bottom: 24px;
-  font-size: 14px;
-  line-height: 1;
+  font-size: var(--text-sm);
+  line-height: var(--leading-label);
   font-variant-numeric: tabular-nums;
 }
 .pilot-proposal-map {
@@ -126,17 +126,17 @@ body:has(.site-banner) .pilot-hero {
 }
 .pilot-map-tile > span {
   display: block;
-  font-size: 13px;
+  font-size: var(--text-sm);
   margin-bottom: 28px;
 }
 .pilot-map-tile h3 {
-  font-size: clamp(24px, 2vw, 30px);
-  line-height: 1.15;
+  font-size: var(--text-card-title);
+  line-height: var(--leading-heading);
   letter-spacing: -0.025em;
 }
 .pilot-map-tile p {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
   margin-top: 20px;
 }
 .pilot-map-result {
@@ -144,14 +144,14 @@ body:has(.site-banner) .pilot-hero {
   gap: 16px;
   align-items: center;
   padding: 28px 0 0;
-  font-size: 16px;
+  font-size: var(--text-base);
 }
 .pilot-map-result > span {
-  font-size: 28px;
+  font-size: var(--text-3xl);
 }
 .pilot-review-body {
-  font-size: 22px;
-  line-height: 1.45;
+  font-size: var(--text-intro);
+  line-height: var(--leading-body);
   max-width: 720px;
 }
 .pilot-privacy-grid {
@@ -161,23 +161,23 @@ body:has(.site-banner) .pilot-hero {
   margin: 64px auto 0;
 }
 .pilot-privacy-grid h3 {
-  font-size: 24px;
-  line-height: 1.2;
+  font-size: var(--text-2xl);
+  line-height: var(--leading-heading);
   margin-bottom: 16px;
   max-width: 320px;
 }
 .pilot-privacy-grid p {
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   max-width: 370px;
 }
 .pilot-ending h2 {
   max-width: 600px;
-  font-size: clamp(38px, 4.1vw, 56px);
+  font-size: var(--text-display-5);
 }
 .pilot-ending-copy {
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
 }
 .pilot-ending-actions {
   display: flex;
@@ -190,7 +190,7 @@ body:has(.site-banner) .pilot-hero {
   min-height: 48px;
   display: inline-flex;
   align-items: center;
-  font-size: 16px;
+  font-size: var(--text-base);
 }
 .pilot-action:hover span {
   transform: translate(3px, -3px);

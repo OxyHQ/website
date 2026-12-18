@@ -125,7 +125,7 @@ function BridgeHero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut', delay: 0.05 }}
-            className="mt-6 text-balance text-[40px] font-semibold leading-[1.05] tracking-tight text-foreground sm:text-[56px] lg:text-[64px]"
+            className="mt-6 text-balance text-section font-semibold tracking-tight text-foreground"
           >
             <span className="bg-gradient-to-br from-foreground via-foreground/85 to-primary bg-clip-text text-transparent">
               The WFAIR bridge

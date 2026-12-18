@@ -6,6 +6,8 @@
  */
 import { HelmetProvider } from 'react-helmet-async';
 import { prerender } from 'react-dom/static';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { BloomFontHead } from '@oxy.so/bloom/fonts';
 import { StaticRouter } from 'react-router-dom';
 import { StyleSheet } from 'react-native';
 import { AppContent } from './App';
@@ -43,7 +45,11 @@ function isBuildTimeQuery([root, surface]: readonly unknown[]): boolean {
   return BUILD_TIME_QUERIES.has(String(root)) && !(root === 'products' && surface === 'nav');
 }
 
+// Use Bloom's asset URLs from this same Vite build, including their hashes.
+const displayPreloads = renderToStaticMarkup(<BloomFontHead families={['display']} />);
+
 export interface RenderedPage {
+  displayPreloads: string;
   /** The route's markup as React emitted it; `scripts/page-html.ts` divides it. */
   html: string;
   /** react-native-web's atomic rules, which the markup's class names need. */
@@ -122,7 +128,7 @@ export function renderPage(url: string, locales?: SEOLocaleSeed[]): Promise<Rend
     const sheet = (
       StyleSheet as unknown as { getSheet(): { id: string; textContent: string } }
     ).getSheet();
-    return { html, styles: sheet };
+    return { html, styles: sheet, displayPreloads };
   });
   renderQueue = result.catch(() => undefined);
   return result;

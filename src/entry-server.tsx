@@ -56,8 +56,8 @@ await Promise.all(SUPPORTED_LOCALES.map(loadLocaleDictionary));
  * out of the SSR trouble the rest of the page tree would bring (see the note at
  * the top of this file).
  *
- * The app mounts with `createRoot` next to this markup. A direct visit keeps
- * the prose visible while React loads and commits the route.
+ * The app mounts with `createRoot` next to this markup. The generic prose is
+ * a fallback for visits without the app, not a preview of the reader layout.
  */
 export function renderMarkdownBody(markdown: string): string {
   return renderToStaticMarkup(<ArticleMarkdown content={markdown} />);

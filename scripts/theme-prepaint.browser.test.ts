@@ -31,6 +31,98 @@ function normalizeColor(value: string): string {
   return [...normalized.matchAll(/[\d.]+/g)].map((match) => match[0]).join(',');
 }
 
+/** The mixed layout and type scale must be present before the application starts. */
+async function checkHomeTypography(page: Page) {
+  const apps = page.locator('#home-apps');
+  invariant((await apps.locator('.home-product-photo img').count()) === 2, 'Missing featured apps');
+  invariant(
+    (await apps.locator('.home-apps-review').count()) === 0,
+    'Published local app selector',
+  );
+  for (const [selector, role] of [
+    ['.oxy-landing h1', 'display'],
+    ['#home-apps h2', 'title'],
+    ['#home-apps li h3', 'heading'],
+    ['#home-apps li p', 'body'],
+  ] as const) {
+    const matches = await page
+      .locator(selector)
+      .first()
+      .evaluate((element, name) => {
+        const style = getComputedStyle(element);
+        const ratio = Number.parseFloat(style.getPropertyValue(`--leading-${name}`));
+        return (
+          Math.abs(
+            Number.parseFloat(style.lineHeight) / Number.parseFloat(style.fontSize) - ratio,
+          ) < 0.01
+        );
+      }, role);
+    invariant(matches, `${selector} no longer follows the ${role} line height`);
+  }
+}
+
+/** Hold the entry rather than aborting it. An aborted module must restore the readable page. */
+async function checkOpening(page: Page, url: string) {
+  const entry = /\/assets\/[^/]+\/main-[^/]+\.js$/;
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(entry, async (request) => {
+    await gate;
+    await request.continue();
+  });
+  try {
+    await page.goto(url, { waitUntil: 'commit' });
+    const opening = page.locator('[data-site-opening]');
+    await opening.waitFor();
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(
+        (link) => link.sheet,
+      ),
+    );
+    const fallback = page.locator('[data-site-fallback]');
+    await fallback.locator('h1').first().waitFor({ state: 'attached' });
+    invariant((await fallback.locator('h1').count()) === 1, `${url} lost its HTML heading`);
+    invariant(!(await fallback.isVisible()), `${url} flashed its static layout`);
+    const prepaint = await opening.evaluate((el) => ({
+      background: getComputedStyle(el).backgroundColor,
+      height: el.getBoundingClientRect().height,
+      viewportHeight: innerHeight,
+    }));
+    invariant(prepaint.height >= prepaint.viewportHeight, `${url} opening is not full height`);
+    return prepaint;
+  } finally {
+    release();
+    // Removing a stalled handler immediately also continues the request.
+    // Wait for the entry to run before removing its interception.
+    try {
+      await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
+    } finally {
+      await page.unroute(entry);
+    }
+    await page.locator('#root h1').first().waitFor({ state: 'attached' });
+    invariant(
+      (await page.locator('html[data-site-boot]').count()) === 0,
+      `${url} never finished booting`,
+    );
+  }
+}
+
+async function checkStaticDocument(page: Page, route: string) {
+  const fallback = page.locator('[data-site-fallback]');
+  await fallback.locator('h1').first().waitFor();
+  invariant(
+    !(await page.locator('[data-site-opening]').isVisible()),
+    `${route} still shows its opening`,
+  );
+  invariant((await fallback.locator('a[href]').count()) > 0, `${route} lost its static links`);
+  invariant(
+    (await page.locator('head link[rel="canonical"]').count()) === 1,
+    `${route} lost its canonical`,
+  );
+}
+
 /** Compare the opening, including the seam under the banner, across the handoff. */
 async function announcementGeometry(page: Page) {
   const frame = await page.locator('.site-announcement').evaluate((element) => {
@@ -189,7 +281,7 @@ page.on('pageerror', (error) => pageErrors.push(error.message));
 try {
   await context.addInitScript(() => {
     try {
-      localStorage.setItem('theme', 'light');
+      if (!localStorage.getItem('theme')) localStorage.setItem('theme', 'light');
       localStorage.setItem('colorPreset', 'cobalt');
     } catch {
       // about:blank has no storage origin; the same init script runs again for
@@ -227,6 +319,7 @@ try {
     await firstHeading.isVisible(),
     'home HTML did not send a visible headline before React',
   );
+  await checkHomeTypography(page);
   const homeHeading = (await firstHeading.textContent())?.trim();
   invariant(homeHeading, 'the home HTML headline is empty');
   const homeCanonical = await page.locator('head link[rel="canonical"]').getAttribute('href');
@@ -338,6 +431,7 @@ try {
     );
   }, TOKENS);
   await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
+  await checkHomeTypography(page);
   const homeNavAfterReact = await page.locator('#root header nav').boundingBox();
   invariant(homeNavAfterReact, 'live home navigation did not mount');
   invariant(
@@ -443,31 +537,17 @@ try {
       ['/faircoin/', '.faircoin-editorial'],
       ['/faircoin/wallet/', '.faircoin-editorial'],
       ['/horizon/', '.oxy-ecosystem'],
+      ['/mention/', '.mention-stage'],
     ]) {
-      await page.route('**/*', async (route) => {
-        if (route.request().resourceType() === 'script') await route.abort();
-        else await route.continue();
-      });
-      await page.goto(`${origin}${routePath}`, { waitUntil: 'load' });
-      const canvas = page.locator('[data-prerender-canvas]');
-      invariant((await canvas.count()) === 1, `${routePath} lacks its opening canvas`);
-      const prepaint = await canvas.evaluate((el) => ({
-        background: getComputedStyle(el).backgroundColor,
-        height: el.getBoundingClientRect().height,
-        viewportHeight: innerHeight,
-      }));
-      invariant(
-        prepaint.height >= prepaint.viewportHeight,
-        `${routePath} prepaint is not full height`,
-      );
-      await page.unroute('**/*');
+      const prepaint = await checkOpening(page, origin + routePath);
+      const canvas = page.locator('[data-site-opening]');
       let releaseChunk: () => void = () => undefined;
       const chunkGate = new Promise<void>((resolve) => {
         releaseChunk = resolve;
       });
       await page.route('**/*', async (route) => {
         if (
-          /\/(FairCoinLanding|FairCoinWallet|HorizonPage)-[^/]+\.js(?:\?|$)/.test(
+          /\/(FairCoinLanding|FairCoinWallet|HorizonPage|MentionPage)-[^/]+\.js(?:\?|$)/.test(
             route.request().url(),
           )
         ) {
@@ -476,7 +556,7 @@ try {
         await route.continue();
       });
       try {
-        await page.reload({ waitUntil: 'domcontentloaded' });
+        await page.goto(origin + routePath, { waitUntil: 'domcontentloaded' });
         const loading = page.locator('[data-route-loading]');
         await loading.waitFor({ state: 'attached' });
         invariant(
@@ -515,6 +595,46 @@ try {
         `${routePath} opening surface flashed at ${width}px: ${prepaint.background} -> ${mountedBackground}`,
       );
     }
+  }
+
+  // Both the hand-written article layout and an interactive scroll scene
+  // differ from the fallback. Test a slow entry, no scripting and a failed entry.
+  const noJS = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const documentPage = await noJS.newPage();
+    for (const route of ['/transparency/manifesto/', '/mention/']) {
+      if (route === '/transparency/manifesto/') await checkOpening(page, origin + route);
+      await documentPage.goto(origin + route, { waitUntil: 'domcontentloaded' });
+      await checkStaticDocument(documentPage, route);
+      const entry = /\/assets\/[^/]+\/main-[^/]+\.js$/;
+      await page.route(entry, (request) => request.abort());
+      try {
+        await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
+        await checkStaticDocument(page, route);
+      } finally {
+        await page.unroute(entry);
+      }
+    }
+  } finally {
+    await noJS.close();
+  }
+
+  for (const mode of ['dark', 'light'] as const) {
+    await page.evaluate((value) => localStorage.setItem('theme', value), mode);
+    await page.goto(origin + '/mention/', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
+    const phone = page.locator('.mention-display');
+    const values = await phone.evaluate((element, tokens) => {
+      const css = getComputedStyle(element);
+      return tokens.map((token) => css.getPropertyValue(token));
+    }, TOKENS);
+    const blue = getPresetVars('blue', mode);
+    TOKENS.forEach((token, i) => {
+      invariant(
+        normalizeColor(values[i]) === normalizeColor(blue[token]),
+        `Mention lost Blue ${mode} ${token}`,
+      );
+    });
   }
 
   // The legal route chunk can be ready while its CMS request is still pending.

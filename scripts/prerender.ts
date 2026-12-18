@@ -57,7 +57,9 @@ import {
   injectHead,
   limitProse,
   stripExistingMeta,
+  withStaticFallback,
 } from './prerender-document';
+import { documentDesign } from '../src/components/transparency/documentDesign';
 import {
   renderNewsroomFirstPaintTheme,
   renderNewsroomCardFirstPaintThemes,
@@ -1760,7 +1762,7 @@ async function writeRoute(
     if (!head) {
       console.warn(`[prerender] empty head for ${job.url}`);
     }
-    const localized = job.locale ? applyHtmlLang(shell, job.locale) : shell;
+    let localized = job.locale ? applyHtmlLang(shell, job.locale) : shell;
     // Keep the opening surface through static HTML and the lazy route fallback,
     // without leaving a page theme on <body> after client-side navigation.
     const marketingCanvas = marketingCanvasClass(job.seo.canonicalPath);
@@ -1801,11 +1803,16 @@ async function writeRoute(
             )
           : renderBody(job.body, job.url, ssr.renderMarkdownBody)) +
         firstPaintFooter(copy);
+      if (!job.body.newsroomPost) {
+        // The generic markdown column has neither the reader's navigation
+        // nor the article cover. Keep it for non-scripted visits only.
+        const theme = documentDesign(job.seo.canonicalPath)?.theme;
+        firstPaint = withStaticFallback(firstPaint, theme && `${theme} bg-background`);
+      }
     } else if (participation) {
-      firstPaint = renderFaircoinParticipation(
-        participation.page,
-        copy.faircoinParticipation,
-        job.locale,
+      firstPaint = withStaticFallback(
+        renderFaircoinParticipation(participation.page, copy.faircoinParticipation, job.locale),
+        marketingCanvas,
       );
     } else if (job.newsroomIndexPosts) {
       const initialPosts = job.newsroomIndexPosts
@@ -1820,18 +1827,22 @@ async function writeRoute(
     } else if (rendersAsPage(job.url)) {
       const rendered = await ssr.renderPage(withDocumentTrailingSlash(job.url), localeSeed);
       const page = await splitPageHtml(rendered.html);
+      if (isHome) {
+        // Discover the hero typeface before the entry graph and the blocking CSS.
+        localized = localized.replace(
+          /<meta charset=[^>]+>/i,
+          (charset) => `${charset}\n    ${rendered.displayPreloads}`,
+        );
+      }
       // fairco.in serves these two documents as its own, so they carry the
       // page without Oxy's navigation around it, and the edge rewrites their links.
       const view = APEX_SHARED_PAGES.has(job.seo.canonicalPath)
         ? `<div data-faircoin-participation>${/<main\b[\s\S]*<\/main>/.exec(page.body)?.[0] ?? ''}</div>`
         : page.body;
-      // A page with an opening canvas animates in from it, so the canvas stays the
-      // first screen and the content follows below.
-      const canvas = marketingCanvas
-        ? `<div data-prerender-canvas class="${marketingCanvas} min-h-screen" aria-hidden="true"></div>`
-        : '';
-      // The component CSS stays inside the static view, and leaves with it.
-      firstPaint = page.componentStyles + canvas + view;
+      // The server cannot know the visitor's motion preference or measure
+      // a scroll scene. Never paint its static controls ahead of the animation.
+      firstPaint =
+        page.componentStyles + (marketingCanvas ? withStaticFallback(view, marketingCanvas) : view);
       pageData = page.structuredData
         .map((json) => `<script type="application/ld+json">${json}</script>`)
         .join('\n    ');
@@ -2063,7 +2074,10 @@ async function writeFallbackDocuments(shell: string): Promise<void> {
     '<main class="prerender-prose"><h1>Page not found</h1>' +
     '<p>The page you asked for does not exist on oxy.so.</p>' +
     `<p><a href="${SITE_URL}/">Go to the home page</a></p></main>`;
-  const notFound = injectHead(injectFirstPaint(bare, notFoundBody), notFoundHead);
+  const notFound = injectHead(
+    injectFirstPaint(bare, withStaticFallback(notFoundBody)),
+    notFoundHead,
+  );
   await writeFile(path.join(DIST_DIR, '404.html'), notFound, 'utf8');
 
   console.log('[prerender] wrote app-shell.html + 404.html');

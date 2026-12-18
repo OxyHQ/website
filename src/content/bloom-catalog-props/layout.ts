@@ -69,6 +69,7 @@ export const props: BloomSurfaceProps = {
     'ScrollSurfaceProps': {
       props: [
         { name: 'stickyHeader', type: 'ReactNode', optional: true, description: 'Normal-flow chrome retained at the top while it fits alongside the footer.' },
+        { name: 'insetScrollbarForStickyHeader', type: 'boolean', optional: true, description: "Keep the scrollbar's track clear of the header while the header is sticky." },
         { name: 'stickyFooter', type: 'ReactNode', optional: true, description: 'Normal-flow chrome retained at the bottom; oversized chrome scrolls normally.' },
         { name: 'hostStyle', type: 'StyleProp<ViewStyle>', optional: true, description: 'Layout of the outer host. `style` continues to size its inner ScrollArea.' },
         { name: 'fadeColor', type: 'string', optional: true, description: 'Actual backing fill when the semantic surface is composited by a parent.' },

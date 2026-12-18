@@ -43,8 +43,8 @@ const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root not found');
 // The build serves the page's content inside #root. React clears its container
 // on the first commit, which may be a loading boundary, so that content steps
-// out beside the root and `SiteFirstPaintHandoff` removes it once the route has
-// painted.
+// out beside the root, together with any opening surface in front of it.
+// `SiteFirstPaintHandoff` removes both once the requested route has painted.
 const firstPaint = rootElement.querySelector(':scope > [data-site-first-paint]');
 if (firstPaint) {
   rootElement.before(firstPaint);

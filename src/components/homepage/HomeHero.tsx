@@ -339,7 +339,7 @@ export default function HomeHero() {
               onClick={scrollToBuildForEveryone}
               aria-label={t('home.heroScrollCta')}
               style={reduce ? undefined : { y: scrollCtaY }}
-              className="pointer-events-auto inline-flex cursor-pointer animate-[hero-scroll-cta_2.2s_cubic-bezier(0.22,1,0.36,1)_infinite] items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-[15px] font-medium text-black shadow-lg motion-reduce:animate-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+              className="pointer-events-auto inline-flex cursor-pointer animate-[hero-scroll-cta_2.2s_cubic-bezier(0.22,1,0.36,1)_infinite] items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-caption font-medium text-black shadow-lg motion-reduce:animate-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
             >
               <span>{t('home.heroScrollCta')}</span>
               <ScrollArrow
@@ -358,7 +358,7 @@ export default function HomeHero() {
           className="motion-safe:sticky top-0 flex h-auto overflow-hidden bg-background max-lg:min-h-svh max-lg:flex-col lg:min-h-dvh lg:flex-wrap"
         >
           {/* Top band — 60dvh */}
-          <div className="flex w-full max-lg:flex-1 max-lg:pt-28 lg:h-[60dvh]">
+          <div className="flex w-full max-lg:flex-1 max-lg:pt-28 lg:h-[max(60dvh,22rem)]">
             <div ref={leftTopRef} className="w-full shrink-0 lg:w-[70%]">
               <div className="flex size-full flex-col justify-end">
                 <div ref={titleRef} className={HOME_HERO_TITLE_INSET}>
@@ -436,7 +436,7 @@ export default function HomeHero() {
                       <p
                         key={sentence}
                         data-hero-sentence
-                        className="block whitespace-nowrap text-[clamp(2.625rem,4vw,4rem)] leading-[0.95] tracking-[-0.045em] will-change-transform"
+                        className="block whitespace-nowrap text-section leading-display tracking-[-0.045em] will-change-transform"
                       >
                         {sentence}
                       </p>
@@ -634,7 +634,7 @@ function FeaturedNews() {
             decoding="async"
           />
         ) : null}
-        <p className="line-clamp-2 w-full min-w-0 text-body-lg leading-tight">{post.title}</p>
+        <p className="line-clamp-2 w-full min-w-0 text-body-lg leading-heading">{post.title}</p>
       </Link>
     </div>
   );

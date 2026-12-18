@@ -10,6 +10,7 @@ export const props: BloomSurfaceProps = {
         { name: 'checked', type: 'boolean', optional: true, description: 'Whether the checkbox is checked.' },
         { name: 'defaultChecked', type: 'boolean', optional: true },
         { name: 'onCheckedChange', type: '(checked: boolean) => void', optional: true, description: 'Called when the checked state changes.' },
+        { name: 'renderIndicator', type: '(state: CheckboxIndicatorState) => ReactNode', optional: true, description: 'Draw an alternative indicator. The checkbox still owns the input and its accessible name.' },
         { name: 'label', type: 'string', optional: true, description: 'Optional label text.' },
         { name: 'labelContent', type: 'ReactNode', optional: true, description: 'Decorative label layout, rendered in a View instead of Text. Supply `label` or `accessibilityLabel` for its accessible name. Do not nest controls.' },
         { name: 'description', type: 'string', optional: true, description: 'Optional description shown below the label.' },

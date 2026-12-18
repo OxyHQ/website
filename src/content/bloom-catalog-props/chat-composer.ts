@@ -7,6 +7,7 @@ export const props: BloomSurfaceProps = {
   propTypes: {
     'ChatComposerProps': {
       props: [
+        { name: 'separatedControls', type: 'boolean', optional: true, description: 'Dock circular attachment and microphone controls outside the input capsule.' },
         { name: 'barStyle', type: 'StyleProp<ViewStyle>', optional: true, description: 'Style the input bar itself; outer `style` includes suggestions and banners.' },
         { name: 'inputStyle', type: 'StyleProp<TextStyle>', optional: true, description: 'Typography and other text styles on the editable field.' },
         { name: 'sendIcon', type: 'BloomIconComponent', optional: true, description: 'Send control glyph. Defaults to the paper plane.' },
@@ -22,6 +23,7 @@ export const props: BloomSurfaceProps = {
         { name: 'notice', type: 'ReactNode', optional: true, description: 'Replaces the input row with a centred, non-interactive line — "You can\'t send messages in this group", "Channel muted". A string is rendered in the notice type; pass a node for your own row.' },
         { name: 'noticeIcon', type: 'BloomIconComponent', optional: true, description: 'The glyph beside a string `notice`.' },
         { name: 'banner', type: 'ReactNode', optional: true, description: 'Anything above the bar: reply/edit/forward previews, a slow-mode line.' },
+        { name: 'replyPreview', type: 'ReactNode', optional: true, description: 'A quote for the current draft. Pass a reply ComposerBanner to inset it inside the input bar.' },
         { name: 'attachments', type: 'ReadonlyArray<ChatComposerAttachment>', optional: true, description: 'Pending attachments, drawn as a strip between `banner` and the bar.' },
         { name: 'onRemoveAttachment', type: '(id: string) => void', optional: true },
         { name: 'leading', type: 'ReactNode', optional: true, description: 'Replaces the default attach button. Pass an `AttachmentMenu` wrapping a `ComposerIconButton` to anchor a menu to it.' },
@@ -159,8 +161,21 @@ export const props: BloomSurfaceProps = {
         { name: 'testID', type: 'string', optional: true },
       ],
     },
+    'ComposerEmojiButtonProps': {
+      props: [
+        { name: 'groups', type: 'ReadonlyArray<EmojiGroup>', optional: false },
+        { name: 'onSelectEmoji', type: '(emoji: string, options?: { focus?: boolean; }) => void', optional: false },
+        { name: 'closeOnSelect', type: 'boolean', optional: true, description: 'Keep the picker and its search active for repeated insertions when false. Default true.' },
+        { name: 'label', type: 'string', optional: true },
+        { name: 'placeholder', type: 'string', optional: true },
+        { name: 'emptyText', type: 'string', optional: true },
+        { name: 'disabled', type: 'boolean', optional: true },
+        { name: 'testID', type: 'string', optional: true },
+      ],
+    },
     'EmojiPickerProps': {
       props: [
+        { name: 'onEscape', type: '() => void', optional: true, description: 'Dismiss the enclosing picker when Escape is pressed in its search field.' },
         { name: 'groups', type: 'ReadonlyArray<EmojiGroup>', optional: false },
         { name: 'onSelectEmoji', type: '(emoji: string) => void', optional: true },
         { name: 'activeGroup', type: 'string', optional: true, description: 'Scrolls to, and highlights, this category. Works controlled.' },
@@ -191,6 +206,11 @@ export const props: BloomSurfaceProps = {
     },
     'ReactionPickerProps': {
       props: [
+        { name: 'trigger', type: 'React.ReactElement', optional: true, description: 'Display the reaction capsule at this trigger. Omit for an inline reaction row.' },
+        { name: 'triggerLabel', type: 'string', optional: true },
+        { name: 'open', type: 'boolean', optional: true },
+        { name: 'defaultOpen', type: 'boolean', optional: true },
+        { name: 'onOpenChange', type: '(open: boolean) => void', optional: true },
         { name: 'emojis', type: 'ReadonlyArray<string>', optional: true, description: 'Defaults to REACTION_PICKER_EMOJIS .' },
         { name: 'selected', type: 'string', optional: true, description: "The viewer's own reaction, drawn on an accent disc." },
         { name: 'onSelectEmoji', type: '(emoji: string) => void', optional: true },
@@ -252,6 +272,7 @@ export const props: BloomSurfaceProps = {
     { name: 'SuggestionList', propsType: 'SuggestionListProps' },
     { name: 'VoiceRecorder', propsType: 'VoiceRecorderProps' },
     { name: 'AttachmentMenu', propsType: 'AttachmentMenuProps' },
+    { name: 'ComposerEmojiButton', propsType: 'ComposerEmojiButtonProps' },
     { name: 'EmojiPicker', propsType: 'EmojiPickerProps' },
     { name: 'ReactionPicker', propsType: 'ReactionPickerProps' },
     { name: 'MessageContextMenu', propsType: 'MessageContextMenuProps' },

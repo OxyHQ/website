@@ -89,9 +89,9 @@ export const props: BloomSurfaceProps = {
         { name: 'accessibilityLabel', type: 'string', optional: true, description: 'Names the group. `"Features"` in English; follows the locale.' },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
         { name: 'testID', type: 'string', optional: true, description: 'Derives `-<value>` per chip.' },
+        { name: 'disabled', type: 'boolean', optional: true },
         { name: 'value', type: 'T[]', optional: false, description: 'The selected values, in any order (controlled).' },
         { name: 'onValueChange', type: '(value: T[]) => void', optional: false, description: 'Called with the next selection, kept in `options` order.' },
-        { name: 'disabled', type: 'boolean', optional: true },
       ],
     },
     'FilterFooterProps': {
@@ -137,9 +137,9 @@ export const props: BloomSurfaceProps = {
         { name: 'accessibilityLabel', type: 'string', optional: true, description: 'Names the group. `"Floor"` in English; follows the locale.' },
         { name: 'style', type: 'StyleProp<ViewStyle>', optional: true },
         { name: 'testID', type: 'string', optional: true, description: 'Derives `-<value>` per chip.' },
+        { name: 'disabled', type: 'boolean', optional: true },
         { name: 'value', type: 'T[]', optional: false, description: 'The selected values, in any order (controlled).' },
         { name: 'onValueChange', type: '(value: T[]) => void', optional: false, description: 'Called with the next selection, kept in `options` order.' },
-        { name: 'disabled', type: 'boolean', optional: true },
       ],
     },
     'PriceHistogramProps': {

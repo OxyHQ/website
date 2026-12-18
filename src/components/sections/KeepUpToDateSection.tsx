@@ -80,7 +80,7 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
           >
             {t('keepUpToDate.heading')}
           </AnimatedTitle>
-          <p className="max-w-xl text-pretty text-base leading-7 text-foreground/70 md:justify-self-end md:text-lg">
+          <p className="max-w-xl text-pretty text-base leading-body text-foreground/70 md:justify-self-end md:text-lg">
             {t('keepUpToDate.subheading')}
           </p>
         </div>

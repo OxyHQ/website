@@ -19,8 +19,17 @@ await writeFile(
   `
 import { applyFontFaces } from ${JSON.stringify(join(fonts, 'apply-font-faces.web.js'))};
 import { capturedCss } from 'oxy-font-css-capture';
+import { FONT_FACE_SOURCES } from ${JSON.stringify(join(fonts, 'font-face-css.web.js'))};
 applyFontFaces();
-export default capturedCss;
+// The display face and its serif fallback have very different metrics. Let
+// the browser briefly hold display text while the real face loads. Keep
+// body copy on Bloom's normal swap policy, including on slow connections.
+const display = FONT_FACE_SOURCES.find((face) => face.family === 'display');
+export default capturedCss.replace(/@font-face[^}]+}/g, (rule) =>
+  display && rule.includes("'" + display.name + "'")
+    ? rule.replace('font-display: swap', 'font-display: block')
+    : rule,
+);
 `,
 );
 const bundle = await Bun.build({
