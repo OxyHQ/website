@@ -54,6 +54,29 @@ function joinWrappedLine(source: string, failure: ParseFailure): string | undefi
   return `${source.slice(0, lineStart - 1)} ${source.slice(lineStart + indent)}`;
 }
 
+/**
+ * Bloom's generated standard library reference flattened example code into
+ * the preceding sentence in 24.5.0. Only quote the example containing the
+ * rejected expression, delimited by two spaces and the next inline span.
+ */
+function quoteLibraryExample(source: string, failure: ParseFailure): string | undefined {
+  const offset = failure.place?.offset;
+  if (
+    offset === undefined ||
+    !source.includes('cargo test -p bloom_lang --test stdlib reference')
+  ) {
+    return undefined;
+  }
+  const start = source.lastIndexOf('\n', offset - 1) + 1;
+  const line = source.slice(start).split('\n', 1)[0] ?? '';
+  const example = /[.:] {2}([^`\n]*\{[^`\n]*\}[^`\n]*?)(?= {2}`|$)/.exec(line);
+  if (!example) return undefined;
+  const from = start + example.index + 3;
+  const end = from + example[1].length;
+  if (offset < from || offset > end) return undefined;
+  return source.slice(0, from) + '`' + example[1] + '`' + source.slice(end);
+}
+
 /** 1-based line and column to a string offset. */
 function offsetAt(source: string, line: number, column: number): number | undefined {
   let offset = 0;
@@ -84,6 +107,14 @@ export function escapeUnclosedProseTags(source: string): { source: string; escap
         escaped.push('{ (a wrapped line, joined)');
         current = joined;
         continue;
+      }
+      if (reason.startsWith(BAD_EXPRESSION)) {
+        const quoted = quoteLibraryExample(current, failure);
+        if (quoted !== undefined) {
+          escaped.push('{ (inline standard library example)');
+          current = quoted;
+          continue;
+        }
       }
       const match = UNCLOSED_TAG.exec(reason);
       const offset = match ? offsetAt(current, Number(match[1]), Number(match[2])) : undefined;
