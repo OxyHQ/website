@@ -105,6 +105,47 @@ async function checkHomeFooter(page: Page) {
   }
 }
 
+async function checkHeaderMenus(page: Page) {
+  const viewport = page.viewportSize();
+  invariant(viewport, 'Missing browser viewport');
+  try {
+    for (const width of [1094, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const nav = page.locator('#root header nav');
+      for (const name of ['About', 'Platform', 'AI', 'Resources']) {
+        const trigger = nav.getByRole('button', { name, exact: true });
+        await trigger.press('ArrowDown');
+        const id = await trigger.getAttribute('aria-controls');
+        const panel = page.locator(`[id="${id}"]`);
+        await panel.waitFor({ state: 'visible' });
+        const layout = await panel.evaluate((element) => {
+          const columns = [...element.querySelectorAll(':scope > div > div')];
+          const firstRows = columns
+            .filter((column) => column.querySelector(':scope > p'))
+            .map((column) => column.querySelector('a')?.getBoundingClientRect().top);
+          const links = [...element.querySelectorAll('a')];
+          return {
+            aligned: firstRows.every((top) => top === firstRows[0]),
+            intact: links.every((link) => link.getClientRects().length === 1),
+            fits: element.scrollWidth <= element.clientWidth + 1,
+            paths: links.map((link) => link.pathname),
+          };
+        });
+        invariant(layout.aligned, `${name} first rows are misaligned at ${width}px`);
+        invariant(layout.intact && layout.fits, `${name} menu overflow at ${width}px`);
+        if (name === 'Resources') {
+          for (const path of ['/one/', '/pricing/', '/store/']) {
+            invariant(layout.paths.includes(path), `Resources menu missing ${path}`);
+          }
+        }
+        await page.keyboard.press('Escape');
+      }
+    }
+  } finally {
+    await page.setViewportSize(viewport);
+  }
+}
+
 async function checkHomiioSafeArea(page: Page) {
   const apps = page.locator('#home-apps');
   await apps.getByRole('button', { name: 'Homiio', exact: true }).click();
@@ -551,6 +592,7 @@ try {
 
   await checkHomiioSafeArea(page);
   await checkHomeFooter(page);
+  await checkHeaderMenus(page);
 
   // Exercise an in-app route transition: the isolated demo route asks the ONE
   // provider for dark mode without changing the saved light preference, then

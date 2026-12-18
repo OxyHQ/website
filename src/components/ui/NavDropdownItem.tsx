@@ -180,7 +180,10 @@ function ItemIcon({ item, loadImage }: { item: NavDropdownItemType; loadImage: b
   // Neither: the initial, so an item with no artwork still has a mark and its
   // title still lines up with the titles above and below it.
   return (
-    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-foreground/10 text-[10px] font-semibold text-muted-foreground">
+    <span
+      aria-hidden="true"
+      className="flex size-6 shrink-0 items-center justify-center rounded-full bg-foreground/10 text-[10px] font-semibold text-muted-foreground"
+    >
       {item.title.charAt(0)}
     </span>
   );
@@ -193,10 +196,12 @@ function ItemRow({ item, loadImage }: { item: NavDropdownItemType; loadImage: bo
       style={itemStyle}
       leading={<ItemIcon item={item} loadImage={loadImage} />}
       title={
-        <span className="text-body-md font-medium text-foreground">{navText(item.title, t)}</span>
+        <span className="text-sm font-medium text-foreground wrap-anywhere">
+          {navText(item.title, t)}
+        </span>
       }
       subtitle={
-        <span className="mt-space-3xs text-body-xs text-muted-foreground transition-colors duration-150 group-hover:text-foreground/80">
+        <span className="mt-0.5 text-xs leading-body wrap-anywhere text-muted-foreground transition-colors duration-150 group-hover:text-foreground/80">
           {navText(item.description, t)}
         </span>
       }

@@ -74,6 +74,8 @@ export interface NavFeatureGrid {
 export interface NavDropdown {
   label: string;
   sections: NavDropdownSection[];
+  /** Stack these sections within each desktop column. Mobile follows the source order. */
+  sectionColumns?: string[][];
   card?: NavDropdownCard;
   cards?: NavDropdownCard[];
   sidePanel?: NavSidePanel;
@@ -160,6 +162,7 @@ export const productNavDropdown: NavDropdown = {
 /** Resources navigation is part of the site shell, so it is intentionally code-owned. */
 export const resourcesNavDropdown: NavDropdown = {
   label: 'Resources',
+  sectionColumns: [['Plans', 'Partners'], ['Support', 'Developers'], ['Build']],
   sections: [
     {
       heading: 'Plans',
@@ -663,6 +666,12 @@ export const aiNavCard: NavDropdownCard = {
  */
 export const platformNavDropdown: NavDropdown = {
   label: 'Platform',
+  sectionColumns: [
+    ['Platform', 'Tools'],
+    ['Social & Communication', 'AI & Research'],
+    ['Finance', 'Housing'],
+    ['Infrastructure', 'Commerce', 'Mobility', 'Developers'],
+  ],
   sections: [
     {
       heading: 'Platform',
