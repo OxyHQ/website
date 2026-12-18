@@ -53,6 +53,9 @@ test('localized landings share the editorial width without changing wide pages',
     '/ca/mercaria/',
     '/developers/docs/api/',
     '/apps/allo/',
+    '/one/',
+    '/es/one/',
+    '/ca/one/',
   ]) {
     expect(siteLayout(path)).toBe('wide');
   }

@@ -8,7 +8,8 @@ function unlocalizedPath(pathname: string) {
 
 export function siteLayout(pathname: string) {
   const path = unlocalizedPath(pathname);
-  return /^\/(?:bloom|horizon|newsroom|mercaria|developers\/docs|apps|admin)(?:\/|$)/.test(path)
+  // One's five-column comparison and its sticky titles share the wide frame.
+  return /^\/(?:bloom|horizon|newsroom|mercaria|developers\/docs|apps|admin|one)(?:\/|$)/.test(path)
     ? 'wide'
     : 'editorial';
 }
