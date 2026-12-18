@@ -674,7 +674,7 @@ const es = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Con una cuenta de Oxy puedes seguir a tus amigos en Mention, buscar casa en Homiio y gestionar tu correo en Inbosh.',
+      'Oxy es la empresa que está detrás de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria y Syra. Con una sola cuenta de Oxy inicias sesión en todas.',
     seoTitle: 'Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies y otras apps',
     seoDescription:
       'Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo y otras apps que comparten una sola cuenta de Oxy. La mayor parte del código está disponible bajo la Licencia Breathe 1.0.',
@@ -683,7 +683,14 @@ const es = {
     allInOneHeadingLine1: 'Construido para todos,',
     allInOneHeadingLine2: 'no solo para ti.',
     allInOneBody:
-      'Tú eliges qué publicaciones ves y qué solicitudes de acceso apruebas. Diseñamos las apps para que puedas decidir y publicamos el código que lo hace posible.',
+      'Oxy existe porque creemos que la tecnología debe servir a la humanidad, no explotarla. A través de proyectos comunitarios y herramientas de código disponible, demostramos que ayudar a las personas y construir sistemas sostenibles no son objetivos opuestos.',
+    heroPanelSentence1: 'Alternativas prácticas a',
+    heroPanelSentence2: 'sistemas basados en la extracción.',
+    heroPanelSentence3: 'La tecnología es nuestro punto de partida.',
+    heroIconHandshake: 'Apretón de manos',
+    heroIconSeedling: 'Brote',
+    heroIconGlobe: 'Globo terráqueo mostrando América',
+    heroNewsroom: 'Sala de prensa',
     heroScrollCta: 'Construido para todos',
     buildLinkNewsroom: 'Sala de prensa de Oxy',
     buildLinkDocs: 'Consultar la documentación',

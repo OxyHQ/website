@@ -20,10 +20,8 @@ export default function HomePrinciples() {
     <FaqSection
       id="principles"
       title={t('home.valuesHeading')}
-      className={`partnership-theme ${FAQ_SURFACE}`}
-      description={
-        <ContourArt className="mx-auto w-44 sm:w-52 lg:ms-0 lg:w-60" shape={active.shape} />
-      }
+      className={`home-band partnership-theme ${FAQ_SURFACE}`}
+      description={<ContourArt className="home-emblem" shape={active.shape} />}
       groups={[
         {
           content: (

@@ -470,7 +470,7 @@ const pt = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Com uma conta Oxy, você pode seguir seus amigos no Mention, procurar uma casa no Homiio e gerenciar seus e-mails no Inbosh.',
+      'A Oxy é a empresa por trás de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria e Syra. Uma única conta Oxy dá acesso a todas.',
     commonsDescription:
       'Inicie sessão nas aplicações da Oxy com uma chave guardada no telemóvel. Reveja cada pedido no Commons e decida se o aceita.',
     commonsDetails:
@@ -514,7 +514,7 @@ const pt = {
     allInOneHeadingLine1: 'Construído para todos,',
     allInOneHeadingLine2: 'não apenas para si.',
     allInOneBody:
-      'Você escolhe quais publicações vê e quais pedidos de acesso aceita. Nossos aplicativos incluem essas opções e publicamos o código que as torna possíveis.',
+      'A Oxy existe porque acreditamos que a tecnologia deve servir a humanidade, não explorá-la. Através de projetos comunitários e ferramentas com código disponível, provamos que ajudar pessoas e construir sistemas sustentáveis não são objetivos concorrentes.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Está tudo aqui, ao seu alcance.',

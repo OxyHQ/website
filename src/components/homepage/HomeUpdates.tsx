@@ -11,9 +11,9 @@ export default function HomeUpdates() {
   const { data } = useNewsroomPosts({ limit: 3 });
   const posts = data?.posts ?? [];
   return (
-    <section className="container home-updates" aria-labelledby="home-updates-title">
-      <div className="home-updates-heading">
-        <h2 className="oxy-title" id="home-updates-title">
+    <section className="container home-updates home-band" aria-labelledby="home-updates-title">
+      <div className="home-band-heading">
+        <h2 className="home-heading" id="home-updates-title">
           {t('newsroom.recentNewsHeading')}
         </h2>
         <Link to="/newsroom/" className="home-story-link">
@@ -29,11 +29,11 @@ export default function HomeUpdates() {
                 <NewsImage
                   article={article}
                   sizes="(min-width: 1280px) 360px, (min-width: 768px) 30vw, 26vw"
-                  className="home-update-cover aspect-square"
+                  className="home-update-cover"
                 />
                 <div>
                   <NewsMeta article={article} />
-                  <h3 className="text-pretty text-card-title font-medium tracking-tight">
+                  <h3 className="text-pretty text-heading-xl font-medium tracking-tight">
                     {article.title}
                   </h3>
                 </div>

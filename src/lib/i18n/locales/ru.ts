@@ -479,7 +479,7 @@ const ru: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'С одной учётной записью Oxy можно следить за друзьями в Mention, искать жильё в Homiio и управлять почтой в Inbosh.',
+      'Oxy — это компания, стоящая за Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria и Syra. Один аккаунт Oxy открывает вход во все эти приложения.',
     commonsDescription:
       'Входите в приложения Oxy с помощью ключа, который хранится на телефоне. В Commons можно проверить каждый запрос и решить, подтверждать ли вход.',
     commonsDetails:

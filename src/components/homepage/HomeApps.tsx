@@ -9,9 +9,9 @@ import './HomeApps.css';
 export default function HomeApps({ withPhotos = true }: { withPhotos?: boolean }) {
   const { t } = useTranslation();
   return (
-    <PageSection id="home-apps" className="home-apps" spacing="none">
-      <div className="home-apps-heading">
-        <h2 id="home-apps-title" className="oxy-title">
+    <PageSection id="home-apps" className="home-apps home-band" spacing="none">
+      <div className="home-band-heading">
+        <h2 id="home-apps-title" className="home-heading">
           {t('home.appsFeaturesTitle')}
         </h2>
         <Link to="/apps/" className="home-story-link">
@@ -47,11 +47,12 @@ export default function HomeApps({ withPhotos = true }: { withPhotos?: boolean }
                 </h3>
                 <p>{t(`home.appCaptions.${app.id}`)}</p>
               </div>
-              <span>
-                <span className="max-[380px]:sr-only">{t('common.explore')}</span>
-                <span className="hidden max-[380px]:block" aria-hidden>
+              <span className="home-product-arrow" aria-hidden>
+                {app.href.startsWith('/') ? (
+                  <RiArrowRightLine width={19} height={19} fill="currentColor" />
+                ) : (
                   <RiArrowRightUpLine width={19} height={19} fill="currentColor" />
-                </span>
+                )}
               </span>
             </Link>
           </li>

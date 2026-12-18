@@ -9,6 +9,7 @@ import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 import CommonsAppSection from '../components/homepage/CommonsAppSection';
 import HomeHero from '../components/homepage/HomeHero';
+import HomeMission from '../components/homepage/HomeMission';
 import HomeUpdates from '../components/homepage/HomeUpdates';
 import FaqSection, { FAQ_SURFACE } from '../components/sections/FaqSection';
 import { ResourceLinks } from '../components/sections/ResourceLinksSection';
@@ -35,7 +36,7 @@ function PartnershipSection() {
     <FaqSection
       title={t('home.partnershipTitle')}
       description={t('home.partnershipDescription')}
-      className={`build-theme ${FAQ_SURFACE}`}
+      className={`home-band build-theme ${FAQ_SURFACE}`}
       groups={[{ content: <ResourceLinks links={links} /> }]}
     />
   );
@@ -71,6 +72,7 @@ export default function HomePage({ archived = false }: { archived?: boolean }) {
       <Navbar transparent transparentOn="light" />
       <main ref={page} className="oxy-landing">
         <HomeHero />
+        <HomeMission />
         <HomeApps withPhotos={!archived} />
         <HomePrinciples />
         <HomeUpdates />
@@ -95,7 +97,7 @@ export default function HomePage({ archived = false }: { archived?: boolean }) {
               items: [homeFaqs[5], homeFaqs[10], homeFaqs[11]],
             },
           ]}
-          className={`faq-theme flex min-h-[100svh] items-center ${FAQ_SURFACE}`}
+          className={`home-band faq-theme ${FAQ_SURFACE}`}
         />
         <CommonsAppSection />
       </main>

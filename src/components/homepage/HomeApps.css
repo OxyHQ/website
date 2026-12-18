@@ -1,178 +1,123 @@
-.home-apps {
-  scroll-margin-block-start: var(--site-header-occlusion-bottom);
-  padding-block: clamp(4rem, 7vw, 7rem);
+.home-product-list {
+  display: grid;
+  column-gap: var(--home-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
-.home-apps-heading {
-  display: flex;
-  flex-wrap: wrap;
+.home-product-list a {
+  display: grid;
+  grid-template-columns: var(--app-size, 3rem) minmax(0, 1fr) auto;
+  gap: 1rem;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  margin-block-end: clamp(1.5rem, 3vw, 3rem);
+  height: 100%;
+  padding-block: 1rem;
+  overflow-wrap: anywhere;
 }
-
-.home-apps-heading .oxy-title {
-  font-size: var(--text-section);
-}
-
-.home-apps-heading .home-story-link {
-  flex: none;
-  color: var(--primary-text);
-}
-
-.home-apps :is(button, a):focus-visible {
+.home-product-list a:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
+  border-radius: 0.5rem;
 }
-
+.home-product-list li:nth-child(n + 3) {
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+}
 .home-product-icon {
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 23%;
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--foreground) 8%, transparent);
 }
-
-.home-product-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.home-product-icon:is([data-product="alia"], [data-product="oxyos"]) {
-  background: var(--card);
-}
-
-.home-product-icon:is([data-product="homiio"], [data-product="wholesale"]) {
-  border-radius: 50%;
-}
-
-.home-product-icon[data-product="faircoin"] {
-  background: var(--surface);
-}
-
-.home-product-icon:is([data-product="faircoin"], [data-product="alia"], [data-product="oxyos"])
-  img {
-  padding: 12%;
-  object-fit: contain;
-}
-
-.home-product-list {
-  display: grid;
-  column-gap: var(--layout-column-gap);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.home-product-list a {
-  display: grid;
-  grid-template-columns: clamp(3.5rem, 5.6vw, 5rem) 1fr auto;
-  gap: clamp(0.75rem, 1.6vw, 1.5rem);
-  align-items: center;
-  height: 100%;
-  padding-block: 1.125rem;
-}
-
-.home-product-list li:nth-child(n + 3) {
-  border-top: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-}
-
-.home-product-photo {
-  grid-column: 1 / -1;
-  align-self: start;
-  aspect-ratio: 4 / 3;
-  width: 100%;
-  overflow: hidden;
-  border-radius: clamp(1.25rem, 2vw, 2rem);
-  background: var(--surface);
-}
-
+.home-product-icon img,
 .home-product-photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
-.home-product-list li:first-child a:has(.home-product-photo) {
+.home-product-icon:is([data-product="alia"], [data-product="oxyos"]) {
+  background: var(--card);
+}
+.home-product-icon:is([data-product="homiio"], [data-product="wholesale"]) {
+  border-radius: 50%;
+}
+.home-product-icon[data-product="faircoin"] {
+  background: var(--surface);
+}
+.home-product-icon:is([data-product="faircoin"], [data-product="alia"], [data-product="oxyos"])
+  img {
+  padding: 12%;
+  object-fit: contain;
+}
+.home-product-photo {
+  grid-column: 1 / -1;
+  align-self: start;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--home-radius);
+  background: var(--surface);
+}
+.home-product-list a:has(.home-product-photo) {
   padding-block-start: 0;
+  --app-size: 3.5rem;
 }
-
-@media (width >= 60rem) {
-  .home-product-list li:nth-child(2) a:has(.home-product-photo) {
-    padding-block-start: 0;
-  }
-}
-
 .home-product-list h3 {
   font-family: var(--font-display);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: var(--leading-heading);
-  font-size: var(--text-card-title);
+  font-size: var(--text-heading-xl);
 }
-
 .home-product-list p {
-  margin-top: 0.25rem;
+  margin-top: 0.175rem;
   font-size: var(--text-body-md);
   line-height: var(--leading-body);
   color: var(--muted-foreground);
 }
-
-.home-product-list a > span:last-child {
+.home-product-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  color: var(--muted-foreground);
+  border-radius: 50%;
+}
+.home-product-list a:is(:hover, :focus-visible) .home-product-arrow {
   background: var(--surface);
   color: var(--primary-text);
-  border-radius: 100vw;
-  padding: 0.5rem 1.125rem;
-  font-size: var(--text-caption);
-  font-weight: 600;
 }
-
-.home-product-list a:is(:hover, :focus-visible) > span:last-child {
-  background: var(--primary);
-  color: var(--primary-foreground);
+:where([dir="rtl"]) .home-product-arrow svg {
+  scale: -1 1;
 }
-
-@media (max-width: 59.99rem) {
+@media (max-width: 49.99rem) {
   .home-product-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-
   .home-product-list li:nth-child(2) .home-product-photo {
     display: none;
   }
-
   .home-product-list li:nth-child(2) {
     border-top: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
   }
-}
-
-@media (max-width: 39.99rem) {
-  .home-product-list a > span:last-child {
-    font-size: var(--text-sm);
-    padding: 0.5rem 0.8rem;
+  .home-product-list li:nth-child(n) a {
+    --app-size: 2.875rem;
+    gap: 0.75rem;
   }
-
-  .home-product-list a {
-    overflow-wrap: anywhere;
-    grid-template-columns: 3.5rem 1fr minmax(0, max-content);
+  .home-product-list li:nth-child(2) a {
+    padding-block-start: 1rem;
+  }
+  .home-product-arrow {
+    width: 1.5rem;
   }
 }
-
-@media (width < 380px) {
-  .home-product-list a > span:last-child {
-    padding: 0.625rem;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .home-product-photo img,
-  .home-product-list .home-product-icon {
-    transition: scale 650ms var(--oxy-ease-out);
+  .home-product-arrow {
+    transition:
+      scale 650ms var(--oxy-ease-out),
+      background-color 180ms ease,
+      color 180ms ease;
   }
-
-  .home-product-list a:is(:hover, :focus-visible) .home-product-photo img,
-  .home-product-list a:is(:hover, :focus-visible) .home-product-icon {
+  .home-product-list a:is(:hover, :focus-visible) .home-product-photo img {
     scale: 1.04;
   }
 }

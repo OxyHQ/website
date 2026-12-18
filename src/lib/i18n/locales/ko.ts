@@ -462,7 +462,7 @@ const ko = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy 계정 하나로 Mention에서 친구를 팔로우하고, Homiio에서 집을 찾고, Inbosh에서 이메일을 관리하세요.',
+      'Oxy는 Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, Syra를 만드는 회사입니다. Oxy 계정 하나로 모두 로그인할 수 있습니다.',
     commonsDescription:
       '휴대폰에 저장된 키로 Oxy 앱에 로그인하세요. Commons에서 각 로그인 요청을 확인하고 승인 여부를 결정할 수 있어요.',
     commonsDetails:
@@ -506,7 +506,7 @@ const ko = {
     allInOneHeadingLine1: '자신만이 아니라,',
     allInOneHeadingLine2: '모두를 위해 만듭니다.',
     allInOneBody:
-      '어떤 게시물을 볼지, 어떤 로그인 요청을 승인할지 직접 선택하세요. Oxy는 앱에 이런 선택권을 담고 이를 구현한 코드를 공개합니다.',
+      'Oxy는 기술이 인류를 착취하는 것이 아니라 봉사해야 한다고 믿기 때문에 존재합니다. 커뮤니티 주도의 프로젝트와 이용 가능한 도구를 통해, 사람들을 돕는 것과 지속 가능한 시스템을 구축하는 것이 경쟁하는 목표가 아님을 증명합니다.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: '여기 있는 모든 것이 당신의 것입니다.',

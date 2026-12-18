@@ -1,3 +1,9 @@
+import synced from '../content/_synced/index.json';
+
+// Only the package root has an unversioned alias. Deep links follow the
+// published docs index, whose release can differ from the UI dependency.
+const bloom = synced.packages.find((pkg) => pkg.shortName === 'bloom');
+
 /** Task links for /developers/. The shared docs sidebar owns the full package index. */
 export const developerKits = [
   {
@@ -24,7 +30,9 @@ export const developerKits = [
     summary:
       'Configure your Expo or Vite project and mount BloomProvider before adding components.',
     guide: 'Set up Bloom',
-    href: '/developers/docs/bloom/getting-started/',
+    href: bloom?.latestVersion
+      ? `/developers/docs/bloom/${bloom.latestVersion}/getting-started/`
+      : '/developers/docs/bloom/',
   },
 ];
 

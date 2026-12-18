@@ -19,7 +19,7 @@ export default function CommonsAppSection() {
   const phoneY = useTransform(scrollYProgress, [0, 1], ['22%', '0%']);
 
   return (
-    <section ref={ref} className="force-dark relative isolate overflow-hidden">
+    <section ref={ref} className="home-commons force-dark relative isolate overflow-hidden">
       <motion.img
         src={'/images/landing/commons-night.webp'}
         alt=""
@@ -38,20 +38,17 @@ export default function CommonsAppSection() {
 
       {/* No bottom padding on the right: the phone is meant to rise out of the
           band's lower edge rather than float in the middle of it. */}
-      <div className="container pt-20 lg:pt-28">
+      <div className="container pt-(--home-space)">
         <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-x-(--layout-column-gap)">
-          <div className="text-foreground max-lg:text-center lg:pb-28">
-            <AnimatedTitle
-              as="h2"
-              className="mb-5 font-display text-section font-medium tracking-tight"
-            >
+          <div className="text-foreground max-lg:text-center lg:pb-(--home-space)">
+            <AnimatedTitle as="h2" className="mb-5 home-heading">
               {t('home.commonsTitle')}
             </AnimatedTitle>
-            <p className="max-w-[500px] text-lg leading-body opacity-80 lg:text-xl max-lg:mx-auto">
+            <p className="max-w-[500px] text-intro opacity-80 max-lg:mx-auto">
               {t('home.commonsDescription')}
             </p>
 
-            <div className="mt-10 flex flex-col gap-5 max-lg:items-center lg:mt-12">
+            <div className="mt-(--oxy-action-gap) flex flex-col gap-5 max-lg:items-center">
               <p className="max-w-[530px] text-sm leading-body opacity-80">
                 {t('home.commonsDetails')}
               </p>

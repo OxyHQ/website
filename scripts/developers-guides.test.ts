@@ -8,6 +8,9 @@ import synced from '../src/content/_synced/index.json';
 function latestGuide(href: string) {
   const [, , , shortName, ...path] = href.split('/');
   const pkg = (synced as SyncedIndex).packages.find((item) => item.shortName === shortName);
+  if (pkg?.versioned && path[0]) {
+    expect(path.shift()).toBe(pkg.latestVersion);
+  }
   const page = pkg?.versions
     .find((version) => version.version === pkg.latestVersion)
     ?.pages.find((item) => item.slug === path.filter(Boolean).join('/'));
@@ -22,6 +25,15 @@ describe('developer landing', () => {
       expect(docsNavigationPrefix(`${prefix}/developers/docs/`)).toBe(prefix);
       expect(docsNavigationPrefix(`${prefix}/developers/docs/api/`)).toBe(prefix);
     }
+  });
+
+  test('Bloom setup links to the versioned page published by the docs build', () => {
+    const bloom = synced.packages.find((pkg) => pkg.shortName === 'bloom');
+    expect(bloom?.versioned).toBe(true);
+    expect(bloom?.latestVersion).toBeTruthy();
+    expect(developerKits.find((kit) => kit.id === 'bloom')?.href).toBe(
+      `/developers/docs/bloom/${bloom?.latestVersion}/getting-started/`,
+    );
   });
 
   test('sign-in guides resolve to published pages', () => {
