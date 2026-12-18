@@ -6,9 +6,9 @@ const en = {
   /** BCP-47 tag for numbers and dates. */
   formatLocale: 'en-US',
   seo: {
-    landingTitle: 'FairCoin — ethical, community-run currency',
+    landingTitle: 'FairCoin (Fair Coin) — Ethical, Community-Run Digital Currency',
     landingDescription:
-      'An ethical currency for everyday exchange, local communities and shared projects. Explore FairCoin and manage your own coins with FAIRWallet.',
+      'FairCoin (Fair Coin) is an ethical, community-run digital currency for everyday exchange and local economies. Explore the network and manage coins with FAIRWallet.',
     walletTitle: 'FAIRWallet, your FairCoin wallet',
     walletDescription:
       'FAIRWallet is the official non-custodial wallet for FairCoin. Send, receive and manage FairCoin with your own keys on Android, macOS, Windows and Linux.',
@@ -26,7 +26,7 @@ const en = {
     right: ['currency', 'for daily life'],
   },
   landing: {
-    heroTitle: ['Pay with', 'FairCoin.'],
+    heroTitle: ['Pay with ', 'FairCoin.'],
     heroBody:
       'FairCoin is a community-run currency. Send FAIR to a friend, pay a local maker or contribute to a shared project.',
     getStarted: 'Get FAIRWallet',

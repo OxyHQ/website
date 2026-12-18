@@ -153,7 +153,10 @@ test('a fairco.in document keeps its translated head; the app shell gets the bra
   } finally {
     globalThis.fetch = previousFetch;
   }
-  expect(titles).toEqual(['Moneda ética', 'FairCoin, community run cryptocurrency']);
+  expect(titles).toEqual([
+    'Moneda ética',
+    'FairCoin (Fair Coin) — Ethical, Community-Run Digital Currency',
+  ]);
 });
 
 test('every wallet demo label is translated in each FairCoin language', async () => {
