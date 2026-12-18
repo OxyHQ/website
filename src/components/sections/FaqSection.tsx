@@ -20,6 +20,8 @@ import { BrandScope } from '../../theme/BrandScope';
  */
 
 export interface FaqEntry {
+  /** Stable key for callers that coordinate an open row with external content. */
+  value?: string;
   question: string;
   answer: ReactNode;
 }
@@ -87,7 +89,7 @@ export function FaqList({
   return (
     <Accordion type={type} value={value} onValueChange={setValue}>
       {items.map((item, index) => {
-        const rowId = `${idPrefix}-${index}`;
+        const rowId = item.value ?? `${idPrefix}-${index}`;
         return (
           <AccordionItem
             key={rowId}
@@ -108,6 +110,9 @@ export function FaqList({
     </Accordion>
   );
 }
+
+export const FAQ_SURFACE =
+  'scroll-mt-[var(--site-header-occlusion-bottom)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))]';
 
 /** The rows keep the gutter the band's rounded corners need. */
 const FAQ_ROW_STYLE = { paddingLeft: 16, paddingRight: 16 };
