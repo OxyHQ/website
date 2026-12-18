@@ -680,10 +680,6 @@ const es = {
       'Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo y otras apps que comparten una sola cuenta de Oxy. La mayor parte del código está disponible bajo la Licencia Breathe 1.0.',
     heroTitleDefault:
       'Creando un futuro donde la tecnología empodera a las personas\npara vivir vidas conectadas, plenas y sostenibles.',
-    allInOneHeadingLine1: 'Construido para todos,',
-    allInOneHeadingLine2: 'no solo para ti.',
-    allInOneBody:
-      'Oxy existe porque creemos que la tecnología debe servir a la humanidad, no explotarla. A través de proyectos comunitarios y herramientas de código disponible, demostramos que ayudar a las personas y construir sistemas sostenibles no son objetivos opuestos.',
     heroPanelSentence1: 'Alternativas prácticas a',
     heroPanelSentence2: 'sistemas basados en la extracción.',
     heroPanelSentence3: 'La tecnología es nuestro punto de partida.',
@@ -691,24 +687,24 @@ const es = {
     heroIconSeedling: 'Brote',
     heroIconGlobe: 'Globo terráqueo mostrando América',
     heroNewsroom: 'Sala de prensa',
-    heroScrollCta: 'Construido para todos',
     buildLinkNewsroom: 'Sala de prensa de Oxy',
     buildLinkDocs: 'Consultar la documentación',
     buildLinkCode: 'Explorar el código',
     buildLinkTeam: 'Conocer al equipo de Oxy',
     valuesHeading: 'Lo que defendemos.',
+    valuesIntro: 'Creemos que deberías poder decidir cómo usar una app y ver cómo está hecha.',
     valueHumanTitle: 'Diseño centrado en las personas',
     valueHumanDescription:
-      'Tú eliges qué ver. En Mention puedes fijar tu feed favorito y seguir también a tus amigos de Mastodon.',
+      'En Mention eliges qué feed se abre primero y puedes seguir a tus amigos de Mastodon.',
     valueDataTitle: 'Tus datos siguen siendo tuyos',
     valueDataDescription:
-      'Con Commons revisas cada solicitud de inicio de sesión en el móvil. Tu clave privada se queda en tu dispositivo.',
+      'Tú apruebas cada inicio de sesión en Commons. Tu clave privada se queda en el móvil.',
     valuePurposeTitle: 'IA con propósito.',
     valuePurposeDescription:
       'Cada producto que lanzamos busca impulsar la justicia, la inclusión o la sostenibilidad. Si no mejora lo que importa, no lo construimos.',
     valueOpenTitle: 'Abierto por defecto',
     valueOpenDescription:
-      'Publicamos la mayor parte de nuestro código en GitHub bajo la licencia Breathe 1.0. Así puedes ver cómo funcionan nuestras apps.',
+      'Puedes ver cómo funcionan nuestras apps. Publicamos la mayor parte del código en GitHub bajo la licencia Breathe 1.0.',
     valuePeopleTitle: 'Las personas marcan la diferencia.',
     valuePeopleDescription:
       'La tecnología importa cuando da a las personas más autonomía, conexión y espacio para crecer juntas.',
@@ -740,16 +736,16 @@ const es = {
     exploreAllApps: 'Explorar todas las apps',
     readManifesto: 'Leer nuestro manifiesto',
     appCaptions: {
-      mention: 'Sigue a tus amigos de Mastodon',
+      mention: 'Elige tu feed y sigue a tus amigos de otras redes.',
       allo: 'Chatea en privado',
-      homiio: 'Encuentra un lugar donde vivir',
+      homiio: 'Busca vivienda y guarda los anuncios que te gusten.',
       mercaria: 'Compra y vende de segunda mano',
-      inbox: 'Organiza tu correo',
+      inbox: 'Lee y responde tus correos desde un solo buzón.',
       astro: 'Navega en privado',
       alia: 'Escribe e investiga con IA',
       oxyos: 'El sistema operativo de Oxy',
       wholesale: 'Gestiona tus proveedores',
-      faircoin: 'Una moneda gestionada por la comunidad',
+      faircoin: 'Envía FairCoin a otro monedero.',
     },
     appsFeaturesTitle: 'Apps que ponen a las personas primero',
     appsFeaturesDescription:

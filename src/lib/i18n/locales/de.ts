@@ -485,7 +485,10 @@ const de = {
     commonsIosSoonTitle: 'Bald für iOS',
     commonsIosSoonBody:
       'Commons ist noch nicht im App Store. Bei Google Play ist die App bereits verfügbar, die iOS-Version folgt in Kürze.',
+    buildLinkTeam: 'Lerne das Oxy-Team kennen',
     valuesHeading: 'Wofür wir stehen.',
+    valuesIntro:
+      'Du solltest selbst entscheiden können, wie du eine App nutzt, und sehen, wie sie entwickelt wurde.',
     valueHumanTitle: 'Der Mensch im Mittelpunkt',
     valueHumanDescription:
       'Du entscheidest, was du siehst. In Mention kannst du deinen Lieblingsfeed anheften und auch Freunden auf Mastodon folgen.',
@@ -498,16 +501,16 @@ const de = {
     exploreAllApps: 'Alle Apps entdecken',
     readManifesto: 'Unser Manifest lesen',
     appCaptions: {
-      mention: 'Freunden über Netzwerke hinweg folgen',
+      mention: 'Wähle deinen Feed und folge Freunden aus anderen Netzwerken.',
       allo: 'Privat mit Freunden chatten',
-      homiio: 'Ein Zuhause finden',
+      homiio: 'Such ein Zuhause und merk dir passende Angebote.',
       mercaria: 'Gebrauchtes kaufen und verkaufen',
-      inbox: 'E-Mails verwalten',
+      inbox: 'Lies und beantworte E-Mails in einem Postfach.',
       astro: 'Privat im Web surfen',
       alia: 'Mit KI schreiben und recherchieren',
       oxyos: 'Das Betriebssystem von Oxy',
       wholesale: 'Lieferanten verwalten',
-      faircoin: 'Eine gemeinschaftlich verwaltete Währung',
+      faircoin: 'Sende FairCoin an eine andere Wallet.',
     },
     appsFeaturesTitle: 'Apps, bei denen Menschen an erster Stelle stehen',
     appsFeaturesDescription:
@@ -517,10 +520,6 @@ const de = {
       'Technologie zählt am meisten, wenn sie Menschen mehr Selbstbestimmung, Verbindung und Raum gibt, gemeinsam zu wachsen.',
     heroTitleDefault:
       'Wir gestalten eine Zukunft, in der Technologie Menschen befähigt,\nverbunden, erfüllt und nachhaltig zu leben.',
-    allInOneHeadingLine1: 'Gebaut für alle,',
-    allInOneHeadingLine2: 'nicht nur für dich.',
-    allInOneBody:
-      'Oxy existiert, weil wir glauben, dass Technologie der Menschheit dienen soll und sie nicht ausbeuten. Durch gemeinschaftsgetriebene Projekte und quellzugängliche Werkzeuge zeigen wir, dass Menschen zu helfen und nachhaltige Systeme zu bauen keine konkurrierenden Ziele sind.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Alles hier gehört dir.',

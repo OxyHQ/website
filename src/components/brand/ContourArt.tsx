@@ -6,6 +6,7 @@ import {
   useScroll,
   useTransform,
   type MotionStyle,
+  type MotionValue,
 } from 'framer-motion';
 import './ContourArt.css';
 
@@ -28,10 +29,63 @@ const shapes = {
     'M0 -202 C26 -202 33 -97 74 -70 C115 -43 200 -31 200 0 C200 31 115 43 74 70 C33 97 26 202 0 202 C-26 202 -33 97 -74 70 C-115 43 -200 31 -200 0 C-200 -31 -115 -43 -74 -70 C-33 -97 -26 -202 0 -202 Z',
 };
 
+export function BloomPath({ id }: { id: string }) {
+  return <path id={id} d={shapes.bloom} />;
+}
+
 export type ContourShape = keyof typeof shapes;
 const contours = (count: number) => Array.from({ length: count }, (_, i) => i / (count - 1));
 const full = contours(38);
 const small = contours(21);
+
+// Slightly wider spacing keeps the moving strokes distinct on a small display.
+const story = contours(26);
+const ink = {
+  bloom: ['--chart-2', '--chart-6', '--primary'],
+  heart: ['--chart-3', '--chart-2', '--chart-6'],
+  shield: ['--chart-9', '--chart-5', '--chart-1'],
+  book: ['--chart-6', '--chart-1', '--chart-5'],
+} as const;
+
+type StoryShape = keyof typeof ink;
+
+function useInk(position: MotionValue<number>, sequence: readonly StoryShape[], stop: number) {
+  return useTransform(position, (value) => {
+    const from = Math.floor(value);
+    const first = ink[sequence[from]][stop];
+    const next = sequence[from + 1];
+    if (!next || value === from) return `var(${first})`;
+    return `color-mix(in srgb, var(${first}), var(${ink[next][stop]}) ${(value - from) * 100}%)`;
+  });
+}
+
+/** The sticky drawing has one timeline. Never re-key the SVG, change its
+ * palette at a threshold, or measure scroll relative to the pinned box. */
+export function ContourSequence({
+  sequence,
+  position,
+}: {
+  sequence: readonly StoryShape[];
+  position: MotionValue<number>;
+}) {
+  const outline = useTransform(
+    position,
+    sequence.map((_, i) => i),
+    sequence.map((shape) => shapes[shape]),
+  );
+  const start = useInk(position, sequence, 0);
+  const mid = useInk(position, sequence, 1);
+  const end = useInk(position, sequence, 2);
+  return (
+    <motion.div
+      className="oxy-contour oxy-contour-sequence"
+      aria-hidden="true"
+      style={{ '--ink-start': start, '--ink-mid': mid, '--ink-end': end } as MotionStyle}
+    >
+      <Drawing path={outline} rings={story} width={3.1} />
+    </motion.div>
+  );
+}
 
 export default function ContourArt({
   shape,
@@ -42,7 +96,6 @@ export default function ContourArt({
   compact?: boolean;
   className?: string;
 }) {
-  const id = useId();
   const reduce = useReducedMotion();
   const path = shapes[shape];
   const ref = useRef<HTMLDivElement>(null);
@@ -60,37 +113,59 @@ export default function ContourArt({
       data-in-view={visible}
       style={reduce ? undefined : ({ '--contour-scroll': turn } as MotionStyle)}
     >
-      <svg aria-hidden="true" viewBox="-250 -225 500 450" fill="none">
-        <defs>
-          <motion.path
-            id={`${id}-path`}
-            d={path}
-            initial={false}
-            animate={{ d: path }}
-            transition={{ duration: reduce ? 0 : 0.65, ease: [0.65, 0, 0.2, 1] }}
-          />
-          <linearGradient id={`${id}-ink`} x1="0" y1="0" x2="1" y2="0.7">
-            <stop stopColor="var(--ink-start)" />
-            <stop offset=".48" stopColor="var(--ink-mid)" />
-            <stop offset="1" stopColor="var(--ink-end)" />
-          </linearGradient>
-        </defs>
-        <g stroke={`url(#${id}-ink)`} strokeLinejoin="round">
-          {(compact ? small : full).map((depth) => {
-            const scale = 1 - depth * 0.78;
-            return (
-              <g key={depth} style={{ '--twist': `${depth * 32 - 9}deg` } as CSSProperties}>
-                <use
-                  href={`#${id}-path`}
-                  transform={`rotate(${-12 + depth * 40}) translate(${depth * 34} ${depth * -32}) scale(${scale})`}
-                  strokeWidth={(compact ? 4 : 2.35) / scale}
-                />
-              </g>
-            );
-          })}
-        </g>
-      </svg>
+      <Drawing
+        path={path}
+        rings={compact ? small : full}
+        width={compact ? 4 : 2.35}
+        reduced={reduce}
+      />
     </motion.div>
+  );
+}
+
+function Drawing({
+  path,
+  rings,
+  width,
+  reduced,
+}: {
+  path: string | MotionValue<string>;
+  rings: number[];
+  width: number;
+  reduced?: boolean | null;
+}) {
+  const id = useId();
+  return (
+    <svg aria-hidden="true" viewBox="-250 -225 500 450" fill="none">
+      <defs>
+        <motion.path
+          id={`${id}-path`}
+          d={path}
+          initial={false}
+          animate={typeof path === 'string' ? { d: path } : undefined}
+          transition={{ duration: reduced ? 0 : 0.65, ease: [0.65, 0, 0.2, 1] }}
+        />
+        <linearGradient id={`${id}-ink`} x1="0" y1="0" x2="1" y2="0.7">
+          <stop stopColor="var(--ink-start)" />
+          <stop offset=".48" stopColor="var(--ink-mid)" />
+          <stop offset="1" stopColor="var(--ink-end)" />
+        </linearGradient>
+      </defs>
+      <g stroke={`url(#${id}-ink)`} strokeLinejoin="round">
+        {rings.map((depth) => {
+          const scale = 1 - depth * 0.78;
+          return (
+            <g key={depth} style={{ '--twist': `${depth * 32 - 9}deg` } as CSSProperties}>
+              <use
+                href={`#${id}-path`}
+                transform={`rotate(${-12 + depth * 40}) translate(${depth * 34} ${depth * -32}) scale(${scale})`}
+                strokeWidth={width / scale}
+              />
+            </g>
+          );
+        })}
+      </g>
+    </svg>
   );
 }
 

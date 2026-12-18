@@ -360,18 +360,21 @@ body {
   --header-cell-size: 3rem;
 }
 
-/* Wide canvases and sidebar layouts keep their existing working area. */
-.site-window[data-layout="wide"] {
+/* The home footer keeps the same wide columns as the original site. */
+.site-window[data-layout="wide"],
+.oxy-landing + footer {
   --layout-max-width: 90rem;
   --layout-gutter: 1.25rem;
 }
 @media (min-width: 640px) {
-  .site-window[data-layout="wide"] {
+  .site-window[data-layout="wide"],
+  .oxy-landing + footer {
     --layout-gutter: 1.5rem;
   }
 }
 @media (min-width: 1024px) {
-  .site-window[data-layout="wide"] {
+  .site-window[data-layout="wide"],
+  .oxy-landing + footer {
     --layout-gutter: 3rem;
   }
 }

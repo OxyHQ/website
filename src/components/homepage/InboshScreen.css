@@ -1,0 +1,89 @@
+.inbosh-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background);
+}
+.inbosh-preview > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+.inbosh-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5cqw;
+  padding: 2cqw 6cqw 8cqw;
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 4.2cqw;
+  line-height: 1.4;
+}
+.inbosh-tools,
+.inbosh-tools > span,
+.inbosh-sender,
+.inbosh-reply {
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+}
+.inbosh-tools {
+  justify-content: space-between;
+  margin-inline: -2cqw;
+}
+.inbosh-tools > span,
+.inbosh-reply {
+  gap: 4cqw;
+  padding: 2cqw;
+  background: linear-gradient(
+    color-mix(in srgb, currentColor 16%, transparent),
+    color-mix(in srgb, currentColor 6%, transparent)
+  );
+  border-radius: 20cqw;
+}
+.inbosh-tools > span:where(:last-child) {
+  padding-inline: 3cqw;
+}
+.inbosh-tools svg,
+.inbosh-reply svg {
+  width: 5cqw;
+  height: 5cqw;
+}
+.inbosh-message > strong {
+  font-size: 6.5cqw;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.inbosh-sender > span {
+  display: grid;
+  place-items: center;
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+.inbosh-sender small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 3.3cqw;
+  margin-inline-start: auto;
+}
+.inbosh-garden {
+  display: block;
+  width: 100%;
+  border-radius: 4cqw;
+  background: var(--surface);
+}
+.inbosh-reply {
+  margin-top: auto;
+  padding: 3cqw 5cqw;
+}

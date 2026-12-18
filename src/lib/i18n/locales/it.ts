@@ -481,7 +481,9 @@ const it = {
     commonsIosSoonTitle: 'Presto su iOS',
     commonsIosSoonBody:
       'Commons non è ancora sull’App Store. È già disponibile su Google Play e la versione per iOS arriverà presto.',
+    buildLinkTeam: 'Conosci il team di Oxy',
     valuesHeading: 'Ciò in cui crediamo.',
+    valuesIntro: 'Dovresti poter decidere come usare un’app e vedere come è stata sviluppata.',
     valueHumanTitle: 'Design centrato sulle persone',
     valueHumanDescription:
       'Scegli tu cosa vedere. Su Mention puoi fissare in alto il tuo feed preferito e seguire anche gli amici su Mastodon.',
@@ -494,16 +496,16 @@ const it = {
     exploreAllApps: 'Esplora tutte le app',
     readManifesto: 'Leggi il nostro manifesto',
     appCaptions: {
-      mention: 'Segui amici su più reti',
+      mention: 'Scegli il tuo feed e segui gli amici di altri social.',
       allo: 'Chatta in privato',
-      homiio: 'Trova una casa',
+      homiio: 'Cerca casa e salva gli annunci che ti piacciono.',
       mercaria: 'Compra e vendi oggetti usati',
-      inbox: 'Organizza la tua posta',
+      inbox: 'Leggi le email e rispondi da un’unica casella.',
       astro: 'Naviga in privato',
       alia: 'Scrivi e fai ricerche con l’IA',
       oxyos: 'Il sistema operativo di Oxy',
       wholesale: 'Gestisci i tuoi fornitori',
-      faircoin: 'Una valuta gestita dalla comunità',
+      faircoin: 'Invia FairCoin a un altro portafoglio.',
     },
     appsFeaturesTitle: 'App che mettono le persone al primo posto',
     appsFeaturesDescription:
@@ -513,10 +515,6 @@ const it = {
       'La tecnologia conta davvero quando offre alle persone più autonomia, connessione e spazio per crescere insieme.',
     heroTitleDefault:
       'Creare un futuro in cui la tecnologia dà potere alle persone\nper vivere vite connesse, appaganti e sostenibili.',
-    allInOneHeadingLine1: 'Costruito per tutti,',
-    allInOneHeadingLine2: 'non solo per te.',
-    allInOneBody:
-      "Oxy esiste perché crediamo che la tecnologia debba servire l'umanità, non sfruttarla. Attraverso progetti guidati dalla comunità e strumenti accessibili, dimostriamo che aiutare le persone e costruire sistemi sostenibili non sono obiettivi in concorrenza.",
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Qui c’è tutto, a portata di mano.',

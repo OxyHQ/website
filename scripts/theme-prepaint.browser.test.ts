@@ -6,6 +6,7 @@ import { fontFamilies } from '@oxy.so/bloom/fonts';
 import terms from '../content/legal/terms.cms.json';
 import { newsroomThemeFor } from '../src/lib/newsroom-theme';
 import type { NewsroomPost } from '../src/data/newsroom';
+import { checkPhoneFrame } from './phone-frame.browser';
 
 const ROOT = join(import.meta.dir, '..');
 const TOKENS = ['--background', '--card', '--primary', '--secondary', '--tertiary'] as const;
@@ -31,10 +32,15 @@ function normalizeColor(value: string): string {
   return [...normalized.matchAll(/[\d.]+/g)].map((match) => match[0]).join(',');
 }
 
-/** The mixed layout and type scale must be present before the application starts. */
+/** The app directory and type scale must work with and without JavaScript. */
 async function checkHomeTypography(page: Page) {
   const apps = page.locator('#home-apps');
-  invariant((await apps.locator('.home-product-photo img').count()) === 2, 'Missing featured apps');
+  for (const path of ['apps', 'mention', 'homiio', 'inbox', 'faircoin']) {
+    invariant(
+      (await apps.locator(`a[href="/${path}/"]`).count()) === 1,
+      `Missing app link: ${path}`,
+    );
+  }
   invariant(
     (await apps.locator('.home-apps-review').count()) === 0,
     'Published local app selector',
@@ -59,6 +65,33 @@ async function checkHomeTypography(page: Page) {
       }, role);
     invariant(matches, `${selector} no longer follows the ${role} line height`);
   }
+}
+
+async function checkHomiioSafeArea(page: Page) {
+  const apps = page.locator('#home-apps');
+  await apps.getByRole('button', { name: 'Homiio', exact: true }).click();
+  const view = apps.locator('[data-screen="homiio"][data-place="active"]');
+  await view.waitFor();
+  const layout = await view.evaluate(async (screen) => {
+    const image = screen.querySelector<HTMLImageElement>('.homiio-city');
+    const display = screen.closest('.phone-screen');
+    if (!image || !display) throw new Error('Missing Homiio photo or phone display');
+    await image.decode();
+    await Promise.all(screen.getAnimations().map((animation) => animation.finished));
+    const bounds = (selector: string) => {
+      const element = display.querySelector(selector);
+      if (!element) throw new Error(`Missing phone element ${selector}`);
+      return element.getBoundingClientRect();
+    };
+    return {
+      photoTop: image.getBoundingClientRect().top - display.getBoundingClientRect().top,
+      safeGap: bounds('.homiio-menu').top - bounds('.phone-status').bottom,
+      resultsGap: bounds('.homiio-results').top - bounds('.homiio-query').bottom,
+    };
+  });
+  invariant(Math.abs(layout.photoTop) < 1, 'Homiio photo must extend behind the camera');
+  invariant(layout.safeGap >= 0, 'Homiio controls overlap the status bar');
+  invariant(layout.resultsGap >= -1, 'Homiio listings overlap the search form');
 }
 
 /** Hold the entry rather than aborting it. An aborted module must restore the readable page. */
@@ -432,6 +465,7 @@ try {
   }, TOKENS);
   await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
   await checkHomeTypography(page);
+  await checkPhoneFrame(page.locator('#home-apps .phone-frame'));
   const homeNavAfterReact = await page.locator('#root header nav').boundingBox();
   invariant(homeNavAfterReact, 'live home navigation did not mount');
   invariant(
@@ -476,6 +510,8 @@ try {
       `${name} palette changed between prepaint and React`,
     );
   }
+
+  await checkHomiioSafeArea(page);
 
   // Exercise an in-app route transition: the isolated demo route asks the ONE
   // provider for dark mode without changing the saved light preference, then

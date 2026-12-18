@@ -1,29 +1,33 @@
 /* Landing Page — scoped overrides (Tailwind handles layout/typography) */
 
 .oxy-landing {
-  --home-space: clamp(3.5rem, 6.5vw, 6rem);
-  --home-gap: clamp(1.5rem, 2.8vw, 2.5rem);
+  --home-ground: var(--background);
+  --home-paper: color-mix(in srgb, var(--primary) 9%, var(--background));
+  --home-space: clamp(4.5rem, 8.5vw, 8.5rem);
+  --home-gap: clamp(1.75rem, 3.25vw, 3rem);
+  --home-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   --home-radius: clamp(1.125rem, 1.55vw, 1.5rem);
-  --easeOut: cubic-bezier(0.16, 1, 0.3, 1);
-  --easeInOut: cubic-bezier(0.83, 0, 0.17, 1);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
+.home-viewport-shortfall {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  width: 0;
+  height: max(0px, 38rem - 100svh);
+}
+
+/* Link defaults must leave Bloom's theme-specific button contrast intact. */
 @layer base {
-  .oxy-landing a {
+  :where(.oxy-landing a) {
     color: inherit;
     text-decoration: none;
     cursor: pointer;
   }
-}
 
-/* Inside `@layer base`, like the rule above it: unlayered, this beat every
- * Tailwind `max-w-*` utility on the landing (utilities live in a layer, and
- * unlayered rules outrank all layers), so an image could never be capped
- * narrower than its column. */
-@layer base {
   .oxy-landing img {
     max-width: 100%;
   }
@@ -73,8 +77,6 @@
   }
 }
 
-/* Everything after the opening shares the same edges, heading and spacing.
-   Split sections use the FAQ's columns, galleries share the same gutters. */
 .home-band {
   padding-block: var(--home-space);
   scroll-margin-block-start: var(--site-header-height);
@@ -82,136 +84,168 @@
 .home-heading,
 .home-band .faq-intro .text-heading-responsive-lg {
   font-family: var(--font-display);
-  font-size: var(--text-heading-lg-fluid);
+  font-size: var(--text-section);
   line-height: var(--leading-title);
-  letter-spacing: -0.032em;
+  letter-spacing: -0.03em;
   font-weight: 500;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .home-band .faq-layout {
   padding-block: 0;
-}
-.home-band .faq-intro {
-  padding-block-start: 0;
-}
-.home-columns,
-.home-band .faq-layout {
   display: grid;
   gap: var(--home-gap) var(--layout-column-gap);
   grid-template-columns: minmax(0, 1fr);
 }
+.home-band .faq-intro {
+  padding-block-start: 0;
+}
 @media (min-width: 56rem) {
-  .home-columns,
   .home-band .faq-layout {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: var(--home-columns);
   }
   .home-band .faq-intro {
     top: calc(var(--site-header-occlusion-bottom) + 2rem);
   }
 }
-.home-mission {
-  background: color-mix(in srgb, var(--primary) 9%, var(--background));
-}
-.home-mission h2 {
-  color: var(--primary-text);
-}
-.home-band-heading,
-.home-press {
+.home-band-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
-}
-.home-band-heading {
   margin-block-end: var(--home-gap);
 }
 .home-band-heading a {
   flex: none;
 }
-.home-emblem {
-  width: min(100%, 14rem);
+
+/* Keep the night illustration and its moving foreground separate. The
+   feature layout belongs to this page, not the shared Horizon closing. */
+#home-commons {
+  color: var(--foreground);
+  background: var(--background);
+  scroll-margin-top: var(--site-header-occlusion-bottom);
 }
-.home-band .faq-intro:has(.home-emblem) {
-  position: static;
+.home-night-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to right,
+    var(--background),
+    color-mix(in srgb, var(--background) 78%, transparent) 38%,
+    transparent 82%
+  );
 }
-@media (max-width: 55.99rem) {
-  .home-band .faq-intro:has(.home-emblem) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) min(26vw, 8rem);
-    align-items: center;
-    gap: 1rem;
-  }
-  .home-band .faq-intro > :has(.home-emblem) {
-    margin: 0;
-  }
-}
-.home-updates-list {
+.home-night-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--home-gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--layout-column-gap);
+  align-items: end;
+  min-height: min(56svh, 38rem);
 }
-.home-update {
-  display: grid;
-  gap: 1rem;
-  border-radius: var(--home-radius);
+.home-night-copy {
+  padding-block-end: var(--home-space);
+  align-self: center;
 }
-.home-update:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 6px;
+.home-night-copy .home-heading {
+  font-size: var(--text-page);
+  line-height: var(--leading-display);
+  max-width: 14ch;
 }
-.home-update .home-update-cover {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--home-radius);
+.home-night-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-block-end: 1.5rem;
+  font-size: var(--text-body-lg);
+  font-weight: 500;
 }
-.home-update h3 {
-  margin-top: 0.5rem;
-  line-height: var(--leading-heading);
+.home-night-hand {
+  justify-self: center;
+  width: min(54vw, 46rem);
+  pointer-events: none;
 }
-.home-update:is(:hover, :focus-visible) h3 {
-  color: var(--primary-text);
-}
-.home-press {
-  border-top: 1px solid var(--border);
-  margin-block-start: var(--home-gap);
-  padding-block-start: 1.25rem;
-}
-.home-updates {
-  padding-block-end: calc(var(--home-space) * 0.6);
-}
-@media (max-width: 49.99rem) {
-  .home-updates-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .home-update {
-    grid-template-columns: min(24vw, 9rem) minmax(0, 1fr);
-    gap: 1rem;
-    align-items: start;
-  }
-  .home-update h3 {
-    font-size: var(--text-body-lg);
-  }
-  .home-update .home-update-cover {
-    aspect-ratio: 1;
-    border-radius: 0.875rem;
+@media (min-width: 64rem) {
+  :where([dir="rtl"]) .home-night-shade,
+  :where([dir="rtl"]) #home-commons > img {
+    scale: -1 1;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .home-product-photo,
-    .home-update-cover {
-      animation: home-unveil linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
+@media (width < 64rem) {
+  .home-night-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1.25rem;
+  }
+  .home-night-shade {
+    background: linear-gradient(
+      var(--background),
+      color-mix(in srgb, var(--background) 75%, transparent) 52%,
+      transparent
+    );
+  }
+  .home-night-copy {
+    padding: 0;
+  }
+  .home-night-brand {
+    justify-content: center;
+  }
+  .home-night-copy .home-heading {
+    margin-inline: auto;
+  }
+  .home-night-hand {
+    width: min(110%, 26rem);
+  }
+  #home-commons > img {
+    object-position: 68% center;
   }
 }
-@keyframes home-unveil {
-  from {
-    clip-path: inset(7% 3% 0 round var(--home-radius));
-  }
-  to {
-    clip-path: inset(0 round var(--home-radius));
-  }
+
+/* The night opens from the centre and the newsroom rises in front of it.
+   Both arcs stay inside the section padding, including at narrow widths. */
+.home-night-entry,
+.home-night-exit {
+  position: absolute;
+  inset-inline: 0;
+  width: 100%;
+  height: clamp(2rem, 6vw, 6rem);
+  pointer-events: none;
+}
+.home-night-entry {
+  top: -1px;
+  fill: var(--home-paper);
+  transform-origin: center top;
+}
+.home-night-exit {
+  bottom: -1px;
+  fill: var(--home-ground);
+  transform-origin: center bottom;
+}
+
+/* Borrow only the adjacent white space, leaving the FAQ panels and the
+   contrast of their text exactly as on the standalone surface. */
+#home-faq {
+  --faq-paper: color-mix(in srgb, var(--primary) 8%, var(--background));
+  position: relative;
+}
+#home-faq::before,
+#home-faq::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--home-space);
+  pointer-events: none;
+  background: linear-gradient(var(--home-ground), var(--faq-paper));
+}
+#home-faq::before {
+  top: 0;
+  translate: 0 -50%;
+}
+#home-faq::after {
+  z-index: 1;
+  bottom: 0;
+  translate: 0 50%;
+  rotate: 180deg;
 }

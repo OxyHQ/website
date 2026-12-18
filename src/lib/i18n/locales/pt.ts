@@ -479,7 +479,10 @@ const pt = {
     commonsIosSoonTitle: 'Em breve no iOS',
     commonsIosSoonBody:
       'O Commons ainda não está na App Store. Já está disponível no Google Play e a versão para iOS chega em breve.',
+    buildLinkTeam: 'Conheça a equipa da Oxy',
     valuesHeading: 'O que defendemos.',
+    valuesIntro:
+      'Acreditamos que deve poder escolher como usa uma aplicação e saber como foi criada.',
     valueHumanTitle: 'Design centrado nas pessoas',
     valueHumanDescription:
       'Escolha o que quer ver. No Mention, pode fixar o seu feed favorito e seguir também os seus amigos no Mastodon.',
@@ -492,16 +495,16 @@ const pt = {
     exploreAllApps: 'Explorar todas as apps',
     readManifesto: 'Ler o nosso manifesto',
     appCaptions: {
-      mention: 'Siga amigos de outras redes',
+      mention: 'Escolha o seu feed e siga amigos de outras redes.',
       allo: 'Converse em privado',
-      homiio: 'Encontre uma casa',
+      homiio: 'Procure casa e guarde os anúncios de que gosta.',
       mercaria: 'Compre e venda em segunda mão',
-      inbox: 'Organize o seu email',
+      inbox: 'Leia e responda a emails numa só caixa de entrada.',
       astro: 'Navegue em privado',
       alia: 'Escreva e pesquise com IA',
       oxyos: 'O sistema operativo da Oxy',
       wholesale: 'Organize os seus fornecedores',
-      faircoin: 'Uma moeda gerida pela comunidade',
+      faircoin: 'Envie FairCoin para outra carteira.',
     },
     appsFeaturesTitle: 'Apps que colocam as pessoas em primeiro lugar',
     appsFeaturesDescription:
@@ -511,10 +514,6 @@ const pt = {
       'A tecnologia importa mais quando dá às pessoas mais autonomia, conexão e espaço para crescerem juntas.',
     heroTitleDefault:
       'Criar um futuro em que a tecnologia capacita as pessoas\npara viverem vidas ligadas, plenas e sustentáveis.',
-    allInOneHeadingLine1: 'Construído para todos,',
-    allInOneHeadingLine2: 'não apenas para si.',
-    allInOneBody:
-      'A Oxy existe porque acreditamos que a tecnologia deve servir a humanidade, não explorá-la. Através de projetos comunitários e ferramentas com código disponível, provamos que ajudar pessoas e construir sistemas sustentáveis não são objetivos concorrentes.',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'Está tudo aqui, ao seu alcance.',

@@ -463,7 +463,9 @@ const zh = {
     commonsImageAlt: '手机上的 Commons 正在显示 Oxy 身份卡。',
     commonsIosSoonTitle: 'iOS 版即将推出',
     commonsIosSoonBody: 'Commons 尚未上架 App Store。目前可在 Google Play 下载，iOS 版本即将推出。',
+    buildLinkTeam: '认识 Oxy 团队',
     valuesHeading: '我们的坚持。',
+    valuesIntro: '你应该能自己决定如何使用一款应用，也能了解它是怎样开发的。',
     valueHumanTitle: '以人为本的设计',
     valueHumanDescription:
       '你来决定看什么。在 Mention，你可以置顶喜欢的信息流，也可以关注 Mastodon 上的朋友。',
@@ -476,16 +478,16 @@ const zh = {
     exploreAllApps: '探索所有应用',
     readManifesto: '阅读我们的宣言',
     appCaptions: {
-      mention: '跨平台关注好友',
+      mention: '选择喜欢的信息流，关注不同平台上的好友。',
       allo: '和好友私密聊天',
-      homiio: '寻找理想住处',
+      homiio: '查找住处，收藏心仪的房源。',
       mercaria: '买卖二手好物',
-      inbox: '管理电子邮件',
+      inbox: '在同一个收件箱中阅读和回复邮件。',
       astro: '注重隐私的网页浏览',
       alia: '用 AI 写作和研究',
       oxyos: 'Oxy 的操作系统',
       wholesale: '管理供应商',
-      faircoin: '由社区管理的货币',
+      faircoin: '将 FairCoin 发送到另一个钱包。',
     },
     appsFeaturesTitle: '以人为本的应用',
     appsFeaturesDescription:
@@ -493,10 +495,6 @@ const zh = {
     valuePeopleTitle: '人，才是改变的力量。',
     valuePeopleDescription: '科技真正重要，是因为它让人们拥有更多自主权、连接和共同成长的空间。',
     heroTitleDefault: '创造一个未来,让技术赋能个人\n过上连接、充实、可持续的生活。',
-    allInOneHeadingLine1: '为所有人构建,',
-    allInOneHeadingLine2: '不仅仅是为你自己。',
-    allInOneBody:
-      'Oxy 之所以存在,是因为我们相信技术应服务于人类,而不是剥削人类。通过社区驱动的项目和可获取的工具,我们证明了帮助人们和建立可持续系统并非互相竞争的目标。',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: '这里的一切，都属于你。',

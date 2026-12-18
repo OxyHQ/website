@@ -1,0 +1,123 @@
+.home-updates-spread {
+  --brief-gap: clamp(1.25rem, 2vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--home-gap) var(--layout-column-gap);
+}
+.home-update {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.875rem, 1.5vw, 1.5rem);
+  overflow-wrap: anywhere;
+  border-radius: 0.5rem;
+}
+.home-update:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 0.4rem;
+}
+.home-update .home-update-cover {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--home-radius);
+}
+.home-update h3 {
+  margin-block-start: 0.32em;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-xl);
+  line-height: var(--leading-heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  text-align: match-parent;
+}
+.home-update-lead h3 {
+  font-size: var(--text-subtitle);
+  line-height: var(--leading-title);
+  letter-spacing: -0.025em;
+}
+.home-update:is(:hover, :focus-visible) h3 {
+  color: var(--primary-text);
+}
+.home-updates-briefs .home-update {
+  grid-template-columns: minmax(0, 1fr) min(30%, 10rem);
+}
+.home-updates-briefs .home-update > :first-child {
+  grid-area: 1 / 2;
+  align-self: center;
+  border-radius: calc(var(--home-radius) * 0.55);
+}
+.home-updates-briefs > * + *,
+.home-press .home-update + .home-update {
+  margin-block-start: var(--brief-gap);
+  padding-block-start: var(--brief-gap);
+  border-block-start: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-radius: 0;
+}
+.home-press-logo {
+  justify-self: center;
+  width: min(63%, 4rem);
+  object-fit: contain;
+  opacity: 0.82;
+}
+.home-press .home-story-link {
+  margin-block-start: 0.5rem;
+}
+@media (min-width: 56rem) {
+  .home-updates-spread {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+  /* Without secondary stories the lead reads across the page, then press. */
+  .home-updates-spread:has(.home-press:only-child) > * {
+    grid-column: 1 / -1;
+  }
+  .home-updates-spread:has(.home-press:only-child) .home-update-lead {
+    grid-template-columns: subgrid;
+    align-items: center;
+    column-gap: var(--layout-column-gap);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-update h3 {
+    transition: color 200ms ease;
+  }
+  .home-update:is(:hover, :focus-visible) .home-update-cover img {
+    transform: scale(1.035);
+  }
+}
+
+/* The leading image eases into its final crop as the night scene recedes.
+   Animate scale independently from the hover transform. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-update-lead .home-update-cover {
+      view-timeline-name: --cover;
+    }
+    .home-update-lead img {
+      animation: home-cover-settle linear both;
+      animation-timeline: --cover;
+      animation-range: entry 0% cover 48%;
+    }
+    .home-updates-briefs > * {
+      animation: home-brief-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+@keyframes home-cover-settle {
+  from {
+    scale: 1.085;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes home-brief-settle {
+  from {
+    translate: 0 1.75rem;
+  }
+  to {
+    translate: none;
+  }
+}

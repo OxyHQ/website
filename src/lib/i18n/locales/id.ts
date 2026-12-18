@@ -487,7 +487,10 @@ const id: Translations = {
     commonsIosSoonTitle: 'Segera hadir di iOS',
     commonsIosSoonBody:
       'Commons belum tersedia di App Store. Aplikasinya sudah ada di Google Play dan versi iOS segera menyusul.',
+    buildLinkTeam: 'Kenali tim Oxy',
     valuesHeading: 'Prinsip kami.',
+    valuesIntro:
+      'Anda seharusnya bisa memilih cara menggunakan aplikasi dan melihat bagaimana aplikasi itu dibuat.',
     valueHumanTitle: 'Desain yang mengutamakan manusia',
     valueHumanDescription:
       'Anda menentukan apa yang ingin dilihat. Di Mention, Anda bisa menyematkan linimasa favorit dan mengikuti teman di Mastodon.',
@@ -500,16 +503,16 @@ const id: Translations = {
     exploreAllApps: 'Jelajahi semua aplikasi',
     readManifesto: 'Baca manifesto kami',
     appCaptions: {
-      mention: 'Ikuti teman di berbagai jejaring',
+      mention: 'Pilih linimasa dan ikuti teman dari berbagai jejaring.',
       allo: 'Kirim pesan pribadi ke teman',
-      homiio: 'Temukan tempat tinggal',
+      homiio: 'Cari tempat tinggal dan simpan hunian yang Anda suka.',
       mercaria: 'Jual beli barang bekas',
-      inbox: 'Kelola email Anda',
+      inbox: 'Baca dan balas email dari satu kotak masuk.',
       astro: 'Jelajahi web dengan privasi terjaga',
       alia: 'Menulis dan meneliti dengan AI',
       oxyos: 'Sistem operasi dari Oxy',
       wholesale: 'Kelola pemasok Anda',
-      faircoin: 'Mata uang yang dikelola komunitas',
+      faircoin: 'Kirim FairCoin ke dompet lain.',
     },
     appsFeaturesTitle: 'Aplikasi yang mengutamakan manusia',
     appsFeaturesDescription:

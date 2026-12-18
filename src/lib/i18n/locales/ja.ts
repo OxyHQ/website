@@ -479,7 +479,10 @@ const ja = {
     commonsIosSoonTitle: 'iOS版は近日公開',
     commonsIosSoonBody:
       'Commons はまだ App Store にありません。Google Play では公開中で、iOS 版も近日中に登場します。',
+    buildLinkTeam: 'Oxy のチームを紹介',
     valuesHeading: '私たちが大切にしていること。',
+    valuesIntro:
+      'アプリの使い方は自分で選べて、どのように作られたかも確認できるべきだと考えています。',
     valueHumanTitle: '人を中心に考えるデザイン',
     valueHumanDescription:
       '何を読むかはあなたが決められます。Mention ではお気に入りのフィードを固定したり、Mastodon の友だちをフォローしたりできます。',
@@ -492,16 +495,16 @@ const ja = {
     exploreAllApps: 'すべてのアプリを見る',
     readManifesto: 'マニフェストを読む',
     appCaptions: {
-      mention: 'SNS を越えて友だちをフォロー',
+      mention: 'フィードを選んで、ほかのSNSの友だちもフォローできます。',
       allo: '友だちとプライベートチャット',
-      homiio: '新しい住まいを探す',
+      homiio: '住まいを探して、気になる物件を保存できます。',
       mercaria: '中古品を売り買いする',
-      inbox: 'メールを整理する',
+      inbox: 'ひとつの受信トレイでメールを読んで返信できます。',
       astro: 'プライバシーを守ってウェブを閲覧',
       alia: 'AI で文章作成や調べもの',
       oxyos: 'Oxy のオペレーティングシステム',
       wholesale: '仕入れ先を管理する',
-      faircoin: 'コミュニティが運営する通貨',
+      faircoin: '別のウォレットにFairCoinを送れます。',
     },
     appsFeaturesTitle: '人を第一に考えるアプリ',
     appsFeaturesDescription:
@@ -511,10 +514,6 @@ const ja = {
       'テクノロジーは、人々により多くの主体性とつながり、共に成長する余白を与えてこそ意味を持ちます。',
     heroTitleDefault:
       'テクノロジーが個人を支え、\nつながり、満たされ、持続可能な人生を送れる未来を創る。',
-    allInOneHeadingLine1: '自分のためだけでなく、',
-    allInOneHeadingLine2: 'みんなのために作る。',
-    allInOneBody:
-      'Oxyは、テクノロジーが人間を搾取するのではなく、人間に奉仕するべきだと信じているからこそ存在します。コミュニティ主導のプロジェクトと利用可能なツールを通じて、人々を助けることと持続可能なシステムを築くことは、決して相反する目標ではないと証明します。',
 
     // ── The falling-tag card (HomeTagPhysics) ──────────────
     tagsHeading: 'ここにあるすべてが、あなたのものです。',

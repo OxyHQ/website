@@ -523,11 +523,6 @@ export default function Navbar({
   const banner = siteSettings?.banner;
   const dropdownLabels = useMemo(() => dropdowns.map((d) => d.label), [dropdowns]);
 
-  const scrollY = useSyncExternalStore(
-    subscribeScrollY,
-    getScrollYSnapshot,
-    getScrollYServerSnapshot,
-  );
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -862,7 +857,6 @@ export default function Navbar({
   const activeHeight = activeDropdown ? panelHeights[activeDropdown] : undefined;
   const easing = 'cubic-bezier(0.65,0,0.35,1)';
 
-  const scrolled = scrollY > 50;
   // Keep the announcement at its natural height inside a shrinking grid row.
   // Measure the content, never the part that remains visible after scrolling.
   const [bannerHeight, setBannerHeight] = useState<number | null>(null);
@@ -874,11 +868,20 @@ export default function Navbar({
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  const bannerOffset = !bannerVisible
-    ? 0
-    : bannerHeight === null
-      ? null
-      : Math.max(0, bannerHeight - Math.max(0, scrollY));
+  // Both snapshots use the same scroll listener. Once the banner is gone,
+  // only crossing the transparency threshold can trigger another nav render.
+  const scrolled = useSyncExternalStore(
+    subscribeScrollY,
+    () => Boolean(transparent && !transparentOnScroll && getScrollYSnapshot() > 50),
+    () => false,
+  );
+  const bannerRange = bannerVisible ? bannerHeight : 0;
+  const bannerScroll = useSyncExternalStore(
+    subscribeScrollY,
+    () => Math.min(bannerRange ?? 0, Math.max(0, getScrollYSnapshot())),
+    getScrollYServerSnapshot,
+  );
+  const bannerOffset = bannerRange === null ? null : bannerRange - bannerScroll;
 
   // The frame, nav, and sticky page controls all consume this same inset.
   // Before measurement CSS supplies the full height for the first paint.
