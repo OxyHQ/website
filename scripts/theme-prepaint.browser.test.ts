@@ -64,8 +64,13 @@ async function checkOpening(page: Page, url: string) {
     return prepaint;
   } finally {
     release();
-    await page.unroute(entry);
-    await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
+    // Removing a stalled handler immediately also continues the request.
+    // Wait for the entry to run before removing its interception.
+    try {
+      await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
+    } finally {
+      await page.unroute(entry);
+    }
     await page.locator('#root h1').first().waitFor({ state: 'attached' });
     invariant(
       (await page.locator('html[data-site-boot]').count()) === 0,
