@@ -1,4 +1,5 @@
 import BridgeLayout from '../components/faircoin/bridge/BridgeLayout';
+import WagmiAppProvider from '../components/faircoin/WagmiAppProvider';
 import UnwrapApp from '../components/faircoin/unwrap/UnwrapApp';
 
 const SEO_TITLE = 'Redeem WFAIR back to FairCoin';
@@ -8,7 +9,9 @@ const SEO_DESCRIPTION =
 export default function FairCoinUnwrapPage() {
   return (
     <BridgeLayout title={SEO_TITLE} description={SEO_DESCRIPTION} canonicalPath="/faircoin/unwrap">
-      <UnwrapApp />
+      <WagmiAppProvider>
+        <UnwrapApp />
+      </WagmiAppProvider>
     </BridgeLayout>
   );
 }

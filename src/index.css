@@ -208,7 +208,7 @@ body {
 
 /* Only slow loads need a cue. A fast handoff removes this with the opening
  * surface, without waiting for a timer or adding a second animation. */
-[data-site-opening]:not(.faircoin-editorial, .oxy-ecosystem)::after {
+[data-site-opening]:not(.faircoin-editorial, .faircoin-editorial-green, .oxy-ecosystem)::after {
   content: "";
   width: 2rem;
   height: 2rem;

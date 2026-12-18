@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Navbar from '../../layout/Navbar';
 import Footer from '../../layout/Footer';
 import SEO, { type SEOProps } from '../../SEO';
-import WagmiAppProvider from '../WagmiAppProvider';
+import { BrandScope } from '../../../theme/BrandScope';
 import { isFairCoinHost } from '../../../lib/host';
 import {
   useFairCoinDropdowns,
@@ -17,10 +17,10 @@ import {
 
 type BridgeLayoutProps = Pick<SEOProps, 'title' | 'description' | 'canonicalPath'> & {
   children: ReactNode;
+  editorial?: boolean;
 };
 
-// Keep the wallet provider inside the two lazy routes that use the bridge.
-export default function BridgeLayout({ children, ...seo }: BridgeLayoutProps) {
+export default function BridgeLayout({ children, editorial = false, ...seo }: BridgeLayoutProps) {
   const onFairCoinHost = isFairCoinHost();
   const navbarBrand = useFairCoinNavbarBrand();
   const dropdowns = useFairCoinDropdowns();
@@ -31,30 +31,35 @@ export default function BridgeLayout({ children, ...seo }: BridgeLayoutProps) {
   const footerLegalLinks = useFairCoinFooterLegalLinks();
   const footerCopyright = useFairCoinFooterCopyright();
 
-  const rootClass = `faircoin-surface${onFairCoinHost ? ' faircoin-theme' : ''} flex min-h-screen max-w-screen flex-col overflow-x-clip bg-background`;
+  const surface = editorial
+    ? 'faircoin-editorial'
+    : `faircoin-surface${onFairCoinHost ? ' faircoin-theme' : ''}`;
+  const rootClass = `${surface} flex min-h-screen max-w-screen flex-col overflow-x-clip bg-background`;
 
   return (
-    <div className={rootClass}>
-      <SEO {...seo} />
-      <Navbar
-        brand={navbarBrand}
-        customDropdowns={dropdowns}
-        customNavLinks={simpleNavLinks}
-        ctaButtons={ctaButtons}
-        hideAuth={onFairCoinHost}
-        hideBanner={onFairCoinHost}
-        hideLocalePicker={onFairCoinHost}
-      />
-      <main className="flex-1">
-        <WagmiAppProvider>{children}</WagmiAppProvider>
-      </main>
-      <Footer
-        brand={footerBrand}
-        columns={footerColumns}
-        socialLinks={onFairCoinHost ? [] : undefined}
-        legalLinks={footerLegalLinks}
-        copyright={footerCopyright}
-      />
-    </div>
+    <BrandScope className={editorial ? surface : ''}>
+      <div className={rootClass}>
+        <SEO {...seo} />
+        <Navbar
+          transparent={editorial}
+          transparentOn={editorial ? 'light' : undefined}
+          brand={navbarBrand}
+          customDropdowns={dropdowns}
+          customNavLinks={simpleNavLinks}
+          ctaButtons={ctaButtons}
+          hideAuth={onFairCoinHost}
+          hideBanner={onFairCoinHost}
+          hideLocalePicker={onFairCoinHost}
+        />
+        <main className="flex-1">{children}</main>
+        <Footer
+          brand={footerBrand}
+          columns={footerColumns}
+          socialLinks={onFairCoinHost ? [] : undefined}
+          legalLinks={footerLegalLinks}
+          copyright={footerCopyright}
+        />
+      </div>
+    </BrandScope>
   );
 }

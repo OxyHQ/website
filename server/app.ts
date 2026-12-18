@@ -58,6 +58,7 @@ import adminAccessRouter from './routes/adminAccess.js';
 import intercomRouter from './routes/intercom.js';
 import salesRouter from './routes/sales.js';
 import createFaircoinApplicationsRouter from './routes/faircoinApplications.js';
+import { createFaircoinBridgeRouter } from './routes/faircoinBridge.js';
 
 /**
  * The HTTP application: middleware order, routes and error handlers, without
@@ -161,6 +162,7 @@ export function createApp(options: AppOptions): express.Express {
   app.use(express.json({ limit: '5mb' }));
 
   // API routes
+  app.use('/api/faircoin/bridge', createFaircoinBridgeRouter());
   app.use('/api/pages', pagesRouter);
   app.use('/api/navigation', navigationRouter);
   app.use('/api/footer', footerRouter);
