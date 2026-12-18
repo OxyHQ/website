@@ -56,9 +56,9 @@ const BRANDS: Record<SeoBrand, BrandIdentity> = {
     origin: 'https://fairco.in',
     siteName: 'FairCoin',
     fallbackOgImage: socialCoverPath('faircoin'),
-    fallbackTitle: 'FairCoin, community run cryptocurrency',
+    fallbackTitle: 'FairCoin (Fair Coin) — Ethical, Community-Run Digital Currency',
     fallbackDescription:
-      'FairCoin is a community run cryptocurrency. Decentralized, fair, free of speculation. Hybrid PoW and PoS, capped at 33M coins. Wallets, masternodes, explorer and an optional Base bridge.',
+      'FairCoin (Fair Coin) is an ethical, community-run digital currency for everyday exchange and local economies. Explore the network and manage coins with FAIRWallet.',
   },
 };
 
@@ -107,6 +107,8 @@ const OXY_BRAND_ORIGINS = [
   'https://alia.onl',
   'https://mercaria.co',
   'https://syra.fm',
+  'https://clarity.surf',
+  'https://willo.sh',
 ];
 
 /** The hub node every Oxy product refers to by `@id`. */
@@ -148,6 +150,11 @@ export function buildSiteIdentity(host?: string | null): Record<string, unknown>
     name: siteName,
     url,
     ...(brand === 'oxy' ? { publisher: { '@id': `${url}#organization` } } : {}),
+    ...(brand === 'faircoin'
+      ? {
+          alternateName: ['Fair Coin'],
+        }
+      : {}),
   };
   // FairCoin is a community-run currency; do not invent a legal organization
   // or inherit Oxy's social accounts just because both hosts share a build.
