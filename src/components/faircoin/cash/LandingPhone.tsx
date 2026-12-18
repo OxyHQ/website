@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { useTranslation } from '../../../lib/i18n';
-import { WalletGlyph } from './FairWalletGlyph';
+import { PhoneFrame } from '../../brand/PhoneFrame';
 import {
   WalletHome,
   WalletLock,
@@ -32,7 +32,7 @@ export default function LandingPhone({
   const visible = useInView(inner, { amount: 0.65 });
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState(0);
-  const [frame, setFrame] = useState({ scale: 1, height: 844 });
+  const [frame, setFrame] = useState({ scale: 1, height: 788 });
   useEffect(() => {
     const element = inner.current;
     if (!element) return;
@@ -53,38 +53,25 @@ export default function LandingPhone({
   }, [visible, reduce, paused, screen]);
   const send = screen === 'send' || (screen === 'wallet' && phase === 2);
   return (
-    <div
+    <PhoneFrame
       ref={phoneRef}
       data-faircoin-phone={screen}
       aria-hidden="true"
-      className="fairwallet-app-demo relative aspect-[0.462] w-full overflow-hidden rounded-[44px] border-[5px] border-foreground/15 bg-background text-foreground"
+      className="fairwallet-app-demo"
+      screenClassName="flex flex-col bg-background text-start text-foreground"
+      statusLabel={t('faircoinDemo.demoBadge')}
     >
-      <div ref={inner} className="absolute inset-0 overflow-hidden">
+      <div ref={inner} className="relative min-h-0 flex-1 overflow-hidden">
         <div
           className="fairwallet-demo absolute top-0 left-0 flex w-[390px] origin-top-left flex-col bg-background text-foreground"
           style={{ height: frame.height, transform: `scale(${frame.scale})` }}
         >
-          <div className="relative flex h-11 shrink-0 items-center justify-between px-7 text-[13px] font-semibold">
-            <span>
-              9:41{' '}
-              <span className="ml-1 text-[9px] font-medium text-muted-foreground">
-                {t('faircoinDemo.demoBadge')}
-              </span>
-            </span>
-            <span className="absolute left-1/2 top-3 h-[18px] w-[96px] -translate-x-1/2 rounded-full bg-foreground/10" />
-            <span className="flex items-center gap-1">
-              <WalletGlyph name="signal" size={15} />
-              <WalletGlyph name="wifi" size={15} />
-              <WalletGlyph name="battery" size={20} />
-            </span>
-          </div>
-          <div className="relative min-h-0 flex-1 overflow-hidden">
+          <div className="min-h-0 flex-1 overflow-hidden">
             <WalletHome activity={phase !== 1 || screen !== 'wallet'} />
-            <WalletNavigation />
-            {screen === 'pockets' && <WalletPockets />}
-            {screen === 'security' && <WalletLock filled={reduce || paused ? 3 : phase} />}
           </div>
-          <span className="pointer-events-none absolute bottom-1.5 left-1/2 h-1 w-[110px] -translate-x-1/2 rounded-full bg-foreground/40" />
+          <WalletNavigation />
+          {screen === 'pockets' && <WalletPockets />}
+          {screen === 'security' && <WalletLock filled={reduce || paused ? 3 : phase} />}
           <AnimatePresence initial={false}>
             {send && (
               <motion.div
@@ -109,6 +96,6 @@ export default function LandingPhone({
           </AnimatePresence>
         </div>
       </div>
-    </div>
+    </PhoneFrame>
   );
 }

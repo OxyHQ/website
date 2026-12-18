@@ -1,0 +1,176 @@
+.company-story {
+  --story-space: clamp(3.5rem, 7vw, 7rem);
+  --story-gap: var(--layout-column-gap);
+  overflow-wrap: anywhere;
+}
+.company-story :is(section, figure)[id] {
+  scroll-margin-block-start: var(--site-header-occlusion-bottom);
+}
+.company-story :is(button, a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.company-opening,
+.company-founder,
+.company-chapter {
+  display: grid;
+  align-items: center;
+  gap: var(--story-gap);
+  padding-block: var(--story-space);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.company-opening {
+  padding-block: clamp(2.5rem, 5vw, 6rem);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+.company-opening .oxy-display {
+  font-size: min(var(--text-hero), clamp(3rem, 7vw, 5.75rem));
+}
+.company-opening .oxy-copy {
+  max-width: 44ch;
+}
+.company-emblem {
+  width: min(100%, 30rem);
+  justify-self: center;
+}
+.company-opening .oxy-actions {
+  gap: 0.625rem 1.5rem;
+}
+.company-link,
+.company-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  line-height: var(--leading-label);
+}
+.company-primary {
+  background: var(--foreground);
+  color: var(--background);
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  text-align: center;
+}
+.company-primary:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.company-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.company-chapter {
+  align-items: start;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+.company-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--story-gap);
+}
+.company-figures a {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+.company-figures a:hover {
+  color: var(--primary-text);
+}
+.company-figures svg {
+  flex-shrink: 0;
+}
+.company-history {
+  padding-block: var(--story-space);
+}
+.company-years {
+  margin-top: var(--oxy-action-gap);
+  display: flex;
+  gap: 0.25rem;
+  justify-content: space-between;
+}
+.company-years button,
+.company-step {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  border-radius: 999px;
+  padding-inline: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.company-years button[aria-current="date"],
+.company-step:enabled {
+  color: var(--foreground);
+  background: var(--background);
+}
+.company-years button:hover,
+.company-step:enabled:hover {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.company-step:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.company-events {
+  display: grid;
+}
+.company-events article {
+  grid-area: 1 / 1;
+}
+.company-events [aria-hidden="true"] {
+  visibility: hidden;
+}
+@media (max-width: 63.99rem) {
+  .company-years {
+    display: none;
+  }
+}
+@media (max-width: 51.99rem) {
+  .company-opening,
+  .company-founder,
+  .company-chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .company-opening {
+    text-align: center;
+    gap: 1rem;
+    padding-block-start: var(--story-space);
+  }
+  .company-opening .oxy-copy {
+    margin-inline: auto;
+  }
+  .company-opening .oxy-actions {
+    justify-content: center;
+  }
+  .company-emblem {
+    width: min(64vw, 16rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .company-events [aria-hidden="false"] {
+    animation: company-event 450ms var(--oxy-ease-out);
+  }
+  .company-story :is(.company-primary, .company-years button, .company-step) {
+    transition:
+      color var(--oxy-motion-quick),
+      background var(--oxy-motion-quick);
+  }
+}
+@keyframes company-event {
+  from {
+    opacity: 0;
+    translate: 0 0.625rem;
+  }
+}
+.company-history .company-chapter {
+  padding-block: var(--oxy-action-gap) 0;
+}
+.company-story:dir(rtl) :is(.company-primary, .company-link, .company-step, .company-figures) svg {
+  scale: -1 1;
+}

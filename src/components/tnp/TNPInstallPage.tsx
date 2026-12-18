@@ -29,7 +29,7 @@ export default function TNPInstallContent() {
             The Network Protocol
           </Link>
           <h1 className="oxy-display mt-5">Install TNP</h1>
-          <p className="oxy-copy mt-6 text-muted-foreground">
+          <p className="oxy-copy mt-(--oxy-heading-gap) text-muted-foreground">
             Use .ox addresses in your browser and other apps on this computer.
           </p>
         </div>

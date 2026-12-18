@@ -158,61 +158,44 @@ try {
         'false',
     );
     await page.clock.runFor(100);
-    const cards = () =>
-      bridge.locator('[data-bridge-card]').evaluateAll((els) =>
-        els.map((el) => {
-          const rect = el.getBoundingClientRect();
-          return {
-            x: rect.x,
-            y: rect.y,
-            w: rect.width,
-            h: rect.height,
-            transform: getComputedStyle(el).transform,
-          };
-        }),
-      );
-    const start = await cards();
-    const sceneBounds = await bridge.boundingBox();
-    assert(sceneBounds);
-    const sceneCenter = sceneBounds.y + sceneBounds.height / 2;
-    const centralCard = start
-      .map((card, index) => ({ ...card, index }))
-      .filter((card) => Math.abs(card.y + card.h / 2 - sceneCenter) < sceneBounds.height * 0.2)
-      .sort((a, b) => b.w * b.h - a.w * a.h)[0];
-    assert(centralCard, `${width}: a front card must be visible near the scene center`);
-    // Follow the largest central face briefly, before it can wrap outside the crop.
-    await page.clock.runFor(400);
-    const advancing = await cards();
-    const nextCard = advancing[centralCard.index];
-    const upwardTravel =
-      (centralCard.y + centralCard.h / 2 - (nextCard.y + nextCard.h / 2)) / sceneBounds.height;
+    const endpoints = bridge.locator('[data-bridge-endpoints]');
+    assert.deepEqual(await endpoints.locator('span').allTextContents(), ['FAIR', 'WFAIR']);
+    const crossing = bridge.locator('[data-bridge-landscape]');
+    const labels = await endpoints.boundingBox();
+    const track = await crossing.boundingBox();
+    assert(labels && track && track.height > 0 && track.width > 0);
+    assert(labels.y + labels.height <= track.y, `${width}: labels must stay clear of the coin`);
+    // The SVG receives the same progress as WebGL and remains measurable on
+    // machines without a GPU. Read its pan in units of the scene width.
+    const pan = () =>
+      crossing.evaluate((stage) => {
+        const relief = stage.querySelector('svg');
+        if (!relief || !stage.querySelector('canvas')) throw new Error('Missing bridge artwork');
+        const bounds = stage.getBoundingClientRect();
+        return (relief.getBoundingClientRect().left - bounds.left) / bounds.width;
+      });
+    const start = await pan();
+    assert(start < -0.15, `${width}: coin should start on the FAIR side`);
+    await page.clock.runFor(1900);
+    const outbound = await pan();
+    assert(Math.abs(outbound) < 0.025, `${width}: coin should cross the centre`);
+    await page.clock.runFor(2000);
+    const far = await pan();
+    assert(far > 0.15, `${width}: coin should reach WFAIR`);
+    await page.clock.runFor(200);
+    assert(Math.abs((await pan()) - far) < 0.01, `${width}: turn should ease before returning`);
+    await page.clock.runFor(1800);
     assert(
-      upwardTravel > 0.07 && upwardTravel < 0.13,
-      `${width}: central card must move upward at the source cadence; moved ${upwardTravel}`,
+      Math.abs((await pan()) - outbound) < 0.025,
+      `${width}: coin should retrace the crossing`,
     );
     await page.clock.runFor(2100);
-    const middle = await cards();
-    assert(
-      middle.some((card) => card.transform.startsWith('matrix3d(')),
-      'Cards must turn in perspective',
-    );
-    assert(
-      middle.some((card, index) => Math.abs(card.y - start[index].y) > 20),
-      'Cards must move through the scene',
-    );
-    await page.clock.runFor(2500);
-    const end = await cards();
-    for (const [index, card] of end.entries()) {
-      assert(
-        Math.abs(card.y - start[index].y) < 5,
-        `${width}: card ${index} must loop at the same position`,
-      );
-    }
+    assert(Math.abs((await pan()) - start) < 0.01, `${width}: round trip must loop at the origin`);
 
-    // This scene moves continuously, so a stopped frame cannot pass by landing
-    // on one of the long static holds in the payment or pockets sequences.
+    // Check the moving portion of the cycle, away from the two slow turns.
+    await page.clock.runFor(1100);
     const frameSnapshot = () =>
-      bridge.evaluate((el) =>
+      crossing.evaluate((el) =>
         [...el.querySelectorAll('[style]')].map((node) => node.getAttribute('style')).join('|'),
       );
     await bridge.getByRole('button', { name: 'Pause bridge animation', exact: true }).click();
@@ -273,14 +256,17 @@ try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.clock.runFor(100);
     const frozen = await send.innerHTML();
+    const frozenBridge = await frameSnapshot();
     await page.clock.runFor(3000);
     assert.equal(await send.innerHTML(), frozen, 'Reduced motion must stop the whole timeline');
     assert.equal(await send.locator('button').count(), 0);
+    assert.equal(await bridge.locator('button').count(), 0);
+    assert.equal(await frameSnapshot(), frozenBridge, 'Reduced motion must keep the bridge still');
     assert.deepEqual(errors, []);
     await page.close();
   }
   console.log(
-    'PASS: complete wallet cycles at desktop/mobile; balance/portrait handoff, circular avatars, opaque notification transitions and hidden wraps, perspective card loops, pause/offscreen continuity and live reduced motion.',
+    'PASS: complete wallet cycles at desktop/mobile; balance/portrait handoff, circular avatars, opaque notification transitions and hidden wraps, the FAIR/WFAIR round trip, pause/offscreen continuity and live reduced motion.',
   );
 } finally {
   await browser.close();

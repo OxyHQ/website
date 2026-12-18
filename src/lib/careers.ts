@@ -28,6 +28,36 @@ export type CareerJob = Pick<
 /** The group a role is listed under when its listing names no category. */
 export const DEFAULT_CAREER_TEAM = 'Open roles';
 
+export interface JobListing {
+  title: string;
+  team: string;
+  location: string;
+  employment?: string;
+  href: string;
+}
+
+function searchText(value: string): string {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+export function filterCareerJobs(
+  jobs: JobListing[],
+  query: string,
+  team: string,
+  location: string,
+): JobListing[] {
+  const terms = searchText(query).split(/\s+/).filter(Boolean);
+  return jobs.filter((job) => {
+    if (team && team !== job.team) return false;
+    if (location && location !== job.location) return false;
+    if (!terms.length) return true;
+    const fields = [job.title, job.location, job.employment];
+    if (job.team !== DEFAULT_CAREER_TEAM) fields.push(job.team);
+    const text = searchText(fields.join(' '));
+    return terms.every((term) => text.includes(term));
+  });
+}
+
 export function careerJobPath(job: Pick<CareerJob, 'id'>): string {
   return `/company/careers/${encodeURIComponent(job.id)}`;
 }

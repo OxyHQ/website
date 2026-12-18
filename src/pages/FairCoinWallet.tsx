@@ -24,7 +24,7 @@ import {
  * questions, related features and live network statistics.
  */
 export default function FairCoinWalletPage() {
-  const [darkHeader, setDarkHeader] = useState(false);
+  const [darkHeader, setDarkHeader] = useState(true);
   const onFairCoinHost = isFairCoinHost();
   const navbarBrand = useFairCoinNavbarBrand();
   const dropdowns = useFairCoinDropdowns();
@@ -37,7 +37,7 @@ export default function FairCoinWalletPage() {
   const { seo } = useFairCoinCopy();
 
   const rootClass =
-    'faircoin-editorial flex min-h-screen max-w-screen flex-col overflow-x-clip pb-24 lg:pb-0 bg-card text-foreground';
+    'faircoin-editorial flex min-h-screen max-w-screen flex-col overflow-x-clip bg-card text-foreground';
 
   return (
     <BrandScope className={rootClass}>
@@ -49,7 +49,7 @@ export default function FairCoinWalletPage() {
         />
         <Navbar
           transparent
-          transparentOnScroll
+          transparentOnScroll={darkHeader}
           transparentOn={darkHeader ? 'dark' : 'light'}
           brand={navbarBrand}
           customDropdowns={dropdowns}

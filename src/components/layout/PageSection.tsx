@@ -39,14 +39,14 @@ const TONE: Record<Tone, string> = {
 /*
  * `wide` is the default: it delegates width + horizontal padding to the
  * site-global `.container` class (`--layout-max-width` frame with a
- * breakpoint-driven `--layout-gutter`). The narrower `prose` and `narrow`
+ * fluid `--layout-gutter`). The narrower `prose` and `narrow`
  * variants keep their explicit max-widths so callers can still constrain
  * legibility-critical content (article bodies, sub-headings) below the
  * container width.
  */
 const WIDTH: Record<Width, string> = {
-  prose: 'mx-auto w-full max-w-2xl px-[var(--layout-gutter)]',
-  narrow: 'mx-auto w-full max-w-3xl px-[var(--layout-gutter)]',
+  prose: 'mx-auto w-full max-w-2xl px-[min(var(--layout-gutter),2rem)]',
+  narrow: 'mx-auto w-full max-w-3xl px-[min(var(--layout-gutter),2rem)]',
   wide: 'container',
   full: '',
 };

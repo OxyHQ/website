@@ -1,6 +1,8 @@
 /* Composition and motion. Every colour comes from Bloom. Content remains
    visible without JS or view-timeline support. */
 :root {
+  --oxy-heading-gap: clamp(1rem, 1.5vw, 1.5rem);
+  --oxy-action-gap: clamp(1.5rem, 2.25vw, 2rem);
   --oxy-motion-quick: 160ms;
   --oxy-motion-enter: 600ms;
   --oxy-motion-scene: 900ms;
@@ -27,6 +29,21 @@
   max-width: 42rem;
   font-size: var(--text-intro);
   line-height: var(--leading-body);
+}
+.oxy-actions,
+.ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-block-start: var(--oxy-action-gap);
+}
+.oxy-actions > :is(a, button),
+.ai-actions > :is(a, button) {
+  max-width: 100%;
+  height: auto;
+  min-height: 2.75rem;
+  white-space: normal;
 }
 .oxy-eyebrow {
   font-size: var(--text-sm);

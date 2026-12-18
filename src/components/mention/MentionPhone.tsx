@@ -3,31 +3,14 @@ import { motion, useMotionValue, useTransform, type MotionValue } from 'framer-m
 import { useTheme } from '@oxy.so/bloom/theme';
 import { RiSearchLine } from '@oxy.so/bloom/icons/RiSearchLine';
 import { RiQuillPenLine } from '@oxy.so/bloom/icons/RiQuillPenLine';
-import { RiWifiLine } from '@oxy.so/bloom/icons/RiWifiLine';
 import { MenuIcon } from '@oxy.so/bloom/icons/MenuIcon';
 import { recipeStyle } from '../brand/recipe-style';
-import phoneFrame from '../../assets/mention/phone.png';
+import { PhoneFrame } from '../brand/PhoneFrame';
 import { MENTION_POSTS, profiles } from './data';
 import MentionPostCard from './MentionPostCard';
 import { Clips, WatchVideo } from './MentionFilms';
 import SocialStory from './SocialStory';
 import type { useMentionEntrance } from './useMentionEntrance';
-
-function PhoneStatus() {
-  return (
-    <div className="mention-status">
-      <span>9:41</span>
-      <div>
-        <i />
-        <i />
-        <i />
-        <i />
-        <RiWifiLine fill="currentColor" />
-        <b />
-      </div>
-    </div>
-  );
-}
 
 function HomeBar({ offset, animate }: { offset: MotionValue<number>; animate: boolean }) {
   const bar = useRef<HTMLDivElement>(null);
@@ -122,9 +105,8 @@ export default function MentionPhone({
   }, [animate, distance]);
 
   return (
-    <motion.div
+    <PhoneFrame
       data-mention-phone
-      dir="ltr"
       lang="en"
       data-sample-content
       className="mention-device"
@@ -132,72 +114,59 @@ export default function MentionPhone({
       tabIndex={-1}
       aria-label="Mention on mobile. Sample posts, a video in Watch, a question for Alia, translation, coauthors, a Fediverse thread and Clips."
       style={{ transform: animate ? device : 'none' }}
+      screenClassName="mention-display"
+      screenStyle={recipeStyle('blue', isDark ? 'dark' : 'light')}
+      overlay={<Clips progress={progress} animate={animate} />}
+      bezelOpacity={bezel}
     >
-      <div
-        className="mention-display"
-        aria-hidden="true"
-        style={recipeStyle('blue', isDark ? 'dark' : 'light')}
-      >
-        <PhoneStatus />
-        <div className="mention-toolbar">
-          <span className="mention-glass">
-            <MenuIcon fill="currentColor" />
-          </span>
-          <span className="mention-glass">
-            <RiSearchLine fill="currentColor" />
-          </span>
-          <motion.i
-            ref={toolbarMark}
-            className="mention-symbol"
-            style={{ opacity: animate ? docked : 1 }}
-          />
-          <span className="mention-glass">Ask Alia</span>
-        </div>
-        <div className="mention-viewport" ref={screen}>
-          <motion.div ref={feed} data-mention-posts style={animate ? { y } : undefined}>
-            <div className="mention-prompt">
-              <img src={profiles.nate.avatar} alt="" />
-              What's new?
-              <i className="mention-attach" />
-            </div>
-            {MENTION_POSTS.map((post) => (
-              <MentionPostCard key={post.time} post={post} />
-            ))}
-          </motion.div>
-          <motion.div
-            className="mention-feed-head"
-            style={{ transform: animate ? tabs : manualTabs }}
-          >
-            <div className="mention-stories">
-              <span>
-                <img src={profiles.nate.avatar} alt="" />
-                Your story
-              </span>
-            </div>
-            <div className="mention-tabs">
-              <span>For You</span>
-              <span>Following</span>
-              <span>Trending</span>
-              <span>Discover</span>
-              <span>Mutuals</span>
-            </div>
-          </motion.div>
-        </div>
-        <HomeBar offset={y} animate={animate} />
-        <motion.div className="mention-watch-backdrop" style={{ opacity: cover }} />
-        <WatchVideo progress={progress} animate={animate} feed={feed} />
-        <SocialStory progress={progress} />
+      <div className="mention-toolbar">
+        <span className="mention-glass">
+          <MenuIcon fill="currentColor" />
+        </span>
+        <span className="mention-glass">
+          <RiSearchLine fill="currentColor" />
+        </span>
+        <motion.i
+          ref={toolbarMark}
+          className="mention-symbol"
+          style={{ opacity: animate ? docked : 1 }}
+        />
+        <span className="mention-glass">Ask Alia</span>
       </div>
-      <Clips progress={progress} animate={animate}>
-        <PhoneStatus />
-      </Clips>
-      <motion.img
-        className="mention-bezel"
-        style={{ opacity: bezel }}
-        src={phoneFrame}
-        alt=""
-        draggable={false}
-      />
-    </motion.div>
+      <div className="mention-viewport" ref={screen}>
+        <motion.div ref={feed} data-mention-posts style={animate ? { y } : undefined}>
+          <div className="mention-prompt">
+            <img src={profiles.nate.avatar} alt="" />
+            What's new?
+            <i className="mention-attach" />
+          </div>
+          {MENTION_POSTS.map((post) => (
+            <MentionPostCard key={post.time} post={post} />
+          ))}
+        </motion.div>
+        <motion.div
+          className="mention-feed-head"
+          style={{ transform: animate ? tabs : manualTabs }}
+        >
+          <div className="mention-stories">
+            <span>
+              <img src={profiles.nate.avatar} alt="" />
+              Your story
+            </span>
+          </div>
+          <div className="mention-tabs">
+            <span>For You</span>
+            <span>Following</span>
+            <span>Trending</span>
+            <span>Discover</span>
+            <span>Mutuals</span>
+          </div>
+        </motion.div>
+      </div>
+      <HomeBar offset={y} animate={animate} />
+      <motion.div className="mention-watch-backdrop" style={{ opacity: cover }} />
+      <WatchVideo progress={progress} animate={animate} feed={feed} />
+      <SocialStory progress={progress} />
+    </PhoneFrame>
   );
 }

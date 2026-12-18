@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import Button from '../cash/FairCoinButton';
 import { fc } from '../../../lib/faircoin-links';
-import '../cash/fonts.css';
 
 interface BuyShellProps {
   title: string;
@@ -24,10 +23,10 @@ export default function BuyShell({
   return (
     <div
       data-faircoin-buy
-      className="faircoin-editorial mx-auto max-w-[2600px] bg-card text-foreground [font-family:'FairCoin_Editorial',sans-serif] [--buy-banner-height:0px] [body:has(.site-banner)_&]:[--buy-banner-height:var(--site-header-banner-visible-height)] pt-[calc(var(--site-header-height)+var(--buy-banner-height)+32px)] min-[760px]:pt-[calc(var(--site-header-height)+var(--buy-banner-height)+48px)] lg:pt-[calc(var(--site-header-height)+var(--buy-banner-height)+64px)] [&_.bloom-btn]:!bg-none [&_.bloom-btn::after]:!bg-none [&_.bloom-btn::after]:!shadow-none"
+      className="faircoin-editorial bg-card text-foreground [--buy-banner-height:0px] [body:has(.site-banner)_&]:[--buy-banner-height:var(--site-header-banner-visible-height)] pt-[calc(var(--site-header-height)+var(--buy-banner-height)+32px)] min-[760px]:pt-[calc(var(--site-header-height)+var(--buy-banner-height)+48px)] lg:pt-[calc(var(--site-header-height)+var(--buy-banner-height)+64px)] [&_.bloom-btn]:!bg-none [&_.bloom-btn::after]:!bg-none [&_.bloom-btn::after]:!shadow-none"
     >
-      <section aria-labelledby="buy-title" className="px-[5px] lg:px-5">
-        <div className="mx-auto mb-7 max-w-[820px] px-4 text-center lg:mb-10">
+      <section aria-labelledby="buy-title" className="container">
+        <div className="mx-auto mb-7 max-w-[820px] text-center lg:mb-10">
           <h1 id="buy-title" className="text-balance text-page font-normal tracking-[-.015em]">
             {title}
           </h1>
@@ -49,12 +48,12 @@ export default function BuyShell({
           <div className="relative mx-auto max-w-[540px]">
             <div className="faircoin-editorial overflow-hidden rounded-[20px] bg-card p-4 text-foreground sm:p-7 lg:p-8">
               <nav aria-label="Purchase progress" className="mb-6 border-b border-border pb-5">
-                <ol className="flex items-center justify-between gap-3 text-sm">
+                <ol className="flex items-center justify-between gap-1 text-xs sm:gap-3 sm:text-sm">
                   {steps.map((step, index) => (
                     <li
                       key={step.id}
                       aria-current={index === currentStep ? 'step' : undefined}
-                      className={`flex items-center gap-2 ${index <= currentStep ? 'text-foreground' : 'text-muted-foreground'}`}
+                      className={`flex items-center gap-1 sm:gap-2 ${index <= currentStep ? 'text-foreground' : 'text-muted-foreground'}`}
                     >
                       <span
                         className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs ${index <= currentStep ? 'bg-primary text-primary-foreground' : 'bg-background'}`}
@@ -76,10 +75,7 @@ export default function BuyShell({
           </div>
         </div>
       </section>
-      <section
-        aria-labelledby="buy-how-title"
-        className="mx-auto max-w-[1120px] px-5 py-14 lg:px-8 lg:py-24"
-      >
+      <section aria-labelledby="buy-how-title" className="container py-14 lg:py-24">
         <h2
           id="buy-how-title"
           className="mb-8 text-balance text-subtitle tracking-[-.02em] lg:mb-12"

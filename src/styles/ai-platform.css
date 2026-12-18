@@ -12,7 +12,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 5rem);
+  gap: 2rem var(--layout-column-gap);
 }
 
 .ai-split > * {
@@ -52,27 +52,15 @@
 
 .ai-lead {
   max-width: 31rem;
-  margin-block-start: 1.5rem;
+  margin-block-start: var(--oxy-heading-gap);
   color: var(--muted-foreground);
   font-size: var(--text-intro);
   line-height: var(--leading-body);
   text-wrap: pretty;
 }
 
-.ai-actions {
-  display: flex;
-  gap: 0.75rem 1rem;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-block-start: 2rem;
-}
-
-.ai-actions > a {
-  max-width: 100%;
-  height: auto;
+.ai-actions > :is(a, button) {
   padding-block: 0.5rem;
-  min-height: 2.75rem;
-  white-space: normal;
 }
 
 .ai-link {
@@ -189,7 +177,7 @@
     width: 100%;
     text-align: start;
   }
-  .ai-actions > a {
+  .ai-actions > :is(a, button) {
     width: 100%;
     justify-content: center;
   }

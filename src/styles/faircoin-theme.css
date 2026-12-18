@@ -34,34 +34,73 @@
   src: url("/fonts/phudu/Phudu-Black.woff2") format("woff2");
 }
 
-/* FairCoin theme — applies Bloom's "faircoin" color preset at the layout level.
- *
- * Used as a className wrapper (`.faircoin-theme`) on the root of any page that
- * lives in the FairCoin surface — fairco.in apex routes, oxy.so/faircoin/*,
- * and the 404 fallback when served from a FairCoin host.
- */
+@font-face {
+  font-family: "FairCoin Editorial";
+  src: url("/faircoin/intro/cash-sans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
-/* Phudu is the FairCoin official display typeface — used ONLY for big titles
- * (h1, h2, hero display, gradient-text, type-xl/2xl/lg). Body text keeps the
- * inherited app font for legibility at small sizes.
- * Pages opt in by adding `.faircoin-surface` to their root. */
-.faircoin-surface h1,
-.faircoin-surface h2,
-.faircoin-surface .gradient-text,
-.faircoin-surface .type-xl,
-.faircoin-surface .type-2xl,
-.faircoin-surface .type-md-lg,
-.faircoin-surface .text-display,
-.faircoin-theme h1,
-.faircoin-theme h2,
-.faircoin-theme .gradient-text,
-.faircoin-theme .type-xl,
-.faircoin-theme .type-2xl,
-.faircoin-theme .type-md-lg,
-.faircoin-theme .text-display {
-  font-family:
-    "Phudu", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
+@font-face {
+  font-family: "FairCoin Display";
+  src: url("/horizon/geist.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Keep FairCoin's typography inside its content. The Oxy header, footer,
+   phone UI and the numeric input controls retain their own type settings. */
+:is(.faircoin-editorial, .faircoin-surface) main,
+main.faircoin-editorial,
+.faircoin-editorial[role="dialog"] {
+  --font-display: "FairCoin Display", var(--bloom-font-sans);
+  --font-sans: "FairCoin Editorial", var(--bloom-font-sans);
+  --faircoin-title: clamp(2rem, min(10.5vw, 10.5svh), 5.5rem);
+  --faircoin-title-weight: 545;
+  --faircoin-title-spacing: -0.042em;
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+:is(.faircoin-editorial, .faircoin-surface) main :is(h1, h2),
+main.faircoin-editorial :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: var(--faircoin-title-weight);
+  letter-spacing: var(--faircoin-title-spacing);
+  text-wrap: balance;
+}
+:is(.faircoin-editorial, .faircoin-surface) main h3 {
+  font-family: var(--font-display);
+  font-weight: 530;
+  letter-spacing: -0.024em;
+}
+.faircoin-type-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--oxy-heading-gap);
+  text-align: center;
+}
+.faircoin-type-group > p {
+  max-width: 42ch;
+  text-wrap: balance;
+  font-size: var(--text-intro);
+  line-height: var(--leading-body);
+}
+.faircoin-type-group > a {
+  margin-top: calc(var(--oxy-action-gap) - var(--oxy-heading-gap));
+  font-family: var(--font-display);
+  font-weight: 530;
+  letter-spacing: -0.012em;
+}
+.faircoin-type-group > h1 {
+  font-size: var(--faircoin-title);
+  line-height: var(--leading-display);
+  text-box: trim-both cap alphabetic;
+  margin-block: 0.1em 0.065em;
 }
 
 /* ── Bracketed section labels ──

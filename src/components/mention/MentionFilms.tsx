@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { motion, useTransform, type MotionStyle, type MotionValue } from 'framer-motion';
 import { RiArrowLeftSLine } from '@oxy.so/bloom/icons/RiArrowLeftSLine';
 import { RiCameraLine } from '@oxy.so/bloom/icons/RiCameraLine';
@@ -8,6 +8,7 @@ import { RiFullscreenLine } from '@oxy.so/bloom/icons/RiFullscreenLine';
 import { RiVolumeMuteLine } from '@oxy.so/bloom/icons/RiVolumeMuteLine';
 import { RiArrowDownSLine } from '@oxy.so/bloom/icons/RiArrowDownSLine';
 import { RiPlayFill } from '@oxy.so/bloom/icons/RiPlayFill';
+import { PhoneStatus } from '../brand/PhoneFrame';
 import { recipeStyle } from '../brand/recipe-style';
 import lake from '../../assets/mention/lake.webp';
 import { profiles, watchPost } from './data';
@@ -189,7 +190,7 @@ function ReelInterface({ skyClip }: { skyClip: boolean }) {
   );
 }
 
-export function Clips({ progress, animate, children }: FilmProps & { children: ReactNode }) {
+export function Clips({ progress, animate }: FilmProps) {
   const opacity = useTransform(progress, (p) => smoothStep(3.15, 3.211, p));
   const firstControls = useTransform(progress, (p) => smoothStep(3.18, 3.25, p));
   const swipe = useTransform(progress, (p) => `${-100 * smoothStep(3.285, 3.42, p)}%`);
@@ -235,7 +236,7 @@ export function Clips({ progress, animate, children }: FilmProps & { children: R
         </div>
       </motion.div>
       <motion.div className="mention-reel-status" style={{ opacity: chrome }}>
-        {children}
+        <PhoneStatus />
         <div className="mention-reel-heading">
           <RiArrowLeftSLine />
           <strong>Clips</strong>

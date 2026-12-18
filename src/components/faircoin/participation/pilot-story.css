@@ -1,86 +1,70 @@
-/* Geometry follows the existing FairCoin twelve-column landing stages.
-   Colours are supplied exclusively by the generated Bloom brand scopes. */
 .pilot-story {
-  font-family: "FairCoin Editorial", sans-serif;
-}
-.pilot-story h1,
-.pilot-story h2,
-.pilot-story h3 {
-  font-weight: 400;
-  text-wrap: balance;
+  --pilot-space: clamp(3.5rem, 7vw, 6.5rem);
+  overflow-wrap: anywhere;
 }
 .pilot-story h1 {
-  font-size: var(--text-display-5);
-  line-height: var(--leading-title);
-  letter-spacing: -0.03em;
+  font-size: var(--text-page);
+  line-height: var(--leading-display);
+  max-width: 16ch;
 }
 .pilot-story h2 {
   font-size: var(--text-subtitle);
   line-height: var(--leading-title);
-  letter-spacing: -0.03em;
 }
 .pilot-story p {
   text-wrap: pretty;
 }
-.pilot-story a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 6px;
-}
 .pilot-story [id] {
-  scroll-margin-top: calc(var(--site-header-height) + 24px);
-}
-.pilot-hero,
-.pilot-section {
-  padding: 76px 20px;
+  scroll-margin-top: calc(var(--site-header-occlusion-bottom) + 1.5rem);
 }
 .pilot-hero {
-  padding-top: calc(var(--site-header-height) + 64px);
+  --pilot-inset: clamp(2.5rem, 5vw, 5rem);
+  padding-block: calc(var(--site-header-occlusion-bottom) + var(--pilot-inset)) var(--pilot-inset);
 }
-body:has(.site-banner) .pilot-hero {
-  padding-top: calc(var(--site-header-height) + var(--site-header-banner-visible-height) + 64px);
+.pilot-section {
+  padding-block: var(--pilot-space);
+}
+.pilot-grid,
+.pilot-privacy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--layout-column-gap);
 }
 .pilot-grid {
-  display: grid;
-  gap: 32px;
-  max-width: 1440px;
-  margin-inline: auto;
+  align-items: center;
 }
-.pilot-heading {
-  max-width: 420px;
+.pilot-content {
+  display: grid;
+  gap: var(--oxy-heading-gap);
 }
 .pilot-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: var(--oxy-action-gap);
   font-size: var(--text-lg);
   line-height: var(--leading-body);
   letter-spacing: -0.015em;
 }
 .pilot-copy p {
-  max-width: 540px;
+  max-width: 49ch;
 }
 .pilot-copy .pilot-secondary-copy {
   font-size: var(--text-base);
   line-height: var(--leading-body);
 }
-.pilot-hero .pilot-visual {
-  order: 3;
-}
-.pilot-photograph {
-  width: 100%;
-  max-width: 440px;
-  margin-inline: auto;
-}
 .pilot-photo-crop {
   overflow: hidden;
   border-radius: 32px;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 1;
 }
 .pilot-photo-crop img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.pilot-hero .pilot-photo-crop img {
+  object-position: center 40%;
 }
 .pilot-action {
   display: inline-flex;
@@ -106,23 +90,21 @@ body:has(.site-banner) .pilot-hero {
 .pilot-copy .pilot-state {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
-  max-width: 280px;
+  max-width: 42ch;
 }
 .pilot-eyebrow {
-  margin-bottom: 24px;
+  margin-bottom: var(--oxy-heading-gap);
   font-size: var(--text-sm);
   line-height: var(--leading-label);
   font-variant-numeric: tabular-nums;
 }
 .pilot-proposal-map {
-  max-width: 440px;
-  margin-inline: auto;
-  padding: 20px 16px;
+  display: grid;
+  gap: 1rem;
 }
 .pilot-map-tile {
   padding: 28px;
   border-radius: 28px;
-  margin-top: 16px;
 }
 .pilot-map-tile > span {
   display: block;
@@ -143,7 +125,7 @@ body:has(.site-banner) .pilot-hero {
   display: flex;
   gap: 16px;
   align-items: center;
-  padding: 28px 0 0;
+  padding-top: 0.75rem;
   font-size: var(--text-base);
 }
 .pilot-map-result > span {
@@ -152,28 +134,24 @@ body:has(.site-banner) .pilot-hero {
 .pilot-review-body {
   font-size: var(--text-intro);
   line-height: var(--leading-body);
-  max-width: 720px;
+  max-width: 46ch;
 }
 .pilot-privacy-grid {
-  display: grid;
-  gap: 40px;
-  max-width: 1440px;
-  margin: 64px auto 0;
+  margin-block-start: var(--pilot-space);
 }
 .pilot-privacy-grid h3 {
   font-size: var(--text-2xl);
   line-height: var(--leading-heading);
   margin-bottom: 16px;
-  max-width: 320px;
+  max-width: 20ch;
 }
 .pilot-privacy-grid p {
   font-size: var(--text-base);
   line-height: var(--leading-body);
-  max-width: 370px;
+  max-width: 44ch;
 }
 .pilot-ending h2 {
-  max-width: 600px;
-  font-size: var(--text-display-5);
+  font-size: var(--text-section);
 }
 .pilot-ending-copy {
   font-size: var(--text-lg);
@@ -183,8 +161,8 @@ body:has(.site-banner) .pilot-hero {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
-  margin-top: 28px;
+  gap: var(--oxy-action-gap);
+  margin-top: var(--oxy-action-gap);
 }
 .pilot-ending-actions > a {
   min-height: 48px;
@@ -192,87 +170,19 @@ body:has(.site-banner) .pilot-hero {
   align-items: center;
   font-size: var(--text-base);
 }
+.pilot-story a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
 .pilot-action:hover span {
   transform: translate(3px, -3px);
 }
-@media (min-width: 760px) {
-  .pilot-hero,
-  .pilot-section {
-    padding-inline: 32px;
-  }
-  .pilot-hero .pilot-grid {
+@media (min-width: 48rem) {
+  .pilot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
-    align-items: start;
-  }
-  .pilot-hero .pilot-heading {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .pilot-hero .pilot-copy {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .pilot-hero .pilot-visual {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    align-self: center;
   }
   .pilot-privacy-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-  }
-}
-@media (min-width: 1024px) {
-  .pilot-hero,
-  .pilot-section {
-    padding-inline: max(20px, calc((100% - 1440px) / 2));
-  }
-  .pilot-hero {
-    display: flex;
-    min-height: max(780px, 100svh);
-    padding-bottom: 64px;
-  }
-  .pilot-grid,
-  .pilot-hero .pilot-grid {
-    width: 100%;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
-    gap: 24px;
-  }
-  .pilot-heading,
-  .pilot-hero .pilot-heading {
-    grid-column: 1 / span 3;
-    grid-row: 1;
-  }
-  .pilot-visual,
-  .pilot-hero .pilot-visual {
-    grid-column: 5 / span 4;
-    grid-row: 1;
-  }
-  .pilot-copy,
-  .pilot-hero .pilot-copy {
-    grid-column: 10 / span 3;
-    grid-row: 1;
-  }
-  .pilot-section {
-    padding-block: 112px;
-  }
-  .pilot-photo-crop {
-    max-height: 680px;
-  }
-  .pilot-review-body {
-    grid-column: 5 / span 7;
-  }
-  .pilot-privacy-grid {
-    margin-top: 88px;
-    gap: 6vw;
-  }
-  .pilot-ending h2 {
-    grid-column: 1 / span 6;
-  }
-  .pilot-ending-copy {
-    grid-column: 9 / span 4;
   }
 }
 @media (prefers-reduced-motion: reduce) {

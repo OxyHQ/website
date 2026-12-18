@@ -1,6 +1,7 @@
 /** FAIRCOIN_TEST_ORIGIN=http://localhost:5173 bun scripts/faircoin-wallet.browser.test.ts */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { checkPhoneFrame } from './phone-frame.browser';
 const origin = process.env.FAIRCOIN_TEST_ORIGIN || 'http://localhost:5173';
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_EXECUTABLE || undefined,
@@ -22,72 +23,124 @@ try {
     await page.goto(`${origin}/faircoin/wallet/`);
     await page.locator('[data-wallet-landing]').waitFor();
     await page.evaluate(() => document.fonts.ready);
+    for (const scope of [
+      '[data-wallet-hero]',
+      '[data-wallet-scene="send"]',
+      '[data-wallet-scene="receive"]',
+    ]) {
+      await checkPhoneFrame(page.locator(scope).locator('.phone-frame'));
+    }
     const geometry = await page.evaluate(() => {
-      const heroElement = document.querySelector('#wallet-title');
-      const headerElement = document.querySelector('header');
-      if (!heroElement || !headerElement) throw new Error('Missing hero or header');
-      const hero = heroElement.getBoundingClientRect();
-      const heroImage = heroElement.closest('section')?.querySelector('img');
-      if (!heroImage) throw new Error('Missing hero image');
-      const header = headerElement.getBoundingClientRect();
+      const box = (scope: Element, selector?: string) => {
+        const element = selector ? scope.querySelector(selector) : scope;
+        if (!element) throw new Error(`Missing wallet element: ${selector}`);
+        const { left, top, right, bottom, width, height } = element.getBoundingClientRect();
+        return { left, top, right, bottom, width, height };
+      };
+      const hero = document.querySelector('[data-wallet-hero]');
+      const header = document.querySelector('header');
+      if (!hero || !header) throw new Error('Missing wallet hero or header');
+      // Editorial spacing must never affect the nested demo paragraphs. A
+      // change to their margins used to push dates into the following row.
+      const activity = [...document.querySelectorAll('[data-wallet-scene="activity"] p')];
+      const receive = [...document.querySelectorAll('[data-wallet-scene="receive"] p')];
+      const contained = (line: Element, parent: Element) => {
+        const a = box(line);
+        const b = box(parent);
+        return (
+          a.left >= b.left - 1 &&
+          a.top >= b.top - 1 &&
+          a.bottom <= b.bottom + 1 &&
+          a.right <= b.right + 1 &&
+          line.scrollWidth <= line.clientWidth + 1
+        );
+      };
+      const rowsFit =
+        activity.length === 15 &&
+        activity.every((line) => {
+          const row = line.parentElement?.parentElement;
+          const scene = line.closest('[data-wallet-scene]');
+          return row && scene && contained(line, row) && contained(row, scene);
+        });
+      const phoneFits =
+        receive.length >= 4 &&
+        receive.every((line) => {
+          const demo = line.parentElement?.parentElement;
+          return demo && contained(line, demo);
+        });
       return {
         overflow: document.documentElement.scrollWidth > innerWidth,
-        heroTop: hero.top,
-        heroMediaBottom: heroImage.getBoundingClientRect().bottom,
-        headerBottom: header.bottom,
-        headerBackground: getComputedStyle(headerElement).backgroundColor,
-        features: [...document.querySelectorAll<HTMLElement>('[data-wallet-feature]')].map(
-          (section) => {
-            const mediaElement = section.querySelector('[data-wallet-scene]');
-            const textElement = section.querySelector('h2');
-            if (!mediaElement || !textElement) throw new Error('Missing feature media or text');
-            const media = mediaElement.getBoundingClientRect();
-            const text = textElement.getBoundingClientRect();
-            return {
-              x: media.x,
-              y: media.y,
-              w: media.width,
-              h: media.height,
-              textX: text.x,
-              textY: text.y,
-            };
-          },
-        ),
+        rowsFit,
+        phoneFits,
+        headerBottom: header.getBoundingClientRect().bottom,
+        headerBackground: getComputedStyle(header).backgroundColor,
+        title: box(hero, '#wallet-title'),
+        logo: box(hero, 'svg[data-wallet-logo]'),
+        coin: box(hero, '[data-wallet-coin]'),
+        coinArt: box(hero, '[data-wallet-coin] :is(svg, canvas)'),
+        phone: box(hero, '[data-faircoin-phone]'),
+        signature: box(document.body, '[data-faircoin-signature]'),
+        features: [...document.querySelectorAll('[data-wallet-feature]')].map((section) => ({
+          name: section.getAttribute('data-wallet-feature'),
+          bounds: box(section),
+          title: box(section, 'h2'),
+          body: box(section, 'p'),
+          media: box(section, '[data-wallet-scene]'),
+        })),
       };
     });
+    type Bounds = typeof geometry.title;
+    const fits = (label: string, bounds: Bounds) => {
+      assert(bounds.width > 0 && bounds.height > 0, `${width}: empty ${label}`);
+      assert(bounds.left >= -1 && bounds.right <= width + 1, `${width}: ${label} clipped`);
+    };
+    const separated = (a: Bounds, b: Bounds) =>
+      a.bottom <= b.top || b.bottom <= a.top || a.right <= b.left || b.right <= a.left;
+    assert(geometry.rowsFit, `${width}: activity rows must contain their notes and dates`);
+    assert(geometry.phoneFits, `${width}: QR actions must stay inside the phone`);
     assert(!geometry.overflow, `${width}: horizontal overflow`);
     assert(
-      geometry.heroTop >= geometry.headerBottom + 24,
+      geometry.title.top >= geometry.headerBottom + 24,
       `${width}: hero needs breathing room below the header`,
     );
     assert.equal(geometry.headerBackground, 'rgba(0, 0, 0, 0)');
+    for (const key of ['title', 'logo', 'coin', 'coinArt', 'phone', 'signature'] as const) {
+      fits(key, geometry[key]);
+    }
+    assert(geometry.logo.bottom <= geometry.title.top, `${width}: wallet logo overlaps title`);
+    assert(separated(geometry.title, geometry.phone), `${width}: phone obscures title`);
+    assert(separated(geometry.title, geometry.coin), `${width}: coin obscures title`);
     assert.equal(geometry.features.length, 5);
-    for (const [index, media] of geometry.features.entries()) {
-      assert(
-        Math.abs(media.w / media.h - (width < 1024 ? 1 : 1.3187)) < 0.002,
-        `${width}: media ratio ${index}`,
-      );
-      if (width < 1024) {
-        assert(media.textY < media.y, 'Mobile copy must precede media');
-        assert(
-          index % 2 ? media.x < 10 : media.x > width * 0.18,
-          'Mobile rows must alternate edges',
-        );
-      } else {
-        assert(
-          index % 2 ? media.x < media.textX : media.x > media.textX,
-          'Desktop text/media alternate',
-        );
+    for (const [index, { name, title, body, media, bounds }] of geometry.features.entries()) {
+      fits(`${name} heading`, title);
+      fits(`${name} copy`, body);
+      fits(`${name} media`, media);
+      assert(title.bottom <= body.top, `${width}: ${name} heading overlaps copy`);
+      const beside =
+        width >= 1024 && index === 0 && Math.max(title.right, body.right) <= media.left;
+      assert(body.bottom <= media.top || beside, `${width}: ${name} copy must precede media`);
+      for (const previous of geometry.features.slice(0, index)) {
+        assert(separated(bounds, previous.bounds), `${width}: ${name} overlaps ${previous.name}`);
       }
     }
-    if (width === 1440) {
-      const first = geometry.features[0];
-      assert(first);
-      assert(
-        Math.abs(first.x - 614) < 3 && Math.abs(first.y - geometry.heroMediaBottom - 587) < 8,
-        'Reference desktop composition drifted',
-      );
-    }
+    const download = page.locator('[data-wallet-hero]').getByRole('link', {
+      name: 'Download FAIRWallet',
+      exact: true,
+    });
+    assert(await download.isVisible());
+    assert.equal(
+      await download.getAttribute('href'),
+      'https://github.com/FairCoinOfficial/FAIRWallet/releases/latest',
+    );
+    const contrast = await download.evaluate((el) => {
+      const { color, backgroundColor } = getComputedStyle(el);
+      return { color, backgroundColor };
+    });
+    assert.notEqual(
+      contrast.color,
+      contrast.backgroundColor,
+      'Download label must contrast with its surface',
+    );
     const faq = page.getByRole('button', {
       name: 'How do I send FairCoin with FAIRWallet?',
       exact: true,
@@ -101,16 +154,6 @@ try {
     const link = page.getByRole('link', { name: /^Explore FairCoin/ });
     assert.equal(await link.count(), 1);
     assert.equal(await link.getAttribute('href'), '/faircoin/');
-    if (width < 1024) {
-      const download = page.getByRole('link', { name: 'Download FAIRWallet', exact: true });
-      assert(await download.isVisible());
-      assert((await download.getAttribute('href'))?.endsWith('/FAIRWallet/releases/latest'));
-      const contrast = await download.evaluate((el) => ({
-        color: getComputedStyle(el).color,
-        bg: getComputedStyle(el.parentElement || el).backgroundColor,
-      }));
-      assert.notEqual(contrast.color, contrast.bg, 'Download label must contrast with its surface');
-    }
     assert.equal(await page.locator('footer').count(), 1);
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -159,7 +202,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    'PASS: wallet reference geometry at 6 widths, transparent chrome, FAQ keyboard controls, links, pause/resume, reduced motion and price states.',
+    'PASS: wallet hero, coin, signature and feature layouts at 6 widths, transparent chrome, FAQ keyboard controls, links, pause/resume, reduced motion and price states.',
   );
 } finally {
   await browser.close();

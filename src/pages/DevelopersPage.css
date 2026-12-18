@@ -1,0 +1,248 @@
+.developer-content {
+  container: developer-content / inline-size;
+  --developer-rule: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.developer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 500;
+  line-height: var(--leading-label);
+  color: var(--primary-text);
+}
+
+.developer-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.developer-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem var(--layout-column-gap);
+  padding-block: clamp(2.5rem, 6cqi, 4.5rem);
+}
+
+.developer-section:first-child {
+  padding-top: clamp(0.75rem, 2.5cqi, 2rem);
+}
+
+.developer-section + .developer-section,
+.developer-resources {
+  border-block-start: var(--developer-rule);
+}
+
+.developer-section h2 {
+  font: 500 var(--text-card-title) / var(--leading-heading) var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.developer-instructions p,
+.developer-section h2 + p {
+  color: var(--muted-foreground);
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+  margin-block-start: 0.65rem;
+}
+
+.developer-section h2 + p {
+  max-width: 36ch;
+}
+
+/* The install command can wrap between package names on small screens.
+   Bloom otherwise gives each source line an inline max-content minimum. */
+.developer-section [data-docs-install] .not-prose {
+  container-type: inline-size;
+}
+
+.developer-section [data-docs-install] pre {
+  max-width: calc(100cqi - 2px);
+}
+
+.developer-section [data-docs-install] pre code span {
+  min-width: 0 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+
+.developer-kits {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: var(--oxy-heading-gap);
+}
+
+.developer-kits label {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  border-radius: 0.85rem;
+  padding: 0.8rem;
+  min-height: 3rem;
+  font-size: var(--text-body-md);
+  line-height: var(--leading-label);
+  font-weight: 500;
+}
+
+.developer-kits label:hover {
+  background: var(--primary-subtle);
+}
+
+.developer-kits label:has(:checked) {
+  background: var(--card);
+  color: var(--primary-text);
+}
+
+:where(.developer-kits label) > svg {
+  opacity: 0;
+}
+
+:where(.developer-kits label:has(:checked)) > svg {
+  opacity: 1;
+}
+
+.developer-kit-icon,
+.developer-guide-mark {
+  display: grid;
+  place-items: center;
+  color: var(--primary-text);
+}
+
+/* Reserve the tallest instruction so changing stacks never moves the guides. */
+.developer-instructions {
+  display: grid;
+  margin-top: 0.5rem;
+}
+
+.developer-instructions > div {
+  grid-area: 1 / 1;
+}
+
+.developer-instructions > [aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.developer-instructions a {
+  margin-top: 0.5rem;
+}
+
+.developer-guide {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 1.25rem;
+  gap: clamp(0.75rem, 1.8cqi, 1.25rem);
+  align-items: start;
+}
+
+.developer-guide > svg {
+  margin-top: 0.375rem;
+}
+
+.developer-guide:is(:hover, :focus-visible) {
+  color: var(--primary-text);
+}
+
+.developer-guide-mark {
+  height: 2.25rem;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+
+.developer-steps,
+.developer-integrations {
+  display: grid;
+  gap: 1.875rem;
+}
+
+.developer-steps li {
+  position: relative;
+}
+
+.developer-steps .developer-guide-mark {
+  background: var(--card);
+}
+
+.developer-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1.125rem;
+  inset-block: 2.625rem -1.5rem;
+  width: 1px;
+  background: var(--primary);
+  opacity: 0.55;
+}
+
+.developer-resources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 2rem;
+  font-size: var(--text-body-md);
+}
+
+.developer-home a:focus-visible,
+.developer-kits label:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+@container developer-content (min-width: 42rem) {
+  .developer-section {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+  }
+}
+
+@container developer-content (min-width: 60rem) {
+  .developer-integrations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--layout-column-gap);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .developer-kits label,
+  .developer-guide,
+  .developer-guide > svg {
+    transition:
+      color var(--oxy-motion-quick),
+      background-color var(--oxy-motion-quick),
+      transform var(--oxy-motion-quick);
+  }
+  .developer-guide:is(:hover, :focus-visible) > svg {
+    transform: translateX(0.2rem);
+  }
+  .developer-instructions > [aria-hidden="false"] {
+    animation: developer-in 0.3s var(--oxy-ease-out);
+  }
+
+  @supports (animation-timeline: view()) {
+    .developer-steps li:not(:last-child)::after {
+      transform-origin: top;
+      animation: developer-connect linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes developer-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+}
+@keyframes developer-connect {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

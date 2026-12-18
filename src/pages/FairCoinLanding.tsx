@@ -57,6 +57,7 @@ export default function FairCoinLanding() {
           <Navbar
             transparent
             transparentOnScroll
+            transparentNavClassName="currency-nav"
             transparentOn={darkHeader ? 'dark' : 'light'}
             brand={navbarBrand}
             customDropdowns={dropdowns}

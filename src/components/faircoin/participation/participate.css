@@ -1,0 +1,97 @@
+.application-page {
+  max-width: calc(48rem + 2 * var(--layout-gutter));
+  padding-block: calc(var(--site-header-occlusion-bottom) + clamp(3rem, 6vw, 6rem))
+    clamp(4rem, 8vw, 7rem);
+}
+.application-intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--oxy-heading-gap);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.application-intro p {
+  color: var(--muted-foreground);
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+.application-intro a,
+.application-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 550;
+  font-family: var(--font-display);
+  line-height: var(--leading-label);
+}
+.application-intro a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.application-cta {
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 1rem 1.6rem;
+  background: var(--foreground);
+  color: var(--card);
+}
+.application-intro a:focus-visible,
+.application-cta:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 5px;
+}
+.application-cta:enabled:hover {
+  background: var(--primary);
+}
+.application-cta:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+.application-control {
+  border-radius: 0.75rem;
+  outline: 1px solid color-mix(in srgb, var(--foreground) 46%, var(--card));
+  scroll-margin-top: calc(var(--site-header-occlusion-bottom) + 3rem);
+}
+.application-control:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.application-layout {
+  scroll-margin-top: calc(var(--site-header-occlusion-bottom) + 2rem);
+}
+.application-privacy {
+  display: grid;
+  gap: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: var(--leading-body);
+}
+.application-privacy h2 {
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+.application-layout legend {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  font: 530 var(--text-2xl) / var(--leading-heading) var(--font-display);
+  letter-spacing: -0.024em;
+}
+.application-layout legend span {
+  font-size: var(--text-sm);
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.application-layout fieldset,
+.application-consent {
+  border-top: 1px solid var(--muted);
+  padding-top: 2.25rem;
+}
+/* Keep each legend with the fields under its own divider. */
+.application-layout fieldset legend {
+  float: inline-start;
+  width: 100%;
+}
+.application-layout fieldset > div {
+  clear: both;
+}

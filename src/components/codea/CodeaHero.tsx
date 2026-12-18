@@ -11,12 +11,12 @@ export default function CodeaHero({ extension = false }: { extension?: boolean }
         <h1 className="oxy-display">
           Codea{extension && <span className="block"> for VS Code</span>}
         </h1>
-        <p className="oxy-copy mt-6 text-muted-foreground">
+        <p className="oxy-copy mt-(--oxy-heading-gap) text-muted-foreground">
           {extension
             ? 'Chat with Alia beside the file you’re editing. Ask why a function behaves the way it does, then try a change inline.'
             : 'Alia’s coding assistant for VS Code and the terminal. Ask about a function, get a suggestion and check what changes.'}
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="oxy-actions">
           {extension ? (
             <>
               {canInstallCodea && (

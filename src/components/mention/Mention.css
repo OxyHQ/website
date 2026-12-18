@@ -212,13 +212,9 @@
 }
 
 .mention-device {
-  position: relative;
   z-index: 1;
-  aspect-ratio: 500 / 1046;
   width: min(82vw, 39svh, 26rem);
-  container-type: inline-size;
-  pointer-events: none;
-  user-select: none;
+  --phone-shadow: var(--mention-shadow);
 }
 
 .mention-device:focus-visible {
@@ -235,22 +231,11 @@
   outline-offset: 3px;
 }
 
-/* Scaled from Mention Home at 390px. The device, not the browser, is the
-   container. Keep the status area and home indicator clear of the frame. */
 .mention-display {
-  z-index: 1;
-  position: absolute;
-  /* The transparent aperture in phone.png is x=27…475, y=23…996.
-     Let the panel bleed one source pixel under the bezel. */
-  inset: 2.1% 4.6% 4.6% 5.2%;
   display: grid;
-  grid-template-rows: 6.6% auto minmax(0, 1fr);
-  container-type: inline-size;
-  overflow: hidden;
-  border-radius: 14cqw;
+  grid-template-rows: var(--phone-status-height) auto minmax(0, 1fr);
   background: var(--mention-panel);
   color: var(--foreground);
-  box-shadow: 0 8cqw 20cqw var(--mention-shadow);
   --mention-panel: color-mix(in srgb, var(--card) 88%, var(--surface));
   /* Bloom's mobile glass, with its 3.1px blur scaled to the 390pt display. */
   --mention-glass: color-mix(
@@ -272,7 +257,6 @@
   mask: url("/images/apps/mention.svg") center / contain no-repeat;
 }
 
-.mention-status,
 .mention-toolbar,
 .mention-tabbar,
 .mention-dock,
@@ -281,51 +265,8 @@
   align-items: center;
 }
 
-.mention-status {
-  font-size: 3.8cqw;
-  padding: 2cqw 10cqw 0 12cqw;
-  font-weight: 650;
-  justify-content: space-between;
-}
-
-.mention-status div {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.4cqw;
-}
-
-.mention-status i {
-  background: currentColor;
-  width: 0.86cqw;
-  border-radius: 0.35cqw;
-  height: 1.3cqw;
-}
-
-.mention-status i:where(:nth-child(2)) {
-  height: 1.9cqw;
-}
-.mention-status i:where(:nth-child(3)) {
-  height: 2.5cqw;
-}
-.mention-status i:where(:nth-child(4)) {
-  height: 3.1cqw;
-}
-
-.mention-status svg {
-  width: 4cqw;
-  height: 4cqw;
-  margin-inline: 0.55cqw;
-  align-self: center;
-  margin-bottom: -0.45cqw;
-}
-
-.mention-status b {
-  width: 5.4cqw;
-  height: 2.85cqw;
-  border: 0.26cqw solid;
-  border-radius: 0.8cqw;
-  padding: 0.28cqw;
-  background: currentColor content-box;
+.mention-display > .phone-status {
+  height: auto;
 }
 
 .mention-toolbar {
@@ -599,25 +540,6 @@
   opacity: 0;
   translate: 6cqw 5cqw;
   scale: 0.85;
-}
-
-.mention-bezel {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-}
-.mention-display::after,
-.mention-reel-status::after {
-  z-index: 6;
-  content: "";
-  position: absolute;
-  bottom: 2.5cqw;
-  inset-inline: 32%;
-  height: 1.25cqw;
-  border-radius: 2cqw;
-  background: var(--foreground);
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {

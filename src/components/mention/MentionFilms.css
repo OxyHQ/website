@@ -1,6 +1,6 @@
 .mention-watch-backdrop {
   position: absolute;
-  inset: 6.6% 0 0;
+  inset: var(--phone-status-height) 0 0;
   z-index: 1;
   background: var(--mention-panel);
 }
@@ -94,12 +94,12 @@
 .mention-reels {
   --open: 0;
   position: absolute;
-  top: calc(2.1% + (47.9% - 50svh) * var(--open));
-  left: calc(5.2% + (44.8% - 50vw) * var(--open));
-  width: calc(90.2% + (100vw - 90.2%) * var(--open));
-  height: calc(93.3% + (100svh - 93.3%) * var(--open));
+  top: calc(var(--phone-top) + (50% - var(--phone-top) - 50svh) * var(--open));
+  left: calc(var(--phone-left) + (50% - var(--phone-left) - 50vw) * var(--open));
+  width: calc(var(--phone-width) + (100vw - var(--phone-width)) * var(--open));
+  height: calc(var(--phone-height) + (100svh - var(--phone-height)) * var(--open));
   overflow: hidden;
-  border-radius: calc(14cqw * (1 - var(--open)));
+  border-radius: calc(var(--phone-radius) * (1 - var(--open)));
   color: var(--foreground);
   background: var(--background);
   z-index: 2;
@@ -131,10 +131,6 @@
     color-mix(in srgb, var(--background) 65%, transparent),
     transparent 26%
   );
-}
-
-.mention-reel-status .mention-status {
-  height: 6.6%;
 }
 
 .mention-reel-shade {

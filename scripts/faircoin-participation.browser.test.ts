@@ -260,13 +260,19 @@ try {
     await page.goto(`${origin}/faircoin/#participation`);
     const chapter = page.locator('#root #participation');
     await chapter.waitFor();
-    assert(
-      await chapter.evaluate((element) => {
-        const top = element.getBoundingClientRect().top;
-        return top >= -1 && top < innerHeight / 2;
-      }),
-      `Direct navigation keeps the live participation chapter in view at ${width}px`,
-    );
+    // Check the first live layout and the final reading position. The webfont
+    // can reflow the narrow wallet and payment text above this fragment.
+    for (const phase of ['initial', 'fonts ready']) {
+      if (phase === 'fonts ready') await page.evaluate(() => document.fonts.ready);
+      const { top, height } = await chapter.evaluate((element) => ({
+        top: element.getBoundingClientRect().top,
+        height: innerHeight,
+      }));
+      assert(
+        top >= -1 && top < height / 2,
+        `Direct navigation must show the participation chapter at ${width}px (${phase}, top ${top})`,
+      );
+    }
     await chapter.evaluate((element) =>
       window.scrollTo({
         top: element.getBoundingClientRect().top + scrollY,

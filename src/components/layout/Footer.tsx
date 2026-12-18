@@ -1,5 +1,7 @@
 import { Link } from '../../lib/navigation';
 import { DEFAULT_LOCALE, useTranslation } from '../../lib/i18n';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { RiArrowDownSLine } from '@oxy.so/bloom/icons/RiArrowDownSLine';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { Divider } from '@oxy.so/bloom/divider';
 import { defaultFooterColumns, type FooterLink } from '../../data/content';
@@ -10,15 +12,11 @@ import MentionIcon from '../social/MentionIcon';
 /* ─── Shared small components ─── */
 
 function NewBadge() {
-  return <NewBadgeInner />;
-}
-
-function NewBadgeInner() {
   const { t } = useTranslation();
   return (
-    <div className="ms-1.5 rounded-[10px] bg-primary px-1.5 py-1 font-normal text-label-sm text-primary-foreground leading-label tracking-normal">
+    <span className="ms-1.5 rounded-[10px] bg-primary px-1.5 py-1 font-normal text-label-sm text-primary-foreground leading-label tracking-normal">
       {t('common.new')}
-    </div>
+    </span>
   );
 }
 
@@ -100,21 +98,24 @@ interface LegalLink {
 /* ─── Footer link (handles internal/external, badge, arrow) ─── */
 
 const LINK_CLASS =
-  'group -mx-1 flex min-h-9 w-fit items-center rounded-lg px-1 py-1.5 text-sm text-foreground/80 [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-ring transition-[background-color,color] duration-150 ease-out hover:bg-primary-subtle hover:text-primary-text focus-visible:text-primary-text active:text-primary-text active:duration-50';
+  'group flex min-h-11 w-fit items-center rounded text-base text-foreground/80 py-1.5 [overflow-wrap:anywhere] hover:text-primary-text focus-visible:text-primary-text motion-safe:transition-colors md:min-h-9 md:text-sm';
+
+const LEGAL_LINK_CLASS =
+  'inline-flex min-h-9 items-center rounded hover:text-primary-text hover:underline underline-offset-4 md:min-h-8';
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
   const { locale, t } = useTranslation();
   const prefix = link.localized && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
   const content = (
     <>
-      <span className="footer-hover-underline group-hover:duration-150">
+      <span className="footer-hover-underline underline-offset-4 group-hover:underline">
         {navText(link.label, t)}
       </span>
       {link.isNewBadge && <NewBadge />}
       {link.isExternal && (
         <span
           aria-hidden="true"
-          className="inline-flex ml-0.5 -rotate-45 text-muted-foreground transition-colors duration-200 ease-in-out-cubic group-hover:text-foreground group-hover:delay-50 group-focus:text-foreground group-focus:delay-50 group-active:text-foreground group-active:duration-50"
+          className="ms-1 inline-flex shrink-0 -rotate-45 text-muted-foreground group-hover:text-primary-text"
         >
           <RiArrowRightLine width={14} height={14} fill="currentColor" />
         </span>
@@ -159,6 +160,50 @@ export interface FooterColumnConfig {
   links: readonly FooterLink[];
 }
 
+function FooterGroup({ column, compact }: { column: FooterColumnConfig; compact: boolean }) {
+  const { t } = useTranslation();
+  const title = column.titleKey ? t(column.titleKey) : column.title;
+  const links = (
+    <ul className="flex flex-col pb-4 md:pb-0">
+      {column.links.map((link) => (
+        <li key={link.label}>
+          <FooterLinkItem link={link} />
+        </li>
+      ))}
+    </ul>
+  );
+
+  // Native disclosures keep keyboard control and find-in-page on small screens.
+  // Desktop headings are ordinary text, with no extra tab stops or hidden links.
+  if (compact) {
+    return (
+      <details className="group/directory border-t border-border">
+        <summary className="cursor-pointer list-none rounded [&::-webkit-details-marker]:hidden">
+          <h2 className="flex min-h-14 items-center justify-between gap-4 font-display text-lg font-medium tracking-tight">
+            {title}
+            <span
+              className="shrink-0 group-open/directory:rotate-180 motion-safe:transition-transform"
+              aria-hidden
+            >
+              <RiArrowDownSLine width={20} height={20} fill="currentColor" />
+            </span>
+          </h2>
+        </summary>
+        {links}
+      </details>
+    );
+  }
+
+  return (
+    <div className="min-w-0 break-inside-avoid">
+      <h2 className="mb-3 font-display text-lg font-medium leading-heading tracking-tight">
+        {title}
+      </h2>
+      {links}
+    </div>
+  );
+}
+
 interface FooterProps {
   /** Override the brand block. Defaults to Oxy logo + description. */
   brand?: FooterBrand;
@@ -183,6 +228,7 @@ export default function Footer({
   hideTopDivider = false,
 }: FooterProps = {}) {
   const { t } = useTranslation();
+  const compact = useMediaQuery('(width < 48rem)');
   const footerColumns: readonly FooterColumnConfig[] = columns ?? defaultFooterColumns;
   const defaultSocial: readonly SocialLink[] = [
     { label: t('footer.socialLinkedIn'), icon: LinkedInIcon, href: SOCIAL_URLS.linkedIn },
@@ -213,40 +259,38 @@ export default function Footer({
   const homeHref = brand?.homeHref ?? '/';
   const ariaLabel = brand?.ariaLabel ?? t('navbar.homepage');
   return (
-    <footer className="relative flex w-full flex-col justify-between bg-[color-mix(in_srgb,var(--primary)_5%,var(--background))] text-foreground">
+    <footer className="relative w-full bg-[color-mix(in_srgb,var(--primary)_5%,var(--background))] text-foreground wrap-anywhere [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-ring [&_:focus-visible]:outline-offset-4">
       {!hideTopDivider && <Divider color="var(--border)" />}
 
-      <div className="container order-1">
+      <div className="container">
         {/* Logo + Social row */}
-        <div className="flex flex-wrap items-center justify-between gap-6 pt-14 pb-10 md:pt-20 md:pb-14">
-          <div className="flex flex-col gap-3">
-            <Link
-              className="-m-1.5 inline-block w-fit rounded-lg p-1.5"
-              aria-label={ariaLabel}
-              to={homeHref}
-              onClick={() => window.scrollTo({ top: 0 })}
-            >
-              {brand?.logo ?? (
-                <LogoText
-                  height={44}
-                  color="var(--primary)"
-                  letterColor="var(--logo-letter-color, var(--primary-foreground))"
-                />
-              )}
-            </Link>
-            <p className="max-w-md text-pretty text-base leading-relaxed text-muted-foreground">
-              {description}
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-4 pt-10 pb-8 md:gap-x-8 md:pt-16 md:pb-12">
+          <Link
+            className="-m-1.5 inline-block w-fit rounded-lg p-1.5"
+            aria-label={ariaLabel}
+            to={homeHref}
+            onClick={() => window.scrollTo({ top: 0 })}
+          >
+            {brand?.logo ?? (
+              <LogoText
+                height={44}
+                color="var(--primary)"
+                letterColor="var(--logo-letter-color, var(--primary-foreground))"
+              />
+            )}
+          </Link>
+          <p className="order-last w-full max-w-[55ch] text-pretty text-body-md text-muted-foreground md:order-none md:w-auto md:flex-1">
+            {description}
+          </p>
           {social.length > 0 && (
-            <div className="flex items-center gap-1">
+            <div className="ms-auto -me-3 flex flex-wrap items-center md:gap-1">
               {social.map(({ label, icon: Icon, href }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex size-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors duration-200 ease-in-out hover:bg-primary-subtle hover:text-primary-text hover:duration-150 active:text-primary-text active:duration-50"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full motion-safe:transition-colors hover:bg-primary-subtle hover:text-primary-text"
                   aria-label={`${ariaLabel.replace(/ homepage$/i, '')} on ${label}`}
                 >
                   <Icon className="size-[1.125rem]" />
@@ -255,70 +299,51 @@ export default function Footer({
             </div>
           )}
         </div>
-      </div>
-      {/* Columns */}
-      {footerColumns.length > 0 && (
-        <div className="container order-2 flex-1">
-          <div className="pb-12 pt-4 md:pb-16">
-            <div className="grid grid-cols-2 gap-x-5 gap-y-10 wrap-anywhere md:grid-cols-4 md:gap-x-6 xl:grid-cols-7">
+
+        {footerColumns.length > 0 && (
+          <>
+            <div
+              className={
+                footerColumns === defaultFooterColumns
+                  ? 'md:gap-x-6 md:pb-10 md:max-xl:columns-4 md:max-xl:[&>div]:pb-7 xl:grid xl:grid-cols-[0.8fr_1.1fr_1.35fr_1fr_1fr_0.8fr_1.2fr]'
+                  : 'md:grid md:grid-cols-4 md:gap-6 md:pb-10'
+              }
+            >
               {footerColumns.map((column) => (
-                <div key={column.title} className="min-w-0">
-                  <h2 className="mb-3 font-display text-lg font-medium tracking-tight text-foreground">
-                    {column.titleKey ? t(column.titleKey) : column.title}
-                  </h2>
-                  <ul className="flex flex-col">
-                    {column.links.map((link: FooterLink) => (
-                      <li key={link.label}>
-                        <FooterLinkItem link={link} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <FooterGroup key={column.title} column={column} compact={compact} />
               ))}
             </div>
-          </div>
-        </div>
-      )}
+            <Divider color="var(--border)" />
+          </>
+        )}
 
-      {/* Bottom bar */}
-      <div className="order-3 w-full">
-        <div className="container">
-          {footerColumns.length > 0 && <Divider color="var(--border)" />}
-
-          {/* Legal links */}
-          {legal.length > 0 && (
-            <div className="flex flex-wrap gap-x-5 gap-y-1 pt-6 pb-5 text-sm text-muted-foreground">
-              {legal.map((item) => {
-                if (item.to) {
-                  return (
-                    <Link
-                      key={item.label}
-                      className="inline-flex min-h-8 items-center hover:text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-                      to={item.to}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                }
+        {/* Legal links */}
+        {legal.length > 0 && (
+          <div className="flex flex-wrap gap-x-5 pt-5 pb-4 text-sm text-foreground/75">
+            {legal.map((item) => {
+              if (item.to) {
                 return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    {...(item.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="inline-flex min-h-8 items-center hover:text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-                  >
+                  <Link key={item.label} className={LEGAL_LINK_CLASS} to={item.to}>
                     {item.label}
-                  </a>
+                  </Link>
                 );
-              })}
-            </div>
-          )}
-
-          {/* Copyright */}
-          <div className="pb-10 font-normal text-muted-foreground text-xs">
-            <p>{copyrightText}</p>
+              }
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  {...(item.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className={LEGAL_LINK_CLASS}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
-        </div>
+        )}
+
+        {/* Copyright */}
+        <p className="pb-10 pe-14 text-sm text-muted-foreground">{copyrightText}</p>
       </div>
     </footer>
   );

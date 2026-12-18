@@ -76,70 +76,46 @@ export function WalletHome({ activity = true }: { activity?: boolean }) {
 
 function WalletActivity() {
   const { t } = useTranslation();
+  // The fixed wallet preview fits two complete payments above the navigation.
+  const rows = [
+    {
+      type: 'received',
+      amount: '+12.5',
+      address: 'fRa7Kw…9Jm2Qx',
+      time: t('faircoinDemo.minutesAgo'),
+    },
+    {
+      type: 'sent',
+      amount: '−4',
+      address: 'fPq3Hs…8Vn6Bc',
+      time: t('faircoinDemo.hoursAgo'),
+    },
+  ];
   return (
     <div className="pt-3">
-      {[
-        {
-          day: t('faircoinDemo.today'),
-          rows: [
-            {
-              type: 'received',
-              amount: '+12.5',
-              address: 'fRa7Kw…9Jm2Qx',
-              time: t('faircoinDemo.minutesAgo'),
-            },
-            {
-              type: 'sent',
-              amount: '−4',
-              address: 'fPq3Hs…8Vn6Bc',
-              time: t('faircoinDemo.hoursAgo'),
-            },
-          ],
-        },
-        {
-          day: t('faircoinDemo.yesterday'),
-          rows: [
-            {
-              type: 'received',
-              amount: '+50',
-              address: 'fLx9Dz…3Nk7Wr',
-              time: t('faircoinDemo.daysAgo'),
-            },
-            {
-              type: 'sent',
-              amount: '−8.25',
-              address: 'fHt6Jq…2Yp5Ms',
-              time: t('faircoinDemo.daysAgo'),
-            },
-          ],
-        },
-      ].map((group) => (
-        <div key={group.day} className="mb-2">
-          <p className="mb-1 px-4 text-xs font-semibold uppercase text-muted-foreground">
-            {group.day}
-          </p>
-          {group.rows.map((row) => (
-            <div key={row.address} className="flex items-center px-4 py-3.5">
-              <span
-                className={`mr-3 flex size-11 items-center justify-center rounded-full ${row.type === 'received' ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}
-              >
-                <WalletGlyph name={row.type === 'received' ? 'arrow-down' : 'arrow-up'} size={20} />
-              </span>
-              <div className="mr-3 flex-1">
-                <p className="text-sm font-medium">{t(`faircoinDemo.${row.type}`)}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{row.address}</p>
-              </div>
-              <div className="text-right">
-                <p
-                  className={`flex items-center justify-end gap-1 text-sm font-semibold ${row.type === 'received' ? 'text-primary' : 'text-destructive'}`}
-                >
-                  {row.amount}
-                  <FairCoinMark size={13} />
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{row.time}</p>
-              </div>
-            </div>
-          ))}
+      <p className="mb-1 px-4 text-xs font-semibold uppercase text-muted-foreground">
+        {t('faircoinDemo.today')}
+      </p>
+      {rows.map((row) => (
+        <div key={row.address} className="flex items-center px-4 py-3.5">
+          <span
+            className={`mr-3 flex size-11 items-center justify-center rounded-full ${row.type === 'received' ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive'}`}
+          >
+            <WalletGlyph name={row.type === 'received' ? 'arrow-down' : 'arrow-up'} size={20} />
+          </span>
+          <div className="mr-3 flex-1">
+            <p className="text-sm font-medium">{t(`faircoinDemo.${row.type}`)}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">{row.address}</p>
+          </div>
+          <div className="text-right">
+            <p
+              className={`flex items-center justify-end gap-1 text-sm font-semibold ${row.type === 'received' ? 'text-primary' : 'text-destructive'}`}
+            >
+              {row.amount}
+              <FairCoinMark size={13} />
+            </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">{row.time}</p>
+          </div>
         </div>
       ))}
     </div>
@@ -168,25 +144,6 @@ function WalletOverview() {
         />
         <circle cx="386" cy="51" r="4" fill="currentColor" />
       </svg>
-      <div className="mx-5 my-7 h-px bg-border" />
-      <div className="px-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {t('faircoinDemo.stakingTitle')}
-        </p>
-        <p className="mt-2 text-[15px] leading-5 text-muted-foreground">
-          {t('faircoinDemo.stakingBody')}
-        </p>
-      </div>
-      <div className="mx-5 my-7 h-px bg-border" />
-      <div className="px-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          {t('faircoinDemo.networkTitle')}
-        </p>
-        <div className="mt-3 flex justify-between text-[15px]">
-          <span className="text-muted-foreground">{t('faircoinDemo.connection')}</span>
-          <span className="font-semibold">{t('faircoinDemo.synced')}</span>
-        </div>
-      </div>
     </div>
   );
 }
@@ -194,7 +151,7 @@ function WalletOverview() {
 export function WalletNavigation() {
   const { t } = useTranslation();
   return (
-    <div className="absolute inset-x-3 bottom-4 flex h-[58px] items-center justify-around rounded-full bg-background/55 p-1 backdrop-blur-[24px] backdrop-saturate-[180%]">
+    <div className="mx-3 mt-1 mb-6 flex h-[58px] shrink-0 items-center justify-around rounded-full bg-surface p-1">
       {(['wallet', 'places', 'buy', 'settings'] as const).map((tab, i) => (
         <div
           key={tab}

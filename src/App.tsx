@@ -26,7 +26,7 @@ import { AskAliaProvider } from './lib/ask-alia';
 import { setOxyServices, releaseOxyServices } from './api/client';
 import { setPlatformStatsOxyServices } from './api/platformStatsStore';
 import { isFairCoinHost } from './lib/host';
-import { marketingCanvasClass } from './lib/marketingCanvas';
+import { marketingCanvasClass, siteLayout } from './lib/marketingCanvas';
 import ErrorBoundary from './components/ErrorBoundary';
 import IntercomMessenger from './components/integrations/IntercomMessenger';
 import NewsroomRouteFallback from './components/newsroom/NewsroomRouteFallback';
@@ -176,6 +176,7 @@ function ScrollToTop() {
 const canWearAccountColor = () => !isFairCoinHost();
 
 function AppSetup({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
   const { oxyServices } = useOxy();
 
   // The account colour is the one every Oxy app wears. Mounted once, below both
@@ -205,7 +206,9 @@ function AppSetup({ children }: { children: React.ReactNode }) {
 
   return (
     <ImageResolverProvider value={resolveImage}>
-      <div className="site-window">{children}</div>
+      <div className="site-window" data-layout={siteLayout(pathname)}>
+        {children}
+      </div>
     </ImageResolverProvider>
   );
 }

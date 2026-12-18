@@ -40,11 +40,11 @@ function NamespaceHero({ name, onChange }: { name: string; onChange: (name: stri
             TNP · The Network Protocol
           </p>
           <h1 className="oxy-display">A name for your corner of the web.</h1>
-          <p className="oxy-copy mt-6 text-muted-foreground">
+          <p className="oxy-copy mt-(--oxy-heading-gap) text-muted-foreground">
             Give your project a short .ox address. People with TNP can visit it in their usual
             browser.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="oxy-actions">
             <Button href={register} responsive>
               Register a name
             </Button>
@@ -161,7 +161,7 @@ export default function TNPContent() {
             Block a distracting site or point an address to a local server on your devices. Review
             each redirect before it takes effect.
           </p>
-          <Link className="oxy-link mt-5" to="/developers/docs/tnp/dns-rules">
+          <Link className="oxy-link mt-(--oxy-action-gap)" to="/developers/docs/tnp/dns-rules">
             Explore personal rules <span aria-hidden="true">→</span>
           </Link>
         </div>

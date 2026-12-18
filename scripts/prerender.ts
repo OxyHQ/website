@@ -788,9 +788,8 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/faircoin/bridge',
   },
   '/faircoin/wallet': {
-    title: 'FAIRWallet',
-    description:
-      'A self-custodied wallet for everyday FairCoin use: send, receive and track balances across devices.',
+    title: faircoinCopy('en').seo.walletTitle,
+    description: faircoinCopy('en').seo.walletDescription,
     canonicalPath: '/faircoin/wallet',
   },
 };

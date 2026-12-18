@@ -2162,8 +2162,8 @@ const en = {
     myWalletTitle: 'FAIR · My wallet',
     balanceTitle: 'FAIR balance',
     myWallet: 'My wallet',
-    playScene: 'Play animation',
-    pauseScene: 'Pause animation',
+    playScene: 'Play {animation}',
+    pauseScene: 'Pause {animation}',
   },
   legalDocument: {
     eyebrow: 'Legal',

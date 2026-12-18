@@ -6,7 +6,7 @@ import { useFairCoinHref } from '../copy';
 import './pilot-story.css';
 
 /** The wrapper remains stationary so transformed content cannot affect scroll progress. */
-function ScrollReveal({ children, className }: { children: ReactNode; className: string }) {
+function ScrollReveal({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 95%', 'start 55%'] });
@@ -107,19 +107,21 @@ function Chapter({
       id={`pilot-${step}`}
       data-pilot-tone={dark ? 'dark' : 'light'}
       aria-labelledby={`pilot-${step}-title`}
-      className={`pilot-section ${dark ? 'faircoin-editorial-dark bg-primary-foreground text-foreground' : 'faircoin-editorial bg-card text-foreground'}`}
+      className={`pilot-section layout-px-bleed ${dark ? 'faircoin-editorial-dark bg-primary-foreground text-foreground' : 'faircoin-editorial bg-card text-foreground'}`}
     >
       <div className="pilot-grid">
-        <ScrollReveal className="pilot-heading">
-          <p className="pilot-eyebrow" aria-hidden="true">
-            {step === 'match' ? '01' : '02'} / 03
-          </p>
-          <h2 id={`pilot-${step}-title`}>{t(`faircoinParticipation.${step}Title`)}</h2>
-        </ScrollReveal>
-        <div className="pilot-visual">{visual}</div>
-        <ScrollReveal className="pilot-copy">
-          <div className="pilot-copy">{children}</div>
-        </ScrollReveal>
+        <div className="pilot-content">
+          <ScrollReveal>
+            <p className="pilot-eyebrow" aria-hidden="true">
+              {step === 'match' ? '01' : '02'} / 03
+            </p>
+            <h2 id={`pilot-${step}-title`}>{t(`faircoinParticipation.${step}Title`)}</h2>
+          </ScrollReveal>
+          <ScrollReveal>
+            <div className="pilot-copy">{children}</div>
+          </ScrollReveal>
+        </div>
+        {visual}
       </div>
     </section>
   );
@@ -166,22 +168,20 @@ export default function PilotStory({ onToneChange }: { onToneChange: (dark: bool
   return (
     <div ref={root} className="pilot-story">
       <section
-        className="pilot-hero faircoin-editorial-green bg-ring text-primary-foreground"
+        className="pilot-hero layout-px-bleed faircoin-editorial-green bg-ring text-primary-foreground"
         data-pilot-tone="light"
         aria-labelledby="pilot-title"
       >
         <div className="pilot-grid">
-          <h1 id="pilot-title" className="pilot-heading">
-            {t('faircoinParticipation.pilotTitle')}
-          </h1>
-          <div className="pilot-visual">
-            <Photograph scene="cafe" eager />
+          <div className="pilot-content">
+            <h1 id="pilot-title">{t('faircoinParticipation.pilotTitle')}</h1>
+            <div className="pilot-copy">
+              <p>{t('faircoinParticipation.body')}</p>
+              {apply}
+              <p className="pilot-state">{t('faircoinParticipation.state')}</p>
+            </div>
           </div>
-          <div className="pilot-copy">
-            <p>{t('faircoinParticipation.body')}</p>
-            {apply}
-            <p className="pilot-state">{t('faircoinParticipation.state')}</p>
-          </div>
+          <Photograph scene="cafe" eager />
         </div>
       </section>
       <Chapter step="match" visual={<ProposalMap />}>
@@ -192,12 +192,12 @@ export default function PilotStory({ onToneChange }: { onToneChange: (dark: bool
         <p>{t('faircoinParticipation.agreeBody')}</p>
       </Chapter>
       <section
-        className="pilot-section pilot-review faircoin-editorial bg-card text-foreground"
+        className="pilot-section layout-px-bleed pilot-review faircoin-editorial bg-card text-foreground"
         data-pilot-tone="light"
         aria-labelledby="pilot-review-title"
       >
         <div className="pilot-grid">
-          <ScrollReveal className="pilot-heading">
+          <ScrollReveal>
             <p className="pilot-eyebrow" aria-hidden="true">
               03 / 03
             </p>
@@ -231,7 +231,7 @@ export default function PilotStory({ onToneChange }: { onToneChange: (dark: bool
         </div>
       </section>
       <section
-        className="pilot-section pilot-ending faircoin-editorial-dark bg-primary-foreground text-foreground"
+        className="pilot-section layout-px-bleed pilot-ending faircoin-editorial-dark bg-primary-foreground text-foreground"
         data-pilot-tone="dark"
       >
         <div className="pilot-grid">

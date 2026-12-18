@@ -138,8 +138,8 @@ export default function CareerDetailContent() {
           noIndex
         />
         <h1 className="oxy-title">{title}</h1>
-        <p className="oxy-copy mt-6 text-muted-foreground">{description}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-6">
+        <p className="oxy-copy mt-(--oxy-heading-gap) text-muted-foreground">{description}</p>
+        <div className="oxy-actions">
           {unavailable && (
             <Button type="button" onClick={() => void refetch()} responsive>
               Try again
@@ -177,7 +177,7 @@ export default function CareerDetailContent() {
       </PageSection>
       <PageSection
         spacing="sm"
-        innerClassName="grid items-start gap-12 [overflow-wrap:anywhere] lg:grid-cols-3 lg:gap-16"
+        innerClassName="grid items-start gap-12 [overflow-wrap:anywhere] lg:grid-cols-3 lg:gap-x-(--layout-column-gap)"
       >
         {facts.length > 0 && (
           <dl className="grid gap-6 text-base sm:grid-cols-2 md:text-lg lg:grid-cols-1">
