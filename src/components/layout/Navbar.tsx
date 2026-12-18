@@ -36,7 +36,8 @@ import {
   type NavItem,
 } from '../../data/content';
 import { navText } from '../../data/navCopy';
-import { NavCard } from './NavMegaPanels';
+import { DropdownContent, NavCard } from './NavMegaPanels';
+import { previewIcon } from '../apps/catalogue';
 import { resolveProductLogoUrl, useProducts, useSiteSettings } from '../../api/hooks';
 import {
   subscribeScrollY,
@@ -161,182 +162,6 @@ function TriggerChevron({ open }: { open: boolean }) {
     >
       <RiArrowDownSLine width={16} height={16} fill="currentColor" />
     </span>
-  );
-}
-
-/* ─── Dropdown Content Panel ─── */
-
-function DropdownContent({
-  dropdown,
-  loadImages = true,
-}: {
-  dropdown: NavDropdown;
-  loadImages?: boolean;
-}) {
-  const { t } = useTranslation();
-  /*
-   * A feature dropdown is the same panel with a different filling: one headless
-   * list instead of headed sections, and more than one card. It went through a
-   * layout of its own, which is why its columns sized themselves from their
-   * content while every other dropdown's were fixed.
-   */
-  const featureGrid = dropdown.featureGrid;
-  const cards = [...(dropdown.cards ?? []), ...(dropdown.card ? [dropdown.card] : [])];
-  const wideMenu = Boolean(dropdown.sidePanel && (featureGrid || cards.length > 0));
-  const sectionMenu = Boolean(dropdown.sidePanel && !featureGrid && cards.length === 0);
-  const renderSection = (
-    section: NonNullable<NavDropdown['sections']>[number],
-    items = section.items,
-    listClassName = 'grid items-start gap-1',
-  ) => (
-    <div key={section.heading} className="flex min-w-0 flex-col gap-space-md">
-      {section.heading ? (
-        <p className="block px-space-sm pb-space-2xs text-label-sm font-semibold uppercase tracking-wider text-muted-foreground">
-          {navText(section.heading, t)}
-        </p>
-      ) : null}
-      <ul className={listClassName}>
-        {items.map((item) => (
-          <li key={item.href} className="contents">
-            <NavDropdownItem item={item} loadImage={loadImages} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-  const sectionContent = (dropdown.sections ?? []).map((section) =>
-    renderSection(
-      section,
-      section.items,
-      `grid items-start gap-1 ${sectionMenu && section.heading === 'Apps' ? 'grid-cols-2 gap-x-space-lg' : ''}`,
-    ),
-  );
-  const sectionsByHeading = new Map(
-    (dropdown.sections ?? []).map((section, index) => [section.heading, sectionContent[index]]),
-  );
-  const sectionGroup = (headings: string[], className = '') => (
-    <div className={`flex min-w-0 flex-col gap-space-lg ${className}`}>
-      {headings.map((heading) => sectionsByHeading.get(heading))}
-    </div>
-  );
-  const hasPlatformSectionLayout =
-    sectionMenu &&
-    ['Platform', 'Social & Communication', 'Tools', 'Finance', 'Commerce'].every((heading) =>
-      sectionsByHeading.has(heading),
-    );
-  const platformSectionLayout = hasPlatformSectionLayout ? (
-    <div className="col-span-4 grid min-w-0 grid-cols-4 items-start gap-space-lg">
-      {sectionGroup(['Platform', 'Tools'])}
-      {sectionGroup(['Social & Communication', 'AI & Research'])}
-      {sectionGroup(['Finance', 'Housing'])}
-      {sectionGroup(['Infrastructure', 'Commerce', 'Mobility', 'Developers'])}
-    </div>
-  ) : null;
-  const hasResourcesSectionLayout =
-    wideMenu &&
-    !featureGrid &&
-    ['Support', 'Developers', 'Partners', 'Build'].every((heading) =>
-      sectionsByHeading.has(heading),
-    );
-  const resourcesSectionLayout = hasResourcesSectionLayout ? (
-    <div className="col-span-2 grid min-w-0 grid-cols-2 items-start gap-space-lg">
-      {sectionGroup(['Support', 'Partners'])}
-      {sectionGroup(['Developers', 'Build'])}
-    </div>
-  ) : null;
-  return (
-    <div
-      // The panel starts a clear step below the row, so the first heading does not
-      // sit against the trigger that opened it.
-      className={`grid w-full auto-rows-min items-start gap-space-lg pt-space-xl pb-space-2xl ${
-        wideMenu
-          ? 'grid-cols-5'
-          : sectionMenu
-            ? 'grid-cols-5'
-            : 'grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]'
-      }`}
-    >
-      {wideMenu && !featureGrid && hasResourcesSectionLayout ? (
-        resourcesSectionLayout
-      ) : wideMenu && !featureGrid ? (
-        <div className="col-span-2 min-w-0 columns-2 gap-space-lg">{sectionContent}</div>
-      ) : sectionMenu && hasPlatformSectionLayout ? (
-        platformSectionLayout
-      ) : sectionMenu ? (
-        <div className="col-span-4 grid min-w-0 grid-cols-4 items-start gap-space-lg">
-          {sectionContent}
-        </div>
-      ) : (
-        sectionContent
-      )}
-
-      {featureGrid ? (
-        <>
-          <div className="col-span-2 grid min-w-0 grid-cols-2 items-start gap-space-lg">
-            {featureGrid.features.map((item) => (
-              <div key={item.href} className="min-w-0">
-                <NavDropdownItem item={item} loadImage={loadImages} />
-              </div>
-            ))}
-          </div>
-          <div className="col-span-2 grid min-w-0 grid-cols-2 items-start gap-space-lg">
-            {featureGrid.cards.map((card) => (
-              <NavCard key={card.href} card={card} loadImage={loadImages} />
-            ))}
-          </div>
-        </>
-      ) : null}
-
-      {cards.length > 1 ? (
-        <div
-          className={`grid min-w-0 grid-cols-2 items-start gap-space-lg ${wideMenu ? '[grid-column:span_2]' : ''}`}
-        >
-          {cards.map((card) => (
-            <NavCard key={card.href} card={card} loadImage={loadImages} />
-          ))}
-        </div>
-      ) : (
-        cards.map((card) => (
-          <NavCard
-            key={card.href}
-            card={card}
-            loadImage={loadImages}
-            className={wideMenu ? '[grid-column:span_2]' : ''}
-          />
-        ))
-      )}
-
-      {dropdown.sidePanel && (
-        <ul className="grid items-start gap-space-3xs">
-          {dropdown.sidePanel.heading ? (
-            <li className="contents">
-              <p className="inline-block px-space-sm pb-space-2xs text-label-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                {navText(dropdown.sidePanel.heading, t)}
-              </p>
-            </li>
-          ) : null}
-          {dropdown.sidePanel.links.map((link, i) => (
-            <li key={i} className="contents">
-              {link.href.startsWith('/') ? (
-                <Link
-                  to={link.href}
-                  className="inline-flex h-8 w-full items-center justify-start whitespace-nowrap rounded-xl px-space-sm text-body-md text-foreground outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  {navText(link.label, t)}
-                </Link>
-              ) : (
-                <a
-                  href={link.href}
-                  className="inline-flex h-8 w-full items-center justify-start whitespace-nowrap rounded-xl px-space-sm text-body-md text-foreground outline-offset-2 transition-colors duration-150 hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  {navText(link.label, t)}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
   );
 }
 
@@ -471,7 +296,8 @@ export default function Navbar({
           image:
             product.productId === 'alia'
               ? '/images/apps/alia-dropdown.svg'
-              : resolveProductLogoUrl(product) || undefined,
+              : resolveProductLogoUrl(product) ||
+                (product.appIconUrl === undefined ? previewIcon(product) : undefined),
           logoColor: product.brand,
           preserveImageColors:
             product.productId === 'alia' ||
@@ -556,7 +382,7 @@ export default function Navbar({
    */
   const [panelHeights, setPanelHeights] = useState<Record<string, number>>({});
   /**
-   * The nav container's content width, published by {@link measureNavRow}. The
+   * The nav container's content width, published by {@link measureBandWidth}. The
    * hidden copies are laid out at exactly this width, so their measured height
    * is the height the panel will have once it is on screen.
    */
@@ -1505,7 +1331,7 @@ export default function Navbar({
           >
             <div
               ref={measureBandWidth}
-              className="container max-h-[calc(100dvh-var(--site-header-occlusion-bottom))] overflow-y-auto overscroll-contain max-lg:!max-w-full max-lg:!px-4"
+              className="container max-h-[calc(100dvh-var(--site-header-occlusion-bottom))] overflow-x-hidden overflow-y-auto overscroll-contain max-lg:!max-w-full max-lg:!px-4"
             >
               <div className="relative">
                 {dropdowns.map((dd) => {
@@ -1520,6 +1346,7 @@ export default function Navbar({
                       ref={(el) => {
                         panelRefs.current[dd.label] = el;
                       }}
+                      inert={!isActive}
                       className={getAnimClass(dd.label)}
                       style={{
                         position: isActive ? 'relative' : 'absolute',
@@ -1641,7 +1468,10 @@ export default function Navbar({
                 </span>
               </button>
 
-              <div className="flex flex-col gap-2 p-4" onClick={() => setMobileOpen(false)}>
+              <div
+                className="flex flex-col gap-4 px-3 pt-2 pb-8 sm:px-4"
+                onClick={() => setMobileOpen(false)}
+              >
                 {dd.featureGrid?.features.map((item) => (
                   <NavDropdownItem
                     key={item.href}
@@ -1650,9 +1480,9 @@ export default function Navbar({
                   />
                 ))}
                 {dd.sections.map((section) => (
-                  <div key={section.heading} className="flex flex-col gap-2">
+                  <div key={section.heading} className="flex min-w-0 flex-col gap-1">
                     {section.heading ? (
-                      <p className="px-space-sm pt-space-sm text-body-sm text-muted-foreground opacity-60">
+                      <p className="px-2 text-label-sm font-semibold uppercase tracking-wider text-muted-foreground">
                         {navText(section.heading, t)}
                       </p>
                     ) : null}
@@ -1670,16 +1500,18 @@ export default function Navbar({
                   ...(dd.cards ?? []),
                   ...(dd.card ? [dd.card] : []),
                 ].map((card) => (
-                  <div key={card.href} className="aspect-[4/3] overflow-hidden rounded-xl">
-                    <NavCard card={card} loadImage={mobileOpen && mobilePanel === dd.label} />
-                  </div>
+                  <NavCard
+                    key={card.href}
+                    card={card}
+                    loadImage={mobileOpen && mobilePanel === dd.label}
+                  />
                 ))}
                 {dd.sidePanel?.links.map((link) =>
                   link.href.startsWith('/') ? (
                     <Link
                       key={link.label}
                       to={link.href}
-                      className="px-space-sm py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="rounded-xl p-2 text-sm text-foreground transition-colors hover:bg-foreground/5"
                     >
                       {translatedNavLabel(link.label, t)}
                     </Link>
@@ -1689,7 +1521,7 @@ export default function Navbar({
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-space-sm py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="rounded-xl p-2 text-sm text-foreground transition-colors hover:bg-foreground/5"
                     >
                       {translatedNavLabel(link.label, t)}
                     </a>
