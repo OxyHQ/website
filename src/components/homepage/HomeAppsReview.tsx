@@ -92,15 +92,6 @@ function ProductCards() {
   );
 }
 
-function featuredPhoto(app: HomeProduct, index: number) {
-  if (index >= 2 || !('photo' in app)) return null;
-  return (
-    <span className="home-product-photo">
-      <img src={app.photo} width={1448} height={1086} loading="lazy" decoding="async" alt="" />
-    </span>
-  );
-}
-
 const options = [
   ['focus', 'A · Foco'],
   ['cards', 'B · Tarjetas'],
@@ -113,7 +104,7 @@ export default function HomeAppsReview() {
   const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
   const params = new URLSearchParams(search);
-  const current = options.find(([id]) => id === params.get('apps'))?.[0] ?? 'list';
+  const current = options.find(([id]) => id === params.get('apps'))?.[0] ?? 'mix';
 
   useEffect(() => {
     if (hash !== '#home-apps') return;
@@ -151,7 +142,7 @@ export default function HomeAppsReview() {
       ) : current === 'cards' ? (
         <ProductCards />
       ) : (
-        <ProductList renderPreview={current === 'mix' ? featuredPhoto : undefined} />
+        <ProductList withPhotos={current === 'mix'} />
       )}
     </HomeApps>
   );

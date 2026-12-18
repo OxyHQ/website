@@ -18,18 +18,25 @@ export function ProductIcon({ product }: { product: HomeProduct }) {
   );
 }
 
-export function ProductList({
-  renderPreview,
-}: {
-  renderPreview?: (product: HomeProduct, index: number) => ReactNode;
-}) {
+export function ProductList({ withPhotos = true }: { withPhotos?: boolean }) {
   const { t } = useTranslation();
   return (
     <ul className="home-product-list">
       {homeProducts.map((app, index) => (
         <li key={app.id}>
           <Link to={app.href}>
-            {renderPreview?.(app, index)}
+            {withPhotos && index < 2 && 'photo' in app && (
+              <span className="home-product-photo">
+                <img
+                  src={app.photo}
+                  width={1448}
+                  height={1086}
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                />
+              </span>
+            )}
             <ProductIcon product={app} />
             <div>
               <h3>
