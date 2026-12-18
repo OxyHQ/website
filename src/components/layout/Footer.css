@@ -1,0 +1,58 @@
+.footer-navigation {
+  container: footer / inline-size;
+}
+
+/* Flow down each column in reading order. Keep the heading with its list,
+   so a short group can share a column without waiting for the longest one. */
+.footer-groups {
+  --columns: 2;
+  column-count: min(var(--columns), var(--footer-count));
+  column-gap: clamp(1rem, 2.25cqi, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+.footer-group {
+  break-inside: avoid;
+  padding-bottom: 1.5rem;
+}
+
+/* Keep an external arrow on the same line as the last word. */
+.footer-external {
+  white-space: nowrap;
+}
+
+.footer-external::before {
+  content: '\00a0';
+}
+
+@container footer (width < 17rem) {
+  .footer-groups {
+    --columns: 1;
+  }
+}
+
+@container footer (width >= 33rem) {
+  .footer-groups {
+    --columns: 3;
+  }
+}
+
+@container footer (width >= 43rem) {
+  .footer-groups {
+    --columns: 4;
+  }
+}
+
+@container footer (width >= 54rem) {
+  .footer-groups {
+    --columns: 5;
+  }
+}
+
+/* At full width each group has its own track, including shorter lists. */
+@container footer (width >= 70rem) {
+  .footer-groups {
+    display: grid;
+    grid-template-columns: repeat(var(--footer-count), minmax(0, 1fr));
+  }
+}

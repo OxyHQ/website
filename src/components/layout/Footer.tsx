@@ -6,19 +6,16 @@ import { defaultFooterColumns, type FooterLink } from '../../data/content';
 import { navText } from '../../data/navCopy';
 import { LogoText } from '@oxy.so/services/ui/client';
 import MentionIcon from '../social/MentionIcon';
+import './Footer.css';
 
 /* ─── Shared small components ─── */
 
 function NewBadge() {
-  return <NewBadgeInner />;
-}
-
-function NewBadgeInner() {
   const { t } = useTranslation();
   return (
-    <div className="ms-1.5 rounded-[10px] bg-primary px-1.5 py-1 font-normal text-label-sm text-primary-foreground leading-label tracking-normal">
+    <span className="ms-1.5 inline-block rounded-[10px] bg-primary px-1.5 py-1 font-normal text-label-sm text-primary-foreground leading-label tracking-normal">
       {t('common.new')}
-    </div>
+    </span>
   );
 }
 
@@ -100,23 +97,20 @@ interface LegalLink {
 /* ─── Footer link (handles internal/external, badge, arrow) ─── */
 
 const LINK_CLASS =
-  'group -mx-1 flex w-fit items-center rounded-lg p-1 font-normal text-sm text-muted-foreground [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-ring transition-[background-color,color] duration-150 ease-out hover:bg-primary-subtle hover:text-primary-text focus-visible:text-primary-text active:text-primary-text active:duration-50';
+  'group -mx-1 block w-fit rounded-lg p-1 font-normal text-sm text-muted-foreground [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-ring transition-[background-color,color] duration-150 ease-out hover:bg-primary-subtle hover:text-primary-text focus-visible:text-primary-text active:text-primary-text active:duration-50';
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
   const { locale, t } = useTranslation();
   const prefix = link.localized && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
   const content = (
     <>
-      <span className="footer-hover-underline group-hover:duration-150">
-        {navText(link.label, t)}
-      </span>
+      {navText(link.label, t)}
       {link.isNewBadge && <NewBadge />}
       {link.isExternal && (
-        <span
-          aria-hidden="true"
-          className="inline-flex ml-0.5 -rotate-45 text-muted-foreground transition-colors duration-200 ease-in-out-cubic group-hover:text-foreground group-hover:delay-50 group-focus:text-foreground group-focus:delay-50 group-active:text-foreground group-active:duration-50"
-        >
-          <RiArrowRightLine width={14} height={14} fill="currentColor" />
+        <span aria-hidden="true" className="footer-external">
+          <span className="inline-flex -rotate-45 align-[-0.125em] text-muted-foreground transition-colors duration-200 ease-in-out-cubic group-hover:text-foreground group-hover:delay-50 group-focus:text-foreground group-focus:delay-50 group-active:text-foreground group-active:duration-50">
+            <RiArrowRightLine width={14} height={14} fill="currentColor" />
+          </span>
         </span>
       )}
     </>
@@ -218,11 +212,14 @@ export default function Footer({
 
       {/* Columns */}
       {footerColumns.length > 0 && (
-        <div className="container flex-1">
-          <div className="px-px pt-10 pb-4">
-            <div className="grid grid-cols-7 gap-x-6 gap-y-10 max-xl:grid-cols-3 max-md:grid-cols-2 max-[480px]:grid-cols-1">
+        <div className="container footer-navigation flex-1">
+          <div className="px-px pt-10">
+            <div
+              className="footer-groups"
+              style={{ '--footer-count': footerColumns.length } as React.CSSProperties}
+            >
               {footerColumns.map((column) => (
-                <div key={column.title} className="min-w-0">
+                <div key={column.title} className="footer-group">
                   <h2 className="py-1 text-sm font-medium text-primary-text">
                     {column.titleKey ? t(column.titleKey) : column.title}
                   </h2>
@@ -246,8 +243,8 @@ export default function Footer({
           {footerColumns.length > 0 && <Divider color="var(--border)" />}
 
           {/* Logo + Social row */}
-          <div className="flex flex-wrap items-center justify-between gap-6 px-px pt-4 pb-4">
-            <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-px py-4">
+            <div className="flex min-w-0 flex-1 basis-80 flex-col gap-3">
               <Link
                 className="-m-1.5 inline-block w-fit rounded-lg p-1.5"
                 aria-label={ariaLabel}
@@ -284,7 +281,7 @@ export default function Footer({
 
           {/* Legal links */}
           {legal.length > 0 && (
-            <div className="grid grid-cols-4 gap-x-6 gap-y-2 px-px pb-6 font-normal text-muted-foreground text-sm max-lg:grid-cols-3 max-md:grid-cols-2">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-2 px-px pb-6 font-normal text-muted-foreground text-sm wrap-anywhere md:grid-cols-3 lg:grid-cols-4">
               {legal.map((item) => {
                 if (item.to) {
                   return (
@@ -312,7 +309,7 @@ export default function Footer({
           )}
 
           {/* Copyright */}
-          <div className="px-px pb-4 font-normal text-muted-foreground text-xs">
+          <div className="ps-px pb-4 pe-16 font-normal text-muted-foreground text-xs">
             <p>{copyrightText}</p>
           </div>
         </div>

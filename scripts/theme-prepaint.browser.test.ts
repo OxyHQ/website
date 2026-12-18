@@ -67,6 +67,44 @@ async function checkHomeTypography(page: Page) {
   }
 }
 
+async function checkHomeFooter(page: Page) {
+  const viewport = page.viewportSize();
+  invariant(viewport, 'Missing browser viewport');
+  try {
+    for (const [width, columns] of [
+      [320, 2],
+      [580, 3],
+      [768, 4],
+      [1094, 5],
+      [1440, 7],
+    ] as const) {
+      await page.setViewportSize({ ...viewport, width });
+      const layout = await page.locator('footer').evaluate((footer) => {
+        const groups = [...footer.querySelectorAll('.footer-group')];
+        const logo = footer.querySelector('a[href="/"]')?.getBoundingClientRect();
+        const legal = footer.querySelector('a[href="/sitemap.xml"]')?.getBoundingClientRect();
+        const bounds = groups.map((group) => group.getBoundingClientRect());
+        return {
+          columns: new Set(bounds.map((rect) => Math.round(rect.left))).size,
+          intact: groups.every((group) => group.getClientRects().length === 1),
+          fits: footer.scrollWidth <= footer.clientWidth + 1,
+          ordered:
+            logo &&
+            legal &&
+            bounds.every((rect) => rect.bottom <= logo.top) &&
+            logo.bottom <= legal.top,
+        };
+      });
+      invariant(layout.columns === columns, `Expected ${columns} footer columns at ${width}px`);
+      invariant(layout.intact, `Footer group split between columns at ${width}px`);
+      invariant(layout.fits, `Footer overflows at ${width}px`);
+      invariant(layout.ordered, `Expected navigation, then logo, then legal links at ${width}px`);
+    }
+  } finally {
+    await page.setViewportSize(viewport);
+  }
+}
+
 async function checkHomiioSafeArea(page: Page) {
   const apps = page.locator('#home-apps');
   await apps.getByRole('button', { name: 'Homiio', exact: true }).click();
@@ -465,22 +503,6 @@ try {
   }, TOKENS);
   await page.locator('[data-site-first-paint]').waitFor({ state: 'detached' });
   await checkHomeTypography(page);
-  const footerOrder = await page.locator('footer').evaluate((footer) => {
-    const groups = [...footer.querySelectorAll('ul')];
-    const logo = footer.querySelector('a[href="/"]')?.getBoundingClientRect();
-    const legal = footer.querySelector('a[href="/sitemap.xml"]')?.getBoundingClientRect();
-    return (
-      logo &&
-      legal &&
-      groups.length > 0 &&
-      groups.every((group) => group.getBoundingClientRect().bottom <= logo.top) &&
-      logo.bottom <= legal.top
-    );
-  });
-  invariant(
-    footerOrder,
-    'Home footer must show navigation above the logo and legal links below it',
-  );
   await checkPhoneFrame(page.locator('#home-apps .phone-frame'));
   const homeNavAfterReact = await page.locator('#root header nav').boundingBox();
   invariant(homeNavAfterReact, 'live home navigation did not mount');
@@ -528,6 +550,7 @@ try {
   }
 
   await checkHomiioSafeArea(page);
+  await checkHomeFooter(page);
 
   // Exercise an in-app route transition: the isolated demo route asks the ONE
   // provider for dark mode without changing the saved light preference, then
