@@ -333,6 +333,7 @@ describe('shared SEO output', () => {
         '@id': 'https://fairco.in/#website',
         name: 'FairCoin',
         url: 'https://fairco.in/',
+        alternateName: ['Fair Coin'],
       },
     ]);
     expect(JSON.stringify(data)).not.toContain('oxy');
