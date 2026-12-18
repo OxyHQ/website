@@ -34,12 +34,8 @@ import { queryClient } from './api/queryClient';
 import { loadNewsroomPage, loadNewsroomPostPage } from './lib/route-preload';
 
 import HomePage from './pages/HomePage';
-// Lazy on purpose, and it must stay that way. `FairCoinLandingContent` pulls in
-// `WagmiAppProvider` → wagmi → viem → WalletConnect + Coinbase Wallet SDK, on
-// the order of 1.3 MB. A static import here puts all of it in the entry chunk,
-// which every oxy.so visitor downloads to render a page they never open — the
-// exact outcome `WagmiAppProvider`'s own docstring says it exists to prevent.
-// It is the index route on fairco.in, which pays one extra round trip for it.
+// Keep the FairCoin routes lazy so only visitors to the connected
+// wallet flows download Wagmi, viem and the wallet SDKs.
 const FairCoinParticipatePage = lazy(() => import('./pages/FairCoinParticipate'));
 const FairCoinPilotPage = lazy(() => import('./pages/FairCoinPilot'));
 const FairCoinLanding = lazy(() => import('./pages/FairCoinLanding'));

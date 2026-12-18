@@ -9,6 +9,7 @@ import { LabeledTextField } from '../LabeledTextField';
 import ConfirmDialog from '../ConfirmDialog';
 import { useConfirmAction } from '../useConfirmAction';
 import MediaPicker from '../MediaPicker';
+import { mediaId, slugify } from '../editorValues';
 
 /** Raw team member shape as returned by /api/team with avatar populated. */
 interface TeamMemberRaw {
@@ -32,16 +33,6 @@ interface TeamMemberRaw {
   };
 }
 
-function mediaId(avatar: TeamMemberRaw['avatar']): string {
-  if (!avatar) return '';
-  if (typeof avatar === 'string') return avatar;
-  if (typeof avatar === 'object' && '_id' in avatar) {
-    const id = avatar._id;
-    return typeof id === 'string' ? id : '';
-  }
-  return '';
-}
-
 function mediaUrl(avatar: TeamMemberRaw['avatar']): string {
   if (!avatar) return '';
   if (typeof avatar === 'string')
@@ -52,13 +43,6 @@ function mediaUrl(avatar: TeamMemberRaw['avatar']): string {
     );
   }
   return '';
-}
-
-function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
 }
 
 function emptyMember(): TeamMemberRaw {
@@ -301,7 +285,7 @@ export default function TeamAdmin() {
           <div className="flex flex-col gap-1.5">
             <MediaPicker
               label="Avatar"
-              value={mediaId(editing.avatar) || ''}
+              value={mediaId(editing.avatar)}
               onChange={(id) => setEditing({ ...editing, avatar: id ?? null })}
               folder="team"
               accept="image/*"

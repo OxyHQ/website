@@ -1,4 +1,5 @@
 import {
+  availabilityLabelKey,
   availabilityTone,
   type Availability,
   type AvailabilityTone,
@@ -36,11 +37,7 @@ export default function AvailabilityBadge({
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${TONE_CLASSES[tone]} ${className}`}
     >
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-      {t(`ai.availability.${camel(availability)}`)}
+      {t(availabilityLabelKey(availability))}
     </span>
   );
-}
-
-function camel(value: string): string {
-  return value.replace(/_([a-z])/g, (_, char: string) => char.toUpperCase());
 }

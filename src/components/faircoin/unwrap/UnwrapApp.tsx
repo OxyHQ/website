@@ -29,7 +29,6 @@ import { RiAlertLine } from '@oxy.so/bloom/icons/RiAlertLine';
 import { RiArrowDownLine } from '@oxy.so/bloom/icons/RiArrowDownLine';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { RiCheckboxCircleLine } from '@oxy.so/bloom/icons/RiCheckboxCircleLine';
-import { RiCheckboxCircleFill } from '@oxy.so/bloom/icons/RiCheckboxCircleFill';
 import { RiCheckLine } from '@oxy.so/bloom/icons/RiCheckLine';
 import { RiFileCopyLine } from '@oxy.so/bloom/icons/RiFileCopyLine';
 import { RiExternalLinkLine } from '@oxy.so/bloom/icons/RiExternalLinkLine';
@@ -40,6 +39,8 @@ import { RiErrorWarningLine } from '@oxy.so/bloom/icons/RiErrorWarningLine';
 import { RiWallet3Line } from '@oxy.so/bloom/icons/RiWallet3Line';
 import AppShell from '../app/AppShell';
 import StepTransition from '../app/StepTransition';
+import SuccessCheckmark from '../app/SuccessCheckmark';
+import { satsToFair, shortIdentifier } from '../app/format';
 import { isValidFairAddress } from '../buy/validate';
 import { useFaircoinWithdrawalStatus } from '../../../hooks/use-faircoin-withdrawal';
 import type { WithdrawalStatus, WithdrawalStatusResponse } from '../../../api/faircoin-withdrawal';
@@ -854,7 +855,7 @@ function UnwrapTimeline({ status }: { status: WithdrawalStatusResponse | null | 
                   rel="noopener noreferrer"
                   className="mt-1 inline-flex items-center gap-1 font-mono text-body-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                 >
-                  {shortHash(status.fairTxid)}
+                  {shortIdentifier(status.fairTxid)}
                   <RiExternalLinkLine aria-hidden width={10} height={10} fill="currentColor" />
                 </a>
               ) : null}
@@ -932,22 +933,6 @@ function ErrorBanner({ message }: { message: string }) {
   );
 }
 
-function SuccessCheckmark() {
-  return (
-    <div className="relative flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
-      <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-primary/20" />
-      <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary/15 sm:h-20 sm:w-20">
-        <span
-          aria-hidden="true"
-          className="inline-flex h-8 w-8 text-primary sm:h-10 sm:w-10 [&_svg]:size-full"
-        >
-          <RiCheckboxCircleFill width={32} height={32} fill="currentColor" />
-        </span>
-      </span>
-    </div>
-  );
-}
-
 // ── Helpers ──────────────────────────────────────────────────────────────
 
 /**
@@ -987,11 +972,6 @@ function shortAddress(a: string): string {
   return `${a.slice(0, 6)}…${a.slice(-4)}`;
 }
 
-function shortHash(h: string): string {
-  if (h.length <= 14) return h;
-  return `${h.slice(0, 8)}…${h.slice(-6)}`;
-}
-
 function formatBalanceForDisplay(formatted: string): string {
   const numeric = Number(formatted);
   if (!Number.isFinite(numeric)) return formatted;
@@ -1000,19 +980,6 @@ function formatBalanceForDisplay(formatted: string): string {
   if (numeric < 1) return numeric.toFixed(4);
   if (numeric < 1_000) return numeric.toFixed(2);
   return numeric.toLocaleString(undefined, { maximumFractionDigits: 2 });
-}
-
-function satsToFair(satsStr: string): string {
-  try {
-    const sats = BigInt(satsStr);
-    const whole = sats / 100_000_000n;
-    const frac = sats % 100_000_000n;
-    if (frac === 0n) return whole.toString();
-    const fracStr = frac.toString().padStart(8, '0').replace(/0+$/, '');
-    return `${whole.toString()}.${fracStr}`;
-  } catch {
-    return satsStr;
-  }
 }
 
 function connectorLabel(name: string, id: string): string {

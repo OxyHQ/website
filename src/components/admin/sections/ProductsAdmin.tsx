@@ -18,16 +18,7 @@ import ConfirmDialog from '../ConfirmDialog';
 import { useConfirmAction } from '../useConfirmAction';
 import MediaPicker from '../MediaPicker';
 import OptionSelect from '../../ui/OptionSelect';
-
-function mediaId(logo: unknown): string {
-  if (!logo) return '';
-  if (typeof logo === 'string') return logo;
-  if (typeof logo === 'object' && logo !== null && '_id' in logo) {
-    const id = (logo as { _id?: unknown })._id;
-    return typeof id === 'string' ? id : '';
-  }
-  return '';
-}
+import { mediaId, slugify } from '../editorValues';
 
 function mediaUrl(logo: unknown): string {
   if (!logo) return '';
@@ -116,13 +107,6 @@ function stripRefsForEditing(product: ProductRecord): ProductRecord {
     logo: mediaId(product.logo) || null,
     category: resolveProductCategoryId(product) || null,
   };
-}
-
-function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
 }
 
 export default function ProductsAdmin() {
@@ -283,7 +267,7 @@ export default function ProductsAdmin() {
           <div className="flex flex-col gap-1.5">
             <Label>Logo</Label>
             <MediaPicker
-              value={mediaId(editing.logo) || ''}
+              value={mediaId(editing.logo)}
               onChange={(id) => setEditing({ ...editing, logo: id ?? null })}
               folder="products"
               accept="image/*"

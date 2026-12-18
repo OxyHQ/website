@@ -8,13 +8,7 @@ import { Label } from '@oxy.so/bloom/label';
 import ConfirmDialog from '../ConfirmDialog';
 import { useConfirmAction } from '../useConfirmAction';
 import OptionSelect from '../../ui/OptionSelect';
-
-function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
+import { slugify } from '../editorValues';
 
 function emptyCategory(): CategoryRecord {
   return { slug: '', label: '', description: '', scope: 'apps', order: 0 };

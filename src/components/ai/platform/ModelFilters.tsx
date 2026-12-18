@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Checkbox } from '@oxy.so/bloom/checkbox';
 import { useTranslation } from '../../../lib/i18n';
 import OptionSelect from '../../ui/OptionSelect';
-import { AVAILABILITY_STATES } from '../../../lib/ai/availability';
+import { AVAILABILITY_STATES, availabilityLabelKey } from '../../../lib/ai/availability';
 import type { PublicCatalog } from '../../../lib/ai/catalog';
 import {
   EMPTY_FILTERS,
@@ -116,7 +116,7 @@ export default function ModelFilters({ catalog, value, onChange, resultCount }: 
               onChange={(next) => update({ availability: next })}
               options={options.availabilities.map((state) => ({
                 value: state,
-                label: t(`ai.availability.${camel(state)}`),
+                label: t(availabilityLabelKey(state)),
               }))}
               allLabel={t('ai.models.all')}
             />
@@ -201,8 +201,4 @@ function Select({
       />
     </div>
   );
-}
-
-function camel(value: string): string {
-  return value.replace(/_([a-z])/g, (_, char: string) => char.toUpperCase());
 }

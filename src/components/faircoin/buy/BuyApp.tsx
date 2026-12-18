@@ -20,7 +20,6 @@ import { RiArrowDownLine } from '@oxy.so/bloom/icons/RiArrowDownLine';
 import { RiArrowLeftLine } from '@oxy.so/bloom/icons/RiArrowLeftLine';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { RiCheckboxCircleLine } from '@oxy.so/bloom/icons/RiCheckboxCircleLine';
-import { RiCheckboxCircleFill } from '@oxy.so/bloom/icons/RiCheckboxCircleFill';
 import { RiCheckLine } from '@oxy.so/bloom/icons/RiCheckLine';
 import { RiTimeLine } from '@oxy.so/bloom/icons/RiTimeLine';
 import { RiFileCopyLine } from '@oxy.so/bloom/icons/RiFileCopyLine';
@@ -32,6 +31,8 @@ import { RiWallet3Line } from '@oxy.so/bloom/icons/RiWallet3Line';
 import BuyShell from './BuyShell';
 import Button from '../../ui/Button';
 import StepTransition from '../app/StepTransition';
+import SuccessCheckmark from '../app/SuccessCheckmark';
+import { satsToFair, shortIdentifier } from '../app/format';
 import {
   BuyApiError,
   type BuyOrderStatus,
@@ -554,7 +555,7 @@ function PaymentStep({ quote, onAdvance, onFail, onStartOver }: PaymentStepProps
         <div className="flex items-center justify-between text-label-sm uppercase tracking-wider text-muted-foreground">
           <span>Destination</span>
           <span className="font-mono text-body-xs text-foreground/80">
-            {shortAddress(quote.fairDestinationAddress)}
+            {shortIdentifier(quote.fairDestinationAddress)}
           </span>
         </div>
         <button
@@ -847,25 +848,9 @@ function TxHashLink({ hash, chain }: { hash: string; chain: 'base' | 'fair' }) {
       rel="noopener noreferrer"
       className="mt-1 inline-flex items-center gap-1 font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
     >
-      {shortHash(hash)}
+      {shortIdentifier(hash)}
       <RiExternalLinkLine aria-hidden width={10} height={10} fill="currentColor" />
     </a>
-  );
-}
-
-function SuccessCheckmark() {
-  return (
-    <div className="relative flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
-      <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-primary/20" />
-      <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary/15 sm:h-20 sm:w-20">
-        <span
-          aria-hidden="true"
-          className="inline-flex h-8 w-8 text-primary sm:h-10 sm:w-10 [&_svg]:size-full"
-        >
-          <RiCheckboxCircleFill width={32} height={32} fill="currentColor" />
-        </span>
-      </span>
-    </div>
   );
 }
 
@@ -910,16 +895,6 @@ function txForStep(key: BuyOrderStatus, data: BuyStatusResponse | null): string 
 
 function txChainForStep(key: BuyOrderStatus): 'base' | 'fair' {
   return key === 'DELIVERED' ? 'fair' : 'base';
-}
-
-function shortAddress(a: string): string {
-  if (a.length <= 14) return a;
-  return `${a.slice(0, 8)}…${a.slice(-6)}`;
-}
-
-function shortHash(h: string): string {
-  if (h.length <= 14) return h;
-  return `${h.slice(0, 8)}…${h.slice(-6)}`;
 }
 
 function describeAmountError(reason: 'empty' | 'malformed' | 'below_min' | 'above_max'): string {
@@ -979,17 +954,4 @@ function describeQuoteError(err: unknown): string {
   }
   if (err instanceof Error) return err.message;
   return 'Unexpected error. Try again.';
-}
-
-function satsToFair(satsStr: string): string {
-  try {
-    const sats = BigInt(satsStr);
-    const whole = sats / 100_000_000n;
-    const frac = sats % 100_000_000n;
-    if (frac === 0n) return whole.toString();
-    const fracStr = frac.toString().padStart(8, '0').replace(/0+$/, '');
-    return `${whole.toString()}.${fracStr}`;
-  } catch {
-    return satsStr;
-  }
 }

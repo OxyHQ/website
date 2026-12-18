@@ -23,28 +23,12 @@ import { useConfirmAction } from '../useConfirmAction';
 import MediaPicker from '../MediaPicker';
 import OptionSelect from '../../ui/OptionSelect';
 import { AdminField } from '../AdminField';
-
-function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-function mediaIdString(cover: unknown): string {
-  if (!cover) return '';
-  if (typeof cover === 'string') return cover;
-  if (typeof cover === 'object' && cover !== null && '_id' in cover) {
-    const id = (cover as { _id?: unknown })._id;
-    return typeof id === 'string' ? id : '';
-  }
-  return '';
-}
+import { mediaId, slugify } from '../editorValues';
 
 function stripRefsForEditing(course: CourseRecord): CourseRecord {
   return {
     ...course,
-    coverImage: mediaIdString(course.coverImage) || null,
+    coverImage: mediaId(course.coverImage) || null,
     category: resolveCourseCategoryId(course) || null,
   };
 }
@@ -102,7 +86,7 @@ function toPayload(course: CourseRecord): SavePayload {
     title: course.title,
     summary: course.summary,
     description: course.description,
-    coverImage: mediaIdString(course.coverImage) || null,
+    coverImage: mediaId(course.coverImage) || null,
     category: resolveCourseCategoryId(course) || null,
     level: course.level,
     durationMinutes: course.durationMinutes,
@@ -255,7 +239,7 @@ export default function CoursesAdmin() {
           />
 
           <MediaPicker
-            value={mediaIdString(editing.coverImage) || undefined}
+            value={mediaId(editing.coverImage) || undefined}
             onChange={(id) => setEditing({ ...editing, coverImage: id ?? null })}
             label="Cover image"
             folder="academy"

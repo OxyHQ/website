@@ -3,16 +3,7 @@ import { useHero, useUpdateHero, type HeroContent } from '../../../api/hooks';
 import { Button } from '@oxy.so/bloom/button';
 import { Textarea } from '@oxy.so/bloom/textarea';
 import MediaPicker from '../MediaPicker';
-
-function mediaId(image: unknown): string {
-  if (!image) return '';
-  if (typeof image === 'string') return image;
-  if (typeof image === 'object' && image !== null && '_id' in image) {
-    const id = (image as { _id?: unknown })._id;
-    return typeof id === 'string' ? id : '';
-  }
-  return '';
-}
+import { mediaId } from '../editorValues';
 
 interface HeroForm {
   title: string;

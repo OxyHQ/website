@@ -141,7 +141,6 @@
     "remark-gfm": "^4.0.1",
     "socket.io-client": "^4.8.4",
     "sucrase": "^3.35.1",
-    "swiper": "^14.0.5",
     "tailwind-merge": "^3.6.0",
     "three": "^0.185.1",
     "viem": "^2.55.2",
