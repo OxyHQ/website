@@ -54,6 +54,22 @@
   max-width: 36ch;
 }
 
+/* The install command can wrap between package names on small screens.
+   Bloom otherwise gives each source line an inline max-content minimum. */
+.developer-section [data-docs-install] .not-prose {
+  container-type: inline-size;
+}
+
+.developer-section [data-docs-install] pre {
+  max-width: calc(100cqi - 2px);
+}
+
+.developer-section [data-docs-install] pre code span {
+  min-width: 0 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+
 .developer-kits {
   display: grid;
   gap: 0.3rem;
