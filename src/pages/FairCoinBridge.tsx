@@ -1,13 +1,18 @@
 import BridgeLayout from '../components/faircoin/bridge/BridgeLayout';
 import BridgeContent from '../components/faircoin/bridge/BridgeContent';
 
-const SEO_TITLE = 'FairCoin bridge (WFAIR on Base) — fairco.in';
+const SEO_TITLE = 'FairCoin Bridge, FAIR and WFAIR on Base';
 const SEO_DESCRIPTION =
-  'Technical reference for the WFAIR bridge — 1:1 wrapped FairCoin on Base. Contract, source, status, reserves, API endpoints.';
+  'See how the custodial bridge moves FAIR between FairCoin and Base. Check the latest reserve snapshot, the WFAIR contract and the bridge API.';
 
 export default function FairCoinBridgePage() {
   return (
-    <BridgeLayout title={SEO_TITLE} description={SEO_DESCRIPTION} canonicalPath="/faircoin/bridge">
+    <BridgeLayout
+      editorial
+      title={SEO_TITLE}
+      description={SEO_DESCRIPTION}
+      canonicalPath="/faircoin/bridge"
+    >
       <BridgeContent />
     </BridgeLayout>
   );

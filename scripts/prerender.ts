@@ -782,9 +782,9 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/faircoin/unwrap',
   },
   '/faircoin/bridge': {
-    title: 'FairCoin bridge, WFAIR on Base',
+    title: 'FairCoin Bridge, FAIR and WFAIR on Base',
     description:
-      'Move value between FairCoin L1 and WFAIR on Base with a 1:1 custodial bridge, and follow its live status.',
+      'See how the custodial bridge moves FAIR between FairCoin and Base. Check the latest reserve snapshot, the WFAIR contract and the bridge API.',
     canonicalPath: '/faircoin/bridge',
   },
   '/faircoin/wallet': {

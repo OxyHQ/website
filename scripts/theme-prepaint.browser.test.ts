@@ -536,6 +536,7 @@ try {
     for (const [routePath, surface] of [
       ['/faircoin/', '.faircoin-editorial'],
       ['/faircoin/wallet/', '.faircoin-editorial'],
+      ['/faircoin/bridge/', '.bridge-story'],
       ['/horizon/', '.oxy-ecosystem'],
       ['/mention/', '.mention-stage'],
     ]) {
@@ -547,7 +548,7 @@ try {
       });
       await page.route('**/*', async (route) => {
         if (
-          /\/(FairCoinLanding|FairCoinWallet|HorizonPage|MentionPage)-[^/]+\.js(?:\?|$)/.test(
+          /\/(FairCoinLanding|FairCoinWallet|FairCoinBridge|HorizonPage|MentionPage)-[^/]+\.js(?:\?|$)/.test(
             route.request().url(),
           )
         ) {

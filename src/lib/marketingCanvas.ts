@@ -9,6 +9,7 @@ export function marketingCanvasClass(pathname: string, faircoinHost = false): st
   if (path === '/homiio') return 'homiio-landing-theme bg-secondary';
   if (
     path === '/faircoin' ||
+    path === '/faircoin/bridge' ||
     path === '/faircoin/wallet' ||
     path === '/faircoin/buy' ||
     path === '/faircoin/participate' ||
@@ -16,6 +17,7 @@ export function marketingCanvasClass(pathname: string, faircoinHost = false): st
     (faircoinHost &&
       (path === '/' ||
         path === '/wallet' ||
+        path === '/bridge' ||
         path === '/buy' ||
         path === '/participate' ||
         path === '/pilot'))

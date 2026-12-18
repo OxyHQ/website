@@ -1,0 +1,269 @@
+.faircoin-bridge {
+  --bridge-gap: clamp(4rem, 9vw, 10rem);
+}
+.bridge-endpoint > [id] {
+  scroll-margin-top: calc(var(--site-header-height) + 7rem);
+}
+.faircoin-bridge :is(a, button, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 0.5rem;
+}
+.bridge-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.bridge-story {
+  --bridge-top: var(--site-header-height);
+  --copy-height: max(45svh, calc(var(--bridge-top) + 19rem));
+  display: grid;
+  isolation: isolate;
+}
+/* Collapsing the banner should not resize the canvas as the coin starts rolling. */
+body:has(.site-banner) .bridge-story {
+  --bridge-top: calc(var(--site-header-height) + var(--site-header-banner-visible-height));
+}
+.bridge-chapter {
+  grid-column: 1;
+}
+.bridge-chapter > div {
+  margin-inline: auto;
+  padding: calc(var(--bridge-top) + 1.25rem) var(--layout-gutter) 1.25rem;
+  min-height: var(--copy-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+}
+.bridge-chapter p {
+  max-width: 46ch;
+  text-wrap: balance;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
+}
+.bridge-landscape {
+  position: relative;
+  height: max(calc(100svh - var(--copy-height)), 18rem);
+  grid-column: 1;
+  overflow: clip;
+  pointer-events: none;
+}
+.bridge-landscape canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+}
+.bridge-landscape canvas[data-ready] {
+  opacity: 1;
+}
+.bridge-landscape canvas[data-ready] + div {
+  visibility: hidden;
+}
+@media (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+  .bridge-chapter {
+    min-height: 100svh;
+  }
+  .bridge-intro {
+    grid-row: 1;
+  }
+  #how-it-works.bridge-chapter {
+    grid-row: 2;
+  }
+  #arrival.bridge-chapter {
+    grid-row: 3;
+  }
+  .bridge-chapter > div {
+    position: sticky;
+    will-change: transform;
+    top: 0;
+  }
+  .bridge-chapter:has(:focus-visible) {
+    opacity: 1 !important;
+  }
+  .bridge-landscape {
+    position: sticky;
+    grid-row: 1 / 4;
+    align-self: start;
+    margin-top: var(--copy-height);
+    top: var(--copy-height);
+    height: calc(100svh - var(--copy-height));
+    z-index: 1;
+  }
+}
+@media (max-height: 45rem) {
+  .bridge-chapter h1 {
+    font-size: var(--text-page);
+  }
+}
+@media (max-width: 39.99rem) {
+  .bridge-story {
+    --copy-height: max(45svh, calc(var(--bridge-top) + 18rem));
+  }
+  .bridge-chapter > div {
+    gap: 0.75rem;
+  }
+  .bridge-chapter h1 {
+    font-size: var(--text-hero);
+  }
+  .bridge-chapter .text-page {
+    font-size: var(--text-heading-lg-fluid);
+  }
+}
+.bridge-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}
+.bridge-link,
+.bridge-button,
+.bridge-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  font-size: var(--text-base);
+  line-height: var(--leading-label);
+  font-weight: 500;
+  cursor: pointer;
+}
+.bridge-button {
+  padding: 0.875rem 1.4rem;
+  background: var(--foreground);
+  color: var(--card);
+  border-radius: 100vmax;
+}
+.bridge-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.bridge-button:hover {
+  background: var(--primary);
+}
+.bridge-split > div:first-child p {
+  margin-block: 1.25rem;
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.bridge-split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+  padding-block: var(--bridge-gap);
+}
+.bridge-split > div {
+  min-width: 0;
+}
+.bridge-balances > div {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-end: 2rem;
+}
+.bridge-balances dt {
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+}
+.bridge-balances dd {
+  font: 500 var(--text-section) / var(--leading-title) var(--font-display);
+  color: var(--primary);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.bridge-code {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  margin-block: 1rem;
+  padding: 0.625rem;
+}
+.bridge-code code {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  flex: 1;
+  padding: 0.75rem 0.5rem;
+}
+.bridge-copy {
+  width: 2.875rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.bridge-copy:hover {
+  background: var(--muted);
+}
+.bridge-reference {
+  background: var(--background);
+  padding-inline: clamp(1.125rem, 2vw, 2rem);
+  border-radius: 2rem;
+}
+.bridge-endpoint + .bridge-endpoint {
+  border-top: 1px solid var(--border);
+}
+.bridge-endpoint summary {
+  font-size: var(--text-body-lg);
+  font-weight: 500;
+  line-height: var(--leading-label);
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+.bridge-endpoint summary::-webkit-details-marker {
+  display: none;
+}
+.bridge-endpoint summary:hover {
+  color: var(--primary);
+}
+.bridge-endpoint[open] summary svg {
+  transform: rotate(45deg);
+}
+.bridge-ending {
+  padding: var(--bridge-gap) var(--layout-gutter);
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+.bridge-ending .bridge-links {
+  justify-content: center;
+}
+@media (min-width: 60rem) {
+  .bridge-split {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 9vw, 11rem);
+  }
+}
+@media (min-width: 60rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+  .bridge-split > div:first-child {
+    position: sticky;
+    top: max(var(--site-header-occlusion-bottom), 20svh);
+  }
+}
+@media (max-width: 34rem) {
+  .bridge-endpoint summary {
+    gap: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bridge-button svg,
+  .bridge-endpoint summary svg {
+    transition: transform 220ms ease;
+  }
+  .bridge-button:hover svg {
+    transform: translateY(3px);
+  }
+}
