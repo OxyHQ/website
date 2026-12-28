@@ -115,6 +115,13 @@ for (const locale of ['en', 'es', 'ca'] as const) {
   if (product.description !== ONE_DESCRIPTIONS[locale]) {
     failures.push(`/${route}: Product description is ${JSON.stringify(product.description)}`);
   }
+  const offers = product.offers as { url?: string }[] | undefined;
+  for (const plan of ['go', 'pro', 'max', 'ultra']) {
+    const expectedOfferUrl = `${expectedUrl}#one-plan-${plan}`;
+    if (!offers?.some((offer) => offer.url === expectedOfferUrl)) {
+      failures.push(`/${route}: no Offer url ${expectedOfferUrl}`);
+    }
+  }
 }
 
 // The Mention page names Mention's own entity, says what it is and links to it,
