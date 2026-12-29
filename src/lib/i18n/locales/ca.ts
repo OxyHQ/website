@@ -33,6 +33,8 @@ const ca = {
     title: 'Oxy One',
     oneH1: "Plans i preus d'Oxy One",
     lead: 'Gaudeix de més funcions i IA integrada a les apps que t’agraden per crear, connectar i destacar, tot amb Oxy One.',
+    seoDescription:
+      "Compara els plans d'Oxy One des de Free fins a Ultra: subscripcions d'apps, emmagatzematge compartit i una assignació mensual de crèdits. Els preus inclouen l'IVA. La verificació mai està a la venda.",
     unavailable:
       'Oxy One encara no es pot comprar. Els beneficis i els límits apareixeran aquí quan es configuri un pla.',
     error: 'No s’han pogut carregar els plans. Torna-ho a provar més tard.',

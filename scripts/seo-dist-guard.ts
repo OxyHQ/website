@@ -65,6 +65,65 @@ for (const [route, types] of Object.entries(PAGES)) {
   }
 }
 
+// Merchant listings need a Product image, brand and the locale's own URL.
+const ONE_PRODUCT_IMAGE = 'https://oxy.so/images/social/oxy.jpg';
+const ONE_DESCRIPTIONS = {
+  en: (
+    (await import('../src/lib/i18n/locales/en.ts')) as {
+      default: { one: { seoDescription: string } };
+    }
+  ).default.one.seoDescription,
+  es: (
+    (await import('../src/lib/i18n/locales/es.ts')) as {
+      default: { one: { seoDescription: string } };
+    }
+  ).default.one.seoDescription,
+  ca: (
+    (await import('../src/lib/i18n/locales/ca.ts')) as {
+      default: { one: { seoDescription: string } };
+    }
+  ).default.one.seoDescription,
+} as const;
+for (const locale of ['en', 'es', 'ca'] as const) {
+  if (locale !== 'en' && !mirrored.includes(locale)) continue;
+  const route = locale === 'en' ? 'one' : `${locale}/one`;
+  const expectedUrl = locale === 'en' ? 'https://oxy.so/one/' : `https://oxy.so/${locale}/one/`;
+  const html = read(path.join(route, 'index.html'));
+  const product = [...html.matchAll(/<script\b[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => {
+      const data = JSON.parse(match[1]) as {
+        '@type'?: string;
+        '@graph'?: Record<string, unknown>[];
+      };
+      return data['@graph'] ?? [data];
+    })
+    .find((node) => node['@type'] === 'Product');
+  if (!product) {
+    failures.push(`/${route}: no Product JSON-LD`);
+    continue;
+  }
+  if (product.image !== ONE_PRODUCT_IMAGE) {
+    failures.push(`/${route}: Product image is ${JSON.stringify(product.image)}`);
+  }
+  const brand = product.brand as { '@type'?: string; name?: string } | undefined;
+  if (brand?.['@type'] !== 'Brand' || brand.name !== 'Oxy') {
+    failures.push(`/${route}: Product brand is ${JSON.stringify(product.brand)}`);
+  }
+  if (product.url !== expectedUrl) {
+    failures.push(`/${route}: Product url is ${JSON.stringify(product.url)}`);
+  }
+  if (product.description !== ONE_DESCRIPTIONS[locale]) {
+    failures.push(`/${route}: Product description is ${JSON.stringify(product.description)}`);
+  }
+  const offers = product.offers as { url?: string }[] | undefined;
+  for (const plan of ['go', 'pro', 'max', 'ultra']) {
+    const expectedOfferUrl = `${expectedUrl}#one-plan-${plan}`;
+    if (!offers?.some((offer) => offer.url === expectedOfferUrl)) {
+      failures.push(`/${route}: no Offer url ${expectedOfferUrl}`);
+    }
+  }
+}
+
 // The Mention page names Mention's own entity, says what it is and links to it,
 // and says it in the language of the URL: the title, the meta description, the
 // social titles, the entity sentence and every FAQ question and answer.

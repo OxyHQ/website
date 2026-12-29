@@ -1,5 +1,6 @@
 import { useTheme } from '@oxy.so/bloom/theme';
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import PageShell from '../components/layout/PageShell';
 import StructuredData from '../components/StructuredData';
@@ -9,15 +10,24 @@ import PricingPathsSection from '../components/pricing/PricingPathsSection';
 import OnePlansSection, { type PlanAudience } from '../components/pricing/OnePlansSection';
 import PricingSubNav from '../components/pricing/PricingSubNav';
 import { AnimatedTitle } from '../components/ui/AnimatedTitle';
-import { useTranslation } from '../lib/i18n';
+import { DEFAULT_LOCALE, useTranslation } from '../lib/i18n';
+import { localeFromPath } from '../lib/i18n/locale-preference';
+import { buildLocalizedSeoUrl } from '../lib/seoUrl';
 import {
   OXY_ONE_AUDIENCE_THEMES,
   OXY_ONE_PERSONAL_PLANS,
   type PersonalPlanMode,
 } from '../data/pricing';
 
+const ONE_ORIGIN = 'https://oxy.so';
+const ONE_PRODUCT_IMAGE = `${ONE_ORIGIN}/images/social/oxy.jpg`;
+
 export default function OnePage() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
+  // Canonical URLs follow the address, not a stored or browser language.
+  const urlLocale = localeFromPath(pathname) ?? DEFAULT_LOCALE;
+  const pageUrl = buildLocalizedSeoUrl(ONE_ORIGIN, '/one/', urlLocale, DEFAULT_LOCALE);
   const { isDark } = useTheme();
   const [audience, setAudience] = useState<PlanAudience>('personal');
   const [personalMode, setPersonalMode] = useState<PersonalPlanMode>('individual');
@@ -120,7 +130,9 @@ export default function OnePage() {
               '@type': 'Product',
               name: 'Oxy One',
               description: t('one.seoDescription'),
-              url: 'https://oxy.so/one/',
+              image: ONE_PRODUCT_IMAGE,
+              brand: { '@type': 'Brand', name: 'Oxy' },
+              url: pageUrl,
               offers: [
                 ...['Go', 'Pro', 'Max', 'Ultra'].map((plan) => ({
                   '@type': 'Offer',
@@ -131,7 +143,7 @@ export default function OnePage() {
                   ).toString(),
                   priceCurrency: 'USD',
                   availability: 'https://schema.org/InStock',
-                  url: `https://oxy.so/one/#${plan.toLowerCase()}`,
+                  url: `${pageUrl}#one-plan-${plan.toLowerCase()}`,
                 })),
               ],
             } satisfies Record<string, unknown>,
