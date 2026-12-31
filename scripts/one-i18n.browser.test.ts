@@ -88,6 +88,8 @@ interface Snapshot {
   prices: string[];
   credits: string[];
   offers: string[];
+  /** The detail card of each plan: its name, the amount and the period printed beside it. */
+  cards: { name: string; price: string; period: string }[];
 }
 
 async function snapshot(page: Page): Promise<Snapshot> {
@@ -127,8 +129,55 @@ async function snapshot(page: Page): Promise<Snapshot> {
       offers: [...document.querySelectorAll('[data-one-offers] article li')].map(
         (node) => node.textContent ?? '',
       ),
+      cards: [...document.querySelectorAll('[data-one-offers] article')].map((card) => {
+        const price = card.querySelector('[data-testid="one-price"]');
+        return {
+          name: card.querySelector('h2, h3')?.textContent?.trim() ?? '',
+          price: price?.textContent?.trim() ?? '',
+          period: price?.nextElementSibling?.textContent?.trim() ?? '',
+        };
+      }),
     };
   });
+}
+
+/**
+ * The catalogue lists each paid plan twice (monthly and annual offers under one name).
+ * Each plan has one detail card, and its amount is followed by the period it bills on.
+ */
+function checkOfferCards(
+  label: string,
+  now: Snapshot,
+  billing: 'monthly' | 'annual',
+  locale: Locale,
+  dict: { one: { monthly: string; yearly: string } },
+): string[] {
+  const problems: string[] = [];
+  const names = now.cards.map((card) => card.name);
+  const expected = ['Oxy One Free', 'Oxy One Go', 'Oxy One Pro', 'Oxy One Max', 'Oxy One Ultra'];
+  if (JSON.stringify(names) !== JSON.stringify(expected))
+    problems.push(`${label}: detail cards are ${names.join(' | ')}, not each plan once`);
+  const money = (amount: number) =>
+    new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: 'USD',
+      currencyDisplay: 'code',
+    }).format(amount);
+  const amounts =
+    billing === 'monthly' ? [15, 29.99, 99, 400].map(money) : [144, 287.9, 950.4, 3840].map(money);
+  const period = billing === 'monthly' ? dict.one.monthly : dict.one.yearly;
+  const paid = now.cards.filter((card) => card.price);
+  if (paid.length !== amounts.length)
+    problems.push(`${label}: ${paid.length} priced detail cards, expected ${amounts.length}`);
+  paid.forEach((card, index) => {
+    if (card.price !== amounts[index])
+      problems.push(`${label}: ${card.name} is "${card.price}", expected "${amounts[index]}"`);
+    if (card.period !== period)
+      problems.push(
+        `${label}: ${card.name} ${card.price} is labelled "${card.period}", not "${period}"`,
+      );
+  });
+  return problems;
 }
 
 /** Every top-level menu of the header, opened in turn, as one snapshot. */
@@ -251,6 +300,11 @@ try {
     args: ['--no-sandbox'],
   });
   const english = await states(browser, 'en');
+  const englishDict = (await dictionary('en')) as { one: { monthly: string; yearly: string } };
+  failures.push(
+    ...checkOfferCards('en/personal', english.personal!, 'monthly', 'en', englishDict),
+    ...checkOfferCards('en/annual', english.annual!, 'annual', 'en', englishDict),
+  );
   // The prerendered documents exist only in a build; a development server has none.
   const documents = !external && existsSync(join(root, 'dist', 'one', 'index.html'));
   const englishDocument = documents ? await states(browser, 'en', { script: false }) : undefined;
@@ -292,6 +346,16 @@ try {
       // The catalogue's articles are on the page, so the checks above had something to read.
       if (name === 'personal' && !now.offers.some((text) => /\p{N}/u.test(text)))
         failures.push(`${label}: the catalogue's benefits are not on the page`);
+      if (name === 'personal' || name === 'annual')
+        failures.push(
+          ...checkOfferCards(
+            label,
+            now,
+            name === 'annual' ? 'annual' : 'monthly',
+            locale,
+            (await dictionary(locale)) as { one: { monthly: string; yearly: string } },
+          ),
+        );
       // Figures follow the language's number format.
       if (name === 'personal') {
         const expectedPro = new Intl.NumberFormat(locale, {

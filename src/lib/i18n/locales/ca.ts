@@ -44,6 +44,7 @@ const ca = {
     path: 'Descobreix Oxy One',
     version: 'Versió de l’oferta',
     monthly: 'al mes',
+    yearly: "a l'any",
     billingTerms:
       'Sense període de prova. Paga mensualment o estalvia un 20 % amb el pagament anual.',
     vatIncluded: 'IVA inclòs',

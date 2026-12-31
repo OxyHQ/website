@@ -41,6 +41,7 @@ const ko = {
     path: 'Oxy One 살펴보기',
     version: '오퍼 버전',
     monthly: '월',
+    yearly: '연',
     billingTerms: '체험 기간 없음. 월간으로 결제하거나 연간 결제로 20% 절약하세요.',
     vatIncluded: 'VAT 포함',
     taxInclusive: '구매에 적용되는 세금이 포함된 최종 가격입니다.',

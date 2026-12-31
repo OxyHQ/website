@@ -40,6 +40,7 @@ const zh = {
     path: '了解 Oxy One',
     version: '方案版本',
     monthly: '每月',
+    yearly: '每年',
     billingTerms: '无试用期。可按月付费，或选择年付立省 20%。',
     vatIncluded: '含增值税',
     taxInclusive: '最终价格，包含适用的购买税费。',

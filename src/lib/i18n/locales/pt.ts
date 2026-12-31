@@ -41,6 +41,7 @@ const pt = {
     path: 'Conheça o Oxy One',
     version: 'Versão da oferta',
     monthly: 'por mês',
+    yearly: 'por ano',
     billingTerms: 'Sem período de teste. Pague mensalmente ou economize 20% com o pagamento anual.',
     vatIncluded: 'IVA incluído',
     taxInclusive: 'Preço final, incluindo os impostos aplicáveis à compra.',

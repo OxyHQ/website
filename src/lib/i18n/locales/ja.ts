@@ -41,6 +41,7 @@ const ja = {
     path: 'Oxy One を見る',
     version: 'オファーのバージョン',
     monthly: '月額',
+    yearly: '年額',
     billingTerms: '無料体験なし。月額払い、または年額払いで20%お得です。',
     vatIncluded: 'VAT込み',
     taxInclusive: '購入に適用される税金を含む最終価格です。',
