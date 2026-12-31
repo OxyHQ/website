@@ -610,6 +610,7 @@ const zh = {
   footer: {
     description: '一个道德技术生态系统。我们的代码大多在 Breathe 许可 1.0 下可获取。',
     copyright: '由 Oxy 在 🌎 上用 💚 制作。',
+    trademarks: 'Mention 和 Oxy 是 Oxy Platforms, Inc. 的商标。',
     columns: {
       platform: '平台',
       ai: 'AI',
@@ -636,7 +637,7 @@ const zh = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy 是 Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria 和 Syra 背后的公司。一个 Oxy 账户即可登录所有这些应用。',
+      'Oxy™ 是 Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria 和 Syra 背后的公司。一个 Oxy 账户即可登录所有这些应用。',
     commonsDescription:
       '使用保存在手机上的密钥登录 Oxy 应用。在 Commons 中查看每次登录请求，再决定是否批准。',
     commonsDetails: '在其他设备上登录？请用 Commons 扫描二维码或输入登录码。',

@@ -625,6 +625,7 @@ const ja = {
     description:
       'Oxyは、人間性に基づいた倫理的なテクノロジーのエコシステムです。大半のコードはBreatheライセンス1.0の下で利用可能です。',
     copyright: '🌎で、💚を込めて、Oxyが作りました。',
+    trademarks: 'MentionおよびOxyは、Oxy Platforms, Inc.の商標です。',
     columns: {
       platform: 'プラットフォーム',
       ai: 'AI',
@@ -651,7 +652,7 @@ const ja = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxyは、Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria、Syraを手がける会社です。1つのOxyアカウントですべてにサインインできます。',
+      'Oxy™は、Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria、Syraを手がける会社です。1つのOxyアカウントですべてにサインインできます。',
     commonsDescription:
       'スマートフォンに保存した鍵で Oxy のアプリにログインできます。Commons でリクエストを一件ずつ確認し、承認するかどうかを決められます。',
     commonsDetails:

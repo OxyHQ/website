@@ -663,6 +663,7 @@ const id: Translations = {
     description:
       'Ekosistem teknologi yang etis. Sebagian besar kode kami berupa kode sumber tersedia di bawah Breathe License 1.0.',
     copyright: 'Dibuat dengan 💚 di 🌎 oleh Oxy.',
+    trademarks: 'Mention dan Oxy adalah merek dagang Oxy Platforms, Inc.',
     legal: 'Hukum',
     privacyPolicy: 'Kebijakan Privasi',
     cookiePolicy: 'Kebijakan Cookie',
@@ -680,7 +681,7 @@ const id: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy adalah perusahaan di balik Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, dan Syra. Satu akun Oxy bisa dipakai untuk masuk ke semuanya.',
+      'Oxy™ adalah perusahaan di balik Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, dan Syra. Satu akun Oxy bisa dipakai untuk masuk ke semuanya.',
     commonsDescription:
       'Masuk ke aplikasi Oxy dengan kunci yang tersimpan di ponsel Anda. Periksa setiap permintaan di Commons dan putuskan apakah Anda ingin menyetujuinya.',
     commonsDetails:

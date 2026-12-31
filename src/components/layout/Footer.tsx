@@ -312,9 +312,10 @@ export default function Footer({
             </div>
           )}
 
-          {/* Copyright */}
+          {/* Copyright and trademark notice */}
           <div className="ps-px pb-4 pe-16 font-normal text-muted-foreground text-xs">
             <p>{copyrightText}</p>
+            <p>{t('footer.trademarks')}</p>
           </div>
         </div>
       </div>

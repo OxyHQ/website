@@ -649,6 +649,7 @@ const hi: Translations = {
     description:
       'नैतिक तकनीक का एक इकोसिस्टम। हमारा ज़्यादातर कोड Breathe License 1.0 के तहत सोर्स-उपलब्ध है।',
     copyright: 'Oxy द्वारा 🌎 में 💚 के साथ बनाया गया।',
+    trademarks: 'Mention और Oxy, Oxy Platforms, Inc. के ट्रेडमार्क हैं।',
     legal: 'कानूनी',
     privacyPolicy: 'गोपनीयता नीति',
     cookiePolicy: 'कुकी नीति',
@@ -666,7 +667,7 @@ const hi: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy वह कंपनी है जो Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria और Syra बनाती है। एक Oxy अकाउंट से आप इन सभी में साइन इन कर सकते हैं।',
+      'Oxy™ वह कंपनी है जो Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria और Syra बनाती है। एक Oxy अकाउंट से आप इन सभी में साइन इन कर सकते हैं।',
     commonsDescription:
       'अपने फ़ोन पर सेव की गई कुंजी से Oxy ऐप्स में साइन इन करें। Commons में हर अनुरोध की जाँच करें और तय करें कि उसे मंज़ूर करना है या नहीं।',
     commonsDetails:
