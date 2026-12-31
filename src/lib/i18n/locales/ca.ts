@@ -694,6 +694,7 @@ const ca = {
     socialLinkedIn: 'LinkedIn',
     socialX: 'X',
     socialMention: 'Mention',
+    socialLabel: '{brand} a {network}',
   },
   home: {
     ...en.home,
