@@ -4,6 +4,7 @@ import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { Divider } from '@oxy.so/bloom/divider';
 import { defaultFooterColumns, type FooterLink } from '../../data/content';
 import { navText } from '../../data/navCopy';
+import { isFairCoinHost } from '../../lib/host';
 import { LogoText } from '@oxy.so/services/ui/client';
 import MentionIcon from '../social/MentionIcon';
 import './Footer.css';
@@ -206,6 +207,9 @@ export default function Footer({
   const description = brand?.description ?? t('footer.description');
   const homeHref = brand?.homeHref ?? '/';
   const ariaLabel = brand?.ariaLabel ?? t('navbar.homepage');
+  // The notice is for oxy.so. A brand override is another site's footer, and a
+  // page of the app served on the FairCoin host keeps the default one.
+  const showTrademarkNotice = !brand && !isFairCoinHost();
   return (
     <footer className="relative flex w-full flex-col justify-between bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))] text-foreground">
       {!hideTopDivider && <Divider color="var(--border)" />}
@@ -312,10 +316,10 @@ export default function Footer({
             </div>
           )}
 
-          {/* Copyright and trademark notice */}
+          {/* Copyright, and the Oxy trademark notice on the Oxy footer only. */}
           <div className="ps-px pb-4 pe-16 font-normal text-muted-foreground text-xs">
             <p>{copyrightText}</p>
-            <p>{t('footer.trademarks')}</p>
+            {showTrademarkNotice && <p>{t('footer.trademarks')}</p>}
           </div>
         </div>
       </div>
