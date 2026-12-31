@@ -34,6 +34,58 @@ describe('markBrand', () => {
     expect(markBrand('Mention', 'Mention Watch')).toEqual(['Mention Watch']);
   });
 
+  test('never touches the legal entity name, and reaches a later bare use', () => {
+    expect(markBrand('Oxy', 'Built by Oxy Platforms, Inc.')).toEqual([
+      'Built by Oxy Platforms, Inc.',
+    ]);
+    expect(markBrand('Oxy', 'Oxy Platforms, Inc. makes Oxy apps')).toEqual([
+      'Oxy Platforms, Inc. makes Oxy™ apps',
+    ]);
+    expect(markBrand('Oxy', 'Oxy Platforms, Inc.', 'About Oxy')).toEqual([
+      'Oxy Platforms, Inc.',
+      'About Oxy™',
+    ]);
+  });
+
+  test('never touches domains, URLs, addresses or handles', () => {
+    for (const text of [
+      'Visit Oxy.so for more',
+      'Visit https://Oxy.so/about',
+      'Follow @Oxy for news',
+      'Write to Oxy@oxy.so',
+      'Write to hello@Oxy.so',
+      'See docs.Oxy.so',
+    ])
+      expect(markBrand('Oxy', text)).toEqual([text]);
+    for (const text of [
+      'Read Mention.org',
+      'Follow @Mention for news',
+      'Find us at https://mention.org/@Mention',
+      'Write to Mention@mention.org',
+    ])
+      expect(markBrand('Mention', text)).toEqual([text]);
+    expect(markBrand('Oxy', 'Oxy.so is our site. Oxy builds apps.')).toEqual([
+      'Oxy.so is our site. Oxy™ builds apps.',
+    ]);
+  });
+
+  test('a sentence end is not a domain', () => {
+    expect(markBrand('Oxy', 'Partner with Oxy. Bring it home.')).toEqual([
+      'Partner with Oxy™. Bring it home.',
+    ]);
+  });
+
+  test('keeps working with Latin-script suffixes and accents (Turkish, French, German)', () => {
+    expect(markBrand('Oxy', "Oxy'nin sosyal ağı Mention'dır")).toEqual([
+      "Oxy™'nin sosyal ağı Mention'dır",
+    ]);
+    expect(markBrand('Mention', "Oxy'nin sosyal ağı Mention'dır")).toEqual([
+      "Oxy'nin sosyal ağı Mention™'dır",
+    ]);
+    expect(markBrand('Oxy', 'Wir sind Oxyé')).toEqual(['Wir sind Oxyé']);
+    expect(markBrand('Oxy', 'Ihr Oxy-Konto')).toEqual(['Ihr Oxy™-Konto']);
+  });
+
   test('handles a name inside non-Latin text and never marks twice', () => {
     expect(markBrand('Oxy', 'Oxyは、Mentionを手がける会社です。')).toEqual([
       'Oxy™は、Mentionを手がける会社です。',

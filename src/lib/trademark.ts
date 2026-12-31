@@ -20,9 +20,21 @@ const PRODUCT_SUFFIX: Record<TrademarkBrand, string> = {
 
 const MARK = '™';
 
+/** Latin letters and digits, with accents: a brand inside a longer word is not the brand. */
+const WORD = 'A-Za-z0-9\\u00C0-\\u024F';
+
+/**
+ * Where a name is not a bare use of the brand, so it is never marked:
+ * - after `@` or `/`, or after a dotted label: a handle, a URL, an address;
+ * - before `.` and a letter, or `@`: a domain such as Oxy.so, or an address;
+ * - before " Platforms": the legal entity name, Oxy Platforms, Inc.;
+ * - before a product word (Oxy One, Oxy AI): a product name.
+ */
 function brandPattern(brand: TrademarkBrand): RegExp {
   return new RegExp(
-    `(?<![A-Za-z0-9])${brand}(?![A-Za-z0-9${MARK}])(?! (?:${PRODUCT_SUFFIX[brand]})(?![A-Za-z0-9]))`,
+    `(?<![${WORD}@/])(?<![${WORD}]\\.)${brand}` +
+      `(?![${WORD}${MARK}@])(?!\\.[${WORD}])(?! Platforms)` +
+      `(?! (?:${PRODUCT_SUFFIX[brand]})(?![${WORD}]))`,
   );
 }
 
