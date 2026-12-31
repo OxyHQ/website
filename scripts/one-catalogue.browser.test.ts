@@ -165,7 +165,13 @@ try {
     .getByText('Final price, including applicable purchase taxes.', { exact: true })
     .waitFor();
   await page.getByText('Mention · mono personalization', { exact: true }).waitFor();
-  await page.getByText('Shared storage · including Noted attachments', { exact: true }).waitFor();
+  // A benefit the site knows is composed from its structure, not printed from the API's English name.
+  await page.getByText('100 GB shared storage', { exact: true }).waitFor();
+  await page.getByText('10,000 credits / month', { exact: true }).waitFor();
+  assert(
+    (await page.getByText('Shared storage · including Noted attachments').count()) === 0,
+    "The API's English benefit name must not be printed for a benefit the site can compose",
+  );
   await page.getByText('Purchasing is unavailable', { exact: true }).waitFor();
   assert(
     (await page
