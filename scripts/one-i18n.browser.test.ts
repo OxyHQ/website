@@ -41,7 +41,7 @@ function assert(value: unknown, message: string): asserts value {
 
 /** Names, not words: they are the same in every language. */
 const NAME =
-  /^(?:Oxy(?: One(?: Free| Go| Pro| Max| Ultra)?| Console| Accounts| AI| Inference)?|OxyOS|Alia(?: Go| Pro| Max| Ultra| Models)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Inbox Plus|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Wholesale by Mercaria|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Boost|Deck|\d[\d.,\s]*)$/;
+  /^(?:Oxy(?: One(?: Free| Go| Pro| Max| Ultra)?| Console| Accounts| AI| Inference)?|OxyOS|Alia(?: Go| Pro| Max| Ultra| Models)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Inbox Plus|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Wholesale by Mercaria|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Boost|Deck|(?:[A-Z]{3}\s)?\d[\d.,\s]*)$/;
 
 /** The words the catalogue API names its benefits with: no language but English may show them. */
 const API_ENGLISH =
@@ -257,7 +257,7 @@ try {
       for (const line of new Set(now.lines))
         if (API_ENGLISH.test(line)) failures.push(`${label}: API English "${line}"`);
       // The catalogue's articles are on the page, so the checks above had something to read.
-      if (name === 'personal' && !now.offers.some((text) => /\d/.test(text)))
+      if (name === 'personal' && !now.offers.some((text) => /\p{N}/u.test(text)))
         failures.push(`${label}: the catalogue's benefits are not on the page`);
       // Figures follow the language's number format.
       if (name === 'personal') {
