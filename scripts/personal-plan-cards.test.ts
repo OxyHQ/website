@@ -15,7 +15,7 @@ import { personalPlanCards } from '../src/lib/personalPlanCards';
 import { PERSONAL_PLANS_RESPONSE } from './fixtures/personal-plans';
 
 type Entry = Parameters<typeof personalPlanCards>[0][number] & {
-  offerId: string;
+  displayName: string;
   price?: { amountMinorUnits: number };
 };
 const catalogue = PERSONAL_PLANS_RESPONSE.plans as unknown as Entry[];
@@ -105,7 +105,33 @@ describe('the personal plan cards', () => {
     ]);
   });
 
-  test('the same name in another audience is another plan', () => {
+  test('a renamed or translated display name neither splits nor merges plans', () => {
+    // Monthly and annual offers of one plan are matched by their `oxy_one` capability,
+    // so differing names still make one card, and one shared name makes two.
+    const renamed = catalogue.map((plan, index) => ({ ...plan, displayName: `Name ${index}` }));
+    expect(personalPlanCards(renamed, 'annual').map((plan) => plan.offerId)).toEqual(
+      personalPlanCards(catalogue, 'annual').map((plan) => plan.offerId),
+    );
+    const sameName = catalogue.map((plan) => ({ ...plan, displayName: 'Oxy One' }));
+    expect(personalPlanCards(sameName, 'monthly')).toHaveLength(5);
+  });
+
+  test('every production plan carries a distinct oxy_one tier', () => {
+    const tiers = catalogue.flatMap((plan) =>
+      plan.benefits
+        .map(({ benefit }) => benefit as { kind: string; productId?: string; key?: string })
+        .filter((benefit) => benefit.kind === 'capability' && benefit.productId === 'oxy_one')
+        .map((benefit) => benefit.key),
+    );
+    expect(tiers).toEqual(['free', 'go', 'go', 'pro', 'pro', 'max', 'max', 'ultra', 'ultra']);
+  });
+
+  test('an entry with no oxy_one capability is never merged on a guess', () => {
+    const bare = catalogue.map((plan) => ({ ...plan, benefits: [] }));
+    expect(personalPlanCards(bare, 'monthly')).toHaveLength(catalogue.length);
+  });
+
+  test('the same plan in another audience is another plan', () => {
     const creator = { ...catalogue[1]!, audience: 'creator', offerId: 'creator_go_monthly' };
     expect(personalPlanCards([...catalogue, creator], 'monthly')).toHaveLength(6);
   });

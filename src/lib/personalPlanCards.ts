@@ -13,10 +13,29 @@ export type BillingPeriod = 'monthly' | 'annual';
 
 /** What the card needs to know about an entry to pick between a plan's offers. */
 interface CatalogueEntry {
-  displayName: string;
+  offerId: string;
   audience: string;
   kind: string;
   price?: { interval: 'month' | 'year' };
+  benefits: readonly { benefit: { kind: string; productId?: string; key?: string } }[];
+}
+
+/**
+ * Which plan an entry sells: the tier its `oxy_one` capability grants ('free', 'go', 'pro',
+ * 'max', 'ultra'), which every Oxy One offer carries and which its monthly and annual
+ * versions share. It is structured data, so renaming a plan or translating its display name
+ * cannot split one plan into two cards or merge two into one. An entry without it can't be
+ * matched to another, so it stands on its own offer id rather than being guessed from its name.
+ */
+function planIdentity(plan: CatalogueEntry): string {
+  const tier = plan.benefits.find(
+    ({ benefit }) => benefit.kind === 'capability' && benefit.productId === 'oxy_one',
+  )?.benefit.key;
+  return JSON.stringify(
+    tier === undefined
+      ? [plan.kind, plan.audience, 'offer', plan.offerId]
+      : [plan.kind, plan.audience, tier],
+  );
 }
 
 const INTERVAL: Record<BillingPeriod, 'month' | 'year'> = { monthly: 'month', annual: 'year' };
@@ -33,8 +52,7 @@ export function personalPlanCards<T extends CatalogueEntry>(
   const wanted = INTERVAL[billingPeriod];
   const chosen = new Map<string, T>();
   for (const plan of plans) {
-    // A plan is what a reader sees as one: its name within an audience and kind.
-    const key = JSON.stringify([plan.kind, plan.audience, plan.displayName]);
+    const key = planIdentity(plan);
     const current = chosen.get(key);
     if (!current || (current.price?.interval !== wanted && plan.price?.interval === wanted))
       chosen.set(key, plan);
