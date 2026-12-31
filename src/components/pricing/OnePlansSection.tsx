@@ -31,9 +31,10 @@ import {
   SegmentedControlItemText,
 } from '@oxy.so/bloom/segmented-control';
 import { Stepper } from '@oxy.so/bloom/stepper';
-import { formatCurrency, formatNumber, formatPercent } from '@oxy.so/bloom/locale';
+import { formatCurrency, formatPercent } from '@oxy.so/bloom/locale';
 import { getBrandMark } from '../../data/brand-assets';
 
+import { benefitLabel, benefitValue, formatStorage } from '../../lib/oneBenefits';
 import { organizationSeatCount, pricingOrganizationId } from '../../lib/pricingSeats';
 
 /** Plan comparison; account and subscription changes remain in Accounts. */
@@ -125,8 +126,7 @@ export default function OnePlansSection({
     const quote = onePlanQuote(tier, billingPeriod, seats);
     const formatPrice = (amount: number) =>
       formatCurrency(amount / 100, 'USD', locale, amount % 100 === 0 ? 0 : 2);
-    const formatStorage = (gb: number) =>
-      `${formatNumber(gb >= 1000 ? gb / 1000 : gb, locale, { maximumFractionDigits: 2 })} ${gb >= 1000 ? 'TB' : 'GB'}`;
+    const formatGb = (gb: number) => formatStorage(gb, locale);
     const discountLabel = formatPercent(creditDiscount / 100, locale);
     const creditLabel =
       quote.monthlyCredits === undefined
@@ -214,7 +214,7 @@ export default function OnePlansSection({
           items: [
             {
               label: t('one.totalStorage'),
-              detail: quote.storageGB === undefined ? '—' : formatStorage(quote.storageGB),
+              detail: quote.storageGB === undefined ? '—' : formatGb(quote.storageGB),
             },
             {
               label: t('one.storageSharing'),
@@ -230,7 +230,7 @@ export default function OnePlansSection({
               ? [
                   {
                     label: t('one.storageBreakdown'),
-                    detail: `${formatStorage(tier.storageGB)} + ${t('one.storagePerSeat', { amount: formatStorage(tier.storagePerSeatGB ?? 0) })}`,
+                    detail: `${formatGb(tier.storageGB)} + ${t('one.storagePerSeat', { amount: formatGb(tier.storagePerSeatGB ?? 0) })}`,
                   },
                 ]
               : []),
@@ -706,13 +706,11 @@ export default function OnePlansSection({
                             className="flex flex-col gap-2 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                           >
                             <span className="text-lg font-medium leading-snug text-primary-text">
-                              {entry.displayName}
+                              {benefitLabel(entry, t, locale)}
                             </span>
-                            {entry.benefit.kind === 'quota' && (
+                            {benefitValue(entry, t, locale) !== undefined && (
                               <span className="shrink-0 text-base text-muted-foreground">
-                                {entry.benefit.unit === 'byte'
-                                  ? `${entry.benefit.included / 1_000_000_000} GB`
-                                  : `${entry.benefit.included.toLocaleString(locale)} ${entry.benefit.unit === 'alia_credit' ? t('one.credits') : entry.benefit.unit}`}
+                                {benefitValue(entry, t, locale)}
                               </span>
                             )}
                           </li>

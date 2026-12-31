@@ -96,6 +96,8 @@ const zh = {
     individual: '个人',
     family: '家庭',
     monthlyCreditAmount: '每月 {count} 积分',
+    sharedStorageAmount: '{amount} 共享存储空间',
+    notedSharedStorage: 'Noted+ 共享存储空间',
     freeUsage: '各应用的免费用量',
     familyMembers: '最多 {count} 人',
     familyPool: '最多 {count} 人共享每月积分额度，每个人都保留自己的私人账户。',
@@ -1951,15 +1953,15 @@ const zh = {
       personal:
         '**个人（单人）。**Go 包含 Alia Go、Mention Plus、Noted+ 和 Homiio Plus。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus，并分别包含 Alia Pro、Alia Max 或 Alia Ultra。Free 不包含上述任何订阅。',
       family:
-        '**个人（Family）。**Family 套餐适用于最多 6 人。每个人保留自己的账户。积分额度和存储池为共享。应用订阅与同名的单人个人套餐相同。下列价格是全家的总价，而不是每人的价格。购买套餐的人是合同当事人，可以就整个套餐取消或撤销。',
+        '**个人（家庭）。**家庭套餐适用于最多 6 人。每个人保留自己的账户。积分额度和存储池为共享。应用订阅与同名的单人个人套餐相同。下列价格是全家的总价，而不是每人的价格。购买套餐的人是合同当事人，可以就整个套餐取消或撤销。',
       creator:
-        '**Creator。**Creator 套餐包含 Alia（Go、Pro、Max 或 Ultra，与套餐名称一致）、Mention Plus、Noted+ 和 Mercaria Creator。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus。不包含 Homiio Plus。',
+        '**创作者。**创作者套餐包含 Alia（Go、Pro、Max 或 Ultra，与套餐名称一致）、Mention Plus、Noted+ 和 Mercaria Creator。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus。不包含 Homiio Plus。',
       business:
-        '**Business。**Business 套餐向组织收费：一笔基本费用，加上每位成员（至少一位）一个付费席位。存储空间和每月积分额度是团队池（基础数量加上每个付费席位的数量）。包含的应用订阅为 Alia（与套餐名称一致）、Mention Plus、Noted+，并且在 Pro、Max 和 Ultra 上还包含 Inbosh Plus 和 Clarity Plus。组织还可在 Mercaria 或 Homiio Plus 中二选一。在 Go 上，Mercaria 选项为 Mercaria Go；在 Pro 和 Max 上为 Mercaria Plus；在 Ultra 上为 Mercaria Ultra。每个付费 Business 套餐都提供 Homiio Plus。',
+        '**企业。**企业套餐向组织收费：一笔基本费用，加上每位成员（至少一位）一个付费席位。存储空间和每月积分额度是团队池（基础数量加上每个付费席位的数量）。包含的应用订阅为 Alia（与套餐名称一致）、Mention Plus、Noted+，并且在 Pro、Max 和 Ultra 上还包含 Inbosh Plus 和 Clarity Plus。组织还可在 Mercaria 或 Homiio Plus 中二选一。在 Go 上，Mercaria 选项为 Mercaria Go；在 Pro 和 Max 上为 Mercaria Plus；在 Ultra 上为 Mercaria Ultra。每个付费企业套餐都提供 Homiio Plus。',
       annual:
         '年付对基本费用和每席位价格均优惠 20%：Go 每年 US$374.40 加每席位 US$86.40；Pro US$959.90 加 US$182.40；Max US$1,910.40 加 US$278.40；Ultra US$5,750.40 加 US$470.40。',
       boost:
-        '**Business 的 Boost 额度。**每个付费 Business 套餐每月包含价值 US$50 的 Boost（或结账时以你所用货币显示的等值金额），组织的 Mention 账户可将其用于自己选择的帖子。该额度每月续期，年付也不例外，不会结转，没有现金价值，不得转让或兑换为现金，套餐结束时也不予退还，因行使撤销权及你的法定权利而退款的情形除外。用它支付的 Boost 适用[第 23.6 节](termsBoost)。Mention 不会为被 Boost 的帖子添加标签。当帖子推广组织自己的商品、服务或品牌时，组织必须按广告法和消费者法的要求，在帖子本身中明确表明这是广告，并对此负责。',
+        '**企业的 Boost 额度。**每个付费企业套餐每月包含价值 US$50 的 Boost（或结账时以你所用货币显示的等值金额），组织的 Mention 账户可将其用于自己选择的帖子。该额度每月续期，年付也不例外，不会结转，没有现金价值，不得转让或兑换为现金，套餐结束时也不予退还，因行使撤销权及你的法定权利而退款的情形除外。用它支付的 Boost 适用[第 23.6 节](termsBoost)。Mention 不会为被 Boost 的帖子添加标签。当帖子推广组织自己的商品、服务或品牌时，组织必须按广告法和消费者法的要求，在帖子本身中明确表明这是广告，并对此负责。',
     },
     tables: {
       personal: {
@@ -1974,7 +1976,7 @@ const zh = {
         ],
       },
       family: {
-        label: '个人（Family）',
+        label: '个人（家庭）',
         columns: ['套餐', '月付', '年付', '存储空间', '每月积分', '额外积分折扣'],
         rows: [
           ['Go', 'US$25', 'US$240', '40 GB', '8,000', '5%'],
@@ -1984,7 +1986,7 @@ const zh = {
         ],
       },
       creator: {
-        label: 'Creator',
+        label: '创作者',
         columns: ['套餐', '月付', '年付', '存储空间', '每月积分', '额外积分折扣'],
         rows: [
           ['Go', 'US$29', 'US$278.40', '20 GB', '10,000', '10%'],
@@ -1994,7 +1996,7 @@ const zh = {
         ],
       },
       business: {
-        label: 'Business',
+        label: '企业',
         columns: [
           '套餐',
           '基本费用/月',

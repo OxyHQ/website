@@ -101,6 +101,8 @@ const de = {
     individual: 'Einzelperson',
     family: 'Familie',
     monthlyCreditAmount: '{count} Credits / Monat',
+    sharedStorageAmount: '{amount} gemeinsamer Speicher',
+    notedSharedStorage: 'Gemeinsamer Speicher in Noted+',
     freeUsage: 'Kostenlose Nutzung jeder App',
     familyMembers: 'Bis zu {count} Personen',
     familyPool:
@@ -2073,7 +2075,7 @@ const de = {
       personal:
         '**Privat (Einzelperson).** Go enthält Alia Go, Mention Plus, Noted+ und Homiio Plus. Pro, Max und Ultra enthalten zusätzlich Inbosh Plus und Clarity Plus sowie jeweils Alia Pro, Alia Max oder Alia Ultra. Free enthält keines dieser Abonnements.',
       family:
-        '**Privat (Family).** Ein Family-Plan ist für bis zu 6 Personen. Jede Person behält ihr eigenes Konto. Das Credit-Kontingent und der Speicherpool werden gemeinsam genutzt. Die App-Abonnements entsprechen denen des gleichnamigen Plans Privat (Einzelperson). Die unten genannten Preise sind der Gesamtpreis für die Familie, nicht ein Preis pro Person. Die Person, die den Plan gekauft hat, ist die Vertragspartei und kann den gesamten Plan kündigen oder widerrufen.',
+        '**Privat (Familie).** Ein Familienplan ist für bis zu 6 Personen. Jede Person behält ihr eigenes Konto. Das Credit-Kontingent und der Speicherpool werden gemeinsam genutzt. Die App-Abonnements entsprechen denen des gleichnamigen Plans Privat (Einzelperson). Die unten genannten Preise sind der Gesamtpreis für die Familie, nicht ein Preis pro Person. Die Person, die den Plan gekauft hat, ist die Vertragspartei und kann den gesamten Plan kündigen oder widerrufen.',
       creator:
         '**Creator.** Creator-Pläne enthalten Alia (Go, Pro, Max oder Ultra, entsprechend dem Plannamen), Mention Plus, Noted+ und Mercaria Creator. Pro, Max und Ultra enthalten zusätzlich Inbosh Plus und Clarity Plus. Homiio Plus ist nicht enthalten.',
       business:
@@ -2103,7 +2105,7 @@ const de = {
         ],
       },
       family: {
-        label: 'Privat (Family)',
+        label: 'Privat (Familie)',
         columns: [
           'Plan',
           'Monatlich',

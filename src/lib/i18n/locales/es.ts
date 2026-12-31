@@ -102,6 +102,8 @@ const es = {
     individual: 'Individual',
     family: 'Familia',
     monthlyCreditAmount: '{count} créditos al mes',
+    sharedStorageAmount: '{amount} de almacenamiento compartido',
+    notedSharedStorage: 'Almacenamiento compartido de Noted+',
     freeUsage: 'Uso gratuito de cada app',
     familyMembers: 'Hasta {count} personas',
     familyPool:
@@ -2301,15 +2303,15 @@ const es = {
       personal:
         '**Personal (individual).** Go incluye Alia Go, Mention Plus, Noted+ y Homiio Plus. Pro, Max y Ultra incluyen además Inbosh Plus y Clarity Plus, e incluyen Alia Pro, Alia Max o Alia Ultra respectivamente. Free no incluye ninguna de esas suscripciones.',
       family:
-        '**Personal (Family).** Un plan Family es para un máximo de 6 personas. Cada persona conserva su propia cuenta. La asignación de créditos y el fondo de almacenamiento se comparten. Las suscripciones de aplicaciones son las mismas que las del plan Personal individual del mismo nombre. Los precios siguientes son el total de la familia, no un precio por persona. La persona que compró el plan es la parte contratante y puede cancelar o desistir respecto de todo el plan.',
+        '**Personal (familia).** Un plan Familia es para un máximo de 6 personas. Cada persona conserva su propia cuenta. La asignación de créditos y el fondo de almacenamiento se comparten. Las suscripciones de aplicaciones son las mismas que las del plan Personal individual del mismo nombre. Los precios siguientes son el total de la familia, no un precio por persona. La persona que compró el plan es la parte contratante y puede cancelar o desistir respecto de todo el plan.',
       creator:
-        '**Creator.** Los planes Creator incluyen Alia (Go, Pro, Max o Ultra, según el nombre del plan), Mention Plus, Noted+ y Mercaria Creator. Pro, Max y Ultra incluyen además Inbosh Plus y Clarity Plus. No incluyen Homiio Plus.',
+        '**Creador.** Los planes Creador incluyen Alia (Go, Pro, Max o Ultra, según el nombre del plan), Mention Plus, Noted+ y Mercaria Creator. Pro, Max y Ultra incluyen además Inbosh Plus y Clarity Plus. No incluyen Homiio Plus.',
       business:
-        '**Business.** Un plan Business se factura a una organización: una cuota base más un puesto de pago por cada miembro (al menos uno). El almacenamiento y la asignación mensual de créditos son un fondo del equipo (la cantidad base más la cantidad por puesto por cada puesto de pago). Las suscripciones de aplicaciones incluidas son Alia (según el nombre del plan), Mention Plus, Noted+ y, en Pro, Max y Ultra, Inbosh Plus y Clarity Plus. La organización elige además una de las dos opciones, Mercaria o Homiio Plus. En Go, la opción de Mercaria es Mercaria Go; en Pro y Max es Mercaria Plus; en Ultra es Mercaria Ultra. Homiio Plus se ofrece en todos los planes Business de pago.',
+        '**Empresa.** Un plan Empresa se factura a una organización: una cuota base más un puesto de pago por cada miembro (al menos uno). El almacenamiento y la asignación mensual de créditos son un fondo del equipo (la cantidad base más la cantidad por puesto por cada puesto de pago). Las suscripciones de aplicaciones incluidas son Alia (según el nombre del plan), Mention Plus, Noted+ y, en Pro, Max y Ultra, Inbosh Plus y Clarity Plus. La organización elige además una de las dos opciones, Mercaria o Homiio Plus. En Go, la opción de Mercaria es Mercaria Go; en Pro y Max es Mercaria Plus; en Ultra es Mercaria Ultra. Homiio Plus se ofrece en todos los planes Empresa de pago.',
       annual:
         'La facturación anual tiene un 20 % de descuento tanto en el precio base como en el precio por puesto: Go 374,40 US$ más 86,40 US$ por puesto al año; Pro 959,90 US$ más 182,40 US$; Max 1.910,40 US$ más 278,40 US$; Ultra 5.750,40 US$ más 470,40 US$.',
       boost:
-        '**Asignación de Boost de Business.** Cada plan Business de pago incluye Boost por valor de 50 US$ al mes (o el equivalente que se muestre al pagar en tu divisa), que las cuentas de Mention de la organización pueden gastar en las publicaciones que elijan. Se renueva cada mes, también con facturación anual, no se acumula, no tiene valor en efectivo, no se puede transferir ni canjear por dinero, y no se reembolsa cuando termina el plan, salvo el desistimiento y tus derechos legales. Los Boosts pagados con ella se rigen por [la sección 23.6](termsBoost). Mention no añade una etiqueta a las publicaciones impulsadas con Boost. Cuando una publicación promocione los bienes, servicios o marca propios de la organización, la organización debe dejar claro en la propia publicación que se trata de publicidad, como exige la normativa de publicidad y de consumo, y es responsable de hacerlo.',
+        '**Asignación de Boost de Empresa.** Cada plan Empresa de pago incluye Boost por valor de 50 US$ al mes (o el equivalente que se muestre al pagar en tu divisa), que las cuentas de Mention de la organización pueden gastar en las publicaciones que elijan. Se renueva cada mes, también con facturación anual, no se acumula, no tiene valor en efectivo, no se puede transferir ni canjear por dinero, y no se reembolsa cuando termina el plan, salvo el desistimiento y tus derechos legales. Los Boosts pagados con ella se rigen por [la sección 23.6](termsBoost). Mention no añade una etiqueta a las publicaciones impulsadas con Boost. Cuando una publicación promocione los bienes, servicios o marca propios de la organización, la organización debe dejar claro en la propia publicación que se trata de publicidad, como exige la normativa de publicidad y de consumo, y es responsable de hacerlo.',
     },
     tables: {
       personal: {
@@ -2331,7 +2333,7 @@ const es = {
         ],
       },
       family: {
-        label: 'Personal (Family)',
+        label: 'Personal (familia)',
         columns: [
           'Plan',
           'Mensual',
@@ -2348,7 +2350,7 @@ const es = {
         ],
       },
       creator: {
-        label: 'Creator',
+        label: 'Creador',
         columns: [
           'Plan',
           'Mensual',
@@ -2365,7 +2367,7 @@ const es = {
         ],
       },
       business: {
-        label: 'Business',
+        label: 'Empresa',
         columns: [
           'Plan',
           'Base al mes',

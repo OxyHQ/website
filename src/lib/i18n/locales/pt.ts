@@ -98,6 +98,8 @@ const pt = {
     individual: 'Individual',
     family: 'Família',
     monthlyCreditAmount: '{count} créditos / mês',
+    sharedStorageAmount: '{amount} de armazenamento compartilhado',
+    notedSharedStorage: 'Armazenamento compartilhado do Noted+',
     freeUsage: 'Uso gratuito de cada app',
     familyMembers: 'Até {count} pessoas',
     familyPool:
@@ -2063,15 +2065,15 @@ const pt = {
       personal:
         '**Pessoal (individual).** O Go inclui Alia Go, Mention Plus, Noted+ e Homiio Plus. O Pro, o Max e o Ultra incluem também Inbosh Plus e Clarity Plus, e incluem Alia Pro, Alia Max ou Alia Ultra, respectivamente. O Free não inclui nenhuma dessas assinaturas.',
       family:
-        '**Pessoal (Family).** Um plano Family é para até 6 pessoas. Cada pessoa mantém sua própria conta. A cota de créditos e o fundo de armazenamento são compartilhados. As assinaturas de apps são as mesmas do plano Pessoal individual de mesmo nome. Os preços abaixo são o total da família, não um preço por pessoa. A pessoa que comprou o plano é a parte contratante e pode cancelar ou desistir em relação a todo o plano.',
+        '**Pessoal (família).** Um plano Família é para até 6 pessoas. Cada pessoa mantém sua própria conta. A cota de créditos e o fundo de armazenamento são compartilhados. As assinaturas de apps são as mesmas do plano Pessoal individual de mesmo nome. Os preços abaixo são o total da família, não um preço por pessoa. A pessoa que comprou o plano é a parte contratante e pode cancelar ou desistir em relação a todo o plano.',
       creator:
-        '**Creator.** Os planos Creator incluem Alia (Go, Pro, Max ou Ultra, conforme o nome do plano), Mention Plus, Noted+ e Mercaria Creator. O Pro, o Max e o Ultra incluem também Inbosh Plus e Clarity Plus. Não incluem o Homiio Plus.',
+        '**Criador.** Os planos Criador incluem Alia (Go, Pro, Max ou Ultra, conforme o nome do plano), Mention Plus, Noted+ e Mercaria Creator. O Pro, o Max e o Ultra incluem também Inbosh Plus e Clarity Plus. Não incluem o Homiio Plus.',
       business:
-        '**Business.** Um plano Business é cobrado de uma organização: uma tarifa base mais uma licença paga para cada membro (no mínimo uma). O armazenamento e a cota mensal de créditos formam um fundo da equipe (o valor base mais o valor por licença para cada licença paga). As assinaturas de apps incluídas são Alia (conforme o nome do plano), Mention Plus, Noted+ e, no Pro, no Max e no Ultra, Inbosh Plus e Clarity Plus. A organização também escolhe uma entre Mercaria ou Homiio Plus. No Go, a opção do Mercaria é o Mercaria Go; no Pro e no Max, é o Mercaria Plus; no Ultra, é o Mercaria Ultra. O Homiio Plus é oferecido em todos os planos Business pagos.',
+        '**Empresarial.** Um plano Empresarial é cobrado de uma organização: uma tarifa base mais uma licença paga para cada membro (no mínimo uma). O armazenamento e a cota mensal de créditos formam um fundo da equipe (o valor base mais o valor por licença para cada licença paga). As assinaturas de apps incluídas são Alia (conforme o nome do plano), Mention Plus, Noted+ e, no Pro, no Max e no Ultra, Inbosh Plus e Clarity Plus. A organização também escolhe uma entre Mercaria ou Homiio Plus. No Go, a opção do Mercaria é o Mercaria Go; no Pro e no Max, é o Mercaria Plus; no Ultra, é o Mercaria Ultra. O Homiio Plus é oferecido em todos os planos Empresarial pagos.',
       annual:
         'O pagamento anual tem 20% de desconto tanto na tarifa base quanto no preço por licença: Go US$ 374,40 mais US$ 86,40 por licença ao ano; Pro US$ 959,90 mais US$ 182,40; Max US$ 1.910,40 mais US$ 278,40; Ultra US$ 5.750,40 mais US$ 470,40.',
       boost:
-        '**Cota de Boost do Business.** Cada plano Business pago inclui Boost no valor de US$ 50 por mês (ou o equivalente exibido no checkout na sua moeda), que as contas do Mention da organização podem gastar nas publicações que escolherem. Ela é renovada todo mês, inclusive com pagamento anual, não é acumulada, não tem valor em dinheiro, não pode ser transferida nem trocada por dinheiro, e não é reembolsada quando o plano termina, exceto em caso de desistência e dos seus direitos legais. Os boosts pagos com ela seguem a [seção 23.6](termsBoost). O Mention não adiciona um rótulo às publicações impulsionadas. Quando uma publicação promove bens, serviços ou a marca da própria organização, a organização deve deixar claro na própria publicação que se trata de publicidade, como exigem a legislação de publicidade e de defesa do consumidor, e é responsável por fazê-lo.',
+        '**Cota de Boost do plano Empresarial.** Cada plano Empresarial pago inclui Boost no valor de US$ 50 por mês (ou o equivalente exibido no checkout na sua moeda), que as contas do Mention da organização podem gastar nas publicações que escolherem. Ela é renovada todo mês, inclusive com pagamento anual, não é acumulada, não tem valor em dinheiro, não pode ser transferida nem trocada por dinheiro, e não é reembolsada quando o plano termina, exceto em caso de desistência e dos seus direitos legais. Os boosts pagos com ela seguem a [seção 23.6](termsBoost). O Mention não adiciona um rótulo às publicações impulsionadas. Quando uma publicação promove bens, serviços ou a marca da própria organização, a organização deve deixar claro na própria publicação que se trata de publicidade, como exigem a legislação de publicidade e de defesa do consumidor, e é responsável por fazê-lo.',
     },
     tables: {
       personal: {
@@ -2093,7 +2095,7 @@ const pt = {
         ],
       },
       family: {
-        label: 'Pessoal (Family)',
+        label: 'Pessoal (família)',
         columns: [
           'Plano',
           'Mensal',
@@ -2110,7 +2112,7 @@ const pt = {
         ],
       },
       creator: {
-        label: 'Creator',
+        label: 'Criador',
         columns: [
           'Plano',
           'Mensal',
@@ -2127,7 +2129,7 @@ const pt = {
         ],
       },
       business: {
-        label: 'Business',
+        label: 'Empresarial',
         columns: [
           'Plano',
           'Base por mês',

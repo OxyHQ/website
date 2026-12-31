@@ -97,6 +97,8 @@ const ko = {
     individual: '개인',
     family: '가족',
     monthlyCreditAmount: '월 {count} 크레딧',
+    sharedStorageAmount: '공유 저장 공간 {amount}',
+    notedSharedStorage: 'Noted+ 공유 저장 공간',
     freeUsage: '각 앱의 무료 사용량',
     familyMembers: '최대 {count}명',
     familyPool: '최대 {count}명이 월 크레딧을 공유합니다. 각자의 계정은 비공개로 유지됩니다.',
@@ -2016,15 +2018,15 @@ const ko = {
       personal:
         '**개인용(개인).** Go에는 Alia Go, Mention Plus, Noted+, Homiio Plus가 포함됩니다. Pro, Max, Ultra에는 여기에 Inbosh Plus와 Clarity Plus가 추가로 포함되며, 각각 Alia Pro, Alia Max, Alia Ultra가 포함됩니다. Free에는 이러한 구독이 하나도 포함되지 않습니다.',
       family:
-        '**개인용(Family).** Family 요금제는 최대 6명을 위한 것입니다. 각 사람은 자신의 계정을 유지합니다. 크레딧 제공량과 저장 공간 풀은 공유됩니다. 앱 구독은 같은 이름의 개인용(개인) 요금제와 동일합니다. 아래 가격은 1인당 가격이 아니라 가족 전체 금액입니다. 요금제를 구매한 사람이 계약 당사자이며, 요금제 전체에 대해 해지하거나 청약을 철회할 수 있습니다.',
+        '**개인용(가족).** 가족 요금제는 최대 6명을 위한 것입니다. 각 사람은 자신의 계정을 유지합니다. 크레딧 제공량과 저장 공간 풀은 공유됩니다. 앱 구독은 같은 이름의 개인용(개인) 요금제와 동일합니다. 아래 가격은 1인당 가격이 아니라 가족 전체 금액입니다. 요금제를 구매한 사람이 계약 당사자이며, 요금제 전체에 대해 해지하거나 청약을 철회할 수 있습니다.',
       creator:
-        '**Creator.** Creator 요금제에는 Alia(요금제 이름에 맞는 Go, Pro, Max 또는 Ultra), Mention Plus, Noted+, Mercaria Creator가 포함됩니다. Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. Homiio Plus는 포함되지 않습니다.',
+        '**크리에이터.** 크리에이터 요금제에는 Alia(요금제 이름에 맞는 Go, Pro, Max 또는 Ultra), Mention Plus, Noted+, Mercaria Creator가 포함됩니다. Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. Homiio Plus는 포함되지 않습니다.',
       business:
-        '**Business.** Business 요금제는 조직에 청구됩니다. 기본 요금 하나에 구성원(최소 한 명)마다 유료 좌석이 추가됩니다. 저장 공간과 월간 크레딧 제공량은 팀 풀이며, 기본량에 유료 좌석마다 좌석당 양을 더한 값입니다. 포함되는 앱 구독은 Alia(요금제 이름에 맞는 것), Mention Plus, Noted+이며, Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. 조직은 또한 Mercaria 또는 Homiio Plus 중 하나를 선택합니다. Go에서 Mercaria 옵션은 Mercaria Go이고, Pro와 Max에서는 Mercaria Plus이며, Ultra에서는 Mercaria Ultra입니다. Homiio Plus는 모든 유료 Business 요금제에서 제공됩니다.',
+        '**비즈니스.** 비즈니스 요금제는 조직에 청구됩니다. 기본 요금 하나에 구성원(최소 한 명)마다 유료 좌석이 추가됩니다. 저장 공간과 월간 크레딧 제공량은 팀 풀이며, 기본량에 유료 좌석마다 좌석당 양을 더한 값입니다. 포함되는 앱 구독은 Alia(요금제 이름에 맞는 것), Mention Plus, Noted+이며, Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. 조직은 또한 Mercaria 또는 Homiio Plus 중 하나를 선택합니다. Go에서 Mercaria 옵션은 Mercaria Go이고, Pro와 Max에서는 Mercaria Plus이며, Ultra에서는 Mercaria Ultra입니다. Homiio Plus는 모든 유료 비즈니스 요금제에서 제공됩니다.',
       annual:
         '연간 결제는 기본 요금과 좌석당 가격 모두 20% 할인됩니다. Go는 연 US$374.40에 좌석당 US$86.40, Pro는 US$959.90에 US$182.40, Max는 US$1,910.40에 US$278.40, Ultra는 US$5,750.40에 US$470.40입니다.',
       boost:
-        '**Business Boost 제공량.** 유료 Business 요금제에는 모두 월 US$50 상당의 Boost(또는 결제 시 사용 통화로 표시되는 상당액)가 포함되며, 조직의 Mention 계정이 원하는 게시물에 사용할 수 있습니다. 이 제공량은 연간 결제여도 매월 갱신되고, 이월되지 않으며, 현금 가치가 없고, 양도하거나 현금으로 교환할 수 없으며, 청약 철회 및 이용자의 법적 권리에 따른 경우를 제외하고 요금제가 종료되어도 환불되지 않습니다. 이 제공량으로 결제한 부스트에는 [23.6항](termsBoost)이 적용됩니다. Mention은 부스트된 게시물에 별도의 라벨을 붙이지 않습니다. 게시물이 조직 자신의 상품, 서비스 또는 브랜드를 홍보하는 경우, 광고 및 소비자 관련 법률에 따라 조직은 게시물 자체에 광고임을 분명히 밝혀야 하며 그에 대한 책임을 집니다.',
+        '**비즈니스 Boost 제공량.** 유료 비즈니스 요금제에는 모두 월 US$50 상당의 Boost(또는 결제 시 사용 통화로 표시되는 상당액)가 포함되며, 조직의 Mention 계정이 원하는 게시물에 사용할 수 있습니다. 이 제공량은 연간 결제여도 매월 갱신되고, 이월되지 않으며, 현금 가치가 없고, 양도하거나 현금으로 교환할 수 없으며, 청약 철회 및 이용자의 법적 권리에 따른 경우를 제외하고 요금제가 종료되어도 환불되지 않습니다. 이 제공량으로 결제한 부스트에는 [23.6항](termsBoost)이 적용됩니다. Mention은 부스트된 게시물에 별도의 라벨을 붙이지 않습니다. 게시물이 조직 자신의 상품, 서비스 또는 브랜드를 홍보하는 경우, 광고 및 소비자 관련 법률에 따라 조직은 게시물 자체에 광고임을 분명히 밝혀야 하며 그에 대한 책임을 집니다.',
     },
     tables: {
       personal: {
@@ -2039,7 +2041,7 @@ const ko = {
         ],
       },
       family: {
-        label: '개인용(Family)',
+        label: '개인용(가족)',
         columns: ['요금제', '월간', '연간', '저장 공간', '월 크레딧', '추가 크레딧 할인'],
         rows: [
           ['Go', 'US$25', 'US$240', '40 GB', '8,000', '5%'],
@@ -2049,7 +2051,7 @@ const ko = {
         ],
       },
       creator: {
-        label: 'Creator',
+        label: '크리에이터',
         columns: ['요금제', '월간', '연간', '저장 공간', '월 크레딧', '추가 크레딧 할인'],
         rows: [
           ['Go', 'US$29', 'US$278.40', '20 GB', '10,000', '10%'],
@@ -2059,7 +2061,7 @@ const ko = {
         ],
       },
       business: {
-        label: 'Business',
+        label: '비즈니스',
         columns: [
           '요금제',
           '월 기본 요금',

@@ -18,6 +18,7 @@ import { join } from 'node:path';
 import { SUPPORTED_LOCALES, type Locale } from '../src/lib/i18n/types';
 import { parseInlineMarkup } from '../src/lib/inlineMarkup';
 import { dictionary, flatten } from './i18n-test-helpers';
+import { PERSONAL_PLANS_RESPONSE } from './fixtures/personal-plans';
 
 const root = join(import.meta.dir, '..');
 /**
@@ -55,7 +56,11 @@ function assert(value: unknown, message: string): asserts value {
 
 /** Names, not words: they are the same in every language. */
 const NAME =
-  /^(?:Oxy(?: One| Console| Accounts| AI| Inference)?|OxyOS|Oxy OS|Alia(?: Go| Pro| Max| Ultra| Models)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Creator\.?|Business\.?|Family|Boost|Deck|\d[\d.,\s]*)$/;
+  /^(?:Oxy(?: One(?: Free| Go| Pro| Max| Ultra)?| Console| Accounts| AI| Inference)?|OxyOS|Oxy OS|Alia(?: Go| Pro| Max| Ultra| Models)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Inbox Plus|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Boost|Deck|(?:[A-Z]{3}\s)?\d[\d.,\s]*)$/;
+
+/** The words the catalogue API names its benefits with: no language but English may show them. */
+const API_ENGLISH =
+  /shared storage|monthly credits|credit-pack|credit pack|\bpercent\b|\bdiscount\b/i;
 
 /**
  * Text that is the same as English because the language's own dictionary says
@@ -82,6 +87,7 @@ interface Snapshot {
   structuredData: string;
   prices: string[];
   credits: string[];
+  offers: string[];
 }
 
 async function snapshot(page: Page): Promise<Snapshot> {
@@ -116,6 +122,9 @@ async function snapshot(page: Page): Promise<Snapshot> {
         (node) => node.textContent ?? '',
       ),
       credits: [...document.querySelectorAll('[data-monthly-credits]')].map(
+        (node) => node.textContent ?? '',
+      ),
+      offers: [...document.querySelectorAll('[data-one-offers] article li')].map(
         (node) => node.textContent ?? '',
       ),
     };
@@ -154,7 +163,9 @@ async function states(
       if (!script && url.pathname.endsWith('.js')) return route.abort();
       if (url.pathname.endsWith('/billing/personal-plans'))
         return route.fulfill({
-          json: { schemaVersion: 1, state: 'unconfigured', purchase: 'unavailable', plans: [] },
+          // The catalogue exactly as the production API sends it, English benefit names
+          // included: the page must compose its own lines in the reader's language.
+          json: PERSONAL_PLANS_RESPONSE,
         });
       // The site's own backend is outside this test: abort it rather than let it hang.
       if (url.origin === origin && url.pathname.startsWith('/api/')) return route.abort();
@@ -276,6 +287,11 @@ try {
         if (!/\p{L}{3,}/u.test(line)) continue;
         failures.push(`${label}: English text "${line}"`);
       }
+      for (const line of new Set(now.lines))
+        if (API_ENGLISH.test(line)) failures.push(`${label}: API English "${line}"`);
+      // The catalogue's articles are on the page, so the checks above had something to read.
+      if (name === 'personal' && !now.offers.some((text) => /\p{N}/u.test(text)))
+        failures.push(`${label}: the catalogue's benefits are not on the page`);
       // Figures follow the language's number format.
       if (name === 'personal') {
         const expectedPro = new Intl.NumberFormat(locale, {

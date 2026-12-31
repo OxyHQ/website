@@ -117,6 +117,8 @@ const en = {
     individual: 'Individual',
     family: 'Family',
     monthlyCreditAmount: '{count} credits / month',
+    sharedStorageAmount: '{amount} shared storage',
+    notedSharedStorage: 'Noted+ shared storage',
     freeUsage: 'Free usage in each app',
     familyMembers: 'Up to {count} people',
     familyPool:

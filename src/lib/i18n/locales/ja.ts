@@ -98,6 +98,8 @@ const ja = {
     individual: '個人',
     family: 'ファミリー',
     monthlyCreditAmount: '月 {count} クレジット',
+    sharedStorageAmount: '共有ストレージ {amount}',
+    notedSharedStorage: 'Noted+ の共有ストレージ',
     freeUsage: '各アプリの無料利用枠',
     familyMembers: '最大{count}人',
     familyPool:
@@ -2039,15 +2041,15 @@ const ja = {
       personal:
         '**個人向け（個人）。** Goには、Alia Go、Mention Plus、Noted+、Homiio Plusが含まれます。Pro、Max、Ultraには、さらにInbosh PlusとClarity Plusが含まれ、それぞれAlia Pro、Alia Max、Alia Ultraも含まれます。Freeにはこれらのサブスクリプションは含まれません。',
       family:
-        '**個人向け（Family）。** Familyプランは最大6人向けです。各自が自分のアカウントを保持します。クレジット枠とストレージのプールは共有されます。アプリのサブスクリプションは、同名の個人向け（個人）プランと同じです。以下の料金は、1人あたりではなく家族全体の合計です。プランを購入した方が契約当事者となり、プラン全体を解約または撤回できます。',
+        '**個人向け（ファミリー）。** ファミリープランは最大6人向けです。各自が自分のアカウントを保持します。クレジット枠とストレージのプールは共有されます。アプリのサブスクリプションは、同名の個人向け（個人）プランと同じです。以下の料金は、1人あたりではなく家族全体の合計です。プランを購入した方が契約当事者となり、プラン全体を解約または撤回できます。',
       creator:
-        '**Creator。** Creatorプランには、Alia（プラン名に合わせたGo、Pro、Max、Ultra）、Mention Plus、Noted+、Mercaria Creatorが含まれます。Pro、Max、Ultraには、さらにInbosh PlusとClarity Plusが含まれます。Homiio Plusは含まれません。',
+        '**クリエイター。** クリエイタープランには、Alia（プラン名に合わせたGo、Pro、Max、Ultra）、Mention Plus、Noted+、Mercaria Creatorが含まれます。Pro、Max、Ultraには、さらにInbosh PlusとClarity Plusが含まれます。Homiio Plusは含まれません。',
       business:
-        '**Business。** Businessプランは組織に請求されます。基本料金1つに、メンバー（1人以上）ごとの有料シートを加えた金額です。ストレージと月間クレジット枠はチームのプールで、基本分に、有料シートごとのシート分を加えたものです。含まれるアプリのサブスクリプションは、Alia（プラン名に合わせたもの）、Mention Plus、Noted+で、Pro、Max、UltraではInbosh PlusとClarity Plusも含まれます。組織は、MercariaまたはHomiio Plusのどちらか1つも選択します。MercariaのオプションはGoではMercaria Go、ProとMaxではMercaria Plus、UltraではMercaria Ultraです。Homiio Plusは、有料のすべてのBusinessプランで選択できます。',
+        '**ビジネス。** ビジネスプランは組織に請求されます。基本料金1つに、メンバー（1人以上）ごとの有料シートを加えた金額です。ストレージと月間クレジット枠はチームのプールで、基本分に、有料シートごとのシート分を加えたものです。含まれるアプリのサブスクリプションは、Alia（プラン名に合わせたもの）、Mention Plus、Noted+で、Pro、Max、UltraではInbosh PlusとClarity Plusも含まれます。組織は、MercariaまたはHomiio Plusのどちらか1つも選択します。MercariaのオプションはGoではMercaria Go、ProとMaxではMercaria Plus、UltraではMercaria Ultraです。Homiio Plusは、有料のすべてのビジネスプランで選択できます。',
       annual:
         '年払いは、基本料金とシートごとの料金の両方が20%引きです。Goは年額US$374.40にシート1つあたり年額US$86.40、ProはUS$959.90にUS$182.40、MaxはUS$1,910.40にUS$278.40、UltraはUS$5,750.40にUS$470.40です。',
       boost:
-        '**Business向けBoost枠。** 有料のBusinessプランにはそれぞれ、月額US$50相当（またはチェックアウト時にお客様の通貨で表示される同等額）のBoostが含まれ、組織のMentionアカウントが選んだ投稿に使えます。この枠は年払いでも毎月更新され、繰り越されず、現金価値はなく、譲渡や現金への交換はできません。また、プランが終了しても、撤回およびお客様の法定の権利に基づく場合を除き、返金されません。これで支払ったBoostには、[23.6項](termsBoost)が適用されます。Mentionは、Boostされた投稿にラベルを付けません。投稿が組織自身の商品、サービス、ブランドを宣伝する場合、組織は、広告および消費者に関する法令が求めるとおり、投稿そのものの中で広告であることを明確にする必要があり、その責任を負います。',
+        '**ビジネス向けBoost枠。** 有料のビジネスプランにはそれぞれ、月額US$50相当（またはチェックアウト時にお客様の通貨で表示される同等額）のBoostが含まれ、組織のMentionアカウントが選んだ投稿に使えます。この枠は年払いでも毎月更新され、繰り越されず、現金価値はなく、譲渡や現金への交換はできません。また、プランが終了しても、撤回およびお客様の法定の権利に基づく場合を除き、返金されません。これで支払ったBoostには、[23.6項](termsBoost)が適用されます。Mentionは、Boostされた投稿にラベルを付けません。投稿が組織自身の商品、サービス、ブランドを宣伝する場合、組織は、広告および消費者に関する法令が求めるとおり、投稿そのものの中で広告であることを明確にする必要があり、その責任を負います。',
     },
     tables: {
       personal: {
@@ -2062,7 +2064,7 @@ const ja = {
         ],
       },
       family: {
-        label: '個人向け（Family）',
+        label: '個人向け（ファミリー）',
         columns: ['プラン', '月額', '年額', 'ストレージ', '月間クレジット', '追加クレジットの割引'],
         rows: [
           ['Go', 'US$25', 'US$240', '40 GB', '8,000', '5%'],
@@ -2072,7 +2074,7 @@ const ja = {
         ],
       },
       creator: {
-        label: 'Creator',
+        label: 'クリエイター',
         columns: ['プラン', '月額', '年額', 'ストレージ', '月間クレジット', '追加クレジットの割引'],
         rows: [
           ['Go', 'US$29', 'US$278.40', '20 GB', '10,000', '10%'],
@@ -2082,7 +2084,7 @@ const ja = {
         ],
       },
       business: {
-        label: 'Business',
+        label: 'ビジネス',
         columns: [
           'プラン',
           '基本料金／月',
