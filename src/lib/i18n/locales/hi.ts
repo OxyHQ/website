@@ -65,6 +65,7 @@ const hi: Translations = {
     path: 'Oxy One देखें',
     version: 'ऑफ़र संस्करण',
     monthly: 'प्रति माह',
+    yearly: 'प्रति वर्ष',
     billingTerms: 'कोई परीक्षण अवधि नहीं। मासिक भुगतान करें, या वार्षिक बिलिंग के साथ 20% बचाएँ।',
     vatIncluded: 'VAT सहित',
     taxInclusive: 'अंतिम कीमत, जिसमें लागू खरीद कर शामिल हैं।',

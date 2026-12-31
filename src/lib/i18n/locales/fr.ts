@@ -41,6 +41,7 @@ const fr = {
     path: 'Découvrir Oxy One',
     version: 'Version de l’offre',
     monthly: 'par mois',
+    yearly: 'par an',
     billingTerms:
       'Sans période d’essai. Payez au mois ou économisez 20 % avec la facturation annuelle.',
     vatIncluded: 'TVA incluse',

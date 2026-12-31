@@ -41,6 +41,7 @@ const de = {
     path: 'Oxy One entdecken',
     version: 'Angebotsversion',
     monthly: 'pro Monat',
+    yearly: 'pro Jahr',
     billingTerms: 'Kein Testzeitraum. Monatlich zahlen oder mit jährlicher Abrechnung 20 % sparen.',
     vatIncluded: 'inkl. MwSt.',
     taxInclusive: 'Endpreis inklusive anwendbarer Steuern auf den Kauf.',

@@ -35,6 +35,7 @@ import { formatCurrency, formatPercent } from '@oxy.so/bloom/locale';
 import { getBrandMark } from '../../data/brand-assets';
 
 import { benefitLabel, benefitValue, formatStorage } from '../../lib/oneBenefits';
+import { personalPlanCards } from '../../lib/personalPlanCards';
 import { organizationSeatCount, pricingOrganizationId } from '../../lib/pricingSeats';
 
 /** Plan comparison; account and subscription changes remain in Accounts. */
@@ -643,9 +644,9 @@ export default function OnePlansSection({
               aria-live="polite"
               className={catalogue.data?.state === 'configured' ? 'mt-20' : undefined}
             >
-              {catalogue.data?.state === 'configured' && billingPeriod === 'monthly' && (
+              {catalogue.data?.state === 'configured' && (
                 <div className="mt-6 space-y-6">
-                  {catalogue.data.plans.map((plan) => (
+                  {personalPlanCards(catalogue.data.plans, billingPeriod).map((plan) => (
                     <article
                       key={`${plan.offerId}:${plan.offerVersion}`}
                       className="grid gap-8 rounded-[2rem] bg-[color-mix(in_srgb,var(--background)_84%,var(--primary))] p-7 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
@@ -675,7 +676,9 @@ export default function OnePlansSection({
                                 })()}
                               </span>
                               <span className="text-base text-muted-foreground">
-                                {t('one.monthly')}
+                                {plan.price.interval === 'year'
+                                  ? t('one.yearly')
+                                  : t('one.monthly')}
                               </span>
                               {plan.price.taxTreatment === 'inclusive' &&
                                 plan.price.merchantTotal === 'final' && (

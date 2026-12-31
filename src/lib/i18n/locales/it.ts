@@ -41,6 +41,7 @@ const it = {
     path: 'Scopri Oxy One',
     version: 'Versione dell’offerta',
     monthly: 'al mese',
+    yearly: "all'anno",
     billingTerms:
       'Nessun periodo di prova. Paga ogni mese o risparmia il 20% con la fatturazione annuale.',
     vatIncluded: 'IVA inclusa',

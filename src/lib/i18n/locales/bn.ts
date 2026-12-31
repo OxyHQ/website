@@ -64,6 +64,7 @@ const bn: Translations = {
     path: 'Oxy One দেখুন',
     version: 'অফারের সংস্করণ',
     monthly: 'প্রতি মাসে',
+    yearly: 'প্রতি বছরে',
     billingTerms: 'কোনো ট্রায়াল নেই। মাসিক পরিশোধ করুন, অথবা বার্ষিক বিলিংয়ে ২০% সাশ্রয় করুন।',
     vatIncluded: 'VAT সহ',
     taxInclusive: 'চূড়ান্ত মূল্য, প্রযোজ্য ক্রয় করসহ।',

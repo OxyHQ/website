@@ -60,6 +60,7 @@ const en = {
     path: 'Explore Oxy One',
     version: 'Offer version',
     monthly: 'per month',
+    yearly: 'per year',
     billingTerms: 'No trial. Pay monthly, or save 20% with annual billing.',
     vatIncluded: 'VAT included',
     taxInclusive: 'Final price, including applicable purchase taxes.',

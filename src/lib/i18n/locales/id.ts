@@ -66,6 +66,7 @@ const id: Translations = {
     path: 'Jelajahi Oxy One',
     version: 'Versi penawaran',
     monthly: 'per bulan',
+    yearly: 'per tahun',
     billingTerms: 'Tanpa masa uji coba. Bayar bulanan, atau hemat 20% dengan penagihan tahunan.',
     vatIncluded: 'Termasuk PPN',
     taxInclusive: 'Harga akhir, termasuk pajak pembelian yang berlaku.',
