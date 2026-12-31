@@ -498,7 +498,7 @@ const ko = {
     support: '지원',
     helpCenter: '고객 센터',
     helpCenterDesc: 'Oxy의 기능을 자세히 알아보세요',
-    academy: 'Academy',
+    academy: '아카데미',
     academyDesc: 'Oxy의 핵심 기능 설명',
     developers: '개발자',
     developerDocs: '개발자 문서',
@@ -603,6 +603,14 @@ const ko = {
     tagCodeEditor: '오픈 소스 코드 에디터',
     tagOperatingSystem: '운영 체제',
     tagEmailApp: '이메일 앱',
+    tagCodeaAssistant: 'VS Code와 터미널에서 쓰는 Alia 코딩 어시스턴트',
+    tagCodeaExtension: 'Alia와 채팅하고 인라인 완성 사용',
+    tagEmailWebAndroid: '웹과 Android용 이메일',
+    tagPrivateMessages: '친구와 나누는 비공개 메시지',
+    tagOxyAi: 'Alia, Codea, Oxy Inference',
+    tagHorizonVision: 'Oxy가 그리는 공동의 미래 살펴보기',
+    wholesaleByMercaria: 'Mercaria 도매',
+    codeaForVsCode: 'VS Code용 Codea',
   },
   footer: {
     description:

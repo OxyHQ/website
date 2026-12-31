@@ -687,6 +687,14 @@ const en = {
     tagCodeEditor: 'Open-source code editor',
     tagOperatingSystem: 'Operating system',
     tagEmailApp: 'Email app',
+    tagCodeaAssistant: 'Alia’s coding assistant for VS Code and the terminal',
+    tagCodeaExtension: 'Chat and inline completions with Alia',
+    tagEmailWebAndroid: 'Email for the web and Android',
+    tagPrivateMessages: 'Private messages with friends',
+    tagOxyAi: 'Alia, Codea and Oxy Inference',
+    tagHorizonVision: 'Explore Oxy’s vision for a shared future',
+    wholesaleByMercaria: 'Wholesale by Mercaria',
+    codeaForVsCode: 'Codea for VS Code',
   },
   // ── Footer ────────────────────────────────────────────────
   footer: {
