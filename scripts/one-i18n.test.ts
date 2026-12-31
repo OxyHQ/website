@@ -92,18 +92,13 @@ const SAME_AS_ENGLISH: Readonly<Record<string, readonly Locale[]>> = {
   'one.business': ['de', 'it'],
   'one.groupCredits': ['de'],
   'oneSchedule.tables.personal.label': ['es', 'ca'],
-  'oneSchedule.tables.family.label': ['es', 'ca'],
+  'oneSchedule.tables.creator.label': ['de', 'it'],
+  'oneSchedule.tables.business.label': ['de', 'it'],
   'oneSchedule.tables.personal.columns.0': ['es', 'de'],
   'oneSchedule.tables.family.columns.0': ['es', 'de'],
   'oneSchedule.tables.creator.columns.0': ['es', 'de'],
   'oneSchedule.tables.business.columns.0': ['es', 'de'],
 };
-
-/** Plan-family names the schedule keeps as names in every language, as the Spanish one always has. */
-const PLAN_FAMILY_LABELS = new Set([
-  'oneSchedule.tables.creator.label',
-  'oneSchedule.tables.business.label',
-]);
 
 const en = await dictionary('en');
 const enStrings = oneStrings(en);
@@ -128,7 +123,7 @@ describe('the /one dictionaries', () => {
         const untranslated = [...enStrings]
           .filter(([key, english]) => {
             if (own.get(key) !== english) return false;
-            if (NAMES.has(english) || PLAN_FAMILY_LABELS.has(key)) return false;
+            if (NAMES.has(english)) return false;
             // The table rows are figures and plan names: they may match English where the format does.
             if (/^oneSchedule\.tables\.\w+\.rows\./.test(key)) return false;
             return !(SAME_AS_ENGLISH[key] ?? []).includes(locale);
@@ -252,6 +247,48 @@ describe('the price schedule in every language', () => {
       for (const section of schedule.sections)
         for (const block of section.blocks)
           if (block.kind !== 'table') expect(block.text).not.toMatch(/^oneSchedule\./);
+    });
+  }
+});
+
+describe('the plan-family names of the price schedule', () => {
+  /** The audience tabs' words are the plan-family names a visitor sees, so the schedule uses them. */
+  const FAMILIES = [
+    ['personal', 'one.individual'],
+    ['family', 'one.family'],
+    ['creator', 'one.creator'],
+    ['business', 'one.business'],
+  ] as const;
+
+  for (const locale of others) {
+    test(`${locale} names its plan families in its own words`, async () => {
+      const dict = await dictionary(locale);
+      const own = flatten(dict);
+      const t = createTranslator(dict as unknown as LocaleDict, en as unknown as LocaleDict);
+      const schedule = buildPriceSchedule(t);
+      const labels = schedule.sections
+        .flatMap((section) => section.blocks)
+        .flatMap((block) => (block.kind === 'table' ? [block.table.label] : []));
+      for (const [index, [id]] of FAMILIES.entries()) {
+        // The paragraph that introduces a table opens with the table's own name.
+        expect(own.get(`oneSchedule.one.${id}`)!.startsWith(`**${labels[index]}`)).toBe(true);
+      }
+      // "Family", "Creator" and "Business" stay English only where the language uses the same word
+      // on its tabs; "Mercaria Creator" is a product name.
+      const leaked: string[] = [];
+      for (const [key, text] of own) {
+        if (!key.startsWith('oneSchedule.one.') && !/^oneSchedule\.tables\.\w+\.label$/.test(key))
+          continue;
+        const prose = text.replaceAll('Mercaria Creator', '');
+        for (const [token, tab] of [
+          ['Family', 'one.family'],
+          ['Creator', 'one.creator'],
+          ['Business', 'one.business'],
+        ] as const)
+          if (!own.get(tab)!.includes(token) && new RegExp(`\\b${token}\\b`).test(prose))
+            leaked.push(`${key}: ${token}`);
+      }
+      expect(leaked).toEqual([]);
     });
   }
 });

@@ -101,6 +101,8 @@ const fr = {
     individual: 'Individuel',
     family: 'Famille',
     monthlyCreditAmount: '{count} crédits / mois',
+    sharedStorageAmount: '{amount} de stockage partagé',
+    notedSharedStorage: 'Stockage partagé Noted+',
     freeUsage: 'Usage gratuit de chaque application',
     familyMembers: 'Jusqu’à {count} personnes',
     familyPool:
@@ -1924,15 +1926,15 @@ const fr = {
       personal:
         '**Personnel (individuel).** Go comprend Alia Go, Mention Plus, Noted+ et Homiio Plus. Pro, Max et Ultra comprennent aussi Inbosh Plus et Clarity Plus, ainsi qu’Alia Pro, Alia Max ou Alia Ultra respectivement. Free ne comprend aucun de ces abonnements.',
       family:
-        '**Personnel (Family).** Une formule Family s’adresse à 6 personnes au plus. Chaque personne conserve son propre compte. Le quota de crédits et le pool de stockage sont partagés. Les abonnements aux apps sont les mêmes que ceux de la formule Personnel individuelle du même nom. Les prix ci-dessous sont le total pour la famille, et non un prix par personne. La personne qui a acheté la formule est la partie contractante et peut résilier ou se rétracter pour l’ensemble de la formule.',
+        '**Personnel (famille).** Une formule Famille s’adresse à 6 personnes au plus. Chaque personne conserve son propre compte. Le quota de crédits et le pool de stockage sont partagés. Les abonnements aux apps sont les mêmes que ceux de la formule Personnel individuelle du même nom. Les prix ci-dessous sont le total pour la famille, et non un prix par personne. La personne qui a acheté la formule est la partie contractante et peut résilier ou se rétracter pour l’ensemble de la formule.',
       creator:
-        '**Creator.** Les formules Creator comprennent Alia (Go, Pro, Max ou Ultra, selon le nom de la formule), Mention Plus, Noted+ et Mercaria Creator. Pro, Max et Ultra comprennent aussi Inbosh Plus et Clarity Plus. Elles ne comprennent pas Homiio Plus.',
+        '**Créateur.** Les formules Créateur comprennent Alia (Go, Pro, Max ou Ultra, selon le nom de la formule), Mention Plus, Noted+ et Mercaria Creator. Pro, Max et Ultra comprennent aussi Inbosh Plus et Clarity Plus. Elles ne comprennent pas Homiio Plus.',
       business:
-        '**Business.** Une formule Business est facturée à une organisation : un tarif de base plus une licence payante pour chaque membre (au moins une). Le stockage et le quota mensuel de crédits forment un pool d’équipe (le montant de base plus le montant par licence pour chaque licence payante). Les abonnements aux apps inclus sont Alia (selon le nom de la formule), Mention Plus, Noted+ et, avec Pro, Max et Ultra, Inbosh Plus et Clarity Plus. L’organisation choisit aussi l’une des deux options, Mercaria ou Homiio Plus. Avec Go, l’option Mercaria est Mercaria Go ; avec Pro et Max, c’est Mercaria Plus ; avec Ultra, c’est Mercaria Ultra. Homiio Plus est proposé dans toutes les formules Business payantes.',
+        '**Entreprise.** Une formule Entreprise est facturée à une organisation : un tarif de base plus une licence payante pour chaque membre (au moins une). Le stockage et le quota mensuel de crédits forment un pool d’équipe (le montant de base plus le montant par licence pour chaque licence payante). Les abonnements aux apps inclus sont Alia (selon le nom de la formule), Mention Plus, Noted+ et, avec Pro, Max et Ultra, Inbosh Plus et Clarity Plus. L’organisation choisit aussi l’une des deux options, Mercaria ou Homiio Plus. Avec Go, l’option Mercaria est Mercaria Go ; avec Pro et Max, c’est Mercaria Plus ; avec Ultra, c’est Mercaria Ultra. Homiio Plus est proposé dans toutes les formules Entreprise payantes.',
       annual:
         'La facturation annuelle bénéficie de 20 % de remise à la fois sur le prix de base et sur le prix par licence : Go 374,40 $US plus 86,40 $US par licence et par an ; Pro 959,90 $US plus 182,40 $US ; Max 1 910,40 $US plus 278,40 $US ; Ultra 5 750,40 $US plus 470,40 $US.',
       boost:
-        '**Quota Boost de Business.** Chaque formule Business payante comprend un Boost d’une valeur de 50 $US par mois (ou l’équivalent affiché au paiement dans votre devise), que les comptes Mention de l’organisation peuvent dépenser pour les posts de leur choix. Il se renouvelle chaque mois, y compris avec la facturation annuelle, ne se reporte pas, n’a aucune valeur en espèces, ne peut être ni transféré ni échangé contre de l’argent, et n’est pas remboursé à la fin de la formule, sauf en cas de rétractation et sous réserve de vos droits légaux. Les Boosts payés avec ce quota suivent la [section 23.6](termsBoost). Mention n’ajoute aucune mention aux posts boostés. Lorsqu’un post fait la promotion des biens, des services ou de la marque de l’organisation, celle-ci doit indiquer clairement dans le post lui-même qu’il s’agit de publicité, comme l’exigent le droit de la publicité et le droit de la consommation, et elle est responsable de le faire.',
+        '**Quota Boost d’Entreprise.** Chaque formule Entreprise payante comprend un Boost d’une valeur de 50 $US par mois (ou l’équivalent affiché au paiement dans votre devise), que les comptes Mention de l’organisation peuvent dépenser pour les posts de leur choix. Il se renouvelle chaque mois, y compris avec la facturation annuelle, ne se reporte pas, n’a aucune valeur en espèces, ne peut être ni transféré ni échangé contre de l’argent, et n’est pas remboursé à la fin de la formule, sauf en cas de rétractation et sous réserve de vos droits légaux. Les Boosts payés avec ce quota suivent la [section 23.6](termsBoost). Mention n’ajoute aucune mention aux posts boostés. Lorsqu’un post fait la promotion des biens, des services ou de la marque de l’organisation, celle-ci doit indiquer clairement dans le post lui-même qu’il s’agit de publicité, comme l’exigent le droit de la publicité et le droit de la consommation, et elle est responsable de le faire.',
     },
     tables: {
       personal: {
@@ -1954,7 +1956,7 @@ const fr = {
         ],
       },
       family: {
-        label: 'Personnel (Family)',
+        label: 'Personnel (famille)',
         columns: [
           'Formule',
           'Mensuel',
@@ -1971,7 +1973,7 @@ const fr = {
         ],
       },
       creator: {
-        label: 'Creator',
+        label: 'Créateur',
         columns: [
           'Formule',
           'Mensuel',
@@ -1988,7 +1990,7 @@ const fr = {
         ],
       },
       business: {
-        label: 'Business',
+        label: 'Entreprise',
         columns: [
           'Formule',
           'Base par mois',

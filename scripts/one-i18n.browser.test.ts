@@ -17,6 +17,7 @@ import { chromium, type Page } from 'playwright';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SUPPORTED_LOCALES, type Locale } from '../src/lib/i18n/types';
+import { PERSONAL_PLANS_RESPONSE } from './fixtures/personal-plans';
 
 const root = join(import.meta.dir, '..');
 const external = process.env.ONE_I18N_ORIGIN;
@@ -39,7 +40,11 @@ function assert(value: unknown, message: string): asserts value {
 
 /** Names, not words: they are the same in every language. */
 const NAME =
-  /^(?:Oxy(?: One| Console| Accounts)?|Alia(?: Go| Pro| Max| Ultra)?|Mention(?: Plus)?|Allo Plus|Inbosh Plus|Noted\+|Clarity Plus|Homiio Plus|Mercaria(?: Go| Plus| Ultra| Creator)?|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Creator\.?|Business\.?|Family|Boost|Deck|\d[\d.,\s]*)$/;
+  /^(?:Oxy(?: One(?: Free| Go| Pro| Max| Ultra)?| Console| Accounts)?|Alia(?: Go| Pro| Max| Ultra)?|Mention(?: Plus)?|Allo Plus|Inbosh Plus|Inbox Plus|Noted\+|Clarity Plus|Homiio Plus|Mercaria(?: Go| Plus| Ultra| Creator)?|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Boost|Deck|\d[\d.,\s]*)$/;
+
+/** The words the catalogue API names its benefits with: no language but English may show them. */
+const API_ENGLISH =
+  /shared storage|monthly credits|credit-pack|credit pack|\bpercent\b|\bdiscount\b/i;
 
 /**
  * A line that is the same as English and is correct there: the word is the
@@ -47,27 +52,18 @@ const NAME =
  */
 const SAME_AS_ENGLISH: Partial<Record<Locale, readonly string[]>> = {
   // Spanish and Catalan write "Personal" and "Individual" as English does.
-  es: [
-    'Personal',
-    'Individual',
-    'Personal (individual)',
-    'Personal (individual).',
-    'Personal (Family)',
-    'Personal (Family).',
-  ],
+  es: ['Personal', 'Individual', 'Personal (individual)', 'Personal (individual).'],
   ca: [
     'Personal',
     'Mention Plus ("',
     'Individual',
     'Personal (individual)',
     'Personal (individual).',
-    'Personal (Family)',
-    'Personal (Family).',
   ],
   pt: ['Individual'],
   // German and Italian use "Credits" / "Creator" / "Business" as English does.
-  de: ['Credits', 'Creator', 'Business', 'Plan'],
-  it: ['Creator', 'Business', 'Plan'],
+  de: ['Credits', 'Creator', 'Creator.', 'Business', 'Business.', 'Plan'],
+  it: ['Creator', 'Creator.', 'Business', 'Business.', 'Plan'],
   // French writes "section" as English does.
   fr: ['section 23.6'],
 };
@@ -82,6 +78,7 @@ interface Snapshot {
   structuredData: string;
   prices: string[];
   credits: string[];
+  offers: string[];
 }
 
 async function snapshot(page: Page): Promise<Snapshot> {
@@ -120,6 +117,9 @@ async function snapshot(page: Page): Promise<Snapshot> {
       credits: [...document.querySelectorAll('[data-monthly-credits]')].map(
         (node) => node.textContent ?? '',
       ),
+      offers: [...document.querySelectorAll('[data-one-offers] article li')].map(
+        (node) => node.textContent ?? '',
+      ),
     };
   });
 }
@@ -139,9 +139,9 @@ async function states(
       // left is the prerendered HTML a crawler, a link preview or a slow phone reads.
       if (!script && url.pathname.endsWith('.js')) return route.abort();
       if (url.pathname.endsWith('/billing/personal-plans'))
-        return route.fulfill({
-          json: { schemaVersion: 1, state: 'unconfigured', purchase: 'unavailable', plans: [] },
-        });
+        // The catalogue exactly as the production API sends it, English benefit names included:
+        // the page must compose its own lines from the structure, in the reader's language.
+        return route.fulfill({ json: PERSONAL_PLANS_RESPONSE });
       // The site's own backend is outside this test: abort it rather than let it hang.
       if (url.origin === origin && url.pathname.startsWith('/api/')) return route.abort();
       return url.origin === origin ? route.continue() : route.abort();
@@ -224,6 +224,11 @@ try {
         if (!/\p{L}{3,}/u.test(line)) continue;
         failures.push(`${label}: English text "${line}"`);
       }
+      for (const line of new Set(now.lines))
+        if (API_ENGLISH.test(line)) failures.push(`${label}: API English "${line}"`);
+      // The catalogue's articles are on the page, so the check above had something to read.
+      if (name === 'personal' && !now.offers.some((text) => /\d/.test(text)))
+        failures.push(`${label}: the catalogue's benefits are not on the page`);
       // Figures follow the language's number format.
       if (name === 'personal') {
         const expectedPro = new Intl.NumberFormat(locale, {

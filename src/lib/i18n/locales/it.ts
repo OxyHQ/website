@@ -100,6 +100,8 @@ const it = {
     individual: 'Individuale',
     family: 'Famiglia',
     monthlyCreditAmount: '{count} crediti / mese',
+    sharedStorageAmount: '{amount} di spazio condiviso',
+    notedSharedStorage: 'Spazio condiviso di Noted+',
     freeUsage: 'Utilizzo gratuito di ogni app',
     familyMembers: 'Fino a {count} persone',
     familyPool:
@@ -1914,7 +1916,7 @@ const it = {
       personal:
         '**Personale (individuale).** Go include Alia Go, Mention Plus, Noted+ e Homiio Plus. Pro, Max e Ultra includono inoltre Inbosh Plus e Clarity Plus, e includono rispettivamente Alia Pro, Alia Max o Alia Ultra. Free non include nessuno di questi abbonamenti.',
       family:
-        '**Personale (Family).** Un piano Family è per un massimo di 6 persone. Ogni persona mantiene il proprio account. La quota di crediti e lo spazio di archiviazione sono condivisi. Gli abbonamenti alle app sono gli stessi del piano Personale individuale con lo stesso nome. I prezzi indicati di seguito sono il totale della famiglia, non un prezzo per persona. La persona che ha acquistato il piano è la parte contraente e può annullare o recedere per l’intero piano.',
+        '**Personale (famiglia).** Un piano Famiglia è per un massimo di 6 persone. Ogni persona mantiene il proprio account. La quota di crediti e lo spazio di archiviazione sono condivisi. Gli abbonamenti alle app sono gli stessi del piano Personale individuale con lo stesso nome. I prezzi indicati di seguito sono il totale della famiglia, non un prezzo per persona. La persona che ha acquistato il piano è la parte contraente e può annullare o recedere per l’intero piano.',
       creator:
         '**Creator.** I piani Creator includono Alia (Go, Pro, Max o Ultra, in base al nome del piano), Mention Plus, Noted+ e Mercaria Creator. Pro, Max e Ultra includono inoltre Inbosh Plus e Clarity Plus. Non includono Homiio Plus.',
       business:
@@ -1944,7 +1946,7 @@ const it = {
         ],
       },
       family: {
-        label: 'Personale (Family)',
+        label: 'Personale (famiglia)',
         columns: [
           'Piano',
           'Mensile',

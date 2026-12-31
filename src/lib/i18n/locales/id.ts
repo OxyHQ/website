@@ -125,6 +125,8 @@ const id: Translations = {
     individual: 'Individu',
     family: 'Keluarga',
     monthlyCreditAmount: '{count} kredit / bulan',
+    sharedStorageAmount: 'Penyimpanan bersama {amount}',
+    notedSharedStorage: 'Penyimpanan bersama Noted+',
     freeUsage: 'Penggunaan gratis tiap aplikasi',
     familyMembers: 'Hingga {count} orang',
     familyPool:
@@ -1540,15 +1542,15 @@ const id: Translations = {
       personal:
         '**Pribadi (individu).** Go mencakup Alia Go, Mention Plus, Noted+, dan Homiio Plus. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus, serta masing-masing mencakup Alia Pro, Alia Max, atau Alia Ultra. Free tidak mencakup satu pun langganan tersebut.',
       family:
-        '**Pribadi (Family).** Paket Family untuk hingga 6 orang. Setiap orang tetap memiliki akunnya sendiri. Kuota kredit dan kumpulan penyimpanan dibagi bersama. Langganan aplikasinya sama dengan paket Pribadi individu yang bernama sama. Harga di bawah adalah total untuk keluarga, bukan harga per orang. Orang yang membeli paket adalah pihak yang membuat kontrak dan dapat membatalkan atau menarik diri untuk seluruh paket.',
+        '**Pribadi (keluarga).** Paket Keluarga untuk hingga 6 orang. Setiap orang tetap memiliki akunnya sendiri. Kuota kredit dan kumpulan penyimpanan dibagi bersama. Langganan aplikasinya sama dengan paket Pribadi individu yang bernama sama. Harga di bawah adalah total untuk keluarga, bukan harga per orang. Orang yang membeli paket adalah pihak yang membuat kontrak dan dapat membatalkan atau menarik diri untuk seluruh paket.',
       creator:
-        '**Creator.** Paket Creator mencakup Alia (Go, Pro, Max, atau Ultra, sesuai nama paket), Mention Plus, Noted+, dan Mercaria Creator. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus. Paket ini tidak mencakup Homiio Plus.',
+        '**Kreator.** Paket Kreator mencakup Alia (Go, Pro, Max, atau Ultra, sesuai nama paket), Mention Plus, Noted+, dan Mercaria Creator. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus. Paket ini tidak mencakup Homiio Plus.',
       business:
-        '**Business.** Paket Business ditagihkan ke sebuah organisasi: satu biaya dasar ditambah satu lisensi berbayar untuk setiap anggota (minimal satu). Penyimpanan dan kuota kredit bulanan merupakan kumpulan tim (jumlah dasar ditambah jumlah per lisensi untuk setiap lisensi berbayar). Langganan aplikasi yang termasuk adalah Alia (sesuai nama paket), Mention Plus, Noted+, dan, pada Pro, Max, dan Ultra, Inbosh Plus dan Clarity Plus. Organisasi juga memilih salah satu dari Mercaria atau Homiio Plus. Pada Go, opsi Mercaria adalah Mercaria Go; pada Pro dan Max adalah Mercaria Plus; pada Ultra adalah Mercaria Ultra. Homiio Plus ditawarkan di setiap paket Business berbayar.',
+        '**Bisnis.** Paket Bisnis ditagihkan ke sebuah organisasi: satu biaya dasar ditambah satu lisensi berbayar untuk setiap anggota (minimal satu). Penyimpanan dan kuota kredit bulanan merupakan kumpulan tim (jumlah dasar ditambah jumlah per lisensi untuk setiap lisensi berbayar). Langganan aplikasi yang termasuk adalah Alia (sesuai nama paket), Mention Plus, Noted+, dan, pada Pro, Max, dan Ultra, Inbosh Plus dan Clarity Plus. Organisasi juga memilih salah satu dari Mercaria atau Homiio Plus. Pada Go, opsi Mercaria adalah Mercaria Go; pada Pro dan Max adalah Mercaria Plus; pada Ultra adalah Mercaria Ultra. Homiio Plus ditawarkan di setiap paket Bisnis berbayar.',
       annual:
         'Penagihan tahunan memberi diskon 20% untuk harga dasar maupun harga per lisensi: Go US$374,40 ditambah US$86,40 per lisensi per tahun; Pro US$959,90 ditambah US$182,40; Max US$1.910,40 ditambah US$278,40; Ultra US$5.750,40 ditambah US$470,40.',
       boost:
-        '**Kuota Boost Business.** Setiap paket Business berbayar menyertakan Boost senilai US$50 per bulan (atau setara yang ditampilkan saat pembayaran dalam mata uang Anda), yang dapat dipakai akun Mention organisasi untuk postingan yang mereka pilih. Kuota ini diperbarui setiap bulan, termasuk pada penagihan tahunan, tidak terakumulasi, tidak memiliki nilai tunai, tidak dapat dipindahtangankan atau ditukar dengan uang, dan tidak dikembalikan saat paket berakhir, selain untuk penarikan diri dan hak hukum Anda. Boost yang dibayar dengannya mengikuti [bagian 23.6](termsBoost). Mention tidak menambahkan label pada postingan yang di-boost. Jika sebuah postingan mempromosikan barang, jasa, atau merek milik organisasi itu sendiri, organisasi harus menjelaskan dalam postingan itu sendiri bahwa postingan tersebut adalah iklan, sebagaimana diwajibkan hukum periklanan dan perlindungan konsumen, dan bertanggung jawab untuk melakukannya.',
+        '**Kuota Boost Bisnis.** Setiap paket Bisnis berbayar menyertakan Boost senilai US$50 per bulan (atau setara yang ditampilkan saat pembayaran dalam mata uang Anda), yang dapat dipakai akun Mention organisasi untuk postingan yang mereka pilih. Kuota ini diperbarui setiap bulan, termasuk pada penagihan tahunan, tidak terakumulasi, tidak memiliki nilai tunai, tidak dapat dipindahtangankan atau ditukar dengan uang, dan tidak dikembalikan saat paket berakhir, selain untuk penarikan diri dan hak hukum Anda. Boost yang dibayar dengannya mengikuti [bagian 23.6](termsBoost). Mention tidak menambahkan label pada postingan yang di-boost. Jika sebuah postingan mempromosikan barang, jasa, atau merek milik organisasi itu sendiri, organisasi harus menjelaskan dalam postingan itu sendiri bahwa postingan tersebut adalah iklan, sebagaimana diwajibkan hukum periklanan dan perlindungan konsumen, dan bertanggung jawab untuk melakukannya.',
     },
     tables: {
       personal: {
@@ -1570,7 +1572,7 @@ const id: Translations = {
         ],
       },
       family: {
-        label: 'Pribadi (Family)',
+        label: 'Pribadi (keluarga)',
         columns: [
           'Paket',
           'Bulanan',
@@ -1587,7 +1589,7 @@ const id: Translations = {
         ],
       },
       creator: {
-        label: 'Creator',
+        label: 'Kreator',
         columns: [
           'Paket',
           'Bulanan',
@@ -1604,7 +1606,7 @@ const id: Translations = {
         ],
       },
       business: {
-        label: 'Business',
+        label: 'Bisnis',
         columns: [
           'Paket',
           'Dasar per bulan',

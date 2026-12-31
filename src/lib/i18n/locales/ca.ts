@@ -103,6 +103,8 @@ const ca = {
     individual: 'Individual',
     family: 'Família',
     monthlyCreditAmount: '{count} crèdits al mes',
+    sharedStorageAmount: '{amount} d’emmagatzematge compartit',
+    notedSharedStorage: 'Emmagatzematge compartit de Noted+',
     freeUsage: 'Ús gratuït de cada app',
     familyMembers: 'Fins a {count} persones',
     familyPool:
@@ -2265,15 +2267,15 @@ const ca = {
       personal:
         "**Personal (individual).** Go inclou Alia Go, Mention Plus, Noted+ i Homiio Plus. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus, i inclouen Alia Pro, Alia Max o Alia Ultra respectivament. Free no inclou cap d'aquestes subscripcions.",
       family:
-        "**Personal (Family).** Un pla Family és per a un màxim de 6 persones. Cada persona conserva el seu propi compte. L'assignació de crèdits i l'espai d'emmagatzematge són compartits. Les subscripcions a aplicacions són les mateixes que les del pla Personal individual del mateix nom. Els preus següents són el total de la família, no un preu per persona. La persona que ha comprat el pla és la part contractant i pot cancel·lar o desistir per a tot el pla.",
+        "**Personal (família).** Un pla Família és per a un màxim de 6 persones. Cada persona conserva el seu propi compte. L'assignació de crèdits i l'espai d'emmagatzematge són compartits. Les subscripcions a aplicacions són les mateixes que les del pla Personal individual del mateix nom. Els preus següents són el total de la família, no un preu per persona. La persona que ha comprat el pla és la part contractant i pot cancel·lar o desistir per a tot el pla.",
       creator:
-        '**Creator.** Els plans Creator inclouen Alia (Go, Pro, Max o Ultra, segons el nom del pla), Mention Plus, Noted+ i Mercaria Creator. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus. No inclouen Homiio Plus.',
+        '**Creador.** Els plans Creador inclouen Alia (Go, Pro, Max o Ultra, segons el nom del pla), Mention Plus, Noted+ i Mercaria Creator. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus. No inclouen Homiio Plus.',
       business:
-        "**Business.** Un pla Business es factura a una organització: una quota base més una plaça de pagament per a cada membre (com a mínim una). L'emmagatzematge i l'assignació mensual de crèdits són un fons de l'equip (l'import base més l'import per plaça per cada plaça de pagament). Les subscripcions a aplicacions incloses són Alia (segons el nom del pla), Mention Plus, Noted+ i, a Pro, Max i Ultra, Inbosh Plus i Clarity Plus. L'organització també tria una de les dues opcions, Mercaria o Homiio Plus. A Go, l'opció de Mercaria és Mercaria Go; a Pro i Max és Mercaria Plus; a Ultra és Mercaria Ultra. Homiio Plus s'ofereix en tots els plans Business de pagament.",
+        "**Empresa.** Un pla Empresa es factura a una organització: una quota base més una plaça de pagament per a cada membre (com a mínim una). L'emmagatzematge i l'assignació mensual de crèdits són un fons de l'equip (l'import base més l'import per plaça per cada plaça de pagament). Les subscripcions a aplicacions incloses són Alia (segons el nom del pla), Mention Plus, Noted+ i, a Pro, Max i Ultra, Inbosh Plus i Clarity Plus. L'organització també tria una de les dues opcions, Mercaria o Homiio Plus. A Go, l'opció de Mercaria és Mercaria Go; a Pro i Max és Mercaria Plus; a Ultra és Mercaria Ultra. Homiio Plus s'ofereix en tots els plans Empresa de pagament.",
       annual:
         "La facturació anual té un 20% de descompte tant sobre el preu base com sobre el preu per plaça: Go 374,40 US$ més 86,40 US$ per plaça a l'any; Pro 959,90 US$ més 182,40 US$; Max 1.910,40 US$ més 278,40 US$; Ultra 5.750,40 US$ més 470,40 US$.",
       boost:
-        "**Assignació Business Boost.** Cada pla Business de pagament inclou Boost per un valor de 50 US$ al mes (o l'equivalent que es mostri en el moment del pagament en la teva moneda), que els comptes de Mention de l'organització poden gastar en les publicacions que triïn. Es renova cada mes, també amb facturació anual, no s'acumula, no té valor en efectiu, no es pot transferir ni bescanviar per diners, i no es reemborsa quan el pla s'acaba, fora del desistiment i dels teus drets legals. Els Boost que es paguen amb ella segueixen [la secció 23.6](termsBoost). Mention no afegeix cap etiqueta a les publicacions impulsades amb Boost. Quan una publicació promocioni els béns, els serveis o la marca de la mateixa organització, l'organització ha de deixar clar a la mateixa publicació que és publicitat, tal com exigeix la normativa de publicitat i de consum, i és responsable de fer-ho.",
+        "**Assignació Boost d'Empresa.** Cada pla Empresa de pagament inclou Boost per un valor de 50 US$ al mes (o l'equivalent que es mostri en el moment del pagament en la teva moneda), que els comptes de Mention de l'organització poden gastar en les publicacions que triïn. Es renova cada mes, també amb facturació anual, no s'acumula, no té valor en efectiu, no es pot transferir ni bescanviar per diners, i no es reemborsa quan el pla s'acaba, fora del desistiment i dels teus drets legals. Els Boost que es paguen amb ella segueixen [la secció 23.6](termsBoost). Mention no afegeix cap etiqueta a les publicacions impulsades amb Boost. Quan una publicació promocioni els béns, els serveis o la marca de la mateixa organització, l'organització ha de deixar clar a la mateixa publicació que és publicitat, tal com exigeix la normativa de publicitat i de consum, i és responsable de fer-ho.",
     },
     tables: {
       personal: {
@@ -2295,7 +2297,7 @@ const ca = {
         ],
       },
       family: {
-        label: 'Personal (Family)',
+        label: 'Personal (família)',
         columns: [
           'Pla',
           'Mensual',
@@ -2312,7 +2314,7 @@ const ca = {
         ],
       },
       creator: {
-        label: 'Creator',
+        label: 'Creador',
         columns: [
           'Pla',
           'Mensual',
@@ -2329,7 +2331,7 @@ const ca = {
         ],
       },
       business: {
-        label: 'Business',
+        label: 'Empresa',
         columns: [
           'Pla',
           'Base al mes',
