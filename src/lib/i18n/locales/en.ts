@@ -132,6 +132,34 @@ const en = {
     appStorage: 'One pool across compatible apps',
     storageBreakdown: 'Storage breakdown',
     storagePerSeat: '{amount} per seat',
+    creator: 'Creator',
+    business: 'Business',
+    comparePlans: 'Compare Oxy One plans',
+    planNames: 'Plan names',
+    createAccount: 'Create an account',
+    creditPacksOff: '{discount} off credit packs',
+    standardCreditPricing: 'Standard credit pricing',
+    featureTopUp: 'Top up credits when you need them',
+    featureBundle: 'App subscriptions in one bundle',
+    featureCredits: 'Credits for Alia and the Oxy API',
+    groupTeamBilling: 'Team billing',
+    teamBaseFee: 'Team base fee',
+    teamSeats: 'Seats for your team',
+    groupAppSubscriptions: 'App subscriptions',
+    includedSubscription: 'Included subscription',
+    businessApp: 'Business app',
+    groupCredits: 'Credits',
+    monthlyAllowance: 'Monthly allowance',
+    sharedAllowance: 'Shared allowance',
+    allowanceBreakdown: 'Allowance breakdown',
+    extraCreditDiscount: 'Extra credit discount',
+    standardPricingNoDiscount: '{discount} · Standard pricing',
+    aiApiUsage: 'AI and API usage',
+    topUpAsNeeded: 'Top up credits as needed',
+    shareAllowance: 'Share the monthly credit allowance',
+    allowanceRenewal: 'Allowance renewal',
+    noMonthlyAllowance: 'No monthly bundle allowance',
+    renewsMonthly: 'Every month, including on annual billing',
   },
 
   bloom: {
@@ -2279,6 +2307,248 @@ const en = {
       changelog: {
         title: 'Changelog',
         description: 'Stay on top of all releases and new features.',
+      },
+    },
+  },
+  oneFaq: {
+    groups: {
+      gettingStarted: 'Getting started',
+      oxyOne: 'Oxy One',
+      creditsDiscounts: 'Credits & discounts',
+      purchasesAccount: 'Purchases & account management',
+      aiProducts: 'AI & other products',
+      family: 'Oxy One for your family',
+      creators: 'Oxy One for creators',
+      businesses: 'Oxy One for businesses',
+      purchasesSupport: 'Purchases & support',
+      dedicated: 'Dedicated infrastructure',
+    },
+    canUseFree: {
+      q: 'Can I use Oxy without a paid plan?',
+      a: 'Yes. Personal plans include Free, Go, Pro, Max and Ultra. Business has its own Go, Pro, Max and Ultra plans, and Creator is available separately. The Oxy apps are free to use and their source code is public (source-available), so you can get started without choosing a paid plan.',
+    },
+    freeAccount: {
+      q: 'What comes with a free account?',
+      a: 'Your Oxy account and the free apps, whose source code is public (source-available), are available without Oxy One. Each app’s free usage allowance still applies, and you can buy extra credits when you need them. [Explore the apps](apps) to find the tools you want to use.',
+    },
+    whichFirst: {
+      q: 'Which option should I look at first?',
+      a: 'For benefits across Oxy products, start with [Oxy One](one). To purchase Oxy credits separately, compare the options in [Oxy Console](console). If you are building with AI models, go directly to [inference pricing](aiPricing).',
+    },
+    whatIsOne: {
+      q: 'What is Oxy One?',
+      a: 'Oxy One bundles subscriptions from Oxy apps into one plan, with a monthly credit allowance for AI and API usage. Choose Personal, Creator or Business according to the apps and usage you need.',
+    },
+    whatIncludes: {
+      q: 'What does Oxy One include?',
+      a: 'Each paid Oxy One plan combines app subscriptions and a monthly credit allowance. The app subscriptions and usage included depend on your plan. You can also subscribe to an app separately if that is all you need.',
+    },
+    cost: {
+      q: 'How much does Oxy One cost, and can I subscribe?',
+      a: 'Check the [current Oxy One offer](one) for its price, billing terms and purchase availability. Annual billing saves {discount} compared with twelve monthly payments. The annual view shows the monthly equivalent and the full amount billed for the year. Creator offers Go, Pro, Max and Ultra, with monthly and annual billing.',
+    },
+    includesCredits: {
+      q: 'Does my plan include credits?',
+      a: 'Yes. Paid Oxy One plans include a monthly credit allowance. AI activity in apps such as Alia and calls to the Oxy API consume credits. You can buy extra credits if you need more than your included allowance.',
+    },
+    creditsUsedFor: {
+      q: 'What are credits used for?',
+      a: 'Credits pay for AI usage in Oxy apps, including Alia, and for calls to the Oxy API. Usage reduces your balance. The amount consumed depends on the model and the work performed; a credit is not a fixed number of messages.',
+    },
+    runOut: {
+      q: 'What happens when I run out of credits?',
+      a: 'Credit-consuming AI and API usage stops when the available balance reaches zero. You can top up to continue, or wait for your next included allowance. Running out of credits does not remove your account or your non-AI app benefits.',
+    },
+    appWithoutOne: {
+      q: 'Can I subscribe to an app without Oxy One?',
+      a: 'Yes. Oxy apps can have their own subscriptions. Oxy One combines selected app subscriptions into a single package, so you can choose an individual app plan or a bundle according to what you use.',
+    },
+    packPrices: {
+      q: 'How does my plan affect credit pack prices?',
+      a: 'Your plan includes monthly credits. If you need more, you can purchase a top-up. Personal top-up discounts are {personal}. Business discounts are {business}. Creator discounts are {creator}. These discounts apply to extra credit purchases, on top of your monthly allowance.',
+    },
+    addCredits: {
+      q: 'Can I add credits without a monthly subscription?',
+      a: 'Yes. You can purchase credits without an Oxy One subscription. For regular usage, a subscription combines a monthly allowance with app benefits; top-ups provide extra usage when you need it. Open [account billing](console) to review the available options and checkout details.',
+    },
+    whereToBuy: {
+      q: 'Where do I buy or manage a plan?',
+      a: 'Manage Oxy credit plans in [Oxy Console](console). For personal account payments and Oxy One, use [Oxy Accounts](accounts). This website helps you compare the options and takes you to the appropriate account page.',
+    },
+    cancel: {
+      q: 'Can I cancel a monthly credit plan?',
+      a: 'Yes. Cancellation of an Oxy credit subscription takes effect at the end of the current billing period, so it remains active until that period closes. Manage the subscription through the account that purchased it. Other product subscriptions have their own terms.',
+    },
+    billingHelp: {
+      q: 'Where can I get help with billing?',
+      a: 'Start with the billing page for the product you purchased, where you can identify the plan and account involved. If you still need help, visit the [help center](help).',
+    },
+    compareInference: {
+      q: 'Where can I compare AI inference prices?',
+      a: 'The [inference pricing page](aiPricing) lists model-specific usage prices and units. Use it to compare the models you intend to call; account credit plans are not a per-model rate card.',
+    },
+    dedicatedInference: {
+      q: 'What if my organisation needs dedicated inference capacity?',
+      a: 'Dedicated inference is a separate offering. [Talk to sales](sales) about your workload, capacity requirements and deployment needs.',
+    },
+    familySize: {
+      q: 'How many people does Family include?',
+      a: 'One Family plan covers up to {count} people in total, including the organizer. The price is for the whole family, not per person. Creating or joining a family remains free.',
+    },
+    familyAllowance: {
+      q: 'Does everyone get the displayed credit allowance?',
+      a: 'The displayed allowance is one monthly pool shared by the family, not a separate allowance for each member. Annual billing changes the payment schedule; credits still renew monthly.',
+    },
+    familyPrivacy: {
+      q: 'Can my family see my conversations or files?',
+      a: 'Sharing a plan does not share your private account, conversations or files. Family membership is separate from permission to access someone else’s content.',
+    },
+    familyMultiple: {
+      q: 'What if I belong to more than one family?',
+      a: 'Oxy supports membership in multiple families. A Family subscription belongs to the family it was purchased for; belonging to several families does not multiply that subscription’s credit allowance.',
+    },
+    familyReady: {
+      q: 'Are Family benefits ready to activate?',
+      a: 'Family groups already exist in Oxy. Shared subscription billing and benefits still need to be connected. You can compare the Family plans here; activation will be offered in Oxy Accounts when supported.',
+    },
+    creatorWho: {
+      q: 'Who is the Creator plan for?',
+      a: 'Creator Go, Pro, Max and Ultra are for people who create and share with Oxy. Compare publishing tools, analytics, image and video generation, and AI usage to choose your plan.',
+    },
+    creatorBilling: {
+      q: 'How is Creator billed?',
+      a: 'Choose monthly billing or save {discount} with annual billing. The annual view shows the monthly equivalent and the full amount charged for the year. Credit allowances renew monthly even when you pay annually.',
+    },
+    creatorDiscount: {
+      q: 'What credit discount does Creator include?',
+      a: 'Creator credit pack discounts are {discounts}. These discounts apply to extra credits purchased on top of the monthly credits included with your plan.',
+    },
+    businessWho: {
+      q: 'Who is the Business plan for?',
+      a: 'Business Go, Pro, Max and Ultra are for organisations working with Oxy. Compare the monthly or annual prices and credit discounts above to choose your plan.',
+    },
+    businessBilling: {
+      q: 'How is Business billed?',
+      a: 'Choose monthly billing or save {discount} with annual billing. The annual view shows the monthly equivalent and the full amount charged for the year. Credit allowances renew monthly even when you pay annually.',
+    },
+    businessApps: {
+      q: 'Does Business include both Mercaria and Homiio?',
+      a: 'Business combines Alia, Mention and Inbosh with one app for your business: choose Mercaria for selling products or Homiio for housing. One choice is included for the team, not both. The plan grid shows both options together; subscription activation is managed in Oxy Accounts.',
+    },
+    businessSeats: {
+      q: 'How do the base fee and seats work?',
+      a: 'Your total is the team base fee plus the per-user price multiplied by the number of members. Every member needs a paid seat; seats are not included in the base fee. For example, Business Go with five members costs {example} per month, VAT included. Annual billing saves {discount} on both the base fee and the seats. Monthly credits are also calculated as a base allowance plus the allowance for each active seat, shared by the team.',
+    },
+    businessDiscount: {
+      q: 'What credit discount does Business include?',
+      a: 'Business credit pack discounts are {discounts}. These discounts apply to extra credits purchased on top of the monthly credits included with your plan.',
+    },
+    usageEverywhere: {
+      q: 'Can I use my credits in Alia and through the API?',
+      a: 'Yes. Credits cover AI usage in Alia and calls to the Oxy API. Both draw from the available credit allowance for the account being used.',
+    },
+  },
+  oneSchedule: {
+    title: 'Plan prices and features',
+    mention: {
+      what: '**What it is.** Mention Plus ("**Plus**") is a paid subscription for Mention. Everything else in Mention, including your profile, federation, multilingual posts and Deck, and the public counters on each post (likes, replies and boosts), stays free.',
+      price:
+        '**Price.** At the date of these Terms the standard price is **US$5.99 per month or US$57.50 per year**, including VAT and other taxes that apply, as section 11.2 explains.',
+      includes:
+        '**What Plus includes.** Plus includes: (a) advanced insights, the detailed statistics about your posts and audience; (b) scheduled posts; (c) editing posts, with the time window shown in the app; and (d) longer videos, up to the limit shown in the app. What each plan includes is shown in the app before you buy. We may add features to Plus. We may also move a feature from Free to Plus, and we will announce that publicly. Moving a feature never changes what you have already paid for during your current paid period.',
+    },
+    allo: {
+      what: '**What it is.** Allo Plus lets you upload photos and videos in original quality. Standard and HD upload quality stay free for everyone. Everything else in Allo stays free.',
+      price:
+        '**Price.** At the date of these Terms the price is **US$2.99 per month**, including VAT and other taxes that apply, as section 11.2 explains.',
+    },
+    one: {
+      free: '**Free.** You can use Oxy and the free features of each app without a paid Oxy One plan. The Free row is not a paid contract: it has 2 GB of shared storage, no monthly Oxy One credit allowance, and you can buy extra credits at the standard price.',
+      plansHeading: 'Plans and prices',
+      priceTax:
+        '**Price and tax.** At the date of these Terms the standard prices below are in US dollars and **include VAT and other taxes that apply**, as section 11.2 explains. The amount that applies to you is the total shown at checkout. There is no free trial. You can pay monthly or annually. Annual billing is 20% less than twelve monthly payments, rounded to the nearest cent.',
+      personal:
+        '**Personal (individual).** Go includes Alia Go, Mention Plus, Noted+ and Homiio Plus. Pro, Max and Ultra also include Inbosh Plus and Clarity Plus, and include Alia Pro, Alia Max or Alia Ultra respectively. Free includes none of those subscriptions.',
+      family:
+        '**Personal (Family).** A Family plan is for up to 6 people. Each person keeps their own account. The credit allowance and the storage pool are shared. The app subscriptions are the same as the individual Personal plan of the same name. The prices below are the family total, not a price per person. The person who bought the plan is the contracting party and can cancel or withdraw for the whole plan.',
+      creator:
+        '**Creator.** Creator plans include Alia (Go, Pro, Max or Ultra, matching the plan name), Mention Plus, Noted+ and Mercaria Creator. Pro, Max and Ultra also include Inbosh Plus and Clarity Plus. They do not include Homiio Plus.',
+      business:
+        '**Business.** A Business plan is billed to an organisation: one base fee plus a paid seat for each member (at least one). Storage and the monthly credit allowance are a team pool (the base amount plus the per-seat amount for each paid seat). Included app subscriptions are Alia (matching the plan name), Mention Plus, Noted+, and, on Pro, Max and Ultra, Inbosh Plus and Clarity Plus. The organisation also chooses one of Mercaria or Homiio Plus. On Go the Mercaria option is Mercaria Go; on Pro and Max it is Mercaria Plus; on Ultra it is Mercaria Ultra. Homiio Plus is offered on every paid Business plan.',
+      annual:
+        'Annual billing is 20% off both the base and the per-seat price: Go US$374.40 plus US$86.40 a seat a year; Pro US$959.90 plus US$182.40; Max US$1,910.40 plus US$278.40; Ultra US$5,750.40 plus US$470.40.',
+      boost:
+        "**Business Boost allowance.** Each paid Business plan includes Boost worth US$50 a month (or the equivalent shown at checkout in your currency), which the organisation's Mention accounts can spend on the posts they choose. It renews every month, including on annual billing, does not roll over, has no cash value, cannot be transferred or exchanged for money, and is not refunded when the plan ends, other than for withdrawal and your legal rights. Boosts paid with it follow [section 23.6](termsBoost). Mention does not add a label to boosted posts. Where a post promotes the organisation's own goods, services or brand, the organisation must make clear in the post itself that it is advertising, as advertising and consumer law requires, and is responsible for doing so.",
+    },
+    tables: {
+      personal: {
+        label: 'Personal (individual)',
+        columns: [
+          'Plan',
+          'Monthly',
+          'Annual',
+          'Storage',
+          'Credits a month',
+          'Extra-credit discount',
+        ],
+        rows: [
+          ['Free', 'US$0', '—', '2 GB', '—', '0%'],
+          ['Go', 'US$15', 'US$144', '20 GB', '4,000', '5%'],
+          ['Pro', 'US$29.99', 'US$287.90', '100 GB', '10,000', '10%'],
+          ['Max', 'US$99', 'US$950.40', '500 GB', '50,000', '15%'],
+          ['Ultra', 'US$400', 'US$3,840', '2 TB', '200,000', '20%'],
+        ],
+      },
+      family: {
+        label: 'Personal (Family)',
+        columns: [
+          'Plan',
+          'Monthly',
+          'Annual',
+          'Storage',
+          'Credits a month',
+          'Extra-credit discount',
+        ],
+        rows: [
+          ['Go', 'US$25', 'US$240', '40 GB', '8,000', '5%'],
+          ['Pro', 'US$49', 'US$470.40', '200 GB', '20,000', '10%'],
+          ['Max', 'US$169', 'US$1,622.40', '1 TB', '100,000', '15%'],
+          ['Ultra', 'US$599', 'US$5,750.40', '4 TB', '300,000', '20%'],
+        ],
+      },
+      creator: {
+        label: 'Creator',
+        columns: [
+          'Plan',
+          'Monthly',
+          'Annual',
+          'Storage',
+          'Credits a month',
+          'Extra-credit discount',
+        ],
+        rows: [
+          ['Go', 'US$29', 'US$278.40', '20 GB', '10,000', '10%'],
+          ['Pro', 'US$69', 'US$662.40', '100 GB', '25,000', '15%'],
+          ['Max', 'US$149', 'US$1,430.40', '500 GB', '60,000', '20%'],
+          ['Ultra', 'US$499', 'US$4,790.40', '2 TB', '250,000', '25%'],
+        ],
+      },
+      business: {
+        label: 'Business',
+        columns: [
+          'Plan',
+          'Base a month',
+          'Per seat a month',
+          'Base storage + per seat',
+          'Base credits + per seat a month',
+          'Extra-credit discount',
+        ],
+        rows: [
+          ['Go', 'US$39', 'US$9', '20 GB + 5 GB', '8,000 + 2,000', '15%'],
+          ['Pro', 'US$99.99', 'US$19', '100 GB + 10 GB', '25,000 + 5,000', '25%'],
+          ['Max', 'US$199', 'US$29', '500 GB + 25 GB', '60,000 + 8,000', '30%'],
+          ['Ultra', 'US$599', 'US$49', '2 TB + 50 GB', '200,000 + 15,000', '35%'],
+        ],
       },
     },
   },

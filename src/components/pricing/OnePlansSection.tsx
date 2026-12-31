@@ -31,7 +31,7 @@ import {
   SegmentedControlItemText,
 } from '@oxy.so/bloom/segmented-control';
 import { Stepper } from '@oxy.so/bloom/stepper';
-import { formatCurrency, formatNumber } from '@oxy.so/bloom/locale';
+import { formatCurrency, formatNumber, formatPercent } from '@oxy.so/bloom/locale';
 import { getBrandMark } from '../../data/brand-assets';
 
 import { organizationSeatCount, pricingOrganizationId } from '../../lib/pricingSeats';
@@ -127,6 +127,7 @@ export default function OnePlansSection({
       formatCurrency(amount / 100, 'USD', locale, amount % 100 === 0 ? 0 : 2);
     const formatStorage = (gb: number) =>
       `${formatNumber(gb >= 1000 ? gb / 1000 : gb, locale, { maximumFractionDigits: 2 })} ${gb >= 1000 ? 'TB' : 'GB'}`;
+    const discountLabel = formatPercent(creditDiscount / 100, locale);
     const creditLabel =
       quote.monthlyCredits === undefined
         ? '—'
@@ -143,29 +144,29 @@ export default function OnePlansSection({
       // Every displayed price is final: the Free plan shows none, so it needs no note.
       taxNote: free ? undefined : t('one.vatIncluded'),
       description: creditDiscount
-        ? `${creditDiscount}% off credit packs`
-        : 'Standard credit pricing',
+        ? t('one.creditPacksOff', { discount: discountLabel })
+        : t('one.standardCreditPricing'),
       creditLabel: free ? t('one.freeUsage') : creditLabel,
       features: free
-        ? ['Top up credits when you need them']
+        ? [t('one.featureTopUp')]
         : [
-            'App subscriptions in one bundle',
+            t('one.featureBundle'),
             family
               ? t('one.familyMembers', { count: OXY_ONE_FAMILY_MEMBERS })
-              : 'Credits for Alia and the Oxy API',
+              : t('one.featureCredits'),
           ],
       featureGroups: [
         ...(audience === 'business'
           ? [
               {
-                title: 'Team billing',
+                title: t('one.groupTeamBilling'),
                 items: [
                   {
-                    label: 'Team base fee',
+                    label: t('one.teamBaseFee'),
                     detail: `${formatPrice(quote.baseMonthly)} ${t('one.baseMonthly')} · ${t('one.vatIncluded')}`,
                   },
                   {
-                    label: 'Seats for your team',
+                    label: t('one.teamSeats'),
                     detail: `${formatPrice(quote.seatMonthly ?? 0)} ${t('one.perSeatMonthly')} · ${t('one.vatIncluded')}`,
                   },
                 ],
@@ -173,7 +174,7 @@ export default function OnePlansSection({
             ]
           : []),
         {
-          title: 'App subscriptions',
+          title: t('one.groupAppSubscriptions'),
           items: [
             ...BUNDLE_APPS[audience ?? 'personal'].map((app) => {
               const subscription = OXY_ONE_APP_SUBSCRIPTIONS[app];
@@ -187,14 +188,14 @@ export default function OnePlansSection({
                 label: appTier
                   ? `${subscription.name}${appTier === '+' ? '' : ' '}${appTier}`
                   : subscription.name,
-                detail: 'Included subscription',
+                detail: t('one.includedSubscription'),
                 included: appTier !== null,
               };
             }),
             ...(audience === 'business'
               ? [
                   {
-                    label: 'Business app',
+                    label: t('one.businessApp'),
                     detail: t('one.businessAppIncluded'),
                     choices: [
                       {
@@ -236,17 +237,17 @@ export default function OnePlansSection({
           ],
         },
         {
-          title: 'Credits',
+          title: t('one.groupCredits'),
           items: [
             {
-              label: 'Monthly allowance',
+              label: t('one.monthlyAllowance'),
               detail: free ? t('one.freeUsage') : creditLabel,
               confirmed: !free,
             },
             ...(family
               ? [
                   {
-                    label: 'Shared allowance',
+                    label: t('one.sharedAllowance'),
                     detail: t('one.familyPool', { count: OXY_ONE_FAMILY_MEMBERS }),
                   },
                 ]
@@ -254,34 +255,32 @@ export default function OnePlansSection({
             ...(audience === 'business'
               ? [
                   {
-                    label: 'Allowance breakdown',
+                    label: t('one.allowanceBreakdown'),
                     detail: `${tier.monthlyCredits.toLocaleString(locale)} + ${(tier.creditsPerSeat ?? 0).toLocaleString(locale)} ${t('one.perSeatMonthly')}`,
                   },
                 ]
               : []),
             {
-              label: 'Extra credit discount',
+              label: t('one.extraCreditDiscount'),
               detail: creditDiscount
-                ? `${creditDiscount}% off credit packs`
-                : '0% · Standard pricing',
+                ? t('one.creditPacksOff', { discount: discountLabel })
+                : t('one.standardPricingNoDiscount', { discount: discountLabel }),
               confirmed: creditDiscount > 0,
             },
             {
-              label: 'AI and API usage',
-              detail: free ? 'Top up credits as needed' : 'Share the monthly credit allowance',
+              label: t('one.aiApiUsage'),
+              detail: free ? t('one.topUpAsNeeded') : t('one.shareAllowance'),
             },
             {
-              label: 'Allowance renewal',
-              detail: free
-                ? 'No monthly bundle allowance'
-                : 'Every month, including on annual billing',
+              label: t('one.allowanceRenewal'),
+              detail: free ? t('one.noMonthlyAllowance') : t('one.renewsMonthly'),
               confirmed: !free,
             },
           ],
         },
       ],
       href: free ? 'https://accounts.oxy.so/' : 'https://accounts.oxy.so/payments',
-      cta: free ? 'Create an account' : t('one.getStarted'),
+      cta: free ? t('one.createAccount') : t('one.getStarted'),
     };
   });
 
@@ -308,7 +307,7 @@ export default function OnePlansSection({
         <div
           data-plan-scroll
           role="region"
-          aria-label="Compare Oxy One plans"
+          aria-label={t('one.comparePlans')}
           tabIndex={0}
           className="col-start-1 row-span-2 row-start-1 grid min-w-0 grid-rows-subgrid overflow-x-auto overflow-y-hidden px-3 [scroll-timeline:--plan-scroll_inline]"
         >
@@ -437,7 +436,7 @@ export default function OnePlansSection({
                 data-plan-comparison
                 className="col-span-full -mx-3 [&_[data-testid=one-comparison-body]_[role=row]:hover]:bg-primary/5"
               >
-                <Table accessibilityLabel="Compare Oxy One plans">
+                <Table accessibilityLabel={t('one.comparePlans')}>
                   <TableBody
                     testID="one-comparison-body"
                     style={{ borderTopWidth: 1, borderTopColor: 'var(--border)' }}
@@ -503,7 +502,7 @@ export default function OnePlansSection({
                 data-plan-sticky-titles
                 className="relative col-span-12 -mx-3 border-y border-border bg-surface after:pointer-events-none after:absolute after:inset-0 after:border-x after:border-border [&_[role=columnheader]:not(:last-child)]:shadow-[inset_-1px_0_var(--border)]"
               >
-                <Table accessibilityLabel="Plan names">
+                <Table accessibilityLabel={t('one.planNames')}>
                   <TableHeader
                     style={{
                       borderTopWidth: 0,

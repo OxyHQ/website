@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import {
   Table,
   TableBody,
@@ -8,30 +7,19 @@ import {
   TableRow,
 } from '@oxy.so/bloom/table';
 import {
-  priceScheduleFor,
-  scheduleSegments,
+  SCHEDULE_LINKS,
+  buildPriceSchedule,
+  scheduleLinkHref,
   type ScheduleBlock,
-  type ScheduleLanguage,
   type ScheduleTable,
 } from '../../data/priceSchedule';
 import { useTranslation } from '../../lib/i18n';
-import { Link } from '../../lib/navigation';
+import InlineMarkup from '../ui/InlineMarkup';
 
-function Inline({ text, language }: { text: string; language: ScheduleLanguage }) {
-  return scheduleSegments(text, language).map((segment) =>
-    segment.kind === 'strong' ? (
-      <strong key={`strong:${segment.text}`}>{segment.text}</strong>
-    ) : segment.kind === 'link' ? (
-      <Link
-        key={`link:${segment.href}`}
-        to={segment.href}
-        className="text-primary-text underline underline-offset-2"
-      >
-        {segment.text}
-      </Link>
-    ) : (
-      <Fragment key={`text:${segment.text}`}>{segment.text}</Fragment>
-    ),
+/** Each link in the Terms of the language being read. */
+function scheduleLinks(locale: string): Record<string, string> {
+  return Object.fromEntries(
+    Object.keys(SCHEDULE_LINKS).map((key) => [key, scheduleLinkHref(key, locale) ?? '']),
   );
 }
 
@@ -68,19 +56,17 @@ function ScheduleTableView({ table }: { table: ScheduleTable }) {
   );
 }
 
-function ScheduleBlockView({
-  block,
-  language,
-}: {
-  block: ScheduleBlock;
-  language: ScheduleLanguage;
-}) {
+function ScheduleBlockView({ block, locale }: { block: ScheduleBlock; locale: string }) {
   if (block.kind === 'table') return <ScheduleTableView table={block.table} />;
   if (block.kind === 'heading')
     return <h4 className="mt-8 text-xl font-medium leading-snug">{block.text}</h4>;
   return (
     <p className="mt-5 max-w-3xl text-pretty text-base leading-relaxed text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground">
-      <Inline text={block.text} language={language} />
+      <InlineMarkup
+        text={block.text}
+        links={scheduleLinks(locale)}
+        linkClassName="text-primary-text underline underline-offset-2"
+      />
     </p>
   );
 }
@@ -91,20 +77,27 @@ function ScheduleBlockView({
  * the whole schedule is visible and in the prerendered HTML.
  */
 export default function PriceScheduleSection() {
-  const { locale } = useTranslation();
-  const { language, schedule } = priceScheduleFor(locale);
+  const { locale, t } = useTranslation();
+  const schedule = buildPriceSchedule(t);
   return (
     <section
       id="price-schedule"
       aria-labelledby="price-schedule-title"
-      // The schedule is English where the page chrome is in a language we have not translated it into.
-      lang={language === locale ? undefined : language}
       className="scroll-mt-[var(--site-header-occlusion-bottom)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--background))] py-16 text-foreground sm:py-24"
     >
       <div className="container">
         <h2 id="price-schedule-title" className="max-w-3xl text-heading-responsive-md">
           {schedule.title}
         </h2>
+        {locale !== 'en' && (
+          // The English text prevails (Terms, section 1.5): say so, as the legal documents do.
+          <p
+            data-price-schedule-notice
+            className="mt-4 max-w-3xl text-pretty text-sm leading-relaxed text-muted-foreground"
+          >
+            {t('legalDocument.englishPrevails')}
+          </p>
+        )}
         {schedule.sections.map((section) => (
           <div key={section.title} className="mt-12 max-w-4xl">
             <h3 className="text-2xl font-medium leading-snug">{section.title}</h3>
@@ -112,7 +105,7 @@ export default function PriceScheduleSection() {
               <ScheduleBlockView
                 key={`${block.kind}:${block.kind === 'table' ? block.table.label : block.text}`}
                 block={block}
-                language={language}
+                locale={locale}
               />
             ))}
           </div>

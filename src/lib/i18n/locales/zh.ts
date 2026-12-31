@@ -110,6 +110,37 @@ const zh = {
     appStorage: '兼容应用间共享空间',
     storageBreakdown: '容量明细',
     storagePerSeat: '每位成员 {amount}',
+    oneH1: 'Oxy One 套餐与价格',
+    seoDescription:
+      '比较从 Free 到 Ultra 的 Oxy One 套餐：应用订阅、共享存储空间和每月积分额度。价格含增值税。认证绝不出售。',
+    creator: '创作者',
+    business: '企业',
+    comparePlans: '比较 Oxy One 套餐',
+    planNames: '套餐名称',
+    createAccount: '创建账户',
+    creditPacksOff: '积分包立减 {discount}',
+    standardCreditPricing: '标准积分价格',
+    featureTopUp: '需要时随时充值积分',
+    featureBundle: '应用订阅合为一个套餐',
+    featureCredits: '用于 Alia 和 Oxy API 的积分',
+    groupTeamBilling: '团队计费',
+    teamBaseFee: '团队基本费用',
+    teamSeats: '团队席位',
+    groupAppSubscriptions: '应用订阅',
+    includedSubscription: '已包含的订阅',
+    businessApp: '企业应用',
+    groupCredits: '积分',
+    monthlyAllowance: '每月额度',
+    sharedAllowance: '共享额度',
+    allowanceBreakdown: '额度明细',
+    extraCreditDiscount: '额外积分折扣',
+    standardPricingNoDiscount: '{discount} · 标准价格',
+    aiApiUsage: 'AI 和 API 用量',
+    topUpAsNeeded: '按需充值积分',
+    shareAllowance: '共享每月积分额度',
+    allowanceRenewal: '额度续期',
+    noMonthlyAllowance: '组合套餐不含每月额度',
+    renewsMonthly: '每月续期，年付也不例外',
   },
 
   bloom: {
@@ -561,6 +592,7 @@ const zh = {
     faqHeading: '常见问题',
     compareHeading: '比较方案',
     chooseYourPlan: '选择你的方案',
+    oneSeoTitle: 'Oxy One 价格：Go、Pro、Max 和 Ultra 套餐 | Oxy',
   },
   help: {
     feedbackThanks: '感谢你的反馈。',
@@ -1227,6 +1259,9 @@ const zh = {
     faqBillingQuestion: '在哪里管理账单？',
     faqBillingAnswer:
       '在 Oxy Accounts 中管理 Oxy One 和个人付款。在 Oxy Console 中查看积分和开发者用量。账户结账页面会显示你当前可用的产品及条款。',
+    pricingPageSeoTitle: 'Oxy 价格：Oxy One、积分与推理 | Oxy',
+    pricingH1: 'Oxy 价格',
+    vatIncludedLabel: '含增值税',
   },
 
   store: {
@@ -1606,6 +1641,227 @@ const zh = {
       changelog: {
         title: '更新日志',
         description: '随时掌握所有版本发布和新功能。',
+      },
+    },
+  },
+  oneFaq: {
+    groups: {
+      gettingStarted: '开始使用',
+      oxyOne: 'Oxy One',
+      creditsDiscounts: '积分与折扣',
+      purchasesAccount: '购买与账户管理',
+      aiProducts: 'AI 与其他产品',
+      family: '为家庭准备的 Oxy One',
+      creators: '为创作者准备的 Oxy One',
+      businesses: '为企业准备的 Oxy One',
+      purchasesSupport: '购买与支持',
+      dedicated: '专用基础设施',
+    },
+    canUseFree: {
+      q: '不订阅付费套餐也能使用 Oxy 吗？',
+      a: '可以。个人套餐包括 Free、Go、Pro、Max 和 Ultra。企业版有自己的 Go、Pro、Max 和 Ultra 套餐，创作者版则单独提供。Oxy 应用可免费使用，源代码公开（source-available），因此无需选择付费套餐即可开始使用。',
+    },
+    freeAccount: {
+      q: '免费账户包含什么？',
+      a: '无需 Oxy One，你就能使用 Oxy 账户和免费应用，这些应用的源代码是公开的（source-available）。每个应用的免费使用额度依然适用，需要时你还可以购买额外积分。[探索应用](apps)，找到你想用的工具。',
+    },
+    whichFirst: {
+      q: '我应该先看哪个选项？',
+      a: '如果想获得跨 Oxy 产品的权益，请从 [Oxy One](one) 开始。如果想单独购买 Oxy 积分，请在 [Oxy Console](console) 中比较各个选项。如果你在用 AI 模型进行开发，请直接查看[推理价格](aiPricing)。',
+    },
+    whatIsOne: {
+      q: '什么是 Oxy One？',
+      a: 'Oxy One 把 Oxy 各应用的订阅合为一个套餐，并提供用于 AI 和 API 用量的每月积分额度。请根据你需要的应用和用量，选择个人、创作者或企业套餐。',
+    },
+    whatIncludes: {
+      q: 'Oxy One 包含什么？',
+      a: '每个付费 Oxy One 套餐都包含应用订阅和每月积分额度。包含的应用订阅和用量取决于你的套餐。如果你只需要某个应用，也可以单独订阅该应用。',
+    },
+    cost: {
+      q: 'Oxy One 多少钱？我可以订阅吗？',
+      a: '价格、计费条款和购买情况，请查看[当前的 Oxy One 方案](one)。与十二次按月付款相比，年付可节省 {discount}。年付视图会显示折合的月费和全年实际收取的总额。创作者版提供 Go、Pro、Max 和 Ultra，可按月或按年付费。',
+    },
+    includesCredits: {
+      q: '我的套餐包含积分吗？',
+      a: '包含。付费 Oxy One 套餐都带有每月积分额度。在 Alia 等应用中使用 AI，以及调用 Oxy API，都会消耗积分。如果所含额度不够用，你可以购买额外积分。',
+    },
+    creditsUsedFor: {
+      q: '积分用来做什么？',
+      a: '积分用于支付 Oxy 应用（包括 Alia）中的 AI 用量，以及对 Oxy API 的调用。使用会减少你的余额。消耗多少取决于所用模型和执行的工作；一个积分并不对应固定数量的消息。',
+    },
+    runOut: {
+      q: '积分用完了会怎样？',
+      a: '可用余额降为零后，消耗积分的 AI 和 API 用量会停止。你可以充值继续使用，也可以等待下一次的包含额度。积分用完不会删除你的账户，也不影响与 AI 无关的应用权益。',
+    },
+    appWithoutOne: {
+      q: '不订阅 Oxy One，可以单独订阅某个应用吗？',
+      a: '可以。Oxy 应用可以有各自的订阅。Oxy One 把选定的应用订阅合并为一个套餐，因此你可以根据自己的使用情况，选择单个应用套餐或组合套餐。',
+    },
+    packPrices: {
+      q: '我的套餐如何影响积分包价格？',
+      a: '你的套餐包含每月积分。如果需要更多，可以购买充值。个人版充值折扣为 {personal}，企业版折扣为 {business}，创作者版折扣为 {creator}。这些折扣适用于在每月额度之外额外购买的积分。',
+    },
+    addCredits: {
+      q: '没有按月订阅，也能添加积分吗？',
+      a: '可以。你无需订阅 Oxy One 就能购买积分。对于经常使用的情况，订阅将每月额度与应用权益结合在一起；充值则在你需要时提供额外用量。请打开[账户账单](console)，查看可用选项和结账详情。',
+    },
+    whereToBuy: {
+      q: '在哪里购买或管理套餐？',
+      a: '请在 [Oxy Console](console) 中管理 Oxy 积分套餐。个人账户付款和 Oxy One 请使用 [Oxy Accounts](accounts)。本网站帮助你比较各个选项，并带你前往相应的账户页面。',
+    },
+    cancel: {
+      q: '可以取消按月计费的积分套餐吗？',
+      a: '可以。取消 Oxy 积分订阅会在当前计费周期结束时生效，因此在该周期结束前订阅仍然有效。请通过购买订阅的账户来管理订阅。其他产品的订阅有各自的条款。',
+    },
+    billingHelp: {
+      q: '在哪里可以获得账单方面的帮助？',
+      a: '请先打开你所购买产品的账单页面，在那里可以确认相关的套餐和账户。如果仍需帮助，请访问[帮助中心](help)。',
+    },
+    compareInference: {
+      q: '在哪里可以比较 AI 推理价格？',
+      a: '[推理价格页面](aiPricing)列出了各模型的使用价格和计费单位。请用它比较你打算调用的模型；账户积分套餐不是按模型划分的价目表。',
+    },
+    dedicatedInference: {
+      q: '如果我的组织需要专用推理容量怎么办？',
+      a: '专用推理是一项单独的服务。请就你的工作负载、容量需求和部署需求[联系销售](sales)。',
+    },
+    familySize: {
+      q: '家庭套餐包含多少人？',
+      a: '一个家庭套餐总共最多涵盖 {count} 人，包括组织者。价格是整个家庭的价格，而不是每人的价格。创建或加入家庭仍然免费。',
+    },
+    familyAllowance: {
+      q: '每个人都能获得所显示的积分额度吗？',
+      a: '所显示的额度是全家共享的一个每月额度池，而不是每位成员各有一份。年付只会改变付款周期；积分仍按月续期。',
+    },
+    familyPrivacy: {
+      q: '我的家人能看到我的对话或文件吗？',
+      a: '共享套餐并不意味着共享你的私人账户、对话或文件。家庭成员身份与查看他人内容的权限是两回事。',
+    },
+    familyMultiple: {
+      q: '如果我属于不止一个家庭怎么办？',
+      a: 'Oxy 支持同时加入多个家庭。家庭订阅属于购买它的那个家庭；属于多个家庭并不会使该订阅的积分额度成倍增加。',
+    },
+    familyReady: {
+      q: '家庭权益现在可以激活了吗？',
+      a: 'Oxy 中已经有家庭群组。共享订阅的计费和权益仍需接入。你可以在这里比较各个家庭套餐；待支持后，将在 Oxy Accounts 中提供激活。',
+    },
+    creatorWho: {
+      q: '创作者套餐适合谁？',
+      a: '创作者版的 Go、Pro、Max 和 Ultra 适合使用 Oxy 创作和分享的人。请比较发布工具、数据分析、图像和视频生成以及 AI 用量，选择适合你的套餐。',
+    },
+    creatorBilling: {
+      q: '创作者套餐如何计费？',
+      a: '可选择按月付费，或选择年付节省 {discount}。年付视图会显示折合的月费和全年实际收取的总额。即使按年付款，积分额度仍按月续期。',
+    },
+    creatorDiscount: {
+      q: '创作者套餐包含哪些积分折扣？',
+      a: '创作者版的积分包折扣为 {discounts}。这些折扣适用于在套餐所含每月积分之外额外购买的积分。',
+    },
+    businessWho: {
+      q: '企业套餐适合谁？',
+      a: '企业版的 Go、Pro、Max 和 Ultra 适合使用 Oxy 开展工作的组织。请比较上方的月付或年付价格以及积分折扣，选择适合你的套餐。',
+    },
+    businessBilling: {
+      q: '企业套餐如何计费？',
+      a: '可选择按月付费，或选择年付节省 {discount}。年付视图会显示折合的月费和全年实际收取的总额。即使按年付款，积分额度仍按月续期。',
+    },
+    businessApps: {
+      q: '企业套餐同时包含 Mercaria 和 Homiio 吗？',
+      a: '企业版将 Alia、Mention 和 Inbosh 与你业务所用的一款应用结合在一起：销售商品选择 Mercaria，房产住房选择 Homiio。团队可包含其中一项，而不是两项都包含。套餐表会同时显示这两个选项；订阅的激活在 Oxy Accounts 中管理。',
+    },
+    businessSeats: {
+      q: '基本费用和席位是如何计算的？',
+      a: '总价等于团队基本费用加上每位用户的价格乘以成员人数。每位成员都需要一个付费席位；席位不包含在基本费用内。例如，企业版 Go 有五名成员时，每月费用为 {example}，含增值税。年付可使基本费用和席位费用都节省 {discount}。每月积分同样按基础额度加上每个有效席位的额度计算，由团队共享。',
+    },
+    businessDiscount: {
+      q: '企业套餐包含哪些积分折扣？',
+      a: '企业版的积分包折扣为 {discounts}。这些折扣适用于在套餐所含每月积分之外额外购买的积分。',
+    },
+    usageEverywhere: {
+      q: '我的积分可以在 Alia 和 API 中使用吗？',
+      a: '可以。积分可用于 Alia 中的 AI 用量和对 Oxy API 的调用。两者都从所用账户的可用积分额度中扣除。',
+    },
+  },
+  oneSchedule: {
+    title: '套餐价格与功能',
+    mention: {
+      what: '**内容。**Mention Plus（“**Plus**”）是 Mention 的付费订阅。Mention 中的其他一切，包括你的个人资料、联邦互通、多语言帖子和 Deck，以及每条帖子上的公开计数（点赞、回复和 Boost），仍然免费。',
+      price:
+        '**价格。**在本条款之日，标准价格为**每月 US$5.99 或每年 US$57.50**，已包含适用的增值税和其他税费，详见第 11.2 节。',
+      includes:
+        '**Plus 包含的内容。**Plus 包含：（a）高级洞察，即关于你的帖子和受众的详细统计数据；（b）定时发布帖子；（c）编辑帖子，时间窗口以应用中显示的为准；以及（d）更长的视频，上限以应用中显示的为准。每个套餐包含的内容会在你购买前于应用中显示。我们可能为 Plus 增加功能。我们也可能把某项功能从 Free 移至 Plus，并会公开宣布。移动功能绝不会改变你在当前付费期内已经支付的内容。',
+    },
+    allo: {
+      what: '**内容。**Allo Plus 让你可以上传原画质的照片和视频。标准和高清上传画质对所有人仍然免费。Allo 中的其他一切仍然免费。',
+      price:
+        '**价格。**在本条款之日，价格为**每月 US$2.99**，已包含适用的增值税和其他税费，详见第 11.2 节。',
+    },
+    one: {
+      free: '**Free。**无需付费的 Oxy One 套餐，你也可以使用 Oxy 以及每个应用的免费功能。Free 一行不是付费合同：它提供 2 GB 共享存储空间，没有每月 Oxy One 积分额度，你可以按标准价格购买额外积分。',
+      plansHeading: '套餐与价格',
+      priceTax:
+        '**价格与税费。**在本条款之日，下列标准价格以美元计，**已包含适用的增值税和其他税费**，详见第 11.2 节。适用于你的金额为结账时显示的总额。没有免费试用。你可以按月或按年付款。年付比十二次按月付款便宜 20%，四舍五入至最接近的美分。',
+      personal:
+        '**个人（单人）。**Go 包含 Alia Go、Mention Plus、Noted+ 和 Homiio Plus。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus，并分别包含 Alia Pro、Alia Max 或 Alia Ultra。Free 不包含上述任何订阅。',
+      family:
+        '**个人（Family）。**Family 套餐适用于最多 6 人。每个人保留自己的账户。积分额度和存储池为共享。应用订阅与同名的单人个人套餐相同。下列价格是全家的总价，而不是每人的价格。购买套餐的人是合同当事人，可以就整个套餐取消或撤销。',
+      creator:
+        '**Creator。**Creator 套餐包含 Alia（Go、Pro、Max 或 Ultra，与套餐名称一致）、Mention Plus、Noted+ 和 Mercaria Creator。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus。不包含 Homiio Plus。',
+      business:
+        '**Business。**Business 套餐向组织收费：一笔基本费用，加上每位成员（至少一位）一个付费席位。存储空间和每月积分额度是团队池（基础数量加上每个付费席位的数量）。包含的应用订阅为 Alia（与套餐名称一致）、Mention Plus、Noted+，并且在 Pro、Max 和 Ultra 上还包含 Inbosh Plus 和 Clarity Plus。组织还可在 Mercaria 或 Homiio Plus 中二选一。在 Go 上，Mercaria 选项为 Mercaria Go；在 Pro 和 Max 上为 Mercaria Plus；在 Ultra 上为 Mercaria Ultra。每个付费 Business 套餐都提供 Homiio Plus。',
+      annual:
+        '年付对基本费用和每席位价格均优惠 20%：Go 每年 US$374.40 加每席位 US$86.40；Pro US$959.90 加 US$182.40；Max US$1,910.40 加 US$278.40；Ultra US$5,750.40 加 US$470.40。',
+      boost:
+        '**Business 的 Boost 额度。**每个付费 Business 套餐每月包含价值 US$50 的 Boost（或结账时以你所用货币显示的等值金额），组织的 Mention 账户可将其用于自己选择的帖子。该额度每月续期，年付也不例外，不会结转，没有现金价值，不得转让或兑换为现金，套餐结束时也不予退还，因行使撤销权及你的法定权利而退款的情形除外。用它支付的 Boost 适用[第 23.6 节](termsBoost)。Mention 不会为被 Boost 的帖子添加标签。当帖子推广组织自己的商品、服务或品牌时，组织必须按广告法和消费者法的要求，在帖子本身中明确表明这是广告，并对此负责。',
+    },
+    tables: {
+      personal: {
+        label: '个人（单人）',
+        columns: ['套餐', '月付', '年付', '存储空间', '每月积分', '额外积分折扣'],
+        rows: [
+          ['Free', 'US$0', '—', '2 GB', '—', '0%'],
+          ['Go', 'US$15', 'US$144', '20 GB', '4,000', '5%'],
+          ['Pro', 'US$29.99', 'US$287.90', '100 GB', '10,000', '10%'],
+          ['Max', 'US$99', 'US$950.40', '500 GB', '50,000', '15%'],
+          ['Ultra', 'US$400', 'US$3,840', '2 TB', '200,000', '20%'],
+        ],
+      },
+      family: {
+        label: '个人（Family）',
+        columns: ['套餐', '月付', '年付', '存储空间', '每月积分', '额外积分折扣'],
+        rows: [
+          ['Go', 'US$25', 'US$240', '40 GB', '8,000', '5%'],
+          ['Pro', 'US$49', 'US$470.40', '200 GB', '20,000', '10%'],
+          ['Max', 'US$169', 'US$1,622.40', '1 TB', '100,000', '15%'],
+          ['Ultra', 'US$599', 'US$5,750.40', '4 TB', '300,000', '20%'],
+        ],
+      },
+      creator: {
+        label: 'Creator',
+        columns: ['套餐', '月付', '年付', '存储空间', '每月积分', '额外积分折扣'],
+        rows: [
+          ['Go', 'US$29', 'US$278.40', '20 GB', '10,000', '10%'],
+          ['Pro', 'US$69', 'US$662.40', '100 GB', '25,000', '15%'],
+          ['Max', 'US$149', 'US$1,430.40', '500 GB', '60,000', '20%'],
+          ['Ultra', 'US$499', 'US$4,790.40', '2 TB', '250,000', '25%'],
+        ],
+      },
+      business: {
+        label: 'Business',
+        columns: [
+          '套餐',
+          '基本费用/月',
+          '每席位/月',
+          '基础存储 + 每席位',
+          '基础积分 + 每席位/月',
+          '额外积分折扣',
+        ],
+        rows: [
+          ['Go', 'US$39', 'US$9', '20 GB + 5 GB', '8,000 + 2,000', '15%'],
+          ['Pro', 'US$99.99', 'US$19', '100 GB + 10 GB', '25,000 + 5,000', '25%'],
+          ['Max', 'US$199', 'US$29', '500 GB + 25 GB', '60,000 + 8,000', '30%'],
+          ['Ultra', 'US$599', 'US$49', '2 TB + 50 GB', '200,000 + 15,000', '35%'],
+        ],
       },
     },
   },

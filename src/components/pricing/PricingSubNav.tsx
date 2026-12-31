@@ -12,8 +12,8 @@ export default function PricingSubNav({
   const { t } = useTranslation();
   const links = [
     { label: t('one.personal'), value: 'personal' },
-    { label: 'Creator', value: 'creator' },
-    { label: 'Business', value: 'business' },
+    { label: t('one.creator'), value: 'creator' },
+    { label: t('one.business'), value: 'business' },
   ] as const;
 
   return (
