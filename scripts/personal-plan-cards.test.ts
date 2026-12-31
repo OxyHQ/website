@@ -92,26 +92,30 @@ describe('the personal plan cards', () => {
     for (const card of cards) expect(catalogue).toContain(card);
   });
 
-  test('a plan with no offer for the period keeps its card, labelled by the interval it has', () => {
+  test('a plan with no offer for the period is not offered on it', () => {
     const monthlyOnly = catalogue.filter((plan) => !plan.offerId.endsWith('_annual'));
-    const cards = personalPlanCards(monthlyOnly, 'annual');
-    expect(cards.map((plan) => plan.displayName)).toEqual(NAMES);
-    expect(cards.map((plan) => plan.price?.interval)).toEqual([
-      undefined,
-      'month',
-      'month',
-      'month',
-      'month',
+    // Free has no price, so it stays; no monthly amount is shown as annual.
+    expect(personalPlanCards(monthlyOnly, 'annual').map((plan) => plan.displayName)).toEqual([
+      'Oxy One Free',
+    ]);
+    expect(personalPlanCards(monthlyOnly, 'monthly').map((plan) => plan.displayName)).toEqual(
+      NAMES,
+    );
+    const annualOnly = catalogue.filter((plan) => !plan.offerId.endsWith('_monthly'));
+    expect(personalPlanCards(annualOnly, 'monthly').map((plan) => plan.displayName)).toEqual([
+      'Oxy One Free',
     ]);
   });
 
   test('a renamed or translated display name neither splits nor merges plans', () => {
-    // Monthly and annual offers of one plan are matched by their `oxy_one` capability,
-    // so differing names still make one card, and one shared name makes two.
+    // Offers of one plan are matched by their `oxy_one` capability, so differing names
+    // still make one card, and one shared name makes five.
     const renamed = catalogue.map((plan, index) => ({ ...plan, displayName: `Name ${index}` }));
     expect(personalPlanCards(renamed, 'annual').map((plan) => plan.offerId)).toEqual(
       personalPlanCards(catalogue, 'annual').map((plan) => plan.offerId),
     );
+    const twice = [...catalogue, { ...catalogue[1]!, displayName: 'Go', offerId: 'go_again' }];
+    expect(personalPlanCards(twice, 'monthly')).toHaveLength(5);
     const sameName = catalogue.map((plan) => ({ ...plan, displayName: 'Oxy One' }));
     expect(personalPlanCards(sameName, 'monthly')).toHaveLength(5);
   });
@@ -127,8 +131,11 @@ describe('the personal plan cards', () => {
   });
 
   test('an entry with no oxy_one capability is never merged on a guess', () => {
-    const bare = catalogue.map((plan) => ({ ...plan, benefits: [] }));
-    expect(personalPlanCards(bare, 'monthly')).toHaveLength(catalogue.length);
+    const bare = [
+      { ...catalogue[1]!, benefits: [] },
+      { ...catalogue[1]!, benefits: [], offerId: 'another_monthly' },
+    ];
+    expect(personalPlanCards(bare, 'monthly')).toHaveLength(2);
   });
 
   test('the same plan in another audience is another plan', () => {

@@ -41,9 +41,10 @@ function planIdentity(plan: CatalogueEntry): string {
 const INTERVAL: Record<BillingPeriod, 'month' | 'year'> = { monthly: 'month', annual: 'year' };
 
 /**
- * One entry per plan, in catalogue order: the offer that bills on the chosen period,
- * or, when a plan has none for it, the offer it does have, which the card labels with
- * its own interval so the amount is never shown under the wrong period.
+ * One entry per plan, in catalogue order: the offer that bills on the chosen period, or the
+ * plan's only offer when it has no price (Free). A plan with no offer for the period is not
+ * shown on it: a monthly-only plan is never offered as annual, nor an annual-only one as
+ * monthly, so an amount is never printed under a period it doesn't bill on.
  */
 export function personalPlanCards<T extends CatalogueEntry>(
   plans: readonly T[],
@@ -52,10 +53,9 @@ export function personalPlanCards<T extends CatalogueEntry>(
   const wanted = INTERVAL[billingPeriod];
   const chosen = new Map<string, T>();
   for (const plan of plans) {
+    if (plan.price && plan.price.interval !== wanted) continue;
     const key = planIdentity(plan);
-    const current = chosen.get(key);
-    if (!current || (current.price?.interval !== wanted && plan.price?.interval === wanted))
-      chosen.set(key, plan);
+    if (!chosen.has(key)) chosen.set(key, plan);
   }
   return [...chosen.values()];
 }
