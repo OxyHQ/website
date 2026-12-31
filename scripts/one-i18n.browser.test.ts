@@ -13,13 +13,28 @@
  * too, on the desktop layout and in the opened mobile menu.
  */
 import { chromium, type Page } from 'playwright';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SUPPORTED_LOCALES, type Locale } from '../src/lib/i18n/types';
 import { parseInlineMarkup } from '../src/lib/inlineMarkup';
 import { dictionary, flatten } from './i18n-test-helpers';
 
 const root = join(import.meta.dir, '..');
+/**
+ * The product list the menus are built from. The site's API is outside this test,
+ * but the menus read their app descriptions from it (`publicAppListing` rewrites
+ * several), so the test serves a copy of the CMS records, including one product for
+ * each rewrite, and the menus are read as a visitor sees them.
+ */
+const NAV_PRODUCTS = readFileSync(join(root, 'scripts/fixtures/nav-products.json'), 'utf8');
+
+async function routeNavProducts(route: import('playwright').Route): Promise<boolean> {
+  const url = new URL(route.request().url());
+  if (!url.pathname.endsWith('/products') || url.searchParams.get('surface') !== 'nav')
+    return false;
+  await route.fulfill({ contentType: 'application/json', body: NAV_PRODUCTS });
+  return true;
+}
 const external = process.env.ONE_I18N_ORIGIN;
 let preview: ReturnType<typeof Bun.spawn> | undefined;
 let origin = external ?? '';
@@ -40,7 +55,7 @@ function assert(value: unknown, message: string): asserts value {
 
 /** Names, not words: they are the same in every language. */
 const NAME =
-  /^(?:Oxy(?: One| Console| Accounts| AI| Inference)?|OxyOS|Alia(?: Go| Pro| Max| Ultra| Models)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Wholesale by Mercaria|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Creator\.?|Business\.?|Family|Boost|Deck|\d[\d.,\s]*)$/;
+  /^(?:Oxy(?: One| Console| Accounts| AI| Inference)?|OxyOS|Oxy OS|Alia(?: Go| Pro| Max| Ultra| Models)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Creator\.?|Business\.?|Family|Boost|Deck|\d[\d.,\s]*)$/;
 
 /**
  * Text that is the same as English because the language's own dictionary says
@@ -107,6 +122,21 @@ async function snapshot(page: Page): Promise<Snapshot> {
   });
 }
 
+/** Every top-level menu of the header, opened in turn, as one snapshot. */
+async function openMenus(page: Page): Promise<Snapshot> {
+  const merged = await snapshot(page);
+  const triggers = page.locator('header [aria-haspopup], header [aria-expanded]');
+  for (let index = 0; index < Math.min(await triggers.count(), 12); index++) {
+    const trigger = triggers.nth(index);
+    if (!(await trigger.isVisible())) continue;
+    await trigger.hover({ timeout: 3000 }).catch(() => undefined);
+    await page.waitForTimeout(250);
+    merged.lines.push(...(await snapshot(page)).lines);
+  }
+  await page.mouse.move(700, 600);
+  return merged;
+}
+
 /** The states a visitor can put the page in, each as the lines it shows. */
 async function states(
   browser: Awaited<ReturnType<typeof chromium.launch>>,
@@ -116,7 +146,8 @@ async function states(
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.route('**/*', (route) => {
+    await page.route('**/*', async (route) => {
+      if (await routeNavProducts(route)) return;
       const url = new URL(route.request().url());
       // The document as it arrives: with the application's scripts blocked, what is
       // left is the prerendered HTML a crawler, a link preview or a slow phone reads.
@@ -143,6 +174,7 @@ async function states(
     };
     const out: Record<string, Snapshot> = {};
     out.personal = await snapshot(page);
+    out.menus = await openMenus(page);
     await page.getByText(dictionary.pricing.annual, { exact: true }).first().click();
     await page.getByText(dictionary.pricing.annual, { exact: true }).first().waitFor();
     out.annual = await snapshot(page);
@@ -170,7 +202,8 @@ async function mobileMenu(
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.route('**/*', (route) => {
+    await page.route('**/*', async (route) => {
+      if (await routeNavProducts(route)) return;
       const url = new URL(route.request().url());
       if (url.origin === origin && url.pathname.startsWith('/api/')) return route.abort();
       return url.origin === origin ? route.continue() : route.abort();

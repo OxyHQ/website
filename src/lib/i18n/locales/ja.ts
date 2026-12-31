@@ -610,6 +610,14 @@ const ja = {
     tagCodeEditor: 'オープンソースのコードエディター',
     tagOperatingSystem: 'オペレーティングシステム',
     tagEmailApp: 'メールアプリ',
+    tagCodeaAssistant: 'VS Codeとターミナルで使えるAliaのコーディングアシスタント',
+    tagCodeaExtension: 'Aliaとのチャットとインライン補完',
+    tagEmailWebAndroid: 'ウェブとAndroid向けのメール',
+    tagPrivateMessages: '友だちとのプライベートメッセージ',
+    tagOxyAi: 'Alia、Codea、Oxy Inference',
+    tagHorizonVision: 'Oxyが描く共有の未来を見る',
+    wholesaleByMercaria: 'Mercariaの卸売',
+    codeaForVsCode: 'VS Code向けCodea',
   },
   footer: {
     description:

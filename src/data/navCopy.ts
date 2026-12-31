@@ -151,6 +151,15 @@ export const NAV_COPY: Readonly<Record<string, string>> = {
   'Open-source code editor': 'tagCodeEditor',
   'Operating system': 'tagOperatingSystem',
   'Email app': 'tagEmailApp',
+  // The product listings shown in the menus (`src/data/publicAppListing.ts`).
+  'Alia’s coding assistant for VS Code and the terminal': 'tagCodeaAssistant',
+  'Chat and inline completions with Alia': 'tagCodeaExtension',
+  'Email for the web and Android': 'tagEmailWebAndroid',
+  'Private messages with friends': 'tagPrivateMessages',
+  'Alia, Codea and Oxy Inference': 'tagOxyAi',
+  'Explore Oxy’s vision for a shared future': 'tagHorizonVision',
+  'Wholesale by Mercaria': 'wholesaleByMercaria',
+  'Codea for VS Code': 'codeaForVsCode',
 };
 
 /** The visible text for a navigation or footer string, in the active locale. */
