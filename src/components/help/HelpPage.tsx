@@ -8,6 +8,7 @@ import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { startIntercomConversation } from '../../lib/intercom';
 import { Link, useNavigate } from '../../lib/navigation';
 import { useTranslation } from '../../lib/i18n';
+import { markBrand } from '../../lib/trademark';
 import { getHelpProductLogo } from './getHelpProductLogo';
 import { HELP_CATEGORIES, loadHelpArticles } from '../../content/help-loader';
 import { useHelpDictation } from './useHelpDictation';
@@ -93,7 +94,7 @@ export default function HelpPageContent() {
       >
         <div className="mx-auto max-w-[848px]">
           <h1 id="help-title" className="text-balance text-section font-medium tracking-tight">
-            {t('help.welcome')}
+            {markBrand('Oxy', t('help.welcome'))[0]}
           </h1>
           <div className="mx-auto mt-7 max-w-[780px] text-start" aria-busy={sending}>
             <ComposerPanel

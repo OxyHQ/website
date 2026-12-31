@@ -650,6 +650,7 @@ const bn: Translations = {
     description:
       'নৈতিক প্রযুক্তির একটি ইকোসিস্টেম। আমাদের বেশির ভাগ কোড Breathe License 1.0-এর অধীনে সোর্স-উপলভ্য।',
     copyright: 'Oxy-এর তরফে 🌎-তে 💚 দিয়ে তৈরি।',
+    trademarks: 'Mention এবং Oxy হলো Oxy Platforms, Inc.-এর ট্রেডমার্ক।',
     legal: 'আইনি',
     privacyPolicy: 'গোপনীয়তা নীতি',
     cookiePolicy: 'কুকি নীতি',
@@ -667,7 +668,7 @@ const bn: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria এবং Syra-র পেছনের কোম্পানি হলো Oxy। একটি Oxy অ্যাকাউন্ট দিয়েই আপনি সবগুলোতে সাইন ইন করতে পারেন।',
+      'Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria এবং Syra-র পেছনের কোম্পানি হলো Oxy™। একটি Oxy অ্যাকাউন্ট দিয়েই আপনি সবগুলোতে সাইন ইন করতে পারেন।',
     commonsDescription:
       'ফোনে রাখা চাবি দিয়ে Oxy অ্যাপে সাইন ইন করুন। Commons-এ প্রতিটি অনুরোধ যাচাই করে ঠিক করুন, অনুমতি দেবেন কি না।',
     commonsDetails: 'অন্য ডিভাইসে সাইন ইন করছেন? Commons-এ QR কোড স্ক্যান করুন বা সাইন ইন কোড লিখুন।',

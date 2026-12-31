@@ -688,6 +688,7 @@ const es = {
     description:
       'Un ecosistema de tecnología ética. La mayor parte de nuestro código está disponible bajo la Licencia Breathe 1.0.',
     copyright: 'Hecho con 💚 en el 🌎 por Oxy.',
+    trademarks: 'Mention y Oxy son marcas comerciales de Oxy Platforms, Inc.',
     columns: {
       platform: 'Plataforma',
       ai: 'IA',
@@ -714,7 +715,7 @@ const es = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy es la empresa que está detrás de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria y Syra. Con una sola cuenta de Oxy inicias sesión en todas.',
+      'Oxy™ es la empresa que está detrás de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria y Syra. Con una sola cuenta de Oxy inicias sesión en todas.',
     seoTitle: 'Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies y otras apps',
     seoDescription:
       'Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo y otras apps que comparten una sola cuenta de Oxy. La mayor parte del código está disponible bajo la Licencia Breathe 1.0.',

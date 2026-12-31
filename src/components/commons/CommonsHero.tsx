@@ -4,6 +4,7 @@ import { RiRefreshLine } from '@oxy.so/bloom/icons/RiRefreshLine';
 import Button from '../ui/Button';
 import { CommonsMark } from './CommonsIllustrations';
 import { COMMONS_PLAY_URL } from './commonsData';
+import { markBrand } from '../../lib/trademark';
 
 const engraving = Array.from({ length: 40 }, (_, i) => ({
   rx: 186 + i * 3,
@@ -105,8 +106,12 @@ export default function CommonsHero() {
             in your hands.
           </h1>
           <p className="commons-lead oxy-copy">
-            Sign in to Oxy apps with a key you keep on your phone. Commons lets you check each
-            request and decide whether to approve it.
+            {
+              markBrand(
+                'Oxy',
+                'Sign in to Oxy apps with a key you keep on your phone. Commons lets you check each request and decide whether to approve it.',
+              )[0]
+            }
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Button href={COMMONS_PLAY_URL} responsive className="shadow-sm">

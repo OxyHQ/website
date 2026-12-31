@@ -11,12 +11,18 @@ import { OXY_INFERENCE_AVAILABILITY, consoleLinks } from '../data/ai/taxonomy';
 import { buildPricingLine } from '../data/pricing';
 import { Link } from '../lib/navigation';
 import { useTranslation } from '../lib/i18n';
+import { markBrand } from '../lib/trademark';
 
 /** The pricing index links to each offer's source of truth, rather than copying rates. */
 export default function PricingPage() {
   const { t } = useTranslation();
   const { isDark } = useTheme();
   const priceLine = buildPricingLine();
+  const [pricingTitle, pricingLead] = markBrand(
+    'Oxy',
+    t('pricingHub.pricingH1'),
+    t('pricingHub.description'),
+  );
   const paths = [
     {
       id: 'one',
@@ -62,10 +68,10 @@ export default function PricingPage() {
         <p className="mb-6 text-sm font-medium text-muted-foreground">{t('navbar.pricing')}</p>
         <div className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <AnimatedTitle as="h1" className="max-w-3xl text-hero tracking-tight">
-            {t('pricingHub.pricingH1')}
+            {pricingTitle}
           </AnimatedTitle>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl lg:pb-1">
-            {t('pricingHub.description')}
+            {pricingLead}
           </p>
         </div>
         <p className="mt-8 text-sm text-muted-foreground">{`${priceLine}, ${t('pricingHub.vatIncludedLabel')}`}</p>

@@ -617,6 +617,7 @@ const ko = {
     description:
       'Oxy는 인류에 봉사하는 윤리적이고 프라이버시 중심의 도구를 만드는 기술 생태계입니다. 대부분의 코드는 Breathe 라이선스 1.0에 따라 이용 가능합니다.',
     copyright: '🌎에서 💚을 담아 Oxy가 만들었습니다.',
+    trademarks: 'Mention과 Oxy는 Oxy Platforms, Inc.의 상표입니다.',
     columns: {
       platform: '플랫폼',
       ai: 'AI',
@@ -643,7 +644,7 @@ const ko = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy는 Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, Syra를 만드는 회사입니다. Oxy 계정 하나로 모두 로그인할 수 있습니다.',
+      'Oxy™는 Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, Syra를 만드는 회사입니다. Oxy 계정 하나로 모두 로그인할 수 있습니다.',
     commonsDescription:
       '휴대폰에 저장된 키로 Oxy 앱에 로그인하세요. Commons에서 각 로그인 요청을 확인하고 승인 여부를 결정할 수 있어요.',
     commonsDetails:

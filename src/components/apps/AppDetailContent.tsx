@@ -19,6 +19,7 @@ import { OXY_ORGANIZATION_REF } from '../../lib/structuredData';
 import AppCard, { AppIcon } from './AppCard';
 import { catalogueEntries, categoryKey, categoryLabel, subtitle } from './catalogue';
 import { AppRail } from './AppRail';
+import { markBrand } from '../../lib/trademark';
 import AlloPreview from './AlloPreview';
 
 const SCREENSHOTS: Record<string, string[]> = {
@@ -168,6 +169,8 @@ export default function AppDetailContent() {
     );
   const summary = product.description;
   const tagline = subtitle(product);
+  // The hero is the page's first prominent use of each brand name.
+  const [heroName, heroTagline] = markBrand('Oxy', ...markBrand('Mention', product.name, tagline));
   const hasPreview = SCREENSHOTS[id] || appSocialImage(`/apps/${id}`);
 
   return (
@@ -202,11 +205,11 @@ export default function AppDetailContent() {
           </div>
           <div className="sm:self-end">
             <h1 className="text-balance text-3xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">
-              {product.name}
+              {heroName}
             </h1>
             {tagline && (
               <p className="mt-1 max-w-3xl text-pretty text-muted-foreground sm:text-xl">
-                {tagline}
+                {heroTagline}
               </p>
             )}
           </div>

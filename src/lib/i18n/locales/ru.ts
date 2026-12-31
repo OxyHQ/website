@@ -666,6 +666,7 @@ const ru: Translations = {
     description:
       'Экосистема этичных технологий. Большая часть нашего кода имеет открытый исходный код (source-available) по лицензии Breathe License 1.0.',
     copyright: 'Сделано с 💚 в 🌎 командой Oxy.',
+    trademarks: 'Mention и Oxy являются товарными знаками Oxy Platforms, Inc.',
     legal: 'Правовая информация',
     privacyPolicy: 'Политика конфиденциальности',
     cookiePolicy: 'Политика использования файлов cookie',
@@ -683,7 +684,7 @@ const ru: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy — это компания, стоящая за Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria и Syra. Один аккаунт Oxy открывает вход во все эти приложения.',
+      'Oxy™ — это компания, стоящая за Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria и Syra. Один аккаунт Oxy открывает вход во все эти приложения.',
     commonsDescription:
       'Входите в приложения Oxy с помощью ключа, который хранится на телефоне. В Commons можно проверить каждый запрос и решить, подтверждать ли вход.',
     commonsDetails:

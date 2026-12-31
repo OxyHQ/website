@@ -10,6 +10,7 @@ import { MentionSignature } from '../social/MentionIcon';
 import MentionPostCard from './MentionPostCard';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useTranslation } from '../../lib/i18n';
+import { markBrand } from '../../lib/trademark';
 import { MENTION_POSTS } from './data';
 import { MENTION_URL } from './copy';
 import MentionFAQ from './MentionFAQ';
@@ -142,7 +143,7 @@ function FeedExperience() {
                 title={`${t('common.open')} Mention`}
                 aria-label={`${t('common.open')} Mention`}
               >
-                Mention
+                Mention™
               </a>
             </motion.span>
           </h1>
@@ -153,7 +154,7 @@ function FeedExperience() {
               visibility: animate ? visibility : 'visible',
             }}
           >
-            <p>{`${t('mentionPage.sentence')}.`}</p>
+            <p>{markBrand('Oxy', `${t('mentionPage.sentence')}.`)[0]}</p>
             <ExploreMention onStart={startTour}>
               {animate ? t('mentionTour.scrollToExplore') : t('mentionTour.tourLabel')}
             </ExploreMention>

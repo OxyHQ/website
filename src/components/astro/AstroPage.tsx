@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@oxy.so/bloom/button';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
+import { markBrand } from '../../lib/trademark';
 import '../../styles/astro-template.css';
 
 // Captures and landscapes are original WebPs from OxyHQ/Astro under
@@ -109,8 +110,12 @@ function AstroLanding() {
             A browser with a little more space.
           </AnimatedTitle>
           <p className="mt-5 max-w-[32rem] text-balance text-base leading-relaxed md:text-lg">
-            Put tabs in the sidebar, read two pages together and keep trackers out with Astro, a
-            Chromium browser from Oxy.
+            {
+              markBrand(
+                'Oxy',
+                'Put tabs in the sidebar, read two pages together and keep trackers out with Astro, a Chromium browser from Oxy.',
+              )[0]
+            }
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button asChild tone="neutral" size="lg" appearance="solid">

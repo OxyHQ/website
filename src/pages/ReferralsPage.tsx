@@ -14,6 +14,7 @@ import { API_BASE } from '../api/client';
 import { useReferral, usePage, type PageSection } from '../api/hooks';
 import { sectionContent, sectionHeading, sectionSubheading } from '../lib/cmsSections';
 import { AnimatedTitle } from '../components/ui/AnimatedTitle';
+import { markBrand } from '../lib/trademark';
 
 /* ──────────────────────────────────────────────────────────────────────────
  * /referrals — public referral landing
@@ -182,6 +183,7 @@ export default function ReferralsPage() {
   const heroBadge = sectionContent(sections, 'hero', DEFAULT_HERO_BADGE);
   const heroTitle = sectionHeading(sections, 'hero', DEFAULT_HERO_TITLE);
   const heroSubtitle = sectionSubheading(sections, 'hero', DEFAULT_HERO_SUBTITLE);
+  const [markedHeroTitle, markedHeroSubtitle] = markBrand('Oxy', heroTitle, heroSubtitle);
   const programsHeading = sectionHeading(sections, 'programs', DEFAULT_PROGRAMS_HEADING);
   const programsSubheading = sectionSubheading(sections, 'programs', DEFAULT_PROGRAMS_SUBHEADING);
   const programs = resolvePrograms(sections);
@@ -225,10 +227,10 @@ export default function ReferralsPage() {
                   as="h1"
                   className="max-w-[18em] text-balance text-heading-responsive-lg"
                 >
-                  {heroTitle}
+                  {markedHeroTitle}
                 </AnimatedTitle>
                 <p className="mt-4 max-w-2xl text-balance text-lg text-muted-foreground lg:text-xl">
-                  {heroSubtitle}
+                  {markedHeroSubtitle}
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                   <Button variant="primary" responsive href="#programs">

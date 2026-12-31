@@ -20,6 +20,7 @@ import BoardRail from '../components/features/BoardRail';
 import { RAIL_QUERY } from '../components/features/shell/boardChrome';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useFeatureApps, useFeatureRequests } from '../api/hooks';
+import { markBrand } from '../lib/trademark';
 
 const TABS: readonly PanelTab[] = [
   { key: 'board', label: 'Board' },
@@ -112,7 +113,7 @@ export default function FeatureBoardPage() {
               subtitle={
                 view === 'roadmap'
                   ? 'What is planned and what shipped'
-                  : 'Vote on what Oxy builds next'
+                  : markBrand('Oxy', 'Vote on what Oxy builds next')[0]
               }
               action={proposeButton}
             />

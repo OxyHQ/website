@@ -3,6 +3,7 @@ import { RiArrowDownLine } from '@oxy.so/bloom/icons/RiArrowDownLine';
 import { usePage } from '../../api/hooks';
 import Button from '../ui/Button';
 import PageSection from '../layout/PageSection';
+import { markBrand } from '../../lib/trademark';
 
 const PETALS = [
   { rotation: 0, color: 'var(--primary)' },
@@ -46,6 +47,12 @@ function PartnerMark() {
 export default function PartnersHeroSection() {
   const { data: pageData } = usePage('partners');
   const hero = pageData?.sections?.find(({ type }) => type === 'hero');
+  const [heading, subheading] = markBrand(
+    'Oxy',
+    hero?.heading || 'Partner with Oxy.',
+    hero?.subheading ||
+      'Bring Oxy into a classroom, host a community workshop or build an integration for your app.',
+  );
 
   return (
     <PageSection
@@ -54,12 +61,9 @@ export default function PartnersHeroSection() {
     >
       <header className="max-lg:mx-auto max-lg:text-center">
         <p className="oxy-eyebrow mb-6 text-primary-text">{hero?.content || 'Partner programs'}</p>
-        <h1 className="font-display text-hero tracking-[-0.045em] text-balance">
-          {hero?.heading || 'Partner with Oxy.'}
-        </h1>
+        <h1 className="font-display text-hero tracking-[-0.045em] text-balance">{heading}</h1>
         <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-muted-foreground max-lg:mx-auto md:text-xl">
-          {hero?.subheading ||
-            'Bring Oxy into a classroom, host a community workshop or build an integration for your app.'}
+          {subheading}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 max-lg:justify-center">
           <Button responsive href="#programs" className="shadow-sm">
