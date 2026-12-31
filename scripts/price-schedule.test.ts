@@ -73,7 +73,7 @@ function figures(locale: Locale) {
       minimumFractionDigits: minor % 100 === 0 ? 0 : 2,
       maximumFractionDigits: 2,
     }).format(minor / 100);
-    return /US/.test(text) ? text : text.replace('$', 'US$');
+    return /US/.test(text) ? text : text.replaceAll('$', 'US$');
   };
   const gb = (value: number) =>
     `${number(value >= 1000 ? value / 1000 : value)} ${value >= 1000 ? 'TB' : 'GB'}`;
