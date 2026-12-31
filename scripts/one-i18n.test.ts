@@ -21,6 +21,7 @@ import { SCHEDULE_TABLES, buildPriceSchedule } from '../src/data/priceSchedule';
 import { createTranslator } from '../src/lib/i18n/lookup';
 import { SUPPORTED_LOCALES, type Locale, type LocaleDict } from '../src/lib/i18n/types';
 import { inlineLinkKeys } from '../src/lib/inlineMarkup';
+import { type Dictionary, dictionary, flatten, placeholders } from './i18n-test-helpers';
 
 const root = join(import.meta.dir, '..');
 
@@ -42,28 +43,6 @@ const ONE_KEYS = [
   'legalDocument.englishPrevails',
 ] as const;
 
-type Dictionary = Record<string, unknown>;
-
-async function dictionary(locale: Locale): Promise<Dictionary> {
-  return (await import(`../src/lib/i18n/locales/${locale}`)).default as Dictionary;
-}
-
-/** `a.b.0.c` → leaf string, for strings and arrays of strings. */
-function flatten(node: unknown, path = ''): Map<string, string> {
-  const out = new Map<string, string>();
-  if (typeof node === 'string') out.set(path, node);
-  else if (Array.isArray(node))
-    node.forEach((child, index) => {
-      for (const [key, value] of flatten(child, path ? `${path}.${index}` : `${index}`))
-        out.set(key, value);
-    });
-  else if (node && typeof node === 'object')
-    for (const [key, child] of Object.entries(node))
-      for (const [childKey, value] of flatten(child, path ? `${path}.${key}` : key))
-        out.set(childKey, value);
-  return out;
-}
-
 function oneStrings(dict: Dictionary): Map<string, string> {
   const all = flatten(dict);
   return new Map(
@@ -75,8 +54,6 @@ function oneStrings(dict: Dictionary): Map<string, string> {
   );
 }
 
-const placeholders = (text: string) =>
-  [...text.matchAll(/\{[A-Za-z]+\}/g)].map((match) => match[0]).sort();
 const boldMarkers = (text: string) => (text.match(/\*\*/g) ?? []).length;
 
 /**

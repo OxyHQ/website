@@ -270,7 +270,11 @@ export default function Footer({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-400 ease-in-out hover:bg-primary-subtle hover:text-primary-text hover:duration-150 active:text-primary-text active:duration-50"
-                    aria-label={`${ariaLabel.replace(/ homepage$/i, '')} on ${label}`}
+                    aria-label={
+                      brand
+                        ? `${ariaLabel.replace(/ homepage$/i, '')} on ${label}`
+                        : t('footer.socialLabel', { brand: 'Oxy', network: label })
+                    }
                   >
                     <Icon className="size-[1.125rem]" />
                   </a>

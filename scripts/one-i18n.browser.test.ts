@@ -9,14 +9,15 @@
  * `one-catalogue.browser.test.ts` does. Set `ONE_I18N_ORIGIN` to test a server
  * that is already running (for example `vite` in development).
  *
- * The site header and footer are not /one's: their menus are translated for
- * the languages that have a mirror (`src/data/navCopy.ts`) and are checked by
- * `nav-copy.test.ts`. Everything else on the page is.
+ * The shared header, mega-menu and footer are part of the page and are read
+ * too, on the desktop layout and in the opened mobile menu.
  */
 import { chromium, type Page } from 'playwright';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SUPPORTED_LOCALES, type Locale } from '../src/lib/i18n/types';
+import { parseInlineMarkup } from '../src/lib/inlineMarkup';
+import { dictionary, flatten } from './i18n-test-helpers';
 import { PERSONAL_PLANS_RESPONSE } from './fixtures/personal-plans';
 
 const root = join(import.meta.dir, '..');
@@ -40,33 +41,26 @@ function assert(value: unknown, message: string): asserts value {
 
 /** Names, not words: they are the same in every language. */
 const NAME =
-  /^(?:Oxy(?: One(?: Free| Go| Pro| Max| Ultra)?| Console| Accounts)?|Alia(?: Go| Pro| Max| Ultra)?|Mention(?: Plus)?|Allo Plus|Inbosh Plus|Inbox Plus|Noted\+|Clarity Plus|Homiio Plus|Mercaria(?: Go| Plus| Ultra| Creator)?|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Boost|Deck|\d[\d.,\s]*)$/;
+  /^(?:Oxy(?: One(?: Free| Go| Pro| Max| Ultra)?| Console| Accounts| AI| Inference)?|OxyOS|Alia(?: Go| Pro| Max| Ultra| Models)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Inbox Plus|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Wholesale by Mercaria|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Boost|Deck|\d[\d.,\s]*)$/;
 
 /** The words the catalogue API names its benefits with: no language but English may show them. */
 const API_ENGLISH =
   /shared storage|monthly credits|credit-pack|credit pack|\bpercent\b|\bdiscount\b/i;
 
 /**
- * A line that is the same as English and is correct there: the word is the
- * language's own. Each entry says why, and an unlisted line fails.
+ * Text that is the same as English because the language's own dictionary says
+ * so is not a leak: `one-i18n.test.ts` and `chrome-i18n.test.ts` hold every such
+ * value to an explicit, justified list. A paragraph is read as the pieces the
+ * page renders it in (bold lead-in, link, text between).
  */
-const SAME_AS_ENGLISH: Partial<Record<Locale, readonly string[]>> = {
-  // Spanish and Catalan write "Personal" and "Individual" as English does.
-  es: ['Personal', 'Individual', 'Personal (individual)', 'Personal (individual).'],
-  ca: [
-    'Personal',
-    'Mention Plus ("',
-    'Individual',
-    'Personal (individual)',
-    'Personal (individual).',
-  ],
-  pt: ['Individual'],
-  // German and Italian use "Credits" / "Creator" / "Business" as English does.
-  de: ['Credits', 'Creator', 'Creator.', 'Business', 'Business.', 'Plan'],
-  it: ['Creator', 'Creator.', 'Business', 'Business.', 'Plan'],
-  // French writes "section" as English does.
-  fr: ['section 23.6'],
-};
+function ownTexts(values: Iterable<string>): Set<string> {
+  const texts = new Set<string>();
+  for (const value of values) {
+    texts.add(value);
+    for (const segment of parseInlineMarkup(value)) texts.add(segment.text.trim());
+  }
+  return texts;
+}
 
 interface Snapshot {
   lines: string[];
@@ -84,17 +78,15 @@ interface Snapshot {
 async function snapshot(page: Page): Promise<Snapshot> {
   return page.evaluate(() => {
     const lines: string[] = [];
-    const inChrome = (element: Element | null) => !!element?.closest('header, footer');
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const text = node.textContent?.replace(/\s+/g, ' ').trim();
       const parent = node.parentElement;
-      if (!text || !parent || inChrome(parent)) continue;
+      if (!text || !parent) continue;
       if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(parent.tagName)) continue;
       lines.push(text);
     }
     for (const element of document.querySelectorAll('[aria-label],[title],[alt],[placeholder]')) {
-      if (inChrome(element)) continue;
       for (const attribute of ['aria-label', 'title', 'alt', 'placeholder']) {
         const value = element.getAttribute(attribute);
         if (value) lines.push(value);
@@ -139,9 +131,11 @@ async function states(
       // left is the prerendered HTML a crawler, a link preview or a slow phone reads.
       if (!script && url.pathname.endsWith('.js')) return route.abort();
       if (url.pathname.endsWith('/billing/personal-plans'))
-        // The catalogue exactly as the production API sends it, English benefit names included:
-        // the page must compose its own lines from the structure, in the reader's language.
-        return route.fulfill({ json: PERSONAL_PLANS_RESPONSE });
+        return route.fulfill({
+          // The catalogue exactly as the production API sends it, English benefit names
+          // included: the page must compose its own lines in the reader's language.
+          json: PERSONAL_PLANS_RESPONSE,
+        });
       // The site's own backend is outside this test: abort it rather than let it hang.
       if (url.origin === origin && url.pathname.startsWith('/api/')) return route.abort();
       return url.origin === origin ? route.continue() : route.abort();
@@ -179,6 +173,32 @@ async function states(
   }
 }
 
+/** The opened menu of the narrow layout, which is a different surface from the desktop header. */
+async function mobileMenu(
+  browser: Awaited<ReturnType<typeof chromium.launch>>,
+  locale: Locale,
+): Promise<Snapshot> {
+  const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
+  try {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.route('**/*', (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin === origin && url.pathname.startsWith('/api/')) return route.abort();
+      return url.origin === origin ? route.continue() : route.abort();
+    });
+    await page.goto(`${origin}${locale === 'en' ? '' : `/${locale}`}/one/`, {
+      waitUntil: 'networkidle',
+      timeout: 120_000,
+    });
+    const names = ((await dictionary(locale)) as { common: { openMenu: string } }).common;
+    await page.getByRole('button', { name: names.openMenu }).first().click();
+    await page.waitForTimeout(300);
+    return await snapshot(page);
+  } finally {
+    await page.close();
+  }
+}
+
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
 const failures: string[] = [];
 try {
@@ -198,35 +218,45 @@ try {
     args: ['--no-sandbox'],
   });
   const english = await states(browser, 'en');
-  const englishDocument = await states(browser, 'en', { script: false });
+  // The prerendered documents exist only in a build; a development server has none.
+  const documents = !external && existsSync(join(root, 'dist', 'one', 'index.html'));
+  const englishDocument = documents ? await states(browser, 'en', { script: false }) : undefined;
+  english.mobileMenu = await mobileMenu(browser, 'en');
   for (const locale of SUPPORTED_LOCALES) {
     if (locale === 'en') continue;
     const found = await states(browser, locale);
+    found.mobileMenu = await mobileMenu(browser, locale);
+    const own = ownTexts(flatten(await dictionary(locale)).values());
     // A language with a mirror in this build (see `translationReady`) is also a prerendered
     // document: check it without the application, where English would be the crawler's first read.
-    if (existsSync(join(root, 'dist', locale, 'one', 'index.html')))
+    if (documents && existsSync(join(root, 'dist', locale, 'one', 'index.html')))
       found.document = (await states(browser, locale, { script: false })).personal!;
     for (const [name, now] of Object.entries(found)) {
       const label = `${locale}/${name}`;
-      const before = name === 'document' ? englishDocument.personal! : english[name]!;
+      const before = name === 'document' ? englishDocument!.personal! : english[name]!;
       if (now.lang !== locale) failures.push(`${label}: <html lang> is ${now.lang}`);
       if (now.dir !== (locale === 'ar' ? 'rtl' : 'ltr'))
         failures.push(`${label}: dir is ${now.dir}`);
       for (const field of ['title', 'description', 'h1'] as const)
         if (now[field] === before[field]) failures.push(`${label}: ${field} is English`);
+      // The menu really opened: the narrow layout lists its sections in this language.
+      if (name === 'mobileMenu') {
+        const { nav } = (await dictionary(locale)) as { nav: { resources: string } };
+        if (!now.lines.includes(nav.resources))
+          failures.push(`${label}: the opened menu does not list "${nav.resources}"`);
+      }
       // Structured data: the breadcrumb and the product speak this language and point at its URLs.
       if (!now.structuredData.includes(`https://oxy.so/${locale}/one/`))
         failures.push(`${label}: structured data does not use the ${locale} URL`);
       const seen = new Set(before.lines);
-      const allowed = new Set(SAME_AS_ENGLISH[locale] ?? []);
       for (const line of new Set(now.lines)) {
-        if (!seen.has(line) || NAME.test(line) || allowed.has(line)) continue;
+        if (!seen.has(line) || NAME.test(line) || own.has(line)) continue;
         if (!/\p{L}{3,}/u.test(line)) continue;
         failures.push(`${label}: English text "${line}"`);
       }
       for (const line of new Set(now.lines))
         if (API_ENGLISH.test(line)) failures.push(`${label}: API English "${line}"`);
-      // The catalogue's articles are on the page, so the check above had something to read.
+      // The catalogue's articles are on the page, so the checks above had something to read.
       if (name === 'personal' && !now.offers.some((text) => /\d/.test(text)))
         failures.push(`${label}: the catalogue's benefits are not on the page`);
       // Figures follow the language's number format.
