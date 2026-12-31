@@ -4,6 +4,7 @@ import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import DocumentGallery from './DocumentGallery';
 import Button from '../ui/Button';
 import { Link } from '../../lib/navigation';
+import { markBrand } from '../../lib/trademark';
 
 export interface TransparencyHeroProps {
   titleLines: readonly [string, string];
@@ -22,6 +23,12 @@ export default function TransparencyHero({
   gallery,
   headerArt,
 }: TransparencyHeroProps) {
+  const [firstLine, secondLine, lead] = markBrand(
+    'Oxy',
+    titleLines[0],
+    titleLines[1],
+    introduction,
+  );
   return (
     <section
       aria-labelledby="transparency-title"
@@ -36,12 +43,12 @@ export default function TransparencyHero({
       >
         <div className={gallery ? 'contents' : 'flex flex-col items-center text-center'}>
           <h1 id="transparency-title" className="text-page font-medium tracking-[-0.045em]">
-            {titleLines[0]} <span className={gallery ? 'block' : undefined}>{titleLines[1]}</span>
+            {firstLine} <span className={gallery ? 'block' : undefined}>{secondLine}</span>
           </h1>
           {headerArt}
           <div>
             <p className="mt-6 max-w-[29rem] text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              {introduction}
+              {lead}
             </p>
             <div className="mt-8">
               <Button href="#documents" responsive className="!min-h-12 !px-6 !text-base shadow-sm">

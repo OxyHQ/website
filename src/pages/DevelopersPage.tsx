@@ -21,6 +21,7 @@ import { consoleLinks, OXY_INFERENCE_AVAILABILITY } from '../data/ai/taxonomy';
 import { developerKits, developerResources, signInGuides } from '../data/developers';
 import { isPubliclyListable } from '../lib/ai/availability';
 import { Link } from '../lib/navigation';
+import { markBrand } from '../lib/trademark';
 import './DevelopersPage.css';
 
 type Kit = (typeof developerKits)[number];
@@ -37,6 +38,11 @@ const kitVisuals: Record<string, { shape: ContourShape; icon: ReactNode }> = {
 };
 
 function DevelopersHero({ shape }: { shape: ContourShape }) {
+  const [title, lead] = markBrand(
+    'Oxy',
+    'Build with Oxy',
+    'Add sign-in to your app, build interfaces with Bloom or make your first API request.',
+  );
   return (
     <DocsHero shape={shape}>
       <AnimatedTitle
@@ -44,10 +50,10 @@ function DevelopersHero({ shape }: { shape: ContourShape }) {
         grow={false}
         className="text-heading-lg-fluid font-medium tracking-tight text-foreground"
       >
-        Build with Oxy
+        {title}
       </AnimatedTitle>
       <p className="mx-auto mt-(--oxy-heading-gap) max-w-[44ch] text-balance text-body-xl text-muted-foreground">
-        Add sign-in to your app, build interfaces with Bloom or make your first API request.
+        {lead}
       </p>
       <div className="oxy-actions justify-center">
         <Button responsive href={consoleLinks.root}>

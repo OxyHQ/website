@@ -5,6 +5,7 @@ import { Link } from '../lib/navigation';
 import AvailabilityBadge from '../components/ai/platform/AvailabilityBadge';
 import StudioStory, { StudioPrint } from '../components/enterprise/StudioStory';
 import { useTranslation } from '../lib/i18n';
+import { markBrand } from '../lib/trademark';
 import { ctaIntentFor, isPubliclyListable } from '../lib/ai/availability';
 import { enterpriseHubIntro, enterpriseServices } from '../data/ai/enterprise';
 import '../styles/ai-platform.css';
@@ -12,6 +13,11 @@ import '../styles/enterprise.css';
 
 export default function EnterprisePage() {
   const { t } = useTranslation();
+  const [heroTitle, heroLead] = markBrand(
+    'Oxy',
+    t('enterprisePage.heroTitle'),
+    enterpriseHubIntro.body,
+  );
   return (
     <PageShell
       seo={{
@@ -23,8 +29,8 @@ export default function EnterprisePage() {
     >
       <section className="container ai-intro ai-split studio-intro">
         <div>
-          <h1 className="oxy-display">{t('enterprisePage.heroTitle')}</h1>
-          <p className="ai-lead">{enterpriseHubIntro.body}</p>
+          <h1 className="oxy-display">{heroTitle}</h1>
+          <p className="ai-lead">{heroLead}</p>
           <div className="ai-actions">
             <Button href="/contact/sales" responsive>
               {t('ai.cta.talkToSales')}

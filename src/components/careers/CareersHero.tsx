@@ -2,6 +2,7 @@ import { useId, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { RiArrowDownLine } from '@oxy.so/bloom/icons/RiArrowDownLine';
 import { useTranslation } from '../../lib/i18n';
+import { markBrand } from '../../lib/trademark';
 
 // The threads share the same three crossing points. The title and links
 // remain in normal flow, above the low centre of the drawing.
@@ -18,14 +19,19 @@ export default function CareersHero() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
   const scaleY = useTransform(scrollYProgress, [0, 1], [1, 0.42]);
+  const [heroTitle, heroLead] = markBrand(
+    'Mention',
+    ...markBrand(
+      'Oxy',
+      'Careers at Oxy',
+      'Help people choose what they see in Mention, how they sign in with Commons and who has access to their data.',
+    ),
+  );
   return (
     <section className="careers-hero" ref={hero}>
       <div className="container">
-        <h1 className="text-hero">Careers at Oxy</h1>
-        <p className="text-intro">
-          Help people choose what they see in Mention, how they sign in with Commons and who has
-          access to their data.
-        </p>
+        <h1 className="text-hero">{heroTitle}</h1>
+        <p className="text-intro">{heroLead}</p>
         <div className="careers-actions">
           <a href="#open-positions">
             {t('company.viewOpenRoles')}{' '}

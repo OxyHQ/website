@@ -1,6 +1,7 @@
 import { Badge } from '@oxy.so/bloom/badge';
 import Button from '../ui/Button';
 import FaqSection, { type FaqEntry } from '../sections/FaqSection';
+import { markBrand } from '../../lib/trademark';
 
 /* ──────────────────────────────────────────────
  * OxyOS, as it is being rebuilt: its own compositor and display protocol, with
@@ -209,8 +210,12 @@ export default function OxyOSContent() {
               An operating system, built on Bloom.
             </h1>
             <p className="type-base text-muted-foreground text-pretty mb-v1">
-              OxyOS is being rebuilt from the display up: its own compositor, apps drawn natively
-              with Bloom, and your Oxy account at the login. In development, in the open.
+              {
+                markBrand(
+                  'Oxy',
+                  'OxyOS is being rebuilt from the display up: its own compositor, apps drawn natively with Bloom, and your Oxy account at the login. In development, in the open.',
+                )[0]
+              }
             </p>
             <div className="flex flex-wrap justify-center gap-g1 items-center">
               <Button href={REPOSITORY} {...linkProps(REPOSITORY)}>

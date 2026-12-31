@@ -13,6 +13,7 @@ import PageSection from '../layout/PageSection';
 import FaqSection from '../sections/FaqSection';
 import Button from '../ui/Button';
 import './inbosh.css';
+import { markBrand } from '../../lib/trademark';
 
 const APP_URL = 'https://inbo.sh/';
 const SOURCE_URL = 'https://github.com/OxyHQ/Inbox';
@@ -232,7 +233,12 @@ export default function InboxPageContent() {
             Room to think.
           </h1>
           <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground max-lg:mx-auto md:text-xl">
-            Read and reply from your Oxy address. Organise your mail across the web and Android.
+            {
+              markBrand(
+                'Oxy',
+                'Read and reply from your Oxy address. Organise your mail across the web and Android.',
+              )[0]
+            }
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 max-lg:justify-center">
             <Button href={APP_URL} responsive className="shadow-sm">

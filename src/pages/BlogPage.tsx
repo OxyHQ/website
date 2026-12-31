@@ -3,6 +3,7 @@ import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 import StructuredData from '../components/StructuredData';
 import NewsroomBody from '../components/newsroom/NewsroomBody';
+import { markBrand } from '../lib/trademark';
 
 /* ──────────────────────────────────────────────────
  * /company/news — newsroom layout scoped to Company-category posts.
@@ -39,7 +40,7 @@ export default function BlogPage() {
       <NewsroomBody
         category="Company"
         heroTitle={title}
-        heroDescription={description}
+        heroDescription={markBrand('Oxy', description)[0]}
         recentNewsHref="/company/news"
       />
       <Footer />

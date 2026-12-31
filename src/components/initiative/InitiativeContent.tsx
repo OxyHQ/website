@@ -12,6 +12,7 @@ import SectionHeading from '../layout/SectionHeading';
 import ScrollChapters from '../sections/ScrollChapters';
 import Button from '../ui/Button';
 import InitiativeLandscape from './InitiativeLandscape';
+import { markBrand } from '../../lib/trademark';
 
 const symbols = {
   community: RiTeamLine,
@@ -40,17 +41,19 @@ const quadrants = initiativeAreas.map((area, index) => {
 });
 
 function InitiativeMap() {
+  const [title, lead] = markBrand(
+    'Oxy',
+    'The Oxy Initiative',
+    'We help communities turn local ideas into projects. Pick an area to see how one could start.',
+  );
   return (
     <section className="initiative-intro" id="who-we-are" aria-labelledby="initiative-title">
       <div className="initiative-wheel">
         <div className="initiative-hub">
           <h1 className="oxy-display" id="initiative-title">
-            The Oxy Initiative
+            {title}
           </h1>
-          <p>
-            We help communities turn local ideas into projects. Pick an area to see how one could
-            start.
-          </p>
+          <p>{lead}</p>
           <Button href="#get-involved" responsive>
             Get involved
           </Button>

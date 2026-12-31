@@ -11,6 +11,7 @@ import { usePage, type PageSection } from '../api/hooks';
 import { sectionContent, sectionHeading, sectionSubheading } from '../lib/cmsSections';
 import { AnimatedTitle } from '../components/ui/AnimatedTitle';
 import { useTranslation, DEFAULT_LOCALE } from '../lib/i18n';
+import { markBrand } from '../lib/trademark';
 import { DashedHLine, DashedVLines } from '../components/ui/GridDecoration';
 
 /* ──────────────────────────────────────────────
@@ -71,6 +72,7 @@ export default function SustainPage() {
   const heroBadge = sectionContent(sections, 'hero', t('sustain.heroBadge'));
   const heroTitle = sectionHeading(sections, 'hero', t('sustain.heroTitle'));
   const heroSubtitle = sectionSubheading(sections, 'hero', t('sustain.heroSubtitle'));
+  const [markedHeroTitle, markedHeroSubtitle] = markBrand('Oxy', heroTitle, heroSubtitle);
 
   const commitmentHeading = withFullStop(
     sectionHeading(sections, 'commitment', t('sustain.commitmentHeading')),
@@ -132,10 +134,10 @@ export default function SustainPage() {
                     as="h1"
                     className="max-w-[18em] text-balance text-heading-responsive-lg"
                   >
-                    {heroTitle}
+                    {markedHeroTitle}
                   </AnimatedTitle>
                   <p className="mt-4 max-w-2xl text-balance text-lg text-foreground lg:text-xl">
-                    {heroSubtitle}
+                    {markedHeroSubtitle}
                   </p>
                   <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                     <Button variant="primary" responsive href="/one">

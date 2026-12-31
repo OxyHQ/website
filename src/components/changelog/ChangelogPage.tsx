@@ -13,6 +13,7 @@ import OptionSelect from '../ui/OptionSelect';
 import Logo from '../ui/Logo';
 import { groupReleases, productKey, releaseDay, releaseLabel } from './releases';
 import './changelog.css';
+import { markBrand } from '../../lib/trademark';
 
 const DAY_BATCH = 5;
 
@@ -238,7 +239,7 @@ export default function ChangelogContent() {
           {title}
         </AnimatedTitle>
         <p className="max-w-lg text-balance text-lg leading-relaxed text-muted-foreground lg:text-xl">
-          {t('changelog.subheading')}
+          {markBrand('Oxy', t('changelog.subheading'))[0]}
         </p>
       </header>
       <div className="bg-card py-10 sm:py-16">

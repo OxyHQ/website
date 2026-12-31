@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { markBrand } from '../lib/trademark';
 import { Card } from '@oxy.so/bloom/card';
 import { Item } from '@oxy.so/bloom/item';
 import { Search } from '@oxy.so/bloom/search';
@@ -234,7 +235,7 @@ export default function AcademyPage() {
           {t('academy.title')}
         </h1>
         <p className="max-w-lg text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {t('academy.subtitle')}
+          {markBrand('Oxy', t('academy.subtitle'))[0]}
         </p>
       </header>
 

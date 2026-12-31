@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { useTranslation } from '../../lib/i18n';
 import { Link } from '../../lib/navigation';
+import { markBrand } from '../../lib/trademark';
 import ContourArt, { type ContourShape } from '../brand/ContourArt';
 import './company.css';
 
@@ -21,14 +22,13 @@ export function CompanyOpening({
 }) {
   const [hovered, setHovered] = useState<ContourShape>();
   const [focused, setFocused] = useState<ContourShape>();
+  const [heading, lead] = markBrand('Oxy', title, introduction);
 
   return (
     <section className="container company-opening">
       <div>
-        <h1 className="oxy-display">{title}</h1>
-        <p className="oxy-copy mt-(--oxy-heading-gap) text-pretty text-muted-foreground">
-          {introduction}
-        </p>
+        <h1 className="oxy-display">{heading}</h1>
+        <p className="oxy-copy mt-(--oxy-heading-gap) text-pretty text-muted-foreground">{lead}</p>
         <div className="oxy-actions">
           {links.map((link, index) => (
             <Link
