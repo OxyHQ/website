@@ -712,6 +712,7 @@ const en = {
     socialLinkedIn: 'LinkedIn',
     socialX: 'X',
     socialMention: 'Mention',
+    socialLabel: '{brand} on {network}',
   },
 
   // ── Homepage ──────────────────────────────────────────────

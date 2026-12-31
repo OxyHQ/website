@@ -698,6 +698,7 @@ const es = {
     socialLinkedIn: 'LinkedIn',
     socialX: 'X',
     socialMention: 'Mention',
+    socialLabel: '{brand} en {network}',
   },
   home: {
     ...en.home,
