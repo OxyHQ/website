@@ -5,7 +5,7 @@ The complete, reasoned rules behind the short checklist in [`AGENTS.md`](../AGEN
 ## General rules
 
 - **`tsc --noEmit` is NOT the check this project builds with.** `bun run build` runs `tsc -b`, which builds the referenced projects and sees errors the flat check does not (a locale missing a key, an unused declaration). Run `bunx tsc -b`.
-- **Adding a key to `src/lib/i18n/locales/` means adding it to all eleven.** The locale type requires every key, so three locales is a build failure, not a fallback. Translate it — a placeholder is read by whoever opens the thing.
+- **Adding a key to `src/lib/i18n/locales/` means adding it to all fifteen.** Only `bn`, `hi`, `id` and `ru` are typed `Translations` (and they spread `...en`, so a section they leave out reads as English); the other eleven are plain objects, and `t` falls back to English for any key a locale lacks, silently. Translate it — a placeholder is read by whoever opens the thing. `/one` is guarded: `scripts/one-i18n.test.ts` fails the build when any of its strings, in any locale, is missing or still English, and `scripts/one-i18n.browser.test.ts` checks the rendered page in every locale and state.
 - **Public `/developers/docs/**` special routes keep `PageShell` around their docs layout.** `DocsShell`/`DocsSubNav` are inner chrome, never replacements for the global header and footer.
 - **Site admin = `website.content.manage`, held by `oxy` org owners/admins via oxy's first-party registry**; no grants or id lists. MCP asks the same key with the tool call (`isMcpSiteAdmin`); MCP non-admins read only via public REST routes, else admin-only (`docs/MCP.md`).
 - **Careers are read-only Clarity Jobs** (`server/services/careers.ts`), written in Mention. No jobs table here.

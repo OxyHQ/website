@@ -111,6 +111,37 @@ const ko = {
     appStorage: '호환 앱 간에 공유하는 공간',
     storageBreakdown: '저장 용량 구성',
     storagePerSeat: '멤버당 {amount}',
+    oneH1: 'Oxy One 요금제 및 가격',
+    seoDescription:
+      'Free부터 Ultra까지 Oxy One 요금제를 비교하세요. 앱 구독, 공유 저장 공간, 월간 크레딧 제공량이 포함됩니다. 가격에는 VAT가 포함되어 있습니다. 인증은 판매하지 않습니다.',
+    creator: '크리에이터',
+    business: '비즈니스',
+    comparePlans: 'Oxy One 요금제 비교',
+    planNames: '요금제 이름',
+    createAccount: '계정 만들기',
+    creditPacksOff: '크레딧 팩 {discount} 할인',
+    standardCreditPricing: '표준 크레딧 가격',
+    featureTopUp: '필요할 때 크레딧 충전',
+    featureBundle: '앱 구독을 하나의 번들로',
+    featureCredits: 'Alia와 Oxy API용 크레딧',
+    groupTeamBilling: '팀 결제',
+    teamBaseFee: '팀 기본 요금',
+    teamSeats: '팀을 위한 좌석',
+    groupAppSubscriptions: '앱 구독',
+    includedSubscription: '포함된 구독',
+    businessApp: '비즈니스 앱',
+    groupCredits: '크레딧',
+    monthlyAllowance: '월간 제공량',
+    sharedAllowance: '공유 제공량',
+    allowanceBreakdown: '제공량 구성',
+    extraCreditDiscount: '추가 크레딧 할인',
+    standardPricingNoDiscount: '{discount} · 표준 가격',
+    aiApiUsage: 'AI 및 API 사용량',
+    topUpAsNeeded: '필요에 따라 크레딧 충전',
+    shareAllowance: '월간 크레딧 제공량 공유',
+    allowanceRenewal: '제공량 갱신',
+    noMonthlyAllowance: '번들에 포함된 월간 제공량 없음',
+    renewsMonthly: '연간 결제여도 매월 갱신',
   },
 
   bloom: {
@@ -562,16 +593,17 @@ const ko = {
     contactSales: '영업팀에 문의',
     mostPopular: '가장 인기',
     creditsPerMonth: '크레딧 / 월',
-    tierCommunity: 'Community',
-    tierContributor: 'Contributor',
-    tierOrganization: 'Organization',
+    tierCommunity: '커뮤니티',
+    tierContributor: '기여자',
+    tierOrganization: '조직',
     tierFree: '무료',
     tierPlus: 'Plus',
     tierPro: 'Pro',
-    tierEnterprise: 'Enterprise',
+    tierEnterprise: '엔터프라이즈',
     faqHeading: '자주 묻는 질문',
     compareHeading: '플랜 비교',
     chooseYourPlan: '플랜 선택',
+    oneSeoTitle: 'Oxy One 가격: Go, Pro, Max, Ultra 요금제 | Oxy',
   },
   help: {
     feedbackThanks: '의견을 보내 주셔서 감사합니다.',
@@ -1263,6 +1295,9 @@ const ko = {
     faqBillingQuestion: '결제는 어디서 관리하나요?',
     faqBillingAnswer:
       'Oxy One과 개인 결제는 Oxy Accounts에서 관리하세요. 크레딧과 개발자 사용량은 Oxy Console에서 확인하세요. 계정 결제 화면에 이용 가능한 상품과 약관이 표시됩니다.',
+    pricingPageSeoTitle: 'Oxy 가격: Oxy One, 크레딧, 추론 | Oxy',
+    pricingH1: 'Oxy 가격',
+    vatIncludedLabel: 'VAT 포함',
   },
 
   store: {
@@ -1671,6 +1706,227 @@ const ko = {
       changelog: {
         title: '변경 로그',
         description: '모든 릴리스와 새로운 기능을 놓치지 마세요.',
+      },
+    },
+  },
+  oneFaq: {
+    groups: {
+      gettingStarted: '시작하기',
+      oxyOne: 'Oxy One',
+      creditsDiscounts: '크레딧 및 할인',
+      purchasesAccount: '구매 및 계정 관리',
+      aiProducts: 'AI 및 기타 제품',
+      family: '가족을 위한 Oxy One',
+      creators: '크리에이터를 위한 Oxy One',
+      businesses: '비즈니스를 위한 Oxy One',
+      purchasesSupport: '구매 및 지원',
+      dedicated: '전용 인프라',
+    },
+    canUseFree: {
+      q: '유료 요금제 없이 Oxy를 사용할 수 있나요?',
+      a: '네. 개인용 요금제에는 Free, Go, Pro, Max, Ultra가 있습니다. 비즈니스에는 별도의 Go, Pro, Max, Ultra 요금제가 있으며, 크리에이터 요금제는 따로 제공됩니다. Oxy 앱은 무료로 사용할 수 있고 소스 코드가 공개되어 있으므로(source-available), 유료 요금제를 고르지 않고도 시작할 수 있습니다.',
+    },
+    freeAccount: {
+      q: '무료 계정에는 무엇이 포함되나요?',
+      a: 'Oxy 계정과 소스 코드가 공개된(source-available) 무료 앱은 Oxy One 없이도 이용할 수 있습니다. 각 앱의 무료 사용량 제한은 그대로 적용되며, 필요할 때 추가 크레딧을 구매할 수 있습니다. [앱 둘러보기](apps)에서 사용하고 싶은 도구를 찾아보세요.',
+    },
+    whichFirst: {
+      q: '어떤 옵션을 먼저 살펴봐야 하나요?',
+      a: 'Oxy 제품 전반의 혜택이 필요하다면 [Oxy One](one)부터 시작하세요. Oxy 크레딧을 따로 구매하려면 [Oxy Console](console)에서 옵션을 비교하세요. AI 모델로 개발하신다면 [추론 가격](aiPricing)으로 바로 이동하세요.',
+    },
+    whatIsOne: {
+      q: 'Oxy One이란 무엇인가요?',
+      a: 'Oxy One은 Oxy 앱의 구독을 하나의 요금제로 묶고, AI 및 API 사용을 위한 월간 크레딧 제공량을 함께 제공합니다. 필요한 앱과 사용량에 맞춰 개인용, 크리에이터, 비즈니스 중에서 선택하세요.',
+    },
+    whatIncludes: {
+      q: 'Oxy One에는 무엇이 포함되나요?',
+      a: '유료 Oxy One 요금제는 모두 앱 구독과 월간 크레딧 제공량으로 구성됩니다. 포함되는 앱 구독과 사용량은 요금제에 따라 다릅니다. 필요한 앱이 하나뿐이라면 그 앱만 따로 구독할 수도 있습니다.',
+    },
+    cost: {
+      q: 'Oxy One은 얼마이고, 구독할 수 있나요?',
+      a: '가격, 결제 조건, 구매 가능 여부는 [현재 Oxy One 오퍼](one)에서 확인하세요. 연간 결제는 12개월을 월별로 결제하는 것보다 {discount} 절약됩니다. 연간 보기에서는 월 환산 금액과 1년 동안 청구되는 전체 금액을 보여 드립니다. 크리에이터 요금제는 Go, Pro, Max, Ultra로 구성되며 월간 및 연간 결제를 지원합니다.',
+    },
+    includesCredits: {
+      q: '요금제에 크레딧이 포함되나요?',
+      a: '네. 유료 Oxy One 요금제에는 월간 크레딧 제공량이 포함됩니다. Alia 같은 앱에서의 AI 활동과 Oxy API 호출은 크레딧을 소비합니다. 포함된 제공량보다 더 필요하면 추가 크레딧을 구매할 수 있습니다.',
+    },
+    creditsUsedFor: {
+      q: '크레딧은 어디에 사용되나요?',
+      a: '크레딧은 Alia를 비롯한 Oxy 앱의 AI 사용과 Oxy API 호출에 사용됩니다. 사용하면 잔액이 줄어듭니다. 소비되는 양은 모델과 수행한 작업에 따라 달라지며, 크레딧 1개가 정해진 수의 메시지를 뜻하지는 않습니다.',
+    },
+    runOut: {
+      q: '크레딧이 모두 소진되면 어떻게 되나요?',
+      a: '사용 가능한 잔액이 0이 되면 크레딧을 소비하는 AI 및 API 사용이 중단됩니다. 충전해서 계속 사용하거나 다음 제공량이 들어올 때까지 기다릴 수 있습니다. 크레딧이 소진되어도 계정이나 AI와 무관한 앱 혜택은 사라지지 않습니다.',
+    },
+    appWithoutOne: {
+      q: 'Oxy One 없이 앱만 구독할 수 있나요?',
+      a: '네. Oxy 앱은 각각 별도의 구독을 둘 수 있습니다. Oxy One은 선택한 앱 구독을 하나의 패키지로 묶은 것이므로, 사용하는 앱에 맞춰 개별 앱 요금제나 번들을 고르면 됩니다.',
+    },
+    packPrices: {
+      q: '요금제는 크레딧 팩 가격에 어떤 영향을 주나요?',
+      a: '요금제에는 월간 크레딧이 포함됩니다. 더 필요하면 충전할 수 있습니다. 개인용 충전 할인은 {personal}, 비즈니스 할인은 {business}, 크리에이터 할인은 {creator}입니다. 이 할인은 월간 제공량과 별개로 추가 크레딧을 구매할 때 적용됩니다.',
+    },
+    addCredits: {
+      q: '월 구독 없이 크레딧을 추가할 수 있나요?',
+      a: '네. Oxy One 구독 없이도 크레딧을 구매할 수 있습니다. 정기적으로 사용한다면 구독은 월간 제공량과 앱 혜택을 함께 제공하고, 충전은 필요할 때 추가 사용량을 제공합니다. [계정 결제](console)를 열어 이용 가능한 옵션과 결제 내용을 확인하세요.',
+    },
+    whereToBuy: {
+      q: '요금제는 어디에서 구매하고 관리하나요?',
+      a: 'Oxy 크레딧 요금제는 [Oxy Console](console)에서 관리하세요. 개인 계정 결제와 Oxy One은 [Oxy Accounts](accounts)를 이용하세요. 이 웹사이트에서는 옵션을 비교하고 해당 계정 페이지로 이동할 수 있습니다.',
+    },
+    cancel: {
+      q: '월간 크레딧 요금제를 해지할 수 있나요?',
+      a: '네. Oxy 크레딧 구독의 해지는 현재 결제 기간이 끝날 때 적용되므로, 해당 기간이 마감될 때까지 구독이 유지됩니다. 구독은 구매한 계정에서 관리하세요. 다른 제품의 구독에는 각각의 약관이 적용됩니다.',
+    },
+    billingHelp: {
+      q: '결제 관련 도움은 어디에서 받을 수 있나요?',
+      a: '구매한 제품의 결제 페이지에서 해당 요금제와 계정을 먼저 확인하세요. 그래도 도움이 필요하면 [도움말 센터](help)를 방문하세요.',
+    },
+    compareInference: {
+      q: 'AI 추론 가격은 어디에서 비교할 수 있나요?',
+      a: '[추론 가격 페이지](aiPricing)에서 모델별 사용 가격과 단위를 확인할 수 있습니다. 호출하려는 모델을 비교할 때 이용하세요. 계정 크레딧 요금제는 모델별 요금표가 아닙니다.',
+    },
+    dedicatedInference: {
+      q: '조직에 전용 추론 용량이 필요하면 어떻게 하나요?',
+      a: '전용 추론은 별도의 상품입니다. 워크로드, 필요한 용량, 배포 요구 사항에 대해 [영업팀에 문의](sales)하세요.',
+    },
+    familySize: {
+      q: 'Family에는 몇 명이 포함되나요?',
+      a: 'Family 요금제 하나로 구성자를 포함해 최대 {count}명까지 이용할 수 있습니다. 가격은 1인당이 아니라 가족 전체 기준입니다. 가족을 만들거나 가족에 참여하는 것은 계속 무료입니다.',
+    },
+    familyAllowance: {
+      q: '모든 구성원이 표시된 크레딧 제공량을 각각 받나요?',
+      a: '표시된 제공량은 구성원마다 따로 주어지는 것이 아니라 가족이 함께 쓰는 하나의 월간 풀입니다. 연간 결제는 결제 일정만 바꾸며, 크레딧은 여전히 매월 갱신됩니다.',
+    },
+    familyPrivacy: {
+      q: '가족이 내 대화나 파일을 볼 수 있나요?',
+      a: '요금제를 공유해도 비공개 계정, 대화, 파일은 공유되지 않습니다. 가족 구성원이라는 사실이 다른 사람의 콘텐츠에 접근할 권한을 뜻하지는 않습니다.',
+    },
+    familyMultiple: {
+      q: '여러 가족에 속해 있으면 어떻게 되나요?',
+      a: 'Oxy는 여러 가족에 동시에 속하는 것을 지원합니다. Family 구독은 그것을 구매한 가족에 귀속되며, 여러 가족에 속해도 해당 구독의 크레딧 제공량이 늘어나지는 않습니다.',
+    },
+    familyReady: {
+      q: 'Family 혜택을 바로 활성화할 수 있나요?',
+      a: 'Oxy에는 이미 가족 그룹이 있습니다. 공유 구독 결제와 혜택은 아직 연결되어야 합니다. 여기에서 Family 요금제를 비교할 수 있으며, 지원이 시작되면 Oxy Accounts에서 활성화할 수 있습니다.',
+    },
+    creatorWho: {
+      q: '크리에이터 요금제는 누구를 위한 것인가요?',
+      a: '크리에이터 Go, Pro, Max, Ultra는 Oxy로 창작하고 공유하는 분들을 위한 요금제입니다. 게시 도구, 분석, 이미지 및 동영상 생성, AI 사용량을 비교해 알맞은 요금제를 선택하세요.',
+    },
+    creatorBilling: {
+      q: '크리에이터 요금제는 어떻게 결제하나요?',
+      a: '월간 결제를 선택하거나 연간 결제로 {discount} 절약하세요. 연간 보기에서는 월 환산 금액과 1년 동안 청구되는 전체 금액을 보여 드립니다. 연간으로 결제해도 크레딧 제공량은 매월 갱신됩니다.',
+    },
+    creatorDiscount: {
+      q: '크리에이터 요금제에는 어떤 크레딧 할인이 포함되나요?',
+      a: '크리에이터 크레딧 팩 할인은 {discounts}입니다. 이 할인은 요금제에 포함된 월간 크레딧과 별개로 추가 구매하는 크레딧에 적용됩니다.',
+    },
+    businessWho: {
+      q: '비즈니스 요금제는 누구를 위한 것인가요?',
+      a: '비즈니스 Go, Pro, Max, Ultra는 Oxy로 일하는 조직을 위한 요금제입니다. 위의 월간 또는 연간 가격과 크레딧 할인을 비교해 알맞은 요금제를 선택하세요.',
+    },
+    businessBilling: {
+      q: '비즈니스 요금제는 어떻게 결제하나요?',
+      a: '월간 결제를 선택하거나 연간 결제로 {discount} 절약하세요. 연간 보기에서는 월 환산 금액과 1년 동안 청구되는 전체 금액을 보여 드립니다. 연간으로 결제해도 크레딧 제공량은 매월 갱신됩니다.',
+    },
+    businessApps: {
+      q: '비즈니스 요금제에 Mercaria와 Homiio가 모두 포함되나요?',
+      a: '비즈니스 요금제는 Alia, Mention, Inbosh에 비즈니스용 앱 하나를 더해 제공합니다. 제품을 판매한다면 Mercaria를, 주거를 다룬다면 Homiio를 선택하세요. 팀에는 둘 중 하나만 포함되며 둘 다 포함되지는 않습니다. 요금제 표에는 두 옵션이 함께 표시되고, 구독 활성화는 Oxy Accounts에서 관리합니다.',
+    },
+    businessSeats: {
+      q: '기본 요금과 좌석은 어떻게 적용되나요?',
+      a: '총액은 팀 기본 요금에 사용자당 가격을 구성원 수만큼 곱한 금액을 더한 값입니다. 모든 구성원에게 유료 좌석이 필요하며, 좌석은 기본 요금에 포함되어 있지 않습니다. 예를 들어 구성원이 다섯 명인 비즈니스 Go는 VAT 포함 월 {example}입니다. 연간 결제는 기본 요금과 좌석 모두에서 {discount} 절약됩니다. 월간 크레딧도 기본 제공량에 활성 좌석별 제공량을 더해 계산되며, 팀이 함께 사용합니다.',
+    },
+    businessDiscount: {
+      q: '비즈니스 요금제에는 어떤 크레딧 할인이 포함되나요?',
+      a: '비즈니스 크레딧 팩 할인은 {discounts}입니다. 이 할인은 요금제에 포함된 월간 크레딧과 별개로 추가 구매하는 크레딧에 적용됩니다.',
+    },
+    usageEverywhere: {
+      q: '크레딧을 Alia와 API에서 모두 사용할 수 있나요?',
+      a: '네. 크레딧은 Alia의 AI 사용과 Oxy API 호출에 모두 적용됩니다. 둘 다 사용 중인 계정의 크레딧 제공량에서 차감됩니다.',
+    },
+  },
+  oneSchedule: {
+    title: '요금제 가격 및 기능',
+    mention: {
+      what: '**내용.** Mention Plus(“**Plus**”)는 Mention의 유료 구독입니다. 프로필, 연합, 다국어 게시물, Deck, 각 게시물의 공개 카운터(좋아요, 답글, 부스트)를 포함해 Mention의 나머지 모든 기능은 계속 무료입니다.',
+      price:
+        '**가격.** 본 약관 시행일 현재 표준 가격은 **월 US$5.99 또는 연 US$57.50**이며, 11.2항에 설명된 대로 VAT 및 기타 적용되는 세금이 포함된 금액입니다.',
+      includes:
+        '**Plus에 포함되는 기능.** Plus에는 다음이 포함됩니다. (a) 고급 인사이트, 즉 게시물과 오디언스에 대한 상세 통계, (b) 예약 게시물, (c) 앱에 표시된 시간 범위 내의 게시물 수정, (d) 앱에 표시된 한도까지의 더 긴 동영상. 각 요금제에 포함되는 내용은 구매 전에 앱에 표시됩니다. Plus에 기능이 추가될 수 있습니다. 또한 기능을 Free에서 Plus로 옮길 수 있으며, 이 경우 공개적으로 알립니다. 기능을 옮기더라도 현재 유료 기간 동안 이미 결제하신 내용은 달라지지 않습니다.',
+    },
+    allo: {
+      what: '**내용.** Allo Plus를 이용하면 사진과 동영상을 원본 화질로 업로드할 수 있습니다. 표준 및 HD 업로드 화질은 모든 사람에게 계속 무료입니다. Allo의 나머지 모든 기능도 계속 무료입니다.',
+      price:
+        '**가격.** 본 약관 시행일 현재 가격은 **월 US$2.99**이며, 11.2항에 설명된 대로 VAT 및 기타 적용되는 세금이 포함된 금액입니다.',
+    },
+    one: {
+      free: '**Free.** 유료 Oxy One 요금제 없이도 Oxy와 각 앱의 무료 기능을 사용할 수 있습니다. Free 행은 유료 계약이 아니며, 공유 저장 공간 2 GB이 제공되고 Oxy One 월간 크레딧 제공량은 없으며, 추가 크레딧은 표준 가격으로 구매할 수 있습니다.',
+      plansHeading: '요금제 및 가격',
+      priceTax:
+        '**가격 및 세금.** 본 약관 시행일 현재 아래의 표준 가격은 미국 달러 기준이며 11.2항에 설명된 대로 **VAT 및 기타 적용되는 세금이 포함**되어 있습니다. 실제로 적용되는 금액은 결제 시 표시되는 총액입니다. 무료 체험은 없습니다. 월간 또는 연간으로 결제할 수 있습니다. 연간 결제는 12개월을 월별로 결제하는 금액보다 20% 저렴하며, 센트 단위로 반올림합니다.',
+      personal:
+        '**개인용(개인).** Go에는 Alia Go, Mention Plus, Noted+, Homiio Plus가 포함됩니다. Pro, Max, Ultra에는 여기에 Inbosh Plus와 Clarity Plus가 추가로 포함되며, 각각 Alia Pro, Alia Max, Alia Ultra가 포함됩니다. Free에는 이러한 구독이 하나도 포함되지 않습니다.',
+      family:
+        '**개인용(Family).** Family 요금제는 최대 6명을 위한 것입니다. 각 사람은 자신의 계정을 유지합니다. 크레딧 제공량과 저장 공간 풀은 공유됩니다. 앱 구독은 같은 이름의 개인용(개인) 요금제와 동일합니다. 아래 가격은 1인당 가격이 아니라 가족 전체 금액입니다. 요금제를 구매한 사람이 계약 당사자이며, 요금제 전체에 대해 해지하거나 청약을 철회할 수 있습니다.',
+      creator:
+        '**Creator.** Creator 요금제에는 Alia(요금제 이름에 맞는 Go, Pro, Max 또는 Ultra), Mention Plus, Noted+, Mercaria Creator가 포함됩니다. Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. Homiio Plus는 포함되지 않습니다.',
+      business:
+        '**Business.** Business 요금제는 조직에 청구됩니다. 기본 요금 하나에 구성원(최소 한 명)마다 유료 좌석이 추가됩니다. 저장 공간과 월간 크레딧 제공량은 팀 풀이며, 기본량에 유료 좌석마다 좌석당 양을 더한 값입니다. 포함되는 앱 구독은 Alia(요금제 이름에 맞는 것), Mention Plus, Noted+이며, Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. 조직은 또한 Mercaria 또는 Homiio Plus 중 하나를 선택합니다. Go에서 Mercaria 옵션은 Mercaria Go이고, Pro와 Max에서는 Mercaria Plus이며, Ultra에서는 Mercaria Ultra입니다. Homiio Plus는 모든 유료 Business 요금제에서 제공됩니다.',
+      annual:
+        '연간 결제는 기본 요금과 좌석당 가격 모두 20% 할인됩니다. Go는 연 US$374.40에 좌석당 US$86.40, Pro는 US$959.90에 US$182.40, Max는 US$1,910.40에 US$278.40, Ultra는 US$5,750.40에 US$470.40입니다.',
+      boost:
+        '**Business Boost 제공량.** 유료 Business 요금제에는 모두 월 US$50 상당의 Boost(또는 결제 시 사용 통화로 표시되는 상당액)가 포함되며, 조직의 Mention 계정이 원하는 게시물에 사용할 수 있습니다. 이 제공량은 연간 결제여도 매월 갱신되고, 이월되지 않으며, 현금 가치가 없고, 양도하거나 현금으로 교환할 수 없으며, 청약 철회 및 이용자의 법적 권리에 따른 경우를 제외하고 요금제가 종료되어도 환불되지 않습니다. 이 제공량으로 결제한 부스트에는 [23.6항](termsBoost)이 적용됩니다. Mention은 부스트된 게시물에 별도의 라벨을 붙이지 않습니다. 게시물이 조직 자신의 상품, 서비스 또는 브랜드를 홍보하는 경우, 광고 및 소비자 관련 법률에 따라 조직은 게시물 자체에 광고임을 분명히 밝혀야 하며 그에 대한 책임을 집니다.',
+    },
+    tables: {
+      personal: {
+        label: '개인용(개인)',
+        columns: ['요금제', '월간', '연간', '저장 공간', '월 크레딧', '추가 크레딧 할인'],
+        rows: [
+          ['Free', 'US$0', '—', '2 GB', '—', '0%'],
+          ['Go', 'US$15', 'US$144', '20 GB', '4,000', '5%'],
+          ['Pro', 'US$29.99', 'US$287.90', '100 GB', '10,000', '10%'],
+          ['Max', 'US$99', 'US$950.40', '500 GB', '50,000', '15%'],
+          ['Ultra', 'US$400', 'US$3,840', '2 TB', '200,000', '20%'],
+        ],
+      },
+      family: {
+        label: '개인용(Family)',
+        columns: ['요금제', '월간', '연간', '저장 공간', '월 크레딧', '추가 크레딧 할인'],
+        rows: [
+          ['Go', 'US$25', 'US$240', '40 GB', '8,000', '5%'],
+          ['Pro', 'US$49', 'US$470.40', '200 GB', '20,000', '10%'],
+          ['Max', 'US$169', 'US$1,622.40', '1 TB', '100,000', '15%'],
+          ['Ultra', 'US$599', 'US$5,750.40', '4 TB', '300,000', '20%'],
+        ],
+      },
+      creator: {
+        label: 'Creator',
+        columns: ['요금제', '월간', '연간', '저장 공간', '월 크레딧', '추가 크레딧 할인'],
+        rows: [
+          ['Go', 'US$29', 'US$278.40', '20 GB', '10,000', '10%'],
+          ['Pro', 'US$69', 'US$662.40', '100 GB', '25,000', '15%'],
+          ['Max', 'US$149', 'US$1,430.40', '500 GB', '60,000', '20%'],
+          ['Ultra', 'US$499', 'US$4,790.40', '2 TB', '250,000', '25%'],
+        ],
+      },
+      business: {
+        label: 'Business',
+        columns: [
+          '요금제',
+          '월 기본 요금',
+          '월 좌석당',
+          '기본 저장 공간 + 좌석당',
+          '월 기본 크레딧 + 좌석당',
+          '추가 크레딧 할인',
+        ],
+        rows: [
+          ['Go', 'US$39', 'US$9', '20 GB + 5 GB', '8,000 + 2,000', '15%'],
+          ['Pro', 'US$99.99', 'US$19', '100 GB + 10 GB', '25,000 + 5,000', '25%'],
+          ['Max', 'US$199', 'US$29', '500 GB + 25 GB', '60,000 + 8,000', '30%'],
+          ['Ultra', 'US$599', 'US$49', '2 TB + 50 GB', '200,000 + 15,000', '35%'],
+        ],
       },
     },
   },

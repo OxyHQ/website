@@ -18,10 +18,9 @@ import {
   isRtlLocale,
   type Locale,
   type LocaleDict,
-  type LocaleNode,
   type TranslateFn,
-  interpolate,
 } from './types';
+import { createTranslator } from './lookup';
 import { LocaleContext, type LocaleContextValue } from './context';
 import { fallbackDictionary, getLoadedDictionary, loadLocaleDictionary } from './dictionaries';
 import {
@@ -52,25 +51,6 @@ import {
  * carry the new locale prefix (or strips it when
  * the user returns to the default locale).
  * ──────────────────────────────────────────── */
-
-/** Resolve a dotted key against the locale dictionary. */
-function lookup(dict: LocaleDict | undefined, key: string): string | undefined {
-  if (!dict) return undefined;
-  const parts = key.split('.');
-  let node: LocaleNode | LocaleNode[] | undefined = dict;
-  for (const part of parts) {
-    if (Array.isArray(node)) {
-      const idx = Number.parseInt(part, 10);
-      if (!Number.isInteger(idx)) return undefined;
-      node = node[idx];
-    } else if (node && typeof node === 'object') {
-      node = (node as Record<string, LocaleNode | LocaleNode[]>)[part];
-    } else {
-      return undefined;
-    }
-  }
-  return typeof node === 'string' ? node : undefined;
-}
 
 interface ApiLocale {
   code: string;
@@ -179,14 +159,8 @@ export function LocaleProvider({ children }: LocaleProviderProps) {
   const dictionary = getLoadedDictionary(locale) ?? use(loadLocaleDictionary(locale));
   const dict = dictionary as unknown as LocaleDict;
 
-  const t = useCallback<TranslateFn>(
-    (key, vars) => {
-      const fromActive = lookup(dict, key);
-      if (fromActive != null) return interpolate(fromActive, vars);
-      const fromFallback = lookup(fallbackDictionary as unknown as LocaleDict, key);
-      if (fromFallback != null) return interpolate(fromFallback, vars);
-      return key;
-    },
+  const t = useMemo<TranslateFn>(
+    () => createTranslator(dict, fallbackDictionary as unknown as LocaleDict),
     [dict],
   );
 

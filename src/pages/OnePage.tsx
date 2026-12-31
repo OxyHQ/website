@@ -101,7 +101,7 @@ export default function OnePage() {
       </div>
       <PriceScheduleSection />
 
-      {/* Structured data: BreadcrumbList, Product with monthly Offers, FAQPage */}
+      {/* Structured data: BreadcrumbList and a Product with monthly Offers, in the page's language */}
       <StructuredData
         data={{
           '@context': 'https://schema.org',
@@ -110,18 +110,23 @@ export default function OnePage() {
               '@context': 'https://schema.org',
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Oxy', item: 'https://oxy.so/' },
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Oxy',
+                  item: buildLocalizedSeoUrl(ONE_ORIGIN, '/', urlLocale, DEFAULT_LOCALE),
+                },
                 {
                   '@type': 'ListItem',
                   position: 2,
-                  name: 'Pricing',
-                  item: 'https://oxy.so/pricing/',
+                  name: t('pricing.seoTitle'),
+                  item: buildLocalizedSeoUrl(ONE_ORIGIN, '/pricing/', urlLocale, DEFAULT_LOCALE),
                 },
                 {
                   '@type': 'ListItem',
                   position: 3,
                   name: 'Oxy One',
-                  item: 'https://oxy.so/one/',
+                  item: pageUrl,
                 },
               ],
             } satisfies Record<string, unknown>,

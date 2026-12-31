@@ -118,6 +118,34 @@ const ca = {
     appStorage: 'Una bossa compartida entre les apps compatibles',
     storageBreakdown: 'Desglossament de l’emmagatzematge',
     storagePerSeat: '{amount} per membre',
+    creator: 'Creadors',
+    business: 'Empreses',
+    comparePlans: 'Compara els plans d’Oxy One',
+    planNames: 'Noms dels plans',
+    createAccount: 'Crea un compte',
+    creditPacksOff: '{discount} de descompte en paquets de crèdits',
+    standardCreditPricing: 'Preu estàndard dels crèdits',
+    featureTopUp: 'Recarrega crèdits quan els necessitis',
+    featureBundle: 'Subscripcions d’apps en un sol paquet',
+    featureCredits: 'Crèdits per a Alia i l’API d’Oxy',
+    groupTeamBilling: 'Facturació de l’equip',
+    teamBaseFee: 'Quota base de l’equip',
+    teamSeats: 'Usuaris per al teu equip',
+    groupAppSubscriptions: 'Subscripcions d’apps',
+    includedSubscription: 'Subscripció inclosa',
+    businessApp: 'App per a empreses',
+    groupCredits: 'Crèdits',
+    monthlyAllowance: 'Assignació mensual',
+    sharedAllowance: 'Assignació compartida',
+    allowanceBreakdown: 'Desglossament de l’assignació',
+    extraCreditDiscount: 'Descompte en crèdits addicionals',
+    standardPricingNoDiscount: '{discount} · Preu estàndard',
+    aiApiUsage: 'Ús d’IA i d’API',
+    topUpAsNeeded: 'Recarrega crèdits quan calgui',
+    shareAllowance: 'Comparteix l’assignació mensual de crèdits',
+    allowanceRenewal: 'Renovació de l’assignació',
+    noMonthlyAllowance: 'Sense assignació mensual al paquet',
+    renewsMonthly: 'Cada mes, també amb facturació anual',
   },
 
   bloom: {
@@ -2213,6 +2241,248 @@ const ca = {
         title: 'Registre de canvis',
         description: 'Estigues al corrent de totes les versions i funcions noves.',
       },
+    },
+  },
+  oneSchedule: {
+    title: 'Preus i funcions dels plans',
+    mention: {
+      what: '**Què és.** Mention Plus ("**Plus**") és una subscripció de pagament per a Mention. Tota la resta de Mention, inclosos el teu perfil, la federació, les publicacions multilingües i Deck, i els comptadors públics de cada publicació (m\'agrada, respostes i boosts), continua sent gratuïta.',
+      price:
+        "**Preu.** A la data d'aquests Termes, el preu estàndard és de **5,99 US$ al mes o 57,50 US$ a l'any**, amb l'IVA i altres impostos aplicables inclosos, tal com explica la secció 11.2.",
+      includes:
+        "**Què inclou Plus.** Plus inclou: (a) estadístiques avançades, és a dir, les estadístiques detallades sobre les teves publicacions i la teva audiència; (b) publicacions programades; (c) edició de publicacions, amb el termini que es mostra a l'aplicació; i (d) vídeos més llargs, fins al límit que es mostra a l'aplicació. El que inclou cada pla es mostra a l'aplicació abans que compris. Podem afegir funcions a Plus. També podem passar una funció de Free a Plus, i ho anunciarem públicament. Passar una funció d'un pla a un altre no canvia mai allò que ja has pagat per al teu període de pagament en curs.",
+    },
+    allo: {
+      what: "**Què és.** Allo Plus et permet pujar fotos i vídeos en qualitat original. La qualitat de pujada Estàndard i HD continua sent gratuïta per a tothom. Tota la resta d'Allo continua sent gratuïta.",
+      price:
+        "**Preu.** A la data d'aquests Termes, el preu és de **2,99 US$ al mes**, amb l'IVA i altres impostos aplicables inclosos, tal com explica la secció 11.2.",
+    },
+    one: {
+      free: "**Free.** Pots utilitzar Oxy i les funcions gratuïtes de cada aplicació sense un pla Oxy One de pagament. La fila Free no és un contracte de pagament: té 2 GB d'emmagatzematge compartit, cap assignació mensual de crèdits d'Oxy One, i pots comprar crèdits addicionals al preu estàndard.",
+      plansHeading: 'Plans i preus',
+      priceTax:
+        "**Preu i impostos.** En la data d'aquests Termes, els preus estàndard següents són en dòlars dels Estats Units i **inclouen l'IVA i els altres impostos que s'apliquin**, tal com explica la secció 11.2. L'import que se t'aplica és el total que es mostra en el moment del pagament. No hi ha prova gratuïta. Pots pagar mensualment o anualment. La facturació anual és un 20% inferior a dotze pagaments mensuals, arrodonida al cèntim més proper.",
+      personal:
+        "**Personal (individual).** Go inclou Alia Go, Mention Plus, Noted+ i Homiio Plus. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus, i inclouen Alia Pro, Alia Max o Alia Ultra respectivament. Free no inclou cap d'aquestes subscripcions.",
+      family:
+        "**Personal (Family).** Un pla Family és per a un màxim de 6 persones. Cada persona conserva el seu propi compte. L'assignació de crèdits i l'espai d'emmagatzematge són compartits. Les subscripcions a aplicacions són les mateixes que les del pla Personal individual del mateix nom. Els preus següents són el total de la família, no un preu per persona. La persona que ha comprat el pla és la part contractant i pot cancel·lar o desistir per a tot el pla.",
+      creator:
+        '**Creator.** Els plans Creator inclouen Alia (Go, Pro, Max o Ultra, segons el nom del pla), Mention Plus, Noted+ i Mercaria Creator. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus. No inclouen Homiio Plus.',
+      business:
+        "**Business.** Un pla Business es factura a una organització: una quota base més una plaça de pagament per a cada membre (com a mínim una). L'emmagatzematge i l'assignació mensual de crèdits són un fons de l'equip (l'import base més l'import per plaça per cada plaça de pagament). Les subscripcions a aplicacions incloses són Alia (segons el nom del pla), Mention Plus, Noted+ i, a Pro, Max i Ultra, Inbosh Plus i Clarity Plus. L'organització també tria una de les dues opcions, Mercaria o Homiio Plus. A Go, l'opció de Mercaria és Mercaria Go; a Pro i Max és Mercaria Plus; a Ultra és Mercaria Ultra. Homiio Plus s'ofereix en tots els plans Business de pagament.",
+      annual:
+        "La facturació anual té un 20% de descompte tant sobre el preu base com sobre el preu per plaça: Go 374,40 US$ més 86,40 US$ per plaça a l'any; Pro 959,90 US$ més 182,40 US$; Max 1.910,40 US$ més 278,40 US$; Ultra 5.750,40 US$ més 470,40 US$.",
+      boost:
+        "**Assignació Business Boost.** Cada pla Business de pagament inclou Boost per un valor de 50 US$ al mes (o l'equivalent que es mostri en el moment del pagament en la teva moneda), que els comptes de Mention de l'organització poden gastar en les publicacions que triïn. Es renova cada mes, també amb facturació anual, no s'acumula, no té valor en efectiu, no es pot transferir ni bescanviar per diners, i no es reemborsa quan el pla s'acaba, fora del desistiment i dels teus drets legals. Els Boost que es paguen amb ella segueixen [la secció 23.6](termsBoost). Mention no afegeix cap etiqueta a les publicacions impulsades amb Boost. Quan una publicació promocioni els béns, els serveis o la marca de la mateixa organització, l'organització ha de deixar clar a la mateixa publicació que és publicitat, tal com exigeix la normativa de publicitat i de consum, i és responsable de fer-ho.",
+    },
+    tables: {
+      personal: {
+        label: 'Personal (individual)',
+        columns: [
+          'Pla',
+          'Mensual',
+          'Anual',
+          'Emmagatzematge',
+          'Crèdits al mes',
+          'Descompte en crèdits addicionals',
+        ],
+        rows: [
+          ['Free', '0 US$', '—', '2 GB', '—', '0%'],
+          ['Go', '15 US$', '144 US$', '20 GB', '4.000', '5%'],
+          ['Pro', '29,99 US$', '287,90 US$', '100 GB', '10.000', '10%'],
+          ['Max', '99 US$', '950,40 US$', '500 GB', '50.000', '15%'],
+          ['Ultra', '400 US$', '3.840 US$', '2 TB', '200.000', '20%'],
+        ],
+      },
+      family: {
+        label: 'Personal (Family)',
+        columns: [
+          'Pla',
+          'Mensual',
+          'Anual',
+          'Emmagatzematge',
+          'Crèdits al mes',
+          'Descompte en crèdits addicionals',
+        ],
+        rows: [
+          ['Go', '25 US$', '240 US$', '40 GB', '8.000', '5%'],
+          ['Pro', '49 US$', '470,40 US$', '200 GB', '20.000', '10%'],
+          ['Max', '169 US$', '1.622,40 US$', '1 TB', '100.000', '15%'],
+          ['Ultra', '599 US$', '5.750,40 US$', '4 TB', '300.000', '20%'],
+        ],
+      },
+      creator: {
+        label: 'Creator',
+        columns: [
+          'Pla',
+          'Mensual',
+          'Anual',
+          'Emmagatzematge',
+          'Crèdits al mes',
+          'Descompte en crèdits addicionals',
+        ],
+        rows: [
+          ['Go', '29 US$', '278,40 US$', '20 GB', '10.000', '10%'],
+          ['Pro', '69 US$', '662,40 US$', '100 GB', '25.000', '15%'],
+          ['Max', '149 US$', '1.430,40 US$', '500 GB', '60.000', '20%'],
+          ['Ultra', '499 US$', '4.790,40 US$', '2 TB', '250.000', '25%'],
+        ],
+      },
+      business: {
+        label: 'Business',
+        columns: [
+          'Pla',
+          'Base al mes',
+          'Per plaça al mes',
+          'Emmagatzematge base + per plaça',
+          'Crèdits base + per plaça al mes',
+          'Descompte en crèdits addicionals',
+        ],
+        rows: [
+          ['Go', '39 US$', '9 US$', '20 GB + 5 GB', '8.000 + 2.000', '15%'],
+          ['Pro', '99,99 US$', '19 US$', '100 GB + 10 GB', '25.000 + 5.000', '25%'],
+          ['Max', '199 US$', '29 US$', '500 GB + 25 GB', '60.000 + 8.000', '30%'],
+          ['Ultra', '599 US$', '49 US$', '2 TB + 50 GB', '200.000 + 15.000', '35%'],
+        ],
+      },
+    },
+  },
+  oneFaq: {
+    groups: {
+      gettingStarted: 'Per començar',
+      oxyOne: 'Oxy One',
+      creditsDiscounts: 'Crèdits i descomptes',
+      purchasesAccount: 'Compres i gestió del compte',
+      aiProducts: 'IA i altres productes',
+      family: 'Oxy One per a la teva família',
+      creators: 'Oxy One per a creadors',
+      businesses: 'Oxy One per a empreses',
+      purchasesSupport: 'Compres i assistència',
+      dedicated: 'Infraestructura dedicada',
+    },
+    canUseFree: {
+      q: 'Puc fer servir Oxy sense un pla de pagament?',
+      a: 'Sí. Els plans Personal inclouen Free, Go, Pro, Max i Ultra. Els plans per a empreses tenen els seus propis Go, Pro, Max i Ultra, i el pla per a creadors es contracta per separat. Les apps d’Oxy són gratuïtes i el seu codi font és públic (source-available), de manera que pots començar sense triar cap pla de pagament.',
+    },
+    freeAccount: {
+      q: 'Què inclou un compte gratuït?',
+      a: 'El teu compte d’Oxy i les apps gratuïtes, amb el codi font públic (source-available), estan disponibles sense Oxy One. Continua aplicant-se l’assignació d’ús gratuït de cada app, i pots comprar crèdits addicionals quan els necessitis. [Explora les apps](apps) per trobar les eines que vols fer servir.',
+    },
+    whichFirst: {
+      q: 'Quina opció m’hauria de mirar primer?',
+      a: 'Si vols avantatges als productes d’Oxy, comença per [Oxy One](one). Per comprar crèdits d’Oxy per separat, compara les opcions a [Oxy Console](console). Si crees amb models d’IA, ves directament als [preus d’inferència](aiPricing).',
+    },
+    whatIsOne: {
+      q: 'Què és Oxy One?',
+      a: 'Oxy One reuneix en un sol pla les subscripcions de les apps d’Oxy, amb una assignació mensual de crèdits per a l’ús d’IA i d’API. Tria Personal, creadors o empreses segons les apps i l’ús que necessitis.',
+    },
+    whatIncludes: {
+      q: 'Què inclou Oxy One?',
+      a: 'Cada pla de pagament d’Oxy One combina subscripcions d’apps i una assignació mensual de crèdits. Les subscripcions d’apps i l’ús inclosos depenen del teu pla. També pots subscriure’t a una app per separat si és tot el que necessites.',
+    },
+    cost: {
+      q: 'Quant costa Oxy One i m’hi puc subscriure?',
+      a: 'Consulta l’[oferta actual d’Oxy One](one) per veure’n el preu, les condicions de facturació i la disponibilitat de compra. La facturació anual estalvia un {discount} respecte a dotze pagaments mensuals. La vista anual mostra l’equivalent mensual i l’import complet que es factura per a l’any. El pla per a creadors ofereix Go, Pro, Max i Ultra, amb facturació mensual i anual.',
+    },
+    includesCredits: {
+      q: 'El meu pla inclou crèdits?',
+      a: 'Sí. Els plans de pagament d’Oxy One inclouen una assignació mensual de crèdits. L’activitat d’IA a apps com Alia i les crides a l’API d’Oxy consumeixen crèdits. Pots comprar crèdits addicionals si en necessites més que els de l’assignació inclosa.',
+    },
+    creditsUsedFor: {
+      q: 'Per a què serveixen els crèdits?',
+      a: 'Els crèdits paguen l’ús d’IA a les apps d’Oxy, com ara Alia, i les crides a l’API d’Oxy. L’ús en redueix el saldo. La quantitat que es consumeix depèn del model i de la feina que es fa; un crèdit no equival a un nombre fix de missatges.',
+    },
+    runOut: {
+      q: 'Què passa quan se m’acaben els crèdits?',
+      a: 'L’ús d’IA i d’API que consumeix crèdits s’atura quan el saldo disponible arriba a zero. Pots recarregar per continuar o esperar la propera assignació inclosa. Quedar-te sense crèdits no elimina el teu compte ni els avantatges de les apps que no fan servir IA.',
+    },
+    appWithoutOne: {
+      q: 'Puc subscriure’m a una app sense Oxy One?',
+      a: 'Sí. Les apps d’Oxy poden tenir les seves pròpies subscripcions. Oxy One combina subscripcions d’apps seleccionades en un sol paquet, de manera que pots triar el pla d’una app o un paquet segons el que facis servir.',
+    },
+    packPrices: {
+      q: 'Com afecta el meu pla els preus dels paquets de crèdits?',
+      a: 'El teu pla inclou crèdits mensuals. Si en necessites més, pots comprar una recàrrega. Els descomptes en recàrregues Personal són {personal}. Els descomptes per a empreses són {business}. Els descomptes per a creadors són {creator}. Aquests descomptes s’apliquen a les compres de crèdits addicionals, a sobre de la teva assignació mensual.',
+    },
+    addCredits: {
+      q: 'Puc afegir crèdits sense una subscripció mensual?',
+      a: 'Sí. Pots comprar crèdits sense una subscripció a Oxy One. Per a un ús regular, una subscripció combina una assignació mensual amb avantatges a les apps; les recàrregues ofereixen ús extra quan el necessites. Obre la [facturació del compte](console) per consultar les opcions disponibles i els detalls del pagament.',
+    },
+    whereToBuy: {
+      q: 'On compro o gestiono un pla?',
+      a: 'Gestiona els plans de crèdits d’Oxy a [Oxy Console](console). Per als pagaments del compte personal i per a Oxy One, fes servir [Oxy Accounts](accounts). Aquest web t’ajuda a comparar les opcions i et porta a la pàgina del compte que correspongui.',
+    },
+    cancel: {
+      q: 'Puc cancel·lar un pla mensual de crèdits?',
+      a: 'Sí. La cancel·lació d’una subscripció de crèdits d’Oxy té efecte al final del període de facturació en curs, de manera que continua activa fins que aquest període acaba. Gestiona la subscripció des del compte que la va comprar. Les subscripcions d’altres productes tenen les seves pròpies condicions.',
+    },
+    billingHelp: {
+      q: 'On puc obtenir ajuda amb la facturació?',
+      a: 'Comença per la pàgina de facturació del producte que has comprat, on podràs identificar el pla i el compte implicats. Si encara necessites ajuda, visita el [centre d’ajuda](help).',
+    },
+    compareInference: {
+      q: 'On puc comparar els preus d’inferència d’IA?',
+      a: 'La [pàgina de preus d’inferència](aiPricing) llista els preus d’ús i les unitats de cada model. Fes-la servir per comparar els models que penses cridar; els plans de crèdits del compte no són una tarifa per model.',
+    },
+    dedicatedInference: {
+      q: 'I si la meva organització necessita capacitat d’inferència dedicada?',
+      a: 'La inferència dedicada és una oferta a part. [Parla amb vendes](sales) sobre la teva càrrega de treball, els requisits de capacitat i les necessitats de desplegament.',
+    },
+    familySize: {
+      q: 'Quantes persones inclou Family?',
+      a: 'Un pla Family cobreix fins a {count} persones en total, inclosa la persona que l’organitza. El preu és per a tota la família, no per persona. Crear una família o unir-s’hi continua sent gratuït.',
+    },
+    familyAllowance: {
+      q: 'Tothom rep l’assignació de crèdits que es mostra?',
+      a: 'L’assignació que es mostra és un únic fons mensual compartit per la família, no una assignació separada per a cada membre. La facturació anual canvia el calendari de pagament; els crèdits continuen renovant-se cada mes.',
+    },
+    familyPrivacy: {
+      q: 'La meva família pot veure les meves converses o fitxers?',
+      a: 'Compartir un pla no comparteix el teu compte privat, les converses ni els fitxers. Formar part d’una família és independent del permís per accedir al contingut d’una altra persona.',
+    },
+    familyMultiple: {
+      q: 'Què passa si pertanyo a més d’una família?',
+      a: 'Oxy admet que formis part de diverses famílies. Una subscripció Family pertany a la família per a la qual es va comprar; pertànyer a diverses famílies no multiplica l’assignació de crèdits d’aquesta subscripció.',
+    },
+    familyReady: {
+      q: 'Els avantatges de Family ja es poden activar?',
+      a: 'Els grups familiars ja existeixen a Oxy. Encara cal connectar-hi la facturació i els avantatges de les subscripcions compartides. Aquí pots comparar els plans Family; l’activació s’oferirà a Oxy Accounts quan sigui possible.',
+    },
+    creatorWho: {
+      q: 'A qui va dirigit el pla per a creadors?',
+      a: 'Els plans Go, Pro, Max i Ultra per a creadors són per a qui crea i comparteix amb Oxy. Compara les eines de publicació, les estadístiques, la generació d’imatges i de vídeo i l’ús d’IA per triar el teu pla.',
+    },
+    creatorBilling: {
+      q: 'Com es factura el pla per a creadors?',
+      a: 'Tria la facturació mensual o estalvia un {discount} amb la facturació anual. La vista anual mostra l’equivalent mensual i l’import complet que es cobra per a l’any. Les assignacions de crèdits es renoven cada mes, fins i tot si pagues anualment.',
+    },
+    creatorDiscount: {
+      q: 'Quin descompte en crèdits inclou el pla per a creadors?',
+      a: 'Els descomptes en paquets de crèdits per a creadors són {discounts}. Aquests descomptes s’apliquen als crèdits addicionals que compris a sobre dels crèdits mensuals inclosos al teu pla.',
+    },
+    businessWho: {
+      q: 'A qui va dirigit el pla per a empreses?',
+      a: 'Els plans Go, Pro, Max i Ultra per a empreses són per a organitzacions que treballen amb Oxy. Compara els preus mensuals o anuals i els descomptes en crèdits que hi ha més amunt per triar el teu pla.',
+    },
+    businessBilling: {
+      q: 'Com es factura el pla per a empreses?',
+      a: 'Tria la facturació mensual o estalvia un {discount} amb la facturació anual. La vista anual mostra l’equivalent mensual i l’import complet que es cobra per a l’any. Les assignacions de crèdits es renoven cada mes, fins i tot si pagues anualment.',
+    },
+    businessApps: {
+      q: 'El pla per a empreses inclou tant Mercaria com Homiio?',
+      a: 'El pla per a empreses combina Alia, Mention i Inbosh amb una app per al teu negoci: tria Mercaria per vendre productes o Homiio per a l’habitatge. S’inclou una sola opció per a l’equip, no totes dues. La graella de plans mostra les dues opcions juntes; l’activació de la subscripció es gestiona a Oxy Accounts.',
+    },
+    businessSeats: {
+      q: 'Com funcionen la quota base i els usuaris?',
+      a: 'El total és la quota base de l’equip més el preu per usuari multiplicat pel nombre de membres. Cada membre necessita una plaça de pagament; les places no estan incloses a la quota base. Per exemple, el pla Go per a empreses amb cinc membres costa {example} al mes, amb l’IVA inclòs. La facturació anual estalvia un {discount} tant en la quota base com en les places. Els crèdits mensuals també es calculen com una assignació base més l’assignació de cada plaça activa, compartida per l’equip.',
+    },
+    businessDiscount: {
+      q: 'Quin descompte en crèdits inclou el pla per a empreses?',
+      a: 'Els descomptes en paquets de crèdits per a empreses són {discounts}. Aquests descomptes s’apliquen als crèdits addicionals que compris a sobre dels crèdits mensuals inclosos al teu pla.',
+    },
+    usageEverywhere: {
+      q: 'Puc fer servir els meus crèdits a Alia i mitjançant l’API?',
+      a: 'Sí. Els crèdits cobreixen l’ús d’IA a Alia i les crides a l’API d’Oxy. Tots dos consumeixen de l’assignació de crèdits disponible del compte que s’estigui fent servir.',
     },
   },
 };

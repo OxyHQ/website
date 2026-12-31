@@ -140,6 +140,37 @@ const id: Translations = {
     appStorage: 'Satu ruang bersama di aplikasi yang kompatibel',
     storageBreakdown: 'Rincian penyimpanan',
     storagePerSeat: '{amount} per anggota',
+    oneH1: 'Paket dan harga Oxy One',
+    seoDescription:
+      'Bandingkan paket Oxy One dari Free hingga Ultra: langganan aplikasi, penyimpanan bersama, dan kuota kredit bulanan. Harga sudah termasuk PPN. Verifikasi tidak pernah dijual.',
+    creator: 'Kreator',
+    business: 'Bisnis',
+    comparePlans: 'Bandingkan paket Oxy One',
+    planNames: 'Nama paket',
+    createAccount: 'Buat akun',
+    creditPacksOff: 'Diskon {discount} untuk paket kredit',
+    standardCreditPricing: 'Harga kredit standar',
+    featureTopUp: 'Isi ulang kredit saat Anda membutuhkannya',
+    featureBundle: 'Langganan aplikasi dalam satu bundel',
+    featureCredits: 'Kredit untuk Alia dan API Oxy',
+    groupTeamBilling: 'Penagihan tim',
+    teamBaseFee: 'Biaya dasar tim',
+    teamSeats: 'Pengguna untuk tim Anda',
+    groupAppSubscriptions: 'Langganan aplikasi',
+    includedSubscription: 'Langganan yang termasuk',
+    businessApp: 'Aplikasi bisnis',
+    groupCredits: 'Kredit',
+    monthlyAllowance: 'Kuota bulanan',
+    sharedAllowance: 'Kuota bersama',
+    allowanceBreakdown: 'Rincian kuota',
+    extraCreditDiscount: 'Diskon kredit tambahan',
+    standardPricingNoDiscount: '{discount} · Harga standar',
+    aiApiUsage: 'Penggunaan AI dan API',
+    topUpAsNeeded: 'Isi ulang kredit sesuai kebutuhan',
+    shareAllowance: 'Bagikan kuota kredit bulanan',
+    allowanceRenewal: 'Pembaruan kuota',
+    noMonthlyAllowance: 'Tanpa kuota bulanan dari bundel',
+    renewsMonthly: 'Setiap bulan, termasuk pada penagihan tahunan',
   },
   bloom: {
     languageTitle: 'Tulis antarmuka sebagai rantai.',
@@ -885,6 +916,9 @@ const id: Translations = {
     faqBillingQuestion: 'Di mana saya mengelola penagihan?',
     faqBillingAnswer:
       'Kelola Oxy One dan pembayaran pribadi di Oxy Accounts. Tinjau kredit dan penggunaan pengembang di Oxy Console. Halaman pembayaran akun menampilkan penawaran dan ketentuan yang tersedia.',
+    pricingPageSeoTitle: 'Harga Oxy: Oxy One, kredit, dan inferensi | Oxy',
+    pricingH1: 'Harga Oxy',
+    vatIncludedLabel: 'Termasuk PPN',
   },
 
   store: {
@@ -1314,6 +1348,277 @@ const id: Translations = {
       changelog: {
         title: 'Catatan perubahan',
         description: 'Ikuti semua rilis dan fitur baru.',
+      },
+    },
+  },
+  pricing: {
+    seoTitle: 'Harga',
+    seoDescription:
+      'Harga Oxy. Aplikasi Oxy gratis dan source-available (kode publik). Paket menambahkan kredit bulanan untuk penggunaan API di akun Oxy Anda: mulai dengan 1.000 kredit gratis.',
+    oneSeoTitle: 'Harga Oxy One: paket Go, Pro, Max, dan Ultra | Oxy',
+    heading: 'Harga yang tumbuh bersama Anda.',
+    subheading:
+      'Sebagian besar Oxy gratis dan source-available (kode publik). Paket berbayar menambahkan hosting, dukungan, dan fitur tim.',
+    annual: 'Tahunan',
+    monthly: 'Bulanan',
+    saveAnnual: 'Hemat dengan paket tahunan',
+    perMonth: 'per bulan',
+    perYear: 'per tahun',
+    billedAnnually: 'ditagih tahunan',
+    custom: 'Khusus',
+    contactSales: 'Hubungi penjualan',
+    mostPopular: 'Paling populer',
+    creditsPerMonth: 'kredit / bulan',
+    tierCommunity: 'Komunitas',
+    tierContributor: 'Kontributor',
+    tierOrganization: 'Organisasi',
+    tierEnterprise: 'Enterprise',
+    faqHeading: 'Pertanyaan yang sering diajukan',
+    compareHeading: 'Bandingkan paket',
+    chooseYourPlan: 'Pilih paket Anda',
+    tierFree: 'Gratis',
+    tierPlus: 'Plus',
+    tierPro: 'Pro',
+  },
+  oneFaq: {
+    groups: {
+      gettingStarted: 'Memulai',
+      creditsDiscounts: 'Kredit & diskon',
+      purchasesAccount: 'Pembelian & pengelolaan akun',
+      aiProducts: 'AI & produk lainnya',
+      family: 'Oxy One untuk keluarga Anda',
+      creators: 'Oxy One untuk kreator',
+      businesses: 'Oxy One untuk bisnis',
+      purchasesSupport: 'Pembelian & dukungan',
+      dedicated: 'Infrastruktur khusus',
+      oxyOne: 'Oxy One',
+    },
+    canUseFree: {
+      q: 'Bisakah saya menggunakan Oxy tanpa paket berbayar?',
+      a: 'Bisa. Paket Pribadi mencakup Free, Go, Pro, Max, dan Ultra. Bisnis memiliki paket Go, Pro, Max, dan Ultra tersendiri, dan Kreator tersedia secara terpisah. Aplikasi Oxy gratis digunakan dan kode sumbernya publik (source-available), sehingga Anda bisa mulai tanpa memilih paket berbayar.',
+    },
+    freeAccount: {
+      q: 'Apa saja yang termasuk dalam akun gratis?',
+      a: 'Akun Oxy Anda dan aplikasi gratis, yang kode sumbernya publik (source-available), tersedia tanpa Oxy One. Kuota penggunaan gratis tiap aplikasi tetap berlaku, dan Anda bisa membeli kredit tambahan saat membutuhkannya. [Jelajahi aplikasi](apps) untuk menemukan alat yang ingin Anda gunakan.',
+    },
+    whichFirst: {
+      q: 'Pilihan mana yang sebaiknya saya lihat lebih dulu?',
+      a: 'Untuk manfaat di seluruh produk Oxy, mulailah dengan [Oxy One](one). Untuk membeli kredit Oxy secara terpisah, bandingkan pilihan di [Oxy Console](console). Jika Anda membangun dengan model AI, langsung buka [harga inferensi](aiPricing).',
+    },
+    whatIsOne: {
+      q: 'Apa itu Oxy One?',
+      a: 'Oxy One menggabungkan langganan aplikasi Oxy dalam satu paket, dengan kuota kredit bulanan untuk penggunaan AI dan API. Pilih Pribadi, Kreator, atau Bisnis sesuai aplikasi dan penggunaan yang Anda butuhkan.',
+    },
+    whatIncludes: {
+      q: 'Apa saja yang termasuk dalam Oxy One?',
+      a: 'Setiap paket Oxy One berbayar menggabungkan langganan aplikasi dan kuota kredit bulanan. Langganan aplikasi dan penggunaan yang termasuk bergantung pada paket Anda. Anda juga bisa berlangganan satu aplikasi secara terpisah jika hanya itu yang Anda butuhkan.',
+    },
+    cost: {
+      q: 'Berapa harga Oxy One, dan bisakah saya berlangganan?',
+      a: 'Lihat [penawaran Oxy One saat ini](one) untuk harga, ketentuan penagihan, dan ketersediaan pembelian. Penagihan tahunan menghemat {discount} dibandingkan dua belas pembayaran bulanan. Tampilan tahunan menunjukkan setara bulanan dan jumlah penuh yang ditagih untuk setahun. Kreator menawarkan Go, Pro, Max, dan Ultra, dengan penagihan bulanan dan tahunan.',
+    },
+    includesCredits: {
+      q: 'Apakah paket saya termasuk kredit?',
+      a: 'Ya. Paket Oxy One berbayar menyertakan kuota kredit bulanan. Aktivitas AI di aplikasi seperti Alia dan panggilan ke API Oxy menggunakan kredit. Anda bisa membeli kredit tambahan jika membutuhkan lebih dari kuota yang termasuk.',
+    },
+    creditsUsedFor: {
+      q: 'Untuk apa kredit digunakan?',
+      a: 'Kredit membayar penggunaan AI di aplikasi Oxy, termasuk Alia, serta panggilan ke API Oxy. Penggunaan mengurangi saldo Anda. Jumlah yang terpakai bergantung pada model dan pekerjaan yang dilakukan; satu kredit bukan sejumlah pesan yang tetap.',
+    },
+    runOut: {
+      q: 'Apa yang terjadi jika kredit saya habis?',
+      a: 'Penggunaan AI dan API yang memakai kredit berhenti saat saldo yang tersedia mencapai nol. Anda bisa mengisi ulang untuk melanjutkan, atau menunggu kuota berikutnya yang termasuk dalam paket. Kehabisan kredit tidak menghapus akun Anda atau manfaat aplikasi non-AI.',
+    },
+    appWithoutOne: {
+      q: 'Bisakah saya berlangganan satu aplikasi tanpa Oxy One?',
+      a: 'Bisa. Aplikasi Oxy dapat memiliki langganan tersendiri. Oxy One menggabungkan langganan aplikasi pilihan dalam satu paket, sehingga Anda bisa memilih paket aplikasi tersendiri atau bundel sesuai yang Anda gunakan.',
+    },
+    packPrices: {
+      q: 'Bagaimana paket saya memengaruhi harga paket kredit?',
+      a: 'Paket Anda menyertakan kredit bulanan. Jika membutuhkan lebih, Anda dapat membeli isi ulang. Diskon isi ulang Pribadi adalah {personal}. Diskon Bisnis adalah {business}. Diskon Kreator adalah {creator}. Diskon ini berlaku untuk pembelian kredit tambahan, di luar kuota bulanan Anda.',
+    },
+    addCredits: {
+      q: 'Bisakah saya menambah kredit tanpa langganan bulanan?',
+      a: 'Bisa. Anda dapat membeli kredit tanpa langganan Oxy One. Untuk penggunaan rutin, langganan menggabungkan kuota bulanan dengan manfaat aplikasi; isi ulang memberi penggunaan tambahan saat Anda membutuhkannya. Buka [penagihan akun](console) untuk melihat pilihan yang tersedia dan rincian pembayaran.',
+    },
+    whereToBuy: {
+      q: 'Di mana saya membeli atau mengelola paket?',
+      a: 'Kelola paket kredit Oxy di [Oxy Console](console). Untuk pembayaran akun pribadi dan Oxy One, gunakan [Oxy Accounts](accounts). Situs web ini membantu Anda membandingkan pilihan dan mengarahkan Anda ke halaman akun yang sesuai.',
+    },
+    cancel: {
+      q: 'Bisakah saya membatalkan paket kredit bulanan?',
+      a: 'Bisa. Pembatalan langganan kredit Oxy berlaku di akhir periode penagihan saat ini, sehingga langganan tetap aktif sampai periode itu berakhir. Kelola langganan melalui akun yang membelinya. Langganan produk lain memiliki ketentuannya sendiri.',
+    },
+    billingHelp: {
+      q: 'Di mana saya bisa mendapat bantuan soal penagihan?',
+      a: 'Mulailah dari halaman penagihan produk yang Anda beli, tempat Anda bisa mengetahui paket dan akun yang terkait. Jika masih membutuhkan bantuan, kunjungi [pusat bantuan](help).',
+    },
+    compareInference: {
+      q: 'Di mana saya bisa membandingkan harga inferensi AI?',
+      a: '[Halaman harga inferensi](aiPricing) mencantumkan harga penggunaan dan satuan untuk tiap model. Gunakan halaman itu untuk membandingkan model yang ingin Anda panggil; paket kredit akun bukan daftar tarif per model.',
+    },
+    dedicatedInference: {
+      q: 'Bagaimana jika organisasi saya membutuhkan kapasitas inferensi khusus?',
+      a: 'Inferensi khusus adalah penawaran tersendiri. [Bicaralah dengan tim penjualan](sales) tentang beban kerja, kebutuhan kapasitas, dan kebutuhan penerapan Anda.',
+    },
+    familySize: {
+      q: 'Berapa orang yang termasuk dalam paket Keluarga?',
+      a: 'Satu paket Keluarga mencakup hingga {count} orang secara keseluruhan, termasuk pengelolanya. Harganya untuk seluruh keluarga, bukan per orang. Membuat atau bergabung dengan keluarga tetap gratis.',
+    },
+    familyAllowance: {
+      q: 'Apakah setiap orang mendapat kuota kredit yang ditampilkan?',
+      a: 'Kuota yang ditampilkan adalah satu kuota bulanan yang dibagi bersama oleh keluarga, bukan kuota terpisah untuk tiap anggota. Penagihan tahunan hanya mengubah jadwal pembayaran; kredit tetap diperbarui setiap bulan.',
+    },
+    familyPrivacy: {
+      q: 'Bisakah keluarga saya melihat percakapan atau file saya?',
+      a: 'Berbagi paket tidak berarti berbagi akun pribadi, percakapan, atau file Anda. Keanggotaan keluarga terpisah dari izin untuk mengakses konten orang lain.',
+    },
+    familyMultiple: {
+      q: 'Bagaimana jika saya tergabung dalam lebih dari satu keluarga?',
+      a: 'Oxy mendukung keanggotaan di beberapa keluarga. Langganan Keluarga menjadi milik keluarga yang dibelikan; tergabung dalam beberapa keluarga tidak melipatgandakan kuota kredit langganan tersebut.',
+    },
+    familyReady: {
+      q: 'Apakah manfaat Keluarga siap diaktifkan?',
+      a: 'Grup keluarga sudah ada di Oxy. Penagihan dan manfaat langganan bersama masih perlu dihubungkan. Anda bisa membandingkan paket Keluarga di sini; aktivasi akan ditawarkan di Oxy Accounts saat sudah didukung.',
+    },
+    creatorWho: {
+      q: 'Untuk siapa paket Kreator?',
+      a: 'Kreator Go, Pro, Max, dan Ultra ditujukan bagi orang yang berkarya dan berbagi dengan Oxy. Bandingkan alat penerbitan, analitik, pembuatan gambar dan video, serta penggunaan AI untuk memilih paket Anda.',
+    },
+    creatorBilling: {
+      q: 'Bagaimana penagihan Kreator?',
+      a: 'Pilih penagihan bulanan atau hemat {discount} dengan penagihan tahunan. Tampilan tahunan menunjukkan setara bulanan dan jumlah penuh yang ditagih untuk setahun. Kuota kredit diperbarui setiap bulan meskipun Anda membayar tahunan.',
+    },
+    creatorDiscount: {
+      q: 'Diskon kredit apa yang termasuk dalam Kreator?',
+      a: 'Diskon paket kredit Kreator adalah {discounts}. Diskon ini berlaku untuk kredit tambahan yang dibeli di luar kredit bulanan yang termasuk dalam paket Anda.',
+    },
+    businessWho: {
+      q: 'Untuk siapa paket Bisnis?',
+      a: 'Bisnis Go, Pro, Max, dan Ultra ditujukan bagi organisasi yang bekerja dengan Oxy. Bandingkan harga bulanan atau tahunan dan diskon kredit di atas untuk memilih paket Anda.',
+    },
+    businessBilling: {
+      q: 'Bagaimana penagihan Bisnis?',
+      a: 'Pilih penagihan bulanan atau hemat {discount} dengan penagihan tahunan. Tampilan tahunan menunjukkan setara bulanan dan jumlah penuh yang ditagih untuk setahun. Kuota kredit diperbarui setiap bulan meskipun Anda membayar tahunan.',
+    },
+    businessApps: {
+      q: 'Apakah Bisnis mencakup Mercaria dan Homiio sekaligus?',
+      a: 'Bisnis menggabungkan Alia, Mention, dan Inbosh dengan satu aplikasi untuk bisnis Anda: pilih Mercaria untuk menjual produk atau Homiio untuk perumahan. Satu pilihan termasuk untuk tim, bukan keduanya. Kisi paket menampilkan kedua pilihan bersamaan; aktivasi langganan dikelola di Oxy Accounts.',
+    },
+    businessSeats: {
+      q: 'Bagaimana cara kerja biaya dasar dan lisensi pengguna?',
+      a: 'Total Anda adalah biaya dasar tim ditambah harga per pengguna dikalikan jumlah anggota. Setiap anggota memerlukan lisensi berbayar; lisensi tidak termasuk dalam biaya dasar. Misalnya, Bisnis Go dengan lima anggota berharga {example} per bulan, sudah termasuk PPN. Penagihan tahunan menghemat {discount} untuk biaya dasar maupun lisensi. Kredit bulanan juga dihitung sebagai kuota dasar ditambah kuota untuk setiap lisensi aktif, dan dibagi bersama oleh tim.',
+    },
+    businessDiscount: {
+      q: 'Diskon kredit apa yang termasuk dalam Bisnis?',
+      a: 'Diskon paket kredit Bisnis adalah {discounts}. Diskon ini berlaku untuk kredit tambahan yang dibeli di luar kredit bulanan yang termasuk dalam paket Anda.',
+    },
+    usageEverywhere: {
+      q: 'Bisakah saya memakai kredit di Alia dan lewat API?',
+      a: 'Bisa. Kredit mencakup penggunaan AI di Alia dan panggilan ke API Oxy. Keduanya menggunakan kuota kredit yang tersedia pada akun yang sedang dipakai.',
+    },
+  },
+  oneSchedule: {
+    title: 'Harga dan fitur paket',
+    mention: {
+      what: '**Apa itu.** Mention Plus (“**Plus**”) adalah langganan berbayar untuk Mention. Semua hal lain di Mention, termasuk profil Anda, federasi, postingan multibahasa, dan Deck, serta penghitung publik pada setiap postingan (suka, balasan, dan boost), tetap gratis.',
+      price:
+        '**Harga.** Pada tanggal Ketentuan ini, harga standarnya adalah **US$5,99 per bulan atau US$57,50 per tahun**, termasuk PPN dan pajak lain yang berlaku, sebagaimana dijelaskan di bagian 11.2.',
+      includes:
+        '**Yang termasuk dalam Plus.** Plus mencakup: (a) wawasan lanjutan, yaitu statistik terperinci tentang postingan dan audiens Anda; (b) postingan terjadwal; (c) pengeditan postingan, dengan batas waktu yang ditampilkan di aplikasi; dan (d) video yang lebih panjang, hingga batas yang ditampilkan di aplikasi. Apa saja yang termasuk dalam setiap paket ditampilkan di aplikasi sebelum Anda membeli. Kami dapat menambahkan fitur ke Plus. Kami juga dapat memindahkan suatu fitur dari Free ke Plus, dan kami akan mengumumkannya secara publik. Memindahkan fitur tidak pernah mengubah apa yang telah Anda bayar selama periode berbayar Anda saat ini.',
+    },
+    allo: {
+      what: '**Apa itu.** Allo Plus memungkinkan Anda mengunggah foto dan video dalam kualitas asli. Kualitas unggahan Standar dan HD tetap gratis untuk semua orang. Semua hal lain di Allo tetap gratis.',
+      price:
+        '**Harga.** Pada tanggal Ketentuan ini, harganya adalah **US$2,99 per bulan**, termasuk PPN dan pajak lain yang berlaku, sebagaimana dijelaskan di bagian 11.2.',
+    },
+    one: {
+      free: '**Free.** Anda dapat menggunakan Oxy dan fitur gratis dari setiap aplikasi tanpa paket Oxy One berbayar. Baris Free bukan kontrak berbayar: paket ini memiliki penyimpanan bersama sebesar 2 GB, tanpa kuota kredit bulanan Oxy One, dan Anda dapat membeli kredit tambahan dengan harga standar.',
+      plansHeading: 'Paket dan harga',
+      priceTax:
+        '**Harga dan pajak.** Pada tanggal Ketentuan ini, harga standar di bawah dinyatakan dalam dolar AS dan **sudah termasuk PPN dan pajak lain yang berlaku**, sebagaimana dijelaskan di bagian 11.2. Jumlah yang berlaku untuk Anda adalah total yang ditampilkan saat pembayaran. Tidak ada masa uji coba gratis. Anda dapat membayar bulanan atau tahunan. Penagihan tahunan 20% lebih murah daripada dua belas pembayaran bulanan, dibulatkan ke sen terdekat.',
+      personal:
+        '**Pribadi (individu).** Go mencakup Alia Go, Mention Plus, Noted+, dan Homiio Plus. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus, serta masing-masing mencakup Alia Pro, Alia Max, atau Alia Ultra. Free tidak mencakup satu pun langganan tersebut.',
+      family:
+        '**Pribadi (Family).** Paket Family untuk hingga 6 orang. Setiap orang tetap memiliki akunnya sendiri. Kuota kredit dan kumpulan penyimpanan dibagi bersama. Langganan aplikasinya sama dengan paket Pribadi individu yang bernama sama. Harga di bawah adalah total untuk keluarga, bukan harga per orang. Orang yang membeli paket adalah pihak yang membuat kontrak dan dapat membatalkan atau menarik diri untuk seluruh paket.',
+      creator:
+        '**Creator.** Paket Creator mencakup Alia (Go, Pro, Max, atau Ultra, sesuai nama paket), Mention Plus, Noted+, dan Mercaria Creator. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus. Paket ini tidak mencakup Homiio Plus.',
+      business:
+        '**Business.** Paket Business ditagihkan ke sebuah organisasi: satu biaya dasar ditambah satu lisensi berbayar untuk setiap anggota (minimal satu). Penyimpanan dan kuota kredit bulanan merupakan kumpulan tim (jumlah dasar ditambah jumlah per lisensi untuk setiap lisensi berbayar). Langganan aplikasi yang termasuk adalah Alia (sesuai nama paket), Mention Plus, Noted+, dan, pada Pro, Max, dan Ultra, Inbosh Plus dan Clarity Plus. Organisasi juga memilih salah satu dari Mercaria atau Homiio Plus. Pada Go, opsi Mercaria adalah Mercaria Go; pada Pro dan Max adalah Mercaria Plus; pada Ultra adalah Mercaria Ultra. Homiio Plus ditawarkan di setiap paket Business berbayar.',
+      annual:
+        'Penagihan tahunan memberi diskon 20% untuk harga dasar maupun harga per lisensi: Go US$374,40 ditambah US$86,40 per lisensi per tahun; Pro US$959,90 ditambah US$182,40; Max US$1.910,40 ditambah US$278,40; Ultra US$5.750,40 ditambah US$470,40.',
+      boost:
+        '**Kuota Boost Business.** Setiap paket Business berbayar menyertakan Boost senilai US$50 per bulan (atau setara yang ditampilkan saat pembayaran dalam mata uang Anda), yang dapat dipakai akun Mention organisasi untuk postingan yang mereka pilih. Kuota ini diperbarui setiap bulan, termasuk pada penagihan tahunan, tidak terakumulasi, tidak memiliki nilai tunai, tidak dapat dipindahtangankan atau ditukar dengan uang, dan tidak dikembalikan saat paket berakhir, selain untuk penarikan diri dan hak hukum Anda. Boost yang dibayar dengannya mengikuti [bagian 23.6](termsBoost). Mention tidak menambahkan label pada postingan yang di-boost. Jika sebuah postingan mempromosikan barang, jasa, atau merek milik organisasi itu sendiri, organisasi harus menjelaskan dalam postingan itu sendiri bahwa postingan tersebut adalah iklan, sebagaimana diwajibkan hukum periklanan dan perlindungan konsumen, dan bertanggung jawab untuk melakukannya.',
+    },
+    tables: {
+      personal: {
+        label: 'Pribadi (individu)',
+        columns: [
+          'Paket',
+          'Bulanan',
+          'Tahunan',
+          'Penyimpanan',
+          'Kredit per bulan',
+          'Diskon kredit tambahan',
+        ],
+        rows: [
+          ['Free', 'US$0', '—', '2 GB', '—', '0%'],
+          ['Go', 'US$15', 'US$144', '20 GB', '4.000', '5%'],
+          ['Pro', 'US$29,99', 'US$287,90', '100 GB', '10.000', '10%'],
+          ['Max', 'US$99', 'US$950,40', '500 GB', '50.000', '15%'],
+          ['Ultra', 'US$400', 'US$3.840', '2 TB', '200.000', '20%'],
+        ],
+      },
+      family: {
+        label: 'Pribadi (Family)',
+        columns: [
+          'Paket',
+          'Bulanan',
+          'Tahunan',
+          'Penyimpanan',
+          'Kredit per bulan',
+          'Diskon kredit tambahan',
+        ],
+        rows: [
+          ['Go', 'US$25', 'US$240', '40 GB', '8.000', '5%'],
+          ['Pro', 'US$49', 'US$470,40', '200 GB', '20.000', '10%'],
+          ['Max', 'US$169', 'US$1.622,40', '1 TB', '100.000', '15%'],
+          ['Ultra', 'US$599', 'US$5.750,40', '4 TB', '300.000', '20%'],
+        ],
+      },
+      creator: {
+        label: 'Creator',
+        columns: [
+          'Paket',
+          'Bulanan',
+          'Tahunan',
+          'Penyimpanan',
+          'Kredit per bulan',
+          'Diskon kredit tambahan',
+        ],
+        rows: [
+          ['Go', 'US$29', 'US$278,40', '20 GB', '10.000', '10%'],
+          ['Pro', 'US$69', 'US$662,40', '100 GB', '25.000', '15%'],
+          ['Max', 'US$149', 'US$1.430,40', '500 GB', '60.000', '20%'],
+          ['Ultra', 'US$499', 'US$4.790,40', '2 TB', '250.000', '25%'],
+        ],
+      },
+      business: {
+        label: 'Business',
+        columns: [
+          'Paket',
+          'Dasar per bulan',
+          'Per lisensi per bulan',
+          'Penyimpanan dasar + per lisensi',
+          'Kredit dasar + per lisensi per bulan',
+          'Diskon kredit tambahan',
+        ],
+        rows: [
+          ['Go', 'US$39', 'US$9', '20 GB + 5 GB', '8.000 + 2.000', '15%'],
+          ['Pro', 'US$99,99', 'US$19', '100 GB + 10 GB', '25.000 + 5.000', '25%'],
+          ['Max', 'US$199', 'US$29', '500 GB + 25 GB', '60.000 + 8.000', '30%'],
+          ['Ultra', 'US$599', 'US$49', '2 TB + 50 GB', '200.000 + 15.000', '35%'],
+        ],
       },
     },
   },

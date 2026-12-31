@@ -113,6 +113,37 @@ const pt = {
     appStorage: 'Um espaço compartilhado entre os apps compatíveis',
     storageBreakdown: 'Detalhes do armazenamento',
     storagePerSeat: '{amount} por membro',
+    oneH1: 'Planos e preços do Oxy One',
+    seoDescription:
+      'Compare os planos do Oxy One, do Free ao Ultra: assinaturas de apps, armazenamento compartilhado e uma cota mensal de créditos. Os preços incluem IVA. A verificação nunca está à venda.',
+    creator: 'Criador',
+    business: 'Empresarial',
+    comparePlans: 'Compare os planos do Oxy One',
+    planNames: 'Nomes dos planos',
+    createAccount: 'Criar uma conta',
+    creditPacksOff: '{discount} de desconto em pacotes de créditos',
+    standardCreditPricing: 'Preço padrão dos créditos',
+    featureTopUp: 'Recarregue créditos quando precisar',
+    featureBundle: 'Assinaturas de apps em um único pacote',
+    featureCredits: 'Créditos para a Alia e a API da Oxy',
+    groupTeamBilling: 'Cobrança da equipe',
+    teamBaseFee: 'Tarifa base da equipe',
+    teamSeats: 'Licenças para sua equipe',
+    groupAppSubscriptions: 'Assinaturas de apps',
+    includedSubscription: 'Assinatura incluída',
+    businessApp: 'App para empresas',
+    groupCredits: 'Créditos',
+    monthlyAllowance: 'Cota mensal',
+    sharedAllowance: 'Cota compartilhada',
+    allowanceBreakdown: 'Detalhes da cota',
+    extraCreditDiscount: 'Desconto em créditos extras',
+    standardPricingNoDiscount: '{discount} · Preço padrão',
+    aiApiUsage: 'Uso de IA e da API',
+    topUpAsNeeded: 'Recarregue créditos conforme a necessidade',
+    shareAllowance: 'Compartilhe a cota mensal de créditos',
+    allowanceRenewal: 'Renovação da cota',
+    noMonthlyAllowance: 'Sem cota mensal no pacote',
+    renewsMonthly: 'Todos os meses, inclusive com pagamento anual',
   },
 
   bloom: {
@@ -571,15 +602,16 @@ const pt = {
     mostPopular: 'Mais popular',
     creditsPerMonth: 'créditos / mês',
     tierCommunity: 'Comunidade',
-    tierContributor: 'Contributor',
+    tierContributor: 'Colaborador',
     tierOrganization: 'Organização',
     tierFree: 'Grátis',
     tierPlus: 'Plus',
     tierPro: 'Pro',
-    tierEnterprise: 'Enterprise',
+    tierEnterprise: 'Corporativo',
     faqHeading: 'Perguntas frequentes',
     compareHeading: 'Comparar planos',
     chooseYourPlan: 'Escolha o seu plano',
+    oneSeoTitle: 'Preços do Oxy One: planos Go, Pro, Max e Ultra | Oxy',
   },
   help: {
     feedbackThanks: 'Obrigado pelo seu feedback.',
@@ -1285,6 +1317,9 @@ const pt = {
     faqBillingQuestion: 'Onde gerencio a cobrança?',
     faqBillingAnswer:
       'Gerencie o Oxy One e pagamentos pessoais no Oxy Accounts. Consulte créditos e uso para desenvolvedores no Oxy Console. O checkout da sua conta mostra as ofertas e condições disponíveis.',
+    pricingPageSeoTitle: 'Preços da Oxy: Oxy One, créditos e inferência | Oxy',
+    pricingH1: 'Preços da Oxy',
+    vatIncludedLabel: 'IVA incluído',
   },
 
   store: {
@@ -1716,6 +1751,248 @@ const pt = {
       changelog: {
         title: 'Registo de alterações',
         description: 'Acompanhe todas as versões e novas funcionalidades.',
+      },
+    },
+  },
+  oneFaq: {
+    groups: {
+      gettingStarted: 'Primeiros passos',
+      oxyOne: 'Oxy One',
+      creditsDiscounts: 'Créditos e descontos',
+      purchasesAccount: 'Compras e gerenciamento da conta',
+      aiProducts: 'IA e outros produtos',
+      family: 'Oxy One para sua família',
+      creators: 'Oxy One para criadores',
+      businesses: 'Oxy One para empresas',
+      purchasesSupport: 'Compras e suporte',
+      dedicated: 'Infraestrutura dedicada',
+    },
+    canUseFree: {
+      q: 'Posso usar a Oxy sem um plano pago?',
+      a: 'Sim. Os planos Pessoais incluem Free, Go, Pro, Max e Ultra. O plano Empresarial tem seus próprios Go, Pro, Max e Ultra, e o plano Criador está disponível à parte. Os apps da Oxy são gratuitos e seu código-fonte é público (source-available), então você pode começar sem escolher um plano pago.',
+    },
+    freeAccount: {
+      q: 'O que vem com uma conta gratuita?',
+      a: 'Sua conta Oxy e os apps gratuitos, cujo código-fonte é público (source-available), estão disponíveis sem o Oxy One. A cota de uso gratuito de cada app continua valendo, e você pode comprar créditos extras quando precisar. [Explore os apps](apps) para encontrar as ferramentas que quer usar.',
+    },
+    whichFirst: {
+      q: 'Qual opção devo ver primeiro?',
+      a: 'Para ter benefícios em todos os produtos da Oxy, comece pelo [Oxy One](one). Para comprar créditos da Oxy separadamente, compare as opções no [Oxy Console](console). Se você está criando com modelos de IA, vá direto aos [preços de inferência](aiPricing).',
+    },
+    whatIsOne: {
+      q: 'O que é o Oxy One?',
+      a: 'O Oxy One reúne assinaturas dos apps da Oxy em um único plano, com uma cota mensal de créditos para uso de IA e da API. Escolha Pessoal, Criador ou Empresarial de acordo com os apps e o uso de que você precisa.',
+    },
+    whatIncludes: {
+      q: 'O que o Oxy One inclui?',
+      a: 'Cada plano pago do Oxy One combina assinaturas de apps e uma cota mensal de créditos. As assinaturas de apps e o uso incluídos dependem do seu plano. Você também pode assinar um app separadamente, se for só disso que precisa.',
+    },
+    cost: {
+      q: 'Quanto custa o Oxy One e posso assinar?',
+      a: 'Consulte a [oferta atual do Oxy One](one) para ver o preço, as condições de cobrança e a disponibilidade de compra. O pagamento anual economiza {discount} em comparação com doze pagamentos mensais. A visão anual mostra o equivalente mensal e o valor total cobrado pelo ano. O plano Criador oferece Go, Pro, Max e Ultra, com cobrança mensal e anual.',
+    },
+    includesCredits: {
+      q: 'Meu plano inclui créditos?',
+      a: 'Sim. Os planos pagos do Oxy One incluem uma cota mensal de créditos. A atividade de IA em apps como a Alia e as chamadas à API da Oxy consomem créditos. Você pode comprar créditos extras se precisar de mais do que a cota incluída.',
+    },
+    creditsUsedFor: {
+      q: 'Para que servem os créditos?',
+      a: 'Os créditos pagam o uso de IA nos apps da Oxy, incluindo a Alia, e as chamadas à API da Oxy. O uso reduz o seu saldo. A quantidade consumida depende do modelo e do trabalho realizado; um crédito não equivale a um número fixo de mensagens.',
+    },
+    runOut: {
+      q: 'O que acontece quando meus créditos acabam?',
+      a: 'O uso de IA e da API que consome créditos é interrompido quando o saldo disponível chega a zero. Você pode recarregar para continuar ou esperar a próxima cota incluída. Ficar sem créditos não remove sua conta nem os benefícios dos apps que não usam IA.',
+    },
+    appWithoutOne: {
+      q: 'Posso assinar um app sem o Oxy One?',
+      a: 'Sim. Os apps da Oxy podem ter assinaturas próprias. O Oxy One combina assinaturas de apps selecionados em um único pacote, então você pode escolher o plano de um app individual ou um pacote, de acordo com o que usa.',
+    },
+    packPrices: {
+      q: 'Como meu plano afeta os preços dos pacotes de créditos?',
+      a: 'Seu plano inclui créditos mensais. Se precisar de mais, você pode comprar uma recarga. Os descontos de recarga do plano Pessoal são {personal}. Os descontos do plano Empresarial são {business}. Os descontos do plano Criador são {creator}. Esses descontos se aplicam à compra de créditos extras, além da sua cota mensal.',
+    },
+    addCredits: {
+      q: 'Posso adicionar créditos sem uma assinatura mensal?',
+      a: 'Sim. Você pode comprar créditos sem uma assinatura do Oxy One. Para um uso regular, a assinatura combina uma cota mensal com benefícios nos apps; as recargas oferecem uso extra quando você precisar. Abra a [cobrança da conta](console) para ver as opções disponíveis e os detalhes do pagamento.',
+    },
+    whereToBuy: {
+      q: 'Onde compro ou gerencio um plano?',
+      a: 'Gerencie os planos de créditos da Oxy no [Oxy Console](console). Para pagamentos da conta pessoal e o Oxy One, use o [Oxy Accounts](accounts). Este site ajuda você a comparar as opções e leva à página da conta adequada.',
+    },
+    cancel: {
+      q: 'Posso cancelar um plano mensal de créditos?',
+      a: 'Sim. O cancelamento de uma assinatura de créditos da Oxy vigora no fim do período de cobrança atual, e ela continua ativa até esse período terminar. Gerencie a assinatura pela conta que a comprou. As assinaturas de outros produtos têm termos próprios.',
+    },
+    billingHelp: {
+      q: 'Onde posso obter ajuda com a cobrança?',
+      a: 'Comece pela página de cobrança do produto que você comprou, onde é possível identificar o plano e a conta envolvidos. Se ainda precisar de ajuda, visite a [central de ajuda](help).',
+    },
+    compareInference: {
+      q: 'Onde posso comparar os preços de inferência de IA?',
+      a: 'A [página de preços de inferência](aiPricing) lista os preços de uso e as unidades de cada modelo. Use-a para comparar os modelos que pretende chamar; os planos de créditos da conta não são uma tabela de tarifas por modelo.',
+    },
+    dedicatedInference: {
+      q: 'E se minha organização precisar de capacidade de inferência dedicada?',
+      a: 'A inferência dedicada é uma oferta à parte. [Fale com vendas](sales) sobre sua carga de trabalho, seus requisitos de capacidade e suas necessidades de implantação.',
+    },
+    familySize: {
+      q: 'Quantas pessoas o plano Família inclui?',
+      a: 'Um plano Família cobre até {count} pessoas no total, incluindo quem o organiza. O preço é para a família toda, não por pessoa. Criar ou entrar em uma família continua gratuito.',
+    },
+    familyAllowance: {
+      q: 'Todos recebem a cota de créditos exibida?',
+      a: 'A cota exibida é um único fundo mensal compartilhado pela família, não uma cota separada para cada membro. O pagamento anual muda apenas o calendário de cobrança; os créditos continuam sendo renovados todo mês.',
+    },
+    familyPrivacy: {
+      q: 'Minha família pode ver minhas conversas ou arquivos?',
+      a: 'Compartilhar um plano não compartilha sua conta privada, suas conversas nem seus arquivos. Fazer parte de uma família é diferente de ter permissão para acessar o conteúdo de outra pessoa.',
+    },
+    familyMultiple: {
+      q: 'E se eu pertencer a mais de uma família?',
+      a: 'A Oxy permite fazer parte de várias famílias. Uma assinatura Família pertence à família para a qual foi comprada; pertencer a várias famílias não multiplica a cota de créditos dessa assinatura.',
+    },
+    familyReady: {
+      q: 'Os benefícios do plano Família já podem ser ativados?',
+      a: 'Os grupos familiares já existem na Oxy. A cobrança e os benefícios de assinatura compartilhados ainda precisam ser conectados. Você pode comparar os planos Família aqui; a ativação será oferecida no Oxy Accounts quando houver suporte.',
+    },
+    creatorWho: {
+      q: 'Para quem é o plano Criador?',
+      a: 'Os planos Criador Go, Pro, Max e Ultra são para quem cria e compartilha com a Oxy. Compare as ferramentas de publicação, as análises, a geração de imagens e vídeos e o uso de IA para escolher seu plano.',
+    },
+    creatorBilling: {
+      q: 'Como é feita a cobrança do plano Criador?',
+      a: 'Escolha a cobrança mensal ou economize {discount} com o pagamento anual. A visão anual mostra o equivalente mensal e o valor total cobrado pelo ano. As cotas de créditos são renovadas todo mês, mesmo que você pague anualmente.',
+    },
+    creatorDiscount: {
+      q: 'Que desconto em créditos o plano Criador inclui?',
+      a: 'Os descontos em pacotes de créditos do plano Criador são {discounts}. Esses descontos se aplicam aos créditos extras comprados além dos créditos mensais incluídos no seu plano.',
+    },
+    businessWho: {
+      q: 'Para quem é o plano Empresarial?',
+      a: 'Os planos Empresarial Go, Pro, Max e Ultra são para organizações que trabalham com a Oxy. Compare os preços mensais ou anuais e os descontos em créditos acima para escolher seu plano.',
+    },
+    businessBilling: {
+      q: 'Como é feita a cobrança do plano Empresarial?',
+      a: 'Escolha a cobrança mensal ou economize {discount} com o pagamento anual. A visão anual mostra o equivalente mensal e o valor total cobrado pelo ano. As cotas de créditos são renovadas todo mês, mesmo que você pague anualmente.',
+    },
+    businessApps: {
+      q: 'O plano Empresarial inclui o Mercaria e o Homiio?',
+      a: 'O plano Empresarial combina Alia, Mention e Inbosh com um app para o seu negócio: escolha o Mercaria para vender produtos ou o Homiio para moradia. Uma escolha é incluída para a equipe, não as duas. A grade de planos mostra as duas opções juntas; a ativação da assinatura é gerenciada no Oxy Accounts.',
+    },
+    businessSeats: {
+      q: 'Como funcionam a tarifa base e as licenças?',
+      a: 'O total é a tarifa base da equipe mais o preço por licença multiplicado pelo número de membros. Todo membro precisa de uma licença paga; as licenças não estão incluídas na tarifa base. Por exemplo, o Empresarial Go com cinco membros custa {example} por mês, com IVA incluído. O pagamento anual economiza {discount} tanto na tarifa base quanto nas licenças. Os créditos mensais também são calculados como uma cota base mais a cota de cada licença ativa, compartilhada pela equipe.',
+    },
+    businessDiscount: {
+      q: 'Que desconto em créditos o plano Empresarial inclui?',
+      a: 'Os descontos em pacotes de créditos do plano Empresarial são {discounts}. Esses descontos se aplicam aos créditos extras comprados além dos créditos mensais incluídos no seu plano.',
+    },
+    usageEverywhere: {
+      q: 'Posso usar meus créditos na Alia e pela API?',
+      a: 'Sim. Os créditos cobrem o uso de IA na Alia e as chamadas à API da Oxy. Ambos descontam da cota de créditos disponível da conta em uso.',
+    },
+  },
+  oneSchedule: {
+    title: 'Preços e recursos dos planos',
+    mention: {
+      what: '**O que é.** O Mention Plus (“**Plus**”) é uma assinatura paga do Mention. Todo o resto do Mention, incluindo seu perfil, a federação, as publicações multilíngues e o Deck, e os contadores públicos de cada publicação (curtidas, respostas e boosts), continua gratuito.',
+      price:
+        '**Preço.** Na data destes Termos, o preço padrão é de **US$ 5,99 por mês ou US$ 57,50 por ano**, com IVA e os demais impostos aplicáveis, conforme explica a seção 11.2.',
+      includes:
+        '**O que o Plus inclui.** O Plus inclui: (a) insights avançados, as estatísticas detalhadas sobre suas publicações e seu público; (b) publicações agendadas; (c) edição de publicações, com o prazo exibido no app; e (d) vídeos mais longos, até o limite exibido no app. O que cada plano inclui é exibido no app antes da compra. Podemos adicionar recursos ao Plus. Também podemos passar um recurso do Free para o Plus, e anunciaremos isso publicamente. Mover um recurso nunca altera o que você já pagou durante o seu período pago em curso.',
+    },
+    allo: {
+      what: '**O que é.** O Allo Plus permite enviar fotos e vídeos em qualidade original. As qualidades de envio Padrão e HD continuam gratuitas para todos. Todo o resto do Allo continua gratuito.',
+      price:
+        '**Preço.** Na data destes Termos, o preço é de **US$ 2,99 por mês**, com IVA e os demais impostos aplicáveis, conforme explica a seção 11.2.',
+    },
+    one: {
+      free: '**Free.** Você pode usar a Oxy e os recursos gratuitos de cada app sem um plano pago do Oxy One. A linha Free não é um contrato pago: tem 2 GB de armazenamento compartilhado, não tem cota mensal de créditos do Oxy One, e você pode comprar créditos extras pelo preço padrão.',
+      plansHeading: 'Planos e preços',
+      priceTax:
+        '**Preço e impostos.** Na data destes Termos, os preços padrão abaixo estão em dólares americanos e **incluem IVA e os demais impostos aplicáveis**, conforme explica a seção 11.2. O valor que se aplica a você é o total exibido no checkout. Não há período de teste gratuito. Você pode pagar mensal ou anualmente. O pagamento anual custa 20% menos que doze pagamentos mensais, arredondado para o centavo mais próximo.',
+      personal:
+        '**Pessoal (individual).** O Go inclui Alia Go, Mention Plus, Noted+ e Homiio Plus. O Pro, o Max e o Ultra incluem também Inbosh Plus e Clarity Plus, e incluem Alia Pro, Alia Max ou Alia Ultra, respectivamente. O Free não inclui nenhuma dessas assinaturas.',
+      family:
+        '**Pessoal (Family).** Um plano Family é para até 6 pessoas. Cada pessoa mantém sua própria conta. A cota de créditos e o fundo de armazenamento são compartilhados. As assinaturas de apps são as mesmas do plano Pessoal individual de mesmo nome. Os preços abaixo são o total da família, não um preço por pessoa. A pessoa que comprou o plano é a parte contratante e pode cancelar ou desistir em relação a todo o plano.',
+      creator:
+        '**Creator.** Os planos Creator incluem Alia (Go, Pro, Max ou Ultra, conforme o nome do plano), Mention Plus, Noted+ e Mercaria Creator. O Pro, o Max e o Ultra incluem também Inbosh Plus e Clarity Plus. Não incluem o Homiio Plus.',
+      business:
+        '**Business.** Um plano Business é cobrado de uma organização: uma tarifa base mais uma licença paga para cada membro (no mínimo uma). O armazenamento e a cota mensal de créditos formam um fundo da equipe (o valor base mais o valor por licença para cada licença paga). As assinaturas de apps incluídas são Alia (conforme o nome do plano), Mention Plus, Noted+ e, no Pro, no Max e no Ultra, Inbosh Plus e Clarity Plus. A organização também escolhe uma entre Mercaria ou Homiio Plus. No Go, a opção do Mercaria é o Mercaria Go; no Pro e no Max, é o Mercaria Plus; no Ultra, é o Mercaria Ultra. O Homiio Plus é oferecido em todos os planos Business pagos.',
+      annual:
+        'O pagamento anual tem 20% de desconto tanto na tarifa base quanto no preço por licença: Go US$ 374,40 mais US$ 86,40 por licença ao ano; Pro US$ 959,90 mais US$ 182,40; Max US$ 1.910,40 mais US$ 278,40; Ultra US$ 5.750,40 mais US$ 470,40.',
+      boost:
+        '**Cota de Boost do Business.** Cada plano Business pago inclui Boost no valor de US$ 50 por mês (ou o equivalente exibido no checkout na sua moeda), que as contas do Mention da organização podem gastar nas publicações que escolherem. Ela é renovada todo mês, inclusive com pagamento anual, não é acumulada, não tem valor em dinheiro, não pode ser transferida nem trocada por dinheiro, e não é reembolsada quando o plano termina, exceto em caso de desistência e dos seus direitos legais. Os boosts pagos com ela seguem a [seção 23.6](termsBoost). O Mention não adiciona um rótulo às publicações impulsionadas. Quando uma publicação promove bens, serviços ou a marca da própria organização, a organização deve deixar claro na própria publicação que se trata de publicidade, como exigem a legislação de publicidade e de defesa do consumidor, e é responsável por fazê-lo.',
+    },
+    tables: {
+      personal: {
+        label: 'Pessoal (individual)',
+        columns: [
+          'Plano',
+          'Mensal',
+          'Anual',
+          'Armazenamento',
+          'Créditos por mês',
+          'Desconto em créditos extras',
+        ],
+        rows: [
+          ['Free', 'US$ 0', '—', '2 GB', '—', '0%'],
+          ['Go', 'US$ 15', 'US$ 144', '20 GB', '4.000', '5%'],
+          ['Pro', 'US$ 29,99', 'US$ 287,90', '100 GB', '10.000', '10%'],
+          ['Max', 'US$ 99', 'US$ 950,40', '500 GB', '50.000', '15%'],
+          ['Ultra', 'US$ 400', 'US$ 3.840', '2 TB', '200.000', '20%'],
+        ],
+      },
+      family: {
+        label: 'Pessoal (Family)',
+        columns: [
+          'Plano',
+          'Mensal',
+          'Anual',
+          'Armazenamento',
+          'Créditos por mês',
+          'Desconto em créditos extras',
+        ],
+        rows: [
+          ['Go', 'US$ 25', 'US$ 240', '40 GB', '8.000', '5%'],
+          ['Pro', 'US$ 49', 'US$ 470,40', '200 GB', '20.000', '10%'],
+          ['Max', 'US$ 169', 'US$ 1.622,40', '1 TB', '100.000', '15%'],
+          ['Ultra', 'US$ 599', 'US$ 5.750,40', '4 TB', '300.000', '20%'],
+        ],
+      },
+      creator: {
+        label: 'Creator',
+        columns: [
+          'Plano',
+          'Mensal',
+          'Anual',
+          'Armazenamento',
+          'Créditos por mês',
+          'Desconto em créditos extras',
+        ],
+        rows: [
+          ['Go', 'US$ 29', 'US$ 278,40', '20 GB', '10.000', '10%'],
+          ['Pro', 'US$ 69', 'US$ 662,40', '100 GB', '25.000', '15%'],
+          ['Max', 'US$ 149', 'US$ 1.430,40', '500 GB', '60.000', '20%'],
+          ['Ultra', 'US$ 499', 'US$ 4.790,40', '2 TB', '250.000', '25%'],
+        ],
+      },
+      business: {
+        label: 'Business',
+        columns: [
+          'Plano',
+          'Base por mês',
+          'Por licença por mês',
+          'Armazenamento base + por licença',
+          'Créditos base + por licença por mês',
+          'Desconto em créditos extras',
+        ],
+        rows: [
+          ['Go', 'US$ 39', 'US$ 9', '20 GB + 5 GB', '8.000 + 2.000', '15%'],
+          ['Pro', 'US$ 99,99', 'US$ 19', '100 GB + 10 GB', '25.000 + 5.000', '25%'],
+          ['Max', 'US$ 199', 'US$ 29', '500 GB + 25 GB', '60.000 + 8.000', '30%'],
+          ['Ultra', 'US$ 599', 'US$ 49', '2 TB + 50 GB', '200.000 + 15.000', '35%'],
+        ],
       },
     },
   },
