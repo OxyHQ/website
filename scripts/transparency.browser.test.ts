@@ -222,7 +222,7 @@ try {
         '24. Payments for merchants and wallets',
         '31 December 2026',
       ],
-      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '14 December 2026'],
+      ['privacy', 'Privacy Policy', 22, 'section-12', '11. Peable', '1 January 2027'],
     ] as const) {
       const response = await staticPage.goto(`${origin}/transparency/legal/${path}/#${hash}`);
       assert.equal(response?.status(), 200);

@@ -1,14 +1,14 @@
 {
   "slug": "legal-privacy",
   "locale": "es",
-  "sourceHash": "a00187d8c2d3e5938e31920305e86f943538795512f5b06fc2f90148764c2329",
+  "sourceHash": "6d045abc21b7f73456e80c9d7ef2bbceb5defdbcc904a4de2e60b120009468d1",
   "title": "Política de privacidad",
   "description": "Cómo recopilamos, usamos y protegemos tus datos.",
   "sections": [
     {
       "type": "text",
       "order": 0,
-      "content": "<p>Última actualización: 14 de diciembre de 2026.</p><p>Oxy es un conjunto de aplicaciones y servicios construidos sobre una sola cuenta que tú controlas: redes sociales, mensajería, vivienda, notas, correo, entregas, pagos e IA. Esta Política de privacidad es la única política de privacidad de Oxy y de cada aplicación y servicio de Oxy. Explica qué datos personales recopilamos cuando usas oxy.so, tu cuenta de Oxy y las aplicaciones y servicios propios de Oxy, por qué los recopilamos, con quién los compartimos, durante cuánto tiempo los conservamos y qué derechos tienes.</p><p>Abarca los productos propios de Oxy, incluidos Mention, Allo, Homiio, Noted, Moovo, Oxy Mail, Gemies, Commons, Accounts, Console y Peable, así como los sitios web y las API que los sustentan. Cuando un producto trata los datos de una forma especial, tiene su propia sección más abajo (Mention en la sección 10, Peable en la sección 11). Las aplicaciones creadas por otras empresas que te permiten iniciar sesión con Oxy no están cubiertas por esta política: tienen la suya propia.</p>",
+      "content": "<p>Última actualización: 1 de enero de 2027.</p><p>Oxy es un conjunto de aplicaciones y servicios construidos sobre una sola cuenta que tú controlas: redes sociales, mensajería, vivienda, notas, correo, entregas, pagos e IA. Esta Política de privacidad es la única política de privacidad de Oxy y de cada aplicación y servicio de Oxy. Explica qué datos personales recopilamos cuando usas oxy.so, tu cuenta de Oxy y las aplicaciones y servicios propios de Oxy, por qué los recopilamos, con quién los compartimos, durante cuánto tiempo los conservamos y qué derechos tienes.</p><p>Abarca los productos propios de Oxy, incluidos Mention, Allo, Homiio, Noted, Moovo, Oxy Mail, Gemies, Commons, Accounts, Console y Peable, así como los sitios web y las API que los sustentan. Cuando un producto trata los datos de una forma especial, tiene su propia sección más abajo (Mention en la sección 10, Peable en la sección 11). Las aplicaciones creadas por otras empresas que te permiten iniciar sesión con Oxy no están cubiertas por esta política: tienen la suya propia.</p><p>La aplicación Alia y el asistente de programación Codea (extensión de VS Code y CLI) se descontinuaron el 1 de enero de 2027. Alia funcionaba sobre el mismo servicio que Gemies, por lo que las conversaciones y los ajustes existentes siguen disponibles en Gemies conforme a esta política; no se conserva ningún otro dato exclusivo de Alia.</p>",
       "heading": "Introducción"
     },
     {
