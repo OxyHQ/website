@@ -23,15 +23,15 @@ describe('public functional status', () => {
     assert.equal(statusFromAlarm('OK'), 'operational');
   });
 
-  it('never leaves Alia green when its own alarm or a required dependency fails', () => {
+  it('never leaves Gemies green when its own alarm or a required dependency fails', () => {
     const services = [
-      { id: 'alia', status: 'operational' as const },
+      { id: 'gemies', status: 'operational' as const },
       { id: 'oxy-api', status: 'operational' as const },
       { id: 'kaana', status: 'operational' as const },
     ];
     assert.ok(
-      applyFunctionalSignals(services, new Map([['alia', signal('ALARM')]])).some(
-        (service) => service.id === 'alia' && service.status === 'down',
+      applyFunctionalSignals(services, new Map([['gemies', signal('ALARM')]])).some(
+        (service) => service.id === 'gemies' && service.status === 'down',
       ),
     );
     assert.ok(
@@ -40,10 +40,10 @@ describe('public functional status', () => {
           service.id === 'kaana' ? { ...service, status: 'down' as const } : service,
         ),
         new Map([
-          ['alia', signal('OK')],
+          ['gemies', signal('OK')],
           ['kaana', signal('ALARM')],
         ]),
-      ).some((service) => service.id === 'alia' && service.status === 'down'),
+      ).some((service) => service.id === 'gemies' && service.status === 'down'),
     );
   });
 

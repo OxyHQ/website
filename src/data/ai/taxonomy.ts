@@ -2,9 +2,9 @@
  * The public Oxy AI taxonomy, as one list.
  *
  * Every service card, navigation entry and cross-link on the AI pages is built
- * from this file, so the six things below cannot drift apart across surfaces —
- * which is how `/ai` ended up describing the platform as "Alia, an API card and
- * a duplicate docs card" in the first place.
+ * from this file, so the things below cannot drift apart across surfaces —
+ * which is how `/ai` once ended up describing the platform as a single assistant,
+ * an API card and a duplicate docs card.
  *
  * The availability states here are **editorial and conservative on purpose**.
  * Nothing in this repository can verify that a service is open for self-service
@@ -122,37 +122,20 @@ export const aiServices: AiService[] = [
     href: '/ai/enterprise#dedicated',
   },
   {
-    key: 'alia',
-    name: 'Alia',
+    key: 'gemies',
+    name: 'Gemies',
     summary:
-      'An assistant for people and teams. Use Alia to explore an idea, draft a document or organise your work.',
+      'AI teammates you shape. Each Gemie has its own Oxy account and memory, and works with you across Oxy apps.',
     audience: 'people',
     audienceLabel: 'For everyone',
     availability: 'available',
-    href: 'https://alia.onl/',
+    href: 'https://gemies.ai/',
     external: true,
-  },
-  {
-    key: 'codea',
-    name: 'Codea',
-    summary:
-      'Alia’s coding assistant for VS Code and the terminal. Ask about a file, review a change or get an inline completion.',
-    audience: 'people',
-    audienceLabel: 'For developers writing code',
-    availability: 'available',
-    href: '/codea',
-  },
-  {
-    key: 'alia-models',
-    name: 'Alia Models',
-    summary:
-      'Oxy plans to publish its own family of models. Follow the newsroom for release updates.',
-    audience: 'developers',
-    audienceLabel: 'For anyone tracking what Oxy publishes itself',
-    availability: 'coming_soon',
-    href: '/ai#alia-models',
   },
 ];
 
-/** Retired model aliases the site must never present as Alia-owned models. */
+/**
+ * Routing aliases of the retired Alia assistant. They were never models, and the
+ * site must not present them as models (see `scripts/ai-dist-guard.ts`).
+ */
 export const RETIRED_MODEL_ALIASES: readonly string[] = ['alia-v1', 'alia-v1-pro', 'alia-lite'];

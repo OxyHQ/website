@@ -74,7 +74,6 @@ const id: Translations = {
     personalNoMercaria: 'Paket Personal tidak termasuk Mercaria.',
     storageTitle: 'Penyimpanan bersama',
     accountTitle: 'Akun Oxy Anda',
-    aliaBody: 'Gunakan Alia sehari-hari untuk berpikir, menulis, dan menyelesaikan tugas.',
     storageBody:
       'Simpan file dan lampiran di penyimpanan bersama untuk aplikasi Oxy yang didukung.',
     accountBody:
@@ -93,7 +92,7 @@ const id: Translations = {
     personal: 'Pribadi',
     personalPlansTitle: 'Paket bundel pribadi dan harga',
     personalPlansDescription:
-      'Oxy One menawarkan fitur eksklusif untuk terhubung dan lebih banyak penggunaan AI untuk membuat serta mengedit konten di Mention, Inbosh, dan Homiio, ditambah pembuatan gambar dan video dengan Alia AI. Semuanya dalam satu langganan.',
+      'Oxy One menawarkan fitur eksklusif untuk terhubung dan lebih banyak penggunaan AI untuk membuat serta mengedit konten di Mention, Inbosh, dan Homiio, ditambah pembuatan gambar dan video dengan Gemies. Semuanya dalam satu langganan.',
     businessPlansTitle: 'Paket bisnis dan harga',
     businessPlansDescription:
       'Oxy One menyatukan alat dan AI untuk membantu Anda terhubung dengan pelanggan, membuat konten, dan mengembangkan bisnis. Semuanya dalam satu langganan yang sesuai dengan cara Anda bekerja.',
@@ -102,7 +101,7 @@ const id: Translations = {
       'Oxy One menyediakan perangkat profesional bagi kreator, termasuk personalisasi profil, penjadwalan, dan analitik lanjutan, agar waktu untuk mengelola berkurang dan waktu untuk berkarya bertambah.',
     exploreMore: 'Jelajahi lebih banyak bersama Oxy',
     exploreApps: 'Jelajahi aplikasi',
-    exploreAlia: 'Berkreasi dengan Alia',
+    exploreGemies: 'Berkreasi dengan Gemies',
     exploreHelp: 'Kunjungi pusat bantuan',
     exploreMention: 'Terbitkan dengan Mention',
     exploreAcademy: 'Belajar bersama Oxy Academy',
@@ -155,7 +154,7 @@ const id: Translations = {
     standardCreditPricing: 'Harga kredit standar',
     featureTopUp: 'Isi ulang kredit saat Anda membutuhkannya',
     featureBundle: 'Langganan aplikasi dalam satu bundel',
-    featureCredits: 'Kredit untuk Alia dan API Oxy',
+    featureCredits: 'Kredit untuk Gemies dan API Oxy',
     groupTeamBilling: 'Penagihan tim',
     teamBaseFee: 'Biaya dasar tim',
     teamSeats: 'Pengguna untuk tim Anda',
@@ -576,9 +575,6 @@ const id: Translations = {
     enterprise: 'Enterprise',
     enterpriseDesc: 'Kontrol kebijakan, penagihan, dan keterauditan',
     products: 'Produk',
-    aliaDesc: 'Asisten untuk individu dan tim',
-    codeaDesc: 'Produk untuk coding dan agen',
-    aliaModelsDesc: 'Dalam pengembangan, belum ada rilis',
     startHere: 'Mulai di sini',
     oxyAiOverview: 'Ikhtisar Oxy AI',
     trustPolicy: 'Kebijakan kepercayaan dan data',
@@ -617,7 +613,6 @@ const id: Translations = {
     tagFocusedNotes: 'Ruang yang fokus untuk catatan dan ide',
     tagDocsDatabases: 'Ruang kerja untuk dokumen dan basis data',
     tagAppStore: 'Toko aplikasi Oxy',
-    tagAssistant: 'Asisten Oxy untuk individu dan tim',
     tagAiAssistant: 'Asisten berbasis AI',
     tagAiTeammates: 'Rekan AI yang Anda bentuk sendiri',
     tagSearch: 'Mesin pencari berbasis AI',
@@ -641,14 +636,11 @@ const id: Translations = {
     tagCodeEditor: 'Editor kode sumber terbuka',
     tagOperatingSystem: 'Sistem operasi',
     tagEmailApp: 'Aplikasi email',
-    tagCodeaAssistant: 'Asisten pengodean Alia untuk VS Code dan terminal',
-    tagCodeaExtension: 'Obrolan dan pelengkapan inline dengan Alia',
     tagEmailWebAndroid: 'Email untuk web dan Android',
     tagPrivateMessages: 'Pesan pribadi bersama teman',
-    tagOxyAi: 'Alia, Codea, dan Oxy Inference',
+    tagOxyAi: 'Gemies dan Oxy Inference',
     tagHorizonVision: 'Jelajahi visi Oxy untuk masa depan bersama',
     wholesaleByMercaria: 'Grosir dari Mercaria',
-    codeaForVsCode: 'Codea untuk VS Code',
   },
   footer: {
     ...en.footer,
@@ -688,7 +680,7 @@ const id: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy™ adalah perusahaan di balik Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, dan Syra. Satu akun Oxy bisa dipakai untuk masuk ke semuanya.',
+      'Oxy™ adalah perusahaan di balik Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Mercaria, dan Syra. Satu akun Oxy bisa dipakai untuk masuk ke semuanya.',
     commonsDescription:
       'Masuk ke aplikasi Oxy dengan kunci yang tersimpan di ponsel Anda. Periksa setiap permintaan di Commons dan putuskan apakah Anda ingin menyetujuinya.',
     commonsDetails:
@@ -719,7 +711,7 @@ const id: Translations = {
       mercaria: 'Jual beli barang bekas',
       inbox: 'Baca dan balas email dari satu kotak masuk.',
       astro: 'Jelajahi web dengan privasi terjaga',
-      alia: 'Menulis dan meneliti dengan AI',
+      gemies: 'Bentuk rekan tim AI Anda sendiri',
       oxyos: 'Sistem operasi dari Oxy',
       wholesale: 'Kelola pemasok Anda',
       faircoin: 'Kirim FairCoin ke dompet lain.',
@@ -795,30 +787,19 @@ const id: Translations = {
     platformActivity: 'Aktivitas platform',
     metricDetail: '{metric} dihitung dari data nyata dan diperbarui secara otomatis.',
   },
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription:
-      'Tanyakan isi file, dapatkan saran langsung di baris kode di VS Code, dan ubah kode dari terminal.',
-    heroEyebrow: 'Codea',
-    heroTitle: 'Asisten pemrograman Alia untuk VS Code dan terminal.',
-    heroSubtitle:
-      'Tanyakan isi file, dapatkan saran langsung di baris kode di VS Code, dan ubah kode dari terminal.',
-    openEditor: 'Jelajahi Codea',
-    getExtension: 'Lihat ekstensi',
-  },
   products: {
     ...en.products,
-    codeaDescription: 'Asisten pemrograman Alia untuk VS Code dan terminal.',
   },
   ai: {
     ...en.ai,
     seoTitle: 'Oxy AI',
     seoDescription:
-      'Tanyakan sesuatu kepada Alia, edit kode dengan Codea, atau hubungkan aplikasi Anda ke model AI melalui Oxy Inference.',
+      'Mengobrol dengan Gemies, atau hubungkan aplikasi Anda ke model AI melalui Oxy Inference.',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Tanyakan sesuatu kepada Alia, edit kode dengan Codea, atau hubungkan aplikasi Anda ke model AI melalui Oxy Inference.',
+      'Mengobrol dengan Gemies, atau hubungkan aplikasi Anda ke model AI melalui Oxy Inference.',
+    gemiesBody: 'Rekan tim AI yang Anda bentuk. Setiap Gemie punya akun Oxy dan memorinya sendiri.',
     availability: {
       ...en.ai.availability,
       available: 'Tersedia',
@@ -858,7 +839,6 @@ const id: Translations = {
       trust: 'Data dan kebijakan',
       pricing: 'Harga',
       products: 'Produk yang dibangun di atas Oxy AI',
-      aliaModels: 'Alia Models',
       news: 'Kabar terbaru Oxy AI',
     },
     quickstart: {
@@ -892,7 +872,7 @@ const id: Translations = {
       monthlyTokens: 'Penggunaan token bulanan',
       estimatorEmpty:
         'Tarif model belum diumumkan. Anda bisa memperkirakan penggunaan token per bulan.',
-      aliaHandoffBody: 'Alia termasuk dalam Oxy One. Penggunaan API ditagih secara terpisah.',
+      gemiesHandoffBody: 'Gemies termasuk dalam Oxy One. Penggunaan API ditagih secara terpisah.',
     },
     inference: {
       ...en.ai.inference,
@@ -916,10 +896,6 @@ const id: Translations = {
       seoDescription:
         'Apa yang Oxy lakukan dengan yang Anda kirim, apa yang dilakukan penyedia yang menyajikan permintaan terutekan, dan pernyataan mana merujuk ke yang mana.',
       heroTitle: 'Data, kebijakan, dan apa yang berlaku di mana.',
-    },
-    aliaModels: {
-      ...en.ai.aliaModels,
-      inDevelopment: 'Dalam pengembangan',
     },
     breadcrumbHome: 'Oxy AI',
   },
@@ -1084,8 +1060,8 @@ const id: Translations = {
     faqAdsQuestion: 'Bisakah siapa pun membayar untuk visibilitas lebih besar?',
     faqAdsAnswer:
       'Di Mention, siapa pun dapat membayar Boost, yang memberi bobot lebih pada sebuah postingan dalam rekomendasi; Anda dapat menyembunyikan rekomendasi yang di-boost di Pengaturan. Langganan dan Boost tidak pernah membeli verifikasi, Ethos, atau moderasi istimewa. Alat gratis yang ada, keamanan, dan ekspor data tetap gratis.',
-    faqAliaPlansQuestion: 'Di mana rencana Alia mandiri?',
-    faqAliaPlansAnswer: 'Rencana Alia termasuk dalam Oxy One: Go, Pro, Max dan Ultra.',
+    faqGemiesPlansQuestion: 'Di mana rencana Gemies mandiri?',
+    faqGemiesPlansAnswer: 'Rencana Gemies termasuk dalam Oxy One: Go, Pro, Max dan Ultra.',
     faqTitle: 'Penjelasan lebih lanjut.',
     faqPlanQuestion: 'Apakah Oxy One diperlukan untuk menggunakan Oxy?',
     faqPlanAnswer:
@@ -1158,8 +1134,8 @@ const id: Translations = {
     viewImage: 'Lihat gambar {number}',
     back: 'Kembali ke toko',
   },
-  askAlia: {
-    label: 'Tanya Alia',
+  askGemies: {
+    label: 'Tanya Gemies',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -1482,8 +1458,8 @@ const id: Translations = {
     scrollToExplore: 'Gulir untuk menjelajah',
     watchTitle: 'Lanjut menonton.',
     watchDetail: 'Buka video dari feed dan video akan terus diputar di Mention Watch.',
-    aliaTitle: 'Tanya Alia.',
-    aliaDetail: 'Ajukan pertanyaan tentang video sambil menonton.',
+    gemiesTitle: 'Tanya Gemies.',
+    gemiesDetail: 'Ajukan pertanyaan tentang video sambil menonton.',
     translateTitle: 'Baca dalam bahasamu.',
     translateDetail: 'Terjemahkan postingan ke bahasamu dengan sekali ketuk.',
     collabTitle: 'Dua nama. Satu post.',
@@ -1599,11 +1575,11 @@ const id: Translations = {
     },
     includesCredits: {
       q: 'Apakah paket saya termasuk kredit?',
-      a: 'Ya. Paket Oxy One berbayar menyertakan kuota kredit bulanan. Aktivitas AI di aplikasi seperti Alia dan panggilan ke API Oxy menggunakan kredit. Anda bisa membeli kredit tambahan jika membutuhkan lebih dari kuota yang termasuk.',
+      a: 'Ya. Paket Oxy One berbayar menyertakan kuota kredit bulanan. Aktivitas AI di aplikasi seperti Gemies dan panggilan ke API Oxy menggunakan kredit. Anda bisa membeli kredit tambahan jika membutuhkan lebih dari kuota yang termasuk.',
     },
     creditsUsedFor: {
       q: 'Untuk apa kredit digunakan?',
-      a: 'Kredit membayar penggunaan AI di aplikasi Oxy, termasuk Alia, serta panggilan ke API Oxy. Penggunaan mengurangi saldo Anda. Jumlah yang terpakai bergantung pada model dan pekerjaan yang dilakukan; satu kredit bukan sejumlah pesan yang tetap.',
+      a: 'Kredit membayar penggunaan AI di aplikasi Oxy, termasuk Gemies, serta panggilan ke API Oxy. Penggunaan mengurangi saldo Anda. Jumlah yang terpakai bergantung pada model dan pekerjaan yang dilakukan; satu kredit bukan sejumlah pesan yang tetap.',
     },
     runOut: {
       q: 'Apa yang terjadi jika kredit saya habis?',
@@ -1683,7 +1659,7 @@ const id: Translations = {
     },
     businessApps: {
       q: 'Apakah Bisnis mencakup Mercaria dan Homiio sekaligus?',
-      a: 'Bisnis menggabungkan Alia, Mention, dan Inbosh dengan satu aplikasi untuk bisnis Anda: pilih Mercaria untuk menjual produk atau Homiio untuk perumahan. Satu pilihan termasuk untuk tim, bukan keduanya. Kisi paket menampilkan kedua pilihan bersamaan; aktivasi langganan dikelola di Oxy Accounts.',
+      a: 'Bisnis menggabungkan Gemies, Mention, dan Inbosh dengan satu aplikasi untuk bisnis Anda: pilih Mercaria untuk menjual produk atau Homiio untuk perumahan. Satu pilihan termasuk untuk tim, bukan keduanya. Kisi paket menampilkan kedua pilihan bersamaan; aktivasi langganan dikelola di Oxy Accounts.',
     },
     businessSeats: {
       q: 'Bagaimana cara kerja biaya dasar dan lisensi pengguna?',
@@ -1694,8 +1670,8 @@ const id: Translations = {
       a: 'Diskon paket kredit Bisnis adalah {discounts}. Diskon ini berlaku untuk kredit tambahan yang dibeli di luar kredit bulanan yang termasuk dalam paket Anda.',
     },
     usageEverywhere: {
-      q: 'Bisakah saya memakai kredit di Alia dan lewat API?',
-      a: 'Bisa. Kredit mencakup penggunaan AI di Alia dan panggilan ke API Oxy. Keduanya menggunakan kuota kredit yang tersedia pada akun yang sedang dipakai.',
+      q: 'Bisakah saya memakai kredit di Gemies dan lewat API?',
+      a: 'Bisa. Kredit mencakup penggunaan AI di Gemies dan panggilan ke API Oxy. Keduanya menggunakan kuota kredit yang tersedia pada akun yang sedang dipakai.',
     },
   },
   oneSchedule: {
@@ -1718,13 +1694,13 @@ const id: Translations = {
       priceTax:
         '**Harga dan pajak.** Pada tanggal Ketentuan ini, harga standar di bawah dinyatakan dalam dolar AS dan **sudah termasuk PPN dan pajak lain yang berlaku**, sebagaimana dijelaskan di bagian 11.2. Jumlah yang berlaku untuk Anda adalah total yang ditampilkan saat pembayaran. Tidak ada masa uji coba gratis. Anda dapat membayar bulanan atau tahunan. Penagihan tahunan 20% lebih murah daripada dua belas pembayaran bulanan, dibulatkan ke sen terdekat.',
       personal:
-        '**Pribadi (individu).** Go mencakup Alia Go, Mention Plus, Noted+, dan Homiio Plus. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus, serta masing-masing mencakup Alia Pro, Alia Max, atau Alia Ultra. Free tidak mencakup satu pun langganan tersebut.',
+        '**Pribadi (individu).** Go mencakup Gemies Go, Mention Plus, Noted+, dan Homiio Plus. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus, serta masing-masing mencakup Gemies Pro, Gemies Max, atau Gemies Ultra. Free tidak mencakup satu pun langganan tersebut.',
       family:
         '**Pribadi (keluarga).** Paket Keluarga untuk hingga 6 orang. Setiap orang tetap memiliki akunnya sendiri. Kuota kredit dan kumpulan penyimpanan dibagi bersama. Langganan aplikasinya sama dengan paket Pribadi individu yang bernama sama. Harga di bawah adalah total untuk keluarga, bukan harga per orang. Orang yang membeli paket adalah pihak yang membuat kontrak dan dapat membatalkan atau menarik diri untuk seluruh paket.',
       creator:
-        '**Kreator.** Paket Kreator mencakup Alia (Go, Pro, Max, atau Ultra, sesuai nama paket), Mention Plus, Noted+, dan Mercaria Creator. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus. Paket ini tidak mencakup Homiio Plus.',
+        '**Kreator.** Paket Kreator mencakup Gemies (Go, Pro, Max, atau Ultra, sesuai nama paket), Mention Plus, Noted+, dan Mercaria Creator. Pro, Max, dan Ultra juga mencakup Inbosh Plus dan Clarity Plus. Paket ini tidak mencakup Homiio Plus.',
       business:
-        '**Bisnis.** Paket Bisnis ditagihkan ke sebuah organisasi: satu biaya dasar ditambah satu lisensi berbayar untuk setiap anggota (minimal satu). Penyimpanan dan kuota kredit bulanan merupakan kumpulan tim (jumlah dasar ditambah jumlah per lisensi untuk setiap lisensi berbayar). Langganan aplikasi yang termasuk adalah Alia (sesuai nama paket), Mention Plus, Noted+, dan, pada Pro, Max, dan Ultra, Inbosh Plus dan Clarity Plus. Organisasi juga memilih salah satu dari Mercaria atau Homiio Plus. Pada Go, opsi Mercaria adalah Mercaria Go; pada Pro dan Max adalah Mercaria Plus; pada Ultra adalah Mercaria Ultra. Homiio Plus ditawarkan di setiap paket Bisnis berbayar.',
+        '**Bisnis.** Paket Bisnis ditagihkan ke sebuah organisasi: satu biaya dasar ditambah satu lisensi berbayar untuk setiap anggota (minimal satu). Penyimpanan dan kuota kredit bulanan merupakan kumpulan tim (jumlah dasar ditambah jumlah per lisensi untuk setiap lisensi berbayar). Langganan aplikasi yang termasuk adalah Gemies (sesuai nama paket), Mention Plus, Noted+, dan, pada Pro, Max, dan Ultra, Inbosh Plus dan Clarity Plus. Organisasi juga memilih salah satu dari Mercaria atau Homiio Plus. Pada Go, opsi Mercaria adalah Mercaria Go; pada Pro dan Max adalah Mercaria Plus; pada Ultra adalah Mercaria Ultra. Homiio Plus ditawarkan di setiap paket Bisnis berbayar.',
       annual:
         'Penagihan tahunan memberi diskon 20% untuk harga dasar maupun harga per lisensi: Go US$374,40 ditambah US$86,40 per lisensi per tahun; Pro US$959,90 ditambah US$182,40; Max US$1.910,40 ditambah US$278,40; Ultra US$5.750,40 ditambah US$470,40.',
       boost:

@@ -53,8 +53,6 @@ const ca = {
     personalNoMercaria: 'Els plans Personal no inclouen Mercaria.',
     storageTitle: 'Emmagatzematge compartit',
     accountTitle: 'El teu compte d’Oxy',
-    aliaBody:
-      'Compta amb Alia en el teu dia a dia per pensar, escriure i tirar endavant les teves tasques.',
     storageBody: 'Desa fitxers i adjunts en un espai compartit entre les apps d’Oxy compatibles.',
     accountBody:
       'Els teus avantatges estan vinculats a la teva identitat d’Oxy, amb un únic lloc per consultar-los i gestionar-los.',
@@ -72,7 +70,7 @@ const ca = {
     personal: 'Personal',
     personalPlansTitle: 'Plans i preus de paquets personals',
     personalPlansDescription:
-      'Oxy One t’ofereix funcions exclusives per connectar i més ús d’IA per crear i editar contingut a Mention, Inbosh i Homiio, a més de generar imatges i vídeos amb Alia AI. Tot en una sola subscripció.',
+      'Oxy One t’ofereix funcions exclusives per connectar i més ús d’IA per crear i editar contingut a Mention, Inbosh i Homiio, a més de generar imatges i vídeos amb Gemies. Tot en una sola subscripció.',
     businessPlansTitle: 'Plans i preus per a empreses',
     businessPlansDescription:
       'Oxy One reuneix eines i IA per ajudar-te a connectar amb clients, crear contingut i fer créixer el teu negoci. Tot en una subscripció adaptada a la teva manera de treballar.',
@@ -81,7 +79,7 @@ const ca = {
       'Oxy One ofereix als creadors eines professionals de personalització de perfils, programació de publicacions i estadístiques avançades, per dedicar menys temps a gestionar i més a crear.',
     exploreMore: 'Descobreix més amb Oxy',
     exploreApps: 'Explora les apps',
-    exploreAlia: 'Crea amb Alia',
+    exploreGemies: 'Crea amb Gemies',
     exploreHelp: 'Visita el centre d’ajuda',
     exploreMention: 'Publica amb Mention',
     exploreAcademy: 'Aprèn amb Oxy Academy',
@@ -130,7 +128,7 @@ const ca = {
     standardCreditPricing: 'Preu estàndard dels crèdits',
     featureTopUp: 'Recarrega crèdits quan els necessitis',
     featureBundle: 'Subscripcions d’apps en un sol paquet',
-    featureCredits: 'Crèdits per a Alia i l’API d’Oxy',
+    featureCredits: 'Crèdits per a Gemies i l’API d’Oxy',
     groupTeamBilling: 'Facturació de l’equip',
     teamBaseFee: 'Quota base de l’equip',
     teamSeats: 'Usuaris per al teu equip',
@@ -606,9 +604,6 @@ const ca = {
     enterprise: 'Empreses',
     enterpriseDesc: 'Controls de polítiques, facturació i auditabilitat',
     products: 'Productes',
-    aliaDesc: 'L’assistent per a persones i equips',
-    codeaDesc: 'El producte de programació i agents',
-    aliaModelsDesc: 'En desenvolupament: encara sense llançament',
     startHere: 'Comença aquí',
     oxyAiOverview: 'Visió general d’Oxy AI',
     trustPolicy: 'Confiança i política de dades',
@@ -647,7 +642,6 @@ const ca = {
     tagFocusedNotes: 'Un espai centrat per a notes i idees',
     tagDocsDatabases: 'Espai per a documents i bases de dades',
     tagAppStore: 'La botiga d’apps d’Oxy',
-    tagAssistant: 'L’assistent d’Oxy per a persones i equips',
     tagAiAssistant: 'Assistent amb IA',
     tagAiTeammates: 'Companys d’IA que tu modeles',
     tagSearch: 'Cercador amb IA',
@@ -671,14 +665,11 @@ const ca = {
     tagCodeEditor: 'Editor de codi',
     tagOperatingSystem: 'Sistema operatiu',
     tagEmailApp: 'App de correu',
-    tagCodeaAssistant: 'L’assistent de programació d’Alia per a VS Code i el terminal',
-    tagCodeaExtension: 'Xat i autocompleció en línia amb Alia',
     tagEmailWebAndroid: 'Correu per a la web i Android',
     tagPrivateMessages: 'Missatges privats amb amics',
-    tagOxyAi: 'Alia, Codea i Oxy Inference',
+    tagOxyAi: 'Gemies i Oxy Inference',
     tagHorizonVision: 'Descobreix la visió d’Oxy per a un futur compartit',
     wholesaleByMercaria: 'Majorista de Mercaria',
-    codeaForVsCode: 'Codea per a VS Code',
   },
   footer: {
     description:
@@ -884,7 +875,7 @@ const ca = {
     seoDescription:
       'Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo i altres apps que comparteixen un sol compte d’Oxy. La major part del codi està disponible sota la Llicència Breathe 1.0.',
     heroCompanyParagraph:
-      'Oxy™ és l’empresa que hi ha darrere de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria i Syra. Amb un sol compte d’Oxy inicies la sessió a totes.',
+      'Oxy™ és l’empresa que hi ha darrere de Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Mercaria i Syra. Amb un sol compte d’Oxy inicies la sessió a totes.',
     commonsIosSoonTitle: 'Molt aviat a iOS',
     commonsIosSoonBody:
       'Commons encara no és a l’App Store. Ja el pots descarregar a Google Play i la versió per a iOS arribarà aviat.',
@@ -897,7 +888,7 @@ const ca = {
       mercaria: 'Compra i ven de segona mà',
       inbox: 'Llegeix i respon els correus des d’una sola bústia.',
       astro: 'Navega en privat',
-      alia: 'Escriu i investiga amb IA',
+      gemies: 'Modela els teus companys d’IA',
       oxyos: 'El sistema operatiu d’Oxy',
       wholesale: 'Gestiona els proveïdors',
       faircoin: 'Envia FairCoin a un altre moneder.',
@@ -931,10 +922,8 @@ const ca = {
     tagCollaboration: 'Col·laboració',
     tagSelfCustody: 'Autocustòdia',
     tagOpenWeb: 'Web obert',
-    tagAlia: 'Alia',
     tagAstro: 'Astro',
     tagOxyOS: 'OxyOS',
-    tagCodea: 'Codea',
     tagMercaria: 'Mercaria',
     tagTnp: 'TNP',
     tagBloom: 'Bloom',
@@ -1193,17 +1182,6 @@ const ca = {
     redeem: 'Bescanvia',
     wallet: 'Cartera',
   },
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription:
-      'Fes preguntes sobre els teus fitxers, rep suggeriments en línia al VS Code i fes canvis des del terminal.',
-    heroEyebrow: 'Codea',
-    heroTitle: 'L’assistent de programació d’Alia per al VS Code i el terminal.',
-    heroSubtitle:
-      'Fes preguntes sobre els teus fitxers, rep suggeriments en línia al VS Code i fes canvis des del terminal.',
-    openEditor: 'Explora Codea',
-    getExtension: 'Mostra l’extensió',
-  },
   astro: {
     seoTitle: 'Navegador Astro',
     seoDescription:
@@ -1218,11 +1196,12 @@ const ca = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      'Pregunta a Alia, edita codi amb Codea o connecta la teva aplicació a models d’IA amb Oxy Inference.',
+      'Xateja amb Gemies o connecta la teva aplicació a models d’IA amb Oxy Inference.',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
-    heroSubtitle:
-      'Pregunta a Alia, edita codi amb Codea o connecta la teva aplicació a models d’IA amb Oxy Inference.',
+    heroSubtitle: 'Xateja amb Gemies o connecta la teva aplicació a models d’IA amb Oxy Inference.',
+    gemiesBody:
+      'Companys d’IA que tu modeles. Cada Gemie té el seu propi compte d’Oxy i la seva memòria.',
     availability: {
       available: 'Disponible',
       beta: 'Beta',
@@ -1259,7 +1238,6 @@ const ca = {
       trust: 'Dades i polítiques',
       pricing: 'Preus',
       products: 'Productes construïts sobre Oxy AI',
-      aliaModels: 'Alia Models',
       news: "Novetats d'Oxy AI",
     },
     quickstart: {
@@ -1372,9 +1350,9 @@ const ca = {
         'El cost depèn del model que triïs i de l’ús que en facis. Els tokens d’entrada i de sortida poden tenir tarifes diferents.',
       heading: "Preus d'inferència",
       lead: 'El cost depèn del model que triïs i de l’ús que en facis. Els tokens d’entrada i de sortida poden tenir tarifes diferents.',
-      aliaHandoffTitle: "Busques els plans d'Alia?",
-      aliaHandoffBody: 'Oxy One inclou Alia. L’ús de l’API es factura a part.',
-      aliaHandoffCta: "Mira els plans d'Alia",
+      gemiesHandoffTitle: 'Busques els plans de Gemies?',
+      gemiesHandoffBody: 'Oxy One inclou Gemies. L’ús de l’API es factura a part.',
+      gemiesHandoffCta: 'Mira els plans de Gemies',
       ecosystemHandoffTitle: "Busques els plans de les apps d'Oxy?",
       ecosystemHandoffBody:
         "Els plans per usuari de les apps d'Oxy es cobren a part de la inferència.",
@@ -1414,8 +1392,6 @@ const ca = {
       pathDedicated: 'Capacitat dedicada o reservada',
       pathDedicatedBody:
         'Explica’ns quins models necessites i quant trànsit esperes. Et prepararem un pressupost per a la capacitat que reservis.',
-      pathAlia: "Plans de producte d'Alia",
-      pathAliaBody: 'Oxy One inclou Alia. L’ús de l’API es factura a part.',
       pathEcosystem: "Plans de l'ecosistema Oxy",
       pathEcosystemBody: 'Plans mensuals de crèdits per al teu compte Oxy.',
       monthlyTokens: 'Tokens al mes',
@@ -1466,9 +1442,6 @@ const ca = {
       documentsLead:
         "Només els que existeixen. Un enllaç a una política que no s'ha escrit és pitjor que cap enllaç.",
     },
-    aliaModels: {
-      inDevelopment: 'En desenvolupament',
-    },
     breadcrumbHome: 'Oxy AI',
   },
   enterprisePage: {
@@ -1499,7 +1472,6 @@ const ca = {
     interestDedicatedInference: 'Dedicated Inference',
     interestByok: 'Fer servir la nostra clau',
     interestEnterprisePlatform: "La plataforma d'Oxy per a la nostra organització",
-    interestAliaForTeams: 'Alia per a un equip',
     interestOther: 'Una altra cosa',
     name: 'El teu nom',
     email: 'Correu de feina',
@@ -1570,9 +1542,6 @@ const ca = {
     mentionDescription: 'Xarxa social de codi públic. Federada i teva.',
     alloDescription: 'Missatgeria xifrada d’extrem a extrem amb xats de grup, veu i multimèdia.',
     inboxDescription: 'Totes les teves converses en un sol lloc, a tots els productes Oxy.',
-    aliaDescription:
-      "El teu assistent d'IA privat, intel·ligent, útil i amb la privadesa per davant.",
-    codeaDescription: 'L’assistent de programació d’Alia per al VS Code i el terminal.',
     homiioDescription: 'Habitatge assequible fet accessible amb tecnologia oberta.',
     faircoinDescription:
       'Una moneda digital construïda per a la sostenibilitat i l’intercanvi just.',
@@ -1678,8 +1647,8 @@ const ca = {
     faqAdsQuestion: 'Es pot pagar per tenir més visibilitat?',
     faqAdsAnswer:
       'A Mention, qualsevol pot pagar Boost, que dona més pes a una publicació a les recomanacions; pots amagar les recomanacions impulsades a Configuració. Les subscripcions i Boost mai compren verificació, Ethos ni moderació preferent. Les eines gratuïtes existents, la seguretat i l’exportació de dades continuen sent gratuïtes.',
-    faqAliaPlansQuestion: "On són els plans independents d'Alia?",
-    faqAliaPlansAnswer: "Els plans d'Alia van inclosos a Oxy One: Go, Pro, Max i Ultra.",
+    faqGemiesPlansQuestion: 'On són els plans independents de Gemies?',
+    faqGemiesPlansAnswer: 'Els plans de Gemies van inclosos a Oxy One: Go, Pro, Max i Ultra.',
     faqTitle: 'Tot una mica més clar.',
     faqPlanQuestion: 'Necessito Oxy One per fer servir Oxy?',
     faqPlanAnswer:
@@ -1749,8 +1718,8 @@ const ca = {
     viewImage: 'Veure imatge {number}',
     back: 'Torna a la botiga',
   },
-  askAlia: {
-    label: "Pregunta a l'Alia",
+  askGemies: {
+    label: 'Pregunta a Gemies',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -2215,8 +2184,8 @@ const ca = {
     scrollToExplore: 'Baixa per explorar',
     watchTitle: 'Continua mirant.',
     watchDetail: 'Obre un vídeo del feed i es continuarà reproduint a Mention Watch.',
-    aliaTitle: 'Pregunta a l’Alia.',
-    aliaDetail: 'Fes-li una pregunta sobre el vídeo mentre el mires.',
+    gemiesTitle: 'Pregunta a Gemies.',
+    gemiesDetail: 'Fes-li una pregunta sobre el vídeo mentre el mires.',
     translateTitle: 'En la teva llengua.',
     translateDetail: 'Tradueix una publicació a la teva llengua amb un toc.',
     collabTitle: 'Dues firmes. Un post.',
@@ -2283,13 +2252,13 @@ const ca = {
       priceTax:
         "**Preu i impostos.** En la data d'aquests Termes, els preus estàndard següents són en dòlars dels Estats Units i **inclouen l'IVA i els altres impostos que s'apliquin**, tal com explica la secció 11.2. L'import que se t'aplica és el total que es mostra en el moment del pagament. No hi ha prova gratuïta. Pots pagar mensualment o anualment. La facturació anual és un 20% inferior a dotze pagaments mensuals, arrodonida al cèntim més proper.",
       personal:
-        "**Personal (individual).** Go inclou Alia Go, Mention Plus, Noted+ i Homiio Plus. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus, i inclouen Alia Pro, Alia Max o Alia Ultra respectivament. Free no inclou cap d'aquestes subscripcions.",
+        "**Personal (individual).** Go inclou Gemies Go, Mention Plus, Noted+ i Homiio Plus. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus, i inclouen Gemies Pro, Gemies Max o Gemies Ultra respectivament. Free no inclou cap d'aquestes subscripcions.",
       family:
         "**Personal (família).** Un pla Família és per a un màxim de 6 persones. Cada persona conserva el seu propi compte. L'assignació de crèdits i l'espai d'emmagatzematge són compartits. Les subscripcions a aplicacions són les mateixes que les del pla Personal individual del mateix nom. Els preus següents són el total de la família, no un preu per persona. La persona que ha comprat el pla és la part contractant i pot cancel·lar o desistir per a tot el pla.",
       creator:
-        '**Creador.** Els plans Creador inclouen Alia (Go, Pro, Max o Ultra, segons el nom del pla), Mention Plus, Noted+ i Mercaria Creator. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus. No inclouen Homiio Plus.',
+        '**Creador.** Els plans Creador inclouen Gemies (Go, Pro, Max o Ultra, segons el nom del pla), Mention Plus, Noted+ i Mercaria Creator. Pro, Max i Ultra també inclouen Inbosh Plus i Clarity Plus. No inclouen Homiio Plus.',
       business:
-        "**Empresa.** Un pla Empresa es factura a una organització: una quota base més una plaça de pagament per a cada membre (com a mínim una). L'emmagatzematge i l'assignació mensual de crèdits són un fons de l'equip (l'import base més l'import per plaça per cada plaça de pagament). Les subscripcions a aplicacions incloses són Alia (segons el nom del pla), Mention Plus, Noted+ i, a Pro, Max i Ultra, Inbosh Plus i Clarity Plus. L'organització també tria una de les dues opcions, Mercaria o Homiio Plus. A Go, l'opció de Mercaria és Mercaria Go; a Pro i Max és Mercaria Plus; a Ultra és Mercaria Ultra. Homiio Plus s'ofereix en tots els plans Empresa de pagament.",
+        "**Empresa.** Un pla Empresa es factura a una organització: una quota base més una plaça de pagament per a cada membre (com a mínim una). L'emmagatzematge i l'assignació mensual de crèdits són un fons de l'equip (l'import base més l'import per plaça per cada plaça de pagament). Les subscripcions a aplicacions incloses són Gemies (segons el nom del pla), Mention Plus, Noted+ i, a Pro, Max i Ultra, Inbosh Plus i Clarity Plus. L'organització també tria una de les dues opcions, Mercaria o Homiio Plus. A Go, l'opció de Mercaria és Mercaria Go; a Pro i Max és Mercaria Plus; a Ultra és Mercaria Ultra. Homiio Plus s'ofereix en tots els plans Empresa de pagament.",
       annual:
         "La facturació anual té un 20% de descompte tant sobre el preu base com sobre el preu per plaça: Go 374,40 US$ més 86,40 US$ per plaça a l'any; Pro 959,90 US$ més 182,40 US$; Max 1.910,40 US$ més 278,40 US$; Ultra 5.750,40 US$ més 470,40 US$.",
       boost:
@@ -2406,11 +2375,11 @@ const ca = {
     },
     includesCredits: {
       q: 'El meu pla inclou crèdits?',
-      a: 'Sí. Els plans de pagament d’Oxy One inclouen una assignació mensual de crèdits. L’activitat d’IA a apps com Alia i les crides a l’API d’Oxy consumeixen crèdits. Pots comprar crèdits addicionals si en necessites més que els de l’assignació inclosa.',
+      a: 'Sí. Els plans de pagament d’Oxy One inclouen una assignació mensual de crèdits. L’activitat d’IA a apps com Gemies i les crides a l’API d’Oxy consumeixen crèdits. Pots comprar crèdits addicionals si en necessites més que els de l’assignació inclosa.',
     },
     creditsUsedFor: {
       q: 'Per a què serveixen els crèdits?',
-      a: 'Els crèdits paguen l’ús d’IA a les apps d’Oxy, com ara Alia, i les crides a l’API d’Oxy. L’ús en redueix el saldo. La quantitat que es consumeix depèn del model i de la feina que es fa; un crèdit no equival a un nombre fix de missatges.',
+      a: 'Els crèdits paguen l’ús d’IA a les apps d’Oxy, com ara Gemies, i les crides a l’API d’Oxy. L’ús en redueix el saldo. La quantitat que es consumeix depèn del model i de la feina que es fa; un crèdit no equival a un nombre fix de missatges.',
     },
     runOut: {
       q: 'Què passa quan se m’acaben els crèdits?',
@@ -2490,7 +2459,7 @@ const ca = {
     },
     businessApps: {
       q: 'El pla per a empreses inclou tant Mercaria com Homiio?',
-      a: 'El pla per a empreses combina Alia, Mention i Inbosh amb una app per al teu negoci: tria Mercaria per vendre productes o Homiio per a l’habitatge. S’inclou una sola opció per a l’equip, no totes dues. La graella de plans mostra les dues opcions juntes; l’activació de la subscripció es gestiona a Oxy Accounts.',
+      a: 'El pla per a empreses combina Gemies, Mention i Inbosh amb una app per al teu negoci: tria Mercaria per vendre productes o Homiio per a l’habitatge. S’inclou una sola opció per a l’equip, no totes dues. La graella de plans mostra les dues opcions juntes; l’activació de la subscripció es gestiona a Oxy Accounts.',
     },
     businessSeats: {
       q: 'Com funcionen la quota base i els usuaris?',
@@ -2501,8 +2470,8 @@ const ca = {
       a: 'Els descomptes en paquets de crèdits per a empreses són {discounts}. Aquests descomptes s’apliquen als crèdits addicionals que compris a sobre dels crèdits mensuals inclosos al teu pla.',
     },
     usageEverywhere: {
-      q: 'Puc fer servir els meus crèdits a Alia i mitjançant l’API?',
-      a: 'Sí. Els crèdits cobreixen l’ús d’IA a Alia i les crides a l’API d’Oxy. Tots dos consumeixen de l’assignació de crèdits disponible del compte que s’estigui fent servir.',
+      q: 'Puc fer servir els meus crèdits a Gemies i mitjançant l’API?',
+      a: 'Sí. Els crèdits cobreixen l’ús d’IA a Gemies i les crides a l’API d’Oxy. Tots dos consumeixen de l’assignació de crèdits disponible del compte que s’estigui fent servir.',
     },
   },
 };

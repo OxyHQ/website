@@ -11,7 +11,12 @@
  */
 import { describe, expect, test } from 'bun:test';
 import { OXY_ONE_PERSONAL_PLANS } from '../src/data/pricing';
-import { benefitLabel, benefitValue, type PlanBenefitEntry } from '../src/lib/oneBenefits';
+import {
+  benefitLabel,
+  benefitValue,
+  publicBenefitName,
+  type PlanBenefitEntry,
+} from '../src/lib/oneBenefits';
 import { createTranslator } from '../src/lib/i18n/lookup';
 import { SUPPORTED_LOCALES, type LocaleDict } from '../src/lib/i18n/types';
 import { PERSONAL_PLANS_RESPONSE } from './fixtures/personal-plans';
@@ -133,5 +138,17 @@ describe('a benefit in every language', () => {
     };
     expect(benefitLabel(unknown, t, 'es')).toBe('Something new');
     expect(benefitValue(unknown, t, 'es')).toBe('3 seat');
+  });
+});
+
+describe('the retired Alia name in the billing catalogue', () => {
+  test('is shown as Gemies, and only when it leads the name', () => {
+    expect(publicBenefitName('Alia Go')).toBe('Gemies Go');
+    expect(publicBenefitName('Alia Ultra')).toBe('Gemies Ultra');
+    expect(publicBenefitName('Alia · monthly credits')).toBe('Gemies · monthly credits');
+    expect(publicBenefitName('Alia')).toBe('Gemies');
+    expect(publicBenefitName('Mention Plus')).toBe('Mention Plus');
+    expect(publicBenefitName('Australia Go')).toBe('Australia Go');
+    expect(publicBenefitName('Aliases')).toBe('Aliases');
   });
 });

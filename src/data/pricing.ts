@@ -133,7 +133,10 @@ export function getOnePlans(
 /** Each product owns its tier names; an Oxy One level selects an app subscription.
  * Bundle inclusion is a proposal and does not activate product entitlements. */
 export const OXY_ONE_APP_SUBSCRIPTIONS = {
-  alia: { name: 'Alia', tiers: { Free: null, Go: 'Go', Pro: 'Pro', Max: 'Max', Ultra: 'Ultra' } },
+  gemies: {
+    name: 'Gemies',
+    tiers: { Free: null, Go: 'Go', Pro: 'Pro', Max: 'Max', Ultra: 'Ultra' },
+  },
   // Product-owned names; these bundle mappings remain a proposal.
   mention: {
     name: 'Mention',

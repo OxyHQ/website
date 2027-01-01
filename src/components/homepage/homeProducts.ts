@@ -50,10 +50,10 @@ export const moreApps = [
     href: '/mercaria/',
   },
   {
-    id: 'alia',
-    icon: BRAND_MARKS.alia,
-    name: 'Alia',
-    href: 'https://alia.onl/',
+    id: 'gemies',
+    icon: BRAND_MARKS.gemies,
+    name: 'Gemies',
+    href: 'https://gemies.ai/',
   },
   {
     id: 'oxyos',

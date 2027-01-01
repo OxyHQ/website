@@ -24,8 +24,6 @@ export function categoryLabel(product: ProductRecord): string {
 export function previewIcon(product: ProductRecord): string | undefined {
   if (product.productId === 'gemies') return '/images/apps/gemies.png';
   if (product.productId === 'oxy-ai') return '/images/apps/oxy-ai.svg';
-  if (product.productId === 'codea' || product.productId === 'codex-extension')
-    return '/images/apps/codea.png';
   const mark = menuEntries.get(product.name)?.image;
   return BRAND_MARKS[product.productId] || (typeof mark === 'string' ? mark : undefined);
 }

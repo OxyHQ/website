@@ -12,7 +12,7 @@
  * dedicated content loaders.
  *
  * Brand terms (Oxy, FairCoin, Mention, Allo, Bloom,
- * Codea, Astro, Alia, OxyOS, Homiio, TNP, Inbosh)
+ * Astro, Gemies, OxyOS, Homiio, TNP, Inbosh)
  * are never translated.
  * ──────────────────────────────────────────── */
 
@@ -68,7 +68,6 @@ const en = {
     personalNoMercaria: 'Personal plans do not include Mercaria.',
     storageTitle: 'Shared storage',
     accountTitle: 'Your Oxy account',
-    aliaBody: 'Bring Alia into your day for thinking, writing and getting things done.',
     storageBody: 'Keep files and attachments in shared storage across supported Oxy apps.',
     accountBody:
       'Your benefits stay connected to your Oxy identity, with one place to view and manage them.',
@@ -86,7 +85,7 @@ const en = {
     personal: 'Personal',
     personalPlansTitle: 'Personal bundle plans and pricing',
     personalPlansDescription:
-      'Oxy One gives you exclusive features to connect and more AI usage to create and edit content across Mention, Inbosh and Homiio, plus image and video generation with Alia AI. All in one subscription.',
+      'Oxy One gives you exclusive features to connect and more AI usage to create and edit content across Mention, Inbosh and Homiio, plus image and video generation with Gemies. All in one subscription.',
     businessPlansTitle: 'Business plans and pricing',
     businessPlansDescription:
       'Oxy One brings together tools and AI to help you connect with customers, create content and grow your business. All in one subscription, built around the way you work.',
@@ -95,7 +94,7 @@ const en = {
       'Oxy One gives creators a professional toolkit including profile personalization, scheduling and advanced analytics, so you can spend less time managing and more time creating.',
     exploreMore: 'Explore more with Oxy',
     exploreApps: 'Explore the apps',
-    exploreAlia: 'Create with Alia',
+    exploreGemies: 'Create with Gemies',
     exploreHelp: 'Visit the help center',
     exploreMention: 'Publish with Mention',
     exploreAcademy: 'Learn with Oxy Academy',
@@ -144,7 +143,7 @@ const en = {
     standardCreditPricing: 'Standard credit pricing',
     featureTopUp: 'Top up credits when you need them',
     featureBundle: 'App subscriptions in one bundle',
-    featureCredits: 'Credits for Alia and the Oxy API',
+    featureCredits: 'Credits for Gemies and the Oxy API',
     groupTeamBilling: 'Team billing',
     teamBaseFee: 'Team base fee',
     teamSeats: 'Seats for your team',
@@ -623,9 +622,6 @@ const en = {
     enterprise: 'Enterprise',
     enterpriseDesc: 'Policy controls, invoicing and auditability',
     products: 'Products',
-    aliaDesc: 'The assistant for people and teams',
-    codeaDesc: 'The coding and agent product',
-    aliaModelsDesc: 'In development — no release yet',
     startHere: 'Start here',
     oxyAiOverview: 'Oxy AI overview',
     trustPolicy: 'Trust and data policy',
@@ -664,7 +660,6 @@ const en = {
     tagFocusedNotes: 'A focused space for notes and ideas',
     tagDocsDatabases: 'Workspace for docs and databases',
     tagAppStore: 'The Oxy app store',
-    tagAssistant: 'The Oxy assistant for people and teams',
     tagAiAssistant: 'AI-Powered assistant',
     tagAiTeammates: 'AI teammates you shape',
     tagSearch: 'AI-Powered search engine',
@@ -688,14 +683,11 @@ const en = {
     tagCodeEditor: 'Open-source code editor',
     tagOperatingSystem: 'Operating system',
     tagEmailApp: 'Email app',
-    tagCodeaAssistant: 'Alia’s coding assistant for VS Code and the terminal',
-    tagCodeaExtension: 'Chat and inline completions with Alia',
     tagEmailWebAndroid: 'Email for the web and Android',
     tagPrivateMessages: 'Private messages with friends',
-    tagOxyAi: 'Alia, Codea and Oxy Inference',
+    tagOxyAi: 'Gemies and Oxy Inference',
     tagHorizonVision: 'Explore Oxy’s vision for a shared future',
     wholesaleByMercaria: 'Wholesale by Mercaria',
-    codeaForVsCode: 'Codea for VS Code',
   },
   // ── Footer ────────────────────────────────────────────────
   footer: {
@@ -741,7 +733,7 @@ const en = {
     heroTitleDefault:
       'Creating a future where technology empowers individuals\nto live connected, fulfilling, and sustainable lives.',
     heroCompanyParagraph:
-      'Oxy™ is the company behind Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria and Syra. One Oxy account signs you in to all of them.',
+      'Oxy™ is the company behind Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Mercaria and Syra. One Oxy account signs you in to all of them.',
 
     // ── Current homepage sections ──────────────────────────
     heroPanelSentence1: 'Practical alternatives to',
@@ -805,7 +797,7 @@ const en = {
       mercaria: 'Buy and sell secondhand goods',
       inbox: 'Read and reply to emails from one inbox.',
       astro: 'Browse the web privately',
-      alia: 'Write and research with AI',
+      gemies: 'Shape your own AI teammates',
       oxyos: 'An operating system from Oxy',
       wholesale: 'Manage your suppliers',
       faircoin: 'Send FairCoin to another wallet.',
@@ -946,10 +938,8 @@ const en = {
     tagCollaboration: 'Collaboration',
     tagSelfCustody: 'Self-custody',
     tagOpenWeb: 'Open web',
-    tagAlia: 'Alia',
     tagAstro: 'Astro',
     tagOxyOS: 'OxyOS',
-    tagCodea: 'Codea',
     tagMercaria: 'Mercaria',
     tagTnp: 'TNP',
     tagBloom: 'Bloom',
@@ -1220,19 +1210,6 @@ const en = {
     wallet: 'Wallet',
   },
 
-  // ── Codea (coding assistant) ─────────────────────────────────
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription:
-      'Ask questions about your files, get inline suggestions in VS Code and work on changes from the terminal.',
-    heroEyebrow: 'Codea',
-    heroTitle: 'Alia’s coding assistant for VS Code and the terminal.',
-    heroSubtitle:
-      'Ask questions about your files, get inline suggestions in VS Code and work on changes from the terminal.',
-    openEditor: 'Explore Codea',
-    getExtension: 'View extension',
-  },
-
   // ── Astro (browser) ───────────────────────────────────────
   astro: {
     seoTitle: 'Astro Browser',
@@ -1249,16 +1226,15 @@ const en = {
   // ── Oxy AI ────────────────────────────────────────────────
   // The umbrella platform, its services and the pages under /ai.
   // Brand terms (Oxy AI, Oxy Inference, Managed Inference, Dedicated
-  // Inference, Alia, Codea, Alia Models, Oxy Console) are never translated,
+  // Inference, Gemies, Oxy Console) are never translated,
   // and neither are model, publisher or provider identifiers.
   ai: {
     seoTitle: 'Oxy AI',
-    seoDescription:
-      'Ask Alia a question, edit code with Codea, or connect your own app to AI models through Oxy Inference.',
+    seoDescription: 'Chat with Gemies, or connect your own app to AI models through Oxy Inference.',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
-    heroSubtitle:
-      'Ask Alia a question, edit code with Codea, or connect your own app to AI models through Oxy Inference.',
+    heroSubtitle: 'Chat with Gemies, or connect your own app to AI models through Oxy Inference.',
+    gemiesBody: 'AI teammates you shape. Each Gemie has its own Oxy account and memory.',
 
     availability: {
       available: 'Available',
@@ -1298,7 +1274,6 @@ const en = {
       trust: 'Data and policy',
       pricing: 'Pricing',
       products: 'Products built on Oxy AI',
-      aliaModels: 'Alia Models',
       news: 'Latest from Oxy AI',
     },
 
@@ -1417,9 +1392,9 @@ const en = {
         'Your cost depends on the model you choose and how much you use it. Input and output tokens can have different rates.',
       heading: 'Inference pricing',
       lead: 'Your cost depends on the model you choose and how much you use it. Input and output tokens can have different rates.',
-      aliaHandoffTitle: 'Looking for Alia plans?',
-      aliaHandoffBody: 'Alia is included in Oxy One. API usage is billed separately.',
-      aliaHandoffCta: 'See Alia plans',
+      gemiesHandoffTitle: 'Looking for Gemies plans?',
+      gemiesHandoffBody: 'Gemies is included in Oxy One. API usage is billed separately.',
+      gemiesHandoffCta: 'See Gemies plans',
       ecosystemHandoffTitle: 'Looking for Oxy app plans?',
       ecosystemHandoffBody: 'Per-seat plans for the Oxy apps are priced separately from inference.',
       ecosystemHandoffCta: 'See ecosystem pricing',
@@ -1457,8 +1432,6 @@ const en = {
       pathDedicated: 'Dedicated or reserved capacity',
       pathDedicatedBody:
         'Tell us which models you need and how much traffic you expect. We’ll quote a price for the capacity you reserve.',
-      pathAlia: 'Alia product plans',
-      pathAliaBody: 'Alia is included in Oxy One. API usage is billed separately.',
       pathEcosystem: 'Oxy ecosystem plans',
       pathEcosystemBody: 'Monthly credit plans for your Oxy account.',
       monthlyTokens: 'Monthly token usage',
@@ -1512,10 +1485,6 @@ const en = {
       documentsLead: 'Read the terms that apply to your account and find out how to delete it.',
     },
 
-    aliaModels: {
-      inDevelopment: 'In development',
-    },
-
     breadcrumbHome: 'Oxy AI',
   },
 
@@ -1550,7 +1519,6 @@ const en = {
     interestDedicatedInference: 'Dedicated Inference',
     interestByok: 'Bring your own key',
     interestEnterprisePlatform: 'The Oxy platform for our organization',
-    interestAliaForTeams: 'Alia for a team',
     interestOther: 'Something else',
     name: 'Your name',
     email: 'Work email',
@@ -1623,8 +1591,6 @@ const en = {
     mentionDescription: 'A source-available social network. Federated, and yours to own.',
     alloDescription: 'End-to-end encrypted messaging with group chats, voice, and media.',
     inboxDescription: 'All your conversations in one place, across every Oxy product.',
-    aliaDescription: 'Your private AI assistant, intelligent, helpful, and privacy first.',
-    codeaDescription: 'Alia’s coding assistant for VS Code and the terminal.',
     homiioDescription: 'Affordable housing made accessible through open technology.',
     faircoinDescription: 'A digital currency built for sustainability and fair exchange.',
     mercariaDescription: 'An open marketplace for fair, human-centered commerce.',
@@ -1757,8 +1723,8 @@ const en = {
     faqAdsQuestion: 'Can anyone pay for more visibility?',
     faqAdsAnswer:
       'On Mention, anyone can pay for Boost, which gives a post more weight in recommendations; you can hide boosted recommendations in Settings. Subscriptions and Boost never buy verification, Ethos or preferential moderation. Existing free tools, security and data export stay free.',
-    faqAliaPlansQuestion: 'Where are standalone Alia plans?',
-    faqAliaPlansAnswer: 'Alia plans are included in Oxy One: Go, Pro, Max and Ultra.',
+    faqGemiesPlansQuestion: 'Where are standalone Gemies plans?',
+    faqGemiesPlansAnswer: 'Gemies plans are included in Oxy One: Go, Pro, Max and Ultra.',
     faqTitle: 'A little more clarity.',
     faqPlanQuestion: 'Do I need Oxy One to use Oxy?',
     faqPlanAnswer:
@@ -1828,8 +1794,8 @@ const en = {
     viewImage: 'View image {number}',
     back: 'Back to the store',
   },
-  askAlia: {
-    label: 'Ask Alia',
+  askGemies: {
+    label: 'Ask Gemies',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -2282,8 +2248,8 @@ const en = {
     scrollToExplore: 'Scroll to explore',
     watchTitle: 'Keep watching.',
     watchDetail: 'Open a video from your feed and it keeps playing in Mention Watch.',
-    aliaTitle: 'Ask Alia.',
-    aliaDetail: 'Ask a question about the video while you watch.',
+    gemiesTitle: 'Ask Gemies.',
+    gemiesDetail: 'Ask a question about the video while you watch.',
     translateTitle: 'Read it your way.',
     translateDetail: 'Translate a post into your language with a tap.',
     collabTitle: 'Two names. One post.',
@@ -2369,11 +2335,11 @@ const en = {
     },
     includesCredits: {
       q: 'Does my plan include credits?',
-      a: 'Yes. Paid Oxy One plans include a monthly credit allowance. AI activity in apps such as Alia and calls to the Oxy API consume credits. You can buy extra credits if you need more than your included allowance.',
+      a: 'Yes. Paid Oxy One plans include a monthly credit allowance. AI activity in apps such as Gemies and calls to the Oxy API consume credits. You can buy extra credits if you need more than your included allowance.',
     },
     creditsUsedFor: {
       q: 'What are credits used for?',
-      a: 'Credits pay for AI usage in Oxy apps, including Alia, and for calls to the Oxy API. Usage reduces your balance. The amount consumed depends on the model and the work performed; a credit is not a fixed number of messages.',
+      a: 'Credits pay for AI usage in Oxy apps, including Gemies, and for calls to the Oxy API. Usage reduces your balance. The amount consumed depends on the model and the work performed; a credit is not a fixed number of messages.',
     },
     runOut: {
       q: 'What happens when I run out of credits?',
@@ -2453,7 +2419,7 @@ const en = {
     },
     businessApps: {
       q: 'Does Business include both Mercaria and Homiio?',
-      a: 'Business combines Alia, Mention and Inbosh with one app for your business: choose Mercaria for selling products or Homiio for housing. One choice is included for the team, not both. The plan grid shows both options together; subscription activation is managed in Oxy Accounts.',
+      a: 'Business combines Gemies, Mention and Inbosh with one app for your business: choose Mercaria for selling products or Homiio for housing. One choice is included for the team, not both. The plan grid shows both options together; subscription activation is managed in Oxy Accounts.',
     },
     businessSeats: {
       q: 'How do the base fee and seats work?',
@@ -2464,8 +2430,8 @@ const en = {
       a: 'Business credit pack discounts are {discounts}. These discounts apply to extra credits purchased on top of the monthly credits included with your plan.',
     },
     usageEverywhere: {
-      q: 'Can I use my credits in Alia and through the API?',
-      a: 'Yes. Credits cover AI usage in Alia and calls to the Oxy API. Both draw from the available credit allowance for the account being used.',
+      q: 'Can I use my credits in Gemies and through the API?',
+      a: 'Yes. Credits cover AI usage in Gemies and calls to the Oxy API. Both draw from the available credit allowance for the account being used.',
     },
   },
   oneSchedule: {
@@ -2488,13 +2454,13 @@ const en = {
       priceTax:
         '**Price and tax.** At the date of these Terms the standard prices below are in US dollars and **include VAT and other taxes that apply**, as section 11.2 explains. The amount that applies to you is the total shown at checkout. There is no free trial. You can pay monthly or annually. Annual billing is 20% less than twelve monthly payments, rounded to the nearest cent.',
       personal:
-        '**Personal (individual).** Go includes Alia Go, Mention Plus, Noted+ and Homiio Plus. Pro, Max and Ultra also include Inbosh Plus and Clarity Plus, and include Alia Pro, Alia Max or Alia Ultra respectively. Free includes none of those subscriptions.',
+        '**Personal (individual).** Go includes Gemies Go, Mention Plus, Noted+ and Homiio Plus. Pro, Max and Ultra also include Inbosh Plus and Clarity Plus, and include Gemies Pro, Gemies Max or Gemies Ultra respectively. Free includes none of those subscriptions.',
       family:
         '**Personal (Family).** A Family plan is for up to 6 people. Each person keeps their own account. The credit allowance and the storage pool are shared. The app subscriptions are the same as the individual Personal plan of the same name. The prices below are the family total, not a price per person. The person who bought the plan is the contracting party and can cancel or withdraw for the whole plan.',
       creator:
-        '**Creator.** Creator plans include Alia (Go, Pro, Max or Ultra, matching the plan name), Mention Plus, Noted+ and Mercaria Creator. Pro, Max and Ultra also include Inbosh Plus and Clarity Plus. They do not include Homiio Plus.',
+        '**Creator.** Creator plans include Gemies (Go, Pro, Max or Ultra, matching the plan name), Mention Plus, Noted+ and Mercaria Creator. Pro, Max and Ultra also include Inbosh Plus and Clarity Plus. They do not include Homiio Plus.',
       business:
-        '**Business.** A Business plan is billed to an organisation: one base fee plus a paid seat for each member (at least one). Storage and the monthly credit allowance are a team pool (the base amount plus the per-seat amount for each paid seat). Included app subscriptions are Alia (matching the plan name), Mention Plus, Noted+, and, on Pro, Max and Ultra, Inbosh Plus and Clarity Plus. The organisation also chooses one of Mercaria or Homiio Plus. On Go the Mercaria option is Mercaria Go; on Pro and Max it is Mercaria Plus; on Ultra it is Mercaria Ultra. Homiio Plus is offered on every paid Business plan.',
+        '**Business.** A Business plan is billed to an organisation: one base fee plus a paid seat for each member (at least one). Storage and the monthly credit allowance are a team pool (the base amount plus the per-seat amount for each paid seat). Included app subscriptions are Gemies (matching the plan name), Mention Plus, Noted+, and, on Pro, Max and Ultra, Inbosh Plus and Clarity Plus. The organisation also chooses one of Mercaria or Homiio Plus. On Go the Mercaria option is Mercaria Go; on Pro and Max it is Mercaria Plus; on Ultra it is Mercaria Ultra. Homiio Plus is offered on every paid Business plan.',
       annual:
         'Annual billing is 20% off both the base and the per-seat price: Go US$374.40 plus US$86.40 a seat a year; Pro US$959.90 plus US$182.40; Max US$1,910.40 plus US$278.40; Ultra US$5,750.40 plus US$470.40.',
       boost:

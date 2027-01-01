@@ -49,7 +49,6 @@ const ko = {
     personalNoMercaria: '개인 요금제에는 Mercaria가 포함되지 않습니다.',
     storageTitle: '공유 저장 공간',
     accountTitle: '나의 Oxy 계정',
-    aliaBody: '생각을 정리하고 글을 쓰고 일상적인 작업을 마치는 데 Alia를 활용하세요.',
     storageBody: '지원되는 Oxy 앱에서 파일과 첨부 자료를 공유 저장 공간에 보관하세요.',
     accountBody: '혜택은 Oxy 계정에 연결되어 한곳에서 확인하고 관리할 수 있습니다.',
     freeBody: 'Oxy를 시작하는 첫걸음.',
@@ -66,7 +65,7 @@ const ko = {
     personal: '개인용',
     personalPlansTitle: '개인 번들 요금제 및 가격',
     personalPlansDescription:
-      'Oxy One은 사람들과 연결되는 전용 기능과 Mention, Inbosh, Homiio에서 콘텐츠를 만들고 편집할 수 있는 더 많은 AI 사용량을 제공합니다. Alia AI로 이미지와 동영상도 생성하세요. 모두 하나의 구독으로 이용할 수 있습니다.',
+      'Oxy One은 사람들과 연결되는 전용 기능과 Mention, Inbosh, Homiio에서 콘텐츠를 만들고 편집할 수 있는 더 많은 AI 사용량을 제공합니다. Gemies로 이미지와 동영상도 생성하세요. 모두 하나의 구독으로 이용할 수 있습니다.',
     businessPlansTitle: '비즈니스 요금제 및 가격',
     businessPlansDescription:
       'Oxy One은 고객과 소통하고 콘텐츠를 만들며 비즈니스를 성장시키는 도구와 AI를 한데 모았습니다. 업무 방식에 맞춘 하나의 구독으로 이용하세요.',
@@ -75,7 +74,7 @@ const ko = {
       'Oxy One은 프로필 맞춤 설정, 예약 게시, 고급 분석 등 크리에이터를 위한 전문 도구를 제공합니다. 관리에 드는 시간을 줄이고 창작에 더 집중하세요.',
     exploreMore: 'Oxy와 함께 더 알아보기',
     exploreApps: '앱 둘러보기',
-    exploreAlia: 'Alia로 창작하기',
+    exploreGemies: 'Gemies로 창작하기',
     exploreHelp: '도움말 센터 방문하기',
     exploreMention: 'Mention에 게시하기',
     exploreAcademy: 'Oxy Academy에서 배우기',
@@ -126,7 +125,7 @@ const ko = {
     standardCreditPricing: '표준 크레딧 가격',
     featureTopUp: '필요할 때 크레딧 충전',
     featureBundle: '앱 구독을 하나의 번들로',
-    featureCredits: 'Alia와 Oxy API용 크레딧',
+    featureCredits: 'Gemies와 Oxy API용 크레딧',
     groupTeamBilling: '팀 결제',
     teamBaseFee: '팀 기본 요금',
     teamSeats: '팀을 위한 좌석',
@@ -539,9 +538,6 @@ const ko = {
     enterprise: '엔터프라이즈',
     enterpriseDesc: '정책 제어, 청구서 발행, 감사 가능성',
     products: '제품',
-    aliaDesc: '개인과 팀을 위한 어시스턴트',
-    codeaDesc: '코딩 및 에이전트 제품',
-    aliaModelsDesc: '개발 중 — 아직 출시 전',
     startHere: '여기서 시작',
     oxyAiOverview: 'Oxy AI 개요',
     trustPolicy: '신뢰 및 데이터 정책',
@@ -580,7 +576,6 @@ const ko = {
     tagFocusedNotes: '메모와 아이디어에 집중하는 공간',
     tagDocsDatabases: '문서와 데이터베이스를 위한 워크스페이스',
     tagAppStore: 'Oxy 앱 스토어',
-    tagAssistant: '개인과 팀을 위한 Oxy 어시스턴트',
     tagAiAssistant: 'AI 기반 어시스턴트',
     tagAiTeammates: '내가 직접 만드는 AI 팀원',
     tagSearch: 'AI 기반 검색 엔진',
@@ -604,14 +599,11 @@ const ko = {
     tagCodeEditor: '오픈 소스 코드 에디터',
     tagOperatingSystem: '운영 체제',
     tagEmailApp: '이메일 앱',
-    tagCodeaAssistant: 'VS Code와 터미널에서 쓰는 Alia 코딩 어시스턴트',
-    tagCodeaExtension: 'Alia와 채팅하고 인라인 완성 사용',
     tagEmailWebAndroid: '웹과 Android용 이메일',
     tagPrivateMessages: '친구와 나누는 비공개 메시지',
-    tagOxyAi: 'Alia, Codea, Oxy Inference',
+    tagOxyAi: 'Gemies, Oxy Inference',
     tagHorizonVision: 'Oxy가 그리는 공동의 미래 살펴보기',
     wholesaleByMercaria: 'Mercaria 도매',
-    codeaForVsCode: 'VS Code용 Codea',
   },
   footer: {
     description:
@@ -650,7 +642,7 @@ const ko = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy™는 Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria, Syra를 만드는 회사입니다. Oxy 계정 하나로 모두 로그인할 수 있습니다.',
+      'Oxy™는 Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Mercaria, Syra를 만드는 회사입니다. Oxy 계정 하나로 모두 로그인할 수 있습니다.',
     commonsDescription:
       '휴대폰에 저장된 키로 Oxy 앱에 로그인하세요. Commons에서 각 로그인 요청을 확인하고 승인 여부를 결정할 수 있어요.',
     commonsDetails:
@@ -681,7 +673,7 @@ const ko = {
       mercaria: '중고 물품 사고팔기',
       inbox: '한 곳에서 이메일을 읽고 답장하세요.',
       astro: '개인정보를 보호하며 웹 탐색하기',
-      alia: 'AI로 글쓰기와 자료 조사하기',
+      gemies: '나만의 AI 팀원을 만드세요',
       oxyos: 'Oxy의 운영 체제',
       wholesale: '공급업체 관리하기',
       faircoin: '다른 지갑으로 FairCoin을 보내세요.',
@@ -715,10 +707,8 @@ const ko = {
     tagCollaboration: '협업',
     tagSelfCustody: '자기 수탁',
     tagOpenWeb: '열린 웹',
-    tagAlia: 'Alia',
     tagAstro: 'Astro',
     tagOxyOS: 'OxyOS',
-    tagCodea: 'Codea',
     tagMercaria: 'Mercaria',
     tagTnp: 'TNP',
     tagBloom: 'Bloom',
@@ -967,17 +957,6 @@ const ko = {
     redeem: '교환',
     wallet: '지갑',
   },
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription:
-      '파일에 대해 질문하고, VS Code에서 인라인 제안을 받거나 터미널에서 코드를 수정하세요.',
-    heroEyebrow: 'Codea',
-    heroTitle: 'VS Code와 터미널에서 사용하는 Alia의 코딩 도우미입니다.',
-    heroSubtitle:
-      '파일에 대해 질문하고, VS Code에서 인라인 제안을 받거나 터미널에서 코드를 수정하세요.',
-    openEditor: 'Codea 살펴보기',
-    getExtension: '확장 프로그램 보기',
-  },
   astro: {
     seoTitle: 'Astro 브라우저',
     seoDescription:
@@ -991,12 +970,11 @@ const ko = {
   },
   ai: {
     seoTitle: 'Oxy AI',
-    seoDescription:
-      'Alia에 질문하고 Codea로 코드를 편집하거나 Oxy Inference를 통해 앱에 AI 모델을 연결하세요.',
+    seoDescription: 'Gemies와 대화하거나 Oxy Inference를 통해 앱에 AI 모델을 연결하세요.',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
-    heroSubtitle:
-      'Alia에 질문하고 Codea로 코드를 편집하거나 Oxy Inference를 통해 앱에 AI 모델을 연결하세요.',
+    heroSubtitle: 'Gemies와 대화하거나 Oxy Inference를 통해 앱에 AI 모델을 연결하세요.',
+    gemiesBody: '내가 직접 만드는 AI 팀원입니다. 각 Gemie는 자신만의 Oxy 계정과 기억을 가집니다.',
     availability: {
       available: '제공 중',
       beta: '베타',
@@ -1033,7 +1011,6 @@ const ko = {
       trust: '데이터와 정책',
       pricing: '요금',
       products: 'Oxy AI 위에 만든 제품',
-      aliaModels: 'Alia Models',
       news: 'Oxy AI 소식',
     },
     quickstart: {
@@ -1145,9 +1122,9 @@ const ko = {
         '요금은 모델과 사용량에 따라 달라집니다. 입력 토큰과 출력 토큰의 단가가 다를 수 있습니다.',
       heading: '추론 요금',
       lead: '요금은 모델과 사용량에 따라 달라집니다. 입력 토큰과 출력 토큰의 단가가 다를 수 있습니다.',
-      aliaHandoffTitle: 'Alia 요금제를 찾으시나요?',
-      aliaHandoffBody: 'Oxy One에는 Alia가 포함됩니다. API 사용료는 별도로 청구됩니다.',
-      aliaHandoffCta: 'Alia 요금제 보기',
+      gemiesHandoffTitle: 'Gemies 요금제를 찾으시나요?',
+      gemiesHandoffBody: 'Oxy One에는 Gemies가 포함됩니다. API 사용료는 별도로 청구됩니다.',
+      gemiesHandoffCta: 'Gemies 요금제 보기',
       ecosystemHandoffTitle: 'Oxy 앱 요금제를 찾으시나요?',
       ecosystemHandoffBody: 'Oxy 앱의 좌석 단위 요금제는 추론과 별도로 과금됩니다.',
       ecosystemHandoffCta: '에코시스템 요금 보기',
@@ -1186,8 +1163,6 @@ const ko = {
       pathDedicated: '전용 또는 예약 용량',
       pathDedicatedBody:
         '필요한 모델과 예상 트래픽을 알려 주세요. 예약할 용량에 맞춰 견적을 보내 드립니다.',
-      pathAlia: 'Alia 제품 요금제',
-      pathAliaBody: 'Oxy One에는 Alia가 포함됩니다. API 사용료는 별도로 청구됩니다.',
       pathEcosystem: 'Oxy 에코시스템 요금제',
       pathEcosystemBody: 'Oxy 계정용 월간 크레딧 요금제.',
       monthlyTokens: '월간 토큰 사용량',
@@ -1237,9 +1212,6 @@ const ko = {
       documentsLead:
         '존재하는 것만 넣었습니다. 작성되지 않은 정책으로 가는 링크는 링크가 없는 것보다 나쁘기 때문입니다.',
     },
-    aliaModels: {
-      inDevelopment: '개발 중',
-    },
     breadcrumbHome: 'Oxy AI',
   },
   enterprisePage: {
@@ -1269,7 +1241,6 @@ const ko = {
     interestDedicatedInference: 'Dedicated Inference',
     interestByok: '자체 키 사용',
     interestEnterprisePlatform: '조직을 위한 Oxy 플랫폼',
-    interestAliaForTeams: '팀을 위한 Alia',
     interestOther: '그 밖의 것',
     name: '이름',
     email: '업무용 이메일',
@@ -1339,8 +1310,6 @@ const ko = {
     mentionDescription: '이용 가능한 소셜 네트워크. 연합형이며 당신의 것.',
     alloDescription: '그룹 채팅, 음성, 미디어를 지원하는 종단 간 암호화 메시징.',
     inboxDescription: '모든 Oxy 제품의 대화를 한곳에서.',
-    aliaDescription: '당신의 비공개 AI 어시스턴트, 지능적이고 유용하며 프라이버시를 우선합니다.',
-    codeaDescription: 'VS Code와 터미널에서 사용하는 Alia의 코딩 도우미입니다.',
     homiioDescription: '오픈 기술로 더 가까워지는 부담 가능한 주거.',
     faircoinDescription: '지속 가능성과 공정한 교환을 위해 만들어진 디지털 통화.',
     mercariaDescription: '공정하고 사람 중심적인 거래를 위한 오픈 마켓플레이스.',
@@ -1441,8 +1410,8 @@ const ko = {
     faqAdsQuestion: '더 많은 노출을 비용을 내고 이용할 수 있나요?',
     faqAdsAnswer:
       'Mention에서는 누구나 Boost를 결제할 수 있으며, Boost는 추천에서 게시물에 더 큰 비중을 부여합니다. 부스트된 추천은 설정에서 숨길 수 있습니다. 구독과 Boost로는 인증, Ethos, 우선적 모더레이션을 구매할 수 없습니다. 기존 무료 도구, 보안, 데이터 내보내기는 계속 무료입니다.',
-    faqAliaPlansQuestion: '독립적인 Alia 계획은 어디에 있나요?',
-    faqAliaPlansAnswer: 'Alia 계획은 Oxy One에 포함되어 있습니다: Go, Pro, Max, Ultra.',
+    faqGemiesPlansQuestion: '독립적인 Gemies 계획은 어디에 있나요?',
+    faqGemiesPlansAnswer: 'Gemies 계획은 Oxy One에 포함되어 있습니다: Go, Pro, Max, Ultra.',
     faqTitle: '더 자세히 알아보세요.',
     faqPlanQuestion: 'Oxy를 사용하려면 Oxy One이 필요한가요?',
     faqPlanAnswer:
@@ -1512,8 +1481,8 @@ const ko = {
     viewImage: '이미지 {number} 보기',
     back: '스토어로 돌아가기',
   },
-  askAlia: {
-    label: 'Alia에게 묻기',
+  askGemies: {
+    label: 'Gemies에게 묻기',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -1819,8 +1788,8 @@ const ko = {
     scrollToExplore: '스크롤하여 둘러보기',
     watchTitle: '이어서 보세요.',
     watchDetail: '피드에서 동영상을 열면 Mention Watch에서 이어서 재생돼요.',
-    aliaTitle: 'Alia에게 물어보세요.',
-    aliaDetail: '동영상을 보면서 궁금한 점을 물어보세요.',
+    gemiesTitle: 'Gemies에게 물어보세요.',
+    gemiesDetail: '동영상을 보면서 궁금한 점을 물어보세요.',
     translateTitle: '내 언어로 읽기.',
     translateDetail: '한 번의 탭으로 게시물을 내 언어로 번역하세요.',
     collabTitle: '두 이름, 하나의 게시물.',
@@ -1906,11 +1875,11 @@ const ko = {
     },
     includesCredits: {
       q: '요금제에 크레딧이 포함되나요?',
-      a: '네. 유료 Oxy One 요금제에는 월간 크레딧 제공량이 포함됩니다. Alia 같은 앱에서의 AI 활동과 Oxy API 호출은 크레딧을 소비합니다. 포함된 제공량보다 더 필요하면 추가 크레딧을 구매할 수 있습니다.',
+      a: '네. 유료 Oxy One 요금제에는 월간 크레딧 제공량이 포함됩니다. Gemies 같은 앱에서의 AI 활동과 Oxy API 호출은 크레딧을 소비합니다. 포함된 제공량보다 더 필요하면 추가 크레딧을 구매할 수 있습니다.',
     },
     creditsUsedFor: {
       q: '크레딧은 어디에 사용되나요?',
-      a: '크레딧은 Alia를 비롯한 Oxy 앱의 AI 사용과 Oxy API 호출에 사용됩니다. 사용하면 잔액이 줄어듭니다. 소비되는 양은 모델과 수행한 작업에 따라 달라지며, 크레딧 1개가 정해진 수의 메시지를 뜻하지는 않습니다.',
+      a: '크레딧은 Gemies를 비롯한 Oxy 앱의 AI 사용과 Oxy API 호출에 사용됩니다. 사용하면 잔액이 줄어듭니다. 소비되는 양은 모델과 수행한 작업에 따라 달라지며, 크레딧 1개가 정해진 수의 메시지를 뜻하지는 않습니다.',
     },
     runOut: {
       q: '크레딧이 모두 소진되면 어떻게 되나요?',
@@ -1990,7 +1959,7 @@ const ko = {
     },
     businessApps: {
       q: '비즈니스 요금제에 Mercaria와 Homiio가 모두 포함되나요?',
-      a: '비즈니스 요금제는 Alia, Mention, Inbosh에 비즈니스용 앱 하나를 더해 제공합니다. 제품을 판매한다면 Mercaria를, 주거를 다룬다면 Homiio를 선택하세요. 팀에는 둘 중 하나만 포함되며 둘 다 포함되지는 않습니다. 요금제 표에는 두 옵션이 함께 표시되고, 구독 활성화는 Oxy Accounts에서 관리합니다.',
+      a: '비즈니스 요금제는 Gemies, Mention, Inbosh에 비즈니스용 앱 하나를 더해 제공합니다. 제품을 판매한다면 Mercaria를, 주거를 다룬다면 Homiio를 선택하세요. 팀에는 둘 중 하나만 포함되며 둘 다 포함되지는 않습니다. 요금제 표에는 두 옵션이 함께 표시되고, 구독 활성화는 Oxy Accounts에서 관리합니다.',
     },
     businessSeats: {
       q: '기본 요금과 좌석은 어떻게 적용되나요?',
@@ -2001,8 +1970,8 @@ const ko = {
       a: '비즈니스 크레딧 팩 할인은 {discounts}입니다. 이 할인은 요금제에 포함된 월간 크레딧과 별개로 추가 구매하는 크레딧에 적용됩니다.',
     },
     usageEverywhere: {
-      q: '크레딧을 Alia와 API에서 모두 사용할 수 있나요?',
-      a: '네. 크레딧은 Alia의 AI 사용과 Oxy API 호출에 모두 적용됩니다. 둘 다 사용 중인 계정의 크레딧 제공량에서 차감됩니다.',
+      q: '크레딧을 Gemies와 API에서 모두 사용할 수 있나요?',
+      a: '네. 크레딧은 Gemies의 AI 사용과 Oxy API 호출에 모두 적용됩니다. 둘 다 사용 중인 계정의 크레딧 제공량에서 차감됩니다.',
     },
   },
   oneSchedule: {
@@ -2025,13 +1994,13 @@ const ko = {
       priceTax:
         '**가격 및 세금.** 본 약관 시행일 현재 아래의 표준 가격은 미국 달러 기준이며 11.2항에 설명된 대로 **VAT 및 기타 적용되는 세금이 포함**되어 있습니다. 실제로 적용되는 금액은 결제 시 표시되는 총액입니다. 무료 체험은 없습니다. 월간 또는 연간으로 결제할 수 있습니다. 연간 결제는 12개월을 월별로 결제하는 금액보다 20% 저렴하며, 센트 단위로 반올림합니다.',
       personal:
-        '**개인용(개인).** Go에는 Alia Go, Mention Plus, Noted+, Homiio Plus가 포함됩니다. Pro, Max, Ultra에는 여기에 Inbosh Plus와 Clarity Plus가 추가로 포함되며, 각각 Alia Pro, Alia Max, Alia Ultra가 포함됩니다. Free에는 이러한 구독이 하나도 포함되지 않습니다.',
+        '**개인용(개인).** Go에는 Gemies Go, Mention Plus, Noted+, Homiio Plus가 포함됩니다. Pro, Max, Ultra에는 여기에 Inbosh Plus와 Clarity Plus가 추가로 포함되며, 각각 Gemies Pro, Gemies Max, Gemies Ultra가 포함됩니다. Free에는 이러한 구독이 하나도 포함되지 않습니다.',
       family:
         '**개인용(가족).** 가족 요금제는 최대 6명을 위한 것입니다. 각 사람은 자신의 계정을 유지합니다. 크레딧 제공량과 저장 공간 풀은 공유됩니다. 앱 구독은 같은 이름의 개인용(개인) 요금제와 동일합니다. 아래 가격은 1인당 가격이 아니라 가족 전체 금액입니다. 요금제를 구매한 사람이 계약 당사자이며, 요금제 전체에 대해 해지하거나 청약을 철회할 수 있습니다.',
       creator:
-        '**크리에이터.** 크리에이터 요금제에는 Alia(요금제 이름에 맞는 Go, Pro, Max 또는 Ultra), Mention Plus, Noted+, Mercaria Creator가 포함됩니다. Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. Homiio Plus는 포함되지 않습니다.',
+        '**크리에이터.** 크리에이터 요금제에는 Gemies(요금제 이름에 맞는 Go, Pro, Max 또는 Ultra), Mention Plus, Noted+, Mercaria Creator가 포함됩니다. Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. Homiio Plus는 포함되지 않습니다.',
       business:
-        '**비즈니스.** 비즈니스 요금제는 조직에 청구됩니다. 기본 요금 하나에 구성원(최소 한 명)마다 유료 좌석이 추가됩니다. 저장 공간과 월간 크레딧 제공량은 팀 풀이며, 기본량에 유료 좌석마다 좌석당 양을 더한 값입니다. 포함되는 앱 구독은 Alia(요금제 이름에 맞는 것), Mention Plus, Noted+이며, Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. 조직은 또한 Mercaria 또는 Homiio Plus 중 하나를 선택합니다. Go에서 Mercaria 옵션은 Mercaria Go이고, Pro와 Max에서는 Mercaria Plus이며, Ultra에서는 Mercaria Ultra입니다. Homiio Plus는 모든 유료 비즈니스 요금제에서 제공됩니다.',
+        '**비즈니스.** 비즈니스 요금제는 조직에 청구됩니다. 기본 요금 하나에 구성원(최소 한 명)마다 유료 좌석이 추가됩니다. 저장 공간과 월간 크레딧 제공량은 팀 풀이며, 기본량에 유료 좌석마다 좌석당 양을 더한 값입니다. 포함되는 앱 구독은 Gemies(요금제 이름에 맞는 것), Mention Plus, Noted+이며, Pro, Max, Ultra에는 Inbosh Plus와 Clarity Plus도 포함됩니다. 조직은 또한 Mercaria 또는 Homiio Plus 중 하나를 선택합니다. Go에서 Mercaria 옵션은 Mercaria Go이고, Pro와 Max에서는 Mercaria Plus이며, Ultra에서는 Mercaria Ultra입니다. Homiio Plus는 모든 유료 비즈니스 요금제에서 제공됩니다.',
       annual:
         '연간 결제는 기본 요금과 좌석당 가격 모두 20% 할인됩니다. Go는 연 US$374.40에 좌석당 US$86.40, Pro는 US$959.90에 US$182.40, Max는 US$1,910.40에 US$278.40, Ultra는 US$5,750.40에 US$470.40입니다.',
       boost:

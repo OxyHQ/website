@@ -291,12 +291,6 @@ export const ecosystemDomains: EcosystemDomain[] = [
             description: 'A shared design system for creating interfaces.',
             href: '/bloom/',
           },
-          {
-            name: 'Codea',
-            icon: { src: '/images/apps/codea.png' },
-            description: 'Explore tools for working with code.',
-            href: '/codea/',
-          },
         ],
       },
     ],

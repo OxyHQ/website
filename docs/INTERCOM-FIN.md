@@ -19,7 +19,7 @@ Available connector routes:
 | Method | Route | Purpose |
 | --- | --- | --- |
 | GET | `/api/intercom/connectors/account-context` | Verified user's basic account context |
-| GET | `/api/intercom/connectors/service-status` | All public service health, or `?service_id=alia` for one service |
+| GET | `/api/intercom/connectors/service-status` | All public service health, or `?service_id=gemies` for one service |
 | GET | `/api/intercom/connectors/feature-apps` | Feature Board app allow-list |
 | POST | `/api/intercom/connectors/feature-proposal` | Creates a proposal after `confirmed: true` |
 

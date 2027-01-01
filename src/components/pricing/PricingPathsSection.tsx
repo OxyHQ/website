@@ -6,12 +6,12 @@ import type { PlanAudience } from './OnePlansSection';
 const PATHS: Record<PlanAudience, readonly { labelKey: string; href: string }[]> = {
   personal: [
     { labelKey: 'one.exploreApps', href: '/apps/' },
-    { labelKey: 'one.exploreAlia', href: 'https://alia.onl/' },
+    { labelKey: 'one.exploreGemies', href: 'https://gemies.ai/' },
     { labelKey: 'one.exploreHelp', href: '/help/' },
   ],
   creator: [
     { labelKey: 'one.exploreMention', href: '/mention/' },
-    { labelKey: 'one.exploreAlia', href: 'https://alia.onl/' },
+    { labelKey: 'one.exploreGemies', href: 'https://gemies.ai/' },
     { labelKey: 'one.exploreAcademy', href: '/academy/' },
   ],
   business: [

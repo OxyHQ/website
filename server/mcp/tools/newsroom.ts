@@ -59,7 +59,7 @@ const postFields = {
     .max(20)
     .optional()
     .describe(
-      'productIds of the products this post is about (e.g. ["mention", "alia"]); replaces the list',
+      'productIds of the products this post is about (e.g. ["mention", "gemies"]); replaces the list',
     ),
   featured: z.boolean().optional().describe('Whether this post appears in the featured section'),
   colorPrimary: text(60).optional().describe('Primary theme colour (hex or CSS colour)'),

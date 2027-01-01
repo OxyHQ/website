@@ -91,7 +91,7 @@ export default function HomiioScreen({ progress }: { progress: MotionValue<numbe
             </span>
           ))}
         </div>
-        <img src={BRAND_MARKS.alia} alt="" />
+        <img src={BRAND_MARKS.gemies} alt="" />
       </div>
     </div>
   );

@@ -21,7 +21,6 @@ const PAGES: Record<string, readonly string[]> = {
   '/os': ['SoftwareApplication'],
   '/astro': ['SoftwareApplication'],
   '/bloom': ['SoftwareApplication'],
-  '/codea': ['SoftwareApplication'],
   '/mention': ['SoftwareApplication', 'FAQPage'],
   '/es/mention': ['SoftwareApplication', 'FAQPage'],
   '/ca/mention': ['SoftwareApplication', 'FAQPage'],
@@ -350,7 +349,7 @@ const ENGLISH_META_UNTIL_TRANSLATED: readonly RegExp[] = [
   /^\/newsroom\/[^/]+$/, // posts with no translation in this language
   /^\/features\/[^/]+\/[^/]+\/\d+$/, // feature requests, written on GitHub in one language
   /^\/help\/[^/]+\/[^/]+$/, // help articles
-  /^\/(?:astro|brand|changelog|codea|codea\/extension|commons|developers|faqs|features|homiio)$/,
+  /^\/(?:astro|brand|changelog|commons|developers|faqs|features|homiio)$/,
   /^\/(?:inbox|initiative|mercaria|os|os\/downloads|partners|referrals|status|tnp|tnp\/install)$/,
   /^\/company\/(?:careers|news|team)$/,
 ];

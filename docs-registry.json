@@ -29,12 +29,6 @@
       ]
     },
     {
-      "name": "Alia",
-      "localPath": "/home/nate/Oxy/Alia",
-      "git": "https://github.com/OxyHQ/Alia.git",
-      "ref": "main"
-    },
-    {
       "name": "Allo",
       "localPath": "/home/nate/Oxy/Allo",
       "git": "https://github.com/OxyHQ/Allo.git",

@@ -37,7 +37,6 @@ const REPOS: SeedRepo[] = [
   { owner: 'OxyHQ', repo: 'oxy', displayName: 'Oxy platform' },
   { owner: 'OxyHQ', repo: 'Mention', displayName: 'Mention' },
   { owner: 'OxyHQ', repo: 'Allo', displayName: 'Allo' },
-  { owner: 'OxyHQ', repo: 'Alia', displayName: 'Alia' },
   { owner: 'OxyHQ', repo: 'Homiio', displayName: 'Homiio' },
   { owner: 'OxyHQ', repo: 'Mercaria', displayName: 'Mercaria' },
   { owner: 'OxyHQ', repo: 'Peable', displayName: 'Peable' },

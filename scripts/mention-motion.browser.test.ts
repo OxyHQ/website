@@ -29,7 +29,7 @@ async function sample(progress: number) {
         [2.66, '.mention-exchange > div'],
         [2.2, '.mention-accepted'],
         [1.78, '.mention-translation .mention-focal [lang="en"]'],
-        [1.35, '.mention-alia-actions'],
+        [1.35, '.mention-gemies-actions'],
         [1.01, '.mention-video-controls'],
         [0.905, '.mention-caption:first-child p'],
       ];
@@ -201,15 +201,15 @@ async function checkPhoneTour() {
   for (const { name, anchor } of chapters) {
     if (name === 'clips') continue;
     // Deliberately stop where the old implementation left the sheet half open.
-    const frame = await sample(name === 'alia' ? 1.39 : anchor);
+    const frame = await sample(name === 'gemies' ? 1.39 : anchor);
     assert(!frame.overflow, `${name} must not widen the page`);
     switch (name) {
       case 'watch':
         await checkWatch();
         assert.equal(await phone.locator('.mention-watch-video video').count(), 1);
         break;
-      case 'alia':
-        await checkPanel('.mention-alia-sheet > p', /is called parallax\./);
+      case 'gemies':
+        await checkPanel('.mention-gemies-sheet > p', /is called parallax\./);
         break;
       case 'translate':
         await checkTranslation();

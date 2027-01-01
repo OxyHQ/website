@@ -86,9 +86,6 @@ export const NAV_COPY: Readonly<Record<string, string>> = {
   Enterprise: 'enterprise',
   'Policy controls, invoicing and auditability': 'enterpriseDesc',
   Products: 'products',
-  'The assistant for people and teams': 'aliaDesc',
-  'The coding and agent product': 'codeaDesc',
-  'In development — no release yet': 'aliaModelsDesc',
   'Start here': 'startHere',
   'Oxy AI overview': 'oxyAiOverview',
   'Trust and data policy': 'trustPolicy',
@@ -127,7 +124,6 @@ export const NAV_COPY: Readonly<Record<string, string>> = {
   'A focused space for notes and ideas': 'tagFocusedNotes',
   'Workspace for docs and databases': 'tagDocsDatabases',
   'The Oxy app store': 'tagAppStore',
-  'The Oxy assistant for people and teams': 'tagAssistant',
   'AI-Powered assistant': 'tagAiAssistant',
   'AI teammates you shape': 'tagAiTeammates',
   'AI-Powered search engine': 'tagSearch',
@@ -152,14 +148,11 @@ export const NAV_COPY: Readonly<Record<string, string>> = {
   'Operating system': 'tagOperatingSystem',
   'Email app': 'tagEmailApp',
   // The product listings shown in the menus (`src/data/publicAppListing.ts`).
-  'Alia’s coding assistant for VS Code and the terminal': 'tagCodeaAssistant',
-  'Chat and inline completions with Alia': 'tagCodeaExtension',
   'Email for the web and Android': 'tagEmailWebAndroid',
   'Private messages with friends': 'tagPrivateMessages',
-  'Alia, Codea and Oxy Inference': 'tagOxyAi',
+  'Gemies and Oxy Inference': 'tagOxyAi',
   'Explore Oxy’s vision for a shared future': 'tagHorizonVision',
   'Wholesale by Mercaria': 'wholesaleByMercaria',
-  'Codea for VS Code': 'codeaForVsCode',
 };
 
 /** The visible text for a navigation or footer string, in the active locale. */

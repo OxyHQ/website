@@ -48,7 +48,6 @@ const zh = {
     personalNoMercaria: '个人方案不包含 Mercaria。',
     storageTitle: '共享存储空间',
     accountTitle: '你的 Oxy 账户',
-    aliaBody: '让 Alia 融入日常，帮助你思考、写作和完成任务。',
     storageBody: '在支持的 Oxy 应用之间共享存储空间，保存文件和附件。',
     accountBody: '各项权益与你的 Oxy 身份关联，可在同一处查看和管理。',
     freeBody: '从这里开始使用 Oxy。',
@@ -65,7 +64,7 @@ const zh = {
     personal: '个人',
     personalPlansTitle: '个人组合套餐与价格',
     personalPlansDescription:
-      'Oxy One 提供专属社交功能和更多 AI 使用额度，让你在 Mention、Inbosh 和 Homiio 中创作和编辑内容，还能使用 Alia AI 生成图像与视频。一次订阅，全部享有。',
+      'Oxy One 提供专属社交功能和更多 AI 使用额度，让你在 Mention、Inbosh 和 Homiio 中创作和编辑内容，还能使用 Gemies 生成图像与视频。一次订阅，全部享有。',
     businessPlansTitle: '企业套餐与价格',
     businessPlansDescription:
       'Oxy One 汇集工具与 AI，帮助你联系客户、创作内容并发展业务。一次订阅，贴合你的工作方式。',
@@ -74,7 +73,7 @@ const zh = {
       'Oxy One 为创作者提供专业工具，包括个人资料定制、定时发布和高级分析功能，让你减少管理时间，更专注于创作。',
     exploreMore: '用 Oxy 探索更多',
     exploreApps: '探索应用',
-    exploreAlia: '用 Alia 创作',
+    exploreGemies: '用 Gemies 创作',
     exploreHelp: '访问帮助中心',
     exploreMention: '用 Mention 发布内容',
     exploreAcademy: '在 Oxy Academy 学习',
@@ -125,7 +124,7 @@ const zh = {
     standardCreditPricing: '标准积分价格',
     featureTopUp: '需要时随时充值积分',
     featureBundle: '应用订阅合为一个套餐',
-    featureCredits: '用于 Alia 和 Oxy API 的积分',
+    featureCredits: '用于 Gemies 和 Oxy API 的积分',
     groupTeamBilling: '团队计费',
     teamBaseFee: '团队基本费用',
     teamSeats: '团队席位',
@@ -534,9 +533,6 @@ const zh = {
     enterprise: '企业',
     enterpriseDesc: '策略控制、开具发票和可审计性',
     products: '产品',
-    aliaDesc: '面向个人和团队的助手',
-    codeaDesc: '编码与智能体产品',
-    aliaModelsDesc: '开发中，尚未发布',
     startHere: '从这里开始',
     oxyAiOverview: 'Oxy AI 概览',
     trustPolicy: '信任与数据政策',
@@ -575,7 +571,6 @@ const zh = {
     tagFocusedNotes: '专注于笔记与创意的空间',
     tagDocsDatabases: '文档与数据库工作空间',
     tagAppStore: 'Oxy 应用商店',
-    tagAssistant: '面向个人和团队的 Oxy 助手',
     tagAiAssistant: 'AI 驱动的助手',
     tagAiTeammates: '由你塑造的 AI 队友',
     tagSearch: 'AI 驱动的搜索引擎',
@@ -599,14 +594,11 @@ const zh = {
     tagCodeEditor: '开源代码编辑器',
     tagOperatingSystem: '操作系统',
     tagEmailApp: '邮件应用',
-    tagCodeaAssistant: 'Alia 的编程助手，支持 VS Code 和终端',
-    tagCodeaExtension: '与 Alia 聊天并获得行内补全',
     tagEmailWebAndroid: '适用于网页和 Android 的电子邮件',
     tagPrivateMessages: '与朋友的私密消息',
-    tagOxyAi: 'Alia、Codea 和 Oxy Inference',
+    tagOxyAi: 'Gemies 和 Oxy Inference',
     tagHorizonVision: '探索 Oxy 对共享未来的构想',
     wholesaleByMercaria: 'Mercaria 批发',
-    codeaForVsCode: '适用于 VS Code 的 Codea',
   },
   footer: {
     description: '一个道德技术生态系统。我们的代码大多在 Breathe 许可 1.0 下可获取。',
@@ -644,7 +636,7 @@ const zh = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy™ 是 Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria 和 Syra 背后的公司。一个 Oxy 账户即可登录所有这些应用。',
+      'Oxy™ 是 Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Mercaria 和 Syra 背后的公司。一个 Oxy 账户即可登录所有这些应用。',
     commonsDescription:
       '使用保存在手机上的密钥登录 Oxy 应用。在 Commons 中查看每次登录请求，再决定是否批准。',
     commonsDetails: '在其他设备上登录？请用 Commons 扫描二维码或输入登录码。',
@@ -672,7 +664,7 @@ const zh = {
       mercaria: '买卖二手好物',
       inbox: '在同一个收件箱中阅读和回复邮件。',
       astro: '注重隐私的网页浏览',
-      alia: '用 AI 写作和研究',
+      gemies: '塑造属于你的 AI 队友',
       oxyos: 'Oxy 的操作系统',
       wholesale: '管理供应商',
       faircoin: '将 FairCoin 发送到另一个钱包。',
@@ -704,10 +696,8 @@ const zh = {
     tagCollaboration: '协作',
     tagSelfCustody: '自我保管',
     tagOpenWeb: '开放网络',
-    tagAlia: 'Alia',
     tagAstro: 'Astro',
     tagOxyOS: 'OxyOS',
-    tagCodea: 'Codea',
     tagMercaria: 'Mercaria',
     tagTnp: 'TNP',
     tagBloom: 'Bloom',
@@ -951,15 +941,6 @@ const zh = {
     redeem: '兑换',
     wallet: '钱包',
   },
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription: '针对文件提问，在 VS Code 中获取行内建议，或在终端中修改代码。',
-    heroEyebrow: 'Codea',
-    heroTitle: '用于 VS Code 和终端的 Alia 编程助手。',
-    heroSubtitle: '针对文件提问，在 VS Code 中获取行内建议，或在终端中修改代码。',
-    openEditor: '探索 Codea',
-    getExtension: '查看扩展',
-  },
   astro: {
     seoTitle: 'Astro 浏览器',
     seoDescription: 'Astro — 一款基于 Chromium 的、以隐私为先的浏览器,围绕 Oxy 生态系统设计。',
@@ -972,12 +953,11 @@ const zh = {
   },
   ai: {
     seoTitle: 'Oxy AI',
-    seoDescription:
-      '向 Alia 提问，用 Codea 编辑代码，或通过 Oxy Inference 将自己的应用接入 AI 模型。',
+    seoDescription: '与 Gemies 聊天，或通过 Oxy Inference 将自己的应用接入 AI 模型。',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
-    heroSubtitle:
-      '向 Alia 提问，用 Codea 编辑代码，或通过 Oxy Inference 将自己的应用接入 AI 模型。',
+    heroSubtitle: '与 Gemies 聊天，或通过 Oxy Inference 将自己的应用接入 AI 模型。',
+    gemiesBody: '由你塑造的 AI 队友。每个 Gemie 都有自己的 Oxy 账户和记忆。',
     availability: {
       available: '已开放',
       beta: 'Beta',
@@ -1013,7 +993,6 @@ const zh = {
       trust: '数据与政策',
       pricing: '价格',
       products: '基于 Oxy AI 构建的产品',
-      aliaModels: 'Alia Models',
       news: 'Oxy AI 最新动态',
     },
     quickstart: {
@@ -1120,9 +1099,9 @@ const zh = {
       seoDescription: '费用取决于所选模型和用量。输入和输出 token 的单价可能不同。',
       heading: '推理价格',
       lead: '费用取决于所选模型和用量。输入和输出 token 的单价可能不同。',
-      aliaHandoffTitle: '在找 Alia 的套餐？',
-      aliaHandoffBody: 'Oxy One 包含 Alia。API 使用费单独计费。',
-      aliaHandoffCta: '查看 Alia 套餐',
+      gemiesHandoffTitle: '在找 Gemies 的套餐？',
+      gemiesHandoffBody: 'Oxy One 包含 Gemies。API 使用费单独计费。',
+      gemiesHandoffCta: '查看 Gemies 套餐',
       ecosystemHandoffTitle: '在找 Oxy 应用的套餐？',
       ecosystemHandoffBody: 'Oxy 应用按席位收费的套餐与推理分开计费。',
       ecosystemHandoffCta: '查看生态价格',
@@ -1158,8 +1137,6 @@ const zh = {
       pathSelfServeBody: '在 Oxy Console 充值并签发凭证。',
       pathDedicated: '专属或预留容量',
       pathDedicatedBody: '告诉我们所需的模型和预计流量，我们会根据预留容量提供报价。',
-      pathAlia: 'Alia 产品套餐',
-      pathAliaBody: 'Oxy One 包含 Alia。API 使用费单独计费。',
       pathEcosystem: 'Oxy 生态套餐',
       pathEcosystemBody: '适用于你的 Oxy 账户的月度积分套餐。',
       monthlyTokens: '每月 token 用量',
@@ -1208,9 +1185,6 @@ const zh = {
       documentsHeading: '相关文件',
       documentsLead: '只列出真实存在的。指向一份还没写出来的政策，比没有链接更糟。',
     },
-    aliaModels: {
-      inDevelopment: '开发中',
-    },
     breadcrumbHome: 'Oxy AI',
   },
   enterprisePage: {
@@ -1238,7 +1212,6 @@ const zh = {
     interestDedicatedInference: 'Dedicated Inference',
     interestByok: '自带密钥',
     interestEnterprisePlatform: '面向我们组织的 Oxy 平台',
-    interestAliaForTeams: '团队版 Alia',
     interestOther: '其他',
     name: '你的姓名',
     email: '工作邮箱',
@@ -1307,8 +1280,6 @@ const zh = {
     mentionDescription: '可获取的社交网络。联邦化，真正属于你。',
     alloDescription: '端到端加密的消息传递,带有群聊、语音和媒体功能。',
     inboxDescription: '所有对话集中一处,横跨所有 Oxy 产品。',
-    aliaDescription: '你的私人 AI 助手，智能、有用且重视隐私。',
-    codeaDescription: '用于 VS Code 和终端的 Alia 编程助手。',
     homiioDescription: '通过开放技术让可负担住房触手可及。',
     faircoinDescription: '为可持续性和公平交换而构建的数字货币。',
     mercariaDescription: '面向公平、以人为本商业的开放市场。',
@@ -1405,8 +1376,8 @@ const zh = {
     faqAdsQuestion: '可以付费获得更多曝光吗？',
     faqAdsAnswer:
       '在 Mention 上，任何人都可以付费使用 Boost，它会让一条帖子在推荐中获得更高权重；你可以在设置中隐藏被加速的推荐。订阅和 Boost 永远无法购买认证、Ethos 或优先审核。现有的免费工具、安全功能和数据导出仍然免费。',
-    faqAliaPlansQuestion: '独立 Alia 计划在哪里？',
-    faqAliaPlansAnswer: 'Alia 计划包含在 Oxy One 中：Go、Pro、Max 和 Ultra。',
+    faqGemiesPlansQuestion: '独立 Gemies 计划在哪里？',
+    faqGemiesPlansAnswer: 'Gemies 计划包含在 Oxy One 中：Go、Pro、Max 和 Ultra。',
     faqTitle: '了解得更清楚。',
     faqPlanQuestion: '使用 Oxy 需要 Oxy One 吗？',
     faqPlanAnswer:
@@ -1476,8 +1447,8 @@ const zh = {
     viewImage: '查看图片 {number}',
     back: '返回商店',
   },
-  askAlia: {
-    label: '向 Alia 提问',
+  askGemies: {
+    label: '向 Gemies 提问',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -1754,8 +1725,8 @@ const zh = {
     scrollToExplore: '向下滚动探索',
     watchTitle: '接着看。',
     watchDetail: '打开信息流中的视频，即可在 Mention Watch 中接着看。',
-    aliaTitle: '问问 Alia。',
-    aliaDetail: '边看视频，边就内容提问。',
+    gemiesTitle: '问问 Gemies。',
+    gemiesDetail: '边看视频，边就内容提问。',
     translateTitle: '用自己的语言读。',
     translateDetail: '轻点一下，将帖子翻译成你的语言。',
     collabTitle: '一篇帖子，两人署名。',
@@ -1841,11 +1812,11 @@ const zh = {
     },
     includesCredits: {
       q: '我的套餐包含积分吗？',
-      a: '包含。付费 Oxy One 套餐都带有每月积分额度。在 Alia 等应用中使用 AI，以及调用 Oxy API，都会消耗积分。如果所含额度不够用，你可以购买额外积分。',
+      a: '包含。付费 Oxy One 套餐都带有每月积分额度。在 Gemies 等应用中使用 AI，以及调用 Oxy API，都会消耗积分。如果所含额度不够用，你可以购买额外积分。',
     },
     creditsUsedFor: {
       q: '积分用来做什么？',
-      a: '积分用于支付 Oxy 应用（包括 Alia）中的 AI 用量，以及对 Oxy API 的调用。使用会减少你的余额。消耗多少取决于所用模型和执行的工作；一个积分并不对应固定数量的消息。',
+      a: '积分用于支付 Oxy 应用（包括 Gemies）中的 AI 用量，以及对 Oxy API 的调用。使用会减少你的余额。消耗多少取决于所用模型和执行的工作；一个积分并不对应固定数量的消息。',
     },
     runOut: {
       q: '积分用完了会怎样？',
@@ -1925,7 +1896,7 @@ const zh = {
     },
     businessApps: {
       q: '企业套餐同时包含 Mercaria 和 Homiio 吗？',
-      a: '企业版将 Alia、Mention 和 Inbosh 与你业务所用的一款应用结合在一起：销售商品选择 Mercaria，房产住房选择 Homiio。团队可包含其中一项，而不是两项都包含。套餐表会同时显示这两个选项；订阅的激活在 Oxy Accounts 中管理。',
+      a: '企业版将 Gemies、Mention 和 Inbosh 与你业务所用的一款应用结合在一起：销售商品选择 Mercaria，房产住房选择 Homiio。团队可包含其中一项，而不是两项都包含。套餐表会同时显示这两个选项；订阅的激活在 Oxy Accounts 中管理。',
     },
     businessSeats: {
       q: '基本费用和席位是如何计算的？',
@@ -1936,8 +1907,8 @@ const zh = {
       a: '企业版的积分包折扣为 {discounts}。这些折扣适用于在套餐所含每月积分之外额外购买的积分。',
     },
     usageEverywhere: {
-      q: '我的积分可以在 Alia 和 API 中使用吗？',
-      a: '可以。积分可用于 Alia 中的 AI 用量和对 Oxy API 的调用。两者都从所用账户的可用积分额度中扣除。',
+      q: '我的积分可以在 Gemies 和 API 中使用吗？',
+      a: '可以。积分可用于 Gemies 中的 AI 用量和对 Oxy API 的调用。两者都从所用账户的可用积分额度中扣除。',
     },
   },
   oneSchedule: {
@@ -1960,13 +1931,13 @@ const zh = {
       priceTax:
         '**价格与税费。**在本条款之日，下列标准价格以美元计，**已包含适用的增值税和其他税费**，详见第 11.2 节。适用于你的金额为结账时显示的总额。没有免费试用。你可以按月或按年付款。年付比十二次按月付款便宜 20%，四舍五入至最接近的美分。',
       personal:
-        '**个人（单人）。**Go 包含 Alia Go、Mention Plus、Noted+ 和 Homiio Plus。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus，并分别包含 Alia Pro、Alia Max 或 Alia Ultra。Free 不包含上述任何订阅。',
+        '**个人（单人）。**Go 包含 Gemies Go、Mention Plus、Noted+ 和 Homiio Plus。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus，并分别包含 Gemies Pro、Gemies Max 或 Gemies Ultra。Free 不包含上述任何订阅。',
       family:
         '**个人（家庭）。**家庭套餐适用于最多 6 人。每个人保留自己的账户。积分额度和存储池为共享。应用订阅与同名的单人个人套餐相同。下列价格是全家的总价，而不是每人的价格。购买套餐的人是合同当事人，可以就整个套餐取消或撤销。',
       creator:
-        '**创作者。**创作者套餐包含 Alia（Go、Pro、Max 或 Ultra，与套餐名称一致）、Mention Plus、Noted+ 和 Mercaria Creator。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus。不包含 Homiio Plus。',
+        '**创作者。**创作者套餐包含 Gemies（Go、Pro、Max 或 Ultra，与套餐名称一致）、Mention Plus、Noted+ 和 Mercaria Creator。Pro、Max 和 Ultra 另外还包含 Inbosh Plus 和 Clarity Plus。不包含 Homiio Plus。',
       business:
-        '**企业。**企业套餐向组织收费：一笔基本费用，加上每位成员（至少一位）一个付费席位。存储空间和每月积分额度是团队池（基础数量加上每个付费席位的数量）。包含的应用订阅为 Alia（与套餐名称一致）、Mention Plus、Noted+，并且在 Pro、Max 和 Ultra 上还包含 Inbosh Plus 和 Clarity Plus。组织还可在 Mercaria 或 Homiio Plus 中二选一。在 Go 上，Mercaria 选项为 Mercaria Go；在 Pro 和 Max 上为 Mercaria Plus；在 Ultra 上为 Mercaria Ultra。每个付费企业套餐都提供 Homiio Plus。',
+        '**企业。**企业套餐向组织收费：一笔基本费用，加上每位成员（至少一位）一个付费席位。存储空间和每月积分额度是团队池（基础数量加上每个付费席位的数量）。包含的应用订阅为 Gemies（与套餐名称一致）、Mention Plus、Noted+，并且在 Pro、Max 和 Ultra 上还包含 Inbosh Plus 和 Clarity Plus。组织还可在 Mercaria 或 Homiio Plus 中二选一。在 Go 上，Mercaria 选项为 Mercaria Go；在 Pro 和 Max 上为 Mercaria Plus；在 Ultra 上为 Mercaria Ultra。每个付费企业套餐都提供 Homiio Plus。',
       annual:
         '年付对基本费用和每席位价格均优惠 20%：Go 每年 US$374.40 加每席位 US$86.40；Pro US$959.90 加 US$182.40；Max US$1,910.40 加 US$278.40；Ultra US$5,750.40 加 US$470.40。',
       boost:

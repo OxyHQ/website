@@ -5,7 +5,7 @@ export const COMMONS_APPS = [
   { name: 'Mention', image: '/images/apps/mention.png' },
   { name: 'Allo', image: '/images/apps/allo.png' },
   { name: 'Inbosh', image: '/images/apps/inbox.png' },
-  { name: 'Alia', image: '/images/apps/alia.svg' },
+  { name: 'Gemies', image: '/images/apps/gemies.png' },
   { name: 'Oxy Accounts', image: '/images/apps/accounts.png' },
   { name: 'Astro', image: '/images/apps/astro.svg' },
   { name: 'Peable', image: '/images/apps/peable.png' },

@@ -40,8 +40,8 @@ const PAIRS: MemoryCard[] = [
   },
   { sprite: 'inbox', image: '/images/apps/inbox.svg', tone: 'bg-chart-2', iconTone: 'bg-tertiary' },
   {
-    sprite: 'alia',
-    image: '/images/apps/alia-mark.svg',
+    sprite: 'gemies',
+    image: '/images/apps/gemies.png',
     tone: 'bg-chart-3',
     iconTone: 'bg-primary',
   },
@@ -63,7 +63,7 @@ const PAIRS: MemoryCard[] = [
     tone: 'bg-chart-1',
     iconTone: 'bg-tertiary',
   },
-  { sprite: 'codea', image: '/images/apps/codea.png', tone: 'bg-chart-2', iconTone: 'bg-tertiary' },
+  { sprite: 'noted', image: '/images/apps/noted.png', tone: 'bg-chart-2', iconTone: 'bg-tertiary' },
   { sprite: 'oxyos', image: '/images/apps/oxyos.png', tone: 'bg-chart-3', iconTone: 'bg-primary' },
   {
     sprite: 'peable',

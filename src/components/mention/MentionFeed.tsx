@@ -85,7 +85,7 @@ export default function MentionFeed({
           <RiSearchLine fill="currentColor" />
         </span>
         <motion.i ref={toolbarMark} className="mention-symbol" style={{ opacity: docked ?? 1 }} />
-        <span className="mention-glass">Ask Alia</span>
+        <span className="mention-glass">Ask Gemies</span>
       </div>
       <div className="mention-viewport" ref={screen}>
         <motion.div ref={feed} data-mention-posts style={offset ? { y: offset } : undefined}>

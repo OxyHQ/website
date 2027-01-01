@@ -43,9 +43,9 @@ export type PlanAudience = 'personal' | 'creator' | 'business';
 
 // Proposed bundle composition. Checkout and entitlement activation live in Accounts.
 const BUNDLE_APPS = {
-  personal: ['alia', 'mention', 'inbox', 'noted', 'clarity', 'homiio'],
-  creator: ['alia', 'mention', 'inbox', 'noted', 'clarity', 'mercaria'],
-  business: ['alia', 'mention', 'inbox', 'noted', 'clarity'],
+  personal: ['gemies', 'mention', 'inbox', 'noted', 'clarity', 'homiio'],
+  creator: ['gemies', 'mention', 'inbox', 'noted', 'clarity', 'mercaria'],
+  business: ['gemies', 'mention', 'inbox', 'noted', 'clarity'],
 } as const;
 
 export default function OnePlansSection({
@@ -820,7 +820,7 @@ function PlanFeature({
   );
 }
 
-/** Alia's 350 ms digit roll and 300 ms supporting-copy fade, using CSS motion.
+/** The 350 ms digit roll and 300 ms supporting-copy fade, using CSS motion.
  * Both price states share a grid cell so changing periods cannot resize a card. */
 function PlanPrice({
   price,

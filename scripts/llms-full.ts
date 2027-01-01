@@ -16,7 +16,6 @@ export const LLMS_PRODUCT_PATHS = [
   '/os',
   '/astro',
   '/mention',
-  '/codea',
   '/bloom',
   '/apps',
   '/commons',

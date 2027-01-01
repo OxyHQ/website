@@ -72,7 +72,6 @@ const bn: Translations = {
     personalNoMercaria: 'ব্যক্তিগত প্ল্যানে Mercaria অন্তর্ভুক্ত নয়।',
     storageTitle: 'শেয়ার করা স্টোরেজ',
     accountTitle: 'আপনার Oxy অ্যাকাউন্ট',
-    aliaBody: 'ভাবনা গুছিয়ে নিতে, লিখতে এবং দৈনন্দিন কাজ শেষ করতে Alia-কে সঙ্গে রাখুন।',
     storageBody: 'সমর্থিত Oxy অ্যাপগুলোর জন্য শেয়ার করা স্টোরেজে ফাইল ও সংযুক্তি রাখুন।',
     accountBody:
       'আপনার সুবিধাগুলো আপনার Oxy পরিচয়ের সঙ্গে যুক্ত থাকে, যাতে এক জায়গা থেকেই সেগুলো দেখতে ও পরিচালনা করতে পারেন।',
@@ -90,7 +89,7 @@ const bn: Translations = {
     personal: 'ব্যক্তিগত',
     personalPlansTitle: 'ব্যক্তিগত বান্ডেল প্ল্যান ও মূল্য',
     personalPlansDescription:
-      'Oxy One আপনাকে যোগাযোগের বিশেষ সুবিধা এবং Mention, Inbosh ও Homiio-তে কনটেন্ট তৈরি ও সম্পাদনার জন্য আরও বেশি AI ব্যবহারের সুযোগ দেয়। সঙ্গে Alia AI দিয়ে ছবি ও ভিডিও তৈরি করুন। সবই একটি সাবস্ক্রিপশনে।',
+      'Oxy One আপনাকে যোগাযোগের বিশেষ সুবিধা এবং Mention, Inbosh ও Homiio-তে কনটেন্ট তৈরি ও সম্পাদনার জন্য আরও বেশি AI ব্যবহারের সুযোগ দেয়। সঙ্গে Gemies দিয়ে ছবি ও ভিডিও তৈরি করুন। সবই একটি সাবস্ক্রিপশনে।',
     businessPlansTitle: 'ব্যবসায়িক প্ল্যান ও মূল্য',
     businessPlansDescription:
       'Oxy One টুল ও AI একসঙ্গে নিয়ে আসে, যাতে আপনি গ্রাহকদের সঙ্গে যোগাযোগ করতে, কনটেন্ট তৈরি করতে এবং ব্যবসা বাড়াতে পারেন। আপনার কাজের ধরন অনুযায়ী সবই একটি সাবস্ক্রিপশনে।',
@@ -99,7 +98,7 @@ const bn: Translations = {
       'Oxy One ক্রিয়েটরদের প্রোফাইল ব্যক্তিগতকরণ, শিডিউলিং এবং উন্নত অ্যানালিটিক্সের মতো পেশাদার টুল দেয়, যাতে ব্যবস্থাপনায় কম সময় দিয়ে সৃষ্টিশীল কাজে আরও বেশি সময় দিতে পারেন।',
     exploreMore: 'Oxy-এর সঙ্গে আরও জানুন',
     exploreApps: 'অ্যাপগুলো দেখুন',
-    exploreAlia: 'Alia দিয়ে তৈরি করুন',
+    exploreGemies: 'Gemies দিয়ে তৈরি করুন',
     exploreHelp: 'সহায়তা কেন্দ্রে যান',
     exploreMention: 'Mention-এ প্রকাশ করুন',
     exploreAcademy: 'Oxy Academy-তে শিখুন',
@@ -150,7 +149,7 @@ const bn: Translations = {
     standardCreditPricing: 'ক্রেডিটের স্বাভাবিক মূল্য',
     featureTopUp: 'প্রয়োজনে ক্রেডিট রিচার্জ করুন',
     featureBundle: 'এক বান্ডেলে অ্যাপ সাবস্ক্রিপশন',
-    featureCredits: 'Alia ও Oxy API-র জন্য ক্রেডিট',
+    featureCredits: 'Gemies ও Oxy API-র জন্য ক্রেডিট',
     groupTeamBilling: 'দলের বিলিং',
     teamBaseFee: 'দলের মূল ফি',
     teamSeats: 'আপনার দলের জন্য সিট',
@@ -562,9 +561,6 @@ const bn: Translations = {
     enterprise: 'এন্টারপ্রাইজ',
     enterpriseDesc: 'নীতি নিয়ন্ত্রণ, ইনভয়েসিং ও নিরীক্ষণযোগ্যতা',
     products: 'পণ্য',
-    aliaDesc: 'মানুষ ও দলের জন্য সহকারী',
-    codeaDesc: 'কোডিং ও এজেন্টের পণ্য',
-    aliaModelsDesc: 'তৈরির কাজ চলছে — এখনও প্রকাশিত হয়নি',
     startHere: 'এখান থেকে শুরু করুন',
     oxyAiOverview: 'Oxy AI-এর সংক্ষিপ্ত পরিচিতি',
     trustPolicy: 'বিশ্বাস ও ডেটা নীতি',
@@ -603,7 +599,6 @@ const bn: Translations = {
     tagFocusedNotes: 'নোট ও ভাবনার জন্য মনোযোগী জায়গা',
     tagDocsDatabases: 'ডক ও ডেটাবেসের ওয়ার্কস্পেস',
     tagAppStore: 'Oxy-এর অ্যাপ স্টোর',
-    tagAssistant: 'মানুষ ও দলের জন্য Oxy-এর সহকারী',
     tagAiAssistant: 'এআই-চালিত সহকারী',
     tagAiTeammates: 'আপনার গড়ে তোলা এআই সহকর্মী',
     tagSearch: 'এআই-চালিত সার্চ ইঞ্জিন',
@@ -627,14 +622,11 @@ const bn: Translations = {
     tagCodeEditor: 'ওপেন-সোর্স কোড এডিটর',
     tagOperatingSystem: 'অপারেটিং সিস্টেম',
     tagEmailApp: 'ইমেইল অ্যাপ',
-    tagCodeaAssistant: 'VS Code ও টার্মিনালের জন্য Alia-র কোডিং সহকারী',
-    tagCodeaExtension: 'Alia-র সাথে চ্যাট ও ইনলাইন সম্পূর্ণকরণ',
     tagEmailWebAndroid: 'ওয়েব ও Android-এর জন্য ইমেল',
     tagPrivateMessages: 'বন্ধুদের সাথে ব্যক্তিগত বার্তা',
-    tagOxyAi: 'Alia, Codea ও Oxy Inference',
+    tagOxyAi: 'Gemies ও Oxy Inference',
     tagHorizonVision: 'Oxy-র যৌথ ভবিষ্যতের দৃষ্টিভঙ্গি দেখুন',
     wholesaleByMercaria: 'Mercaria-র পাইকারি',
-    codeaForVsCode: 'VS Code-এর জন্য Codea',
   },
   footer: {
     ...en.footer,
@@ -674,7 +666,7 @@ const bn: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria এবং Syra-র পেছনের কোম্পানি হলো Oxy™। একটি Oxy অ্যাকাউন্ট দিয়েই আপনি সবগুলোতে সাইন ইন করতে পারেন।',
+      'Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Mercaria এবং Syra-র পেছনের কোম্পানি হলো Oxy™। একটি Oxy অ্যাকাউন্ট দিয়েই আপনি সবগুলোতে সাইন ইন করতে পারেন।',
     commonsDescription:
       'ফোনে রাখা চাবি দিয়ে Oxy অ্যাপে সাইন ইন করুন। Commons-এ প্রতিটি অনুরোধ যাচাই করে ঠিক করুন, অনুমতি দেবেন কি না।',
     commonsDetails: 'অন্য ডিভাইসে সাইন ইন করছেন? Commons-এ QR কোড স্ক্যান করুন বা সাইন ইন কোড লিখুন।',
@@ -704,7 +696,7 @@ const bn: Translations = {
       mercaria: 'পুরোনো জিনিস কিনুন আর বিক্রি করুন',
       inbox: 'একই ইনবক্স থেকে ইমেল পড়ুন আর উত্তর দিন।',
       astro: 'গোপনীয়তা বজায় রেখে ওয়েব ব্রাউজ করুন',
-      alia: 'AI দিয়ে লিখুন ও গবেষণা করুন',
+      gemies: 'নিজের এআই সহকর্মী গড়ে তুলুন',
       oxyos: 'Oxy-এর অপারেটিং সিস্টেম',
       wholesale: 'সরবরাহকারীদের সঙ্গে যোগাযোগ করুন',
       faircoin: 'অন্য ওয়ালেটে FairCoin পাঠান।',
@@ -779,25 +771,16 @@ const bn: Translations = {
     platformActivity: 'প্ল্যাটফর্ম কার্যকলাপ',
     metricDetail: '{metric} বাস্তব ডেটা থেকে গণনা করা হয় এবং স্বয়ংক্রিয়ভাবে আপডেট হয়।',
   },
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription: 'ফাইল নিয়ে প্রশ্ন করুন, VS Code-এ ইনলাইন পরামর্শ পান এবং টার্মিনাল থেকে কোড বদলান।',
-    heroEyebrow: 'Codea',
-    heroTitle: 'VS Code আর টার্মিনালের জন্য Alia-র কোডিং সহায়ক।',
-    heroSubtitle: 'ফাইল নিয়ে প্রশ্ন করুন, VS Code-এ ইনলাইন পরামর্শ পান এবং টার্মিনাল থেকে কোড বদলান।',
-    openEditor: 'Codea দেখুন',
-    getExtension: 'এক্সটেনশন দেখুন',
-  },
-  products: { ...en.products, codeaDescription: 'VS Code আর টার্মিনালের জন্য Alia-র কোডিং সহায়ক।' },
+  products: { ...en.products },
   ai: {
     ...en.ai,
     seoTitle: 'Oxy AI',
     seoDescription:
-      'Alia-কে প্রশ্ন করুন, Codea দিয়ে কোড সম্পাদনা করুন বা Oxy Inference দিয়ে আপনার অ্যাপকে এআই মডেলের সঙ্গে যুক্ত করুন।',
+      'Gemies-এর সঙ্গে কথা বলুন বা Oxy Inference দিয়ে আপনার অ্যাপকে এআই মডেলের সঙ্গে যুক্ত করুন।',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
-    heroSubtitle:
-      'Alia-কে প্রশ্ন করুন, Codea দিয়ে কোড সম্পাদনা করুন বা Oxy Inference দিয়ে আপনার অ্যাপকে এআই মডেলের সঙ্গে যুক্ত করুন।',
+    heroSubtitle: 'Gemies-এর সঙ্গে কথা বলুন বা Oxy Inference দিয়ে আপনার অ্যাপকে এআই মডেলের সঙ্গে যুক্ত করুন।',
+    gemiesBody: 'আপনার গড়ে তোলা এআই সহকর্মী। প্রতিটি Gemie-র নিজস্ব Oxy অ্যাকাউন্ট ও স্মৃতি আছে।',
     availability: {
       ...en.ai.availability,
       available: 'উপলব্ধ',
@@ -836,7 +819,6 @@ const bn: Translations = {
       trust: 'ডেটা ও নীতি',
       pricing: 'মূল্য',
       products: 'Oxy AI-র উপরে বানানো পণ্য',
-      aliaModels: 'Alia Models',
       news: 'Oxy AI-র সাম্প্রতিক খবর',
     },
     quickstart: {
@@ -868,7 +850,7 @@ const bn: Translations = {
       lead: 'কোন মডেল কতটা ব্যবহার করছেন তার ওপর খরচ নির্ভর করে। ইনপুট ও আউটপুট টোকেনের দাম আলাদা হতে পারে।',
       monthlyTokens: 'মাসিক টোকেন ব্যবহার',
       estimatorEmpty: 'মডেলের দাম এখনও প্রকাশিত হয়নি। আপনি মাসিক টোকেন ব্যবহারের হিসাব করতে পারেন।',
-      aliaHandoffBody: 'Oxy One-এ Alia অন্তর্ভুক্ত। API ব্যবহারের বিল আলাদা।',
+      gemiesHandoffBody: 'Oxy One-এ Gemies অন্তর্ভুক্ত। API ব্যবহারের বিল আলাদা।',
     },
     inference: {
       ...en.ai.inference,
@@ -892,10 +874,6 @@ const bn: Translations = {
       seoDescription:
         'আপনি যা পাঠান Oxy তা নিয়ে কী করে, রাউট করা অনুরোধ যে সরবরাহকারী পরিবেশন করে সে কী করে, আর প্রতিটি বক্তব্য এই দুইয়ের মধ্যে কোনটি নিয়ে।',
       heroTitle: 'ডেটা, নীতি, আর কোনটা কোথায় খাটে।',
-    },
-    aliaModels: {
-      ...en.ai.aliaModels,
-      inDevelopment: 'নির্মাণাধীন',
     },
     breadcrumbHome: 'Oxy AI',
   },
@@ -1054,8 +1032,8 @@ const bn: Translations = {
     faqAdsQuestion: 'কেউ কি বেশি দৃশ্যমানতার জন্য অর্থ দিতে পারে?',
     faqAdsAnswer:
       'Mention-এ যে কেউ Boost-এর জন্য অর্থ দিতে পারেন, যা সুপারিশে কোনো পোস্টকে বেশি গুরুত্ব দেয়; সেটিংসে আপনি বুস্ট করা সুপারিশ লুকিয়ে রাখতে পারেন। সাবস্ক্রিপশন ও Boost কখনও যাচাইকরণ, Ethos বা অগ্রাধিকারমূলক মডারেশন কিনতে পারে না। বিদ্যমান বিনামূল্যের টুল, নিরাপত্তা ও ডেটা এক্সপোর্ট বিনামূল্যেই থাকবে।',
-    faqAliaPlansQuestion: 'স্বতন্ত্র Alia প্ল্যান কোথায়?',
-    faqAliaPlansAnswer: 'Alia প্ল্যান Oxy One-এ অন্তর্ভুক্ত: Go, Pro, Max ও Ultra।',
+    faqGemiesPlansQuestion: 'স্বতন্ত্র Gemies প্ল্যান কোথায়?',
+    faqGemiesPlansAnswer: 'Gemies প্ল্যান Oxy One-এ অন্তর্ভুক্ত: Go, Pro, Max ও Ultra।',
     faqTitle: 'আরও একটু স্পষ্টতা।',
     faqPlanQuestion: 'Oxy ব্যবহার করতে কি Oxy One প্রয়োজন?',
     faqPlanAnswer:
@@ -1125,8 +1103,8 @@ const bn: Translations = {
     viewImage: 'ছবি {number} দেখুন',
     back: 'স্টোরে ফিরে যান',
   },
-  askAlia: {
-    label: 'Alia-কে জিজ্ঞাসা করুন',
+  askGemies: {
+    label: 'Gemies-কে জিজ্ঞাসা করুন',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -1424,8 +1402,8 @@ const bn: Translations = {
     scrollToExplore: 'ঘুরে দেখতে স্ক্রল করুন',
     watchTitle: 'দেখতে থাকুন।',
     watchDetail: 'ফিড থেকে ভিডিও খুললে সেটি Mention Watch-এ চলতে থাকবে।',
-    aliaTitle: 'Alia-কে জিজ্ঞেস করুন।',
-    aliaDetail: 'ভিডিও দেখতে দেখতেই সেটি নিয়ে প্রশ্ন করুন।',
+    gemiesTitle: 'Gemies-কে জিজ্ঞেস করুন।',
+    gemiesDetail: 'ভিডিও দেখতে দেখতেই সেটি নিয়ে প্রশ্ন করুন।',
     translateTitle: 'নিজের ভাষায় পড়ুন।',
     translateDetail: 'এক ট্যাপে পোস্ট নিজের ভাষায় অনুবাদ করুন।',
     collabTitle: 'দুটি নাম। এক পোস্ট।',
@@ -1540,11 +1518,11 @@ const bn: Translations = {
     },
     includesCredits: {
       q: 'আমার প্ল্যানে কি ক্রেডিট অন্তর্ভুক্ত?',
-      a: 'হ্যাঁ। পেইড Oxy One প্ল্যানে মাসিক ক্রেডিট বরাদ্দ অন্তর্ভুক্ত। Alia-র মতো অ্যাপে AI ব্যবহার এবং Oxy API-তে কল করলে ক্রেডিট খরচ হয়। অন্তর্ভুক্ত বরাদ্দের বেশি লাগলে অতিরিক্ত ক্রেডিট কিনতে পারেন।',
+      a: 'হ্যাঁ। পেইড Oxy One প্ল্যানে মাসিক ক্রেডিট বরাদ্দ অন্তর্ভুক্ত। Gemies-র মতো অ্যাপে AI ব্যবহার এবং Oxy API-তে কল করলে ক্রেডিট খরচ হয়। অন্তর্ভুক্ত বরাদ্দের বেশি লাগলে অতিরিক্ত ক্রেডিট কিনতে পারেন।',
     },
     creditsUsedFor: {
       q: 'ক্রেডিট কীসের জন্য ব্যবহার হয়?',
-      a: 'ক্রেডিট দিয়ে Alia-সহ Oxy-এর অ্যাপগুলোতে AI ব্যবহারের এবং Oxy API-তে কলের খরচ মেটানো হয়। ব্যবহারে আপনার ব্যালান্স কমে। কতটা খরচ হবে তা মডেল ও সম্পন্ন কাজের ওপর নির্ভর করে; একটি ক্রেডিট মানে নির্দিষ্ট সংখ্যক বার্তা নয়।',
+      a: 'ক্রেডিট দিয়ে Gemies-সহ Oxy-এর অ্যাপগুলোতে AI ব্যবহারের এবং Oxy API-তে কলের খরচ মেটানো হয়। ব্যবহারে আপনার ব্যালান্স কমে। কতটা খরচ হবে তা মডেল ও সম্পন্ন কাজের ওপর নির্ভর করে; একটি ক্রেডিট মানে নির্দিষ্ট সংখ্যক বার্তা নয়।',
     },
     runOut: {
       q: 'ক্রেডিট শেষ হয়ে গেলে কী হয়?',
@@ -1624,7 +1602,7 @@ const bn: Translations = {
     },
     businessApps: {
       q: 'ব্যবসায়িক প্ল্যানে কি Mercaria ও Homiio দুটোই অন্তর্ভুক্ত?',
-      a: 'ব্যবসায়িক প্ল্যান Alia, Mention ও Inbosh-এর সঙ্গে আপনার ব্যবসার জন্য একটি অ্যাপ যুক্ত করে: পণ্য বিক্রির জন্য Mercaria অথবা আবাসনের জন্য Homiio বেছে নিন। দলের জন্য একটিই পছন্দ অন্তর্ভুক্ত, দুটো নয়। প্ল্যানের গ্রিডে দুটি বিকল্পই একসঙ্গে দেখানো হয়; সাবস্ক্রিপশন সক্রিয় করা Oxy Accounts-এ পরিচালিত হয়।',
+      a: 'ব্যবসায়িক প্ল্যান Gemies, Mention ও Inbosh-এর সঙ্গে আপনার ব্যবসার জন্য একটি অ্যাপ যুক্ত করে: পণ্য বিক্রির জন্য Mercaria অথবা আবাসনের জন্য Homiio বেছে নিন। দলের জন্য একটিই পছন্দ অন্তর্ভুক্ত, দুটো নয়। প্ল্যানের গ্রিডে দুটি বিকল্পই একসঙ্গে দেখানো হয়; সাবস্ক্রিপশন সক্রিয় করা Oxy Accounts-এ পরিচালিত হয়।',
     },
     businessSeats: {
       q: 'মূল ফি ও সিট কীভাবে কাজ করে?',
@@ -1635,8 +1613,8 @@ const bn: Translations = {
       a: 'ব্যবসায়িক প্ল্যানে ক্রেডিট প্যাকের ছাড় {discounts}। আপনার প্ল্যানের অন্তর্ভুক্ত মাসিক ক্রেডিটের ওপর অতিরিক্ত যে ক্রেডিট কেনেন, তাতে এই ছাড় প্রযোজ্য।',
     },
     usageEverywhere: {
-      q: 'আমার ক্রেডিট কি Alia-তে এবং API-র মাধ্যমে ব্যবহার করতে পারব?',
-      a: 'হ্যাঁ। ক্রেডিট দিয়ে Alia-তে AI ব্যবহার এবং Oxy API-তে কলের খরচ মেটানো যায়। দুটোই ব্যবহৃত অ্যাকাউন্টের উপলভ্য ক্রেডিট বরাদ্দ থেকে কাটে।',
+      q: 'আমার ক্রেডিট কি Gemies-তে এবং API-র মাধ্যমে ব্যবহার করতে পারব?',
+      a: 'হ্যাঁ। ক্রেডিট দিয়ে Gemies-তে AI ব্যবহার এবং Oxy API-তে কলের খরচ মেটানো যায়। দুটোই ব্যবহৃত অ্যাকাউন্টের উপলভ্য ক্রেডিট বরাদ্দ থেকে কাটে।',
     },
   },
   oneSchedule: {
@@ -1659,13 +1637,13 @@ const bn: Translations = {
       priceTax:
         '**মূল্য ও কর।** এই শর্তাবলির তারিখে নিচের স্বাভাবিক মূল্য মার্কিন ডলারে এবং **ভ্যাট ও প্রযোজ্য অন্যান্য কর অন্তর্ভুক্ত**, যেমনটি ধারা 11.2 ব্যাখ্যা করে। আপনার ক্ষেত্রে প্রযোজ্য অঙ্ক হলো চেকআউটে দেখানো মোট অঙ্ক। কোনো ফ্রি ট্রায়াল নেই। আপনি মাসিক বা বার্ষিক পরিশোধ করতে পারেন। বার্ষিক বিলিং বারো মাসের মাসিক পেমেন্টের চেয়ে ২০% কম, নিকটতম সেন্টে পূর্ণ করা।',
       personal:
-        '**ব্যক্তিগত (একক)।** Go-তে Alia Go, Mention Plus, Noted+ ও Homiio Plus অন্তর্ভুক্ত। Pro, Max ও Ultra-তে এর সঙ্গে Inbosh Plus ও Clarity Plus অন্তর্ভুক্ত, এবং যথাক্রমে Alia Pro, Alia Max বা Alia Ultra অন্তর্ভুক্ত। Free-তে এসব সাবস্ক্রিপশনের কোনোটিই অন্তর্ভুক্ত নয়।',
+        '**ব্যক্তিগত (একক)।** Go-তে Gemies Go, Mention Plus, Noted+ ও Homiio Plus অন্তর্ভুক্ত। Pro, Max ও Ultra-তে এর সঙ্গে Inbosh Plus ও Clarity Plus অন্তর্ভুক্ত, এবং যথাক্রমে Gemies Pro, Gemies Max বা Gemies Ultra অন্তর্ভুক্ত। Free-তে এসব সাবস্ক্রিপশনের কোনোটিই অন্তর্ভুক্ত নয়।',
       family:
         '**ব্যক্তিগত (পরিবার)।** পরিবার প্ল্যান সর্বোচ্চ ৬ জনের জন্য। প্রত্যেকে নিজের অ্যাকাউন্ট নিজের কাছেই রাখেন। ক্রেডিট বরাদ্দ ও স্টোরেজ পুল ভাগ করা হয়। অ্যাপ সাবস্ক্রিপশনগুলো একই নামের ব্যক্তিগত (একক) প্ল্যানের মতোই। নিচের মূল্য পরিবারের মোট মূল্য, জনপ্রতি মূল্য নয়। যিনি প্ল্যানটি কিনেছেন তিনিই চুক্তির পক্ষ এবং পুরো প্ল্যানের জন্য বাতিল বা প্রত্যাহার করতে পারেন।',
       creator:
-        '**ক্রিয়েটর।** ক্রিয়েটর প্ল্যানে অন্তর্ভুক্ত Alia (প্ল্যানের নামের সঙ্গে মিলিয়ে Go, Pro, Max বা Ultra), Mention Plus, Noted+ ও Mercaria Creator। Pro, Max ও Ultra-তে এর সঙ্গে Inbosh Plus ও Clarity Plus অন্তর্ভুক্ত। এগুলোতে Homiio Plus অন্তর্ভুক্ত নয়।',
+        '**ক্রিয়েটর।** ক্রিয়েটর প্ল্যানে অন্তর্ভুক্ত Gemies (প্ল্যানের নামের সঙ্গে মিলিয়ে Go, Pro, Max বা Ultra), Mention Plus, Noted+ ও Mercaria Creator। Pro, Max ও Ultra-তে এর সঙ্গে Inbosh Plus ও Clarity Plus অন্তর্ভুক্ত। এগুলোতে Homiio Plus অন্তর্ভুক্ত নয়।',
       business:
-        '**ব্যবসায়িক।** ব্যবসায়িক প্ল্যানের বিল একটি প্রতিষ্ঠানকে করা হয়: একটি মূল ফি, সঙ্গে প্রতিটি সদস্যের (অন্তত একজনের) জন্য একটি সশুল্ক সিট। স্টোরেজ ও মাসিক ক্রেডিট বরাদ্দ একটি দলগত পুল (মূল পরিমাণ, সঙ্গে প্রতিটি সশুল্ক সিটের জন্য সিট-প্রতি পরিমাণ)। অন্তর্ভুক্ত অ্যাপ সাবস্ক্রিপশন হলো Alia (প্ল্যানের নামের সঙ্গে মিলিয়ে), Mention Plus, Noted+ এবং Pro, Max ও Ultra-তে Inbosh Plus ও Clarity Plus। প্রতিষ্ঠানটি Mercaria অথবা Homiio Plus-এর মধ্যে একটিও বেছে নেয়। Go-তে Mercaria-র বিকল্প Mercaria Go; Pro ও Max-এ তা Mercaria Plus; Ultra-তে Mercaria Ultra। Homiio Plus প্রতিটি পেইড ব্যবসায়িক প্ল্যানেই দেওয়া হয়।',
+        '**ব্যবসায়িক।** ব্যবসায়িক প্ল্যানের বিল একটি প্রতিষ্ঠানকে করা হয়: একটি মূল ফি, সঙ্গে প্রতিটি সদস্যের (অন্তত একজনের) জন্য একটি সশুল্ক সিট। স্টোরেজ ও মাসিক ক্রেডিট বরাদ্দ একটি দলগত পুল (মূল পরিমাণ, সঙ্গে প্রতিটি সশুল্ক সিটের জন্য সিট-প্রতি পরিমাণ)। অন্তর্ভুক্ত অ্যাপ সাবস্ক্রিপশন হলো Gemies (প্ল্যানের নামের সঙ্গে মিলিয়ে), Mention Plus, Noted+ এবং Pro, Max ও Ultra-তে Inbosh Plus ও Clarity Plus। প্রতিষ্ঠানটি Mercaria অথবা Homiio Plus-এর মধ্যে একটিও বেছে নেয়। Go-তে Mercaria-র বিকল্প Mercaria Go; Pro ও Max-এ তা Mercaria Plus; Ultra-তে Mercaria Ultra। Homiio Plus প্রতিটি পেইড ব্যবসায়িক প্ল্যানেই দেওয়া হয়।',
       annual:
         'বার্ষিক বিলিংয়ে মূল ফি ও সিট-প্রতি মূল্য দুটোতেই ২০% ছাড়: Go বছরে ৩৭৪.৪০ US$ এবং সিট-প্রতি ৮৬.৪০ US$; Pro ৯৫৯.৯০ US$ এবং ১৮২.৪০ US$; Max ১,৯১০.৪০ US$ এবং ২৭৮.৪০ US$; Ultra ৫,৭৫০.৪০ US$ এবং ৪৭০.৪০ US$।',
       boost:

@@ -35,7 +35,7 @@ export default function MentionPhone({
       className="mention-device"
       role="img"
       tabIndex={-1}
-      aria-label="Mention on mobile. Sample posts, a video in Watch, a question for Alia, translation, coauthors, a Fediverse thread and Clips."
+      aria-label="Mention on mobile. Sample posts, a video in Watch, a question for Gemies, translation, coauthors, a Fediverse thread and Clips."
       style={{ transform: animate ? device : 'none' }}
       screenClassName="mention-display"
       screenStyle={recipeStyle('blue', isDark ? 'dark' : 'light')}

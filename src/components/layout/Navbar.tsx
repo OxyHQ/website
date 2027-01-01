@@ -56,7 +56,7 @@ import NavDropdownItem from '../ui/NavDropdownItem';
 import NavbarSearchResults from './NavbarSearchResults';
 import { RiLoginBoxLine } from '@oxy.so/bloom/icons/RiLoginBoxLine';
 import { RiSearchLine } from '@oxy.so/bloom/icons/RiSearchLine';
-import { useAskAlia } from '../../lib/ask-alia-context';
+import { useAskGemies } from '../../lib/ask-gemies-context';
 import { RiSettings3Line } from '@oxy.so/bloom/icons/RiSettings3Line';
 import { RiCloseLine } from '@oxy.so/bloom/icons/RiCloseLine';
 import { RiArrowDownSLine } from '@oxy.so/bloom/icons/RiArrowDownSLine';
@@ -256,7 +256,7 @@ export default function Navbar({
   const { locales } = useLocaleContext();
   const { oxyServices } = useOxy();
   const { isAuthenticated, isAuthResolved, signIn } = useAuth();
-  const askAlia = useAskAlia();
+  const askGemies = useAskGemies();
   // The settings gear (theme + language) always shows; the language section
   // inside it only when more than one locale is offered.
   const showLanguageInSettings = !hideLocalePicker && locales.length > 1;
@@ -295,13 +295,10 @@ export default function Navbar({
                 ? product.href
                 : product.landingUrl || product.href,
           image:
-            product.productId === 'alia'
-              ? '/images/apps/alia-dropdown.svg'
-              : resolveProductLogoUrl(product) ||
-                (product.appIconUrl === undefined ? previewIcon(product) : undefined),
+            resolveProductLogoUrl(product) ||
+            (product.appIconUrl === undefined ? previewIcon(product) : undefined),
           logoColor: product.brand,
           preserveImageColors:
-            product.productId === 'alia' ||
             product.productId === 'faircoin' ||
             product.productId === 'fairwallet' ||
             product.productId === 'faircoin-wallet' ||
@@ -939,18 +936,18 @@ export default function Navbar({
       </button>
     </NavBarButton>
   );
-  const aliaButton = (
+  const gemiesButton = (
     <NavBarButton ink={barInk} square>
       <button
         type="button"
         className={iconButtonClass}
         onClick={() => {
           closeAll();
-          askAlia.open();
+          askGemies.open();
         }}
-        aria-label={t('askAlia.label')}
+        aria-label={t('askGemies.label')}
       >
-        <img src="/images/apps/alia-header.svg" alt="" aria-hidden="true" width={18} height={18} />
+        <img src="/images/apps/gemies.png" alt="" aria-hidden="true" width={18} height={18} />
       </button>
     </NavBarButton>
   );
@@ -1124,7 +1121,7 @@ export default function Navbar({
                 {compactNav && !searchOpen && (
                   <div className="flex items-center">
                     <div className="hidden lg:flex">{searchButton}</div>
-                    {aliaButton}
+                    {gemiesButton}
                     {settingsButton}
                   </div>
                 )}
@@ -1294,7 +1291,7 @@ export default function Navbar({
                   className={`hidden w-max shrink-0 items-center lg:flex ${compactNav ? 'invisible absolute end-0' : ''}`}
                 >
                   {searchButton}
-                  {aliaButton}
+                  {gemiesButton}
                   {settingsButton}
                   {rightActions}
                   {ctaButtons}

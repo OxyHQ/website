@@ -1,5 +1,3 @@
-import { CODEA_EXTENSION_SEO, CODEA_SEO } from './codea';
-
 /**
  * Present the current product on a legacy CMS route. Keep the original slug:
  * old bookmarks, linked releases and the prerendered canonical URL depend on it.
@@ -30,22 +28,6 @@ function withSiteSlash<T extends object>(product: T): T {
 
 function present<T extends { productId: string }>(product: T): T {
   switch (product.productId) {
-    case 'codea':
-      return {
-        ...product,
-        name: 'Codea',
-        tagline: 'Alia’s coding assistant for VS Code and the terminal',
-        description: CODEA_SEO.description,
-        landingUrl: CODEA_SEO.canonicalPath,
-      };
-    case 'codex-extension':
-      return {
-        ...product,
-        name: CODEA_EXTENSION_SEO.title,
-        tagline: 'Chat and inline completions with Alia',
-        description: CODEA_EXTENSION_SEO.description,
-        landingUrl: CODEA_EXTENSION_SEO.canonicalPath,
-      };
     case 'inbox':
       return {
         ...product,
@@ -66,9 +48,8 @@ function present<T extends { productId: string }>(product: T): T {
     case 'oxy-ai':
       return {
         ...product,
-        tagline: 'Alia, Codea and Oxy Inference',
-        description:
-          'Ask Alia a question, review code with Codea or explore the Oxy Inference API.',
+        tagline: 'Gemies and Oxy Inference',
+        description: 'Work with Gemies or explore the Oxy Inference API.',
         landingUrl: '/ai/',
       };
     case 'horizon':
@@ -83,8 +64,6 @@ function present<T extends { productId: string }>(product: T): T {
       return { ...product, landingUrl: '/os/' };
     case 'kaana':
       return { ...product, href: 'https://kaana.ai/', landingUrl: 'https://kaana.ai/' };
-    case 'alia':
-      return { ...product, landingUrl: 'https://alia.onl/' };
     case 'crowdsource':
       return { ...product, landingUrl: '/transparency/charter/' };
     case 'm':

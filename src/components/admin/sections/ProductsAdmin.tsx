@@ -216,7 +216,7 @@ export default function ProductsAdmin() {
                 label="App URL"
                 value={editing.href}
                 onValueChange={(href) => setEditing({ ...editing, href })}
-                placeholder="https://alia.onl/"
+                placeholder="https://gemies.ai/"
               />
               <p className="text-xs text-muted-foreground">
                 The actual running app, where "Open" buttons go. External URL or internal path.
@@ -227,7 +227,7 @@ export default function ProductsAdmin() {
                 label="Landing page on oxy.so (optional)"
                 value={editing.landingUrl ?? ''}
                 onValueChange={(landingUrl) => setEditing({ ...editing, landingUrl })}
-                placeholder="/alia"
+                placeholder="/mention"
               />
               <p className="text-xs text-muted-foreground">
                 Local marketing/learn-more page on this site. When set, the /apps card and navbar
@@ -252,7 +252,7 @@ export default function ProductsAdmin() {
               label="CTA label"
               value={editing.cta}
               onValueChange={(cta) => setEditing({ ...editing, cta })}
-              placeholder="Explore Alia"
+              placeholder="Explore Mention"
             />
             <div className="flex items-center pt-6">
               <Checkbox

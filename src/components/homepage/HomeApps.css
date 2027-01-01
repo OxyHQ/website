@@ -10,7 +10,7 @@
   height: 100%;
   object-fit: cover;
 }
-.home-product-icon:is([data-product="alia"], [data-product="oxyos"]) {
+.home-product-icon:is([data-product="gemies"], [data-product="oxyos"]) {
   background: var(--card);
 }
 .home-product-icon:is([data-product="homiio"], [data-product="wholesale"]) {
@@ -19,7 +19,7 @@
 .home-product-icon[data-product="faircoin"] {
   background: var(--surface);
 }
-.home-product-icon:where([data-product="faircoin"], [data-product="alia"], [data-product="oxyos"])
+.home-product-icon:where([data-product="faircoin"], [data-product="gemies"], [data-product="oxyos"])
   img {
   padding: 12%;
   object-fit: contain;

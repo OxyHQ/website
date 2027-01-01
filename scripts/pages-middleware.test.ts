@@ -2,6 +2,7 @@ import { expect, spyOn, test } from 'bun:test';
 import { onRequest } from '../functions/_middleware';
 import { renderSEO } from '../src/entry-server';
 import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
+import { isRetiredAssistantProduct } from '../src/lib/retired-routes';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 
 test('static assets pass through the Pages middleware untouched', async () => {
@@ -413,4 +414,56 @@ test('a lowercase profile URL is not redirected', async () => {
       new Response('shell', { status: 200, headers: { 'Content-Type': 'text/html' } }),
   } as unknown as Parameters<typeof onRequest>[0]);
   expect(result.status).toBe(200);
+});
+
+test('the retired Alia and Codea assistant pages redirect once to Gemies in every locale', async () => {
+  const retiredPaths = [
+    '/alia',
+    '/codea',
+    '/codea/extension',
+    '/apps/alia',
+    '/apps/codea',
+    '/apps/codex-extension',
+    '/developers/docs/alia',
+    '/developers/docs/alia/main/app-architecture',
+  ];
+  let checked = 0;
+  for (const locale of ['', ...SUPPORTED_LOCALES]) {
+    for (const path of retiredPaths) {
+      for (const suffix of ['', '/', '/?ref=old']) {
+        const result = await onRequest({
+          request: new Request(`https://oxy.so${locale ? `/${locale}` : ''}${path}${suffix}`),
+          env: {},
+          next: async () => {
+            throw new Error('a retired path never reaches the asset lookup');
+          },
+        } as unknown as Parameters<typeof onRequest>[0]);
+        expect(result.status).toBe(301);
+        expect(result.headers.get('Location')).toBe('https://gemies.ai/');
+        checked += 1;
+      }
+    }
+  }
+  expect(checked).toBe(16 * retiredPaths.length * 3);
+});
+
+test('pages that only share a prefix with a retired assistant page are left alone', async () => {
+  for (const path of ['/aliases/', '/codeas/', '/apps/allo/', '/developers/docs/aliases/']) {
+    const next = async () => new Response('page', { headers: { 'Content-Type': 'text/html' } });
+    const result = await onRequest({
+      request: new Request(`https://oxy.so${path}`),
+      env: {},
+      next,
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(200);
+    expect(result.headers.get('Location')).toBeNull();
+  }
+});
+
+test('only the retired assistants are hidden from product listings', () => {
+  for (const id of ['alia', 'codea', 'codex-extension'])
+    expect(isRetiredAssistantProduct(id)).toBe(true);
+  for (const id of ['gemies', 'mention', 'oxy-ai', 'codea-studio', 'aliases']) {
+    expect(isRetiredAssistantProduct(id)).toBe(false);
+  }
 });

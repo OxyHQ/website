@@ -303,7 +303,7 @@ export function registerProductTools(server: ToolRegistrar): void {
     'create_product',
     'Create a product. By default it appears on /technologies, /status and the navbar.',
     {
-      productId: productIdInput.describe('Stable id, e.g. "alia"'),
+      productId: productIdInput.describe('Stable id, e.g. "gemies"'),
       name: text(120).min(1),
       href: linkInput.describe('Canonical destination: the running app or an external URL'),
       brand: hexColorInput.describe('Accent colour, e.g. "#7c3aed"'),

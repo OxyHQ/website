@@ -61,8 +61,8 @@ export interface BrandSurface {
  * oxyos-theme`): the first carries that surface's type scale and rhythm, the
  * second its palette. Both blocks then declare the same custom properties at the
  * same specificity, so the LATER one in the stylesheet wins — which is what
- * makes the sibling's palette take, and what leaves Codea's in place on the page
- * that uses `.cursor-theme` alone.
+ * makes the sibling's palette take, and what leaves the base palette in place on
+ * a page that uses `.cursor-theme` alone.
  */
 export const PEABLE_PRESET: AppColorName = 'pacific-flare';
 const PEABLE_PALETTE = APP_COLOR_PRESETS[PEABLE_PRESET];
@@ -168,7 +168,7 @@ export const BRAND_SURFACES: readonly BrandSurface[] = [
     mode: 'dark',
     label: 'Homiio landing accents',
   },
-  { selector: '.cursor-theme', seed: '#7c5aed', mode: 'dark', label: 'Codea' },
+  { selector: '.cursor-theme', seed: '#7c5aed', mode: 'dark', label: 'Cursor theme' },
   { selector: '.oxyos-theme', seed: '#8b6fc0', mode: 'dark', label: 'OxyOS' },
   {
     selector: '.oxyos-card-theme',
@@ -184,13 +184,6 @@ export const BRAND_SURFACES: readonly BrandSurface[] = [
     tertiarySeed: APP_COLOR_PRESETS.azure.tertiaryHex,
     mode: 'auto',
     label: 'Astro app cards',
-  },
-  {
-    selector: '.alia-card-theme',
-    seed: APP_COLOR_PRESETS.violet.hex,
-    tertiarySeed: APP_COLOR_PRESETS.violet.tertiaryHex,
-    mode: 'auto',
-    label: 'Alia app cards',
   },
   {
     selector: '.docs-theme',
