@@ -16,15 +16,22 @@ import path from 'node:path';
 import { onRequest } from '../functions/_middleware';
 import { servePages } from './serve-pages';
 
+const XML_ENTITIES: Readonly<Record<string, string>> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+};
+
 /** The `<loc>` URLs of a sitemap, in document order. */
 export function sitemapLocations(xml: string): string[] {
+  // One pass, so an escaped ampersand is never unescaped twice (`&amp;lt;` is `&lt;`).
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) =>
-    (match[1] ?? '')
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
-      .replace(/&apos;/g, "'"),
+    (match[1] ?? '').replace(
+      /&(amp|lt|gt|quot|apos);/g,
+      (_, name: string) => XML_ENTITIES[name] ?? '',
+    ),
   );
 }
 

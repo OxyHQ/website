@@ -250,6 +250,10 @@ test('the build check passes when every listed URL serves a page of its own', as
   expect(sitemapLocations(`<loc>https://fairco.in/a?x=1&amp;y=2</loc>`)).toEqual([
     'https://fairco.in/a?x=1&y=2',
   ]);
+  // Unescaping happens once: `&amp;lt;` is the text `&lt;`, not `<`.
+  expect(sitemapLocations('<loc>https://fairco.in/a?x=&amp;lt;</loc>')).toEqual([
+    'https://fairco.in/a?x=&lt;',
+  ]);
   expect(await checkFaircoinSitemap(dist)).toEqual([]);
 });
 
