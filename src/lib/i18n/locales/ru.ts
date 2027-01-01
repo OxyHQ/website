@@ -681,6 +681,12 @@ const ru: Translations = {
     socialMention: 'Mention',
     socialLabel: '{brand} в {network}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Приложения Oxy: все приложения и сервисы для одного аккаунта Oxy',
+    seoDescription:
+      'Все приложения экосистемы Oxy: соцсеть, обмен сообщениями, ИИ, жильё, платежи и не только, всё с одним аккаунтом, который принадлежит вам.',
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -721,6 +727,7 @@ const ru: Translations = {
       faircoin: 'Отправляйте FairCoin на другой кошелёк.',
     },
     appsFeaturesTitle: 'Приложения, где люди на первом месте',
+    mentionWebsite: 'Сайт:',
     appsFeaturesDescription:
       'Познакомьтесь с приложениями Oxy, созданными для совместной работы и дающими больше выбора, приватности и контроля каждый день.',
   },

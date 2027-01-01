@@ -712,6 +712,12 @@ const es = {
     socialMention: 'Mention',
     socialLabel: '{brand} en {network}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Apps de Oxy: todas las apps y servicios para una sola cuenta de Oxy',
+    seoDescription:
+      'Todas las apps del ecosistema Oxy: red social, mensajería, IA, vivienda, pagos y más, con una sola cuenta que es tuya.',
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -789,6 +795,7 @@ const es = {
       faircoin: 'Envía FairCoin a otro monedero.',
     },
     appsFeaturesTitle: 'Apps que ponen a las personas primero',
+    mentionWebsite: 'Sitio web:',
     appsFeaturesDescription:
       'Descubre las apps de Oxy diseñadas para trabajar juntas y darte más opciones, privacidad y control en tu día a día.',
     aiFeature1Title: 'Oxy AI, construida para mejores respuestas',
@@ -2180,7 +2187,7 @@ const es = {
   },
   // ── Mention page: meta tags, headings and FAQ ──
   mentionPage: {
-    title: 'Mention: una red social conectada al Fediverso y a Bluesky',
+    title: 'Mention de Oxy: funciones y conexión con las apps de Oxy',
     sentence: 'Mention es la red social de Oxy, conectada al Fediverso y a Bluesky',
     description:
       'Mention es la red social de Oxy, conectada al Fediverso y a Bluesky. Sigue a personas, comparte publicaciones y participa en conversaciones en la web y en Android.',

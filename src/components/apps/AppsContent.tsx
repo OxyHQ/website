@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { RiSearchLine } from '@oxy.so/bloom/icons/RiSearchLine';
 import { useProducts, type ProductRecord } from '../../api/hooks';
 import { appSocialImage } from '../../data/appSocialImages';
+import { appDetailPath } from '../../data/consolidatedApps';
 import { Link } from '../../lib/navigation';
 import { useTranslation } from '../../lib/i18n';
 import AppCard, { AppIcon } from './AppCard';
@@ -39,7 +40,7 @@ function Featured({ products }: { products: ProductRecord[] }) {
       {stories.map(({ product, title, artwork }, index) => (
         <li key={product.productId}>
           <Link
-            to={`/apps/${product.productId}/`}
+            to={appDetailPath(product.productId)}
             className="group relative isolate flex aspect-[6/5] min-h-72 flex-col justify-between overflow-hidden rounded-3xl bg-foreground text-background focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:aspect-[16/10]"
           >
             <img

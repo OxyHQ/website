@@ -1,5 +1,6 @@
 import { Badge } from '@oxy.so/bloom/badge';
 import Button from '../ui/Button';
+import { Link } from '../../lib/navigation';
 import FaqSection, { type FaqEntry } from '../sections/FaqSection';
 import { markBrand } from '../../lib/trademark';
 
@@ -138,12 +139,12 @@ const faqItems: readonly FaqEntry[] = [
       <>
         Every image is listed on our downloads page, with its MD5 checksum at the same URL plus{' '}
         <code>.md5</code>.{' '}
-        <a
-          href="/os/downloads/"
+        <Link
+          to="/os/downloads/"
           className="font-medium text-primary-text underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary"
         >
           Downloads &rarr;
-        </a>
+        </Link>
       </>
     ),
   },

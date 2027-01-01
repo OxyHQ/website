@@ -679,6 +679,12 @@ const id: Translations = {
     socialMention: 'Mention',
     socialLabel: '{brand} di {network}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Aplikasi Oxy: semua aplikasi dan layanan untuk satu akun Oxy',
+    seoDescription:
+      'Semua aplikasi dalam ekosistem Oxy: sosial, pesan, AI, hunian, pembayaran, dan lainnya, semuanya dengan satu akun yang menjadi milik Anda.',
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -719,6 +725,7 @@ const id: Translations = {
       faircoin: 'Kirim FairCoin ke dompet lain.',
     },
     appsFeaturesTitle: 'Aplikasi yang mengutamakan manusia',
+    mentionWebsite: 'Situs web:',
     appsFeaturesDescription:
       'Jelajahi aplikasi Oxy yang dirancang untuk bekerja bersama, memberi Anda lebih banyak pilihan, privasi, dan kendali dalam keseharian.',
   },

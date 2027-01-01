@@ -1,6 +1,7 @@
 import { Item } from '@oxy.so/bloom/item';
 import { RiArrowRightUpLine } from '@oxy.so/bloom/icons/RiArrowRightUpLine';
 import { Link } from '../../lib/navigation';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 import type { NavDropdownItem as NavDropdownItemType } from '../../data/content';
 import type { CSSProperties } from 'react';
 import { navText } from '../../data/navCopy';
@@ -211,6 +212,7 @@ function ItemRow({ item, loadImage }: { item: NavDropdownItemType; loadImage: bo
 }
 
 export default function NavDropdownItem({ item, loadImage = true }: NavDropdownItemProps) {
+  const localizedHref = useLocalizedHref();
   if (!isExternalItem(item)) {
     return (
       <Link to={item.href} className={linkClass}>
@@ -220,7 +222,12 @@ export default function NavDropdownItem({ item, loadImage = true }: NavDropdownI
   }
 
   return (
-    <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+    <a
+      href={localizedHref(item.href)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={linkClass}
+    >
       <ItemRow item={item} loadImage={loadImage} />
     </a>
   );

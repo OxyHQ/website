@@ -708,6 +708,12 @@ const ca = {
     socialMention: 'Mention',
     socialLabel: '{brand} a {network}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: "Apps d'Oxy: totes les aplicacions i serveis per a un sol compte d'Oxy",
+    seoDescription:
+      "Totes les aplicacions de l'ecosistema Oxy: xarxa social, missatgeria, IA, habitatge, pagaments i més, amb un sol compte que és teu.",
+  },
   home: {
     ...en.home,
     heroPanelSentence1: 'Alternatives pràctiques als',
@@ -897,6 +903,7 @@ const ca = {
       faircoin: 'Envia FairCoin a un altre moneder.',
     },
     appsFeaturesTitle: 'Aplicacions que posen les persones al davant',
+    mentionWebsite: 'Lloc web:',
     appsFeaturesDescription:
       'Descobreix les aplicacions d’Oxy dissenyades per treballar juntes i donar-te més opcions, privadesa i control en el dia a dia.',
     valuePeopleTitle: 'Les persones marquen la diferència.',
@@ -2153,7 +2160,7 @@ const ca = {
   },
   // ── Mention page: meta tags, headings and FAQ ──
   mentionPage: {
-    title: 'Mention: una xarxa social connectada al Fedivers i a Bluesky',
+    title: "Mention d'Oxy: funcions i connexió amb les apps d'Oxy",
     sentence: "Mention és la xarxa social d'Oxy, connectada al Fedivers i a Bluesky",
     description:
       "Mention és la xarxa social d'Oxy, connectada al Fedivers i a Bluesky. Segueix persones, comparteix publicacions i participa en converses al web i a Android.",

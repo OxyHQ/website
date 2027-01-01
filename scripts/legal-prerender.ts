@@ -5,13 +5,10 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { canonicalHref } from '../src/lib/canonicalPath';
+import { localizeHref } from '../src/lib/localizedLinks';
 import { DEFAULT_LOCALE, LOCALE_DISPLAY, type Locale } from '../src/lib/i18n/types';
 import type { Translations } from '../src/lib/i18n/locales/en';
-import {
-  hasLegalTranslation,
-  legalTranslationNotice,
-  localizeLegalHref,
-} from '../src/lib/transparency';
+import { hasLegalTranslation, legalTranslationNotice } from '../src/lib/transparency';
 import { escapeHtml } from './escape-html';
 
 export interface LegalPublication {
@@ -60,7 +57,7 @@ export function renderLegalPublication({
         .replace(
           /(<a href=")([^"]+)(")/gi,
           (_, start: string, href: string, end: string) =>
-            `${start}${localizeLegalHref(canonicalHref(href)!, locale)}${end}`,
+            `${start}${localizeHref(canonicalHref(href)!, locale === DEFAULT_LOCALE ? null : locale)}${end}`,
         );
       return `<section class="mt-10"><h2 id="${id}" class="scroll-m-6 text-subheading-3">${escapeHtml(section.heading)}</h2>${content}</section>`;
     })

@@ -53,13 +53,13 @@ describe('shared SEO output', () => {
   });
   test('the Mention page is titled and described in the language of its URL', () => {
     expect(localizedSeoCopy('/mention', en)?.title).toBe(
-      'Mention: a social network connected to the Fediverse and Bluesky',
+      'Mention by Oxy: features and connection to Oxy apps',
     );
     expect(localizedSeoCopy('/mention', es)?.title).toBe(
-      'Mention: una red social conectada al Fediverso y a Bluesky',
+      'Mention de Oxy: funciones y conexión con las apps de Oxy',
     );
     expect(localizedSeoCopy('/mention', ca)?.title).toBe(
-      'Mention: una xarxa social connectada al Fedivers i a Bluesky',
+      "Mention d'Oxy: funcions i connexió amb les apps d'Oxy",
     );
     expect(es.mentionPage.sentence).toBe(
       'Mention es la red social de Oxy, conectada al Fediverso y a Bluesky',

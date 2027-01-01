@@ -653,6 +653,12 @@ const it = {
     socialMention: 'Mention',
     socialLabel: '{brand} su {network}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'App di Oxy: tutte le app e i servizi per un solo account Oxy',
+    seoDescription:
+      "Tutte le app dell'ecosistema Oxy: social network, messaggistica, IA, abitazione, pagamenti e altro, con un solo account che è tuo.",
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -692,6 +698,7 @@ const it = {
       faircoin: 'Invia FairCoin a un altro portafoglio.',
     },
     appsFeaturesTitle: 'App che mettono le persone al primo posto',
+    mentionWebsite: 'Sito web:',
     appsFeaturesDescription:
       'Scopri le app Oxy progettate per lavorare insieme e offrirti più scelta, privacy e controllo nella vita di ogni giorno.',
     valuePeopleTitle: 'Le persone fanno la differenza.',

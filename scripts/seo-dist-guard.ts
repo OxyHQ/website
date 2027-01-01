@@ -4,7 +4,7 @@
  * artifact about to be uploaded: the product pages' content and structured
  * data, the press coverage, the sitemap index and `llms-full.txt`.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pressArticlesFor, pressOutletsFor } from '../src/data/press';
 import { SITEMAP_CHILDREN } from './sitemap';
@@ -175,8 +175,53 @@ for (const locale of ['en', 'es', 'ca'] as const) {
   }
   const claim = FORBIDDEN_MENTION_CLAIMS.exec(raw.slice(raw.indexOf('<div id="root">')));
   if (claim) failures.push(`/${route}: makes the claim "${claim[0]}"`);
-  if (!/<a\b[^>]*href="https:\/\/mention\.org\/"[^>]*>Mention<\/a>/.test(raw)) {
-    failures.push(`/${route}: no "Mention" link to mention.org`);
+  // Mention answers `?hl=es` and `?hl=ca`; a page in either language links to it that way.
+  const mentionHome =
+    locale === 'en' ? 'https://mention.org/' : `https://mention.org/?hl=${locale}`;
+  if (!hasMentionLink(raw, mentionHome)) {
+    failures.push(`/${route}: no "Mention" link to ${mentionHome}`);
+  }
+}
+
+/** A plain link (no `nofollow`) to `href` whose text is "Mention". */
+function hasMentionLink(html: string, href: string): boolean {
+  const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll('&', '&(?:amp;)?');
+  return [...html.matchAll(new RegExp(`<a\\b[^>]*href="${escaped}"[^>]*>Mention</a>`, 'g'))].some(
+    (match) => !/nofollow/.test(match[0]),
+  );
+}
+
+// The home page points at Mention itself, in the language of the page, next to
+// its cards (which lead to Mention's page on oxy.so), and links Willo and the
+// bare-origin products with their slash.
+for (const locale of ['en', 'es', 'ca'] as const) {
+  if (locale !== 'en' && !mirrored.includes(locale)) continue;
+  const route = locale === 'en' ? 'index.html' : `${locale}/index.html`;
+  const html = plain(read(route));
+  const mentionHome =
+    locale === 'en' ? 'https://mention.org/' : `https://mention.org/?hl=${locale}`;
+  const body = html.slice(html.indexOf('<div id="root">'));
+  // The product section is `#home-apps`; the footer has its own link to Mention.
+  const start = body.indexOf('id="home-apps"');
+  const section = body.slice(start, body.indexOf('</section>', start));
+  const anchors = [
+    ...section.matchAll(/<a\b[^>]*href="https:\/\/mention\.org\/[^"]*"[^>]*>Mention<\/a>/g),
+  ];
+  if (start < 0 || anchors.length !== 1 || !hasMentionLink(section, mentionHome)) {
+    failures.push(
+      `/${route}: expected one plain "Mention" link to ${mentionHome} in the product section, found ${anchors.length}`,
+    );
+  }
+  const prefix = locale === 'en' ? '' : `/${locale}`;
+  if (!body.includes(`href="${prefix}/mention/"`)) {
+    failures.push(`/${route}: the Mention card no longer leads to ${prefix}/mention/`);
+  }
+  if (!/<a\b[^>]*href="https:\/\/willo\.sh\/"/.test(body)) {
+    failures.push(`/${route}: no link to https://willo.sh/`);
+  }
+  for (const bare of ['https://kaana.ai', 'https://nilo.so']) {
+    if (body.includes(`href="${bare}"`))
+      failures.push(`/${route}: links ${bare} without its slash`);
   }
 }
 
@@ -250,6 +295,89 @@ for (const { file } of SITEMAP_CHILDREN) {
 
 if (!read('llms-full.txt').includes('# Product pages')) {
   failures.push('llms-full.txt has no product pages');
+}
+
+// `/apps/mention/` is retired for the product page: no document, no sitemap
+// entry, and nothing on a published page links to it.
+for (const prefix of ['', ...mirrored]) {
+  const route = path.join(prefix, 'apps', 'mention', 'index.html');
+  if (existsSync(path.join(DIST, route))) failures.push(`${route} is still written`);
+}
+for (const { file } of SITEMAP_CHILDREN) {
+  if (/\/apps\/mention\//.test(read(file))) failures.push(`${file} lists /apps/mention/`);
+}
+
+/** The document a route was written to, or null when the build wrote none. */
+function document(route: string): string | null {
+  const file = path.join(DIST, route, 'index.html');
+  return existsSync(file) ? readFileSync(file, 'utf8') : null;
+}
+const titleOf = (html: string) => /<title[^>]*>([^<]*)<\/title>/.exec(html)?.[1];
+const descriptionOf = (html: string) =>
+  /<meta[^>]*name="description"[^>]*content="([^"]*)"/.exec(html)?.[1];
+
+// The Peable documentation index is not titled twice with its name, and opens
+// with a link to Peable and one to its page on oxy.so. Its price reference,
+// which this build does not touch, keeps its own title.
+const peableDocs = document('developers/docs/peable');
+if (peableDocs) {
+  if (titleOf(peableDocs) !== 'Peable developer documentation: payments API | Oxy') {
+    failures.push(`/developers/docs/peable/: title is ${titleOf(peableDocs)}`);
+  }
+  for (const link of [
+    /<a\b[^>]*href="https:\/\/peable\.to\/"[^>]*>Peable<\/a>/,
+    /<a\b[^>]*href="\/peable\/"[^>]*>Peable payment features<\/a>/,
+  ]) {
+    if (!link.test(peableDocs)) failures.push(`/developers/docs/peable/: no link ${link}`);
+  }
+}
+const allTitles = readdirSync(path.join(DIST, 'developers', 'docs'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => [entry.name, document(`developers/docs/${entry.name}`)] as const);
+for (const [name, html] of allTitles) {
+  const title = html && titleOf(html);
+  if (title && /^(.+), \1 \| Oxy$/i.test(title))
+    failures.push(`/developers/docs/${name}/: title "${title}"`);
+}
+
+// A page in a language states its own description. Every mirrored page whose
+// description is still the English one must be named here: these are pages
+// whose body is English too (or CMS data with a single, default-language
+// text), so translating the meta alone would contradict the page once it
+// mounts. The list only shrinks: translate the page, then remove the entry.
+const ENGLISH_META_UNTIL_TRANSLATED: readonly RegExp[] = [
+  /^\/apps\/[^/]+$/, // product records: one English description each, from the CMS
+  /^\/newsroom\/[^/]+$/, // posts with no translation in this language
+  /^\/features\/[^/]+\/[^/]+\/\d+$/, // feature requests, written on GitHub in one language
+  /^\/help\/[^/]+\/[^/]+$/, // help articles
+  /^\/(?:astro|brand|changelog|codea|codea\/extension|commons|developers|faqs|features|homiio)$/,
+  /^\/(?:inbox|initiative|mercaria|os|os\/downloads|partners|referrals|status|tnp|tnp\/install)$/,
+  /^\/company\/(?:careers|news|team)$/,
+];
+function mirroredRoutes(root: string, prefix = ''): string[] {
+  return readdirSync(path.join(root, prefix), { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? mirroredRoutes(root, `${prefix}/${entry.name}`)
+      : entry.name === 'index.html'
+        ? [prefix || '/']
+        : [],
+  );
+}
+for (const locale of mirrored) {
+  const untranslated: string[] = [];
+  for (const route of mirroredRoutes(path.join(DIST, locale))) {
+    const local = document(`${locale}${route === '/' ? '' : route}`);
+    const english = document(route === '/' ? '' : route.slice(1));
+    if (!local || !english || descriptionOf(local) !== descriptionOf(english)) continue;
+    if (!ENGLISH_META_UNTIL_TRANSLATED.some((pattern) => pattern.test(route))) {
+      untranslated.push(route);
+    }
+  }
+  if (untranslated.length > 0) {
+    failures.push(
+      `/${locale}/: ${untranslated.length} page(s) carry the English meta description: ${untranslated.join(', ')}`,
+    );
+  }
 }
 
 if (failures.length > 0) {

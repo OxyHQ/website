@@ -131,6 +131,9 @@ import { publisherName } from '../src/lib/ai/catalog';
 import { APP_CARD_IMAGES } from '../src/data/appCardImages';
 import { publicAppListing } from '../src/data/publicAppListing';
 import { appSocialImage } from '../src/data/appSocialImages';
+import { isConsolidatedApp } from '../src/data/consolidatedApps';
+import { docsPageTitle } from '../src/content/docs-titles';
+import { withDocsIntro } from '../src/content/docs-intro';
 import { helpSocialImage } from '../src/data/helpSocialImages';
 import { OXY_STORE_ID } from '../src/data/store-config';
 import { createMercariaClient } from '@mercaria.co/sdk';
@@ -239,6 +242,7 @@ interface SsrRenderers {
   renderNewsroomIndex: (
     posts: NewsroomPostSummary[],
     copy: Translations['newsroom'],
+    locale?: Locale,
   ) => { body: string; head: string };
   renderStructuredData: RenderStructuredDataFn;
   renderPage: (url: string, locales?: SEOLocaleSeed[]) => Promise<RenderedPage>;
@@ -465,9 +469,8 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/one',
   },
   '/apps': {
-    title: 'Apps',
-    description:
-      'Every app in the Oxy ecosystem: social, messaging, AI, housing, payments and more, all on one account you own.',
+    title: en.appsPage.seoTitle,
+    description: en.appsPage.seoDescription,
     canonicalPath: '/apps',
   },
   '/commons': {
@@ -889,6 +892,8 @@ async function fetchProducts(): Promise<ProductApiEntry[]> {
       (product) =>
         product.productId &&
         product.name &&
+        // Its page is the product page; `/apps/<id>/` redirects there.
+        !isConsolidatedApp(product.productId) &&
         (product.showOnProducts || appSocialImage(`/apps/${product.productId}`)),
     );
   } catch (err) {
@@ -1072,11 +1077,18 @@ async function enumerateDocsRoutes(): Promise<RouteEntry[]> {
         out.set(url, {
           url,
           seo: {
-            title: `${page.title}, ${pkg.displayName}`,
+            title: docsPageTitle(page.title, pkg),
             description,
             canonicalPath,
           },
-          body: markdown ? { heading: page.title, meta: pkg.displayName, markdown } : undefined,
+          body: markdown
+            ? {
+                heading: page.title,
+                meta: pkg.displayName,
+                // The index page opens with a link to the product itself.
+                markdown: page.slug === '' ? withDocsIntro(pkg.shortName, markdown) : markdown,
+              }
+            : undefined,
           lastmod: pageDates[page.file],
         });
       }
@@ -1773,7 +1785,7 @@ async function writeRoute(
     if (legalSlug) {
       const locale = job.locale ?? DEFAULT_LOCALE;
       firstPaint =
-        firstPaintHeader(copy) +
+        firstPaintHeader(copy, undefined, locale) +
         renderLegalPublication({
           publication: await readLegalPublication(legalSlug, locale),
           slug: legalSlug,
@@ -1781,10 +1793,14 @@ async function writeRoute(
           mirroredLocales,
           copy: copy.legalDocument,
         }) +
-        firstPaintFooter(copy);
+        firstPaintFooter(copy, locale);
     } else if (job.body) {
       firstPaint =
-        firstPaintHeader(copy, newsroomTheme ? NEWSROOM_FIRST_PAINT_LOGO : undefined) +
+        firstPaintHeader(
+          copy,
+          newsroomTheme ? NEWSROOM_FIRST_PAINT_LOGO : undefined,
+          job.locale ?? DEFAULT_LOCALE,
+        ) +
         (job.body.newsroomPost
           ? ssr.renderNewsroomBody(
               job.body.newsroomPost,
@@ -1792,7 +1808,7 @@ async function writeRoute(
               job.locale,
             )
           : renderBody(job.body, job.url, ssr.renderMarkdownBody)) +
-        firstPaintFooter(copy);
+        firstPaintFooter(copy, job.locale ?? DEFAULT_LOCALE);
       if (!job.body.newsroomPost) {
         // The generic markdown column has neither the reader's navigation
         // nor the article cover. Keep it for non-scripted visits only.
@@ -1808,9 +1824,11 @@ async function writeRoute(
       const initialPosts = job.newsroomIndexPosts
         .slice(0, INITIAL_NEWSROOM_ARTICLE_COUNT)
         .map((post) => ({ ...post, themePreset: newsroomThemeFor(post) }));
-      const index = ssr.renderNewsroomIndex(initialPosts, copy.newsroom);
+      const index = ssr.renderNewsroomIndex(initialPosts, copy.newsroom, job.locale);
       firstPaint =
-        firstPaintHeader(copy, NEWSROOM_FIRST_PAINT_LOGO) + index.body + firstPaintFooter(copy);
+        firstPaintHeader(copy, NEWSROOM_FIRST_PAINT_LOGO, job.locale ?? DEFAULT_LOCALE) +
+        index.body +
+        firstPaintFooter(copy, job.locale ?? DEFAULT_LOCALE);
       firstPaintHead =
         index.head +
         renderNewsroomCardFirstPaintThemes(initialPosts.map((post) => post.themePreset));

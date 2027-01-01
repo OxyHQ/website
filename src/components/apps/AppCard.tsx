@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { appDetailPath } from '../../data/consolidatedApps';
 import { Link } from '../../lib/navigation';
 import { resolveProductLogoUrl, type ProductRecord } from '../../api/hooks';
 import { useTranslation } from '../../lib/i18n';
@@ -42,7 +43,7 @@ export default function AppCard({ product }: { product: ProductRecord }) {
   const { t } = useTranslation();
   return (
     <Link
-      to={`/apps/${product.productId}/`}
+      to={appDetailPath(product.productId)}
       className="group flex min-w-0 items-center gap-3 rounded-xl px-1 py-3 hover:bg-surface/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
     >
       <span className="size-14 shrink-0">

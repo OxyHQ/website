@@ -728,6 +728,12 @@ const en = {
   },
 
   // ── Homepage ──────────────────────────────────────────────
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Oxy apps: all apps and services for one Oxy account',
+    seoDescription:
+      'Every app in the Oxy ecosystem: social, messaging, AI, housing, payments and more, all on one account you own.',
+  },
   home: {
     seoTitle: 'Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies and other apps',
     seoDescription:
@@ -805,6 +811,7 @@ const en = {
       faircoin: 'Send FairCoin to another wallet.',
     },
     appsFeaturesTitle: 'Apps that put people first',
+    mentionWebsite: 'Website:',
     appsFeaturesDescription:
       'Explore the Oxy apps built to work together, giving you more choice, privacy, and control in everyday life.',
     aiFeature1Title: 'Oxy AI, built for better answers',
@@ -2222,7 +2229,7 @@ const en = {
   },
   // ── Mention page: meta tags, headings and FAQ ──
   mentionPage: {
-    title: 'Mention: a social network connected to the Fediverse and Bluesky',
+    title: 'Mention by Oxy: features and connection to Oxy apps',
     sentence: "Mention is Oxy's social network, connected to the Fediverse and Bluesky",
     description:
       "Mention is Oxy's social network, connected to the Fediverse and Bluesky. Follow people, share posts and join conversations on the web and Android.",

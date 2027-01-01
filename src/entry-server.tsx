@@ -34,7 +34,7 @@ import {
 import type { NewsroomPostSummary } from './data/newsroom';
 import type { Translations } from './lib/i18n/locales/en';
 import ArticleMarkdown from './components/newsroom/article/ArticleMarkdown';
-import { SUPPORTED_LOCALES } from './lib/i18n/types';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from './lib/i18n/types';
 import { loadLocaleDictionary } from './lib/i18n/dictionaries';
 
 // The build renderer's calls remain synchronous after this module loads.
@@ -66,9 +66,12 @@ export function renderMarkdownBody(markdown: string): string {
 export function renderNewsroomIndex(
   posts: NewsroomPostSummary[],
   copy: Translations['newsroom'],
+  locale: Locale = DEFAULT_LOCALE,
 ): { body: string; head: string } {
+  // The cards link to the posts in the language of the index they sit on.
+  const address = locale === DEFAULT_LOCALE ? '/newsroom/' : `/${locale}/newsroom/`;
   const markup = renderToStaticMarkup(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[address]}>
       <NewsroomIndexFrame heading={<NewsroomHeading>{copy.heading}</NewsroomHeading>}>
         <NewsroomArticleGrid
           articles={posts}

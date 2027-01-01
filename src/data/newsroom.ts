@@ -19,6 +19,12 @@ export interface NewsroomPostSummary {
   /** Bloom recipe persisted per post; legacy rows may omit it until migrated. */
   themePreset?: string;
   publishedAt: string;
+  /**
+   * The non-default locales this post has a translation in, when the list that
+   * carries it says (the detail and the build's full listing do). A link to the
+   * post stays on the default-language URL for any other locale.
+   */
+  translatedLocales?: string[];
 }
 
 export interface NewsroomPost extends NewsroomPostSummary {
@@ -33,11 +39,6 @@ export interface NewsroomPost extends NewsroomPostSummary {
   colorSecondary?: string;
   dark?: boolean;
   status: 'draft' | 'published';
-  /**
-   * The non-default locales this post has a translation in, as the API reports
-   * them. A locale request for any other falls back to the default language.
-   */
-  translatedLocales?: string[];
   metaTitle?: string;
   metaDescription?: string;
   ogImage?: string;

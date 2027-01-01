@@ -73,7 +73,9 @@ export function mentionEntity(description: string): Record<string, unknown> {
         operatingSystem: 'Web, Android',
         installUrl: 'https://play.google.com/store/apps/details?id=org.mention.app',
         publisher: organization,
-        mainEntityOfPage: page,
+        // The application's own site is its main page; oxy.so's product page is
+        // one of the places that describes it (`sameAs` above).
+        mainEntityOfPage: url,
       },
     ],
   };

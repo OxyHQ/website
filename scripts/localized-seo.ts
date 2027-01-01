@@ -32,6 +32,14 @@ const COPY_KEYS: Record<string, readonly [string, string]> = {
   '/press': ['press.title', 'press.description'],
   '/sustain': ['sustain.seoTitle', 'sustain.seoDescription'],
   '/mention': ['mentionPage.title', 'mentionPage.description'],
+  '/apps': ['appsPage.seoTitle', 'appsPage.seoDescription'],
+  '/ai': ['ai.seoTitle', 'ai.seoDescription'],
+  '/ai/inference': ['ai.inference.seoTitle', 'ai.inference.seoDescription'],
+  '/ai/models': ['ai.models.seoTitle', 'ai.models.seoDescription'],
+  '/ai/pricing': ['ai.pricing.seoTitle', 'ai.pricing.seoDescription'],
+  '/ai/enterprise': ['ai.enterprise.seoTitle', 'ai.enterprise.seoDescription'],
+  '/ai/trust': ['ai.trust.seoTitle', 'ai.trust.seoDescription'],
+  '/contact/sales': ['contactSales.seoTitle', 'contactSales.seoDescription'],
 };
 
 export function localizedSeoCopy(

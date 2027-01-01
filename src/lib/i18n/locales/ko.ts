@@ -641,6 +641,12 @@ const ko = {
     socialMention: 'Mention',
     socialLabel: '{network}의 {brand}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Oxy 앱: 하나의 Oxy 계정으로 쓰는 모든 앱과 서비스',
+    seoDescription:
+      'Oxy 생태계의 모든 앱: 소셜, 메시지, AI, 주거, 결제 등을 당신이 소유한 하나의 계정으로 이용하세요.',
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -681,6 +687,7 @@ const ko = {
       faircoin: '다른 지갑으로 FairCoin을 보내세요.',
     },
     appsFeaturesTitle: '사람을 가장 먼저 생각하는 앱',
+    mentionWebsite: '웹사이트:',
     appsFeaturesDescription:
       '함께 작동하도록 설계된 Oxy 앱을 만나보세요. 일상에서 더 많은 선택권과 개인정보 보호, 통제력을 제공합니다.',
     valuePeopleTitle: '사람이 차이를 만듭니다.',

@@ -197,6 +197,27 @@ test('the retired Agora app page redirects to Syra in the same locale', async ()
   }
 });
 
+test('the Mention app page redirects permanently to the product page in the same locale', async () => {
+  for (const [from, to] of [
+    ['/apps/mention', '/mention/'],
+    ['/apps/mention/', '/mention/'],
+    ['/en/apps/mention/', '/mention/'],
+    ['/es/apps/mention/', '/es/mention/'],
+    ['/ca/apps/mention', '/ca/mention/'],
+    ['/ca/apps/mention/?ref=apps', '/ca/mention/?ref=apps'],
+  ]) {
+    const result = await onRequest({
+      request: new Request(`https://oxy.so${from}`),
+      env: {},
+      next: async () => {
+        throw new Error('a retired path never reaches the asset lookup');
+      },
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(301);
+    expect(result.headers.get('Location')).toBe(`https://oxy.so${to}`);
+  }
+});
+
 test('the retired FairCoin today page redirects to the apps directory in the same locale', async () => {
   for (const [from, to] of [
     ['/faircoin-today', '/apps/'],
