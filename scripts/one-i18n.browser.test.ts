@@ -56,7 +56,7 @@ function assert(value: unknown, message: string): asserts value {
 
 /** Names, not words: they are the same in every language. */
 const NAME =
-  /^(?:Oxy(?: One(?: Free| Go| Pro| Max| Ultra)?| Console| Accounts| AI| Inference)?|OxyOS|Oxy OS|Alia(?: Go| Pro| Max| Ultra| Models)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Inbox Plus|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|Willo|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Boost|Deck|(?:[A-Z]{3}\s)?\d[\d.,\s]*)$/;
+  /^(?:Oxy(?: One(?: Free| Go| Pro| Max| Ultra)?| Console| Accounts| AI| Inference)?|OxyOS|Oxy OS|Gemies(?: Go| Pro| Max| Ultra)?|Mention(?: Plus)?|Allo(?: Plus)?|Inbosh(?: Plus| by Oxy)?|Inbox Plus|Noted\+?|Clarity(?: Plus)?|Homiio(?: Plus)?|Mercaria(?: Go| Plus| Ultra| Creator)?|Commons|Bloom(?: UI)?|Nilo|Atlas|Astro(?: Browser)?|Gemies|Kaana|FairCoin(?: Explorer)?|FAIRWallet|Peable|Horizon|TNP|Moovo|Codea|Syra|Willo|LLMs|RSS|Free\.?|Go|Pro|Max|Ultra|Plus|Plan|Boost|Deck|(?:[A-Z]{3}\s)?\d[\d.,\s]*)$/;
 
 /** The words the catalogue API names its benefits with: no language but English may show them. */
 const API_ENGLISH =

@@ -317,15 +317,6 @@ export const technologiesNavFallbackItems: Array<NavDropdownItem & { section: st
     section: 'Tools',
   },
   {
-    title: 'Alia',
-    description: 'The Oxy assistant for people and teams',
-    href: 'https://alia.onl/',
-    image: '/images/apps/alia-dropdown.svg',
-    logoColor: '#fab8ff',
-    preserveImageColors: true,
-    section: 'AI & Research',
-  },
-  {
     title: 'Gemies',
     description: 'AI teammates you shape',
     href: 'https://gemies.ai/',
@@ -467,7 +458,6 @@ const technologySectionLabels: Record<string, string> = {
 };
 
 const technologyNavProductSections: Record<string, string> = {
-  alia: 'AI & Research',
   c: 'AI & Research',
   clarity: 'AI & Research',
   gemies: 'AI & Research',
@@ -493,8 +483,6 @@ const technologyNavProductSections: Record<string, string> = {
 };
 
 const technologyNavProductOrder: Record<string, number> = {
-  Alia: 0,
-  'Alia AI': 0,
   Mention: 0,
   'Inbosh by Oxy': 1,
   Noted: 1,
@@ -558,7 +546,7 @@ export function makeTechnologiesNavDropdown(
  * The `AI` dropdown.
  *
  * A first-class top-level menu rather than one line inside `Platform`, because
- * Oxy AI is an umbrella over six things with six different states and one
+ * Oxy AI is an umbrella over several things with different states and one
  * `Oxy AI — Private models, API and SDKs` entry could describe none of them
  * correctly.
  *
@@ -623,19 +611,9 @@ export const aiNavDropdown: NavDropdown = {
       heading: 'Products',
       items: [
         {
-          title: 'Alia',
-          description: 'The assistant for people and teams',
-          href: 'https://alia.onl/',
-        },
-        {
-          title: 'Codea',
-          description: 'The coding and agent product',
-          href: '/codea',
-        },
-        {
-          title: 'Alia Models',
-          description: 'In development — no release yet',
-          href: '/ai#alia-models',
+          title: 'Gemies',
+          description: 'AI teammates you shape',
+          href: 'https://gemies.ai/',
         },
       ],
     },
@@ -764,8 +742,7 @@ export const defaultFooterColumns: FooterColumn[] = [
       { label: 'Pricing', href: '/ai/pricing' },
       { label: 'For organizations', href: '/ai/enterprise' },
       { label: 'Trust and data policy', href: '/ai/trust' },
-      { label: 'Alia', href: 'https://alia.onl/', isExternal: true },
-      { label: 'Codea', href: '/codea' },
+      { label: 'Gemies', href: 'https://gemies.ai/', isExternal: true },
     ],
   },
   {

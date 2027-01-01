@@ -6,7 +6,7 @@ import AvailabilityBadge from './AvailabilityBadge';
 import type { AiService } from '../../../data/ai/taxonomy';
 import { BRAND_MARKS } from '../../../data/brand-assets';
 
-/** Alia Models links to the release feed, never to its own anchor or a sales form. */
+/** A service waiting for release links to the release feed, never to its own anchor or a sales form. */
 export default function ServiceCard({ service }: { service: AiService }) {
   const { t } = useTranslation();
   const intent = ctaIntentFor(service.availability);
@@ -16,7 +16,7 @@ export default function ServiceCard({ service }: { service: AiService }) {
       : intent === 'join_waitlist'
         ? '/newsroom'
         : service.href;
-  const icon = service.key === 'codea' ? '/images/apps/codea.png' : BRAND_MARKS[service.key];
+  const icon = BRAND_MARKS[service.key];
   const title = (
     <>
       {icon && <img src={icon} width={46} height={46} alt="" className="rounded-xl" />}
@@ -36,11 +36,7 @@ export default function ServiceCard({ service }: { service: AiService }) {
         <AvailabilityBadge availability={service.availability} />
       </div>
       <p className="mt-3 max-w-xl text-pretty text-base leading-body text-muted-foreground md:text-lg">
-        {service.key === 'alia'
-          ? t('one.aliaBody')
-          : service.key === 'codea'
-            ? t('codea.heroTitle')
-            : service.summary}
+        {service.key === 'gemies' ? t('ai.gemiesBody') : service.summary}
       </p>
       {intent === 'request_access' && (
         <Link className="ai-link mt-2" to={href}>

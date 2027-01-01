@@ -19,7 +19,8 @@ export interface StatusCandidate {
 }
 
 const SERVICE_ALARMS = {
-  alia: 'oxy-alia-functional-failures',
+  // The alarm keeps the name it was created under, when the service was Alia.
+  gemies: 'oxy-alia-functional-failures',
   kaana: 'oxy-kaana-routing-readiness-not-confirmed',
 } as const;
 
@@ -30,13 +31,13 @@ const SERVICE_ALARMS = {
  * page. Keep each entry paired with the owning service's documented contract.
  */
 const AUTHORITATIVE_PROBES: Readonly<Record<string, string>> = {
-  alia: 'https://api.gemies.ai/health/ready',
   allo: 'https://api.allo.you/api/health',
   clarity: 'https://api.clarity.surf/health/ready',
   crowdsource: 'https://api.crowdsource.oxy.so/health/ready',
   'faircoin-bridge': 'https://bridge.fairco.in/health',
   'faircoin-buy': 'https://bridge.fairco.in/health/buy',
   'faircoin-explorer': 'https://explorer.fairco.in/api/mining-info?network=mainnet',
+  gemies: 'https://api.gemies.ai/health/ready',
   kaana: 'https://kaana.ai/livez',
   mercaria: 'https://api.mercaria.co/health/ready',
   moovo: 'https://api.moovo.now/health/ready',
@@ -52,11 +53,11 @@ const AUTHORITATIVE_PROBES: Readonly<Record<string, string>> = {
 };
 
 const SERVICE_DEPENDENCIES: Readonly<Record<string, readonly string[]>> = {
-  alia: ['oxy-api', 'kaana'],
   accounts: ['oxy-api'],
   allo: ['oxy-api'],
   clarity: ['oxy-api', 'kaana'],
   crowdsource: ['oxy-api'],
+  gemies: ['oxy-api', 'kaana'],
   homiio: ['oxy-api'],
   inbox: ['oxy-api'],
   mention: ['oxy-api'],

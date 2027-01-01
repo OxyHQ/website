@@ -10,7 +10,6 @@ export const PRODUCT_SITES = [
   { productId: 'inbox', name: 'Inbosh', url: 'https://inbo.sh/' },
   { productId: 'nilo', name: 'Nilo', url: 'https://nilo.so/' },
   { productId: 'kaana', name: 'Kaana', url: 'https://kaana.ai/' },
-  { productId: 'alia', name: 'Alia', url: 'https://alia.onl/' },
   { productId: 'mercaria', name: 'Mercaria', url: 'https://mercaria.co/' },
   { productId: 'syra', name: 'Syra', url: 'https://syra.fm/' },
   { productId: 'faircoin', name: 'FairCoin', url: 'https://fairco.in/' },

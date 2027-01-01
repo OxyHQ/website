@@ -48,7 +48,6 @@ const ar = {
     personalNoMercaria: 'لا تتضمن الخطط الشخصية Mercaria.',
     storageTitle: 'مساحة تخزين مشتركة',
     accountTitle: 'حسابك على Oxy',
-    aliaBody: 'استعن بـ Alia في يومك للتفكير والكتابة وإنجاز مهامك.',
     storageBody: 'احتفظ بالملفات والمرفقات في مساحة تخزين مشتركة بين تطبيقات Oxy المدعومة.',
     accountBody: 'ترتبط مزاياك بهويتك على Oxy، ويمكنك عرضها وإدارتها من مكان واحد.',
     freeBody: 'نقطة انطلاق مع Oxy.',
@@ -65,7 +64,7 @@ const ar = {
     personal: 'شخصي',
     personalPlansTitle: 'الباقات الشخصية والأسعار',
     personalPlansDescription:
-      'يمنحك Oxy One ميزات حصرية للتواصل واستخدامًا أكبر للذكاء الاصطناعي لإنشاء المحتوى وتحريره عبر Mention وInbox وHomiio، إلى جانب إنشاء الصور والفيديو باستخدام Alia AI. كل ذلك في اشتراك واحد.',
+      'يمنحك Oxy One ميزات حصرية للتواصل واستخدامًا أكبر للذكاء الاصطناعي لإنشاء المحتوى وتحريره عبر Mention وInbox وHomiio، إلى جانب إنشاء الصور والفيديو باستخدام Gemies. كل ذلك في اشتراك واحد.',
     businessPlansTitle: 'خطط الأعمال والأسعار',
     businessPlansDescription:
       'يجمع Oxy One الأدوات والذكاء الاصطناعي لمساعدتك على التواصل مع العملاء وإنشاء المحتوى وتنمية أعمالك. كل ذلك في اشتراك واحد يناسب طريقة عملك.',
@@ -74,7 +73,7 @@ const ar = {
       'يوفر Oxy One لصنّاع المحتوى أدوات احترافية تشمل تخصيص الملف الشخصي والجدولة والتحليلات المتقدمة، لتقضي وقتًا أقل في الإدارة ووقتًا أطول في الإبداع.',
     exploreMore: 'اكتشف المزيد مع Oxy',
     exploreApps: 'استكشف التطبيقات',
-    exploreAlia: 'أبدع مع Alia',
+    exploreGemies: 'أبدع مع Gemies',
     exploreHelp: 'زر مركز المساعدة',
     exploreMention: 'انشر مع Mention',
     exploreAcademy: 'تعلّم مع Oxy Academy',
@@ -125,7 +124,7 @@ const ar = {
     standardCreditPricing: 'تسعير الأرصدة القياسي',
     featureTopUp: 'اشحن رصيدك عندما تحتاج إلى ذلك',
     featureBundle: 'اشتراكات التطبيقات في حزمة واحدة',
-    featureCredits: 'أرصدة لـ Alia وواجهة Oxy API',
+    featureCredits: 'أرصدة لـ Gemies وواجهة Oxy API',
     groupTeamBilling: 'فوترة الفريق',
     teamBaseFee: 'الرسوم الأساسية للفريق',
     teamSeats: 'تراخيص لأعضاء فريقك',
@@ -537,9 +536,6 @@ const ar = {
     enterprise: 'المؤسسات',
     enterpriseDesc: 'ضوابط السياسات والفوترة وقابلية التدقيق',
     products: 'المنتجات',
-    aliaDesc: 'المساعد للأفراد والفِرق',
-    codeaDesc: 'منتج البرمجة والوكلاء',
-    aliaModelsDesc: 'قيد التطوير — لا إصدار بعد',
     startHere: 'ابدأ من هنا',
     oxyAiOverview: 'نظرة عامة على Oxy AI',
     trustPolicy: 'سياسة الثقة والبيانات',
@@ -578,7 +574,6 @@ const ar = {
     tagFocusedNotes: 'مساحة مركّزة للملاحظات والأفكار',
     tagDocsDatabases: 'مساحة عمل للمستندات وقواعد البيانات',
     tagAppStore: 'متجر تطبيقات Oxy',
-    tagAssistant: 'مساعد Oxy للأفراد والفِرق',
     tagAiAssistant: 'مساعد مدعوم بالذكاء الاصطناعي',
     tagAiTeammates: 'زملاء ذكاء اصطناعي تشكّلهم بنفسك',
     tagSearch: 'محرك بحث مدعوم بالذكاء الاصطناعي',
@@ -602,14 +597,11 @@ const ar = {
     tagCodeEditor: 'محرر شيفرة مفتوح المصدر',
     tagOperatingSystem: 'نظام تشغيل',
     tagEmailApp: 'تطبيق بريد إلكتروني',
-    tagCodeaAssistant: 'مساعد Alia للبرمجة في VS Code والطرفية',
-    tagCodeaExtension: 'دردشة وإكمالات مضمّنة مع Alia',
     tagEmailWebAndroid: 'بريد إلكتروني للويب وأندرويد',
     tagPrivateMessages: 'رسائل خاصة مع الأصدقاء',
-    tagOxyAi: 'Alia وCodea وOxy Inference',
+    tagOxyAi: 'Gemies وOxy Inference',
     tagHorizonVision: 'اكتشف رؤية Oxy لمستقبل مشترك',
     wholesaleByMercaria: 'البيع بالجملة من Mercaria',
-    codeaForVsCode: 'Codea لـ VS Code',
   },
   footer: {
     description: 'منظومة تقنية أخلاقية. الغالبية العظمى من أكوادنا متاحة تحت ترخيص Breathe 1.0.',
@@ -647,7 +639,7 @@ const ar = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      '‏Oxy™ هي الشركة التي تقف وراء Mention وPeable وGemies وHomiio وInbosh وNilo وKaana وAlia وMercaria وSyra. حساب Oxy واحد يتيح لك تسجيل الدخول إليها جميعًا.',
+      '‏Oxy™ هي الشركة التي تقف وراء Mention وPeable وGemies وHomiio وInbosh وNilo وKaana وMercaria وSyra. حساب Oxy واحد يتيح لك تسجيل الدخول إليها جميعًا.',
     commonsDescription:
       'سجّل الدخول إلى تطبيقات Oxy بمفتاح محفوظ على هاتفك. راجع كل طلب في Commons وقرّر ما إذا كنت تريد الموافقة عليه.',
     commonsDetails:
@@ -677,7 +669,7 @@ const ar = {
       mercaria: 'بِع واشترِ السلع المستعملة',
       inbox: 'اقرأ رسائل بريدك وردّ عليها من صندوق وارد واحد.',
       astro: 'تصفّح الويب بخصوصية',
-      alia: 'اكتب وابحث بمساعدة الذكاء الاصطناعي',
+      gemies: 'صمّم زملاءك من الذكاء الاصطناعي',
       oxyos: 'نظام تشغيل من Oxy',
       wholesale: 'أدِر علاقاتك بالمورّدين',
       faircoin: 'أرسل FairCoin إلى محفظة أخرى.',
@@ -711,10 +703,8 @@ const ar = {
     tagCollaboration: 'التعاون',
     tagSelfCustody: 'الحفظ الذاتي',
     tagOpenWeb: 'الويب المفتوح',
-    tagAlia: 'Alia',
     tagAstro: 'Astro',
     tagOxyOS: 'OxyOS',
-    tagCodea: 'Codea',
     tagMercaria: 'Mercaria',
     tagTnp: 'TNP',
     tagBloom: 'Bloom',
@@ -960,17 +950,6 @@ const ar = {
     redeem: 'استرداد',
     wallet: 'محفظة',
   },
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription:
-      'اطرح أسئلة عن ملفاتك، وتلقّ اقتراحات ضمن السطر في VS Code، وأجرِ تعديلات من الطرفية.',
-    heroEyebrow: 'Codea',
-    heroTitle: 'مساعد البرمجة من Alia في VS Code والطرفية.',
-    heroSubtitle:
-      'اطرح أسئلة عن ملفاتك، وتلقّ اقتراحات ضمن السطر في VS Code، وأجرِ تعديلات من الطرفية.',
-    openEditor: 'استكشف Codea',
-    getExtension: 'عرض الإضافة',
-  },
   astro: {
     seoTitle: 'متصفح Astro',
     seoDescription: 'Astro — متصفح يضع الخصوصية أولًا، مبني على Chromium ومصمَّم حول منظومة Oxy.',
@@ -983,12 +962,11 @@ const ar = {
   },
   ai: {
     seoTitle: 'Oxy AI',
-    seoDescription:
-      'اطرح سؤالًا على Alia، أو عدّل التعليمات البرمجية باستخدام Codea، أو اربط تطبيقك بنماذج الذكاء الاصطناعي عبر Oxy Inference.',
+    seoDescription: 'تحدّث مع Gemies، أو اربط تطبيقك بنماذج الذكاء الاصطناعي عبر Oxy Inference.',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
-    heroSubtitle:
-      'اطرح سؤالًا على Alia، أو عدّل التعليمات البرمجية باستخدام Codea، أو اربط تطبيقك بنماذج الذكاء الاصطناعي عبر Oxy Inference.',
+    heroSubtitle: 'تحدّث مع Gemies، أو اربط تطبيقك بنماذج الذكاء الاصطناعي عبر Oxy Inference.',
+    gemiesBody: 'زملاء ذكاء اصطناعي تُشكّلهم بنفسك. لكل Gemie حساب Oxy وذاكرة خاصان به.',
     availability: {
       available: 'متاح',
       beta: 'إصدار تجريبي',
@@ -1025,7 +1003,6 @@ const ar = {
       trust: 'البيانات والسياسات',
       pricing: 'الأسعار',
       products: 'منتجات مبنية على Oxy AI',
-      aliaModels: 'Alia Models',
       news: 'أحدث أخبار Oxy AI',
     },
     quickstart: {
@@ -1134,10 +1111,10 @@ const ar = {
         'تعتمد التكلفة على النموذج الذي تختاره ومقدار استخدامك له. قد تختلف أسعار رموز الإدخال والإخراج.',
       heading: 'أسعار الاستدلال',
       lead: 'تعتمد التكلفة على النموذج الذي تختاره ومقدار استخدامك له. قد تختلف أسعار رموز الإدخال والإخراج.',
-      aliaHandoffTitle: 'تبحث عن باقات Alia؟',
-      aliaHandoffBody:
-        'تشمل باقة Oxy One خدمة Alia. تُحتسب تكلفة استخدام واجهة برمجة التطبيقات بشكل منفصل.',
-      aliaHandoffCta: 'شاهد باقات Alia',
+      gemiesHandoffTitle: 'تبحث عن باقات Gemies؟',
+      gemiesHandoffBody:
+        'تشمل باقة Oxy One خدمة Gemies. تُحتسب تكلفة استخدام واجهة برمجة التطبيقات بشكل منفصل.',
+      gemiesHandoffCta: 'شاهد باقات Gemies',
       ecosystemHandoffTitle: 'تبحث عن باقات تطبيقات Oxy؟',
       ecosystemHandoffBody: 'باقات تطبيقات Oxy لكل مستخدم تُحتسب بشكل منفصل عن الاستدلال.',
       ecosystemHandoffCta: 'شاهد أسعار المنظومة',
@@ -1175,9 +1152,6 @@ const ar = {
       pathDedicated: 'سعة مخصّصة أو محجوزة',
       pathDedicatedBody:
         'أخبرنا بالنماذج التي تحتاج إليها وحجم الطلبات المتوقع. سنقدم لك عرض سعر للسعة التي تحجزها.',
-      pathAlia: 'باقات منتج Alia',
-      pathAliaBody:
-        'تشمل باقة Oxy One خدمة Alia. تُحتسب تكلفة استخدام واجهة برمجة التطبيقات بشكل منفصل.',
       pathEcosystem: 'باقات منظومة Oxy',
       pathEcosystemBody: 'باقات أرصدة شهرية لحساب Oxy الخاص بك.',
       monthlyTokens: 'استهلاك الرموز شهريًا',
@@ -1226,9 +1200,6 @@ const ar = {
       documentsHeading: 'المستندات',
       documentsLead: 'الموجود منها فقط. رابط إلى سياسة لم تُكتب أسوأ من غياب الرابط.',
     },
-    aliaModels: {
-      inDevelopment: 'قيد التطوير',
-    },
     breadcrumbHome: 'Oxy AI',
   },
   enterprisePage: {
@@ -1258,7 +1229,6 @@ const ar = {
     interestDedicatedInference: 'Dedicated Inference',
     interestByok: 'استخدام مفتاحنا الخاص',
     interestEnterprisePlatform: 'منصّة Oxy لمؤسستنا',
-    interestAliaForTeams: 'Alia لفريق عمل',
     interestOther: 'شيء آخر',
     name: 'اسمك',
     email: 'بريد العمل',
@@ -1328,8 +1298,6 @@ const ar = {
     mentionDescription: 'شبكة اجتماعية متاحة. مُتّحدة، وتعود لك.',
     alloDescription: 'مراسلة مشفّرة من طرف إلى طرف مع محادثات جماعية وصوت ووسائط.',
     inboxDescription: 'كل محادثاتك في مكان واحد، عبر كل منتجات Oxy.',
-    aliaDescription: 'مساعدك الذكي الخاص، ذكي ومفيد ويضع الخصوصية أولاً.',
-    codeaDescription: 'مساعد البرمجة من Alia في VS Code والطرفية.',
     homiioDescription: 'سكن ميسور التكلفة يصبح متاحًا عبر التقنية المفتوحة.',
     faircoinDescription: 'عملة رقمية مصمَّمة للاستدامة والتبادل العادل.',
     mercariaDescription: 'سوق مفتوح لتجارة عادلة تتمحور حول الناس.',
@@ -1428,8 +1396,8 @@ const ar = {
     faqAdsQuestion: 'هل يمكن لأي شخص دفع المال مقابل مزيد من الظهور؟',
     faqAdsAnswer:
       'في Mention، يمكن لأي شخص دفع ثمن Boost، الذي يمنح المنشور وزنًا أكبر في التوصيات؛ ويمكنك إخفاء التوصيات المعزَّزة من الإعدادات. لا تشتري الاشتراكات ولا Boost التوثيق أو Ethos أو الإشراف التفضيلي أبدًا. تبقى الأدوات المجانية الحالية والأمان وتصدير البيانات مجانية.',
-    faqAliaPlansQuestion: 'أين توجد خطط Alia المستقلة؟',
-    faqAliaPlansAnswer: 'تضمّن خطط Alia ضمن Oxy One: Go و Pro و Max و Ultra.',
+    faqGemiesPlansQuestion: 'أين توجد خطط Gemies المستقلة؟',
+    faqGemiesPlansAnswer: 'تضمّن خطط Gemies ضمن Oxy One: Go و Pro و Max و Ultra.',
     faqTitle: 'مزيد من الوضوح.',
     faqPlanQuestion: 'هل أحتاج إلى Oxy One لاستخدام Oxy؟',
     faqPlanAnswer:
@@ -1500,8 +1468,8 @@ const ar = {
     viewImage: 'عرض الصورة {number}',
     back: 'العودة إلى المتجر',
   },
-  askAlia: {
-    label: 'اسأل Alia',
+  askGemies: {
+    label: 'اسأل Gemies',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -1797,8 +1765,8 @@ const ar = {
     scrollToExplore: 'مرّر للأسفل للاستكشاف',
     watchTitle: 'واصل المشاهدة.',
     watchDetail: 'افتح فيديو من موجزك وسيستمر تشغيله في Mention Watch.',
-    aliaTitle: 'اسأل Alia.',
-    aliaDetail: 'اطرح سؤالًا عن الفيديو أثناء مشاهدته.',
+    gemiesTitle: 'اسأل Gemies.',
+    gemiesDetail: 'اطرح سؤالًا عن الفيديو أثناء مشاهدته.',
     translateTitle: 'اقرأ بلغتك.',
     translateDetail: 'ترجم أي منشور إلى لغتك بلمسة واحدة.',
     collabTitle: 'اسمان. منشور واحد.',
@@ -1884,11 +1852,11 @@ const ar = {
     },
     includesCredits: {
       q: 'هل تتضمن خطتي أرصدة؟',
-      a: 'نعم. تتضمن خطط Oxy One المدفوعة حصة شهرية من الأرصدة. ويستهلك نشاط الذكاء الاصطناعي في تطبيقات مثل Alia واستدعاءات واجهة Oxy API الأرصدة. ويمكنك شراء أرصدة إضافية إذا احتجت إلى أكثر من حصتك المشمولة.',
+      a: 'نعم. تتضمن خطط Oxy One المدفوعة حصة شهرية من الأرصدة. ويستهلك نشاط الذكاء الاصطناعي في تطبيقات مثل Gemies واستدعاءات واجهة Oxy API الأرصدة. ويمكنك شراء أرصدة إضافية إذا احتجت إلى أكثر من حصتك المشمولة.',
     },
     creditsUsedFor: {
       q: 'فيمَ تُستخدم الأرصدة؟',
-      a: 'تغطي الأرصدة استخدام الذكاء الاصطناعي في تطبيقات Oxy، ومنها Alia، واستدعاءات واجهة Oxy API. ويؤدي الاستخدام إلى خفض رصيدك. وتتوقف الكمية المستهلكة على النموذج والعمل المنفَّذ؛ فالرصيد ليس عددًا ثابتًا من الرسائل.',
+      a: 'تغطي الأرصدة استخدام الذكاء الاصطناعي في تطبيقات Oxy، ومنها Gemies، واستدعاءات واجهة Oxy API. ويؤدي الاستخدام إلى خفض رصيدك. وتتوقف الكمية المستهلكة على النموذج والعمل المنفَّذ؛ فالرصيد ليس عددًا ثابتًا من الرسائل.',
     },
     runOut: {
       q: 'ماذا يحدث عندما تنفد أرصدتي؟',
@@ -1968,7 +1936,7 @@ const ar = {
     },
     businessApps: {
       q: 'هل تشمل خطة الأعمال Mercaria وHomiio معًا؟',
-      a: 'تجمع خطة الأعمال بين Alia وMention وInbosh مع تطبيق واحد لعملك: اختر Mercaria لبيع المنتجات أو Homiio للسكن. يُشمل خيار واحد للفريق، وليس الاثنان معًا. تعرض شبكة الخطط الخيارين معًا؛ ويُدار تفعيل الاشتراك في Oxy Accounts.',
+      a: 'تجمع خطة الأعمال بين Gemies وMention وInbosh مع تطبيق واحد لعملك: اختر Mercaria لبيع المنتجات أو Homiio للسكن. يُشمل خيار واحد للفريق، وليس الاثنان معًا. تعرض شبكة الخطط الخيارين معًا؛ ويُدار تفعيل الاشتراك في Oxy Accounts.',
     },
     businessSeats: {
       q: 'كيف تعمل الرسوم الأساسية والتراخيص؟',
@@ -1979,8 +1947,8 @@ const ar = {
       a: 'خصومات حزم الأرصدة لخطة الأعمال هي {discounts}. وتُطبَّق هذه الخصومات على الأرصدة الإضافية المشتراة فوق الأرصدة الشهرية المشمولة في خطتك.',
     },
     usageEverywhere: {
-      q: 'هل يمكنني استخدام أرصدتي في Alia وعبر واجهة API؟',
-      a: 'نعم. تغطي الأرصدة استخدام الذكاء الاصطناعي في Alia واستدعاءات واجهة Oxy API. وكلاهما يسحب من حصة الأرصدة المتاحة للحساب المستخدَم.',
+      q: 'هل يمكنني استخدام أرصدتي في Gemies وعبر واجهة API؟',
+      a: 'نعم. تغطي الأرصدة استخدام الذكاء الاصطناعي في Gemies واستدعاءات واجهة Oxy API. وكلاهما يسحب من حصة الأرصدة المتاحة للحساب المستخدَم.',
     },
   },
   oneSchedule: {
@@ -2003,13 +1971,13 @@ const ar = {
       priceTax:
         '**السعر والضريبة.** في تاريخ هذه الشروط، الأسعار القياسية أدناه بالدولار الأمريكي و**تشمل ضريبة القيمة المضافة والضرائب الأخرى المطبّقة**، كما يوضح البند 11.2. والمبلغ الذي ينطبق عليك هو الإجمالي المعروض عند الدفع. لا توجد فترة تجريبية مجانية. يمكنك الدفع شهريًا أو سنويًا. والفوترة السنوية أقل بنسبة 20‎%‎ من اثنتي عشرة دفعة شهرية، مقرَّبة إلى أقرب سنت.',
       personal:
-        '**شخصي (فردي).** تتضمن خطة Go: Alia Go وMention Plus وNoted+ وHomiio Plus. وتتضمن خطط Pro وMax وUltra أيضًا Inbosh Plus وClarity Plus، كما تتضمن Alia Pro أو Alia Max أو Alia Ultra على التوالي. ولا تتضمن Free أيًّا من تلك الاشتراكات.',
+        '**شخصي (فردي).** تتضمن خطة Go: Gemies Go وMention Plus وNoted+ وHomiio Plus. وتتضمن خطط Pro وMax وUltra أيضًا Inbosh Plus وClarity Plus، كما تتضمن Gemies Pro أو Gemies Max أو Gemies Ultra على التوالي. ولا تتضمن Free أيًّا من تلك الاشتراكات.',
       family:
         '**شخصي (عائلي).** الخطة العائلية مخصصة لما يصل إلى 6 أشخاص. ويحتفظ كل شخص بحسابه الخاص. وتُتقاسم الحصة من الأرصدة ومساحة التخزين. واشتراكات التطبيقات هي نفسها في الخطة الشخصية الفردية التي تحمل الاسم نفسه. والأسعار أدناه هي الإجمالي للعائلة، وليست سعرًا لكل شخص. ومن اشترى الخطة هو الطرف المتعاقد، ويمكنه إلغاء الخطة كاملة أو الانسحاب منها.',
       creator:
-        '**صنّاع المحتوى.** تتضمن خطط صنّاع المحتوى: Alia (Go أو Pro أو Max أو Ultra، بما يطابق اسم الخطة) وMention Plus وNoted+ وMercaria Creator. وتتضمن خطط Pro وMax وUltra أيضًا Inbosh Plus وClarity Plus. ولا تتضمن Homiio Plus.',
+        '**صنّاع المحتوى.** تتضمن خطط صنّاع المحتوى: Gemies (Go أو Pro أو Max أو Ultra، بما يطابق اسم الخطة) وMention Plus وNoted+ وMercaria Creator. وتتضمن خطط Pro وMax وUltra أيضًا Inbosh Plus وClarity Plus. ولا تتضمن Homiio Plus.',
       business:
-        '**الأعمال.** تُفوتَر خطة الأعمال على مؤسسة: رسوم أساسية واحدة مضافًا إليها ترخيص مدفوع لكل عضو (عضو واحد على الأقل). وتشكّل مساحة التخزين والحصة الشهرية من الأرصدة رصيدًا مشتركًا للفريق (المقدار الأساسي مضافًا إليه المقدار المخصص لكل ترخيص مدفوع). اشتراكات التطبيقات المشمولة هي Alia (بما يطابق اسم الخطة) وMention Plus وNoted+، وفي خطط Pro وMax وUltra أيضًا Inbosh Plus وClarity Plus. وتختار المؤسسة كذلك أحد التطبيقين Mercaria أو Homiio Plus. في خطة Go يكون خيار Mercaria هو Mercaria Go؛ وفي Pro وMax يكون Mercaria Plus؛ وفي Ultra يكون Mercaria Ultra. ويُتاح Homiio Plus في كل خطة أعمال مدفوعة.',
+        '**الأعمال.** تُفوتَر خطة الأعمال على مؤسسة: رسوم أساسية واحدة مضافًا إليها ترخيص مدفوع لكل عضو (عضو واحد على الأقل). وتشكّل مساحة التخزين والحصة الشهرية من الأرصدة رصيدًا مشتركًا للفريق (المقدار الأساسي مضافًا إليه المقدار المخصص لكل ترخيص مدفوع). اشتراكات التطبيقات المشمولة هي Gemies (بما يطابق اسم الخطة) وMention Plus وNoted+، وفي خطط Pro وMax وUltra أيضًا Inbosh Plus وClarity Plus. وتختار المؤسسة كذلك أحد التطبيقين Mercaria أو Homiio Plus. في خطة Go يكون خيار Mercaria هو Mercaria Go؛ وفي Pro وMax يكون Mercaria Plus؛ وفي Ultra يكون Mercaria Ultra. ويُتاح Homiio Plus في كل خطة أعمال مدفوعة.',
       annual:
         'الفوترة السنوية أقل بنسبة 20‎%‎ من كل من السعر الأساسي وسعر كل ترخيص: Go بسعر ‏374.40 US$ مضافًا إليه ‏86.40 US$ لكل ترخيص في السنة؛ Pro بسعر ‏959.90 US$ مضافًا إليه ‏182.40 US$؛ Max بسعر ‏1,910.40 US$ مضافًا إليه ‏278.40 US$؛ Ultra بسعر ‏5,750.40 US$ مضافًا إليه ‏470.40 US$.',
       boost:

@@ -18,7 +18,7 @@
  * either means the CSP is silently not what it claims to be, and a security
  * header that quietly stops applying is worse than one that was never added.
  *
- * The same policy also receives what the embedded Gemies SDK (Ask Alia) loads,
+ * The same policy also receives what the embedded Gemies SDK (Ask Gemies) loads,
  * from the SDK's own declaration (`@gemies/sdk/csp`), so this file never
  * copies its origins (the API on `api.gemies.ai`, the worklets on `gemies.ai`).
  */

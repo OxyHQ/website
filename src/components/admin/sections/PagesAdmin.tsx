@@ -7,7 +7,7 @@ import { Textarea } from '@oxy.so/bloom/textarea';
 import { LabeledTextField } from '../LabeledTextField';
 import { usePage, useUpdatePage, type PageData, type PageSection } from '../../../api/hooks';
 
-const PAGE_SLUGS = ['home', 'pricing', 'partners', 'help', 'ai', 'codea', 'os', 'newsroom'];
+const PAGE_SLUGS = ['home', 'pricing', 'partners', 'help', 'ai', 'os', 'newsroom'];
 
 export default function PagesAdmin() {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);

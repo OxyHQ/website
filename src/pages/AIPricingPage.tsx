@@ -71,7 +71,7 @@ export default function AIPricingPage() {
             </Button>
           </div>
           <Link className="ai-link mt-5 text-sm" to="/one">
-            {t('ai.pricing.aliaHandoffTitle')} {t('pricingHub.oneCta')}
+            {t('ai.pricing.gemiesHandoffTitle')} {t('pricingHub.oneCta')}
           </Link>
         </div>
         <CostEstimator catalog={catalog} />
@@ -102,10 +102,10 @@ export default function AIPricingPage() {
         items={[
           { question: t('ai.pricing.termsHeading'), answer: t('ai.pricing.termsBody') },
           {
-            question: t('ai.pricing.aliaHandoffTitle'),
+            question: t('ai.pricing.gemiesHandoffTitle'),
             answer: (
               <>
-                {t('ai.pricing.aliaHandoffBody')}{' '}
+                {t('ai.pricing.gemiesHandoffBody')}{' '}
                 <Link className="ai-link" to="/one">
                   {t('pricingHub.oneCta')}
                 </Link>

@@ -74,8 +74,6 @@ const ru: Translations = {
     personalNoMercaria: 'Персональные планы не включают Mercaria.',
     storageTitle: 'Общее хранилище',
     accountTitle: 'Ваш аккаунт Oxy',
-    aliaBody:
-      'Используйте Alia каждый день, чтобы обдумывать идеи, писать и справляться с задачами.',
     storageBody: 'Храните файлы и вложения в общем пространстве для поддерживаемых приложений Oxy.',
     accountBody:
       'Ваши преимущества связаны с вашей учётной записью Oxy: просматривайте их и управляйте ими в одном месте.',
@@ -93,7 +91,7 @@ const ru: Translations = {
     personal: 'Личный',
     personalPlansTitle: 'Личные пакеты и цены',
     personalPlansDescription:
-      'Oxy One предлагает эксклюзивные функции для общения и больше возможностей ИИ для создания и редактирования контента в Mention, Inbosh и Homiio, а также генерацию изображений и видео с Alia AI. Всё в одной подписке.',
+      'Oxy One предлагает эксклюзивные функции для общения и больше возможностей ИИ для создания и редактирования контента в Mention, Inbosh и Homiio, а также генерацию изображений и видео с Gemies. Всё в одной подписке.',
     businessPlansTitle: 'Тарифы и цены для бизнеса',
     businessPlansDescription:
       'Oxy One объединяет инструменты и ИИ, которые помогают общаться с клиентами, создавать контент и развивать бизнес. Всё в одной подписке, созданной для вашего стиля работы.',
@@ -102,7 +100,7 @@ const ru: Translations = {
       'Oxy One предлагает авторам профессиональные инструменты для персонализации профиля, планирования публикаций и расширенной аналитики, чтобы тратить меньше времени на управление и больше — на творчество.',
     exploreMore: 'Откройте больше с Oxy',
     exploreApps: 'Изучите приложения',
-    exploreAlia: 'Создавайте с Alia',
+    exploreGemies: 'Создавайте с Gemies',
     exploreHelp: 'Перейдите в справочный центр',
     exploreMention: 'Публикуйте с Mention',
     exploreAcademy: 'Учитесь с Oxy Academy',
@@ -155,7 +153,7 @@ const ru: Translations = {
     standardCreditPricing: 'Стандартные цены на кредиты',
     featureTopUp: 'Пополняйте кредиты, когда нужно',
     featureBundle: 'Подписки на приложения в одном пакете',
-    featureCredits: 'Кредиты для Alia и API Oxy',
+    featureCredits: 'Кредиты для Gemies и API Oxy',
     groupTeamBilling: 'Оплата для команды',
     teamBaseFee: 'Базовая плата за команду',
     teamSeats: 'Места для вашей команды',
@@ -578,9 +576,6 @@ const ru: Translations = {
     enterprise: 'Для предприятий',
     enterpriseDesc: 'Управление политиками, выставление счетов и аудит',
     products: 'Продукты',
-    aliaDesc: 'Помощник для людей и команд',
-    codeaDesc: 'Продукт для программирования и агентов',
-    aliaModelsDesc: 'В разработке, выпуска пока нет',
     startHere: 'Начните здесь',
     oxyAiOverview: 'Обзор Oxy AI',
     trustPolicy: 'Политика доверия и данных',
@@ -619,7 +614,6 @@ const ru: Translations = {
     tagFocusedNotes: 'Пространство для заметок и идей без отвлечений',
     tagDocsDatabases: 'Рабочее пространство для документов и баз данных',
     tagAppStore: 'Магазин приложений Oxy',
-    tagAssistant: 'Помощник Oxy для людей и команд',
     tagAiAssistant: 'Помощник на основе ИИ',
     tagAiTeammates: 'ИИ-помощники, которых вы настраиваете сами',
     tagSearch: 'Поисковая система на основе ИИ',
@@ -643,14 +637,11 @@ const ru: Translations = {
     tagCodeEditor: 'Редактор кода с открытым исходным кодом',
     tagOperatingSystem: 'Операционная система',
     tagEmailApp: 'Почтовое приложение',
-    tagCodeaAssistant: 'Помощник Alia для программирования в VS Code и терминале',
-    tagCodeaExtension: 'Чат и встроенные подсказки с Alia',
     tagEmailWebAndroid: 'Почта для веба и Android',
     tagPrivateMessages: 'Личные сообщения с друзьями',
-    tagOxyAi: 'Alia, Codea и Oxy Inference',
+    tagOxyAi: 'Gemies и Oxy Inference',
     tagHorizonVision: 'Узнайте, каким Oxy видит общее будущее',
     wholesaleByMercaria: 'Опт от Mercaria',
-    codeaForVsCode: 'Codea для VS Code',
   },
   footer: {
     ...en.footer,
@@ -690,7 +681,7 @@ const ru: Translations = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy™ — это компания, стоящая за Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Alia, Mercaria и Syra. Один аккаунт Oxy открывает вход во все эти приложения.',
+      'Oxy™ — это компания, стоящая за Mention, Peable, Gemies, Homiio, Inbosh, Nilo, Kaana, Mercaria и Syra. Один аккаунт Oxy открывает вход во все эти приложения.',
     commonsDescription:
       'Входите в приложения Oxy с помощью ключа, который хранится на телефоне. В Commons можно проверить каждый запрос и решить, подтверждать ли вход.',
     commonsDetails:
@@ -721,7 +712,7 @@ const ru: Translations = {
       mercaria: 'Покупайте и продавайте подержанные вещи',
       inbox: 'Читайте письма и отвечайте на них в одном ящике.',
       astro: 'Пользуйтесь интернетом конфиденциально',
-      alia: 'Пишите и исследуйте с ИИ',
+      gemies: 'Создавайте собственных ИИ-напарников',
       oxyos: 'Операционная система от Oxy',
       wholesale: 'Работайте с поставщиками',
       faircoin: 'Отправляйте FairCoin на другой кошелёк.',
@@ -796,30 +787,20 @@ const ru: Translations = {
     platformActivity: 'Активность платформы',
     metricDetail: '{metric} рассчитывается по реальным данным и обновляется автоматически.',
   },
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription:
-      'Задавайте вопросы о файлах, получайте подсказки в строке кода в VS Code и вносите изменения из терминала.',
-    heroEyebrow: 'Codea',
-    heroTitle: 'Помощник Alia для работы с кодом в VS Code и терминале.',
-    heroSubtitle:
-      'Задавайте вопросы о файлах, получайте подсказки в строке кода в VS Code и вносите изменения из терминала.',
-    openEditor: 'Узнать о Codea',
-    getExtension: 'Посмотреть расширение',
-  },
   products: {
     ...en.products,
-    codeaDescription: 'Помощник Alia для работы с кодом в VS Code и терминале.',
   },
   ai: {
     ...en.ai,
     seoTitle: 'Oxy AI',
     seoDescription:
-      'Задайте вопрос Alia, редактируйте код в Codea или подключите своё приложение к моделям ИИ через Oxy Inference.',
+      'Общайтесь с Gemies или подключите своё приложение к моделям ИИ через Oxy Inference.',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Задайте вопрос Alia, редактируйте код в Codea или подключите своё приложение к моделям ИИ через Oxy Inference.',
+      'Общайтесь с Gemies или подключите своё приложение к моделям ИИ через Oxy Inference.',
+    gemiesBody:
+      'ИИ-напарники, которых вы создаёте. У каждого Gemie есть собственный аккаунт Oxy и собственная память.',
     availability: {
       ...en.ai.availability,
       available: 'Доступно',
@@ -859,7 +840,6 @@ const ru: Translations = {
       trust: 'Данные и политики',
       pricing: 'Цены',
       products: 'Продукты на базе Oxy AI',
-      aliaModels: 'Alia Models',
       news: 'Новости Oxy AI',
     },
     quickstart: {
@@ -893,7 +873,7 @@ const ru: Translations = {
       monthlyTokens: 'Токены в месяц',
       estimatorEmpty:
         'Цены на модели ещё не опубликованы. Вы уже можете оценить месячный расход токенов.',
-      aliaHandoffBody: 'Alia входит в Oxy One. Использование API оплачивается отдельно.',
+      gemiesHandoffBody: 'Gemies входит в Oxy One. Использование API оплачивается отдельно.',
     },
     inference: {
       ...en.ai.inference,
@@ -917,10 +897,6 @@ const ru: Translations = {
       seoDescription:
         'Что Oxy делает с тем, что вы отправляете, что с этим делает провайдер, обслуживший маршрутизированный запрос, и к чему из двух относится каждое утверждение.',
       heroTitle: 'Данные, политики и что где применяется.',
-    },
-    aliaModels: {
-      ...en.ai.aliaModels,
-      inDevelopment: 'В разработке',
     },
     breadcrumbHome: 'Oxy AI',
   },
@@ -1085,8 +1061,8 @@ const ru: Translations = {
     faqAdsQuestion: 'Можно ли заплатить за больший охват?',
     faqAdsAnswer:
       'В Mention любой может оплатить Boost, который повышает вес публикации в рекомендациях; продвигаемые рекомендации можно скрыть в настройках. Подписки и Boost никогда не покупают верификацию, Ethos или приоритетную модерацию. Существующие бесплатные инструменты, безопасность и экспорт данных остаются бесплатными.',
-    faqAliaPlansQuestion: 'Где находятся отдельные планы Alia?',
-    faqAliaPlansAnswer: 'Планы Alia включены в Oxy One: Go, Pro, Max и Ultra.',
+    faqGemiesPlansQuestion: 'Где находятся отдельные планы Gemies?',
+    faqGemiesPlansAnswer: 'Планы Gemies включены в Oxy One: Go, Pro, Max и Ultra.',
     faqTitle: 'Больше ясности.',
     faqPlanQuestion: 'Нужен ли Oxy One для использования Oxy?',
     faqPlanAnswer:
@@ -1158,8 +1134,8 @@ const ru: Translations = {
     viewImage: 'Посмотреть изображение {number}',
     back: 'Вернуться в магазин',
   },
-  askAlia: {
-    label: 'Спросить Алию',
+  askGemies: {
+    label: 'Спросить Gemies',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -1482,8 +1458,8 @@ const ru: Translations = {
     scrollToExplore: 'Прокрутите вниз',
     watchTitle: 'Смотрите дальше.',
     watchDetail: 'Откройте видео из ленты, и оно продолжится в Mention Watch.',
-    aliaTitle: 'Спросите Alia.',
-    aliaDetail: 'Задайте вопрос о видео прямо во время просмотра.',
+    gemiesTitle: 'Спросите Gemies.',
+    gemiesDetail: 'Задайте вопрос о видео прямо во время просмотра.',
     translateTitle: 'На вашем языке.',
     translateDetail: 'Переведите пост на свой язык одним касанием.',
     collabTitle: 'Два имени. Один пост.',
@@ -1598,11 +1574,11 @@ const ru: Translations = {
     },
     includesCredits: {
       q: 'Включены ли в мой тариф кредиты?',
-      a: 'Да. Платные тарифы Oxy One включают месячный лимит кредитов. Кредиты расходуются на ИИ в приложениях, таких как Alia, и на вызовы API Oxy. Если включённого лимита не хватает, можно докупить кредиты.',
+      a: 'Да. Платные тарифы Oxy One включают месячный лимит кредитов. Кредиты расходуются на ИИ в приложениях, таких как Gemies, и на вызовы API Oxy. Если включённого лимита не хватает, можно докупить кредиты.',
     },
     creditsUsedFor: {
       q: 'На что расходуются кредиты?',
-      a: 'Кредиты оплачивают использование ИИ в приложениях Oxy, включая Alia, и вызовы API Oxy. Использование уменьшает ваш баланс. Расход зависит от модели и выполненной работы; кредит не равен фиксированному числу сообщений.',
+      a: 'Кредиты оплачивают использование ИИ в приложениях Oxy, включая Gemies, и вызовы API Oxy. Использование уменьшает ваш баланс. Расход зависит от модели и выполненной работы; кредит не равен фиксированному числу сообщений.',
     },
     runOut: {
       q: 'Что будет, если кредиты закончатся?',
@@ -1682,7 +1658,7 @@ const ru: Translations = {
     },
     businessApps: {
       q: 'Включает ли «Бизнес» и Mercaria, и Homiio?',
-      a: 'Тариф «Бизнес» объединяет Alia, Mention и Inbosh с одним приложением для вашего бизнеса: выберите Mercaria для продажи товаров или Homiio для жилья. Для команды включён один вариант, а не оба. В сетке тарифов показаны оба варианта вместе; подписка активируется в Oxy Accounts.',
+      a: 'Тариф «Бизнес» объединяет Gemies, Mention и Inbosh с одним приложением для вашего бизнеса: выберите Mercaria для продажи товаров или Homiio для жилья. Для команды включён один вариант, а не оба. В сетке тарифов показаны оба варианта вместе; подписка активируется в Oxy Accounts.',
     },
     businessSeats: {
       q: 'Как работают базовая плата и места?',
@@ -1693,8 +1669,8 @@ const ru: Translations = {
       a: 'Скидки на пакеты кредитов для тарифа «Бизнес»: {discounts}. Эти скидки действуют на дополнительные кредиты, купленные сверх месячных кредитов вашего тарифа.',
     },
     usageEverywhere: {
-      q: 'Можно ли тратить кредиты в Alia и через API?',
-      a: 'Да. Кредиты покрывают использование ИИ в Alia и вызовы API Oxy. В обоих случаях они списываются из доступного лимита кредитов того аккаунта, которым вы пользуетесь.',
+      q: 'Можно ли тратить кредиты в Gemies и через API?',
+      a: 'Да. Кредиты покрывают использование ИИ в Gemies и вызовы API Oxy. В обоих случаях они списываются из доступного лимита кредитов того аккаунта, которым вы пользуетесь.',
     },
   },
   oneSchedule: {
@@ -1717,13 +1693,13 @@ const ru: Translations = {
       priceTax:
         '**Цена и налоги.** На дату этих Условий приведённые ниже стандартные цены указаны в долларах США и **включают НДС и другие применимые налоги**, как поясняет раздел 11.2. К вам применяется сумма, показанная при оформлении заказа. Пробного периода нет. Можно платить помесячно или за год. Оплата за год на 20 % дешевле двенадцати ежемесячных платежей, с округлением до ближайшего цента.',
       personal:
-        '**Личный (индивидуальный).** Go включает Alia Go, Mention Plus, Noted+ и Homiio Plus. Pro, Max и Ultra дополнительно включают Inbosh Plus и Clarity Plus, а также Alia Pro, Alia Max или Alia Ultra соответственно. Free не включает ни одной из этих подписок.',
+        '**Личный (индивидуальный).** Go включает Gemies Go, Mention Plus, Noted+ и Homiio Plus. Pro, Max и Ultra дополнительно включают Inbosh Plus и Clarity Plus, а также Gemies Pro, Gemies Max или Gemies Ultra соответственно. Free не включает ни одной из этих подписок.',
       family:
         '**Личный (семейный).** Тариф «Семейный» рассчитан на 6 человек. У каждого остаётся собственный аккаунт. Лимит кредитов и пул хранилища общие. Подписки на приложения те же, что и в индивидуальном личном тарифе с тем же названием. Приведённые ниже цены — это общая стоимость для семьи, а не цена за человека. Купивший тариф является стороной договора и может отменить или расторгнуть его для всего тарифа.',
       creator:
-        '**Автор.** Тарифы «Автор» включают Alia (Go, Pro, Max или Ultra, в соответствии с названием тарифа), Mention Plus, Noted+ и Mercaria Creator. Pro, Max и Ultra дополнительно включают Inbosh Plus и Clarity Plus. Homiio Plus они не включают.',
+        '**Автор.** Тарифы «Автор» включают Gemies (Go, Pro, Max или Ultra, в соответствии с названием тарифа), Mention Plus, Noted+ и Mercaria Creator. Pro, Max и Ultra дополнительно включают Inbosh Plus и Clarity Plus. Homiio Plus они не включают.',
       business:
-        '**Бизнес.** Тариф «Бизнес» оплачивает организация: одна базовая плата плюс платное место для каждого участника (не менее одного). Хранилище и месячный лимит кредитов образуют общий пул команды (базовый объём плюс объём за каждое платное место). Включённые подписки на приложения: Alia (в соответствии с названием тарифа), Mention Plus, Noted+, а на Pro, Max и Ultra также Inbosh Plus и Clarity Plus. Организация дополнительно выбирает одно из двух: Mercaria или Homiio Plus. На Go вариант с Mercaria — это Mercaria Go; на Pro и Max — Mercaria Plus; на Ultra — Mercaria Ultra. Homiio Plus предлагается в каждом платном тарифе Бизнес.',
+        '**Бизнес.** Тариф «Бизнес» оплачивает организация: одна базовая плата плюс платное место для каждого участника (не менее одного). Хранилище и месячный лимит кредитов образуют общий пул команды (базовый объём плюс объём за каждое платное место). Включённые подписки на приложения: Gemies (в соответствии с названием тарифа), Mention Plus, Noted+, а на Pro, Max и Ultra также Inbosh Plus и Clarity Plus. Организация дополнительно выбирает одно из двух: Mercaria или Homiio Plus. На Go вариант с Mercaria — это Mercaria Go; на Pro и Max — Mercaria Plus; на Ultra — Mercaria Ultra. Homiio Plus предлагается в каждом платном тарифе Бизнес.',
       annual:
         'Оплата за год даёт скидку 20 % и на базовую плату, и на цену за место: Go 374,40 US$ плюс 86,40 US$ за место в год; Pro 959,90 US$ плюс 182,40 US$; Max 1 910,40 US$ плюс 278,40 US$; Ultra 5 750,40 US$ плюс 470,40 US$.',
       boost:

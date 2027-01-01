@@ -119,13 +119,18 @@ const DEPLOYMENT_LABEL_KEYS: Record<string, string> = {
   unsure: 'contactSales.deploymentUnsure',
 };
 
+/**
+ * `alia_for_teams` stays valid on the server, where earlier inquiries hold it,
+ * but the retired assistant is no longer something to ask sales about.
+ */
+const OFFERED_INTERESTS = INQUIRY_INTERESTS.filter((value) => value !== 'alia_for_teams');
+
 const INTEREST_LABEL_KEYS: Record<string, string> = {
   oxy_inference: 'contactSales.interestOxyInference',
   managed_inference: 'contactSales.interestManagedInference',
   dedicated_inference: 'contactSales.interestDedicatedInference',
   byok: 'contactSales.interestByok',
   enterprise_platform: 'contactSales.interestEnterprisePlatform',
-  alia_for_teams: 'contactSales.interestAliaForTeams',
   other: 'contactSales.interestOther',
 };
 
@@ -165,7 +170,7 @@ export default function ContactSalesPage() {
 
   const presetInterest = useMemo(() => {
     const raw = searchParams.get('interest');
-    return (INQUIRY_INTERESTS as readonly string[]).includes(raw ?? '')
+    return (OFFERED_INTERESTS as readonly string[]).includes(raw ?? '')
       ? (raw as InquiryInterest)
       : undefined;
   }, [searchParams]);
@@ -417,7 +422,7 @@ export default function ContactSalesPage() {
                 label={t('contactSales.interest')}
                 value={form.interest}
                 onValueChange={(next) => update('interest', next as InquiryInterest)}
-                options={INQUIRY_INTERESTS.map((value) => ({
+                options={OFFERED_INTERESTS.map((value) => ({
                   value,
                   label: t(INTEREST_LABEL_KEYS[value] ?? value),
                 }))}

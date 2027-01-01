@@ -14,8 +14,8 @@ Do not render breadcrumb navigation on any website page.
 `docs/AI-CONTENT-ARCHITECTURE.md`. What happened to the old copy:
 `docs/AI-MIGRATION-MATRIX.md`.**
 
-Oxy AI is the umbrella; Oxy Inference is the public API; Alia and Codea are
-products built on it. This site explains and converts — **Oxy Console owns
+Oxy AI is the umbrella; Oxy Inference is the public API; Gemies is a
+product built on it (the Alia assistant and Codea coding assistant are retired). This site explains and converts — **Oxy Console owns
 accounts, applications, credentials, limits, usage and billing, and nothing here
 creates any of them.**
 
@@ -53,7 +53,7 @@ creates any of them.**
 - **A model id is two route segments, not a splat** — `src/lib/ai/modelId.ts`.
   Ids carry `/`, `@`, `:` and dots; react-router decodes `%2F` back to `/` before
   the component sees it, so the slash is encoded as `~`.
-- **`/ai/pricing` is INFERENCE pricing.** Alia's product plans are sold by Alia
+- **`/ai/pricing` is INFERENCE pricing.** Product plans are sold in Oxy One
   and get a visible handoff, never a table here. The page that fetched
   `api.alia.onl/billing/plans` and rendered another team's subscriptions under
   "Oxy AI pricing" is what this replaced.

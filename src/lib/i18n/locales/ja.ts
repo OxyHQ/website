@@ -49,7 +49,6 @@ const ja = {
     personalNoMercaria: 'パーソナルプランにはMercariaは含まれません。',
     storageTitle: '共有ストレージ',
     accountTitle: 'あなたのOxyアカウント',
-    aliaBody: '考えを整理したり、文章を書いたり、日々の作業を進めたり。Aliaを毎日に。',
     storageBody:
       '対応するOxyアプリ間で共有できるストレージに、ファイルや添付データを保存できます。',
     accountBody: '特典はOxyのアカウントに紐づき、ひとつの場所で確認・管理できます。',
@@ -67,7 +66,7 @@ const ja = {
     personal: '個人向け',
     personalPlansTitle: '個人向けバンドルプランと料金',
     personalPlansDescription:
-      'Oxy Oneなら、つながりを広げる限定機能と、Mention、Inbosh、Homiioでのコンテンツ作成・編集に使えるより多くのAI利用枠に加え、Alia AIによる画像・動画生成も利用できます。すべてを1つのサブスクリプションで。',
+      'Oxy Oneなら、つながりを広げる限定機能と、Mention、Inbosh、Homiioでのコンテンツ作成・編集に使えるより多くのAI利用枠に加え、Gemiesによる画像・動画生成も利用できます。すべてを1つのサブスクリプションで。',
     businessPlansTitle: 'ビジネス向けプランと料金',
     businessPlansDescription:
       'Oxy Oneは、顧客とつながり、コンテンツを作成し、ビジネスを成長させるためのツールとAIをまとめて提供します。あなたの働き方に合う、1つのサブスクリプションです。',
@@ -76,7 +75,7 @@ const ja = {
       'Oxy Oneは、プロフィールのカスタマイズ、投稿予約、高度な分析など、クリエイターのためのプロ向けツールを提供します。管理の時間を減らし、創作にもっと時間を使えます。',
     exploreMore: 'Oxyでさらに広がる可能性',
     exploreApps: 'アプリを探す',
-    exploreAlia: 'Aliaで創作する',
+    exploreGemies: 'Gemiesで創作する',
     exploreHelp: 'ヘルプセンターを見る',
     exploreMention: 'Mentionで発信する',
     exploreAcademy: 'Oxy Academyで学ぶ',
@@ -128,7 +127,7 @@ const ja = {
     standardCreditPricing: 'クレジットの標準価格',
     featureTopUp: '必要なときにクレジットを追加購入',
     featureBundle: 'アプリのサブスクリプションをひとつにまとめて',
-    featureCredits: 'AliaとOxyのAPIに使えるクレジット',
+    featureCredits: 'GemiesとOxyのAPIに使えるクレジット',
     groupTeamBilling: 'チームの請求',
     teamBaseFee: 'チームの基本料金',
     teamSeats: 'チームのシート',
@@ -548,9 +547,6 @@ const ja = {
     enterprise: 'エンタープライズ',
     enterpriseDesc: 'ポリシー管理、請求書発行、監査対応',
     products: '製品',
-    aliaDesc: '個人とチームのためのアシスタント',
-    codeaDesc: 'コーディングとエージェントのための製品',
-    aliaModelsDesc: '開発中、リリースはまだありません',
     startHere: 'はじめに',
     oxyAiOverview: 'Oxy AIの概要',
     trustPolicy: '信頼とデータに関するポリシー',
@@ -589,7 +585,6 @@ const ja = {
     tagFocusedNotes: 'メモとアイデアに集中できる場所',
     tagDocsDatabases: 'ドキュメントとデータベースのワークスペース',
     tagAppStore: 'Oxyのアプリストア',
-    tagAssistant: '個人とチームのためのOxyのアシスタント',
     tagAiAssistant: 'AI搭載アシスタント',
     tagAiTeammates: '自分好みに育てるAIチームメイト',
     tagSearch: 'AI搭載の検索エンジン',
@@ -613,14 +608,11 @@ const ja = {
     tagCodeEditor: 'オープンソースのコードエディター',
     tagOperatingSystem: 'オペレーティングシステム',
     tagEmailApp: 'メールアプリ',
-    tagCodeaAssistant: 'VS Codeとターミナルで使えるAliaのコーディングアシスタント',
-    tagCodeaExtension: 'Aliaとのチャットとインライン補完',
     tagEmailWebAndroid: 'ウェブとAndroid向けのメール',
     tagPrivateMessages: '友だちとのプライベートメッセージ',
-    tagOxyAi: 'Alia、Codea、Oxy Inference',
+    tagOxyAi: 'Gemies、Oxy Inference',
     tagHorizonVision: 'Oxyが描く共有の未来を見る',
     wholesaleByMercaria: 'Mercariaの卸売',
-    codeaForVsCode: 'VS Code向けCodea',
   },
   footer: {
     description:
@@ -659,7 +651,7 @@ const ja = {
   home: {
     ...en.home,
     heroCompanyParagraph:
-      'Oxy™は、Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Alia、Mercaria、Syraを手がける会社です。1つのOxyアカウントですべてにサインインできます。',
+      'Oxy™は、Mention、Peable、Gemies、Homiio、Inbosh、Nilo、Kaana、Mercaria、Syraを手がける会社です。1つのOxyアカウントですべてにサインインできます。',
     commonsDescription:
       'スマートフォンに保存した鍵で Oxy のアプリにログインできます。Commons でリクエストを一件ずつ確認し、承認するかどうかを決められます。',
     commonsDetails:
@@ -690,7 +682,7 @@ const ja = {
       mercaria: '中古品を売り買いする',
       inbox: 'ひとつの受信トレイでメールを読んで返信できます。',
       astro: 'プライバシーを守ってウェブを閲覧',
-      alia: 'AI で文章作成や調べもの',
+      gemies: '自分だけのAIチームメイトを育てる',
       oxyos: 'Oxy のオペレーティングシステム',
       wholesale: '仕入れ先を管理する',
       faircoin: '別のウォレットにFairCoinを送れます。',
@@ -724,10 +716,8 @@ const ja = {
     tagCollaboration: 'コラボレーション',
     tagSelfCustody: '自己管理',
     tagOpenWeb: 'オープンウェブ',
-    tagAlia: 'Alia',
     tagAstro: 'Astro',
     tagOxyOS: 'OxyOS',
-    tagCodea: 'Codea',
     tagMercaria: 'Mercaria',
     tagTnp: 'TNP',
     tagBloom: 'Bloom',
@@ -978,17 +968,6 @@ const ja = {
     redeem: '引き換え',
     wallet: 'ウォレット',
   },
-  codea: {
-    seoTitle: 'Codea',
-    seoDescription:
-      'ファイルについて質問したり、VS Code でインラインの提案を受けたり、ターミナルでコードを変更したりできます。',
-    heroEyebrow: 'Codea',
-    heroTitle: 'VS Code とターミナルで使える Alia のコーディングアシスタント。',
-    heroSubtitle:
-      'ファイルについて質問したり、VS Code でインラインの提案を受けたり、ターミナルでコードを変更したりできます。',
-    openEditor: 'Codea を見る',
-    getExtension: '拡張機能を見る',
-  },
   astro: {
     seoTitle: 'Astroブラウザ',
     seoDescription:
@@ -1003,11 +982,13 @@ const ja = {
   ai: {
     seoTitle: 'Oxy AI',
     seoDescription:
-      'Alia に質問したり、Codea でコードを編集したり、Oxy Inference で自分のアプリに AI モデルを接続したりできます。',
+      'Gemies とチャットしたり、Oxy Inference で自分のアプリに AI モデルを接続したりできます。',
     heroEyebrow: 'Oxy AI',
     heroTitle: 'Oxy AI',
     heroSubtitle:
-      'Alia に質問したり、Codea でコードを編集したり、Oxy Inference で自分のアプリに AI モデルを接続したりできます。',
+      'Gemies とチャットしたり、Oxy Inference で自分のアプリに AI モデルを接続したりできます。',
+    gemiesBody:
+      'あなたが育てるAIのチームメイト。Gemie にはそれぞれ専用のOxyアカウントとメモリがあります。',
     availability: {
       available: '提供中',
       beta: 'ベータ',
@@ -1044,7 +1025,6 @@ const ja = {
       trust: 'データとポリシー',
       pricing: '料金',
       products: 'Oxy AI の上に作られた製品',
-      aliaModels: 'Alia Models',
       news: 'Oxy AI の最新情報',
     },
     quickstart: {
@@ -1159,9 +1139,9 @@ const ja = {
         '費用はモデルと使用量によって決まります。入力と出力でトークン単価が異なる場合があります。',
       heading: '推論の料金',
       lead: '費用はモデルと使用量によって決まります。入力と出力でトークン単価が異なる場合があります。',
-      aliaHandoffTitle: 'Alia のプランをお探しですか？',
-      aliaHandoffBody: 'Oxy One には Alia が含まれます。API の利用料は別途請求されます。',
-      aliaHandoffCta: 'Alia のプランを見る',
+      gemiesHandoffTitle: 'Gemies のプランをお探しですか？',
+      gemiesHandoffBody: 'Oxy One には Gemies が含まれます。API の利用料は別途請求されます。',
+      gemiesHandoffCta: 'Gemies のプランを見る',
       ecosystemHandoffTitle: 'Oxy アプリのプランをお探しですか？',
       ecosystemHandoffBody: 'Oxy アプリのシート単位プランは、推論とは別に課金されます。',
       ecosystemHandoffCta: 'エコシステムの料金を見る',
@@ -1200,8 +1180,6 @@ const ja = {
       pathDedicated: '専有または予約キャパシティ',
       pathDedicatedBody:
         '必要なモデルと想定トラフィックをお知らせください。予約する処理能力に応じてお見積もりします。',
-      pathAlia: 'Alia の製品プラン',
-      pathAliaBody: 'Oxy One には Alia が含まれます。API の利用料は別途請求されます。',
       pathEcosystem: 'Oxy エコシステムのプラン',
       pathEcosystemBody: 'Oxyアカウント向けの月額クレジットプラン。',
       monthlyTokens: '月間トークン使用量',
@@ -1252,9 +1230,6 @@ const ja = {
       documentsLead:
         '実在するものだけです。書かれていないポリシーへのリンクは、リンクがないことより悪いからです。',
     },
-    aliaModels: {
-      inDevelopment: '開発中',
-    },
     breadcrumbHome: 'Oxy AI',
   },
   enterprisePage: {
@@ -1285,7 +1260,6 @@ const ja = {
     interestDedicatedInference: 'Dedicated Inference',
     interestByok: '自社の鍵を持ち込む',
     interestEnterprisePlatform: '組織向けの Oxy プラットフォーム',
-    interestAliaForTeams: 'チームで使う Alia',
     interestOther: 'その他',
     name: 'お名前',
     email: '勤務先メールアドレス',
@@ -1356,9 +1330,6 @@ const ja = {
     alloDescription:
       'グループチャット、音声、メディアを備えた、エンドツーエンド暗号化メッセージング。',
     inboxDescription: 'すべてのOxy製品の会話を、ひとつの場所に。',
-    aliaDescription:
-      'あなたのプライベートAIアシスタント。インテリジェントで、役に立ち、プライバシーを重視します。',
-    codeaDescription: 'VS Code とターミナルで使える Alia のコーディングアシスタント。',
     homiioDescription: 'オープンテクノロジーで、手の届く住まいを身近に。',
     faircoinDescription: '持続可能性と公正な交換のために設計されたデジタル通貨。',
     mercariaDescription: '公正で人を中心にした商取引のためのオープンなマーケットプレイス。',
@@ -1460,8 +1431,8 @@ const ja = {
     faqAdsQuestion: 'より高い露出を購入できますか？',
     faqAdsAnswer:
       'Mentionでは、誰でもBoostを購入でき、おすすめの中で投稿の重みが増します。ブーストされたおすすめは設定で非表示にできます。サブスクリプションとBoostで、認証、Ethos、優先的なモデレーションを購入することはできません。既存の無料ツール、セキュリティ、データエクスポートは引き続き無料です。',
-    faqAliaPlansQuestion: 'スタンドアロンのAliaプランはどこ?',
-    faqAliaPlansAnswer: 'AliaプランはOxy Oneに含まれています: Go、Pro、Max、Ultra。',
+    faqGemiesPlansQuestion: 'スタンドアロンのGemiesプランはどこ?',
+    faqGemiesPlansAnswer: 'GemiesプランはOxy Oneに含まれています: Go、Pro、Max、Ultra。',
     faqTitle: 'もう少し詳しく。',
     faqPlanQuestion: 'Oxyの利用にOxy Oneは必要ですか？',
     faqPlanAnswer:
@@ -1532,8 +1503,8 @@ const ja = {
     viewImage: '画像{number}を見る',
     back: 'ストアに戻る',
   },
-  askAlia: {
-    label: 'Aliaに聞く',
+  askGemies: {
+    label: 'Gemiesに聞く',
     clientContext:
       "The person is browsing the Oxy website (oxy.so): Oxy's apps, products, pricing, developer docs and company pages. They are asking you for help about Oxy. They are on the page:",
     suggestions: {
@@ -1842,8 +1813,8 @@ const ja = {
     scrollToExplore: 'スクロールして見る',
     watchTitle: 'そのまま続きを。',
     watchDetail: 'フィードの動画を開くと、Mention Watch で続きが再生されます。',
-    aliaTitle: 'Alia に質問。',
-    aliaDetail: '動画を見ながら、気になったことを聞いてみましょう。',
+    gemiesTitle: 'Gemies に質問。',
+    gemiesDetail: '動画を見ながら、気になったことを聞いてみましょう。',
     translateTitle: '自分の言葉で。',
     translateDetail: 'ワンタップで投稿を自分の言語に翻訳できます。',
     collabTitle: 'ひとつの投稿にふたりの名前。',
@@ -1929,11 +1900,11 @@ const ja = {
     },
     includesCredits: {
       q: 'プランにクレジットは含まれますか？',
-      a: 'はい。有料のOxy Oneプランには月間クレジット枠が含まれます。AliaなどのアプリでのAIの利用や、Oxy APIの呼び出しでクレジットを消費します。含まれるクレジット枠を超えて必要な場合は、追加クレジットを購入できます。',
+      a: 'はい。有料のOxy Oneプランには月間クレジット枠が含まれます。GemiesなどのアプリでのAIの利用や、Oxy APIの呼び出しでクレジットを消費します。含まれるクレジット枠を超えて必要な場合は、追加クレジットを購入できます。',
     },
     creditsUsedFor: {
       q: 'クレジットは何に使われますか？',
-      a: 'クレジットは、Aliaを含むOxyアプリでのAIの利用と、Oxy APIの呼び出しに使われます。利用すると残高が減ります。消費量はモデルと実行した処理によって異なり、1クレジットが一定のメッセージ数に相当するわけではありません。',
+      a: 'クレジットは、Gemiesを含むOxyアプリでのAIの利用と、Oxy APIの呼び出しに使われます。利用すると残高が減ります。消費量はモデルと実行した処理によって異なり、1クレジットが一定のメッセージ数に相当するわけではありません。',
     },
     runOut: {
       q: 'クレジットがなくなるとどうなりますか？',
@@ -2013,7 +1984,7 @@ const ja = {
     },
     businessApps: {
       q: 'ビジネスにはMercariaとHomiioの両方が含まれますか？',
-      a: 'ビジネスは、Alia、Mention、Inboshに加えて、事業用のアプリを1つ組み合わせたものです。商品の販売にはMercaria、住まいにはHomiioをお選びください。チームに含まれるのは、両方ではなくどちらか1つです。プランの一覧には両方の選択肢が並んで表示されます。サブスクリプションの有効化はOxy Accountsで管理します。',
+      a: 'ビジネスは、Gemies、Mention、Inboshに加えて、事業用のアプリを1つ組み合わせたものです。商品の販売にはMercaria、住まいにはHomiioをお選びください。チームに含まれるのは、両方ではなくどちらか1つです。プランの一覧には両方の選択肢が並んで表示されます。サブスクリプションの有効化はOxy Accountsで管理します。',
     },
     businessSeats: {
       q: '基本料金とシートはどう決まりますか？',
@@ -2024,8 +1995,8 @@ const ja = {
       a: 'ビジネスのクレジットパックの割引は{discounts}です。これらの割引は、プランに含まれる月間クレジットに加えて購入する追加クレジットに適用されます。',
     },
     usageEverywhere: {
-      q: 'クレジットはAliaでもAPIでも使えますか？',
-      a: 'はい。クレジットは、AliaでのAIの利用と、Oxy APIの呼び出しの両方に使えます。どちらも、利用中のアカウントで使えるクレジット枠から消費されます。',
+      q: 'クレジットはGemiesでもAPIでも使えますか？',
+      a: 'はい。クレジットは、GemiesでのAIの利用と、Oxy APIの呼び出しの両方に使えます。どちらも、利用中のアカウントで使えるクレジット枠から消費されます。',
     },
   },
   oneSchedule: {
@@ -2048,13 +2019,13 @@ const ja = {
       priceTax:
         '**料金と税金。** 本規約の日付時点で、以下の標準料金は米ドル建てで、11.2項に記載のとおり、**VATおよびその他適用される税金を含みます**。お客様に適用される金額は、チェックアウト時に表示される合計額です。無料体験はありません。月払いまたは年払いをお選びいただけます。年払いは、12回の月払いより20%安く、1セント未満は四捨五入しています。',
       personal:
-        '**個人向け（個人）。** Goには、Alia Go、Mention Plus、Noted+、Homiio Plusが含まれます。Pro、Max、Ultraには、さらにInbosh PlusとClarity Plusが含まれ、それぞれAlia Pro、Alia Max、Alia Ultraも含まれます。Freeにはこれらのサブスクリプションは含まれません。',
+        '**個人向け（個人）。** Goには、Gemies Go、Mention Plus、Noted+、Homiio Plusが含まれます。Pro、Max、Ultraには、さらにInbosh PlusとClarity Plusが含まれ、それぞれGemies Pro、Gemies Max、Gemies Ultraも含まれます。Freeにはこれらのサブスクリプションは含まれません。',
       family:
         '**個人向け（ファミリー）。** ファミリープランは最大6人向けです。各自が自分のアカウントを保持します。クレジット枠とストレージのプールは共有されます。アプリのサブスクリプションは、同名の個人向け（個人）プランと同じです。以下の料金は、1人あたりではなく家族全体の合計です。プランを購入した方が契約当事者となり、プラン全体を解約または撤回できます。',
       creator:
-        '**クリエイター。** クリエイタープランには、Alia（プラン名に合わせたGo、Pro、Max、Ultra）、Mention Plus、Noted+、Mercaria Creatorが含まれます。Pro、Max、Ultraには、さらにInbosh PlusとClarity Plusが含まれます。Homiio Plusは含まれません。',
+        '**クリエイター。** クリエイタープランには、Gemies（プラン名に合わせたGo、Pro、Max、Ultra）、Mention Plus、Noted+、Mercaria Creatorが含まれます。Pro、Max、Ultraには、さらにInbosh PlusとClarity Plusが含まれます。Homiio Plusは含まれません。',
       business:
-        '**ビジネス。** ビジネスプランは組織に請求されます。基本料金1つに、メンバー（1人以上）ごとの有料シートを加えた金額です。ストレージと月間クレジット枠はチームのプールで、基本分に、有料シートごとのシート分を加えたものです。含まれるアプリのサブスクリプションは、Alia（プラン名に合わせたもの）、Mention Plus、Noted+で、Pro、Max、UltraではInbosh PlusとClarity Plusも含まれます。組織は、MercariaまたはHomiio Plusのどちらか1つも選択します。MercariaのオプションはGoではMercaria Go、ProとMaxではMercaria Plus、UltraではMercaria Ultraです。Homiio Plusは、有料のすべてのビジネスプランで選択できます。',
+        '**ビジネス。** ビジネスプランは組織に請求されます。基本料金1つに、メンバー（1人以上）ごとの有料シートを加えた金額です。ストレージと月間クレジット枠はチームのプールで、基本分に、有料シートごとのシート分を加えたものです。含まれるアプリのサブスクリプションは、Gemies（プラン名に合わせたもの）、Mention Plus、Noted+で、Pro、Max、UltraではInbosh PlusとClarity Plusも含まれます。組織は、MercariaまたはHomiio Plusのどちらか1つも選択します。MercariaのオプションはGoではMercaria Go、ProとMaxではMercaria Plus、UltraではMercaria Ultraです。Homiio Plusは、有料のすべてのビジネスプランで選択できます。',
       annual:
         '年払いは、基本料金とシートごとの料金の両方が20%引きです。Goは年額US$374.40にシート1つあたり年額US$86.40、ProはUS$959.90にUS$182.40、MaxはUS$1,910.40にUS$278.40、UltraはUS$5,750.40にUS$470.40です。',
       boost:

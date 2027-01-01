@@ -27,13 +27,23 @@ export function formatStorage(gb: number, locale: string): string {
   return `${formatNumber(gb >= 1000 ? gb / 1000 : gb, locale, { maximumFractionDigits: 2 })} ${gb >= 1000 ? 'TB' : 'GB'}`;
 }
 
+/**
+ * The billing catalogue still names the assistant's plans and credits "Alia …"
+ * (`Alia Go`, `Alia · monthly credits`). The assistant is Gemies now, so the page
+ * shows the new name while the catalogue keeps its own until Accounts renames it.
+ * Only the leading word changes; the plan and its tier are untouched.
+ */
+export function publicBenefitName(displayName: string): string {
+  return displayName.replace(/^Alia(?=$|\s|·)/, 'Gemies');
+}
+
 /** The line that names a benefit. */
 export function benefitLabel(entry: PlanBenefitEntry, t: TranslateFn, locale: string): string {
   const { benefit } = entry;
   if (benefit.kind === 'capability') {
     if (benefit.productId === 'noted' && benefit.key === 'plus_storage')
       return t('one.notedSharedStorage');
-    return entry.displayName;
+    return publicBenefitName(entry.displayName);
   }
   if (benefit.key === 'storage_bytes' && benefit.unit === 'byte')
     return t('one.sharedStorageAmount', {
@@ -43,7 +53,7 @@ export function benefitLabel(entry: PlanBenefitEntry, t: TranslateFn, locale: st
     return t('one.monthlyCreditAmount', { count: benefit.included.toLocaleString(locale) });
   if (benefit.key === 'credit_pack_discount' && benefit.unit === 'percent')
     return t('one.creditPacksOff', { discount: formatPercent(benefit.included / 100, locale) });
-  return entry.displayName;
+  return publicBenefitName(entry.displayName);
 }
 
 /** The figure beside a quota, or `undefined` for a benefit that has none. */

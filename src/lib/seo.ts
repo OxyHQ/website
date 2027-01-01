@@ -50,7 +50,7 @@ const BRANDS: Record<SeoBrand, BrandIdentity> = {
     fallbackOgImage: socialCoverPath('oxy'),
     fallbackTitle: 'Oxy, an ecosystem of ethical technology',
     fallbackDescription:
-      'Oxy, an ecosystem of ethical technology. Most of our code is source-available under the Breathe License 1.0. Mention, Allo, Inbosh, Codea, Oxy AI, OxyOS, Astro, TNP, FairCoin and Homiio.',
+      'Oxy, an ecosystem of ethical technology. Most of our code is source-available under the Breathe License 1.0. Mention, Allo, Inbosh, Oxy AI, OxyOS, Astro, TNP, FairCoin and Homiio.',
   },
   faircoin: {
     origin: 'https://fairco.in',
@@ -104,7 +104,6 @@ const OXY_BRAND_ORIGINS = [
   'https://inbo.sh',
   'https://nilo.so',
   'https://kaana.ai',
-  'https://alia.onl',
   'https://mercaria.co',
   'https://syra.fm',
   'https://clarity.surf',

@@ -107,7 +107,6 @@ const SECTION_NAMES: Record<string, string> = {
   '/ai': 'Oxy AI',
   '/ai/models': 'AI models',
   '/apps': 'Apps',
-  '/codea': 'Codea',
   '/company': 'Company',
   '/company/careers': 'Careers',
   '/developers': 'Developers',

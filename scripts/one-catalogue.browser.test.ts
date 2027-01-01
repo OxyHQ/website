@@ -289,7 +289,8 @@ try {
     .getByText('$29.99', { exact: true })
     .waitFor();
   assert(
-    (await tierCards.getByText('Credits for Alia and the Oxy API', { exact: true }).count()) === 4,
+    (await tierCards.getByText('Credits for Gemies and the Oxy API', { exact: true }).count()) ===
+      4,
     'Paid personal tiers must explain their included credits',
   );
   for (const [name, credits] of [
@@ -368,7 +369,7 @@ try {
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     'Pricing One mobile overflow',
   );
-  // Use the same Bloom comparison rows and billing selector as Alia.
+  // Use the same Bloom comparison rows and billing selector as the assistant.
   assert(
     await pricingOne.locator('[data-plan-comparison]').first().isVisible(),
     'Mobile must keep the comparison table',
@@ -471,8 +472,8 @@ try {
     'Compare bundle subscriptions, storage and credits without duplicating app feature lists',
   );
   assert(
-    (await comparison.getByText(/Alia ·|concurrent tasks/).count()) === 0,
-    'Internal Alia features belong to Alia pricing',
+    (await comparison.getByText(/(?:Alia|Gemies) ·|concurrent tasks/).count()) === 0,
+    'Internal assistant features belong to the assistant’s own pricing',
   );
   for (const capacity of ['2 GB', '20 GB', '100 GB', '500 GB', '2 TB'])
     assert(
@@ -504,7 +505,7 @@ try {
     'App logos belong in the comparison, not beneath the heading',
   );
   assert(
-    (await comparison.getByText('Alia Max', { exact: true }).count()) === 1,
+    (await comparison.getByText('Gemies Max', { exact: true }).count()) === 1,
     'Included subscriptions must name the app tier',
   );
   assert(

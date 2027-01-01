@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────
    Company page — static content constants.
-   Same pattern as codea.ts / inbox.ts / ai.ts.
+   Same pattern as inbox.ts / ai.ts.
    Content sourced from https://oxy.so/company
    ───────────────────────────────────────────── */
 

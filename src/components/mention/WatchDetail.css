@@ -40,9 +40,9 @@
 .mention-watch-actions span,
 .mention-watch-reply,
 .mention-watch-replies,
-.mention-alia-header,
-.mention-alia-actions,
-.mention-alia-composer {
+.mention-gemies-header,
+.mention-gemies-actions,
+.mention-gemies-composer {
   display: flex;
   align-items: center;
   gap: 2.05cqw;
@@ -80,7 +80,7 @@
 }
 
 .mention-watch-actions span,
-.mention-alia-header > svg {
+.mention-gemies-header > svg {
   height: 9.23cqw;
   min-width: 9.23cqw;
   padding-inline: 2.05cqw;
@@ -128,7 +128,7 @@
 }
 
 .mention-watch-replies svg,
-.mention-alia-composer svg:where(:last-child) {
+.mention-gemies-composer svg:where(:last-child) {
   margin-left: auto;
 }
 
@@ -159,13 +159,13 @@
 }
 
 .mention-watch-shade,
-.mention-alia-sheet {
+.mention-gemies-sheet {
   position: absolute;
   inset: 0;
   background: var(--background);
 }
 
-.mention-alia-sheet {
+.mention-gemies-sheet {
   display: flex;
   flex-direction: column;
   padding: 0 4.1cqw 9.23cqw;
@@ -175,7 +175,7 @@
   line-height: 1.45;
 }
 
-.mention-alia-sheet::before {
+.mention-gemies-sheet::before {
   content: "";
   margin: 2.56cqw auto;
   width: 10.26cqw;
@@ -184,27 +184,27 @@
   background: var(--border);
 }
 
-.mention-alia-header {
+.mention-gemies-header {
   justify-content: space-between;
   margin-bottom: 7.18cqw;
 }
 
-.mention-alia-header > svg {
+.mention-gemies-header > svg {
   padding-block: 2.05cqw;
 }
 
-.mention-alia-header strong {
+.mention-gemies-header strong {
   display: grid;
   justify-items: center;
   gap: 0.77cqw;
   font-size: 3.59cqw;
 }
 
-.mention-alia-header img {
+.mention-gemies-header img {
   width: 9.23cqw;
 }
 
-.mention-alia-question {
+.mention-gemies-question {
   transform-origin: bottom right;
   align-self: flex-end;
   min-height: 12.31cqw;
@@ -216,13 +216,13 @@
   white-space: nowrap;
 }
 
-.mention-alia-actions {
+.mention-gemies-actions {
   gap: 4.1cqw;
   margin-top: 3.08cqw;
   color: var(--muted-foreground);
 }
 
-.mention-alia-composer {
+.mention-gemies-composer {
   margin-top: auto;
   padding: 3.59cqw 4.1cqw;
   gap: var(--watch-gap);
@@ -232,6 +232,6 @@
   color: var(--muted-foreground);
 }
 
-.mention-alia-composer svg {
+.mention-gemies-composer svg {
   color: var(--foreground);
 }

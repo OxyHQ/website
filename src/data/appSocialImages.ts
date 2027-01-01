@@ -2,7 +2,6 @@ import type { SeoBrand } from '../lib/seo';
 
 const PRODUCT_IDS = new Set([
   'accounts',
-  'alia',
   'allo',
   'astro',
   'atlas',

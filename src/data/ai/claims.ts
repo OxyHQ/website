@@ -27,7 +27,7 @@ export type ClaimScope =
   | 'per_route'
   /** True only under a signed contract. */
   | 'contractual'
-  /** A statement about a product (Alia, Codea), not about the platform. */
+  /** A statement about a product (Gemies), not about the platform. */
   | 'product';
 
 export interface Claim {
@@ -153,16 +153,6 @@ export const claims: readonly Claim[] = [
     note: 'Matches the platform-wide no-IP invariant the rest of the Oxy stack holds to.',
   },
   {
-    id: 'alia-models-unreleased',
-    text: 'Alia Models has no released model. There is no artifact, revision, benchmark, context length or date to publish yet.',
-    scope: 'product',
-    evidenceOwner: 'Alia',
-    reviewBy: '2027-03-31',
-    status: 'approved',
-    surfaces: ['/ai'],
-    note: 'The retired aliases alia-v1, alia-v1-pro and alia-lite are not models and are never listed as such.',
-  },
-  {
     id: 'enterprise-terms-undefined',
     text: 'Support levels, service-level agreements and compliance certifications are agreed per contract and are not published as platform defaults.',
     scope: 'contractual',
@@ -181,10 +171,10 @@ export const claims: readonly Claim[] = [
     surfaces: ['/ai/pricing', '/ai/models'],
   },
   {
-    id: 'alia-plans-elsewhere',
-    text: 'Alia product plans are sold by Alia. This site links to them and does not render them as inference pricing.',
+    id: 'gemies-plans-elsewhere',
+    text: 'Gemies plans are part of Oxy One. This site links to them and does not render them as inference pricing.',
     scope: 'product',
-    evidenceOwner: 'Alia',
+    evidenceOwner: 'Gemies',
     reviewBy: '2027-03-31',
     status: 'approved',
     surfaces: ['/ai/pricing', '/one'],

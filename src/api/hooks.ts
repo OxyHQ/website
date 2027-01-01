@@ -24,6 +24,7 @@ import {
 import type { Testimonial } from '../data/content';
 import type { BillingPlan, PricingPlan } from '../data/pricing';
 import { OXY_API } from '../lib/oxyApi';
+import { isRetiredAssistantProduct } from '../lib/retired-routes';
 import type { NewsroomPost, NewsroomPostSummary } from '../data/newsroom';
 import type { CareerJob } from '../lib/careers';
 import {
@@ -250,7 +251,15 @@ export function useProducts(options: UseProductsOptions = {}) {
       options.source ?? 'joined',
       locale,
     ],
-    queryFn: () => apiFetch<ProductRecord[]>(`/products${query ? `?${query}` : ''}`, { locale }),
+    queryFn: async () => {
+      const products = await apiFetch<ProductRecord[]>(`/products${query ? `?${query}` : ''}`, {
+        locale,
+      });
+      // A listing never shows a retired assistant, even before the API hides its row.
+      return options.surface
+        ? products.filter((product) => !isRetiredAssistantProduct(product.productId))
+        : products;
+    },
     staleTime: 5 * 60_000,
     placeholderData: keepPreviousData,
     enabled: options.enabled ?? true,

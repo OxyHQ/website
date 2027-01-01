@@ -21,6 +21,7 @@ import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-st
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 import { lowercaseProfilePath } from '../src/lib/username';
+import { retiredAssistantTarget } from '../src/lib/retired-routes';
 
 /**
  * Cloudflare Pages edge middleware: per-host SEO at request time.
@@ -169,6 +170,10 @@ const onRequest: PagesFunction = async (context) => {
   const segments = url.pathname.split('/').filter(Boolean);
   const locale = SUPPORTED_LOCALES.find((code) => code === segments[0]);
   const barePath = `/${(locale ? segments.slice(1) : segments).join('/')}`;
+  // The retired Alia and Codea assistants have no successor on this site: one
+  // permanent hop to Gemies, in any locale, before any lookup. Oxy's hosts only.
+  const assistant = faircoinHost ? null : retiredAssistantTarget(barePath);
+  if (assistant) return Response.redirect(assistant, 301);
   const retired = RETIRED_PAGE_PATHS[barePath];
   if (retired) {
     const prefix = locale && locale !== DEFAULT_LOCALE ? `/${locale}` : '';

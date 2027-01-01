@@ -89,8 +89,8 @@ async function seed() {
   // upload. Path-only URLs: whichever host renders the site serves them.
   //
   // A product with no entry keeps its letter mark. Homiio and Syra ship the
-  // unmodified Expo template icon, and Codea has no repository yet, so there is
-  // nothing here to point at for those three.
+  // unmodified Expo template icon, so there is nothing here to point at for
+  // those two.
   const MIME_BY_EXTENSION: Record<string, string> = {
     '.jpg': 'image/jpeg',
     '.png': 'image/png',
@@ -99,14 +99,13 @@ async function seed() {
 
   const APP_ICONS: Record<string, string> = {
     accounts: '/images/apps/accounts.png',
-    alia: '/images/apps/alia.svg',
     astro: '/images/astro/icon.png',
     // Not a product: Bloom is a hand-curated Platform item, and its icon is
     // referenced from the dropdown's items JSON.
     bloom: '/images/apps/bloom.png',
     clarity: '/images/apps/clarity.png',
-    codea: '/images/apps/codea.png',
     faircoin: '/images/apps/faircoin.svg',
+    gemies: '/images/apps/gemies.png',
     'faircoin-explorer': '/images/apps/faircoin-explorer.png',
     'faircoin-wallet': '/images/apps/faircoin-wallet.svg',
     inbox: '/images/apps/inbox.png',
@@ -332,13 +331,12 @@ async function seed() {
           { label: 'Mention', href: '/mention' },
           { label: 'Inbosh by Oxy', href: '/inbox' },
           { label: 'Allo', href: 'https://allo.you/', isExternal: true },
-          { label: 'Alia', href: 'https://alia.onl/', isExternal: true },
+          { label: 'Gemies', href: 'https://gemies.ai/', isExternal: true },
           { label: 'Homiio', href: '/homiio' },
           { label: 'Syra', href: 'https://syra.fm', isExternal: true },
           { label: 'Mercaria', href: 'https://mercaria.co', isExternal: true },
           { label: 'Peable', href: '/peable' },
           { label: 'FairCoin', href: '/faircoin' },
-          { label: 'Codea', href: '/codea' },
           { label: 'Astro', href: '/astro' },
           { label: 'TNP', href: '/tnp' },
           { label: 'Oxy OS', href: '/os' },
@@ -415,26 +413,25 @@ async function seed() {
   // with the matching slug for backwards compatibility / fallback grouping.
   await db.insert(products).values([
     {
-      productId: 'alia',
-      logo: appIcon('alia'),
-      name: 'Alia',
-      tagline: 'The Oxy assistant for people and teams',
+      productId: 'gemies',
+      logo: appIcon('gemies'),
+      name: 'Gemies',
+      tagline: 'AI teammates you shape',
       description:
-        'The assistant for people and teams, on web, iOS and Android. A product built on Oxy AI, with its own plans — it is not the inference API.',
-      href: 'https://alia.onl/',
-      landingUrl: '/alia',
+        'Gemies are AI teammates you shape. Each Gemie has its own Oxy account and memory.',
+      href: 'https://gemies.ai/',
       healthUrl: 'https://api.gemies.ai/health/ready',
       external: true,
-      cta: 'Open Alia',
-      brand: '#7c3aed',
-      mark: 'A',
+      cta: 'Open Gemies',
+      brand: '#1dfc00',
+      mark: 'G',
       category: categoryRef('apps'),
       section: 'apps',
       lifecycle: 'live',
       showOnProducts: true,
       showOnStatus: true,
       showInNav: true,
-      order: 0,
+      order: 5,
     },
     {
       productId: 'mention',
@@ -725,7 +722,7 @@ async function seed() {
       name: 'Kaana',
       tagline: "Oxy's own inference provider",
       description:
-        'The data plane that serves AI model inference to Alia and every other Oxy app, and that external customers buy inference from. It normalizes a request, routes it to a model deployment, streams the result back, propagates cancellation and reports what was technically consumed.',
+        'The data plane that serves AI model inference to Gemies and every other Oxy app, and that external customers buy inference from. It normalizes a request, routes it to a model deployment, streams the result back, propagates cancellation and reports what was technically consumed.',
       href: 'https://kaana.ai/',
       healthUrl: 'https://kaana.ai/livez',
       external: true,
@@ -739,26 +736,6 @@ async function seed() {
       showOnStatus: true,
       showInNav: true,
       order: 0,
-    },
-    {
-      productId: 'codea',
-      name: 'Codea',
-      tagline: 'Source-available code editor',
-      description:
-        'A professional AI code editor that runs in your browser, on your machine, or self-hosted. Write, review and ship — on your terms.',
-      href: '/codea',
-      landingUrl: '/codea',
-      external: false,
-      cta: 'Explore Codea',
-      brand: '#0f172a',
-      mark: 'C',
-      category: categoryRef('developer'),
-      section: 'developer',
-      lifecycle: 'live',
-      showOnProducts: true,
-      showOnStatus: true,
-      showInNav: true,
-      order: 2,
     },
     {
       productId: 'oxyos',
@@ -781,8 +758,8 @@ async function seed() {
       showInNav: true,
       order: 3,
     },
-    // Oxy AI is the UMBRELLA, not an app: it is what Alia, Codea and the
-    // inference API all sit under. It stays out of the apps catalogue
+    // Oxy AI is the UMBRELLA, not an app: it is what Gemies and the
+    // inference API both sit under. It stays out of the apps catalogue
     // (`showOnProducts: false`) so it cannot appear beside its own members as if
     // it were a peer; `/ai` is where it is described. `showOnStatus` stays true
     // to match migration 0015's canonical census, which is what an existing
@@ -904,26 +881,6 @@ async function seed() {
       showOnStatus: true,
       showInNav: true,
       order: 0,
-    },
-    {
-      productId: 'codex-extension',
-      name: 'Codex Extension',
-      tagline: 'Codea, everywhere you code',
-      description:
-        'Bring Codea\u2019s source-available AI assistant into the editor you already use. Reviews, refactors and completions — free to inspect, free to extend.',
-      href: '/codea/extension',
-      landingUrl: '/codea/extension',
-      external: false,
-      cta: 'Explore the extension',
-      brand: '#475569',
-      mark: 'E',
-      category: categoryRef('developer'),
-      section: 'developer',
-      lifecycle: 'in-development',
-      showOnProducts: true,
-      showOnStatus: true,
-      showInNav: false,
-      order: 1,
     },
     {
       productId: 'syra',

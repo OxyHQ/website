@@ -61,7 +61,6 @@ const selfServe = ctaIntentFor(OXY_INFERENCE_AVAILABILITY) === 'start_building';
 const services = aiServices.filter((service) => isPubliclyListable(service.availability));
 const products = services.filter((service) => service.audience === 'people');
 const hosting = services.filter((service) => service.audience === 'organizations');
-const futureModels = services.find((service) => service.key === 'alia-models');
 
 export default function AiLanding() {
   const { t } = useTranslation();
@@ -152,7 +151,6 @@ export default function AiLanding() {
                 </Link>
               </div>
             </div>
-            {futureModels && <ServiceCard service={futureModels} />}
           </div>
           {entries.length > 0 && (
             <div className="mt-10 grid gap-6 md:grid-cols-3">

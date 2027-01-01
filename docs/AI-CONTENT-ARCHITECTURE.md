@@ -17,7 +17,7 @@ The Oxy website explains and converts. It does not configure, meter or bill.
 Website        explains, markets, converts, links out
 Oxy Console    accounts, applications, credentials, balances, limits, usage, billing
 Kaana          inference execution; provider credentials live only there
-Alia / Codea   products built on the platform
+Gemies         product built on the platform
 ```
 
 Consequences that are not negotiable:
@@ -27,7 +27,7 @@ Consequences that are not negotiable:
 - The website server never connects to Oxy's private billing or catalogue
   database. It reads a **customer-safe** public artifact (§4).
 - A public static build never requires a production API secret.
-- A model that exists internally for Alia is not, by that fact, publicly
+- A model that exists internally for a product is not, by that fact, publicly
   purchasable. Commercial availability is a separate field from technical
   availability.
 
@@ -38,15 +38,18 @@ Oxy AI                    umbrella for Oxy's AI platform, products and services
 ├── Oxy Inference         unified API, catalogue, routing and usage-based service
 ├── Managed Inference     selected models served on infrastructure managed by Oxy
 ├── Dedicated Inference   private endpoints, reserved capacity, enterprise deployments
-├── Alia                  assistant/product for people and teams
-├── Codea                 coding and agent product
-└── Alia Models           future model family, only after genuine releases exist
+└── Gemies                AI teammates you shape (its own site, gemies.ai)
 ```
+
+The Alia assistant, the Codea coding assistant and the unreleased "Alia Models"
+family were retired on 2027-01-01 and left the taxonomy; their old addresses
+answer one 301 to https://gemies.ai/ (`functions/_middleware.ts`). Nothing was
+ever released under "Alia Models".
 
 Terms that must stay distinct:
 
 - **Oxy AI** is not a model.
-- **Alia** is not the generic inference API.
+- **Gemies** is not the generic inference API.
 - **Oxy Inference** is not a second control plane and not a second developer
   account system.
 - **Oxy-hosted** means Oxy serves a model. It does not mean Oxy created it.
@@ -54,10 +57,9 @@ Terms that must stay distinct:
   **deployment** and **routing profile** are six different objects and render
   differently. `Automatic`, `Fast`, `Balanced`, `Quality` and `Coding` are
   routing profiles, never models.
-- `alia/*` is reserved for real Alia-owned or Alia-derived releases that have an
-  artifact, a revision and a model card. Until then the family is
-  `coming_soon`, and `alia-v1`, `alia-v1-pro` and `alia-lite` are retired
-  aliases that the site does not advertise as models.
+- `alia-v1`, `alia-v1-pro` and `alia-lite` are retired routing aliases of the
+  retired Alia assistant. They were never models, and the site does not
+  advertise them as models.
 - **Relay** is a provisional *internal* data-plane name. It does not appear in
   marketing copy. The only public origin for Kaana is `https://kaana.ai`.
 
@@ -69,7 +71,6 @@ Terms that must stay distinct:
 | Oxy Inference | yes | yes | yes | no |
 | Managed Inference | yes | yes | yes | no |
 | Dedicated Inference | yes, sales-led | yes | yes | no |
-| Alia Models | only with an availability state | no | no | no |
 | Relay | no | no | no | no |
 
 ## 3. Availability and claim model
@@ -147,7 +148,7 @@ prohibited term outside a registered, scoped claim.
 | Commercial availability | Oxy control plane | snapshot |
 | Customer pricing | Oxy control plane pricing service | snapshot + runtime refresh |
 | Status/health | `/status`, `server/services/infrastructureStatus.ts` | API |
-| Product availability (Alia, Codea) | product teams, recorded here as a claim | code |
+| Product availability (Gemies) | product teams, recorded here as a claim | code |
 | Legal/trust documents | legal, published under `/legal` | CMS/MDX |
 
 Nothing in the left column is hand-maintained in a website constant once its
@@ -195,8 +196,8 @@ runtime  committed snapshot renders first ─▶ client refresh ─▶ newer dat
 `/company/business` is unchanged and unrelated: it explains how Oxy itself makes
 money. `/enterprise` is what Oxy sells to organizations.
 
-`/ai/pricing` is **inference** pricing. Alia's product plans live on Alia and
-are reached through a visible handoff link, never rendered here.
+`/ai/pricing` is **inference** pricing. Product plans live in Oxy One and are
+reached through a visible handoff link, never rendered here.
 
 AI routes are mounted only on the Oxy route tree. `fairco.in` gets none of them
 (`isFairCoinHost()` in `src/App.tsx`), and `src/lib/host.ts` is the one authority

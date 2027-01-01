@@ -30,17 +30,17 @@ function AskAboutVideo({ progress }: SceneProps) {
   return (
     <>
       <motion.div className="mention-watch-shade" style={{ opacity: shade }} />
-      <motion.div className="mention-alia-sheet" style={{ y }}>
-        <div className="mention-alia-header">
+      <motion.div className="mention-gemies-sheet" style={{ y }}>
+        <div className="mention-gemies-header">
           <RiArrowLeftLine />
           <strong>
-            <img src="/images/apps/alia-header.svg" alt="" />
-            Alia
+            <img src="/images/apps/gemies.png" alt="" />
+            Gemies
           </strong>
           <RiMoreFill />
         </div>
         <motion.div
-          className="mention-alia-question"
+          className="mention-gemies-question"
           style={{ opacity: sent, y: rise, scale: pop }}
         >
           How does this shot show depth?
@@ -54,13 +54,13 @@ function AskAboutVideo({ progress }: SceneProps) {
             That difference in apparent speed is called parallax.
           </motion.span>
         </p>
-        <motion.div className="mention-alia-actions" style={{ opacity: done }}>
+        <motion.div className="mention-gemies-actions" style={{ opacity: done }}>
           <RiFileCopyLine />
           <RiVolumeUpLine />
         </motion.div>
-        <div className="mention-alia-composer">
+        <div className="mention-gemies-composer">
           <RiAddLine />
-          Ask Alia…
+          Ask Gemies…
           <RiMicLine />
         </div>
       </motion.div>

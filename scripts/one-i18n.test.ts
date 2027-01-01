@@ -38,8 +38,8 @@ const ONE_KEYS = [
   'pricingHub.faqVerificationAnswer',
   'pricingHub.faqAdsQuestion',
   'pricingHub.faqAdsAnswer',
-  'pricingHub.faqAliaPlansQuestion',
-  'pricingHub.faqAliaPlansAnswer',
+  'pricingHub.faqGemiesPlansQuestion',
+  'pricingHub.faqGemiesPlansAnswer',
   'legalDocument.englishPrevails',
 ] as const;
 

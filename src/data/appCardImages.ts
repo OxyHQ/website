@@ -10,7 +10,6 @@ export const APP_CARD_IMAGES: Record<string, string> = {
   '/inbox': '/images/landing/inbox-phone.png?v=20261030',
   '/astro': '/images/astro/window.webp',
   '/mercaria': '/images/landing/mercaria-card.png?v=20261030',
-  '/ai': '/images/landing/alia-card.png?v=20261030',
   '/os': '/images/landing/oxyos-laptop.png',
   '/commons': '/images/landing/identity-app.webp',
 };

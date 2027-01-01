@@ -119,7 +119,6 @@ import en, { type Translations } from '../src/lib/i18n/locales/en';
 import { HOME_HERO_POSTER_SIZES, HOME_HERO_POSTER_SRCSET } from '../src/lib/homeFirstPaint';
 import { HORIZON_SEO } from '../src/data/ecosystem/map';
 import { INITIATIVE_SEO } from '../src/data/initiative';
-import { CODEA_SEO, CODEA_EXTENSION_SEO } from '../src/data/codea';
 import { marketingCanvasClass } from '../src/lib/marketingCanvas';
 import { BLOOM_SEO } from '../src/content/bloom-landing';
 import { featureRequestDescription, featureRequestPath } from '../src/lib/featureRequest';
@@ -130,6 +129,7 @@ import { modelPath } from '../src/lib/ai/modelId';
 import { publisherName } from '../src/lib/ai/catalog';
 import { APP_CARD_IMAGES } from '../src/data/appCardImages';
 import { publicAppListing } from '../src/data/publicAppListing';
+import { isRetiredAssistantProduct } from '../src/lib/retired-routes';
 import { appSocialImage } from '../src/data/appSocialImages';
 import { isConsolidatedApp } from '../src/data/consolidatedApps';
 import { docsPageTitle } from '../src/content/docs-titles';
@@ -533,8 +533,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   },
   '/ai': {
     title: 'Oxy AI',
-    description:
-      'Ask Alia a question, edit code with Codea, or connect your own app to AI models through Oxy Inference.',
+    description: 'Chat with Gemies, or connect your own app to AI models through Oxy Inference.',
     canonicalPath: '/ai',
   },
   '/ai/inference': {
@@ -605,8 +604,6 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     canonicalPath: '/mercaria',
     ogImage: `${SITE_URL}${APP_CARD_IMAGES['/mercaria']}`,
   },
-  '/codea': CODEA_SEO,
-  '/codea/extension': CODEA_EXTENSION_SEO,
   '/tnp': {
     title: 'TNP, The Network Protocol',
     description:
@@ -891,6 +888,8 @@ async function fetchProducts(): Promise<ProductApiEntry[]> {
     return products.filter(
       (product) =>
         product.productId &&
+        // Retired, whether or not the API has hidden the row yet: no page, no sitemap entry.
+        !isRetiredAssistantProduct(product.productId) &&
         product.name &&
         // Its page is the product page; `/apps/<id>/` redirects there.
         !isConsolidatedApp(product.productId) &&

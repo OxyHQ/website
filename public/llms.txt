@@ -12,7 +12,7 @@
 ## Oxy AI
 
 Oxy AI is the umbrella for Oxy's AI platform, products and services. It is not a
-model, and it is not the same thing as Alia.
+model, and it is not the same thing as Gemies.
 
 - [Oxy AI](https://oxy.so/ai/): The umbrella landing — what the platform is made of.
 - [Oxy Inference](https://oxy.so/ai/inference/): The public inference service. One OpenAI-compatible API for every model Oxy is approved to serve. Currently in private preview.
@@ -28,9 +28,7 @@ Distinctions that matter when summarising this site:
 - **Oxy AI** is the platform, not a model.
 - **Oxy Inference** is the public API. It is not a second account system: accounts, applications, credentials and billing live in Oxy Console.
 - **Managed Inference** means Oxy serves a model on its own infrastructure. **Dedicated Inference** means a private endpoint and reserved capacity.
-- **Alia** is a product built on the platform, with its own plans sold on alia.onl. Alia is not the inference API.
-- **Codea** is the coding and agent product.
-- **Alia Models** is a future model family. Nothing is released; `alia-v1`, `alia-v1-pro` and `alia-lite` were routing aliases, not models.
+- **Gemies** ([gemies.ai](https://gemies.ai/)) is a product built on the platform: AI teammates you shape. Gemies is not the inference API.
 - Retention and upstream-training policies are properties of the ROUTE serving a request, not platform-wide guarantees.
 
 ## Machine-readable discovery

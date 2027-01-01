@@ -21,7 +21,6 @@ const PAGES: Record<string, readonly string[]> = {
   '/os': ['SoftwareApplication'],
   '/astro': ['SoftwareApplication'],
   '/bloom': ['SoftwareApplication'],
-  '/codea': ['SoftwareApplication'],
   '/mention': ['SoftwareApplication', 'FAQPage'],
   '/es/mention': ['SoftwareApplication', 'FAQPage'],
   '/ca/mention': ['SoftwareApplication', 'FAQPage'],

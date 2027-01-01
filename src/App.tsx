@@ -23,7 +23,7 @@ import {
   type AppColorName,
 } from './theme';
 import { LocaleProvider, DEFAULT_LOCALE, SUPPORTED_LOCALES } from './lib/i18n';
-import { AskAliaProvider } from './lib/ask-alia';
+import { AskGemiesProvider } from './lib/ask-gemies';
 import { setOxyServices, releaseOxyServices } from './api/client';
 import { setPlatformStatsOxyServices } from './api/platformStatsStore';
 import { isFairCoinHost } from './lib/host';
@@ -58,8 +58,6 @@ const AcademyPage = lazy(() => import('./pages/AcademyPage'));
 const CourseDetailPage = lazy(() => import('./pages/CourseDetailPage'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
-const CodeaPage = lazy(() => import('./pages/CodeaPage'));
-const CodexExtensionPage = lazy(() => import('./pages/CodexExtensionPage'));
 const OxyOSPage = lazy(() => import('./pages/OxyOSPage'));
 const OxyOSDownloadsPage = lazy(() => import('./pages/OxyOSDownloadsPage'));
 const TNPPage = lazy(() => import('./pages/TNPPage'));
@@ -217,9 +215,9 @@ function AppSetup({ children }: { children: React.ReactNode }) {
 function LocaleLayout() {
   return (
     <LocaleProvider>
-      <AskAliaProvider>
+      <AskGemiesProvider>
         <Outlet />
-      </AskAliaProvider>
+      </AskGemiesProvider>
     </LocaleProvider>
   );
 }
@@ -449,8 +447,6 @@ function PublicRoutes() {
       <Route path="developers/docs/:package/:version/*" element={<DocsPage />} />
       <Route path="developers/docs/:package/*" element={<DocsPage />} />
       <Route path="company/news" element={<BlogPage />} />
-      <Route path="codea" element={<CodeaPage />} />
-      <Route path="codea/extension" element={<CodexExtensionPage />} />
       <Route path="brand" element={<BrandPage />} />
       <Route path="press" element={<PressPage />} />
       <Route path="inbox" element={<InboxPage />} />

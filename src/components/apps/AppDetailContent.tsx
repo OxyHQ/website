@@ -24,7 +24,6 @@ import AlloPreview from './AlloPreview';
 
 const SCREENSHOTS: Record<string, string[]> = {
   mention: ['/images/screenshots/mention-app.png?v=20261030'],
-  alia: ['/images/screenshots/alia-app.png?v=20261030'],
   inbox: ['/images/screenshots/inbox-app.png?v=20261030', '/images/screenshots/inbox-mobile.png'],
   homiio: ['/images/screenshots/homiio-app.png?v=20261030'],
   mercaria: ['/images/screenshots/mercaria-app.png?v=20261030'],
@@ -161,11 +160,7 @@ export default function AppDetailContent() {
   const release =
     repo &&
     getStaticChangelog().entries.find(
-      (entry) =>
-        entry.repoName === repo.name &&
-        entry.repoOwner === repo.owner &&
-        // Alia also publishes SDK and CLI packages out of the app repository.
-        (id !== 'alia' || entry.tagName.startsWith('android-')),
+      (entry) => entry.repoName === repo.name && entry.repoOwner === repo.owner,
     );
   const summary = product.description;
   const tagline = subtitle(product);

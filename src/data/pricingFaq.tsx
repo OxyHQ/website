@@ -15,7 +15,7 @@ import {
 /**
  * The questions under the Oxy One plans. Every question and answer is a
  * dictionary string (`oneFaq.*`, plus `pricingHub.faqVerification*`,
- * `pricingHub.faqAds*` and `pricingHub.faqAliaPlans*`, which the pricing hub
+ * `pricingHub.faqAds*` and `pricingHub.faqGemiesPlans*`, which the pricing hub
  * shares), so each language reads its own and `scripts/one-i18n.test.ts` fails
  * when one does not.
  *
@@ -82,10 +82,10 @@ export function getFaqGroups(
     'pricingHub.faqVerificationQuestion',
     'pricingHub.faqVerificationAnswer',
   );
-  const aliaPlans = hubItem(
+  const gemiesPlans = hubItem(
     context,
-    'pricingHub.faqAliaPlansQuestion',
-    'pricingHub.faqAliaPlansAnswer',
+    'pricingHub.faqGemiesPlansQuestion',
+    'pricingHub.faqGemiesPlansAnswer',
   );
 
   if (audience === 'personal') {
@@ -137,7 +137,7 @@ export function getFaqGroups(
       },
       {
         title: t('oneFaq.groups.aiProducts'),
-        items: [item('compareInference'), aliaPlans],
+        items: [item('compareInference'), gemiesPlans],
       },
     ];
   }

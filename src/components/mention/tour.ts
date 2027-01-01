@@ -6,7 +6,7 @@ export const TRAVEL = 250;
 export const TOUR_LENGTH = 4;
 export const chapters = [
   { name: 'watch', start: 0.94, end: 1.35, anchor: 1.23 },
-  { name: 'alia', start: 1.35, end: 1.78, anchor: 1.69 },
+  { name: 'gemies', start: 1.35, end: 1.78, anchor: 1.69 },
   { name: 'translate', start: 1.78, end: 2.2, anchor: 2.11 },
   { name: 'collab', start: 2.2, end: 2.66, anchor: 2.58 },
   { name: 'beyond', start: 2.66, end: 3.1, anchor: 3 },
