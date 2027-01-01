@@ -9,6 +9,8 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { serializeStructuredData } from '../src/lib/structuredData';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
+import { faircoinAppDocument, faircoinLegacyTarget } from '../src/lib/faircoin-routes';
+import { retiredDocsPath } from '../src/lib/docsVersions';
 import {
   asRenderedDocument,
   fetchNewsroomPost,
@@ -73,6 +75,18 @@ const RENAMED_DOCS_PATHS: ReadonlyArray<readonly [from: string, to: string]> = [
 /** Website backend origin. A constant: the Pages project carries no runtime variables. */
 const API_BASE = 'https://website-api.oxy.so';
 
+/** True when a document answers `request` with an HTML page. */
+async function servesDocument(
+  next: (input: Request) => Response | Promise<Response>,
+  request: Request,
+  pathname: string,
+): Promise<boolean> {
+  const response = await next(new Request(new URL(pathname, request.url), request));
+  return (
+    response.status === 200 && (response.headers.get('content-type') ?? '').includes('text/html')
+  );
+}
+
 async function fetchSeoData(
   apiBase: string,
   pathname: string,
@@ -136,6 +150,14 @@ const onRequest: PagesFunction = async (context) => {
   const faircoinHost = brandForHost(url.hostname) === 'faircoin';
   const faircoinFile = faircoinHost ? FAIRCOIN_ROOT_FILES[url.pathname] : undefined;
   if (faircoinFile) return next(new Request(new URL(faircoinFile, url), request));
+  // fairco.in serves each FairCoin page once, at its root. The `/faircoin/…`
+  // address of the same page is the oxy.so one, and on fairco.in it would be a
+  // second URL for the same content: one permanent hop to the final address,
+  // language and query kept where the page has them.
+  const legacyTarget = faircoinHost ? faircoinLegacyTarget(url.pathname) : null;
+  if (legacyTarget) {
+    return Response.redirect(new URL(`${legacyTarget}${url.search}`, 'https://fairco.in'), 301);
+  }
   const participation = faircoinHost ? faircoinParticipationRoute(url.pathname) : null;
   if (participation && url.pathname !== participation.apex) {
     return Response.redirect(new URL(participation.apex + url.search, url), 308);
@@ -165,6 +187,21 @@ const onRequest: PagesFunction = async (context) => {
     const target = `${to}${barePath.slice(from.length)}/`;
     return Response.redirect(new URL(`${target}${url.search}`, url), 301);
   }
+  // A docs version the build no longer writes pages for: its URLs reach the same
+  // page on the current version, in one hop, when that page exists. Where it does
+  // not, the request falls through to the real 404, never to the docs home. A
+  // retired version that is still published keeps its own pages.
+  const retiredDocs =
+    !faircoinHost && (request.method === 'GET' || request.method === 'HEAD')
+      ? retiredDocsPath(url.pathname)
+      : null;
+  if (
+    retiredDocs &&
+    !(await servesDocument(next, request, retiredDocs.requested)) &&
+    (await servesDocument(next, request, retiredDocs.current))
+  ) {
+    return Response.redirect(new URL(`${retiredDocs.current}${url.search}`, url), 301);
+  }
   // Serve the normal 404 before asset lookup can return an old document or locale redirect.
   if (RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {
     const notFound = await next(new Request(new URL('/404', url), request));
@@ -190,10 +227,7 @@ const onRequest: PagesFunction = async (context) => {
     return Response.redirect(new URL(target, url), 301);
   }
   const productImage = faircoinHost ? appSocialImage(barePath, 'faircoin') : undefined;
-  const productDocument =
-    faircoinHost && (barePath === '/' || barePath === '/wallet')
-      ? `${locale ? `/${locale}` : ''}/faircoin${barePath === '/' ? '/' : '/wallet/'}`
-      : null;
+  const productDocument = faircoinHost ? faircoinAppDocument(barePath, locale) : null;
   let response = productDocument
     ? await next(new Request(new URL(productDocument, url), request))
     : participation && url.pathname === participation.apex

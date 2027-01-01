@@ -3,6 +3,7 @@ import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
 import BuyApp from '../components/faircoin/buy/BuyApp';
 import { isFairCoinHost } from '../lib/host';
+import { FAIRCOIN_APP_SEO } from '../lib/faircoin-app-seo';
 import {
   useFairCoinDropdowns,
   useFairCoinFooterBrand,
@@ -13,10 +14,6 @@ import {
   useFairCoinNavbarBrand,
   useFairCoinSimpleNavLinks,
 } from '../lib/faircoin-chrome';
-
-const SEO_TITLE = 'Buy FairCoin — fairco.in';
-const SEO_DESCRIPTION =
-  'Buy native FAIR with USDC on Base. Pay from any wallet, the bridge swaps and delivers FAIR straight to your FairCoin address.';
 
 /** Editorial purchase page; BuyApp owns the existing amount → pay → done flow. */
 export default function FairCoinBuyPage() {
@@ -35,7 +32,7 @@ export default function FairCoinBuyPage() {
 
   return (
     <div className={rootClass}>
-      <SEO title={SEO_TITLE} description={SEO_DESCRIPTION} canonicalPath="/faircoin/buy" />
+      <SEO {...FAIRCOIN_APP_SEO.buy} />
       <Navbar
         transparent
         transparentOnScroll
