@@ -118,7 +118,7 @@ test('FairCoin sitemap uses the host-specific file; Oxy keeps its own sitemap', 
   }
 });
 
-for (const path of ['/pilot', '/participate', '/faircoin/pilot/', '/es/faircoin/participate/']) {
+for (const path of ['/pilot', '/participate']) {
   test(`FairCoin normalizes only approved participation aliases: ${path}`, async () => {
     const result = await onRequest({
       request: new Request(`https://fairco.in${path}?source=nav`),
@@ -128,6 +128,22 @@ for (const path of ['/pilot', '/participate', '/faircoin/pilot/', '/es/faircoin/
       },
     } as unknown as Parameters<typeof onRequest>[0]);
     expect(result.status).toBe(308);
+    expect(result.headers.get('location')).toBe(
+      `https://fairco.in${faircoinParticipationRoute(path)?.apex}?source=nav`,
+    );
+  });
+}
+
+for (const path of ['/faircoin/pilot/', '/es/faircoin/participate/']) {
+  test(`the oxy.so address of a participation page reaches its fairco.in URL in one permanent hop: ${path}`, async () => {
+    const result = await onRequest({
+      request: new Request(`https://fairco.in${path}?source=nav`),
+      env: {},
+      next: async () => {
+        throw new Error('redirect must not fetch static content');
+      },
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(result.status).toBe(301);
     expect(result.headers.get('location')).toBe(
       `https://fairco.in${faircoinParticipationRoute(path)?.apex}?source=nav`,
     );

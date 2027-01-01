@@ -3,7 +3,7 @@ import type { FairCoinCopy } from './en';
 const es: FairCoinCopy = {
   formatLocale: 'es-ES',
   seo: {
-    landingTitle: 'FairCoin: moneda ética gestionada por la comunidad',
+    landingTitle: 'FairCoin (Fair Coin): moneda ética gestionada por la comunidad',
     landingDescription:
       'Una moneda ética para el intercambio diario, las comunidades locales y los proyectos compartidos. Descubre FairCoin y gestiona tus propias monedas con FAIRWallet.',
     walletTitle: 'FAIRWallet, tu monedero de FairCoin',
