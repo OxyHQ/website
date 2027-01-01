@@ -3,7 +3,7 @@ import { RiNewspaperLine } from '@oxy.so/bloom/icons/RiNewspaperLine';
 import { keepUpToDateCards, type KeepUpToDateCard } from '../../data/content';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { AnimatedTitle } from '../ui/AnimatedTitle';
-import { canonicalHref } from '../../lib/canonicalPath';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 import { useTranslation } from '../../lib/i18n';
 
 function CardIcon({ type }: { type: KeepUpToDateCard['id'] }) {
@@ -63,6 +63,7 @@ interface KeepUpToDateSectionProps {
 
 export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSectionProps = {}) {
   const { t } = useTranslation();
+  const localizedHref = useLocalizedHref();
   if (compact) {
     const tones = [
       'bg-[color-mix(in_srgb,var(--primary)_18%,var(--background))]',
@@ -88,7 +89,7 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
           {keepUpToDateCards.map((card, index) => (
             <a
               key={card.id}
-              href={canonicalHref(card.href)}
+              href={localizedHref(card.href)}
               className={`group flex min-h-[150px] flex-col justify-between gap-6 rounded-3xl p-6 text-primary-text transition-[filter,transform] duration-300 hover:-translate-y-0.5 hover:brightness-105 ${tones[index % tones.length]}`}
             >
               <div className="flex items-center justify-between">
@@ -136,7 +137,7 @@ export default function KeepUpToDateSection({ compact = false }: KeepUpToDateSec
             {keepUpToDateCards.map((card) => (
               <a
                 key={card.id}
-                href={canonicalHref(card.href)}
+                href={localizedHref(card.href)}
                 className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border p-6 pt-5.5 transition-colors duration-400 ease-in-out hover:border-input hover:duration-150"
               >
                 {/* Hover background */}

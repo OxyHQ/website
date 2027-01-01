@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { canonicalHref } from '../../lib/canonicalPath';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 
 /* ──────────────────────────────────────────────
  * Card
@@ -48,13 +48,14 @@ export default function Card({
   className = '',
   id,
 }: CardProps) {
+  const localizedHref = useLocalizedHref();
   const classes = [BASE, VARIANT[variant], href ? INTERACTIVE : '', className]
     .filter(Boolean)
     .join(' ');
 
   if (href) {
     return (
-      <a className={classes} href={canonicalHref(href)} target={target} rel={rel} id={id}>
+      <a className={classes} href={localizedHref(href)} target={target} rel={rel} id={id}>
         {children}
       </a>
     );

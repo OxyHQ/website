@@ -4,13 +4,13 @@ import { errorStatus } from '../api/client';
 import { usePage } from '../api/hooks';
 import { sanitizeCmsHtml } from '../lib/sanitizeCmsHtml';
 import { canonicalHref } from '../lib/canonicalPath';
+import { localizeHref } from '../lib/localizedLinks';
 import { DEFAULT_LOCALE, useTranslation } from '../lib/i18n';
 import { useNavigate } from '../lib/navigation';
 import {
   hasLegalTranslation,
   LEGAL_DOCUMENTS,
   legalTranslationNotice,
-  localizeLegalHref,
   retiredLegalAnchor,
 } from '../lib/transparency';
 import TransparencyDocument from '../components/slices/TransparencyDocument';
@@ -63,7 +63,10 @@ function LegalDocument({ document }: { document: (typeof LEGAL_DOCUMENTS)[number
           body.querySelectorAll('a[href]').forEach((link) => {
             link.setAttribute(
               'href',
-              localizeLegalHref(canonicalHref(link.getAttribute('href')!)!, contentLocale),
+              localizeHref(
+                canonicalHref(link.getAttribute('href')!)!,
+                contentLocale === DEFAULT_LOCALE ? null : contentLocale,
+              ),
             );
           });
           html = body.innerHTML;

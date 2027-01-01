@@ -148,6 +148,37 @@ Two more locale rules:
   `localeReadinessKnown` separately. Reading a timeout as "no locale has pages"
   would 301 every live `/es/…` URL onto its English counterpart.
 
+### Links stay in their language
+
+A mirrored page links to the mirrored pages. `Link`, `NavLink` and `Navigate`
+in `src/lib/navigation.tsx` (and `useLocalizedHref` for the chrome's raw
+anchors) run `localizeHref` from `src/lib/localizedLinks.ts`: on a page under
+`/es/…` or `/ca/…`, an internal link gets the page's locale prefix when
+`hasLocalizedVariants` says that route has a translation there, and is left as
+the English URL when it does not. The address decides, never the reader's
+stored preference. A link to mention.org gets `?hl=es` or `?hl=ca` on those
+pages (`https://mention.org/?hl=es` is the Spanish homepage).
+
+`scripts/link-audit.ts` enforces it on the artifact: a link in `dist/<locale>/`
+that names the English URL of a page the build also wrote in that locale is a
+finding, next to the links that do not resolve. A route that has a translation
+but no document (signed-in surfaces, job pages) belongs in `DOCUMENTLESS_ROUTES`
+in `localizedLinks.ts`.
+
+A page's meta description and title come from its locale's dictionary
+(`scripts/localized-seo.ts`, `COPY_KEYS`) — only for routes whose mounted page
+reads the same keys, or `<SEO>` would overwrite the build's head on mount.
+`scripts/seo-dist-guard.ts` lists the mirrored pages whose description is still
+the English one.
+
+### Consolidated app pages
+
+`/apps/mention/` is not a page: the product page `/mention/` is. The detail URL
+301s to `/<locale>/mention/` from `functions/_middleware.ts`, is not prerendered
+or listed in the sitemap, and nothing links to it (`appDetailPath` in
+`src/data/consolidatedApps.ts`, the one map all four read). Add an app there to
+retire its detail page the same way.
+
 ## What a document carries without JavaScript
 
 Every route's content is inside `#root`. `src/main.tsx` moves it out beside the

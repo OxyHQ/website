@@ -9,7 +9,7 @@ import VideoEmbed from './VideoEmbed';
 import Image from './Image';
 import NextPrev from './NextPrev';
 import Badge from './Badge';
-import { canonicalHref } from '../../lib/canonicalPath';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 
 /* ──────────────────────────────────────────────
  * MDX component map for content pages
@@ -25,6 +25,18 @@ import { canonicalHref } from '../../lib/canonicalPath';
 // single component-map object plus re-exports of the building-block
 // components. Fast refresh isn't meaningful here (the map itself is not
 // a component); the rule's heuristic just sees both shapes coexisting.
+/** A link in a content page's prose, in the language of the page it sits on. */
+function ProseLink(props: ComponentPropsWithoutRef<'a'>) {
+  const localizedHref = useLocalizedHref();
+  return (
+    <a
+      {...props}
+      href={props.href && localizedHref(props.href)}
+      className={cn('text-primary underline-offset-4 hover:underline', props.className)}
+    />
+  );
+}
+
 export const mdxContentComponents = {
   h1: (props: ComponentPropsWithoutRef<'h1'>) => (
     <h1
@@ -74,13 +86,7 @@ export const mdxContentComponents = {
   li: (props: ComponentPropsWithoutRef<'li'>) => (
     <li {...props} className={cn('leading-7', props.className)} />
   ),
-  a: (props: ComponentPropsWithoutRef<'a'>) => (
-    <a
-      {...props}
-      href={canonicalHref(props.href)}
-      className={cn('text-primary underline-offset-4 hover:underline', props.className)}
-    />
-  ),
+  a: ProseLink,
   blockquote: (props: ComponentPropsWithoutRef<'blockquote'>) => (
     <blockquote
       {...props}

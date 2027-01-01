@@ -1,5 +1,6 @@
 import type { NavDropdown, NavDropdownCard, NavDropdownSection } from '../../data/content';
 import { Link } from '../../lib/navigation';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 import { navText } from '../../data/navCopy';
 import { useTranslation } from '../../lib/i18n';
 import NavDropdownItem from '../ui/NavDropdownItem';
@@ -20,6 +21,7 @@ export function NavCard({
   loadImage?: boolean;
 }) {
   const { t } = useTranslation();
+  const localizedHref = useLocalizedHref();
   const inner = (
     <>
       <span className="block aspect-[3/2] max-h-48 w-full overflow-hidden rounded-lg bg-surface">
@@ -52,7 +54,12 @@ export function NavCard({
     );
   }
   return (
-    <a href={card.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
+    <a
+      href={localizedHref(card.href)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cardClass}
+    >
       {inner}
     </a>
   );
@@ -92,6 +99,7 @@ export function DropdownContent({
   loadImages?: boolean;
 }) {
   const { t } = useTranslation();
+  const localizedHref = useLocalizedHref();
   const { featureGrid, sidePanel } = dropdown;
   const cards = [
     ...(featureGrid?.cards ?? []),
@@ -153,7 +161,7 @@ export function DropdownContent({
                     {navText(link.label, t)}
                   </Link>
                 ) : (
-                  <a href={link.href} className={sideLinkClass}>
+                  <a href={localizedHref(link.href)} className={sideLinkClass}>
                     {navText(link.label, t)}
                   </a>
                 )}

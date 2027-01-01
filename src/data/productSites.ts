@@ -1,6 +1,9 @@
+/** Mention's own site, whose homepage every oxy.so mention of Mention links to. */
+export const MENTION_SITE_URL = 'https://mention.org/';
+
 /** The products that live on their own domain, in the order the footer lists them. */
 export const PRODUCT_SITES = [
-  { productId: 'mention', name: 'Mention', url: 'https://mention.org/' },
+  { productId: 'mention', name: 'Mention', url: MENTION_SITE_URL },
   { productId: 'gemies', name: 'Gemies', url: 'https://gemies.ai/' },
   { productId: 'peable', name: 'Peable', url: 'https://peable.to/' },
   { productId: 'homiio', name: 'Homiio', url: 'https://homiio.com/' },
@@ -11,6 +14,7 @@ export const PRODUCT_SITES = [
   { productId: 'mercaria', name: 'Mercaria', url: 'https://mercaria.co/' },
   { productId: 'syra', name: 'Syra', url: 'https://syra.fm/' },
   { productId: 'faircoin', name: 'FairCoin', url: 'https://fairco.in/' },
+  { productId: 'willo', name: 'Willo', url: 'https://willo.sh/' },
 ] as const;
 
 interface CatalogueProduct {

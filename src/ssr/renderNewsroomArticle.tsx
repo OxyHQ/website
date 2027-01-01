@@ -20,8 +20,10 @@ export function renderNewsroomBody(
   markdown: string,
   locale: Locale = DEFAULT_LOCALE,
 ): string {
+  // The prose links are in the language of the address the article is served at.
+  const address = locale === DEFAULT_LOCALE ? '/newsroom/' : `/${locale}/newsroom/`;
   return renderToStaticMarkup(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[address]}>
       <main>
         <article className="mt-10 flex flex-col gap-12 bg-background md:gap-16">
           <ArticleHeroFrame post={post} locale={locale} />

@@ -25,6 +25,7 @@ export function NewsroomArticleLink({
   return (
     <Link
       to={`/newsroom/${article.slug}`}
+      translatedLocales={article.translatedLocales}
       aria-label={ariaLabel}
       data-newsroom-card-theme={staticTheme}
       onPointerEnter={prefetch}

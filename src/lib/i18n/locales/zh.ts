@@ -635,6 +635,12 @@ const zh = {
     socialMention: 'Mention',
     socialLabel: '{network}上的{brand}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Oxy 应用：一个 Oxy 账户即可使用的所有应用与服务',
+    seoDescription:
+      'Oxy 生态系统中的所有应用：社交、消息、AI、住房、支付等，全部使用一个归你所有的账户。',
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -672,6 +678,7 @@ const zh = {
       faircoin: '将 FairCoin 发送到另一个钱包。',
     },
     appsFeaturesTitle: '以人为本的应用',
+    mentionWebsite: '网站：',
     appsFeaturesDescription:
       '探索专为协同工作而打造的 Oxy 应用，让你在日常生活中拥有更多选择、隐私与掌控力。',
     valuePeopleTitle: '人，才是改变的力量。',

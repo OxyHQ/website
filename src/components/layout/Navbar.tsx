@@ -17,6 +17,7 @@ import {
 import { Button } from '@oxy.so/bloom/button';
 import { useLocation } from 'react-router-dom';
 import { Link, useNavigate } from '../../lib/navigation';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 import { LogoIcon, useAuth, useOxy } from '@oxy.so/services/ui/client';
 import {
   simpleNavLinks,
@@ -364,6 +365,7 @@ export default function Navbar({
   const [compactNav, setCompactNav] = useState(false);
   const searchRequest = useRef(0);
   const navigate = useNavigate();
+  const localizedHref = useLocalizedHref();
   const { isAdmin } = useAdminAccess();
   const searchPath = useLocation().pathname;
   const [bannerDismissed, setBannerDismissed] = useState(false);
@@ -1176,7 +1178,7 @@ export default function Navbar({
                             </Link>
                           ) : (
                             <a
-                              href={link.href}
+                              href={localizedHref(link.href)}
                               {...(link.external
                                 ? { target: '_blank', rel: 'noopener noreferrer' }
                                 : {})}
@@ -1425,7 +1427,7 @@ export default function Navbar({
                 ) : (
                   <a
                     key={link.label}
-                    href={link.href}
+                    href={localizedHref(link.href)}
                     {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="flex w-full items-center justify-between p-4 text-title-sm text-foreground transition-colors hover:bg-foreground/5"
                     onClick={() => setMobileOpen(false)}
@@ -1518,7 +1520,7 @@ export default function Navbar({
                   ) : (
                     <a
                       key={link.label}
-                      href={link.href}
+                      href={localizedHref(link.href)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="rounded-xl p-2 text-sm text-foreground transition-colors hover:bg-foreground/5"

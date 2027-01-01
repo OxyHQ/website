@@ -5,6 +5,7 @@ import {
   faircoinParticipationRoute,
 } from '../src/lib/faircoin-participation-routes';
 import { appSocialImage } from '../src/data/appSocialImages';
+import { CONSOLIDATED_APP_PATHS } from '../src/data/consolidatedApps';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { serializeStructuredData } from '../src/lib/structuredData';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
@@ -50,6 +51,13 @@ const FAIRCOIN_ROOT_FILES: Readonly<Record<string, string>> = {
  */
 const RETIRED_PAGE_PATHS: Readonly<Record<string, { to: string; status: 301 | 308 }>> = {
   '/apps/agora': { to: '/apps/syra/', status: 301 },
+  // An app whose detail page became its product page (`/apps/mention/` → `/mention/`).
+  ...Object.fromEntries(
+    Object.entries(CONSOLIDATED_APP_PATHS).map(([id, to]) => [
+      `/apps/${id}`,
+      { to, status: 301 as const },
+    ]),
+  ),
   '/faircoin-today': { to: '/apps/', status: 308 },
 };
 

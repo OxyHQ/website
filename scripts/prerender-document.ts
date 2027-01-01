@@ -9,7 +9,8 @@
 import { navTextFrom } from '../src/data/navCopy';
 import { PRODUCT_SITES } from '../src/data/productSites';
 import { canonicalHref } from '../src/lib/canonicalPath';
-import { isRtlLocale, type Locale } from '../src/lib/i18n/types';
+import { localizeHref } from '../src/lib/localizedLinks';
+import { DEFAULT_LOCALE, isRtlLocale, type Locale } from '../src/lib/i18n/types';
 import type { Translations } from '../src/lib/i18n/locales/en';
 import type { AppColorName } from '@oxy.so/bloom/color-presets';
 import { escapeHtml } from './escape-html';
@@ -103,9 +104,14 @@ export function injectFirstPaint(
   return `${shell.slice(0, idx)}<div id="root">${firstPaint}</div>${bootstrap}${shell.slice(idx + root.length)}`;
 }
 
+/** A link of the first-paint chrome, in the language of the document it is written into. */
+const inLocale = (href: string, locale: Locale) =>
+  localizeHref(canonicalHref(href)!, locale === DEFAULT_LOCALE ? null : locale);
+
 export function firstPaintHeader(
   copy: Translations,
   logo = '<img src="/logo-mark.svg" width="28" height="28" alt="">',
+  locale: Locale = DEFAULT_LOCALE,
 ): string {
   const links = (
     [
@@ -118,13 +124,13 @@ export function firstPaintHeader(
   )
     .map(
       ([label, to]) =>
-        `<li><a href="${canonicalHref(to)}">${escapeHtml(navTextFrom(copy.nav, label))}</a></li>`,
+        `<li><a href="${inLocale(to, locale)}">${escapeHtml(navTextFrom(copy.nav, label))}</a></li>`,
     )
     .join('');
-  return `<div class="site-announcement"><div class="first-paint-banner text-primary-foreground"><a class="text-body-sm" href="/bloom/">${escapeHtml(copy.navbar.bannerDefault)} <span aria-hidden="true">→</span></a></div></div>
+  return `<div class="site-announcement"><div class="first-paint-banner text-primary-foreground"><a class="text-body-sm" href="${inLocale('/bloom/', locale)}">${escapeHtml(copy.navbar.bannerDefault)} <span aria-hidden="true">→</span></a></div></div>
     <header class="first-paint-header">
       <nav class="container relative flex min-h-12 items-center">
-        <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="/" aria-label="${escapeHtml(copy.navbar.homepage)}">${logo}</a>
+        <a class="first-paint-brand grid size-10 shrink-0 place-content-center" href="${inLocale('/', locale)}" aria-label="${escapeHtml(copy.navbar.homepage)}">${logo}</a>
         <ul class="first-paint-nav hidden items-center gap-1 lg:flex">${links}</ul>
       </nav>
     </header>`;
@@ -134,9 +140,9 @@ export function firstPaintHeader(
  * The footer's product links, for the documents whose static view is prose and
  * not the page's component tree (which carries the whole footer).
  */
-export function firstPaintFooter(copy: Translations): string {
+export function firstPaintFooter(copy: Translations, locale: Locale = DEFAULT_LOCALE): string {
   const links = PRODUCT_SITES.map(
-    ({ name, url }) => `<li><a href="${url}">${escapeHtml(name)}</a></li>`,
+    ({ name, url }) => `<li><a href="${inLocale(url, locale)}">${escapeHtml(name)}</a></li>`,
   ).join('');
   return `<footer class="container py-10 text-sm text-muted-foreground"><h2 class="pb-2 font-medium text-primary-text">${escapeHtml(copy.footer.columns.products)}</h2><ul class="flex flex-wrap gap-x-4 gap-y-2">${links}</ul></footer>`;
 }

@@ -3,6 +3,7 @@ import { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import { SiteFirstPaintHandoff } from './components/layout/SiteFirstPaintHandoff';
 import { BrowserRouter, Routes, Route, Outlet, parsePath, useLocation } from 'react-router-dom';
 import { Navigate } from './lib/navigation';
+import { CONSOLIDATED_APP_PATHS } from './data/consolidatedApps';
 import { RETIRED_PRODUCT_LEGAL_PATHS, TRANSPARENCY_REDIRECTS } from './lib/transparency';
 import TransparencyPage from './pages/TransparencyPage';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -494,6 +495,11 @@ function PublicRoutes() {
       <Route path="commons" element={<CommonsPage />} />
       <Route path="bloom" element={<BloomPage />} />
       <Route path="apps" element={<AppsPage />} />
+      {/* An app whose detail page became its product page. The edge redirects
+          the URL; this is the same hop for a navigation inside the app. */}
+      {Object.entries(CONSOLIDATED_APP_PATHS).map(([id, to]) => (
+        <Route key={id} path={`apps/${id}`} element={<Navigate to={to} replace />} />
+      ))}
       <Route path="apps/:name" element={<AppDetailPage />} />
       <Route path="faqs" element={<FaqsPage />} />
       <Route path="settings" element={<SettingsPage />} />

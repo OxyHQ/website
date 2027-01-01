@@ -11,6 +11,7 @@ import {
   getVersion,
   resolveVersion,
 } from '../content/docs-loader';
+import { docsPageTitle } from '../content/docs-titles';
 
 /**
  * Brand-themed docs: render a package's docs in its own Bloom color scope.
@@ -88,7 +89,7 @@ function useDocsRouteMeta(): DocsRouteMeta {
       };
     }
     return {
-      title: `${page.title}, ${pkg.displayName}`,
+      title: docsPageTitle(page.title, pkg),
       description: page.description ?? pkg.description ?? `Documentation for ${pkg.displayName}.`,
       canonicalPath,
     };

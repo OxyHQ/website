@@ -233,6 +233,19 @@
 .home-shelf p {
   line-height: var(--leading-body);
 }
+.home-app-site {
+  font-size: var(--text-body-sm);
+  color: var(--muted-foreground);
+}
+.home-app-site a {
+  color: var(--primary-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.home-shelf .home-app-site {
+  margin-top: 0.5rem;
+  text-align: center;
+}
 .home-shelf .home-product-icon {
   width: clamp(3.125rem, 5vw, 4rem);
 }

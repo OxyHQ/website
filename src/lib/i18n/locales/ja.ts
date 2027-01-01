@@ -650,6 +650,12 @@ const ja = {
     socialMention: 'Mention',
     socialLabel: '{network}の{brand}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Oxyアプリ：1つのOxyアカウントで使えるすべてのアプリとサービス',
+    seoDescription:
+      'Oxyエコシステムのすべてのアプリ：ソーシャル、メッセージ、AI、住まい、決済など、あなた自身のものである1つのアカウントで利用できます。',
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -690,6 +696,7 @@ const ja = {
       faircoin: '別のウォレットにFairCoinを送れます。',
     },
     appsFeaturesTitle: '人を第一に考えるアプリ',
+    mentionWebsite: 'ウェブサイト:',
     appsFeaturesDescription:
       '日々の暮らしに、より多くの選択肢とプライバシー、コントロールをもたらす、連携して使えるOxyのアプリをご紹介します。',
     valuePeopleTitle: '人が違いを生む。',

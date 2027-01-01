@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { Navigate } from '../../lib/navigation';
 import { buildDocsHref, getPackage, getPage, resolveVersion } from '../../content/docs-loader';
 import { DocsApiBody } from './DocsApiBody';
+import { DocsProductIntro } from './DocsProductIntro';
 import { DocsMdxBody } from './DocsMdxBody';
 import { BloomOverviewLinks } from '../docs-platform/BloomOverviewLinks';
 import { buildSidebar } from './DocsPackageSidebar';
@@ -92,6 +93,7 @@ export default function DocsPage() {
       activePkg={pkg}
       sourceFile={page.file}
     >
+      {slug === '' ? <DocsProductIntro shortName={pkg.shortName} /> : null}
       <DocsMdxBody file={page.file} />
       {pkg.shortName === 'bloom' && slug === '' ? <BloomOverviewLinks /> : null}
     </DocsShell>

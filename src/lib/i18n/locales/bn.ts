@@ -665,6 +665,12 @@ const bn: Translations = {
     socialMention: 'Mention',
     socialLabel: '{network}-এ {brand}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Oxy অ্যাপ: একটি Oxy অ্যাকাউন্টের জন্য সব অ্যাপ ও সেবা',
+    seoDescription:
+      'Oxy ইকোসিস্টেমের সব অ্যাপ: সোশ্যাল, মেসেজিং, এআই, আবাসন, পেমেন্ট আর আরও অনেক কিছু, সবই আপনার নিজের একটি অ্যাকাউন্টে।',
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -704,6 +710,7 @@ const bn: Translations = {
       faircoin: 'অন্য ওয়ালেটে FairCoin পাঠান।',
     },
     appsFeaturesTitle: 'মানুষকে সবার আগে রাখা অ্যাপ',
+    mentionWebsite: 'ওয়েবসাইট:',
     appsFeaturesDescription:
       'Oxy-এর এমন অ্যাপগুলো আবিষ্কার করুন যেগুলো একসঙ্গে কাজ করে এবং দৈনন্দিন জীবনে আপনাকে আরও পছন্দ, গোপনীয়তা ও নিয়ন্ত্রণ দেয়।',
   },

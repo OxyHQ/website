@@ -306,7 +306,7 @@ export const technologiesNavFallbackItems: Array<NavDropdownItem & { section: st
   {
     title: 'Nilo',
     description: 'Workspace for docs and databases',
-    href: 'https://nilo.so',
+    href: 'https://nilo.so/',
     section: 'Tools',
   },
   {
@@ -350,7 +350,7 @@ export const technologiesNavFallbackItems: Array<NavDropdownItem & { section: st
   {
     title: 'Kaana',
     description: "Oxy's own inference provider",
-    href: 'https://kaana.ai',
+    href: 'https://kaana.ai/',
     image: '/images/apps/kaana.svg',
     preserveImageColors: true,
     section: 'AI & Research',
@@ -728,8 +728,6 @@ export interface FooterLink {
   href: string;
   isExternal?: boolean;
   isNewBadge?: boolean;
-  /** Link to the reader's own locale mirror of an internal route. */
-  localized?: boolean;
 }
 
 export interface FooterColumn {

@@ -25,6 +25,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { SITEMAP_CHILDREN } from './sitemap';
 import { canonicalTo } from '../src/lib/canonicalPath';
+import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { isSpaFallbackPath } from '../src/lib/spaFallback';
 
 const ROOT = path.resolve(import.meta.dir, '..');
@@ -103,6 +104,50 @@ function internalPath(raw: string): string | null {
   if (!value.startsWith('/') || value.startsWith('//')) return null;
   const pathname = value.split(/[?#]/)[0] ?? '';
   return pathname === '' ? null : pathname;
+}
+
+/**
+ * A page in a language must link to the pages of that language, wherever they
+ * exist. `/es/` linking `/pricing/` sends a Spanish reader (and a crawler that
+ * followed hreflang) back to English on the first click, while `/es/pricing/`
+ * sits in `dist/` unlinked. Reported as a finding when the build wrote the
+ * translated document and the link names the English one.
+ */
+function localeLeaks(): Finding[] {
+  const mirrored = (
+    JSON.parse(readFileSync(path.join(DIST, 'prerendered-locales.json'), 'utf8')) as {
+      prerendered: string[];
+    }
+  ).prerendered.filter((code) => SUPPORTED_LOCALES.some((locale) => locale === code));
+  const leaks = new Map<string, Finding>();
+  for (const locale of mirrored) {
+    const root = path.join(DIST, locale);
+    if (!existsSync(root)) continue;
+    for (const file of walk(root, (f) => f.endsWith('index.html'))) {
+      const html = readFileSync(file, 'utf8');
+      const page = `dist/${path.relative(DIST, file)}`;
+      for (const match of html.matchAll(/<a\b[^>]*>/g)) {
+        // A language picker names the other languages' URLs on purpose.
+        if (/\shreflang=/.test(match[0])) continue;
+        const href = /\shref="([^"]+)"/.exec(match[0])?.[1];
+        const pathname = href ? internalPath(href) : null;
+        if (!pathname || SUPPORTED_LOCALES.some((code) => pathname.split('/')[1] === code))
+          continue;
+        const translated = path.join(DIST, locale, pathname.replace(/\/+$/, ''), 'index.html');
+        if (!existsSync(translated)) continue;
+        const key = `${locale}:${pathname}`;
+        const finding = leaks.get(key) ?? {
+          pathname,
+          status: 0,
+          detail: `/${locale}${pathname} exists`,
+          sources: new Set<string>(),
+        };
+        finding.sources.add(page);
+        leaks.set(key, finding);
+      }
+    }
+  }
+  return [...leaks.values()];
 }
 
 interface Finding {
@@ -192,9 +237,12 @@ function main(): void {
     findings.push({ pathname, status, detail, sources });
   }
 
+  findings.push(...localeLeaks());
   findings.sort((a, b) => a.status - b.status || a.pathname.localeCompare(b.pathname));
   if (findings.length > 0) {
-    console.error(`[link-audit] ${findings.length} published URL(s) do not resolve to a document:`);
+    console.error(
+      `[link-audit] ${findings.length} published URL(s) do not resolve to a document, or leave their language (status 0):`,
+    );
     for (const finding of findings) {
       const where = [...finding.sources].slice(0, 3).join(', ');
       const extra = finding.sources.size > 3 ? ` (+${finding.sources.size - 3} more)` : '';

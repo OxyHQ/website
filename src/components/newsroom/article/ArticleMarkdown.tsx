@@ -9,7 +9,7 @@ import {
 } from '../../slices/article-blocks/ArticleBlocks';
 import { expandArticleCitations, parseArticleFence } from '../../slices/article-blocks/schema';
 import { slugify } from './headings';
-import { canonicalHref } from '../../../lib/canonicalPath';
+import { useLocalizedHref } from '../../../lib/useLocalizedHref';
 
 /**
  * The article body.
@@ -42,6 +42,7 @@ function parseCustomFence(children: ReactNode) {
 }
 
 export default function ArticleMarkdown({ content }: { content: string }) {
+  const localizedHref = useLocalizedHref();
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
@@ -87,7 +88,7 @@ export default function ArticleMarkdown({ content }: { content: string }) {
             <ArticleCitation id={href.slice('#fn-'.length)}>{children}</ArticleCitation>
           ) : (
             <a
-              href={canonicalHref(href)}
+              href={href && localizedHref(href)}
               target={href?.startsWith('http') ? '_blank' : undefined}
               rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
               className="font-medium text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"

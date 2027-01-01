@@ -37,7 +37,7 @@ describe('Kaana public brand contract', () => {
 
     expect(flat(seed)).toContain("kaana: '/images/apps/kaana.svg'");
     expect(flat(content)).toContain(
-      "href: 'https://kaana.ai', image: '/images/apps/kaana.svg', preserveImageColors: true",
+      "href: 'https://kaana.ai/', image: '/images/apps/kaana.svg', preserveImageColors: true",
     );
     expect(flat(appCard)).toContain(
       "product.productId === 'kaana' ? 'object-contain' : 'object-cover'",

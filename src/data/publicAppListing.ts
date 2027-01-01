@@ -6,6 +6,29 @@ import { CODEA_EXTENSION_SEO, CODEA_SEO } from './codea';
  * Never edit the query cache or the underlying CMS record.
  */
 export function publicAppListing<T extends { productId: string }>(product: T): T {
+  return withSiteSlash(present(product));
+}
+
+/**
+ * A product's own site is a bare origin in the catalogue (`https://nilo.so`),
+ * and the page that links it should link the URL that site answers with: the
+ * slash. The catalogue is CMS data, so the correction is made where it is shown
+ * rather than in whichever row still lacks it.
+ */
+function withSiteSlash<T extends object>(product: T): T {
+  const record = { ...product } as Record<string, unknown>;
+  let changed = false;
+  for (const key of ['href', 'landingUrl']) {
+    const value = record[key];
+    if (typeof value === 'string' && /^https?:\/\/[^/?#]+$/.test(value)) {
+      record[key] = `${value}/`;
+      changed = true;
+    }
+  }
+  return changed ? (record as T) : product;
+}
+
+function present<T extends { productId: string }>(product: T): T {
   switch (product.productId) {
     case 'codea':
       return {
@@ -59,7 +82,7 @@ export function publicAppListing<T extends { productId: string }>(product: T): T
     case 'oxyos':
       return { ...product, landingUrl: '/os/' };
     case 'kaana':
-      return { ...product, href: 'https://kaana.ai', landingUrl: 'https://kaana.ai' };
+      return { ...product, href: 'https://kaana.ai/', landingUrl: 'https://kaana.ai/' };
     case 'alia':
       return { ...product, landingUrl: 'https://alia.onl/' };
     case 'crowdsource':

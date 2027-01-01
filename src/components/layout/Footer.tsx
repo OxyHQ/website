@@ -1,5 +1,6 @@
 import { Link } from '../../lib/navigation';
-import { DEFAULT_LOCALE, useTranslation } from '../../lib/i18n';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
+import { useTranslation } from '../../lib/i18n';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { Divider } from '@oxy.so/bloom/divider';
 import { defaultFooterColumns, type FooterLink } from '../../data/content';
@@ -101,8 +102,8 @@ const LINK_CLASS =
   'group -mx-1 block w-fit rounded-lg p-1 font-normal text-sm text-muted-foreground [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-ring transition-[background-color,color] duration-150 ease-out hover:bg-primary-subtle hover:text-primary-text focus-visible:text-primary-text active:text-primary-text active:duration-50';
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
-  const { locale, t } = useTranslation();
-  const prefix = link.localized && locale !== DEFAULT_LOCALE ? `/${locale}` : '';
+  const { t } = useTranslation();
+  const localizedHref = useLocalizedHref();
   const content = (
     <>
       {navText(link.label, t)}
@@ -119,7 +120,7 @@ function FooterLinkItem({ link }: { link: FooterLink }) {
 
   if (link.href.startsWith('/') && !link.isExternal) {
     return (
-      <Link to={`${prefix}${link.href}`} className={LINK_CLASS}>
+      <Link to={link.href} className={LINK_CLASS}>
         {content}
       </Link>
     );
@@ -127,7 +128,7 @@ function FooterLinkItem({ link }: { link: FooterLink }) {
 
   return (
     <a
-      href={link.href}
+      href={localizedHref(link.href)}
       {...(link.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={LINK_CLASS}
     >
@@ -178,6 +179,7 @@ export default function Footer({
   hideTopDivider = false,
 }: FooterProps = {}) {
   const { t } = useTranslation();
+  const localizedHref = useLocalizedHref();
   const footerColumns: readonly FooterColumnConfig[] = columns ?? defaultFooterColumns;
   const defaultSocial: readonly SocialLink[] = [
     { label: t('footer.socialLinkedIn'), icon: LinkedInIcon, href: SOCIAL_URLS.linkedIn },
@@ -270,7 +272,7 @@ export default function Footer({
                 {social.map(({ label, icon: Icon, href }) => (
                   <a
                     key={label}
-                    href={href}
+                    href={localizedHref(href)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-400 ease-in-out hover:bg-primary-subtle hover:text-primary-text hover:duration-150 active:text-primary-text active:duration-50"
@@ -305,7 +307,7 @@ export default function Footer({
                 return (
                   <a
                     key={item.label}
-                    href={item.href}
+                    href={item.href && localizedHref(item.href)}
                     {...(item.isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="transition-colors duration-150 hover:text-primary-text focus-visible:outline-2 focus-visible:outline-ring"
                   >

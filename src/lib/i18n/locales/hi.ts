@@ -665,6 +665,12 @@ const hi: Translations = {
     socialMention: 'Mention',
     socialLabel: '{network} पर {brand}',
   },
+  // ── Apps directory: meta tags ──
+  appsPage: {
+    seoTitle: 'Oxy ऐप्स: एक Oxy खाते के लिए सभी ऐप्स और सेवाएँ',
+    seoDescription:
+      'Oxy इकोसिस्टम के सभी ऐप्स: सोशल, मैसेजिंग, AI, आवास, भुगतान और बहुत कुछ, सब कुछ एक ऐसे खाते पर जो आपका अपना है।',
+  },
   home: {
     ...en.home,
     heroCompanyParagraph:
@@ -704,6 +710,7 @@ const hi: Translations = {
       faircoin: 'दूसरे वॉलेट में FairCoin भेजें।',
     },
     appsFeaturesTitle: 'लोगों को सबसे पहले रखने वाले ऐप्स',
+    mentionWebsite: 'वेबसाइट:',
     appsFeaturesDescription:
       'Oxy के उन ऐप्स को जानें जो साथ मिलकर काम करते हैं और रोज़मर्रा की ज़िंदगी में आपको अधिक विकल्प, निजता और नियंत्रण देते हैं।',
   },

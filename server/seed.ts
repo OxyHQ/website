@@ -644,7 +644,7 @@ async function seed() {
       tagline: 'Workspace for docs and databases',
       description:
         'Pages, blocks and typed databases with comments, sharing and real-time collaboration. Your team’s workspace, on web, iOS and Android.',
-      href: 'https://nilo.so',
+      href: 'https://nilo.so/',
       healthUrl: 'https://api.nilo.so/health/ready',
       external: true,
       cta: 'Open Nilo',
@@ -726,7 +726,7 @@ async function seed() {
       tagline: "Oxy's own inference provider",
       description:
         'The data plane that serves AI model inference to Alia and every other Oxy app, and that external customers buy inference from. It normalizes a request, routes it to a model deployment, streams the result back, propagates cancellation and reports what was technically consumed.',
-      href: 'https://kaana.ai',
+      href: 'https://kaana.ai/',
       healthUrl: 'https://kaana.ai/livez',
       external: true,
       cta: 'Open Kaana',

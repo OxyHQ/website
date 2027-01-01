@@ -10,7 +10,9 @@ import {
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useTranslation } from '../../lib/i18n';
+import { MENTION_SITE_URL } from '../../data/productSites';
 import { Link } from '../../lib/navigation';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 import { PhoneFrame } from '../brand/PhoneFrame';
 import { featuredApps, moreApps } from './homeProducts';
 import { activeChapter, chapters, tourTravel } from './homeAppTour';
@@ -28,6 +30,21 @@ function Mark({ app }: { app: Product }) {
     >
       <img src={app.icon} width={80} height={80} loading="lazy" alt="" />
     </span>
+  );
+}
+
+/**
+ * Mention's own website, as a plain link (no `nofollow`): the product cards
+ * above lead to Mention's page on oxy.so, and this leads to Mention itself, in
+ * the reader's language on `/es/` and `/ca/`.
+ */
+function MentionSite() {
+  const { t } = useTranslation();
+  const localizedHref = useLocalizedHref();
+  return (
+    <p className="home-app-site">
+      <span>{t('home.mentionWebsite')}</span> <a href={localizedHref(MENTION_SITE_URL)}>Mention</a>
+    </p>
   );
 }
 
@@ -124,6 +141,7 @@ function AppTour({ moving }: { moving: boolean }) {
                   <RiArrowRightLine fill="currentColor" width={20} height={20} aria-hidden />
                 </Link>
               </p>
+              {product.id === 'mention' && <MentionSite />}
             </li>
           ))}
         </ul>
@@ -164,6 +182,7 @@ export default function HomeApps({
                 </h3>
                 <p className="sr-only">{t(`home.appCaptions.${app.id}`)}</p>
               </Link>
+              {app.id === 'mention' && <MentionSite />}
             </li>
           ))}
         </ul>

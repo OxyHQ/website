@@ -81,9 +81,9 @@ export function renderNewsroomPostDocument(input: NewsroomDocumentInput): {
   const prose = route.body ? limitProse(route.body.markdown) : undefined;
   const firstPaint =
     route.body && post && prose
-      ? firstPaintHeader(copy, theme ? logo : undefined) +
+      ? firstPaintHeader(copy, theme ? logo : undefined, locale) +
         renderers.renderNewsroomBody(post, prose.text, locale) +
-        firstPaintFooter(copy)
+        firstPaintFooter(copy, locale)
       : '';
   const bootstrap = post ? renderNewsroomBootstrapTemplate(post, locale) : '';
   const stripped = stripExistingMeta(

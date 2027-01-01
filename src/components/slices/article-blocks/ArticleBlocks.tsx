@@ -14,7 +14,7 @@ import type {
   ParsedArticleFence,
 } from './schema';
 import { isSafeArticleUrl } from './schema';
-import { canonicalHref } from '../../../lib/canonicalPath';
+import { useLocalizedHref } from '../../../lib/useLocalizedHref';
 
 /*
  * Remix Icon glyphs, drawn inline. This module is rendered by the prerender's
@@ -69,6 +69,7 @@ function collisionProps(width: ArticleWidth = 'wide') {
 
 /** A caption is one line that may link to its source or licence: inline Markdown only. */
 function CaptionText({ children }: { children: string }) {
+  const localizedHref = useLocalizedHref();
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
@@ -77,7 +78,7 @@ function CaptionText({ children }: { children: string }) {
       components={{
         a: ({ href, children: value }) => (
           <a
-            href={canonicalHref(href)}
+            href={href && localizedHref(href)}
             target={href?.startsWith('http') ? '_blank' : undefined}
             rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
             className="font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
