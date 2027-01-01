@@ -136,6 +136,31 @@ translated head at the edge; CMS SEO text is default-language only.
 The canonical URL follows the address, never the reader's language preference,
 and on fairco.in it never carries `/faircoin`.
 
+### fairco.in has one URL per page
+
+The build writes one document per FairCoin page, at its oxy.so address
+(`/faircoin/buy/`). fairco.in serves that same document at its root (`/buy/`)
+and rewrites its head there, so on fairco.in the `/faircoin/…` address is a
+second URL for the same content. `faircoinLegacyTarget`
+(`src/lib/faircoin-routes.ts`) names the final URL, and the middleware answers
+the old one with a single 301 to `https://fairco.in<target>`: `/faircoin/` →
+`/`, `/es/faircoin/` → `/es/`, `/faircoin/buy/` → `/buy/`. The language is kept
+only where the page is written in it, so `/es/faircoin/buy/` goes straight to
+`/buy/` rather than through `/es/buy/`. Only page addresses move; assets under
+`/faircoin/` (`objects/`, `wallet/friends.webp`) are served where they are.
+
+`/buy/`, `/bridge/` and `/unwrap/` are prerendered like `/wallet/`: their
+document carries only `<main>` and the edge picks it by `faircoinAppDocument`.
+Without that mapping they fell through to the app shell, which has neither a
+canonical nor an `<h1>`. Their titles and descriptions live in
+`src/lib/faircoin-app-seo.ts`, read by both the pages and the prerender. They
+have no Spanish or Catalan copy, so `/es/buy/` 301s to `/buy/`.
+
+`scripts/faircoin-sitemap-guard.ts` (`bun run test:faircoin:dist`) runs the
+middleware over `dist/` for every URL in `faircoin-sitemap.xml` and fails the
+build unless each answers 200 with HTML, exactly one canonical that is the
+URL itself, one `<h1>`, and a title and description no other listed URL shares.
+
 Two more locale rules:
 
 - **hreflang is reciprocal.** Every page in the set must list the whole set,
@@ -199,8 +224,8 @@ that is about the mounted app waits with `scripts/browser-handoff.ts`.
 - Page stylesheets are linked by the classes the markup uses
   (`scripts/page-styles.ts`); Bloom's component CSS comes from
   `BloomProvider ssrStyles` and leaves with the static view.
-- `/faircoin` and `/faircoin/wallet` carry only `<main>`: fairco.in serves them
-  as its own pages.
+- `/faircoin`, `/faircoin/wallet`, `/faircoin/buy`, `/faircoin/bridge` and
+  `/faircoin/unwrap` carry only `<main>`: fairco.in serves them as its own pages.
 - A page with an opening canvas (`marketingCanvasClass`) animates in from it, so
   the canvas stays its first screen and the content follows below.
 

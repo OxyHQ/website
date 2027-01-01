@@ -69,6 +69,8 @@ import { parseFrontmatter, stripFrontmatter } from './mdx-frontmatter';
 import { buildStatementRoutes, readStatementFiles } from './statements-routes';
 import { renderFaircoinParticipation } from './faircoin-participation-prerender';
 import { faircoinParticipationRoute } from '../src/lib/faircoin-participation-routes';
+import { FAIRCOIN_APP_SEO } from '../src/lib/faircoin-app-seo';
+import { FAIRCOIN_APP_DOCUMENT_PAGES } from '../src/lib/faircoin-routes';
 import { localizedSeoCopy } from './localized-seo';
 import { faircoinCopy } from '../src/components/faircoin/copy/dictionaries';
 import { appSeoDescription } from '../src/data/productSites';
@@ -773,23 +775,9 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
     description: en.faircoinParticipation.pilotDescription,
     canonicalPath: '/faircoin/pilot',
   },
-  '/faircoin/buy': {
-    title: 'Buy FairCoin',
-    description:
-      'Buy FAIR with crypto through the official payment-address flow, with the network fee stated up front.',
-    canonicalPath: '/faircoin/buy',
-  },
-  '/faircoin/unwrap': {
-    title: 'Redeem FairCoin',
-    description: 'Redeem WFAIR on Base back to native FairCoin through the custodial bridge.',
-    canonicalPath: '/faircoin/unwrap',
-  },
-  '/faircoin/bridge': {
-    title: 'FairCoin Bridge, FAIR and WFAIR on Base',
-    description:
-      'See how the custodial bridge moves FAIR between FairCoin and Base. Check the latest reserve snapshot, the WFAIR contract and the bridge API.',
-    canonicalPath: '/faircoin/bridge',
-  },
+  '/faircoin/buy': FAIRCOIN_APP_SEO.buy,
+  '/faircoin/unwrap': FAIRCOIN_APP_SEO.unwrap,
+  '/faircoin/bridge': FAIRCOIN_APP_SEO.bridge,
   '/faircoin/wallet': {
     title: faircoinCopy('en').seo.walletTitle,
     description: faircoinCopy('en').seo.walletDescription,
@@ -1724,7 +1712,10 @@ function rendersAsPage(url: string): boolean {
 }
 
 /** The FairCoin documents the edge also serves on the fairco.in apex. */
-const APEX_SHARED_PAGES = new Set(['/faircoin', '/faircoin/wallet']);
+const APEX_SHARED_PAGES = new Set([
+  '/faircoin',
+  ...FAIRCOIN_APP_DOCUMENT_PAGES.map((page) => `/faircoin/${page}`),
+]);
 
 interface RenderContext {
   localeSeed: SEOLocaleSeed[];

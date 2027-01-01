@@ -10,6 +10,7 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import { serializeStructuredData } from '../src/lib/structuredData';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
+import { faircoinAppDocument, faircoinLegacyTarget } from '../src/lib/faircoin-routes';
 import {
   asRenderedDocument,
   fetchNewsroomPost,
@@ -144,6 +145,14 @@ const onRequest: PagesFunction = async (context) => {
   const faircoinHost = brandForHost(url.hostname) === 'faircoin';
   const faircoinFile = faircoinHost ? FAIRCOIN_ROOT_FILES[url.pathname] : undefined;
   if (faircoinFile) return next(new Request(new URL(faircoinFile, url), request));
+  // fairco.in serves each FairCoin page once, at its root. The `/faircoin/…`
+  // address of the same page is the oxy.so one, and on fairco.in it would be a
+  // second URL for the same content: one permanent hop to the final address,
+  // language and query kept where the page has them.
+  const legacyTarget = faircoinHost ? faircoinLegacyTarget(url.pathname) : null;
+  if (legacyTarget) {
+    return Response.redirect(new URL(`${legacyTarget}${url.search}`, 'https://fairco.in'), 301);
+  }
   const participation = faircoinHost ? faircoinParticipationRoute(url.pathname) : null;
   if (participation && url.pathname !== participation.apex) {
     return Response.redirect(new URL(participation.apex + url.search, url), 308);
@@ -198,10 +207,7 @@ const onRequest: PagesFunction = async (context) => {
     return Response.redirect(new URL(target, url), 301);
   }
   const productImage = faircoinHost ? appSocialImage(barePath, 'faircoin') : undefined;
-  const productDocument =
-    faircoinHost && (barePath === '/' || barePath === '/wallet')
-      ? `${locale ? `/${locale}` : ''}/faircoin${barePath === '/' ? '/' : '/wallet/'}`
-      : null;
+  const productDocument = faircoinHost ? faircoinAppDocument(barePath, locale) : null;
   let response = productDocument
     ? await next(new Request(new URL(productDocument, url), request))
     : participation && url.pathname === participation.apex
