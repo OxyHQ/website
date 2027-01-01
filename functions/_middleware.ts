@@ -10,7 +10,6 @@ import { serializeStructuredData } from '../src/lib/structuredData';
 import { withDocumentTrailingSlash } from '../src/lib/seoUrl';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import { faircoinAppDocument, faircoinLegacyTarget } from '../src/lib/faircoin-routes';
-import { retiredDocsPath } from '../src/lib/docsVersions';
 import {
   asRenderedDocument,
   fetchNewsroomPost,
@@ -74,18 +73,6 @@ const RENAMED_DOCS_PATHS: ReadonlyArray<readonly [from: string, to: string]> = [
 
 /** Website backend origin. A constant: the Pages project carries no runtime variables. */
 const API_BASE = 'https://website-api.oxy.so';
-
-/** True when a document answers `request` with an HTML page. */
-async function servesDocument(
-  next: (input: Request) => Response | Promise<Response>,
-  request: Request,
-  pathname: string,
-): Promise<boolean> {
-  const response = await next(new Request(new URL(pathname, request.url), request));
-  return (
-    response.status === 200 && (response.headers.get('content-type') ?? '').includes('text/html')
-  );
-}
 
 async function fetchSeoData(
   apiBase: string,
@@ -186,21 +173,6 @@ const onRequest: PagesFunction = async (context) => {
     const [from, to] = renamed;
     const target = `${to}${barePath.slice(from.length)}/`;
     return Response.redirect(new URL(`${target}${url.search}`, url), 301);
-  }
-  // A docs version the build no longer writes pages for: its URLs reach the same
-  // page on the current version, in one hop, when that page exists. Where it does
-  // not, the request falls through to the real 404, never to the docs home. A
-  // retired version that is still published keeps its own pages.
-  const retiredDocs =
-    !faircoinHost && (request.method === 'GET' || request.method === 'HEAD')
-      ? retiredDocsPath(url.pathname)
-      : null;
-  if (
-    retiredDocs &&
-    !(await servesDocument(next, request, retiredDocs.requested)) &&
-    (await servesDocument(next, request, retiredDocs.current))
-  ) {
-    return Response.redirect(new URL(`${retiredDocs.current}${url.search}`, url), 301);
   }
   // Serve the normal 404 before asset lookup can return an old document or locale redirect.
   if (RETIRED_PRODUCT_LEGAL_PATHS.includes(barePath)) {

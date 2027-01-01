@@ -161,20 +161,6 @@ middleware over `dist/` for every URL in `faircoin-sitemap.xml` and fails the
 build unless each answers 200 with HTML, exactly one canonical that is the
 URL itself, one `<h1>`, and a title and description no other listed URL shares.
 
-### Retired docs versions
-
-A versioned docs package publishes a full tree per release, and the build writes
-the API reference only for the current one. A URL for any other release
-(`/developers/docs/bloom/9.0.0/api/variables/Typography.H5/`, in any language
-prefix) that has no document is answered by the middleware with one 301 to the
-same path on the current release, when that page exists there; otherwise it is
-the normal 404, never the docs home. `CURRENT_DOCS_VERSIONS` in
-`src/lib/docsVersions.ts` names the current release and must match
-`docs-registry.json` (`scripts/docs-versions.test.ts`). An older release that is
-still published keeps its pages, each canonical to the current release.
-`scripts/docs-versions-dist-guard.ts` (`bun run test:docs-versions:dist`)
-checks both against `dist/`.
-
 Two more locale rules:
 
 - **hreflang is reciprocal.** Every page in the set must list the whole set,
