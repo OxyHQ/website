@@ -1,8 +1,13 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
+import DiscussOnMention from '../src/components/social/DiscussOnMention';
+import ShareWithMention from '../src/components/social/ShareWithMention';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import { localeOfPath, localizeHref, localizeMentionHref } from '../src/lib/localizedLinks';
+import { buildMentionComposeUrl } from '../src/lib/mentionShare';
 import { Link, NavLink } from '../src/lib/navigation';
 import { useLocalizedHref } from '../src/lib/useLocalizedHref';
 
@@ -12,6 +17,10 @@ function hrefsOn(location: string, children: React.ReactNode): string[] {
   return [...html.matchAll(/href="([^"]*)"/g)].map((match) =>
     (match[1] ?? '').replaceAll('&amp;', '&'),
   );
+}
+
+function mentionHrefsOn(location: string, children: React.ReactNode): string[] {
+  return hrefsOn(location, children).filter((href) => href.includes('mention.org'));
 }
 
 function Raw({ href }: { href: string }) {
@@ -147,5 +156,132 @@ describe('a localized page keeps its links in its language', () => {
     );
     expect(hrefsOn('/es/newsroom/', post)).toEqual(['/es/newsroom/hello/', '/es/newsroom/hello/']);
     expect(hrefsOn('/ca/newsroom/', post)).toEqual(['/newsroom/hello/', '/newsroom/hello/']);
+  });
+});
+
+/**
+ * Every outbound link to mention.org on a Spanish or Catalan page names Mention
+ * in that language (`?hl=es`, `?hl=ca`); English pages keep the plain URL. The
+ * built pages, `/es/mention/` and `/ca/mention/` among them, are audited by
+ * `scripts/link-audit.ts` (the Mention page imports icon packages only the Vite
+ * build can load, so it is not rendered here).
+ */
+describe('localizeMentionHref', () => {
+  test('adds the locale to the origin, to a path and to a profile', () => {
+    expect(localizeMentionHref('https://mention.org', 'es')).toBe('https://mention.org/?hl=es');
+    expect(localizeMentionHref('https://mention.org/', 'ca')).toBe('https://mention.org/?hl=ca');
+    expect(localizeMentionHref('https://mention.org/@oxy', 'ca')).toBe(
+      'https://mention.org/@oxy?hl=ca',
+    );
+    expect(localizeMentionHref('https://mention.org/watch/pendatang', 'es')).toBe(
+      'https://mention.org/watch/pendatang?hl=es',
+    );
+    expect(localizeMentionHref('https://www.mention.org/watch', 'es')).toBe(
+      'https://www.mention.org/watch?hl=es',
+    );
+  });
+
+  test('keeps existing query parameters, byte for byte, and the fragment', () => {
+    expect(localizeMentionHref('https://mention.org/compose?text=Hola%20mundo&via=oxy', 'es')).toBe(
+      'https://mention.org/compose?text=Hola%20mundo&via=oxy&hl=es',
+    );
+    expect(localizeMentionHref('https://mention.org/post/1#reply', 'ca')).toBe(
+      'https://mention.org/post/1?hl=ca#reply',
+    );
+    expect(localizeMentionHref('https://mention.org/search?q=a+b#top', 'es')).toBe(
+      'https://mention.org/search?q=a+b&hl=es#top',
+    );
+    expect(localizeMentionHref('https://mention.org/?#x', 'es')).toBe(
+      'https://mention.org/?hl=es#x',
+    );
+  });
+
+  test('is idempotent and leaves a language the link already chose', () => {
+    const once = localizeMentionHref('https://mention.org/@oxy', 'es');
+    expect(localizeMentionHref(once, 'es')).toBe(once);
+    expect(localizeMentionHref('https://mention.org/?hl=en', 'es')).toBe(
+      'https://mention.org/?hl=en',
+    );
+  });
+
+  test('leaves English, other languages and other hosts alone', () => {
+    for (const locale of [null, 'fr', 'de'] as const) {
+      expect(localizeMentionHref('https://mention.org/@oxy', locale)).toBe(
+        'https://mention.org/@oxy',
+      );
+    }
+    for (const href of [
+      'https://notmention.org/',
+      'https://mention.org.example.com/',
+      'https://agora.mention.earth/',
+      'https://example.com/?next=https://mention.org/',
+      'mailto:hello@mention.org',
+      '/mention/',
+      '#mention.org',
+    ]) {
+      expect(localizeMentionHref(href, 'es')).toBe(href);
+    }
+  });
+
+  test('localizeHref, the authority every link goes through, applies it', () => {
+    expect(localizeHref('https://mention.org/compose?text=x#y', 'ca')).toBe(
+      'https://mention.org/compose?text=x&hl=ca#y',
+    );
+  });
+});
+
+describe('components that build their own Mention URL', () => {
+  const share = { title: 'Hola mundo', url: 'https://oxy.so/academy/x/', hashtags: ['oxy'] };
+  const plain = buildMentionComposeUrl({ text: share.title, url: share.url, hashtags: ['oxy'] });
+
+  for (const [name, Component] of [
+    ['ShareWithMention', ShareWithMention],
+    ['DiscussOnMention', DiscussOnMention],
+  ] as const) {
+    test(`${name} keeps the compose link in the page's language`, () => {
+      expect(mentionHrefsOn('/academy/', <Component {...share} />)).toEqual([plain]);
+      expect(mentionHrefsOn('/es/academy/', <Component {...share} />)).toEqual([`${plain}&hl=es`]);
+      expect(mentionHrefsOn('/ca/academy/', <Component {...share} />)).toEqual([`${plain}&hl=ca`]);
+    });
+  }
+});
+
+/**
+ * A component that puts a Mention URL on an anchor must run it through the
+ * localizing helpers. Structured data and prose constants are not anchors and
+ * may name mention.org plainly; everything under `src/components` and
+ * `src/pages` that imports one of these constants renders an `<a>`.
+ */
+describe('no component links Mention without the helper', () => {
+  const MENTION_URL_SOURCES = /\b(MENTION_URL|MENTION_SITE_URL|buildMentionComposeUrl)\b/;
+  const LOCALIZES = /\buseLocalizedHref\b|\blocalizeHref\b|\blocalizeMentionHref\b/;
+
+  function sources(dir: string): string[] {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) return sources(abs);
+      return /\.tsx$/.test(entry.name) ? [abs] : [];
+    });
+  }
+
+  test('a .tsx that uses a Mention URL constant also localizes', () => {
+    const root = path.resolve(import.meta.dir, '../src');
+    const offenders = sources(root)
+      .filter((file) => {
+        const code = readFileSync(file, 'utf8');
+        return MENTION_URL_SOURCES.test(code) && !LOCALIZES.test(code);
+      })
+      .map((file) => path.relative(root, file));
+    expect(offenders).toEqual([]);
+  });
+
+  test('a literal Mention URL in an href is never written by hand', () => {
+    const root = path.resolve(import.meta.dir, '../src');
+    const offenders = sources(root)
+      .filter((file) =>
+        /href=(?:"|\{\s*['"`])https?:\/\/(?:www\.)?mention\.org/.test(readFileSync(file, 'utf8')),
+      )
+      .map((file) => path.relative(root, file));
+    expect(offenders).toEqual([]);
   });
 });

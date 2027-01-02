@@ -31,6 +31,8 @@ import { isSpaFallbackPath } from '../src/lib/spaFallback';
 const ROOT = path.resolve(import.meta.dir, '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE_ORIGIN = 'https://oxy.so';
+/** The languages mention.org is written in besides English, as `?hl=` values. */
+const MENTION_LANGUAGES: readonly string[] = ['es', 'ca'];
 
 interface Rule {
   from: string;
@@ -150,6 +152,45 @@ function localeLeaks(): Finding[] {
   return [...leaks.values()];
 }
 
+/**
+ * An outbound link to Mention on a Spanish or Catalan page names Mention in
+ * that language (`?hl=es`, `?hl=ca`), deep links included. The SPA's one
+ * helper is `localizeMentionHref`; this reads the emitted HTML without it, so a
+ * component that skips the helper, or a helper that regresses, fails here.
+ * Structured data is not an anchor and keeps Mention's own canonical URLs.
+ */
+function mentionLeaks(): Finding[] {
+  const mirrored = (
+    JSON.parse(readFileSync(path.join(DIST, 'prerendered-locales.json'), 'utf8')) as {
+      prerendered: string[];
+    }
+  ).prerendered.filter((code) => MENTION_LANGUAGES.includes(code));
+  const leaks = new Map<string, Finding>();
+  for (const locale of mirrored) {
+    const root = path.join(DIST, locale);
+    if (!existsSync(root)) continue;
+    for (const file of walk(root, (f) => f.endsWith('index.html'))) {
+      const html = readFileSync(file, 'utf8');
+      for (const match of html.matchAll(/<a\b[^>]*>/g)) {
+        const href = /\shref="([^"]+)"/.exec(match[0])?.[1]?.replaceAll('&amp;', '&');
+        if (!href || !/^https?:\/\/(?:www\.)?mention\.org(?:[/?#]|$)/i.test(href)) continue;
+        // A link that chose another language on purpose keeps it.
+        if (/[?&]hl=/.test(href.split('#')[0] ?? '')) continue;
+        const key = `${locale}:${href}`;
+        const finding = leaks.get(key) ?? {
+          pathname: href,
+          status: 0,
+          detail: `needs ?hl=${locale} on /${locale}/ pages`,
+          sources: new Set<string>(),
+        };
+        finding.sources.add(`dist/${path.relative(DIST, file)}`);
+        leaks.set(key, finding);
+      }
+    }
+  }
+  return [...leaks.values()];
+}
+
 interface Finding {
   pathname: string;
   status: number;
@@ -237,7 +278,7 @@ function main(): void {
     findings.push({ pathname, status, detail, sources });
   }
 
-  findings.push(...localeLeaks());
+  findings.push(...localeLeaks(), ...mentionLeaks());
   findings.sort((a, b) => a.status - b.status || a.pathname.localeCompare(b.pathname));
   if (findings.length > 0) {
     console.error(

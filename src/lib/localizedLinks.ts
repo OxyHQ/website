@@ -22,15 +22,16 @@ import { hasFaircoinTranslation } from './faircoin-locales';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from './i18n/types';
 import { hasLocalizedVariants } from './localizedRoute';
 
-/**
- * The languages mention.org is written in, each by its `?hl=` spelling. A
- * reader of `/es/` who follows a link to Mention lands on Mention in Spanish;
- * Mention answers every other language in English, so nothing is added for them.
- */
 /** This site's own origin; fairco.in has its own language set and is not localized here. */
 const OXY_ORIGIN = 'https://oxy.so';
 
-const MENTION_ORIGIN_HOSTS: readonly string[] = ['mention.org'];
+/**
+ * Mention's web app and the languages it is written in, each by its `?hl=`
+ * spelling. A reader of `/es/` who follows a link to Mention lands on Mention
+ * in Spanish; Mention answers every other language in English, so nothing is
+ * added for them.
+ */
+const MENTION_ORIGIN_HOSTS: readonly string[] = ['mention.org', 'www.mention.org'];
 const MENTION_LANGUAGES: readonly string[] = ['es', 'ca'];
 
 /**
@@ -50,7 +51,16 @@ function hasLocalePrefix(pathname: string): boolean {
   return SUPPORTED_LOCALES.some((code) => code === first);
 }
 
-/** `https://mention.org/…` → the same URL with `?hl=` set for the locale. */
+/**
+ * An outbound `https://mention.org/…` link in the language of the page it sits
+ * on: `?hl=es` or `?hl=ca`, added to whatever the URL already is. The path, any
+ * query (`/compose?text=…`) and the fragment are kept as written, and a link
+ * that already chose a language keeps its choice. Anything that is not a
+ * Mention URL, and every locale Mention has no translation for, comes back
+ * untouched. The one implementation behind every Mention link on the site:
+ * `localizeHref` calls it for absolute targets, so routed links, the chrome,
+ * Markdown prose and the hand-built anchors all agree.
+ */
 export function localizeMentionHref(href: string, locale: Locale | null): string {
   if (!locale || !MENTION_LANGUAGES.includes(locale)) return href;
   if (!/^https:\/\//i.test(href)) return href;
@@ -61,8 +71,10 @@ export function localizeMentionHref(href: string, locale: Locale | null): string
     return href;
   }
   if (!MENTION_ORIGIN_HOSTS.includes(url.hostname) || url.searchParams.has('hl')) return href;
-  url.searchParams.set('hl', locale);
-  return url.toString();
+  // Append instead of `searchParams.set`, which would re-encode the parameters
+  // that were already there.
+  const search = url.search ? `${url.search}&hl=${locale}` : `?hl=${locale}`;
+  return `${url.origin}${url.pathname}${search}${url.hash}`;
 }
 
 /**
