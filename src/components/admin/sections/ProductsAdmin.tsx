@@ -357,7 +357,7 @@ export default function ProductsAdmin() {
           </div>
 
           {/* Surface toggles */}
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-md border border-border/40 p-4">
             <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Surfaces
             </div>
@@ -426,8 +426,7 @@ export default function ProductsAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Products</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Single source of truth for every Oxy app. Powers /apps, /status, and the ecosystem
             navbar dropdown.
           </p>

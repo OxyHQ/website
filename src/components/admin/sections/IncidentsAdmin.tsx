@@ -179,7 +179,7 @@ export default function IncidentsAdmin() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-md border border-border/40 p-4">
             <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Affected services
             </div>
@@ -199,7 +199,7 @@ export default function IncidentsAdmin() {
           </div>
 
           {!isNew && (
-            <div className="rounded-xl border border-border p-4">
+            <div className="rounded-md border border-border/40 p-4">
               <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 History
               </div>
@@ -224,7 +224,7 @@ export default function IncidentsAdmin() {
             </div>
           )}
 
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-md border border-border/40 p-4">
             <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {isNew ? 'First update' : 'Post an update'}
             </div>
@@ -278,8 +278,7 @@ export default function IncidentsAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Incidents</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Powers the /status page banner and the /history timeline.
           </p>
         </div>

@@ -77,8 +77,7 @@ export default function FeaturesAdmin() {
     <div>
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Feature Board</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {data?.total ?? 0} feature requests across the tracked apps. Manage which apps are on
             the board under Repositories.
           </p>
@@ -160,7 +159,7 @@ export default function FeaturesAdmin() {
         {isPending && <p className="text-sm text-muted-foreground">Loading...</p>}
 
         {data?.items.map((feature) => (
-          <div key={feature.id} className="rounded-xl border border-border p-4">
+          <div key={feature.id} className="rounded-md border border-border/40 p-4">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

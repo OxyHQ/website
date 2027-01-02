@@ -60,8 +60,7 @@ export default function TestimonialsAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Testimonials</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{items.length} testimonials</p>
+          <p className="text-sm text-muted-foreground">{items.length} testimonials</p>
         </div>
         {isDefault && (
           <Button appearance="solid" tone="accent" onPress={add}>
@@ -81,7 +80,7 @@ export default function TestimonialsAdmin() {
             locale={resolvedActiveLocale}
             documents={items.filter((t): t is AdminTestimonial & { _id: string } => !!t._id)}
             renderItem={({ doc, fields, updateField }) => (
-              <div className="rounded-xl border border-border p-4">
+              <div className="rounded-md border border-border/40 p-4">
                 <p className="mb-2 text-xs text-muted-foreground">By: {doc.author}</p>
                 <div className="flex flex-col gap-3">
                   <Textarea
@@ -113,7 +112,7 @@ export default function TestimonialsAdmin() {
       ) : (
         <div className="mt-6 flex flex-col gap-4">
           {items.map((t, i) => (
-            <div key={i} className="rounded-xl border border-border p-4">
+            <div key={i} className="rounded-md border border-border/40 p-4">
               <Textarea
                 label="Quote"
                 value={t.quote}

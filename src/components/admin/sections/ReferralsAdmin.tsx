@@ -203,7 +203,7 @@ export default function ReferralsAdmin() {
           </div>
 
           {isPaid && (
-            <div className="rounded-xl border border-border p-4">
+            <div className="rounded-md border border-border/40 p-4">
               <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Commission
               </div>
@@ -257,7 +257,7 @@ export default function ReferralsAdmin() {
           </div>
 
           {!isNew && (
-            <div className="rounded-xl border border-border p-4">
+            <div className="rounded-md border border-border/40 p-4">
               <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Stats
               </div>
@@ -297,8 +297,7 @@ export default function ReferralsAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Referrals</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Track every referral code across paid affiliates, ambassadors, and casual user shares.
           </p>
         </div>

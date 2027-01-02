@@ -328,7 +328,7 @@ export default function CoursesAdmin() {
           </div>
 
           {/* Lessons */}
-          <div className="mt-2 rounded-xl border border-border p-4">
+          <div className="mt-2 rounded-md border border-border/40 p-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-foreground">Lessons</h3>
@@ -464,8 +464,7 @@ export default function CoursesAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Courses</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{courses.length} courses</p>
+          <p className="text-sm text-muted-foreground">{courses.length} courses</p>
         </div>
         {isDefault && (
           <Button appearance="solid" tone="accent" onPress={() => setEditing(emptyCourse())}>
@@ -487,7 +486,7 @@ export default function CoursesAdmin() {
           return (
             <div
               key={course._id ?? course.slug}
-              className="flex items-center justify-between rounded-lg border border-border px-4 py-3 transition-colors hover:bg-muted/50"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border/40 px-4 py-3 transition-colors hover:bg-muted/50"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
