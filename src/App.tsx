@@ -47,6 +47,7 @@ const FairCoinLanding = lazy(() => import('./pages/FairCoinLanding'));
 const FairCoinBridgePage = lazy(() => import('./pages/FairCoinBridge'));
 const FairCoinBuyPage = lazy(() => import('./pages/FairCoinBuy'));
 const FairCoinUnwrapPage = lazy(() => import('./pages/FairCoinUnwrap'));
+const FairCoinBridgeDepositPage = lazy(() => import('./pages/FairCoinBridgeDeposit'));
 const FairCoinWalletPage = lazy(() => import('./pages/FairCoinWallet'));
 
 const AdminPage = lazy(() => import('./pages/AdminPage'));
@@ -271,6 +272,7 @@ function PublicRoutes() {
         <Route path="unwrap" element={<FairCoinUnwrapPage />} />
         <Route path="redeem" element={<FairCoinUnwrapPage />} />
         <Route path="bridge" element={<FairCoinBridgePage />} />
+        <Route path="bridge/deposit" element={<FairCoinBridgeDepositPage />} />
         <Route path="wallet" element={<FairCoinWalletPage />} />
         <Route path="participate" element={<FairCoinParticipatePage />} />
         <Route path="pilot" element={<FairCoinPilotPage />} />
@@ -286,6 +288,7 @@ function PublicRoutes() {
       <Route path="faircoin/unwrap" element={<FairCoinUnwrapPage />} />
       <Route path="faircoin/redeem" element={<FairCoinUnwrapPage />} />
       <Route path="faircoin/bridge" element={<FairCoinBridgePage />} />
+      <Route path="faircoin/bridge/deposit" element={<FairCoinBridgeDepositPage />} />
       <Route path="faircoin/wallet" element={<FairCoinWalletPage />} />
       <Route path="faircoin/participate" element={<FairCoinParticipatePage />} />
       <Route path="faircoin/pilot" element={<FairCoinPilotPage />} />

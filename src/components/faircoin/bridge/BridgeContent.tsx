@@ -16,7 +16,6 @@ import { useCopyToClipboard } from '../../../lib/useCopyToClipboard';
 import { WFAIR_ADDRESS, WFAIR_DECIMALS } from '../../../lib/wfair-contract';
 import { useFairCoinCopy, useFairCoinHref, type FairCoinCopy } from '../copy';
 import BridgeStory from './BridgeStory';
-import DepositMinimum from './DepositMinimum';
 import './bridge.css';
 
 const palette = {
@@ -129,7 +128,7 @@ type Endpoint = {
   key: EndpointKey;
   path: string;
   body?: Record<string, string>;
-  /** The anchor `#deposit` opens, and where the minimum is stated. */
+  /** The anchor `#deposit` opens, and the row that links to the deposit page. */
   id?: string;
 };
 
@@ -154,6 +153,7 @@ const endpoints: readonly Endpoint[] = [
 
 function EndpointRow({ endpoint }: { endpoint: Endpoint }) {
   const { bridge } = useFairCoinCopy();
+  const href = useFairCoinHref();
   const { id, path, body } = endpoint;
   const { title, description } = bridge.endpoints[endpoint.key];
   const url = origin + path;
@@ -178,7 +178,14 @@ function EndpointRow({ endpoint }: { endpoint: Endpoint }) {
       </summary>
       <div id={id} className="pb-6">
         <p className="mb-4 text-muted-foreground">{description}</p>
-        {id === 'deposit' && <DepositMinimum />}
+        {id === 'deposit' && (
+          <p className="mb-4">
+            <Link to={href('/bridge/deposit/')} className="bridge-link">
+              {bridge.openDepositPage}{' '}
+              <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
+            </Link>
+          </p>
+        )}
         <p dir="ltr" className="flex items-baseline gap-3 text-sm [overflow-wrap:anywhere]">
           <span className="text-primary font-semibold">{body ? 'POST' : 'GET'}</span>
           <code>{path}</code>
