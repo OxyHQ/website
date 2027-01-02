@@ -1,25 +1,17 @@
 import type { ReactNode } from 'react';
-import Button from '../cash/FairCoinButton';
 import { fc } from '../../../lib/faircoin-links';
+import { useFairCoinCopy } from '../copy';
+import Button from '../cash/FairCoinButton';
 
-interface BuyShellProps {
-  title: string;
-  subtitle?: string;
-  steps: readonly { id: string; label: string }[];
-  currentStep: number;
-  children: ReactNode;
-  footnote?: ReactNode;
-}
-
-/** Editorial FairCoin framing around the existing purchase state machine. */
-export default function BuyShell({
-  title,
-  subtitle,
-  steps,
-  currentStep,
+/** Editorial FairCoin framing around the one-screen Buy / Sell card. */
+export default function TradeShell({
   children,
   footnote,
-}: BuyShellProps) {
+}: {
+  children: ReactNode;
+  footnote?: ReactNode;
+}) {
+  const { trade } = useFairCoinCopy();
   return (
     <div
       data-faircoin-buy
@@ -28,13 +20,11 @@ export default function BuyShell({
       <section aria-labelledby="buy-title" className="container">
         <div className="mx-auto mb-7 max-w-[820px] text-center lg:mb-10">
           <h1 id="buy-title" className="text-balance text-page font-normal tracking-[-.015em]">
-            {title}
+            {trade.title}
           </h1>
-          {subtitle && (
-            <p className="mx-auto mt-4 max-w-[540px] text-balance text-body-xl leading-body text-muted-foreground">
-              {subtitle}
-            </p>
-          )}
+          <p className="mx-auto mt-4 max-w-[540px] text-balance text-body-xl leading-body text-muted-foreground">
+            {trade.subtitle}
+          </p>
         </div>
         <div className="faircoin-editorial-green relative isolate overflow-hidden rounded-[12px] bg-ring px-3 py-5 text-primary-foreground sm:px-6 sm:py-8 lg:rounded-[20px] lg:py-12">
           <div
@@ -47,31 +37,13 @@ export default function BuyShell({
           />
           <div className="relative mx-auto max-w-[540px]">
             <div className="faircoin-editorial overflow-hidden rounded-[20px] bg-card p-4 text-foreground sm:p-7 lg:p-8">
-              <nav aria-label="Purchase progress" className="mb-6 border-b border-border pb-5">
-                <ol className="flex items-center justify-between gap-1 text-xs sm:gap-3 sm:text-sm">
-                  {steps.map((step, index) => (
-                    <li
-                      key={step.id}
-                      aria-current={index === currentStep ? 'step' : undefined}
-                      className={`flex items-center gap-1 sm:gap-2 ${index <= currentStep ? 'text-foreground' : 'text-muted-foreground'}`}
-                    >
-                      <span
-                        className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs ${index <= currentStep ? 'bg-primary text-primary-foreground' : 'bg-background'}`}
-                      >
-                        {index + 1}
-                      </span>
-                      <span>{step.label}</span>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
               {children}
             </div>
-            {footnote && (
+            {footnote ? (
               <p className="mx-auto mt-5 max-w-[460px] px-2 text-center text-xs leading-relaxed">
                 {footnote}
               </p>
-            )}
+            ) : null}
           </div>
         </div>
       </section>
@@ -80,26 +52,10 @@ export default function BuyShell({
           id="buy-how-title"
           className="mb-8 text-balance text-subtitle tracking-[-.02em] lg:mb-12"
         >
-          From Base to your wallet.
+          {trade.howTitle}
         </h2>
         <div className="grid gap-8 md:grid-cols-3 md:gap-10">
-          {[
-            [
-              '01',
-              'Choose your amount',
-              'Enter how much FAIR you want and the native FairCoin address where you want to receive it.',
-            ],
-            [
-              '02',
-              'Pay with USDC',
-              'Your quote gives you the payment amount, address and expiry. Send USDC on Base only.',
-            ],
-            [
-              '03',
-              'Follow your transfer',
-              'Watch the bridge progress, then open the delivery transaction in the FairCoin explorer.',
-            ],
-          ].map(([number, heading, copy]) => (
+          {trade.how.map(([number, heading, copy]) => (
             <div key={number}>
               <span className="mb-4 block text-sm text-muted-foreground">{number}</span>
               <h3 className="mb-3 text-2xl leading-heading tracking-[-.02em]">{heading}</h3>
@@ -110,10 +66,10 @@ export default function BuyShell({
           ))}
         </div>
         <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-border pt-8 md:flex-row md:items-center lg:mt-16">
-          <p className="text-xl leading-tight">Your FairCoin. Your own wallet.</p>
+          <p className="text-xl leading-tight">{trade.closing}</p>
           <div className="flex flex-wrap gap-3">
-            <Button href={fc('/wallet/')}>Get FAIRWallet</Button>
-            <Button href={fc('/bridge/')}>Explore the bridge</Button>
+            <Button href={fc('/wallet/')}>{trade.closingWallet}</Button>
+            <Button href={fc('/bridge/')}>{trade.closingBridge}</Button>
           </div>
         </div>
       </section>

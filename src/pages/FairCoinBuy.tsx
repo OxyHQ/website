@@ -1,7 +1,8 @@
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/SEO';
-import BuyApp from '../components/faircoin/buy/BuyApp';
+import TradeApp from '../components/faircoin/trade/TradeApp';
+import WagmiAppProvider from '../components/faircoin/WagmiAppProvider';
 import { isFairCoinHost } from '../lib/host';
 import { FAIRCOIN_APP_SEO } from '../lib/faircoin-app-seo';
 import {
@@ -15,7 +16,7 @@ import {
   useFairCoinSimpleNavLinks,
 } from '../lib/faircoin-chrome';
 
-/** Editorial purchase page; BuyApp owns the existing amount → pay → done flow. */
+/** Editorial Buy / Sell page; TradeApp is the one-screen flow, signed in the reader's own wallet. */
 export default function FairCoinBuyPage() {
   const onFairCoinHost = isFairCoinHost();
   const navbarBrand = useFairCoinNavbarBrand();
@@ -45,7 +46,9 @@ export default function FairCoinBuyPage() {
         hideLocalePicker={onFairCoinHost}
       />
       <main className="flex-1">
-        <BuyApp />
+        <WagmiAppProvider>
+          <TradeApp />
+        </WagmiAppProvider>
       </main>
       <Footer
         brand={footerBrand}

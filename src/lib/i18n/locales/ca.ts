@@ -1181,6 +1181,7 @@ const ca = {
     bridge: 'Pont',
     redeem: 'Bescanvia',
     wallet: 'Cartera',
+    swapCredit: 'Intercanvi executat per Uniswap',
   },
   astro: {
     seoTitle: 'Navegador Astro',

@@ -3,6 +3,10 @@ import en, { type Translations } from './en';
 /** Russian translations. English remains the structural source of truth. */
 const ru: Translations = {
   ...en,
+  faircoin: {
+    ...en.faircoin,
+    swapCredit: 'Обмен выполняется через Uniswap',
+  },
   oxyosDownloads: {
     title: 'Загрузки',
     description: 'Скачайте последнюю версию OxyOS',

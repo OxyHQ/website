@@ -1208,6 +1208,7 @@ const en = {
     bridge: 'Bridge',
     redeem: 'Redeem',
     wallet: 'Wallet',
+    swapCredit: 'Swap executed by Uniswap',
   },
 
   // ── Astro (browser) ───────────────────────────────────────

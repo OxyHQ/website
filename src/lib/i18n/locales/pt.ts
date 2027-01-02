@@ -971,6 +971,7 @@ const pt = {
     bridge: 'Bridge',
     redeem: 'Resgatar',
     wallet: 'Carteira',
+    swapCredit: 'Troca executada pela Uniswap',
   },
   astro: {
     seoTitle: 'Navegador Astro',

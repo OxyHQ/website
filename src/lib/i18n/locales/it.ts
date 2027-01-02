@@ -970,6 +970,7 @@ const it = {
     bridge: 'Bridge',
     redeem: 'Riscatta',
     wallet: 'Wallet',
+    swapCredit: 'Scambio eseguito da Uniswap',
   },
   astro: {
     seoTitle: 'Browser Astro',
