@@ -194,15 +194,21 @@ const scenarios: Record<string, () => Promise<void>> = {
         (window as unknown as { turnstileRenders: TurnstileRender[] }).turnstileRenders.length ===
         2,
     );
+    const answered = () =>
+      fixture
+        .calls('/v1/chat/completions')
+        .filter(({ authorization }) => authorization === 'Bearer visitor-2');
+    // The first answer's text is still on the page, so waiting for it proves nothing about the second: wait
+    // for the renewed session's own request.
+    for (let tries = 0; tries < 200 && answered().length === 0; tries += 1) {
+      await page.waitForTimeout(50);
+    }
     await page.getByText('Oxana answers here.').waitFor();
     assert.equal((await renders(page))[1]?.attached, true);
     assert.equal(fixture.calls('/support/session').length, 2);
-    const answered = fixture
-      .calls('/v1/chat/completions')
-      .filter(({ authorization }) => authorization === 'Bearer visitor-2');
-    assert.equal(answered.length, 1);
+    assert.equal(answered().length, 1);
     assert.notEqual(
-      answered[0]?.body?.conversationId,
+      answered()[0]?.body?.conversationId,
       fixture.calls('/v1/chat/completions')[0]?.body?.conversationId,
     );
   },

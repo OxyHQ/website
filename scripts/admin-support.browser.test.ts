@@ -451,6 +451,10 @@ async function desk() {
   await button('Add note').click();
   await page.getByText('Note added.').waitFor();
   assert.equal(written()?.action, 'notes');
+  // The thread is refreshed after the write: wait for the note itself, not for a count read in between.
+  await page.waitForFunction(
+    () => document.querySelectorAll('[data-support-message="internal"]').length === 2,
+  );
   assert.equal(await note.count(), 2);
 
   await button('Assign to me').click();

@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth, useOxy } from '@oxy.so/services/ui/client';
 import { getNormalizedUserHandle } from '@oxy.so/core';
@@ -137,7 +137,27 @@ export default function CounterNoticePage() {
     });
   };
 
-  const focusSummary = () => requestAnimationFrame(() => summaryRef.current?.focus());
+  // Focus moves after React has committed the element it goes to. A frame callback asked for the element
+  // before that commit found nothing on a slow frame, and the page left focus where it was (a screen
+  // reader user was not told the counter-notice had been received).
+  const [focusRequest, setFocusRequest] = useState<{
+    target: 'summary' | 'success';
+    n: number;
+  } | null>(null);
+  const requestFocus = (target: 'summary' | 'success') =>
+    setFocusRequest((current) => ({ target, n: (current?.n ?? 0) + 1 }));
+  useEffect(() => {
+    if (!focusRequest) return;
+    if (focusRequest.target === 'success') {
+      // `instant`: the site's smooth scrolling would otherwise race the focus.
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      successRef.current?.focus();
+    } else {
+      summaryRef.current?.focus();
+    }
+  }, [focusRequest]);
+
+  const focusSummary = () => requestFocus('summary');
 
   const fail = (next: Failure) => {
     setFailure(next);
@@ -186,11 +206,7 @@ export default function CounterNoticePage() {
           fileCount: result.fileIds.length,
           email: validation.payload.subscriber.email,
         });
-        requestAnimationFrame(() => {
-          // `instant`: the site's smooth scrolling would otherwise race the focus.
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          successRef.current?.focus();
-        });
+        requestFocus('success');
         return;
       case 'invalid':
         setErrors(result.fields);

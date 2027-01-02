@@ -103,7 +103,8 @@ function Thread({ desk, thread }: { desk: SupportDesk; thread: TicketThread }) {
         doneMessage={t('reply.sent')}
         send={async (input) => {
           await desk.client.reply(desk.tenant.id, ticket.id, input);
-          void refresh();
+          // The confirmation follows the thread on screen: not "Reply sent." before the reply is in it.
+          await refresh();
         }}
       />
       <SupportComposer
@@ -117,7 +118,8 @@ function Thread({ desk, thread }: { desk: SupportDesk; thread: TicketThread }) {
         doneMessage={t('note.added')}
         send={async (input) => {
           await desk.client.note(desk.tenant.id, ticket.id, input);
-          void refresh();
+          // The confirmation follows the thread on screen: not "Note added." before the note is in it.
+          await refresh();
         }}
       />
       <SupportDecisions ticket={ticket} decisions={decisions} />
