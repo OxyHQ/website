@@ -159,8 +159,7 @@ export default function CategoriesAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Categories</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Reusable labels used to group products on /apps, /status, and the Ecosystem navbar
             dropdown. Identified by slug, rendered as <span className="font-mono">label</span>.
           </p>

@@ -56,8 +56,7 @@ export default function PricingAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">Pricing</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Edit pricing plans.</p>
+      <p className="text-sm text-muted-foreground">Edit pricing plans.</p>
 
       <div className="mt-4">
         <LocaleSwitcher activeLocale={resolvedActiveLocale} onLocaleChange={setActiveLocale} />
@@ -70,7 +69,7 @@ export default function PricingAdmin() {
             locale={resolvedActiveLocale}
             documents={plans.filter((p): p is PricingPlan & { _id: string } => !!p._id)}
             renderItem={({ doc, fields, updateField }) => (
-              <div className="rounded-xl border border-border p-4">
+              <div className="rounded-md border border-border/40 p-4">
                 <h3 className="mb-3 text-sm font-medium text-foreground">Plan: {doc.name}</h3>
                 <div className="flex flex-col gap-3">
                   <LabeledTextField
@@ -107,7 +106,7 @@ export default function PricingAdmin() {
       ) : (
         <div className="mt-6 flex flex-col gap-4">
           {plans.map((plan, i) => (
-            <div key={i} className="rounded-xl border border-border p-4">
+            <div key={i} className="rounded-md border border-border/40 p-4">
               <div className="flex items-center gap-3">
                 <LabeledTextField
                   label="Plan name"

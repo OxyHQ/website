@@ -346,8 +346,7 @@ export default function NewsroomAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Newsroom</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{total} posts</p>
+          <p className="text-sm text-muted-foreground">{total} posts</p>
         </div>
         {isDefault && (
           <Button appearance="solid" tone="accent" onPress={() => setEditing(emptyPost())}>
@@ -381,7 +380,7 @@ export default function NewsroomAdmin() {
         {posts.map((post) => (
           <div
             key={post._id}
-            className="flex items-center justify-between rounded-lg border border-border px-4 py-3 transition-colors hover:bg-muted/50"
+            className="flex items-center justify-between rounded-md border border-border/40 px-4 py-3 transition-colors hover:bg-muted/50"
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">

@@ -113,8 +113,7 @@ export default function ChangelogAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-foreground">Changelog</h2>
+      <div className="flex items-center justify-end">
         <Button
           appearance="solid"
           tone="accent"
@@ -136,7 +135,7 @@ export default function ChangelogAdmin() {
         {entries.map((e) => (
           <div
             key={e._id}
-            className="flex items-center justify-between rounded-lg border border-border px-4 py-3 transition-colors hover:bg-muted/50"
+            className="flex items-center justify-between rounded-md border border-border/40 px-4 py-3 transition-colors hover:bg-muted/50"
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">

@@ -331,8 +331,7 @@ export default function HelpAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Help Center</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{articles.length} articles</p>
+          <p className="text-sm text-muted-foreground">{articles.length} articles</p>
         </div>
         {isDefault && (
           <Button appearance="solid" tone="accent" onPress={() => setEditing(emptyArticle())}>
@@ -354,7 +353,7 @@ export default function HelpAdmin() {
           return (
             <div
               key={article._id ?? article.slug}
-              className="flex items-center justify-between rounded-lg border border-border px-4 py-3 transition-colors hover:bg-muted/50"
+              className="flex items-center justify-between rounded-md border border-border/40 px-4 py-3 transition-colors hover:bg-muted/50"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">

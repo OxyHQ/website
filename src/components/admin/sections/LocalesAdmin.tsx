@@ -74,14 +74,13 @@ export default function LocalesAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">Locales</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Manage supported languages for the site.</p>
+      <p className="text-sm text-muted-foreground">Manage supported languages for the site.</p>
 
       <div className="mt-6 flex flex-col gap-3">
         {locales?.map((locale) => (
           <div
             key={locale.code}
-            className="flex items-center justify-between rounded-xl border border-border p-4"
+            className="flex items-center justify-between rounded-md border border-border/40 p-4"
           >
             <div className="flex items-center gap-3">
               <span className="rounded bg-muted px-2 py-0.5 font-mono text-sm">{locale.code}</span>
@@ -127,7 +126,7 @@ export default function LocalesAdmin() {
         )}
 
         {adding && (
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-md border border-border/40 p-4">
             <h3 className="mb-3 text-sm font-medium text-foreground">
               {editingCode ? 'Edit' : 'New'} Locale
             </h3>

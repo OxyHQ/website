@@ -31,15 +31,14 @@ export default function PagesAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">Pages</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Edit page content and sections.</p>
+      <p className="text-sm text-muted-foreground">Edit page content and sections.</p>
       <div className="mt-6 flex flex-col gap-2">
         {PAGE_SLUGS.map((slug) => (
           <button
             type="button"
             key={slug}
             onClick={() => setActiveSlug(slug)}
-            className="flex items-center justify-between rounded-lg border border-border px-4 py-3 text-left transition-colors hover:bg-muted/50"
+            className="flex items-center justify-between rounded-md border border-border/40 px-4 py-3 text-left transition-colors hover:bg-muted/50"
           >
             <span className="text-sm font-medium text-foreground capitalize">{slug}</span>
             <span className="text-xs text-muted-foreground">/{slug === 'home' ? '' : slug}</span>
@@ -143,7 +142,7 @@ function PageEditor({ slug }: { slug: string }) {
 
         <h3 className="mt-4 text-sm font-semibold text-foreground">Sections</h3>
         {(form.sections ?? []).map((section: PageSection, i: number) => (
-          <div key={i} className="rounded-xl border border-border p-4">
+          <div key={i} className="rounded-md border border-border/40 p-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-muted-foreground">{section.type}</span>
               <span className="text-xs text-muted-foreground">order: {section.order}</span>

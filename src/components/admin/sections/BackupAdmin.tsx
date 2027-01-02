@@ -104,8 +104,7 @@ export default function BackupAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">Backup &amp; Import</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         Export all CMS data as a JSON file or restore from a previous backup.
       </p>
 
@@ -122,7 +121,7 @@ export default function BackupAdmin() {
       )}
 
       <div className="mt-6 flex flex-col gap-6">
-        <div className="rounded-xl border border-border p-4">
+        <div className="rounded-md border border-border/40 p-4">
           <h3 className="text-sm font-medium text-foreground">Export</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Download a complete backup of all CMS collections (navigation, footer, pages, posts,
@@ -140,7 +139,7 @@ export default function BackupAdmin() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border p-4">
+        <div className="rounded-md border border-border/40 p-4">
           <h3 className="text-sm font-medium text-foreground">Import</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Restore from a previously exported backup file. This will replace all existing data in

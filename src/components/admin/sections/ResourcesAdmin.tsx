@@ -319,8 +319,7 @@ export default function ResourcesAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Resources</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{resources.length} resources</p>
+          <p className="text-sm text-muted-foreground">{resources.length} resources</p>
         </div>
         {isDefault && (
           <Button appearance="solid" tone="accent" onPress={() => setEditing(emptyResource())}>
@@ -342,7 +341,7 @@ export default function ResourcesAdmin() {
           return (
             <div
               key={resource._id ?? resource.slug}
-              className="flex items-center justify-between rounded-lg border border-border px-4 py-3 transition-colors hover:bg-muted/50"
+              className="flex items-center justify-between rounded-md border border-border/40 px-4 py-3 transition-colors hover:bg-muted/50"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
