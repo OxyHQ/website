@@ -457,7 +457,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "home.faq2Answer": "Optional paid plans, managed hosting, support, institutional plans and clearly disclosed transaction fees. Never by selling access to your attention, and never by selling personal data.",
     "home.faq2Question": "How does Oxy make money?",
     "home.faq4Answer": "Most of our code is source-available under the Breathe License 1.0. It is public on GitHub so you can read it, inspect it, and build on it under the terms of the license.",
-    "home.faq4Question": "Is the code really open?",
+    "home.faq4Question": "Is the code public?",
     "home.faq5Answer": "It comes with you. Oxy favours open protocols, interoperability and portability, because the right to leave is what makes staying a choice.",
     "home.faq5Question": "What happens to my data if I leave?",
     "home.faq6Answer": "Create one Oxy account and it signs you in to every app in the ecosystem. Pick whichever one solves something for you today; the rest are there when you want them.",

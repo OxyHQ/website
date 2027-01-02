@@ -125,6 +125,26 @@ describe('what the core says', () => {
     expect(english.get('core:gemies')?.url).toMatch(/^https:\/\/oxy\.so\//);
   });
 
+  test('carries the two published answers the support assistant gives for licence and earnings', () => {
+    for (const locale of KNOWLEDGE_LOCALES) {
+      const docs = new Map(buildCoreDocs(locale).map((doc) => [doc.id, doc]));
+      const licensing = docs.get('core:licensing');
+      const earnings = docs.get('core:earnings');
+      expect(licensing?.content, locale).toContain('Breathe');
+      expect(earnings?.content.length, locale).toBeGreaterThan(40);
+      expect(licensing?.title).not.toMatch(/open/i);
+    }
+    const english = new Map(buildCoreDocs('en').map((doc) => [doc.id, doc]));
+    expect(english.get('core:licensing')?.title).toBe('Is the code public?');
+    expect(english.get('core:licensing')?.url).toBe('https://oxy.so/');
+    expect(english.get('core:earnings')?.url).toBe('https://oxy.so/transparency/business/');
+    const spanish = new Map(buildCoreDocs('es').map((doc) => [doc.id, doc]));
+    expect(spanish.get('core:licensing')?.locale).toBe('es');
+    // The business page is served in English only, so its document is, whole, at its English address.
+    expect(spanish.get('core:earnings')?.locale).toBe('en');
+    expect(spanish.get('core:earnings')?.content).toContain('Optional paid plans');
+  });
+
   test('is in a language only when the whole document is', () => {
     for (const locale of KNOWLEDGE_LOCALES) {
       for (const doc of buildCoreDocs(locale)) {
