@@ -29,6 +29,7 @@ import type { FooterBrand, FooterColumnConfig } from '../components/layout/Foote
 const FAIRCOIN_LOGO_URL = 'https://fairco.in/logo.jpg';
 const FAIRCOIN_NAME = 'FairCoin';
 const BRIDGE_SOURCE_URL = 'https://github.com/FairCoinOfficial/faircoin-bridge';
+const TELEGRAM_URL = 'https://t.me/FairCoinOfficial';
 
 /* ───────────────────────── Brand / footer hooks ───────────────────────── */
 
@@ -272,7 +273,7 @@ export function useFairCoinDropdowns(): readonly NavDropdown[] | undefined {
             {
               title: chrome.items.telegram.title,
               description: chrome.items.telegram.body,
-              href: 'https://t.me/FairCoin_',
+              href: TELEGRAM_URL,
               icon: 'send',
             },
             {
@@ -389,7 +390,7 @@ export function useFairCoinFooterColumns(): readonly FooterColumnConfig[] | unde
                   href: 'https://reddit.com/r/FairCoinOfficial',
                   isExternal: true,
                 },
-                { label: 'Telegram', href: 'https://t.me/FairCoin_', isExternal: true },
+                { label: 'Telegram', href: TELEGRAM_URL, isExternal: true },
                 { label: 'Twitter', href: 'https://twitter.com/FairCoin_', isExternal: true },
                 { label: 'GitHub', href: 'https://github.com/FairCoinOfficial', isExternal: true },
               ],
