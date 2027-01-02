@@ -1,12 +1,13 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import express from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import { config } from '../config.js';
 import { db } from '../db/postgres.js';
 import { newsroomPosts } from '../db/schema/index.js';
 import { SITE_ADMIN_PERMISSION, siteAdminErrors } from '../middleware/siteAdmin.js';
 import { oxyService } from '../services/oxyService.js';
+import { ValidationError } from '../utils/validate.js';
 import { resetDatabase } from '../test/helpers.js';
 import newsroomRouter from './newsroom.js';
 
@@ -54,6 +55,13 @@ beforeAll(async () => {
     next();
   });
   app.use('/api/newsroom', newsroomRouter);
+  // The same mapping `createApp` installs after its routes.
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof ValidationError) {
+      return res.status(400).json({ error: 'ValidationError', issues: err.issues });
+    }
+    return next(err);
+  });
   app.use(siteAdminErrors);
   site = app.listen(0, '127.0.0.1');
   await new Promise<void>((resolve) => site.once('listening', resolve));
