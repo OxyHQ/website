@@ -10,6 +10,7 @@ import { MentionSignature } from '../social/MentionIcon';
 import MentionPostCard from './MentionPostCard';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useTranslation } from '../../lib/i18n';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 import { markBrand } from '../../lib/trademark';
 import { MENTION_POSTS } from './data';
 import { MENTION_URL } from './copy';
@@ -62,6 +63,7 @@ const closingTheme = recipeStyle('mono', 'dark');
 
 function FeedExperience() {
   const { t } = useTranslation();
+  const localizedHref = useLocalizedHref();
   const scene = useSceneAnchor<HTMLElement>();
   const animate = useMediaQuery('(prefers-reduced-motion: no-preference) and (min-height: 540px)');
   // Anchor the end in scene coordinates so the changing browser toolbar
@@ -139,7 +141,7 @@ function FeedExperience() {
             >
               <MentionSignature />
               <a
-                href={MENTION_URL}
+                href={localizedHref(MENTION_URL)}
                 title={`${t('common.open')} Mention`}
                 aria-label={`${t('common.open')} Mention`}
               >
@@ -206,13 +208,14 @@ function FeedExperience() {
 
 export default function MentionContent() {
   const { t } = useTranslation();
+  const localizedHref = useLocalizedHref();
   return (
     <div className="mention-landing">
       <FeedExperience />
       <section className="mention-finale" style={closingTheme}>
         <span aria-hidden className="mention-symbol" />
         <h2 className="oxy-title">{t('mentionPage.typographyClosing')}</h2>
-        <a className="mention-action" href={MENTION_URL}>
+        <a className="mention-action" href={localizedHref(MENTION_URL)}>
           {t('mentionPage.join')}
           <RiArrowRightUpLine width={20} height={20} fill="currentColor" aria-hidden />
         </a>

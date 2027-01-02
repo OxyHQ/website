@@ -182,11 +182,19 @@ anchors) run `localizeHref` from `src/lib/localizedLinks.ts`: on a page under
 `hasLocalizedVariants` says that route has a translation there, and is left as
 the English URL when it does not. The address decides, never the reader's
 stored preference. A link to mention.org gets `?hl=es` or `?hl=ca` on those
-pages (`https://mention.org/?hl=es` is the Spanish homepage).
+pages (`https://mention.org/?hl=es` is the Spanish homepage). Deep links keep
+their path, query and fragment and gain the parameter
+(`https://mention.org/compose?text=…` → `…&hl=es`). `localizeMentionHref` is the
+one implementation, reached through `localizeHref`; a component that builds a
+Mention URL itself (`MENTION_URL`, the compose links) passes it through
+`useLocalizedHref`, and `scripts/localized-links.test.tsx` fails on one that does
+not. Structured data (`sameAs`, the `@id`s) is not an anchor and keeps Mention's
+own canonical URLs.
 
 `scripts/link-audit.ts` enforces it on the artifact: a link in `dist/<locale>/`
 that names the English URL of a page the build also wrote in that locale is a
-finding, next to the links that do not resolve. A route that has a translation
+finding, next to the links that do not resolve. It also fails on a link to
+mention.org in `dist/es/` or `dist/ca/` that carries no `hl` parameter. A route that has a translation
 but no document (signed-in surfaces, job pages) belongs in `DOCUMENTLESS_ROUTES`
 in `localizedLinks.ts`.
 
