@@ -786,6 +786,14 @@ const ar = {
     wasThisHelpful: 'هل كانت هذه المقالة مفيدة؟',
     helpfulYes: 'نعم',
     helpfulNo: 'لا',
+    categories: {
+      'getting-started': 'البدء',
+      account: 'الحساب',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: 'المصادقة وتسجيل الدخول',
+    },
+    articleUnavailable: 'تعذّر تحميل هذه المقالة. يُرجى المحاولة مرة أخرى.',
   },
   academy: {
     title: 'الأكاديمية',

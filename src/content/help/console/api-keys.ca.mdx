@@ -1,0 +1,50 @@
+---
+title: Gestiona les claus d’API
+description: Crea, desa i substitueix les credencials externes d’una aplicació de Console.
+category: console
+order: 2
+audience: developer
+updated: 2026-12-16
+tags: [api, keys, security]
+---
+
+Obre l’aplicació a [Oxy Console](https://console.oxy.so/apps) i selecciona **Credencials**. Una clau d’API de màquina és un únic testimoni secret. Una credencial de servei extern té un identificador de client i un secret.
+
+## Crea una credencial
+
+<Steps>
+  <Step title="Tria un producte d’API">
+    Marca **Productes d’API externs** i desa els productes que necessita l’aplicació.
+  </Step>
+  <Step title="Tria Create credential">
+    Posa un nom a la credencial, tria’n el tipus i l’entorn, i selecciona només els àmbits que necessita la integració.
+  </Step>
+  <Step title="Desa el secret">
+    Copia el secret quan aparegui. Desa’l al gestor de secrets del teu servidor. Console no el tornarà a mostrar.
+  </Step>
+</Steps>
+
+## Fes servir una credencial de servei
+
+Aquest exemple de servidor fa servir una credencial de tipus **Servei extern**. Assigna a `OXY_API_KEY` l’identificador de client i a `OXY_API_SECRET` el secret.
+
+```ts
+import { OxyServer } from '@oxy.so/core/server'
+
+const oxy = new OxyServer({
+  baseURL: 'https://api.oxy.so',
+  serviceAuth: { apiKey: process.env.OXY_API_KEY!, apiSecret: process.env.OXY_API_SECRET! },
+})
+
+const token = await oxy.serviceToken()
+```
+
+Per a altres tipus de credencial, consulta la [documentació per a desenvolupadors](/developers/docs/core/).
+
+## Rota o revoca
+
+Comprova quins desplegaments depenen d’una credencial abans de rotar-la. Desa la substituta quan aparegui i actualitza cada desplegament. La revocació desactiva la credencial de manera permanent.
+
+<Callout type="danger" title="Mantén els secrets al servidor">
+  Mantén els secrets fora de les aplicacions client, dels repositoris públics i dels registres.
+</Callout>

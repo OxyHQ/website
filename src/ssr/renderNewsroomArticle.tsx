@@ -38,6 +38,20 @@ export function renderNewsroomBody(
   );
 }
 
+/**
+ * A help article's Markdown as static HTML, with its links in the language of
+ * the address the article is served at. The build and the edge render a CMS help
+ * article's prose with this one function.
+ */
+export function renderHelpMarkdown(markdown: string, locale: Locale = DEFAULT_LOCALE): string {
+  const address = locale === DEFAULT_LOCALE ? '/help/' : `/${locale}/help/`;
+  return renderToStaticMarkup(
+    <MemoryRouter initialEntries={[address]}>
+      <ArticleMarkdown content={markdown} />
+    </MemoryRouter>,
+  );
+}
+
 /** Serialize route-specific JSON-LD with the same escaping as the client. */
 export function renderStructuredData(data: Record<string, unknown>): string {
   return `<script type="application/ld+json">${serializeStructuredData(data)}</script>`;

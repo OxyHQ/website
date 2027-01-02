@@ -7,7 +7,11 @@ import { ARTICLE_BLOCK } from '../slices/articleBlock';
 import { useTranslation } from '../../lib/i18n';
 import { Link } from '../../lib/navigation';
 import { apiFetch } from '../../api/client';
-import { loadHelpByCategory, type HelpEntry } from '../../content/help-loader';
+import { useHelpCmsCards } from '../../api/hooks';
+import { SUPPORT_EMAIL } from '../../lib/support';
+import { helpCmsCategoryId, helpCmsPath } from '../../lib/helpCms';
+import type { HelpCategoryId } from '../../lib/helpCategories';
+import { loadHelpByCategory } from '../../content/help-loader';
 
 type StoredVote = { token: string; helpful?: boolean };
 function savedVote(key: string): StoredVote {
@@ -27,16 +31,39 @@ function savedVote(key: string): StoredVote {
   return { token: crypto.randomUUID() };
 }
 
-export default function HelpArticleFooter({ entry }: { entry: HelpEntry }) {
+interface Props {
+  /** The article's slug: a path in the repository or one CMS segment. */
+  slug: string;
+  /** The language the article is written in, which is what a vote is about. */
+  locale: string;
+  category: HelpCategoryId | null;
+}
+
+/** Votes, related articles and the way to reach the team, for either kind of article. */
+export default function HelpArticleFooter({ slug, locale: articleLocale, category }: Props) {
   const { t, locale } = useTranslation();
-  const key = `oxy:help-feedback:${entry.locale}:${entry.slug}`;
+  const key = `oxy:help-feedback:${articleLocale}:${slug}`;
   const [vote, setVote] = useState(() => savedVote(key));
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   const busy = useRef(false);
-  const related = loadHelpByCategory(entry.frontmatter.category, locale).filter(
-    (article) => article.slug !== entry.slug,
-  );
+  const cms = useHelpCmsCards().data ?? [];
+  const related = [
+    ...(category ? loadHelpByCategory(category, locale) : [])
+      .filter((article) => article.slug !== slug)
+      .map((article) => ({
+        slug: article.slug,
+        title: article.frontmatter.title,
+        href: `${article.locale === 'en' ? '' : `/${article.locale}`}/help/${article.slug}/`,
+      })),
+    ...cms
+      .filter((article) => article.slug !== slug && helpCmsCategoryId(article) === category)
+      .map((article) => ({
+        slug: article.slug,
+        title: article.title,
+        href: helpCmsPath(article.slug, article.translatedLocales?.includes(locale) ? locale : ''),
+      })),
+  ];
 
   async function submit(helpful: boolean) {
     if (busy.current || vote.helpful === helpful) return;
@@ -57,8 +84,8 @@ export default function HelpArticleFooter({ entry }: { entry: HelpEntry }) {
         method: 'POST',
         signal: controller.signal,
         body: JSON.stringify({
-          slug: entry.slug,
-          locale: entry.locale,
+          slug,
+          locale: articleLocale,
           token: vote.token,
           helpful,
         }),
@@ -141,10 +168,10 @@ export default function HelpArticleFooter({ entry }: { entry: HelpEntry }) {
             {related.map((article) => (
               <li key={article.slug}>
                 <Link
-                  to={`${article.locale === 'en' ? '' : `/${article.locale}`}/help/${article.slug}/`}
+                  to={article.href}
                   className="block py-4 text-body-1 underline-offset-4 hover:underline"
                 >
-                  {article.frontmatter.title}
+                  {article.title}
                 </Link>
               </li>
             ))}
@@ -153,7 +180,19 @@ export default function HelpArticleFooter({ entry }: { entry: HelpEntry }) {
       )}
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
         <p className="text-body-1">{t('help.contactCta')}</p>
-        <Button href="/help/">{t('help.contactCtaButton')}</Button>
+        <div className="flex flex-col items-start gap-2 sm:items-end">
+          <Button href="/help/">{t('help.contactCtaButton')}</Button>
+          {/* The address is printed, not only linked: reachable by a person in
+              any language and without a mail client (EU DSA, consumer law). */}
+          <a
+            href={`mailto:${SUPPORT_EMAIL}`}
+            dir="ltr"
+            data-support-email
+            className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+          >
+            {SUPPORT_EMAIL}
+          </a>
+        </div>
       </div>
     </div>
   );

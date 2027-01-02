@@ -807,6 +807,14 @@ const fr = {
     wasThisHelpful: 'Cet article vous a-t-il été utile ?',
     helpfulYes: 'Oui',
     helpfulNo: 'Non',
+    categories: {
+      'getting-started': 'Premiers pas',
+      account: 'Compte',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: 'Authentification et connexion',
+    },
+    articleUnavailable: 'Impossible de charger cet article. Veuillez réessayer.',
   },
   academy: {
     title: 'Académie',

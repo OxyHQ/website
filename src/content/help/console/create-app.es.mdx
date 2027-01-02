@@ -1,0 +1,32 @@
+---
+title: Crea una aplicación de desarrollador
+description: Registra un proyecto en Oxy Console y elige el tipo de credencial adecuado.
+category: console
+order: 1
+audience: developer
+featured: true
+updated: 2026-12-16
+tags: [console, apps, oauth]
+---
+
+Una aplicación de [Oxy Console](https://console.oxy.so/apps) agrupa las credenciales, el acceso del equipo y el uso de un proyecto.
+
+## Registra una aplicación
+
+<Steps>
+  <Step title="Elige Crear aplicación">
+    Inicia sesión en Console, abre la lista de aplicaciones y elige **Crear aplicación**. Si no tienes acceso, consúltalo con el propietario de la cuenta o con un administrador.
+  </Step>
+  <Step title="Introduce los datos de tu aplicación">
+    Elige un nombre reconocible. Cuando crees la aplicación, abre **General** para añadir un logotipo, enlaces legales y las URL de redirección de OAuth.
+  </Step>
+  <Step title="Elige tu integración">
+    Usa **Credenciales** para registrar un cliente OAuth o configurar el acceso externo a la API desde un servidor.
+  </Step>
+</Steps>
+
+## ¿Qué credencial necesito?
+
+Una aplicación de navegador o móvil usa un cliente OAuth público. Un cliente OAuth confidencial se ejecuta en un servidor que puede guardar un secreto. Para el acceso entre servidores, comprueba qué productos de API están disponibles para tu aplicación antes de crear una credencial de servicio o una clave de API.
+
+<NextPrev next={{ href: '/help/console/api-keys/', title: 'Gestiona las claves de API' }} />
