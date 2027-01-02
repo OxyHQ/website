@@ -53,7 +53,8 @@ describe('localizeHref', () => {
     expect(localizeHref('/transparency/manifesto/', 'es')).toBe('/transparency/manifesto/');
     // FairCoin is written in Spanish and Catalan, not in the rest.
     expect(localizeHref('/faircoin/wallet/', 'ca')).toBe('/ca/faircoin/wallet/');
-    expect(localizeHref('/faircoin/buy/', 'ca')).toBe('/faircoin/buy/');
+    expect(localizeHref('/faircoin/buy/', 'ca')).toBe('/ca/faircoin/buy/');
+    expect(localizeHref('/faircoin/unwrap/', 'ca')).toBe('/faircoin/unwrap/');
   });
 
   test('prose that names this site in full is localized too', () => {
@@ -79,7 +80,8 @@ describe('localizeHref', () => {
   test("FairCoin apex paths keep FairCoin's own language set", () => {
     expect(localizeHref('/wallet/', 'es', { faircoinApex: true })).toBe('/es/wallet/');
     expect(localizeHref('/bridge/', 'es', { faircoinApex: true })).toBe('/es/bridge/');
-    expect(localizeHref('/buy/', 'es', { faircoinApex: true })).toBe('/buy/');
+    expect(localizeHref('/buy/', 'es', { faircoinApex: true })).toBe('/es/buy/');
+    expect(localizeHref('/unwrap/', 'es', { faircoinApex: true })).toBe('/unwrap/');
   });
 
   test("Mention links go to Mention in the reader's language", () => {

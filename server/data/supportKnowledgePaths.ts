@@ -140,7 +140,9 @@ export const FAIRCOIN_TRANSLATION_LOCALES: readonly string[] = ['es', 'ca'];
 export const FAIRCOIN_TRANSLATED_PAGES: readonly string[] = [
   '/',
   '/wallet',
+  '/buy',
   '/bridge',
+  '/bridge/deposit',
   '/participate',
   '/pilot',
 ];

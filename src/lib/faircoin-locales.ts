@@ -13,9 +13,10 @@ export const FAIRCOIN_TRANSLATION_LOCALES = ['es', 'ca'] as const;
 export type FaircoinTranslationLocale = (typeof FAIRCOIN_TRANSLATION_LOCALES)[number];
 
 /** Pages with copy in every language above, as fairco.in addresses them. */
-const TRANSLATED_PAGES: readonly string[] = [
+export const FAIRCOIN_TRANSLATED_PAGES: readonly string[] = [
   '/',
   '/wallet',
+  '/buy',
   '/bridge',
   '/bridge/deposit',
   '/participate',
@@ -29,7 +30,7 @@ export function faircoinApexPath(path: string): string {
 
 export function hasFaircoinTranslation(path: string, locale?: string): boolean {
   return (
-    TRANSLATED_PAGES.includes(faircoinApexPath(path)) &&
+    FAIRCOIN_TRANSLATED_PAGES.includes(faircoinApexPath(path)) &&
     (locale === undefined ||
       locale === DEFAULT_LOCALE ||
       FAIRCOIN_TRANSLATION_LOCALES.some((code) => code === locale))

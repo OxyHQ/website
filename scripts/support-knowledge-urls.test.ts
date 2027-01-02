@@ -7,6 +7,7 @@ import { CORE_PRODUCTS } from '../server/data/supportKnowledgeCore.generated';
 import {
   COMPANY_DOCUMENT_PATHS,
   CONSOLIDATED_PRODUCT_PATHS,
+  FAIRCOIN_TRANSLATED_PAGES,
   FAIRCOIN_TRANSLATION_LOCALES,
   isTranslatedRoute,
   LEGAL_PREFIX,
@@ -21,7 +22,10 @@ import {
 } from '../server/data/supportKnowledgePaths';
 import { KNOWLEDGE_LOCALES } from '../server/services/supportKnowledgeText';
 import { CONSOLIDATED_APP_PATHS } from '../src/data/consolidatedApps';
-import { FAIRCOIN_TRANSLATION_LOCALES as SITE_FAIRCOIN_LOCALES } from '../src/lib/faircoin-locales';
+import {
+  FAIRCOIN_TRANSLATED_PAGES as SITE_FAIRCOIN_PAGES,
+  FAIRCOIN_TRANSLATION_LOCALES as SITE_FAIRCOIN_LOCALES,
+} from '../src/lib/faircoin-locales';
 import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
 import {
   hasLocalizedVariants,
@@ -164,6 +168,7 @@ describe('the languages a page is served in', () => {
     expect([...LEGAL_TRANSLATION_LOCALES]).toEqual([...SITE_LEGAL_LOCALES]);
     expect([...TRANSLATED_LEGAL_SLUGS]).toEqual([...SITE_TRANSLATED_LEGAL]);
     expect([...FAIRCOIN_TRANSLATION_LOCALES]).toEqual([...SITE_FAIRCOIN_LOCALES]);
+    expect([...FAIRCOIN_TRANSLATED_PAGES]).toEqual([...SITE_FAIRCOIN_PAGES]);
     expect([...KNOWLEDGE_LOCALES].sort()).toEqual([...SUPPORTED_LOCALES].sort());
   });
 
@@ -182,6 +187,7 @@ describe('the languages a page is served in', () => {
       '/transparency/legal/unknown',
       '/faircoin/buy',
       '/faircoin/bridge',
+      '/faircoin/bridge/deposit',
       '/faircoin/participate',
       '/faircoin/pilot',
       '/faircoin/unwrap',
