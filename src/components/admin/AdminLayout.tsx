@@ -158,14 +158,13 @@ export default function AdminLayout({
   }, []);
 
   const activeSectionId = pathname.split('/admin/')[1]?.split('/')[0] ?? 'settings';
-  const support = useMemo(() => ({ ...SUPPORT_SECTION, label: supportLabel }), [supportLabel]);
-  const supportItems = useMemo(() => toNavItems([support]), [support]);
-  const activeSection = [...ALL_SECTIONS, support].find(
+  const activeSection = [...ALL_SECTIONS, { ...SUPPORT_SECTION, label: supportLabel }].find(
     (section) => section.id === activeSectionId,
   );
 
-  const sidebar = useMemo<Omit<SidebarProps, 'mobile' | 'onClose'>>(
-    () => ({
+  const sidebar = useMemo<Omit<SidebarProps, 'mobile' | 'onClose'>>(() => {
+    const supportItems = toNavItems([{ ...SUPPORT_SECTION, label: supportLabel }]);
+    return {
       variant: 'panel',
       surface: 'docked',
       size: 'sm',
@@ -195,19 +194,18 @@ export default function AdminLayout({
         href: '/admin/settings',
         accessibilityLabel: 'Oxy Admin home',
       },
-    }),
-    [
-      activeSectionId,
-      collapsed,
-      navigate,
-      openAccountDialog,
-      setCollapsed,
-      supportItems,
-      supportOnly,
-      user?.avatar,
-      user?.username,
-    ],
-  );
+    };
+  }, [
+    activeSectionId,
+    collapsed,
+    navigate,
+    openAccountDialog,
+    setCollapsed,
+    supportLabel,
+    supportOnly,
+    user?.avatar,
+    user?.username,
+  ]);
 
   return (
     <AppShell
