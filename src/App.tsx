@@ -29,7 +29,7 @@ import { setPlatformStatsOxyServices } from './api/platformStatsStore';
 import { isFairCoinHost } from './lib/host';
 import { marketingCanvasClass, siteLayout } from './lib/marketingCanvas';
 import ErrorBoundary from './components/ErrorBoundary';
-import IntercomMessenger from './components/integrations/IntercomMessenger';
+import SupportMessenger from './components/integrations/SupportMessenger';
 import NewsroomRouteFallback from './components/newsroom/NewsroomRouteFallback';
 import { queryClient } from './api/queryClient';
 import { loadNewsroomPage, loadNewsroomPostPage } from './lib/route-preload';
@@ -584,7 +584,7 @@ function AppProviders({ ssrStyles }: AppContentProps) {
           <OxyProvider baseURL={OXY_API} clientId={OXY_CLIENT_ID}>
             <AppSetup>
               <ScrollToTop />
-              <IntercomMessenger />
+              <SupportMessenger />
               <Suspense
                 fallback={
                   <div
