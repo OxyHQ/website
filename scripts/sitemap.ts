@@ -15,6 +15,13 @@
  *
  * Generating from the prerender's own list makes both impossible: a URL is in
  * the sitemap if and only if a document was written for it.
+ *
+ * The one exception is the Newsroom. Its articles are CMS data that changes
+ * between deploys, and the edge already renders a post the build never saw, so a
+ * sitemap frozen at build time listed every article published since as missing.
+ * `sitemap-newsroom.xml` is therefore written per request from the CMS by
+ * `functions/sitemap-newsroom.xml.ts` (`scripts/newsroom-sitemap.ts` decides its
+ * content), and the build leaves the Newsroom out of `sitemap-pages.xml`.
  */
 
 import { buildLocalizedSeoUrl } from '../src/lib/seoUrl';
@@ -69,20 +76,41 @@ function escapeXml(value: string): string {
  * thousands of URLs that move on their own schedule, so they have their own.
  */
 export const SITEMAP_CHILDREN = [
-  { file: 'sitemap-pages.xml', includes: (path: string) => !isDocsPath(path) },
+  {
+    file: 'sitemap-pages.xml',
+    includes: (path: string) => !isDocsPath(path) && !isNewsroomPath(path),
+  },
   { file: 'sitemap-docs.xml', includes: isDocsPath },
+] as const;
+
+/**
+ * The child the edge writes at request time, so the build never emits it and
+ * its `<lastmod>` in the index cannot be known here: each URL inside carries its
+ * own, and an index date frozen at build time would be the lie this child exists
+ * to remove.
+ */
+export const LIVE_SITEMAP_CHILDREN = [
+  { file: 'sitemap-newsroom.xml', includes: isNewsroomPath },
 ] as const;
 
 function isDocsPath(path: string): boolean {
   return path.startsWith('/developers/docs/');
 }
 
-/** Each child's `lastmod` is that of the newest URL inside it. */
+/** The Newsroom listing and every article under it. */
+export function isNewsroomPath(path: string): boolean {
+  return path === '/newsroom' || path.startsWith('/newsroom/');
+}
+
+/**
+ * Each built child's `lastmod` is that of the newest URL inside it. The live
+ * children are listed after them without one.
+ */
 export function buildSitemapIndexXml(
   children: readonly { file: string; entries: readonly SitemapEntry[] }[],
   siteUrl: string,
 ): string {
-  const nodes = children.map(({ file, entries }) => {
+  const built = children.map(({ file, entries }) => {
     const newest = entries
       .map((entry) => entry.lastmod)
       .filter((lastmod): lastmod is string => Boolean(lastmod))
@@ -91,6 +119,10 @@ export function buildSitemapIndexXml(
     const lastmod = newest ? `\n    <lastmod>${newest}</lastmod>` : '';
     return `  <sitemap>\n    <loc>${escapeXml(`${siteUrl}/${file}`)}</loc>${lastmod}\n  </sitemap>`;
   });
+  const live = LIVE_SITEMAP_CHILDREN.map(
+    ({ file }) => `  <sitemap>\n    <loc>${escapeXml(`${siteUrl}/${file}`)}</loc>\n  </sitemap>`,
+  );
+  const nodes = [...built, ...live];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
