@@ -14,8 +14,9 @@ import { useTranslation } from '../../../lib/i18n';
 import { Link } from '../../../lib/navigation';
 import { useCopyToClipboard } from '../../../lib/useCopyToClipboard';
 import { WFAIR_ADDRESS, WFAIR_DECIMALS } from '../../../lib/wfair-contract';
-import { useFairCoinHref } from '../copy';
+import { useFairCoinCopy, useFairCoinHref, type FairCoinCopy } from '../copy';
 import BridgeStory from './BridgeStory';
+import DepositMinimum from './DepositMinimum';
 import './bridge.css';
 
 const palette = {
@@ -38,6 +39,7 @@ function ExternalLink({ href, children }: { href: string; children: string }) {
 }
 
 function CopyButton({ value, label }: { value: string; label: string }) {
+  const { bridge } = useFairCoinCopy();
   const { copied, copy } = useCopyToClipboard();
   const Icon = copied ? RiCheckLine : RiFileCopyLine;
   return (
@@ -45,7 +47,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
       className="bridge-copy"
       type="button"
       onClick={() => void copy(value)}
-      aria-label={copied ? 'Copied' : label}
+      aria-label={copied ? bridge.copied : label}
     >
       <Icon width={19} height={19} fill="currentColor" aria-hidden />
     </button>
@@ -54,19 +56,17 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 
 function ReserveSnapshot() {
   const { locale } = useTranslation();
+  const { bridge } = useFairCoinCopy();
   const { data, isPending, isFetching, isError, refetch } = useBridgeReserves();
   return (
     <section id="reserves" className="faircoin-editorial-dark bridge-reserves text-foreground">
       <div className="bridge-split container">
         <div>
-          <h2 className="bridge-heading text-section">Bridge reserves</h2>
-          <p className="text-body-lg text-muted-foreground">
-            The operator holds FAIR in custody. Compare the balance it reports with the supply of
-            WFAIR on Base at the same point in time.
-          </p>
+          <h2 className="bridge-heading text-section">{bridge.reservesTitle}</h2>
+          <p className="text-body-lg text-muted-foreground">{bridge.reservesBody}</p>
           <div className="bridge-links">
-            <ExternalLink href={origin + reserves}>Snapshot data</ExternalLink>
-            <ExternalLink href={`${FAIRCOIN_EXPLORER_URL}/bridge`}>Explorer</ExternalLink>
+            <ExternalLink href={origin + reserves}>{bridge.snapshotData}</ExternalLink>
+            <ExternalLink href={`${FAIRCOIN_EXPLORER_URL}/bridge`}>{bridge.explorer}</ExternalLink>
           </div>
         </div>
         <div>
@@ -74,16 +74,16 @@ function ReserveSnapshot() {
             <>
               <dl className="bridge-balances">
                 <div>
-                  <dt>FAIR in custody</dt>
+                  <dt>{bridge.custody}</dt>
                   <dd>{formatBridgeAmount(data.fairCustodySats, 8, locale)}</dd>
                 </div>
                 <div>
-                  <dt>WFAIR on Base</dt>
+                  <dt>{bridge.supply}</dt>
                   <dd>{formatBridgeAmount(data.wfairSupplyWei, WFAIR_DECIMALS, locale)}</dd>
                 </div>
               </dl>
               <p className="text-sm text-muted-foreground">
-                Snapshot from{' '}
+                {bridge.snapshotFrom}{' '}
                 <time dateTime={data.snapshotAt}>
                   {new Intl.DateTimeFormat(locale, {
                     dateStyle: 'long',
@@ -92,18 +92,14 @@ function ReserveSnapshot() {
                   }).format(new Date(data.snapshotAt))}{' '}
                   UTC
                 </time>
-                {isError && ' · Could not refresh'}
+                {isError && ` · ${bridge.refreshFailed}`}
               </p>
-              {!data.pegHealthy && (
-                <p role="alert">
-                  The operator flagged a problem with backing at the time of this snapshot.
-                </p>
-              )}
+              {!data.pegHealthy && <p role="alert">{bridge.pegAlert}</p>}
             </>
           ) : (
             <div>
               <p role="status" className="text-intro">
-                {isPending ? 'Checking the last snapshot…' : 'Reserve figures are unavailable.'}
+                {isPending ? bridge.checking : bridge.unavailable}
               </p>
               {!isPending && (
                 <button
@@ -112,7 +108,7 @@ function ReserveSnapshot() {
                   disabled={isFetching}
                   onClick={() => void refetch()}
                 >
-                  {isFetching ? 'Checking…' : 'Try again'}
+                  {isFetching ? bridge.retrying : bridge.retry}
                 </button>
               )}
             </div>
@@ -123,60 +119,39 @@ function ReserveSnapshot() {
   );
 }
 
+type EndpointKey = keyof FairCoinCopy['bridge']['endpoints'];
+
 type Endpoint = {
-  title: string;
+  key: EndpointKey;
   path: string;
-  description: string;
   body?: Record<string, string>;
+  /** The anchor `#deposit` opens, and where the minimum is stated. */
   id?: string;
 };
 
 const endpoints: readonly Endpoint[] = [
+  { key: 'health', path: '/health' },
+  { key: 'reserves', path: reserves },
   {
-    title: 'Check service status',
-    path: '/health',
-    description: 'Check whether the bridge service is responding.',
-  },
-  {
-    title: 'Read the reserve snapshot',
-    path: reserves,
-    description:
-      'Read the last recorded supply, custody balance and timestamp. The service returns 503 before the first snapshot.',
-  },
-  {
+    key: 'deposit',
     id: 'deposit',
-    title: 'Request a deposit address',
     path: '/api/bridge/deposit/intent',
-    description:
-      'Request a deposit address for a Base recipient. Use the returned ID to follow the deposit.',
     body: { baseAddress: '0x…' },
   },
+  { key: 'depositStatus', path: '/api/bridge/deposit/status/:id' },
+  { key: 'withdrawalStatus', path: '/api/bridge/withdrawal/status/:burnTxHash' },
   {
-    title: 'Track a deposit',
-    path: '/api/bridge/deposit/status/:id',
-    description: 'Look up a deposit by its intent ID.',
-  },
-  {
-    title: 'Track a withdrawal',
-    path: '/api/bridge/withdrawal/status/:burnTxHash',
-    description: 'Track the FairCoin payout using the transaction hash of a WFAIR burn on Base.',
-  },
-  {
-    title: 'Create a purchase order',
+    key: 'buyQuote',
     path: '/api/buy/quote',
-    description:
-      'Create a purchase order and get payment instructions for the requested amount of FAIR.',
     body: { fairAmount: '10', paymentCurrency: 'USDC_BASE', fairDestinationAddress: 'F…' },
   },
-  {
-    title: 'Look up a purchase',
-    path: '/api/buy/status/:id',
-    description: 'Check the progress of a purchase using its order ID.',
-  },
+  { key: 'buyStatus', path: '/api/buy/status/:id' },
 ];
 
 function EndpointRow({ endpoint }: { endpoint: Endpoint }) {
-  const { id, path, description, body } = endpoint;
+  const { bridge } = useFairCoinCopy();
+  const { id, path, body } = endpoint;
+  const { title, description } = bridge.endpoints[endpoint.key];
   const url = origin + path;
   const curl = body
     ? [
@@ -194,46 +169,47 @@ function EndpointRow({ endpoint }: { endpoint: Endpoint }) {
       className="bridge-endpoint"
     >
       <summary>
-        <span>{endpoint.title}</span>
+        <span>{title}</span>
         <RiAddLine width={22} height={22} fill="currentColor" aria-hidden />
       </summary>
       <div id={id} className="pb-6">
         <p className="mb-4 text-muted-foreground">{description}</p>
+        {id === 'deposit' && <DepositMinimum />}
         <p dir="ltr" className="flex items-baseline gap-3 text-sm [overflow-wrap:anywhere]">
           <span className="text-primary font-semibold">{body ? 'POST' : 'GET'}</span>
           <code>{path}</code>
         </p>
         <div className="bridge-code">
           <code dir="ltr">{curl}</code>
-          <CopyButton label={`Copy curl command for ${path}`} value={curl} />
+          <CopyButton label={`${bridge.copyCurl} ${path}`} value={curl} />
         </div>
-        {!body && !path.includes(':') && <ExternalLink href={url}>Open response</ExternalLink>}
+        {!body && !path.includes(':') && (
+          <ExternalLink href={url}>{bridge.openResponse}</ExternalLink>
+        )}
       </div>
     </details>
   );
 }
 
 function DeveloperReference() {
+  const { bridge } = useFairCoinCopy();
   return (
     <section id="api" className="bridge-api">
       <div className="bridge-split container">
         <div>
-          <h2 className="bridge-heading text-section">Bridge API</h2>
-          <p className="text-body-lg text-muted-foreground">
-            Choose a request to see the cURL example. Replace the addresses and IDs before you run
-            it.
-          </p>
+          <h2 className="bridge-heading text-section">{bridge.apiTitle}</h2>
+          <p className="text-body-lg text-muted-foreground">{bridge.apiBody}</p>
           <div className="bridge-links">
-            <ExternalLink href={source}>Source code</ExternalLink>
+            <ExternalLink href={source}>{bridge.sourceCode}</ExternalLink>
             <a href="#deposit" className="bridge-link">
-              Deposit API{' '}
+              {bridge.depositApi}{' '}
               <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
             </a>
           </div>
         </div>
         <div className="bridge-reference">
           {endpoints.map((endpoint) => (
-            <EndpointRow key={endpoint.path} endpoint={endpoint} />
+            <EndpointRow key={endpoint.key} endpoint={endpoint} />
           ))}
         </div>
       </div>
@@ -243,6 +219,7 @@ function DeveloperReference() {
 
 export default function BridgeContent() {
   const page = useSceneAnchor<HTMLDivElement>();
+  const { bridge } = useFairCoinCopy();
   const href = useFairCoinHref();
   return (
     <div ref={page} className="faircoin-bridge font-sans text-foreground" style={palette}>
@@ -251,25 +228,22 @@ export default function BridgeContent() {
       <section className="bridge-contract" id="contract">
         <div className="bridge-split container">
           <div>
-            <h2 className="bridge-heading text-section">WFAIR on Base</h2>
-            <p className="text-body-lg text-muted-foreground">
-              Check the token address before using WFAIR. The bridge is custodial and experimental.
-              It has not been independently audited.
-            </p>
+            <h2 className="bridge-heading text-section">{bridge.contractTitle}</h2>
+            <p className="text-body-lg text-muted-foreground">{bridge.contractBody}</p>
           </div>
           <div>
-            <h3 className="font-medium text-intro">Contract address</h3>
+            <h3 className="font-medium text-intro">{bridge.contractAddress}</h3>
             <div className="bridge-code">
               <code dir="ltr">{WFAIR_ADDRESS}</code>
-              <CopyButton value={WFAIR_ADDRESS} label="Copy WFAIR contract address" />
+              <CopyButton value={WFAIR_ADDRESS} label={bridge.copyContract} />
             </div>
             <div className="bridge-links">
-              <ExternalLink href={contract}>BaseScan</ExternalLink>
-              <ExternalLink href="/tokenlist.json">Token list</ExternalLink>
+              <ExternalLink href={contract}>{bridge.baseScan}</ExternalLink>
+              <ExternalLink href="/tokenlist.json">{bridge.tokenList}</ExternalLink>
               <ExternalLink
                 href={`https://app.uniswap.org/swap?outputCurrency=${WFAIR_ADDRESS}&chain=base`}
               >
-                Trade on Uniswap
+                {bridge.uniswap}
               </ExternalLink>
             </div>
           </div>
@@ -278,18 +252,19 @@ export default function BridgeContent() {
       <DeveloperReference />
       <div id="explore" className="bridge-ending faircoin-editorial-dark text-foreground">
         <FairCoinSculpture pose="signature" className="bridge-signature" />
-        <h2 className="bridge-heading text-page">More from FairCoin</h2>
+        <h2 className="bridge-heading text-page">{bridge.moreTitle}</h2>
         <div className="bridge-links">
           <Link to={href('/')} className="bridge-button">
-            Explore FairCoin
+            {bridge.exploreFairCoin}
             <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
           </Link>
           <Link to={href('/wallet/')} className="bridge-link">
-            Get FAIRWallet
+            {bridge.getWallet}
             <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
           </Link>
           <Link className="bridge-link" to={href('/buy/')}>
-            Buy FairCoin <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
+            {bridge.buyFairCoin}{' '}
+            <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
           </Link>
         </div>
       </div>

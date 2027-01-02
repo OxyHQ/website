@@ -13,7 +13,7 @@
 }
 .bridge-story {
   --bridge-top: var(--site-header-height);
-  --copy-height: max(45svh, calc(var(--bridge-top) + 19rem));
+  --copy-height: max(45svh, calc(var(--bridge-top) + 25rem));
   display: grid;
   isolation: isolate;
 }
@@ -79,7 +79,7 @@ body:has(.site-banner) .bridge-story {
 }
 @media (max-width: 39.99rem) {
   .bridge-story {
-    --copy-height: max(45svh, calc(var(--bridge-top) + 18rem));
+    --copy-height: max(45svh, calc(var(--bridge-top) + 24rem));
   }
   .bridge-chapter .text-page {
     font-size: var(--text-heading-lg-fluid);
@@ -271,4 +271,40 @@ body:has(.site-banner) .bridge-story {
   .bridge-chapter a[href^="#"]:hover svg {
     transform: translateY(3px);
   }
+}
+.bridge-minimum {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: min(100%, 42ch);
+  margin-block: var(--oxy-heading-gap) var(--oxy-action-gap);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bridge-rule);
+  border-inline-start: 4px solid var(--bridge-forest);
+  border-radius: 0.75rem;
+  background: var(--bridge-paper);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  text-align: start;
+}
+.bridge-minimum > svg {
+  flex-shrink: 0;
+  margin-block-start: 0.125rem;
+  color: var(--bridge-forest);
+}
+.bridge-minimum strong {
+  display: block;
+  font-weight: 600;
+}
+.bridge-chapter .bridge-minimum p,
+.bridge-minimum p {
+  margin: 0.25rem 0 0;
+  max-width: none;
+  color: var(--foreground);
+  text-wrap: pretty;
+}
+.bridge-api .bridge-minimum {
+  width: min(100%, 48ch);
+  margin-block: 0 1rem;
 }

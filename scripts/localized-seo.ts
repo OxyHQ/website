@@ -53,6 +53,8 @@ export function localizedSeoCopy(
   if (path === '/faircoin') return { title: seo.landingTitle, description: seo.landingDescription };
   if (path === '/faircoin/wallet')
     return { title: seo.walletTitle, description: seo.walletDescription };
+  if (path === '/faircoin/bridge')
+    return { title: seo.bridgeTitle, description: seo.bridgeDescription };
   const keys = COPY_KEYS[path];
   if (!keys) return null;
   const read = (key: string): string => {
