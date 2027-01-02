@@ -28,7 +28,7 @@ bun run validate:agents-md   # AGENTS.md byte budget
 ## Map
 
 - `src/` SPA; `server/` API and MCP; `server/db/schema/` one file per domain; `scripts/` prerender, pagefind, docs and changelog sync, OG images.
-- `docs/` procedures and design notes: [`agent-rules.md`](docs/agent-rules.md) (the full reasoned rules), [`SEARCH-INDEXING.md`](docs/SEARCH-INDEXING.md), [`MCP.md`](docs/MCP.md), [`brand-system.md`](docs/brand-system.md).
+- `docs/` procedures and design notes: [`agent-rules.md`](docs/agent-rules.md) (the full reasoned rules), [`SEARCH-INDEXING.md`](docs/SEARCH-INDEXING.md), [`MCP.md`](docs/MCP.md), [`SUPPORT-KNOWLEDGE.md`](docs/SUPPORT-KNOWLEDGE.md) (the support assistant's feed), [`brand-system.md`](docs/brand-system.md).
 
 ## Conventions that differ from defaults
 
