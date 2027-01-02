@@ -112,8 +112,7 @@ export default function ReposAdmin() {
     <div>
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Repositories</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             GitHub repositories the site tracks. <span className="font-medium">Sync</span> pulls
             releases into the changelog. <span className="font-medium">Board</span> lists the repo's
             feature-request issues at /features and allows votes on them.{' '}

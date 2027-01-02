@@ -147,8 +147,7 @@ export default function SeoAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">SEO</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         Per-route page metadata for each brand. The brand default applies to any route without its
         own entry.
       </p>
@@ -172,7 +171,7 @@ export default function SeoAdmin() {
 
       {error && <p className="mt-4 text-sm text-error-text">{error}</p>}
 
-      <div className="mt-6 rounded-xl border border-border p-4">
+      <div className="mt-6 rounded-md border border-border/40 p-4">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-medium text-foreground">Brand default</h3>
           <span className="rounded bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
@@ -224,7 +223,7 @@ export default function SeoAdmin() {
           return (
             <div
               key={row.savedPath || `new-${idx}`}
-              className="rounded-xl border border-border p-4"
+              className="rounded-md border border-border/40 p-4"
             >
               <div className="flex flex-col gap-4">
                 <AdminField

@@ -43,8 +43,7 @@ export default function SiteSettingsAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">Site Settings</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         Global site metadata and banner configuration.
       </p>
 
@@ -73,7 +72,7 @@ export default function SiteSettingsAdmin() {
             accept="image/*"
           />
 
-          <div className="mt-4 rounded-xl border border-border p-4">
+          <div className="mt-4 rounded-md border border-border/40 p-4">
             <h3 className="text-sm font-medium text-foreground">Banner</h3>
             <div className="mt-3 flex flex-col gap-3">
               <AdminField

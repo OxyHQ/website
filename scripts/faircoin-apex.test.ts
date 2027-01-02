@@ -39,6 +39,9 @@ test('the oxy.so address of every FairCoin page reaches its fairco.in URL in one
     ['/es/faircoin/wallet/', '/es/wallet/'],
     ['/ca/faircoin/pilot/', '/ca/pilot/'],
     ['/es/faircoin/bridge/', '/es/bridge/'],
+    ['/faircoin/bridge/deposit/', '/bridge/deposit/'],
+    ['/es/faircoin/bridge/deposit', '/es/bridge/deposit/'],
+    ['/ca/faircoin/bridge/deposit/', '/ca/bridge/deposit/'],
     ['/ca/faircoin/bridge', '/ca/bridge/'],
     ['/es/faircoin/participate', '/es/participate/'],
     // A page with no copy in the language goes to the English one directly:
@@ -90,6 +93,8 @@ test('assets under /faircoin/ and oxy.so itself are not redirected', async () =>
   }
   expect(faircoinLegacyTarget('/faircoin/wallet/friends.webp')).toBeNull();
   expect(faircoinLegacyTarget('/faircoin/buy/extra/')).toBeNull();
+  expect(faircoinLegacyTarget('/faircoin/bridge/deposit/extra/')).toBeNull();
+  expect(faircoinLegacyTarget('/faircoin/bridge/other/')).toBeNull();
 });
 
 test('apex paths map to the document the build writes for them', () => {
@@ -97,6 +102,9 @@ test('apex paths map to the document the build writes for them', () => {
   expect(faircoinAppDocument('/', 'es')).toBe('/es/faircoin/');
   expect(faircoinAppDocument('/buy')).toBe('/faircoin/buy/');
   expect(faircoinAppDocument('/bridge/')).toBe('/faircoin/bridge/');
+  expect(faircoinAppDocument('/bridge/deposit/')).toBe('/faircoin/bridge/deposit/');
+  expect(faircoinAppDocument('/bridge/deposit', 'ca')).toBe('/ca/faircoin/bridge/deposit/');
+  expect(faircoinAppDocument('/bridge/other/')).toBeNull();
   expect(faircoinAppDocument('/unwrap')).toBe('/faircoin/unwrap/');
   expect(faircoinAppDocument('/wallet', 'ca')).toBe('/ca/faircoin/wallet/');
   // `redeem` is an alias the app resolves; it has no document.
@@ -104,7 +112,7 @@ test('apex paths map to the document the build writes for them', () => {
   expect(faircoinAppDocument('/company')).toBeNull();
 });
 
-for (const page of ['buy', 'bridge', 'unwrap'] as const) {
+for (const page of ['buy', 'bridge', 'bridge/deposit', 'unwrap'] as const) {
   test(`fairco.in/${page}/ serves its prerendered document with its own metadata and canonical`, async () => {
     const seo = FAIRCOIN_APP_SEO[page];
     const { head } = renderSEO(seo);
@@ -146,11 +154,12 @@ test('the buy, bridge and unwrap pages are unique and named as asked', () => {
   expect(FAIRCOIN_APP_SEO.buy.description).toContain('USDC on Base');
   expect(FAIRCOIN_APP_SEO.buy.description).not.toMatch(/\b(ETH|BTC|bitcoin|card|Apple|Google)\b/i);
   // Buy and unwrap have no translated copy, so a translated route must not exist;
-  // the bridge is written in Spanish and Catalan, so its routes do.
+  // the bridge and its deposit page are written in Spanish and Catalan, so their routes do.
+  const translated = [FAIRCOIN_APP_SEO.bridge, FAIRCOIN_APP_SEO['bridge/deposit']];
   for (const locale of ['es', 'ca']) {
     for (const page of pages) {
       expect(hasLocalizedVariants(page.canonicalPath, locale)).toBe(
-        page === FAIRCOIN_APP_SEO.bridge,
+        translated.some((entry) => entry === page),
       );
     }
   }

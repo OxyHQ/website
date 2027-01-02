@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useCallback, useMemo, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useNavigate } from '../../lib/navigation';
 import { useAuth, useOxy } from '@oxy.so/services/ui/client';
-import { AppShell, AppShellMenuButton } from '@oxy.so/bloom/app-shell';
+import { AppShell } from '@oxy.so/bloom/app-shell';
 import { PageHeader } from '@oxy.so/bloom/page-header';
-import type { SidebarNavItem } from '@oxy.so/bloom/sidebar';
+import { Screen, ScreenScrollView } from '@oxy.so/bloom/screen';
+import type { SidebarNavItem, SidebarProps } from '@oxy.so/bloom/sidebar';
 import { RiSettings4Line } from '@oxy.so/bloom/icons/RiSettings4Line';
 import { RiSearchLine } from '@oxy.so/bloom/icons/RiSearchLine';
 import { RiSparklingLine } from '@oxy.so/bloom/icons/RiSparklingLine';
@@ -87,39 +88,137 @@ const SECONDARY_ITEMS: SidebarNavItem[] = [
   { key: 'back-to-site', label: 'Back to site', icon: RiArrowLeftLine, href: '/' },
 ];
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+/**
+ * From this window width up the sidebar sits beside the page; below it, it is a
+ * drawer. The same breakpoint as Nilo's shell (`SIDEBAR_IN_FLOW_FROM`), so the
+ * two Oxy workspaces change shape at the same width.
+ */
+const SIDEBAR_IN_FLOW_FROM = 768;
+
+const COLLAPSED_STORAGE_KEY = 'oxy:admin:sidebar-collapsed';
+
+/** A remembered convenience only: storage can be blocked, and the admin works without it. */
+function readCollapsed(): boolean {
+  try {
+    return window.localStorage.getItem(COLLAPSED_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeCollapsed(collapsed: boolean): void {
+  try {
+    window.localStorage.setItem(COLLAPSED_STORAGE_KEY, collapsed ? '1' : '0');
+  } catch {
+    // Not remembered; the state still holds for this visit.
+  }
+}
+
+/**
+ * The reading measure of an admin page, inside the body's own inset. Forms and
+ * lists here are editing surfaces, so the column stays narrower than the window
+ * on a wide screen instead of stretching every field across it.
+ */
+const CONTENT_MAX_WIDTH_CLASS = 'mx-auto w-full max-w-[56rem]';
+
+export default function AdminLayout() {
   const { user } = useAuth();
   const { openAccountDialog } = useOxy();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  // /admin is never prerendered, so the first render can read the remembered
+  // choice directly.
+  const [collapsed, setCollapsedState] = useState(() =>
+    typeof window === 'undefined' ? false : readCollapsed(),
+  );
+  const setCollapsed = useCallback((next: boolean) => {
+    setCollapsedState(next);
+    writeCollapsed(next);
+  }, []);
 
   const activeSectionId = pathname.split('/admin/')[1]?.split('/')[0] ?? 'settings';
   const activeSection = ALL_SECTIONS.find((section) => section.id === activeSectionId);
 
+  const sidebar = useMemo<Omit<SidebarProps, 'mobile' | 'onClose'>>(
+    () => ({
+      variant: 'panel',
+      surface: 'docked',
+      size: 'sm',
+      showSearch: false,
+      showThemeToggle: false,
+      collapsed,
+      onCollapsedChange: setCollapsed,
+      accessibilityLabel: 'Admin navigation',
+      collapseLabel: 'Collapse sidebar',
+      expandLabel: 'Expand sidebar',
+      items: PRIMARY_ITEMS,
+      secondaryItems: SECONDARY_ITEMS,
+      selected: activeSectionId,
+      onNavigate: (item) => {
+        if (!item.href) return;
+        // On a phone the sidebar is a drawer: choosing where to go puts it away.
+        setDrawerOpen(false);
+        navigate(item.href);
+      },
+      account: {
+        name: user?.username ? `@${user.username}` : 'Admin',
+        avatar: { source: user?.avatar ?? undefined, color: 'neutral' },
+        onManage: () => openAccountDialog(),
+      },
+      logo: {
+        wordmark: 'Oxy Admin',
+        href: '/admin/settings',
+        accessibilityLabel: 'Oxy Admin home',
+      },
+    }),
+    [
+      activeSectionId,
+      collapsed,
+      navigate,
+      openAccountDialog,
+      setCollapsed,
+      user?.avatar,
+      user?.username,
+    ],
+  );
+
   return (
     <AppShell
-      scroll="document"
-      navFrom="lg"
-      contentMaxWidth={896}
-      sidebar={{
-        items: PRIMARY_ITEMS,
-        secondaryItems: SECONDARY_ITEMS,
-        selected: activeSectionId,
-        onNavigate: (item) => {
-          if (item.href) navigate(item.href);
-        },
-        account: {
-          name: user?.username ? `@${user.username}` : 'Admin',
-          avatar: { source: user?.avatar ?? undefined, color: 'neutral' },
-          onManage: () => openAccountDialog(),
-        },
-        logo: { wordmark: 'Oxy Admin' },
-      }}
-      header={
-        <PageHeader title={activeSection?.label ?? 'Admin'} leading={<AppShellMenuButton />} />
-      }
+      layout="workspace"
+      presentation="continuous"
+      panels
+      safeArea
+      navFrom={SIDEBAR_IN_FLOW_FROM}
+      drawerSwipe
+      drawerOpen={drawerOpen}
+      onDrawerOpenChange={setDrawerOpen}
+      drawerOpenLabel="Open navigation"
+      drawerCloseLabel="Close navigation"
+      sidebar={sidebar}
     >
-      {children}
+      <Screen
+        scroll="auto"
+        kind="collection"
+        header={
+          <PageHeader
+            presentation="bar"
+            border="always"
+            // The shell already pads the route below the status bar.
+            safeArea={false}
+            onBack={null}
+            title={activeSection?.label ?? 'Admin'}
+          />
+        }
+      >
+        <ScreenScrollView>
+          <div className="px-4 py-4 md:px-8 md:py-6">
+            <div className={CONTENT_MAX_WIDTH_CLASS}>
+              <Outlet />
+            </div>
+          </div>
+        </ScreenScrollView>
+      </Screen>
     </AppShell>
   );
 }

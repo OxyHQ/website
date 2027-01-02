@@ -5,7 +5,6 @@ import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { Link } from '../../../lib/navigation';
 import { useFairCoinCopy, useFairCoinHref } from '../copy';
-import DepositMinimum from './DepositMinimum';
 import BridgeLandscape from './BridgeLandscape';
 
 export default function BridgeStory() {
@@ -50,7 +49,6 @@ export default function BridgeStory() {
           <div className="faircoin-type-group">
             <h2 className="bridge-heading text-page">{bridge.depositTitle}</h2>
             <p>{bridge.depositBody}</p>
-            <DepositMinimum />
             <a href="#arrival" className="bridge-button">
               {bridge.wayBackCta}{' '}
               <RiArrowDownLine width={18} height={18} fill="currentColor" aria-hidden />

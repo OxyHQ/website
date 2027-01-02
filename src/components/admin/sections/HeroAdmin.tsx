@@ -55,8 +55,7 @@ export default function HeroAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">Hero</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         Homepage hero section: the headline, and the ambient video and poster that play in the panel
         below it.
       </p>
@@ -70,7 +69,7 @@ export default function HeroAdmin() {
           placeholder="Use a newline (Enter) for visual line breaks"
         />
 
-        <div className="rounded-xl border border-border p-4">
+        <div className="rounded-md border border-border/40 p-4">
           <h3 className="text-sm font-medium text-foreground">Background media</h3>
           <p className="mt-1 text-xs text-muted-foreground">
             Upload or pick from the media library. WebM and MP4 are both served so browsers get the

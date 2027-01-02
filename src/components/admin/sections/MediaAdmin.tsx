@@ -200,8 +200,7 @@ export default function MediaAdmin() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Media Library</h2>
+      <div className="flex items-center justify-end">
         <Button appearance="solid" tone="accent" onPress={() => setShowUpload(true)}>
           <span>Upload</span>
         </Button>
