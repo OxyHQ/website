@@ -57,6 +57,7 @@ import mediaRouter from './routes/media.js';
 import referralsRouter from './routes/referrals.js';
 import adminAccessRouter from './routes/adminAccess.js';
 import salesRouter from './routes/sales.js';
+import supportKnowledgeRouter from './routes/supportKnowledge.js';
 import createFaircoinApplicationsRouter from './routes/faircoinApplications.js';
 import { createFaircoinBridgeRouter } from './routes/faircoinBridge.js';
 
@@ -204,6 +205,9 @@ export function createApp(options: AppOptions): express.Express {
 
   // Sales and private-evaluation requests from /contact/sales.
   app.use('/api/sales-inquiries', salesRouter);
+
+  // The public, read-only knowledge feed Gemies' support assistant indexes.
+  app.use('/api/support/knowledge', supportKnowledgeRouter);
 
   // Sitemap: generated at build time into `dist/sitemap.xml` by
   // `scripts/prerender.ts`, from the exact route list it renders, except the

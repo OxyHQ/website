@@ -21,7 +21,7 @@
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
     "typecheck": "tsc -b",
-    "test": "bun test scripts/faircoin-unwrap-connect.test.ts scripts/website-session-transport.test.ts scripts/website-workload-transport.test.ts scripts/trademark.test.ts scripts/support.test.ts scripts/admin-support.test.ts scripts/admin-support-i18n.test.ts && bun run test:server",
+    "test": "bun test scripts/faircoin-unwrap-connect.test.ts scripts/website-session-transport.test.ts scripts/website-workload-transport.test.ts scripts/trademark.test.ts scripts/support.test.ts scripts/support-knowledge-core.test.ts scripts/support-knowledge-urls.test.ts && bun run test:server",
     "check": "bun run validate:agents-md && bun run validate:bun-pin && bun run validate:reviewed-image && bun run validate:merge-queue && bun run doctor:oxy && bun run lint && bun run validate:secrets && bun run typecheck && bun run db:check-locks && bun run validate:bloom-catalog && bun run validate:bloom-live-scope && bun run test",
     "test:brand:browser": "bun scripts/brand-experience.browser.test.ts",
     "test:transparency:browser": "bun scripts/transparency.browser.test.ts",
