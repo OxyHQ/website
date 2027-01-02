@@ -182,11 +182,13 @@ const ca: FairCoinCopy = {
     custody: 'FAIR en custòdia',
     supply: 'WFAIR a Base',
     snapshotFrom: 'Instantània del',
-    refreshFailed: 'No s’ha pogut actualitzar',
+    staleNotice:
+      'Desactualitzat: la darrera actualització ha fallat, així que aquestes són les darreres xifres que vam rebre.',
     pegAlert:
       'L’operador va assenyalar un problema amb la cobertura en el moment d’aquesta instantània.',
     checking: 'Consultant l’última instantània…',
-    unavailable: 'Les xifres de reserves no estan disponibles.',
+    unavailable:
+      'Les xifres de reserves no estan disponibles ara mateix. Continuem comprovant-ho i les mostrarem tan bon punt el pont respongui.',
     retry: 'Torna-ho a provar',
     retrying: 'Consultant…',
     contractTitle: 'WFAIR a Base',

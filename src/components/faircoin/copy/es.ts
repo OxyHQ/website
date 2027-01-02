@@ -182,10 +182,12 @@ const es: FairCoinCopy = {
     custody: 'FAIR en custodia',
     supply: 'WFAIR en Base',
     snapshotFrom: 'Instantánea del',
-    refreshFailed: 'No se pudo actualizar',
+    staleNotice:
+      'Desactualizado: la última actualización falló, así que estas son las últimas cifras que recibimos.',
     pegAlert: 'El operador señaló un problema con la cobertura en el momento de esta instantánea.',
     checking: 'Consultando la última instantánea…',
-    unavailable: 'Las cifras de reservas no están disponibles.',
+    unavailable:
+      'Las cifras de reservas no están disponibles ahora mismo. Seguimos comprobando y las mostraremos en cuanto el puente responda.',
     retry: 'Reintentar',
     retrying: 'Consultando…',
     contractTitle: 'WFAIR en Base',

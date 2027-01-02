@@ -65,17 +65,28 @@ describe('FairCoin reserve snapshots', () => {
   });
 });
 
-test('reads through the website API and distinguishes missing captures from errors', async () => {
+test('reads through the website API and throws, rather than returning nothing, when there is no usable reading', async () => {
   const controller = new AbortController();
   const request = spyOn(client, 'apiFetch')
     .mockResolvedValueOnce(snapshot)
     .mockRejectedValueOnce(new Error('No snapshot', { cause: { status: 503 } }))
-    .mockRejectedValueOnce(new Error('Gateway error', { cause: { status: 502 } }));
+    .mockRejectedValueOnce(new Error('Gateway error', { cause: { status: 502 } }))
+    .mockResolvedValueOnce({ ...snapshot, stale: true, checkedAt: '2027-01-02T07:17:00.000Z' })
+    .mockResolvedValueOnce({ ...snapshot, fairCustodySats: '0' });
   try {
-    expect((await fetchBridgeReserves(controller.signal))?.snapshotAt).toBe(snapshot.at);
+    expect(await fetchBridgeReserves(controller.signal)).toMatchObject({
+      snapshotAt: snapshot.at,
+      stale: false,
+    });
     expect(request.mock.calls[0]?.[0]).toBe('/faircoin/bridge/reserves');
-    expect(await fetchBridgeReserves(controller.signal)).toBeNull();
+    // A query that throws keeps the reading it already holds; returning null would replace it.
+    await expect(fetchBridgeReserves(controller.signal)).rejects.toThrow('No snapshot');
     await expect(fetchBridgeReserves(controller.signal)).rejects.toThrow('Gateway error');
+    expect(await fetchBridgeReserves(controller.signal)).toMatchObject({
+      stale: true,
+      checkedAt: '2027-01-02T07:17:00.000Z',
+    });
+    await expect(fetchBridgeReserves(controller.signal)).rejects.toThrow('Unusable');
     controller.abort();
     expect(request.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
   } finally {
