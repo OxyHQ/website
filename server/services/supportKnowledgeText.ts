@@ -93,6 +93,20 @@ function jsonBlockText(body: string): string {
 }
 
 /**
+ * Applies a removal until nothing is left to remove. One pass of a tag or comment strip can
+ * assemble a new one from what surrounds it (`<scr<!-- -->ipt>`), so the only complete removal is
+ * the fixed point.
+ */
+function removeRepeatedly(text: string, pattern: RegExp): string {
+  let current = text;
+  for (;;) {
+    const next = current.replace(pattern, '');
+    if (next === current) return current;
+    current = next;
+  }
+}
+
+/**
  * Markdown or MDX to plain text: no front matter, imports, JSX tags, HTML,
  * fences, link targets or emphasis marks, paragraphs kept apart by a blank line.
  * The words stay; the syntax goes.
@@ -105,7 +119,8 @@ export function toPlainText(source: string): string {
   // MDX module statements.
   text = text.replace(/^(?:import|export)\s.*$/gm, '');
   // Comments, in both syntaxes.
-  text = text.replace(/<!--[\s\S]*?-->/g, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+  text = removeRepeatedly(text, /<!--[\s\S]*?-->/g);
+  text = removeRepeatedly(text, /\{\/\*[\s\S]*?\*\/\}/g);
 
   // Fenced blocks: the site's `article-*` blocks carry JSON prose; a code fence keeps its lines.
   text = text.replace(/^(`{3,}|~{3,})([^\n]*)\n([\s\S]*?)\n\1[ \t]*$/gm, (_all, _f, info, body) =>
@@ -119,7 +134,7 @@ export function toPlainText(source: string): string {
   });
   text = text.replace(/<\/[A-Z][\w.]*\s*>/g, '\n');
   // Plain HTML: keep the words, drop the tags (and what script or style hold).
-  text = text.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+  text = removeRepeatedly(text, /<(script|style)\b[\s\S]*?<\/\1>/gi);
   // The block ends of HTML are where its paragraphs were.
   text = text.replace(/<br\s*\/?>/gi, '\n');
   text = text.replace(/<\/(?:p|div|li|tr|h[1-6]|ul|ol|table|blockquote|section)>/gi, '\n\n');

@@ -8,6 +8,21 @@ import {
   toPlainText,
 } from './supportKnowledgeText.js';
 
+describe('toPlainText, markup that rebuilds itself', () => {
+  test('removes a comment or a script assembled from the pieces a first removal leaves', () => {
+    const nestedComment = toPlainText('before <!<!-- x -->-- hidden --> after');
+    expect(nestedComment).not.toContain('<!--');
+    expect(nestedComment).not.toContain('-->');
+    const nestedScript = toPlainText(
+      'a <scr<script>x</script>ipt>alert(1)</scr<script>y</script>ipt> b',
+    );
+    expect(nestedScript.toLowerCase()).not.toContain('<script');
+    expect(nestedScript.toLowerCase()).not.toContain('alert(1)');
+    expect(nestedScript).toContain('a');
+    expect(nestedScript).toContain('b');
+  });
+});
+
 describe('toPlainText', () => {
   test('keeps the words and drops Markdown syntax', () => {
     const text = toPlainText(
