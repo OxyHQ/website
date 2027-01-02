@@ -11,7 +11,7 @@
  * Step transitions slide horizontally via `StepTransition`. `useEffect` is
  * avoided — transitions derive from wagmi/react-query state shape.
  */
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
 import { useCopyToClipboard } from '../../../lib/useCopyToClipboard';
 import { stringToBytes, formatUnits, parseUnits, toHex } from 'viem';
 import { base } from 'wagmi/chains';
@@ -42,6 +42,8 @@ import StepTransition from '../app/StepTransition';
 import SuccessCheckmark from '../app/SuccessCheckmark';
 import { satsToFair, shortIdentifier } from '../app/format';
 import { isValidFairAddress } from '../buy/validate';
+import { FAIRWALLET_WEB_URL } from '../../../lib/faircoin-links';
+import { NO_BROWSER_WALLET_MESSAGE, describeConnectError } from './connect-error';
 import { useFaircoinWithdrawalStatus } from '../../../hooks/use-faircoin-withdrawal';
 import type { WithdrawalStatus, WithdrawalStatusResponse } from '../../../api/faircoin-withdrawal';
 import {
@@ -53,7 +55,7 @@ import {
 
 const FAIR_EXPLORER_BASE = 'https://explorer.fairco.in';
 const BASESCAN_BASE = 'https://basescan.org';
-const FAIRWALLET_RELEASES_URL = 'https://github.com/FairCoinOfficial/FAIRWallet/releases';
+const BROWSER_WALLET_INSTALL_URL = 'https://metamask.io/download/';
 
 const COPY_FLASH_MS = 1_500;
 
@@ -174,15 +176,32 @@ export default function UnwrapApp() {
 
 // ── Step 1 — connect ─────────────────────────────────────────────────────
 
+const noopSubscribe = () => () => {};
+const hasInjectedProvider = () =>
+  typeof window !== 'undefined' && Boolean((window as { ethereum?: unknown }).ethereum);
+
+/** Whether an EIP-1193 provider is injected into this page (false while prerendering). */
+function useHasInjectedWallet(): boolean {
+  return useSyncExternalStore(noopSubscribe, hasInjectedProvider, () => false);
+}
+
 function ConnectStep() {
   const { connectors, connect, isPending: isConnecting, error: connectError } = useConnect();
   const [chosen, setChosen] = useState<string | null>(null);
+  const [missingWallet, setMissingWallet] = useState(false);
+  const hasInjectedWallet = useHasInjectedWallet();
+  const connectMessage = missingWallet
+    ? NO_BROWSER_WALLET_MESSAGE
+    : connectError
+      ? describeConnectError(connectError)
+      : null;
 
   return (
     <div className="flex flex-col gap-3">
       <p className="text-center text-sm text-muted-foreground">Choose a wallet to continue</p>
       {connectors.map((connector) => {
         const isThisPending = isConnecting && chosen === connector.uid;
+        const unavailable = connector.id === 'injected' && !hasInjectedWallet;
         return (
           <button
             key={connector.uid}
@@ -190,9 +209,16 @@ function ConnectStep() {
             disabled={isConnecting}
             onClick={() => {
               setChosen(connector.uid);
+              // The generic injected connector needs `window.ethereum`. Check
+              // again at click time: a wallet can finish injecting after render.
+              if (connector.id === 'injected' && !hasInjectedProvider()) {
+                setMissingWallet(true);
+                return;
+              }
+              setMissingWallet(false);
               connect({ connector, chainId: base.id });
             }}
-            className="flex h-14 items-center justify-between rounded-2xl border border-border bg-background/60 px-4 text-left transition-all duration-150 hover:border-primary/50 hover:bg-background disabled:cursor-not-allowed disabled:opacity-60"
+            className={`flex h-14 items-center justify-between rounded-2xl border border-border bg-background/60 px-4 text-left transition-all duration-150 hover:border-primary/50 hover:bg-background disabled:cursor-not-allowed disabled:opacity-60 ${unavailable ? 'opacity-70' : ''}`}
           >
             <span className="flex items-center gap-3">
               <span
@@ -206,7 +232,7 @@ function ConnectStep() {
                   {connectorLabel(connector.name, connector.id)}
                 </span>
                 <span className="text-body-xs text-muted-foreground">
-                  {connectorHint(connector.id)}
+                  {unavailable ? 'Not detected in this browser' : connectorHint(connector.id)}
                 </span>
               </span>
             </span>
@@ -223,15 +249,29 @@ function ConnectStep() {
         );
       })}
 
-      {connectError ? (
-        <div className="flex items-start gap-2 rounded-xl border border-error/40 bg-error-subtle px-3 py-2.5 text-xs text-error-text">
+      {connectMessage ? (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl border border-error/40 bg-error-subtle px-3 py-2.5 text-xs text-error-text"
+        >
           <span aria-hidden="true" className="inline-flex mt-0.5 shrink-0">
             <RiAlertLine width={14} height={14} fill="currentColor" />
           </span>
           <span>
-            {connectError.message.length > 0
-              ? connectError.message
-              : 'Could not connect to wallet.'}
+            {connectMessage}
+            {connectMessage === NO_BROWSER_WALLET_MESSAGE ? (
+              <>
+                {' '}
+                <a
+                  href={BROWSER_WALLET_INSTALL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline underline-offset-2"
+                >
+                  Get a browser wallet
+                </a>
+              </>
+            ) : null}
           </span>
         </div>
       ) : null}
@@ -502,18 +542,18 @@ function RedeemStep({ address, onBurnConfirmed }: RedeemStepProps) {
             type="text"
             autoComplete="off"
             spellCheck={false}
-            placeholder="FErMgtiwoX4zrmUi5MHY7iZ2qij32ckdDg"
+            placeholder="Your FairCoin address"
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
             onBlur={() => setTouched((t) => ({ ...t, destination: true }))}
-            className="w-full bg-transparent font-mono text-body-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
+            className="min-w-0 w-full truncate bg-transparent font-mono text-body-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
           />
         </div>
         <div className="mt-2 flex items-center justify-between gap-2 text-body-xs text-muted-foreground">
           <span>
             No wallet?{' '}
             <a
-              href={FAIRWALLET_RELEASES_URL}
+              href={FAIRWALLET_WEB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground underline-offset-4 hover:underline"

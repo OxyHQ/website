@@ -124,14 +124,11 @@ try {
       }
     }
     const download = page.locator('[data-wallet-hero]').getByRole('link', {
-      name: 'Download FAIRWallet',
+      name: 'Open FAIRWallet',
       exact: true,
     });
     assert(await download.isVisible());
-    assert.equal(
-      await download.getAttribute('href'),
-      'https://github.com/FairCoinOfficial/FAIRWallet/releases/latest',
-    );
+    assert.equal(await download.getAttribute('href'), 'https://wallet.fairco.in/');
     const contrast = await download.evaluate((el) => {
       const { color, backgroundColor } = getComputedStyle(el);
       return { color, backgroundColor };

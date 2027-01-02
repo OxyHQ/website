@@ -92,7 +92,7 @@ const en = {
     tagline: 'Send and receive FairCoin with your own keys.',
     quickTitle: 'Your wallet, on your device.',
     keys: 'Your keys stay on this device. Keep your recovery phrase somewhere only you can access.',
-    note: 'Available for Android, macOS, Windows and Linux. Network fees apply. The app screens and balances shown here are examples.',
+    note: 'Use FAIRWallet in your browser today. Apps for Android, macOS, Windows and Linux are not published yet, and the source is public on GitHub. Network fees apply. The app screens and balances shown here are examples.',
     features: {
       send: {
         title: 'Send directly',
@@ -139,8 +139,8 @@ const en = {
         'A network fee applies to on-chain transactions. Review the fee shown by FAIRWallet before confirming your payment.',
       ],
       [
-        'Where can I download FAIRWallet?',
-        'Get the latest release using the download button on this page. Android, macOS, Windows and Linux packages are available on GitHub. Check the release notes for the supported version and architecture.',
+        'Where can I use FAIRWallet?',
+        'Open the web wallet at wallet.fairco.in with the button on this page. Apps for Android, macOS, Windows and Linux have no published release yet, so there is nothing to download from GitHub or an app store today. The source code is public if you want to build it yourself.',
       ],
       [
         'Can I send FairCoin to someone who doesn’t use FAIRWallet?',
@@ -157,8 +157,8 @@ const en = {
       buy: { label: 'Get FairCoin for your next payment', cta: 'Get FairCoin' },
       bridge: { label: 'Move between FairCoin and Base', cta: 'Explore the bridge' },
     },
-    getWallet: 'Get FAIRWallet',
-    download: 'Download FAIRWallet',
+    getWallet: 'Open FAIRWallet',
+    download: 'Open FAIRWallet',
   },
   chrome: {
     homeLabel: 'FairCoin homepage',

@@ -89,7 +89,7 @@ const es: FairCoinCopy = {
     tagline: 'Envía y recibe FairCoin con tus propias claves.',
     quickTitle: 'Tu monedero, en tu dispositivo.',
     keys: 'Tus claves se quedan en tu dispositivo. Guarda la frase de recuperación donde solo tú puedas acceder a ella.',
-    note: 'Disponible para Android, macOS, Windows y Linux. Se aplican comisiones de red. Las pantallas y los saldos son ejemplos.',
+    note: 'Usa FAIRWallet hoy en tu navegador. Las aplicaciones para Android, macOS, Windows y Linux aún no están publicadas, y el código fuente es público en GitHub. Se aplican comisiones de red. Las pantallas y los saldos son ejemplos.',
     features: {
       send: {
         title: 'Envía directamente',
@@ -136,8 +136,8 @@ const es: FairCoinCopy = {
         'Las transacciones en la cadena tienen una comisión de red. Revisa la comisión que muestra FAIRWallet antes de confirmar el pago.',
       ],
       [
-        '¿Dónde puedo descargar FAIRWallet?',
-        'Consigue la última versión con el botón de descarga de esta página. En GitHub hay paquetes para Android, macOS, Windows y Linux. Consulta las notas de la versión para ver la versión y la arquitectura compatibles.',
+        '¿Dónde puedo usar FAIRWallet?',
+        'Abre el monedero web en wallet.fairco.in con el botón de esta página. Las aplicaciones para Android, macOS, Windows y Linux aún no tienen una versión publicada, así que hoy no hay nada que descargar de GitHub ni de una tienda de aplicaciones. El código fuente es público si quieres compilarlo tú mismo.',
       ],
       [
         '¿Puedo enviar FairCoin a alguien que no usa FAIRWallet?',
@@ -154,8 +154,8 @@ const es: FairCoinCopy = {
       buy: { label: 'Consigue FairCoin para tu próximo pago', cta: 'Consigue FairCoin' },
       bridge: { label: 'Muévete entre FairCoin y Base', cta: 'Explora el puente' },
     },
-    getWallet: 'Consigue FAIRWallet',
-    download: 'Descargar FAIRWallet',
+    getWallet: 'Abre FAIRWallet',
+    download: 'Abre FAIRWallet',
   },
   chrome: {
     homeLabel: 'Página principal de FairCoin',

@@ -15,3 +15,10 @@ export function fc(path: string): string {
   if (path === '/' || path === '') return '/faircoin';
   return `/faircoin${path.startsWith('/') ? path : `/${path}`}`;
 }
+
+/**
+ * FAIRWallet's web wallet, the one place to use FAIRWallet today. The repo has
+ * no published GitHub release and no store listing yet, so `/releases` pages
+ * would be empty: point here until a release exists, then add its URL.
+ */
+export const FAIRWALLET_WEB_URL = 'https://wallet.fairco.in/';
