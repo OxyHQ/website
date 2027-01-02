@@ -28,6 +28,9 @@ const SPA_FALLBACK_PATTERNS: readonly RegExp[] = [
   /^\/referrals\/dashboard$/,
   // CMS- and GitHub-driven content, which can be published between deploys.
   /^\/newsroom\/[^/]+$/,
+  // The admin-only preview of a post that may not be public. The document is the
+  // shell, never content: the post is fetched with the admin's own session.
+  /^\/newsroom\/preview\/[^/]+$/,
   /^\/company\/careers\/[^/]+$/,
   /^\/apps\/[^/]+$/,
   /^\/features\/[^/]+\/[^/]+\/[^/]+$/,

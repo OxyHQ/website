@@ -28,6 +28,7 @@ import MediaPicker from '../MediaPicker';
 import { NEWSROOM_THEME_PRESETS } from '../../../lib/newsroom-theme';
 import OptionSelect from '../../ui/OptionSelect';
 import { AdminField } from '../AdminField';
+import NewsroomPreviewButton from '../NewsroomPreviewButton';
 
 type StatusFilter = NonNullable<NewsroomListParams['status']>;
 
@@ -303,7 +304,16 @@ export default function NewsroomAdmin() {
             <Button appearance="outline" tone="neutral" onPress={() => setEditing(null)}>
               Cancel
             </Button>
+            {editing._id && editing.slug && (
+              <NewsroomPreviewButton slug={editing.slug} appearance="outline" />
+            )}
           </div>
+          {editing._id && (
+            <p className="text-xs text-muted-foreground">
+              Preview opens the saved version in a new tab, visible only to site admins. Save first
+              to see your latest changes.
+            </p>
+          )}
         </div>
       </div>
     );
@@ -405,6 +415,7 @@ export default function NewsroomAdmin() {
             <div className="flex items-center gap-2">
               {isDefault ? (
                 <>
+                  <NewsroomPreviewButton slug={post.slug} />
                   <Button
                     appearance="subtle"
                     onPress={() => setEditing(stripProductsForEditing(post))}
