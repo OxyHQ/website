@@ -25,6 +25,11 @@ export function newsroomPostQueryKey(slug: string, locale: Locale) {
   return ['newsroom', slug, locale] as const;
 }
 
+/** Its own key, so a draft never lands in (or is read from) the public post's cache entry. */
+export function newsroomPreviewQueryKey(slug: string, locale: Locale) {
+  return ['newsroom-preview', slug, locale] as const;
+}
+
 export function newsroomRequestSignal(parent: AbortSignal): AbortSignal {
   const timeout = AbortSignal.timeout(NEWSROOM_REQUEST_TIMEOUT_MS);
   return AbortSignal.any([parent, timeout]);
@@ -44,6 +49,26 @@ export async function fetchNewsroomPost(
 
   return apiFetch<NewsroomPost>(`/newsroom/${encodeURIComponent(slug)}`, {
     locale,
+    signal: newsroomRequestSignal(signal),
+  });
+}
+
+/**
+ * A post in any status, for the admin-only preview. The server returns a
+ * non-published post to a signed-in site admin who asks with `preview=true`, and
+ * answers everyone else with the same 404 as a post that does not exist.
+ * `cache: 'no-store'` keeps the browser's HTTP cache out of it as well: the
+ * response is `private, no-store` already, and a draft must not outlive the
+ * request in any layer.
+ */
+export async function fetchNewsroomPostPreview(
+  slug: string,
+  locale: Locale,
+  signal: AbortSignal,
+): Promise<NewsroomPost> {
+  return apiFetch<NewsroomPost>(`/newsroom/${encodeURIComponent(slug)}?preview=true`, {
+    locale,
+    cache: 'no-store',
     signal: newsroomRequestSignal(signal),
   });
 }

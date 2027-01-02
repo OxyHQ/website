@@ -36,6 +36,8 @@ Allow: /
 # file duplicates of the homepage under a dozen URLs. The pages also send
 # `noindex`; this just saves the crawl.
 Disallow: /admin
+Disallow: /newsroom/preview/
+Disallow: /*/newsroom/preview/
 Disallow: /settings
 Disallow: /dashboard
 Disallow: /u/

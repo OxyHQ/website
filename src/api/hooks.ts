@@ -31,6 +31,8 @@ import {
   fetchNewsroomPost,
   type NewsroomListParams,
   newsroomPostQueryKey,
+  newsroomPreviewQueryKey,
+  fetchNewsroomPostPreview,
   newsroomPostsQueryKey,
   newsroomRequestSignal,
   prefetchNewsroomPost,
@@ -464,6 +466,29 @@ export function useNewsroomPost(slug: string) {
     select: normalizePostMedia,
     enabled: !!slug,
     staleTime: 5 * 60_000,
+    retry: shouldRetryNewsroomRequest,
+  });
+}
+
+/**
+ * A post in any status, for the admin-only preview page.
+ *
+ * `enabled` is the caller's proof that the server has confirmed the visitor is a
+ * site admin (`useAdminAccess`); nothing is requested before it, so a visitor
+ * who is not one never sends the request at all. The entry is dropped the moment
+ * nothing observes it (`gcTime: 0`) and is never served as fresh (`staleTime:
+ * 0`), so an unpublished post cannot linger in memory for whoever uses this tab
+ * next, and the editor always previews what is saved now.
+ */
+export function useNewsroomPostPreview(slug: string, enabled: boolean) {
+  const locale = useCurrentLocale();
+  return useQuery({
+    queryKey: newsroomPreviewQueryKey(slug, locale),
+    queryFn: ({ signal }) => fetchNewsroomPostPreview(slug, locale, signal),
+    select: normalizePostMedia,
+    enabled: enabled && !!slug,
+    staleTime: 0,
+    gcTime: 0,
     retry: shouldRetryNewsroomRequest,
   });
 }

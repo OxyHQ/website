@@ -18,6 +18,7 @@ import {
   withRenderedPostCache,
 } from './newsroom-document';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
+import { isNewsroomPreviewPath } from '../src/lib/newsroomPreview';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 import { lowercaseProfilePath } from '../src/lib/username';
@@ -245,6 +246,22 @@ const onRequest: PagesFunction = async (context) => {
       headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
       response = new Response(shell.body, { status: 200, statusText: 'OK', headers });
     }
+  }
+
+  // The admin-only Newsroom preview is the shell and nothing else: the post is
+  // fetched by the page with the admin's own session. It still never belongs in
+  // a shared cache or a search index, and it is not a post the edge renders
+  // (`matchNewsroomPostPath` does not match it), so it returns here, before the
+  // Newsroom lookup below can ask the API about it.
+  if (isNewsroomPreviewPath(url.pathname)) {
+    const headers = new Headers(response.headers);
+    headers.set('Cache-Control', 'private, no-store');
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   }
 
   // A Newsroom detail URL that reached the shell above has no document. That is
