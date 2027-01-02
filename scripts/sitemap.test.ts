@@ -123,3 +123,24 @@ describe('sitemap presentation', () => {
     expect(stylesheet).toContain('select="sitemap:sitemapindex/sitemap:sitemap"');
   });
 });
+
+describe('sitemap and the Newsroom preview', () => {
+  test('never lists a preview address, whoever supplies the entries', () => {
+    const xml = buildSitemapXml(
+      [
+        { path: '/newsroom/a-post', changefreq: 'monthly', priority: 0.7 },
+        { path: '/newsroom/preview/a-draft', changefreq: 'monthly', priority: 0.7 },
+        { path: '/es/newsroom/preview/a-draft/', changefreq: 'monthly', priority: 0.7 },
+      ],
+      {
+        siteUrl: 'https://oxy.so',
+        defaultLocale: 'en',
+        localeCodes: ['es'],
+        listTranslations: true,
+      },
+    );
+    expect(xml).toContain('/newsroom/a-post/');
+    expect(xml).not.toContain('preview');
+    expect(xml).not.toContain('a-draft');
+  });
+});

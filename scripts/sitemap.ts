@@ -26,6 +26,7 @@
 
 import { buildLocalizedSeoUrl } from '../src/lib/seoUrl';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
+import { isNewsroomPreviewPath } from '../src/lib/newsroomPreview';
 
 /** One canonical URL, as it will appear in the sitemap. */
 export interface SitemapEntry {
@@ -198,12 +199,19 @@ function buildUrlNode(entry: SitemapEntry, locale: string, opts: SitemapOptions)
 }
 
 export function buildSitemapXml(entries: readonly SitemapEntry[], opts: SitemapOptions): string {
-  const nodes = entries.flatMap((entry) =>
-    [
-      opts.defaultLocale,
-      ...(opts.listTranslations ? translatedCodes(entry.path, opts, entry.translatedLocales) : []),
-    ].map((locale) => buildUrlNode(entry, locale, opts)),
-  );
+  // A preview address is an admin's view of a post that may be a draft. Whatever
+  // builds the entries (the prerender's route list, or the CMS directly), it never
+  // reaches a sitemap.
+  const nodes = entries
+    .filter((entry) => !isNewsroomPreviewPath(entry.path))
+    .flatMap((entry) =>
+      [
+        opts.defaultLocale,
+        ...(opts.listTranslations
+          ? translatedCodes(entry.path, opts, entry.translatedLocales)
+          : []),
+      ].map((locale) => buildUrlNode(entry, locale, opts)),
+    );
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
