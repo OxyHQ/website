@@ -431,6 +431,7 @@ export function useNewsroomPosts<TPost extends NewsroomPostSummary = NewsroomPos
   if (params?.page) searchParams.set('page', String(params.page));
   if (params?.author) searchParams.set('author', params.author);
   if (params?.search) searchParams.set('search', params.search);
+  if (params?.status) searchParams.set('status', params.status);
   const qs = searchParams.toString();
 
   return useQuery({
