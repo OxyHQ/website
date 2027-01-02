@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useNavigate } from '../../lib/navigation';
 import { useAuth, useOxy } from '@oxy.so/services/ui/client';
@@ -29,6 +29,7 @@ import { RiChat3Line } from '@oxy.so/bloom/icons/RiChat3Line';
 import { RiLightbulbLine } from '@oxy.so/bloom/icons/RiLightbulbLine';
 import { RiMedalLine } from '@oxy.so/bloom/icons/RiMedalLine';
 import { RiUserAddLine } from '@oxy.so/bloom/icons/RiUserAddLine';
+import { RiInbox2Line } from '@oxy.so/bloom/icons/RiInbox2Line';
 import { RiArrowLeftLine } from '@oxy.so/bloom/icons/RiArrowLeftLine';
 
 interface AdminSection {
@@ -62,6 +63,9 @@ const PRIMARY_SECTIONS: AdminSection[] = [
   { id: 'locales', label: 'Locales', icon: RiTranslate2 },
 ];
 
+/** Gated by Gemies, not by this site's key: see `support/SupportAdmin.tsx`. */
+const SUPPORT_SECTION: AdminSection = { id: 'support', label: 'Support', icon: RiInbox2Line };
+
 const SECONDARY_SECTIONS: AdminSection[] = [
   { id: 'repos', label: 'Repositories', icon: RiGitMergeLine },
   { id: 'backup', label: 'Backup', icon: RiArchiveLine },
@@ -73,6 +77,15 @@ const SECONDARY_SECTIONS: AdminSection[] = [
 
 const ALL_SECTIONS = [...PRIMARY_SECTIONS, ...SECONDARY_SECTIONS];
 
+interface AdminLayoutProps {
+  /** What the page shows; the site's own sections are routes and leave it out. */
+  children?: ReactNode;
+  /** For somebody who answers customers but does not administer the site. */
+  supportOnly?: boolean;
+  /** The support section's name in its own language; the other sections are in English. */
+  supportLabel?: string;
+}
+
 function toNavItems(list: AdminSection[]): SidebarNavItem[] {
   return list.map((section) => ({
     key: section.id,
@@ -83,10 +96,13 @@ function toNavItems(list: AdminSection[]): SidebarNavItem[] {
 }
 
 const PRIMARY_ITEMS = toNavItems(PRIMARY_SECTIONS);
-const SECONDARY_ITEMS: SidebarNavItem[] = [
-  ...toNavItems(SECONDARY_SECTIONS),
-  { key: 'back-to-site', label: 'Back to site', icon: RiArrowLeftLine, href: '/' },
-];
+const BACK_TO_SITE: SidebarNavItem = {
+  key: 'back-to-site',
+  label: 'Back to site',
+  icon: RiArrowLeftLine,
+  href: '/',
+};
+const SECONDARY_ITEMS: SidebarNavItem[] = [...toNavItems(SECONDARY_SECTIONS), BACK_TO_SITE];
 
 /**
  * From this window width up the sidebar sits beside the page; below it, it is a
@@ -121,7 +137,11 @@ function writeCollapsed(collapsed: boolean): void {
  */
 const CONTENT_MAX_WIDTH_CLASS = 'mx-auto w-full max-w-[56rem]';
 
-export default function AdminLayout() {
+export default function AdminLayout({
+  children,
+  supportOnly = false,
+  supportLabel = SUPPORT_SECTION.label,
+}: AdminLayoutProps = {}) {
   const { user } = useAuth();
   const { openAccountDialog } = useOxy();
   const navigate = useNavigate();
@@ -138,10 +158,13 @@ export default function AdminLayout() {
   }, []);
 
   const activeSectionId = pathname.split('/admin/')[1]?.split('/')[0] ?? 'settings';
-  const activeSection = ALL_SECTIONS.find((section) => section.id === activeSectionId);
+  const activeSection = [...ALL_SECTIONS, { ...SUPPORT_SECTION, label: supportLabel }].find(
+    (section) => section.id === activeSectionId,
+  );
 
-  const sidebar = useMemo<Omit<SidebarProps, 'mobile' | 'onClose'>>(
-    () => ({
+  const sidebar = useMemo<Omit<SidebarProps, 'mobile' | 'onClose'>>(() => {
+    const supportItems = toNavItems([{ ...SUPPORT_SECTION, label: supportLabel }]);
+    return {
       variant: 'panel',
       surface: 'docked',
       size: 'sm',
@@ -152,8 +175,8 @@ export default function AdminLayout() {
       accessibilityLabel: 'Admin navigation',
       collapseLabel: 'Collapse sidebar',
       expandLabel: 'Expand sidebar',
-      items: PRIMARY_ITEMS,
-      secondaryItems: SECONDARY_ITEMS,
+      items: supportOnly ? supportItems : [...PRIMARY_ITEMS, ...supportItems],
+      secondaryItems: supportOnly ? [BACK_TO_SITE] : SECONDARY_ITEMS,
       selected: activeSectionId,
       onNavigate: (item) => {
         if (!item.href) return;
@@ -171,17 +194,18 @@ export default function AdminLayout() {
         href: '/admin/settings',
         accessibilityLabel: 'Oxy Admin home',
       },
-    }),
-    [
-      activeSectionId,
-      collapsed,
-      navigate,
-      openAccountDialog,
-      setCollapsed,
-      user?.avatar,
-      user?.username,
-    ],
-  );
+    };
+  }, [
+    activeSectionId,
+    collapsed,
+    navigate,
+    openAccountDialog,
+    setCollapsed,
+    supportLabel,
+    supportOnly,
+    user?.avatar,
+    user?.username,
+  ]);
 
   return (
     <AppShell
@@ -213,9 +237,7 @@ export default function AdminLayout() {
       >
         <ScreenScrollView>
           <div className="px-4 py-4 md:px-8 md:py-6">
-            <div className={CONTENT_MAX_WIDTH_CLASS}>
-              <Outlet />
-            </div>
+            <div className={CONTENT_MAX_WIDTH_CLASS}>{children ?? <Outlet />}</div>
           </div>
         </ScreenScrollView>
       </Screen>
