@@ -20,7 +20,13 @@ function hrefsOn(location: string, children: React.ReactNode): string[] {
 }
 
 function mentionHrefsOn(location: string, children: React.ReactNode): string[] {
-  return hrefsOn(location, children).filter((href) => href.includes('mention.org'));
+  return hrefsOn(location, children).filter((href) => {
+    try {
+      return new URL(href).hostname === 'mention.org';
+    } catch {
+      return false; // a root-relative link is not Mention's
+    }
+  });
 }
 
 function Raw({ href }: { href: string }) {
