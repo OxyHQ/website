@@ -73,7 +73,6 @@ try {
         json: feedbackFails ? { error: 'Unavailable' } : { ok: true },
       });
     }
-    if (url.origin !== origin) return route.abort();
     // An article written in the CMS, the way the API serves it; a draft and an
     // unknown slug are the same 404.
     if (url.pathname === '/api/help' && url.searchParams.get('brief') === 'true') {
@@ -85,6 +84,7 @@ try {
     if (/^\/api\/help\/[^/]+$/.test(url.pathname) && url.pathname !== '/api/help/feedback') {
       return route.fulfill({ status: 404, json: { error: 'Help article not found' } });
     }
+    if (url.origin !== origin) return route.abort();
     if (url.pathname.startsWith('/api/'))
       return route.fulfill({ status: 503, json: { error: 'Offline test' } });
     return route.continue();
