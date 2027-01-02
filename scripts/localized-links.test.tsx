@@ -78,7 +78,8 @@ describe('localizeHref', () => {
 
   test("FairCoin apex paths keep FairCoin's own language set", () => {
     expect(localizeHref('/wallet/', 'es', { faircoinApex: true })).toBe('/es/wallet/');
-    expect(localizeHref('/bridge/', 'es', { faircoinApex: true })).toBe('/bridge/');
+    expect(localizeHref('/bridge/', 'es', { faircoinApex: true })).toBe('/es/bridge/');
+    expect(localizeHref('/buy/', 'es', { faircoinApex: true })).toBe('/buy/');
   });
 
   test("Mention links go to Mention in the reader's language", () => {
