@@ -27,19 +27,47 @@ try {
     }
     await Bun.sleep(100);
   }
+  const CMS_ARTICLE = {
+    _id: 'a'.repeat(24),
+    slug: 'reset-password',
+    title: 'Reset your password',
+    summary: 'Set a new password for your Oxy account.',
+    content:
+      '## Steps\n\nOpen Security and choose a new password.\n\n## After that\n\nSign in again.',
+    category: { _id: 'b'.repeat(24), slug: 'account', name: 'Account' },
+    tags: [],
+    featured: false,
+    status: 'published',
+    publishedAt: '2026-12-20T10:00:00.000Z',
+    updatedAt: '2026-12-21T10:00:00.000Z',
+    translatedLocales: [],
+  };
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   let feedbackFails = false;
-  const feedbackRequests: { token: string; helpful: boolean }[] = [];
+  const feedbackRequests: { slug: string; locale: string; token: string; helpful: boolean }[] = [];
   // Cloudflare and Gemies, answered here: nothing leaves the test.
   const support = new SupportFixture();
   support.turnstile = 'hang';
   await routeSupport(context, origin, support, (route, url) => {
-    if (url.pathname !== '/api/help/feedback') return undefined;
-    feedbackRequests.push(route.request().postDataJSON());
-    return route.fulfill({
-      status: feedbackFails ? 503 : 200,
-      json: feedbackFails ? { error: 'Unavailable' } : { ok: true },
-    });
+    if (url.pathname === '/api/help/feedback') {
+      feedbackRequests.push(route.request().postDataJSON());
+      return route.fulfill({
+        status: feedbackFails ? 503 : 200,
+        json: feedbackFails ? { error: 'Unavailable' } : { ok: true },
+      });
+    }
+    // An article written in the CMS, the way the API serves it; a draft and an
+    // unknown slug are the same 404.
+    if (url.pathname === '/api/help' && url.searchParams.get('brief') === 'true') {
+      const { content: _content, ...card } = CMS_ARTICLE;
+      return route.fulfill({ json: { articles: [card], total: 1, page: 1, pages: 1 } });
+    }
+    if (url.pathname === `/api/help/${CMS_ARTICLE.slug}`)
+      return route.fulfill({ json: CMS_ARTICLE });
+    if (/^\/api\/help\/[^/]+$/.test(url.pathname)) {
+      return route.fulfill({ status: 404, json: { error: 'Help article not found' } });
+    }
+    return undefined;
   });
   await context.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', {
@@ -218,7 +246,10 @@ try {
   assert.equal(await feedback.getByRole('heading', { name: 'Related articles' }).count(), 1);
   await page.getByRole('link', { name: 'View all articles', exact: true }).click();
   await page.locator('[data-help-result]').first().waitFor();
-  assert.equal(await page.locator('[data-help-result]').count(), 14);
+  // The repository's 17 articles and the one the CMS holds.
+  // The CMS card arrives with its own request, after the repository's articles.
+  await page.waitForFunction(() => document.querySelectorAll('[data-help-result]').length === 18);
+  assert.equal(await page.locator('[data-help-result]').count(), 18);
   const assertArticleShareImage = async (path: string, product: string, prerendered = true) => {
     const image = `https://oxy.so/images/social/${product}.jpg?v=2`;
     const response = await page.goto(`${origin}${path}`);
@@ -299,6 +330,34 @@ try {
   const legacyImage = await fetch(`${origin}/images/help-og/es/account/add-recovery-email.png`);
   assert.equal(legacyImage.status, 200);
   assert.equal(legacyImage.headers.get('content-type'), 'image/png');
+  // An article written in the CMS is one more page of the help centre: the
+  // same reading screen, votes and printed address, at its own one-segment URL.
+  feedbackRequests.length = 0;
+  await page.goto(`${origin}/help/${CMS_ARTICLE.slug}/`);
+  await appMounted(page);
+  await page.locator('[data-article-body] > h2').first().waitFor();
+  assert.equal(await page.locator('h1').textContent(), 'Reset your password');
+  assert.equal(await page.locator('main').count(), 1);
+  assert.ok((await page.locator('[data-article-body]').textContent())?.includes('Open Security'));
+  const cmsFooter = page.locator('[data-help-article-footer]');
+  assert.equal(await cmsFooter.locator('[data-support-email]').textContent(), 'support@oxy.so');
+  assert.equal(await cmsFooter.locator('[data-support-email]').isVisible(), true);
+  await cmsFooter.getByRole('button', { name: 'Yes', exact: true }).click();
+  await cmsFooter.getByText('Thanks for your feedback.').waitFor();
+  assert.deepEqual(
+    feedbackRequests.map(({ slug, locale, helpful }) => ({ slug, locale, helpful })),
+    [{ slug: 'reset-password', locale: 'en', helpful: true }],
+  );
+  assert.equal(
+    await page.locator('link[rel="canonical"]').getAttribute('href'),
+    'https://oxy.so/help/reset-password/',
+  );
+  // An MDX article prints the address too.
+  await page.goto(`${origin}/help/account/change-password/`);
+  await appMounted(page);
+  const mdxFooter = page.locator('[data-help-article-footer]');
+  assert.equal(await mdxFooter.locator('[data-support-email]').textContent(), 'support@oxy.so');
+  assert.equal(await mdxFooter.locator('[data-support-email]').isVisible(), true);
   await page.goto(`${origin}/help/no-such-article/`);
   await appMounted(page);
   await page.getByRole('heading', { name: '404 — Page not found', exact: true }).waitFor();

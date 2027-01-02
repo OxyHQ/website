@@ -1,8 +1,16 @@
 import { afterEach, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { renderNewsroomBody, renderSEO, renderStructuredData } from '../src/entry-server';
-import type { NewsroomEdgeRequest } from '../src/ssr/newsroomEdge';
+import {
+  renderHelpMarkdown,
+  renderNewsroomBody,
+  renderSEO,
+  renderStructuredData,
+} from '../src/entry-server';
+import type { HelpEdgeRequest, NewsroomEdgeRequest } from '../src/ssr/newsroomEdge';
+import type { HelpCmsArticle } from '../src/lib/helpCms';
+import { renderHelpArticleDocument } from './help-document';
+import { buildHelpArticleRoute } from './help-prerender';
 import en from '../src/lib/i18n/locales/en';
 import es from '../src/lib/i18n/locales/es';
 import { NEWSROOM_FIRST_PAINT_LOGO } from './newsroom-first-paint-logo';
@@ -81,11 +89,25 @@ async function renderPage(request: NewsroomEdgeRequest): Promise<string> {
   }).html;
 }
 
+/** What `src/ssr/newsroomEdge.tsx` does for a CMS help article, with the sources. */
+async function renderHelpPage(request: HelpEdgeRequest): Promise<string> {
+  const locale = request.locale;
+  return renderHelpArticleDocument({
+    appShell: request.appShell,
+    route: buildHelpArticleRoute(request.article, locale),
+    locale,
+    copy: locale ? ((dictionaries as Record<string, typeof en>)[locale] ?? en) : en,
+    localeSeed: request.localeSeed,
+    seoData: request.seoData,
+    renderers: { renderSEO, renderMarkdownBody: renderHelpMarkdown, renderStructuredData },
+  }).html;
+}
+
 const rendererLoads: Array<() => Promise<unknown>> = [];
 mock.module('../functions/newsroom-edge', () => ({
   loadNewsroomEdgeRenderer: async () => {
     for (const load of rendererLoads) await load();
-    return { renderNewsroomPostPage: renderPage };
+    return { renderNewsroomPostPage: renderPage, renderHelpArticlePage: renderHelpPage };
   },
 }));
 const { onRequest } = await import('../functions/_middleware');
@@ -103,7 +125,29 @@ function appShellResponse(html: string): Response {
   });
 }
 
+const HELP_BODY_SENTENCE = 'Open Security and choose a new password.';
+const HELP_ARTICLE: HelpCmsArticle = {
+  _id: '6b22dc3cba57d04b8a4eb405',
+  slug: 'reset-password',
+  title: 'Reset your password',
+  summary: 'Set a new password for your Oxy account.',
+  content: `## Steps\n\n${HELP_BODY_SENTENCE}`,
+  category: null,
+  tags: [],
+  status: 'published',
+  publishedAt: '2026-12-20T10:00:00.000Z',
+  updatedAt: '2026-12-21T10:00:00.000Z',
+  translatedLocales: ['es'],
+};
+const HELP_ARTICLE_ES: HelpCmsArticle = {
+  ...HELP_ARTICLE,
+  title: 'Restablece tu contraseña',
+  summary: 'Define una contraseña nueva para tu cuenta de Oxy.',
+  content: '## Pasos\n\nAbre Seguridad y elige una contraseña nueva.',
+};
+
 interface Api {
+  help?: (slug: string, locale: string | null) => Response;
   post?: (locale: string | null) => Response;
   locales?: () => Response;
   seo?: () => Response;
@@ -119,6 +163,17 @@ function stubApi(api: Api) {
       return (api.post ?? ((locale) => Response.json(locale === 'es' ? POST_ES : POST)))(
         url.searchParams.get('locale'),
       );
+    }
+    const helpSlug = /^\/api\/help\/([^/]+)$/.exec(url.pathname)?.[1];
+    if (helpSlug) {
+      const locale = url.searchParams.get('locale');
+      return (
+        api.help ??
+        ((slug, code) =>
+          slug === HELP_ARTICLE.slug
+            ? Response.json(code === 'es' ? HELP_ARTICLE_ES : HELP_ARTICLE)
+            : Response.json({ error: 'Help article not found' }, { status: 404 }))
+      )(helpSlug, locale);
     }
     if (url.pathname === '/api/locales') return (api.locales ?? (() => Response.json(LOCALES)))();
     if (url.pathname === '/api/seo') return (api.seo ?? (() => Response.json(null)))();
@@ -141,8 +196,12 @@ async function request(pathname: string, host = 'oxy.so') {
   return { response, visited, html: await response.text() };
 }
 
-afterEach(() => {
+function mockRestoreFetch() {
   (globalThis.fetch as unknown as { mockRestore?: () => void }).mockRestore?.();
+}
+
+afterEach(() => {
+  mockRestoreFetch();
   rendererLoads.length = 0;
 });
 
@@ -334,5 +393,163 @@ describe('Pages middleware: a Newsroom post published after the deploy', () => {
     stubApi({});
     const { html } = await request(`/newsroom/${SLUG}/`, 'fairco.in');
     expect(html).not.toContain('data-prerender-kind="newsroom-post"');
+  });
+});
+
+describe('Pages middleware: a CMS help article published after the deploy', () => {
+  test('is served as a complete, indexable document with the address of the team', async () => {
+    stubApi({});
+    const { response, html } = await request('/help/reset-password/');
+    expect(response.status).toBe(200);
+    expect(html).toContain('<title data-static-seo>Reset your password | Oxy</title>');
+    expect(html).toContain('name="description" content="Set a new password for your Oxy account."');
+    expect(html).toContain('rel="canonical" href="https://oxy.so/help/reset-password/"');
+    // Translated into Spanish only: that is the whole hreflang set.
+    expect(html).toContain('hreflang="es" href="https://oxy.so/es/help/reset-password/"');
+    expect(html).toContain('hreflang="x-default" href="https://oxy.so/help/reset-password/"');
+    expect(html).not.toContain('hreflang="ca"');
+    expect(html).not.toContain('content="noindex');
+    expect(html).toContain('<h1');
+    expect(html).toContain(HELP_BODY_SENTENCE);
+    expect(html).toContain('"@type":"Article"');
+    expect(html).toContain('data-prerender-kind="help-article"');
+    expect(html).toContain('<template id="help-article-bootstrap">');
+    expect(html).toContain('data-support-email');
+    expect(html).toContain('>support@oxy.so</a>');
+    expect(response.headers.get('Content-Security-Policy')).toBe("default-src 'self'");
+    expect(response.headers.get('Cache-Control')).toBe('public, max-age=0, must-revalidate');
+    expect(response.headers.get('ETag')).toBeNull();
+  });
+
+  test('is served in the language it is translated into', async () => {
+    stubApi({});
+    const { response, html } = await request('/es/help/reset-password/');
+    expect(response.status).toBe(200);
+    expect(html).toContain('<html lang="es"');
+    expect(html).toContain('<title data-static-seo>Restablece tu contraseña | Oxy</title>');
+    expect(html).toContain('rel="canonical" href="https://oxy.so/es/help/reset-password/"');
+    expect(html).toContain('Abre Seguridad y elige una contraseña nueva.');
+    expect(html).toContain(es.footer.columns.products);
+  });
+
+  test('a language it is not translated into is sent to the default-language address', async () => {
+    stubApi({});
+    const { response } = await request('/ca/help/reset-password/');
+    expect(response.status).toBe(301);
+    expect(response.headers.get('Location')).toBe('https://oxy.so/help/reset-password/');
+  });
+
+  test('a draft and an unknown slug are a 404, never a page', async () => {
+    stubApi({});
+    // The API answers a draft exactly as it answers a slug that does not exist.
+    for (const slug of ['secret-plans', 'nothing-here']) {
+      const { response, html } = await request(`/help/${slug}/`);
+      expect(response.status).toBe(404);
+      expect(html).not.toContain('data-prerender-kind="help-article"');
+    }
+  });
+
+  test('a draft the API hands over anyway is never rendered', async () => {
+    stubApi({ help: () => Response.json({ ...HELP_ARTICLE, status: 'draft' }) });
+    const { response, html } = await request('/help/reset-password/');
+    expect(html).not.toContain(HELP_BODY_SENTENCE);
+    expect(response.status).toBe(503);
+  });
+
+  test('an outage is a 503 nobody caches, never a 404 that de-indexes a real article', async () => {
+    stubApi({ help: () => new Response('boom', { status: 502 }) });
+    const { response } = await request('/help/reset-password/');
+    expect(response.status).toBe(503);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+    expect(response.headers.get('Retry-After')).toBe('120');
+  });
+
+  test('is a 503, not a broken page, when the locales cannot be read or the renderer throws', async () => {
+    stubApi({ locales: () => new Response('boom', { status: 500 }) });
+    expect((await request('/help/reset-password/')).response.status).toBe(503);
+    mockRestoreFetch();
+    stubApi({});
+    rendererLoads.push(async () => {
+      throw new Error('renderer unavailable');
+    });
+    const error = spyOn(console, 'error').mockImplementation(() => undefined);
+    expect((await request('/help/reset-password/')).response.status).toBe(503);
+    error.mockRestore();
+  });
+
+  test('a language the site does not have, a two-segment path and fairco.in are left alone', async () => {
+    const fetchSpy = stubApi({});
+    expect((await request('/xx/help/reset-password/')).response.status).toBe(404);
+    expect((await request('/help/account/reset-password/')).response.status).toBe(404);
+    expect((await request('/help/reset-password/', 'fairco.in')).response.status).toBe(404);
+    const helpCalls = fetchSpy.mock.calls.filter(([input]) =>
+      String(typeof input === 'string' ? input : (input as Request).url).includes('/api/help/'),
+    );
+    expect(helpCalls).toHaveLength(0);
+  });
+
+  test('a document the build wrote passes through untouched, with no API calls', async () => {
+    const fetchSpy = stubApi({});
+    const prerendered = '<meta data-prerender-kind="help-article">';
+    const response = await onRequest({
+      request: new Request('https://oxy.so/help/reset-password/'),
+      env: {},
+      next: async () =>
+        new Response(prerendered, { status: 200, headers: { 'Content-Type': 'text/html' } }),
+    } as unknown as Parameters<typeof onRequest>[0]);
+    expect(await response.text()).toBe(prerendered);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe('renderHelpArticleDocument', () => {
+  test('is the document the build writes for the same article and shell', async () => {
+    const route = buildHelpArticleRoute(HELP_ARTICLE);
+    const built = renderHelpArticleDocument({
+      appShell: appShellDocument(indexHtml),
+      route,
+      copy: en,
+      localeSeed: LOCALES,
+      seoData: null,
+      renderers: { renderSEO, renderMarkdownBody: renderHelpMarkdown, renderStructuredData },
+    });
+    expect(built.html).toBe(
+      await renderHelpPage({
+        appShell: appShellDocument(indexHtml),
+        article: HELP_ARTICLE,
+        localeSeed: LOCALES,
+        seoData: null,
+      }),
+    );
+    expect(built.capped).toBe(false);
+    expect(route.url).toBe('/help/reset-password');
+    expect(buildHelpArticleRoute(HELP_ARTICLE_ES, 'es').url).toBe('/es/help/reset-password');
+  });
+
+  test('an untranslated article has no alternates and a summary-less one has a description', () => {
+    const route = buildHelpArticleRoute({
+      ...HELP_ARTICLE,
+      summary: '',
+      translatedLocales: [],
+      content: `${'Word '.repeat(60)}end.`,
+    });
+    expect(route.seo.translatedLocales).toEqual(['en']);
+    expect(route.seo.description.length).toBeGreaterThan(40);
+    expect(route.seo.description.length).toBeLessThanOrEqual(161);
+  });
+
+  test('cuts an article that is longer than a document may carry, and says so', () => {
+    const { capped } = renderHelpArticleDocument({
+      appShell: appShellDocument(indexHtml),
+      route: buildHelpArticleRoute({
+        ...HELP_ARTICLE,
+        content: `${'A paragraph of prose.\n\n'.repeat(MAX_PROSE_CHARS / 10)}`,
+      }),
+      copy: en,
+      localeSeed: LOCALES,
+      seoData: null,
+      renderers: { renderSEO, renderMarkdownBody: renderHelpMarkdown, renderStructuredData },
+    });
+    expect(capped).toBe(true);
   });
 });

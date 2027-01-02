@@ -1007,6 +1007,14 @@ const ca = {
     wasThisHelpful: "T'ha estat útil aquest article?",
     helpfulYes: 'Sí',
     helpfulNo: 'No',
+    categories: {
+      'getting-started': 'Primers passos',
+      account: 'Compte',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: 'Accés i inici de sessió',
+    },
+    articleUnavailable: 'No s’ha pogut carregar aquest article. Torna-ho a provar.',
   },
   academy: {
     title: 'Acadèmia',
@@ -1181,6 +1189,7 @@ const ca = {
     bridge: 'Pont',
     redeem: 'Bescanvia',
     wallet: 'Cartera',
+    swapCredit: 'Intercanvi executat per Uniswap',
   },
   astro: {
     seoTitle: 'Navegador Astro',

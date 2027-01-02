@@ -1,0 +1,29 @@
+---
+title: Configura l’autenticació en dos passos
+description: Afegeix una aplicació d’autenticació a un compte d’Oxy amb correu electrònic i desa els codis de còpia de seguretat.
+category: auth
+order: 3
+audience: user
+updated: 2026-12-16
+tags: [auth, 2fa, security]
+---
+
+En els comptes amb correu electrònic, una aplicació d’autenticació afegeix un segon pas després del codi del correu o de la contrasenya. Una identitat de Commons utilitza una clau del dispositiu.
+
+## Configura una aplicació d’autenticació
+
+<Steps>
+  <Step title="Obre la configuració de seguretat">
+    A [Accounts](https://accounts.oxy.so/security), selecciona **Aplicació d’autenticació** i tria **Configura**.
+  </Step>
+  <Step title="Afegeix Oxy a l’autenticador">
+    Escaneja el codi QR o introdueix la clau de configuració en una aplicació compatible amb codis basats en el temps, com Google Authenticator o Bitwarden Authenticator.
+  </Step>
+  <Step title="Confirma i desa els codis">
+    Introdueix el codi de l’aplicació i tria **Activa**. Desa els deu codis de còpia de seguretat en un lloc al qual puguis accedir si perds el dispositiu.
+  </Step>
+</Steps>
+
+## Si perds el dispositiu
+
+Fes servir un codi de còpia de seguretat quan se’t demani el segon pas. Cada codi només funciona una vegada. Si generes codis de còpia de seguretat nous a Accounts, el conjunt anterior deixa de funcionar.

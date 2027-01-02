@@ -72,7 +72,7 @@ document, so the feed never sends an assistant to a 404.
 | Kind | Source | Address |
 |---|---|---|
 | `core` | `server/data/supportKnowledgeCore*.ts`: the curated core (below) | the page about it |
-| `help` | `src/content/help/**/*.mdx`: the help centre the site serves, with `.es.mdx` copies. The `help_articles` table is not a source: the public help centre is MDX, so a row with no file has no page | `/help/<slug>/` |
+| `help` | `src/content/help/**/*.mdx`: the help centre the site serves, with `.es.mdx` copies. Published `help_articles` rows are documents too: each is a server-rendered page at `/help/<slug>/` (one lowercase-hyphen segment; a row with any other slug, a draft, or a slug a file already has is not a document); a translation counts only with a title and a body | `/help/<slug>/` |
 | `newsroom` | `newsroom_posts`, published | `/newsroom/<slug>/` |
 | `page` | `src/content/company/*.mdx` (manifesto, charter, influence, business, approach) and the CMS `pages` rows in `PAGE_PATHS` | the page |
 | `product` | `products` rows shown in the catalogue, except the retired assistants (`alia`, `codea`, `codex-extension`) | its own page when the site routes one (`landingUrl`, else `href`, among `PRODUCT_PAGE_PATHS`; Mention's is `/mention/`), else `/apps/<id>/` |

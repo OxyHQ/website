@@ -24,7 +24,8 @@ import {
   type KnowledgePage,
 } from '../contracts/supportKnowledge.js';
 import { db } from '../db/postgres.js';
-import { newsroomPosts, pages, products, translations } from '../db/schema/index.js';
+import { helpArticles, newsroomPosts, pages, products, translations } from '../db/schema/index.js';
+import { HELP_ARTICLE_SLUG } from '../constants/helpSlug.js';
 import { applyTranslation } from '../utils/applyTranslation.js';
 import { getEnabledLocalesWithReadiness } from '../utils/localeReadiness.js';
 import {
@@ -275,6 +276,67 @@ function stringTags(value: unknown): string[] {
   return Array.isArray(value) ? value : [];
 }
 
+/**
+ * The help articles written in the CMS. The site serves one at `/help/<slug>/`
+ * (a server-rendered page, `docs/agent-rules.md`) when its slug is one lowercase
+ * hyphen segment and no file of the repository has that slug; any other row has
+ * no page and is not a document. A translation is the page's text in a language
+ * only where it carries a title and a body, as the page itself counts it
+ * (`translatedLocales`).
+ */
+async function helpDocs(
+  locale: string,
+  served: ServedIn,
+  fileSlugs: ReadonlySet<string>,
+): Promise<KnowledgeDoc[]> {
+  const rows = await db
+    .select({
+      _id: helpArticles._id,
+      slug: helpArticles.slug,
+      title: helpArticles.title,
+      summary: helpArticles.summary,
+      content: helpArticles.content,
+      tags: helpArticles.tags,
+      updatedAt: helpArticles.updatedAt,
+    })
+    .from(helpArticles)
+    .where(eq(helpArticles.status, 'published'));
+  const servable = rows.filter(
+    (row) => HELP_ARTICLE_SLUG.test(row.slug) && !fileSlugs.has(row.slug),
+  );
+  const own = await translationsOf(
+    'help',
+    locale,
+    servable.map((row) => row._id),
+  );
+  return servable.map((row) => {
+    const translation = own.get(row._id);
+    const written =
+      translation &&
+      hasText(translation.fields, ['title']) &&
+      hasText(translation.fields, ['content'])
+        ? translation
+        : undefined;
+    const {
+      row: view,
+      locale: language,
+      updatedAt,
+    } = localize(row, locale, written, ['title'], served(`/help/${row.slug}`, locale));
+    const content = plain(view.content);
+    return {
+      id: `help:${row.slug}`,
+      kind: 'help' as const,
+      title: plain(view.title, 300),
+      summary: plain(view.summary, 500) || firstParagraph(content),
+      content,
+      url: knowledgeUrl(`/help/${row.slug}/`, language),
+      tags: cleanTags(stringTags(view.tags)),
+      locale: language,
+      updatedAt: updatedAt.toISOString(),
+    };
+  });
+}
+
 async function newsroomDocs(locale: string, served: ServedIn): Promise<KnowledgeDoc[]> {
   const rows = await db
     .select({
@@ -511,7 +573,7 @@ async function readyLocales(): Promise<string[]> {
  * collection, never a body.
  */
 async function computeVersion(): Promise<{ version: string; ready: string[] }> {
-  const [ready, posts, catalogue, cmsPages, translated] = await Promise.all([
+  const [ready, posts, catalogue, cmsPages, translated, helpRows] = await Promise.all([
     readyLocales(),
     db
       .select({ id: newsroomPosts._id, updatedAt: newsroomPosts.updatedAt })
@@ -534,10 +596,15 @@ async function computeVersion(): Promise<{ version: string; ready: string[] }> {
       select collection_name as collection,
              md5(string_agg(document_id || ':' || locale || ':' || updated_at::text, ',' order by document_id, locale)) as digest
       from translations
-      where collection_name in ('newsroom', 'products', 'pages')
+      where collection_name in ('help', 'newsroom', 'products', 'pages')
       group by collection_name
     `),
+    db
+      .select({ id: helpArticles._id, slug: helpArticles.slug, updatedAt: helpArticles.updatedAt })
+      .from(helpArticles)
+      .where(eq(helpArticles.status, 'published')),
   ]);
+  const fileSlugs = new Set(loadFiles().help.documents.map((document) => document.slug));
   const legal = await db
     .select({ id: pages._id, updatedAt: pages.updatedAt })
     .from(pages)
@@ -547,6 +614,10 @@ async function computeVersion(): Promise<{ version: string; ready: string[] }> {
   const add = (kind: string, rows: { id: string; updatedAt: Date }[]): void => {
     for (const row of rows) lines.push(`${kind}:${row.id}:${row.updatedAt.toISOString()}`);
   };
+  add(
+    'help',
+    helpRows.filter((row) => HELP_ARTICLE_SLUG.test(row.slug) && !fileSlugs.has(row.slug)),
+  );
   add('newsroom', posts);
   add('product', catalogue);
   add('page', cmsPages);
@@ -576,10 +647,11 @@ function byKindThenId(a: KnowledgeDoc, b: KnowledgeDoc): number {
 async function buildDocuments(locale: string, ready: readonly string[]): Promise<KnowledgeDoc[]> {
   const served = servedIn(new Set(ready));
   const { help, company } = loadFiles();
-  // The help centre is the MDX the site serves: a `help_articles` row with no
-  // file has no page at `/help/<slug>/`, so it is not a document.
+  // The help centre is its MDX files and the CMS articles the site serves at
+  // `/help/<slug>/`; a file is the page when both have a slug.
   const fromFiles = fileDocs('help', help, locale, (slug) => `/help/${slug}/`, served);
-  const [news, catalogue, cms] = await Promise.all([
+  const [fromCms, news, catalogue, cms] = await Promise.all([
+    helpDocs(locale, served, new Set(help.documents.map((document) => document.slug))),
     newsroomDocs(locale, served),
     productDocs(locale, served),
     pageDocs(locale, served),
@@ -595,6 +667,7 @@ async function buildDocuments(locale: string, ready: readonly string[]): Promise
   return [
     ...buildCoreDocs(locale, served),
     ...fromFiles,
+    ...fromCms,
     ...news,
     ...institutional,
     // A CMS row and an institutional file never share a slug today; if they did, the file is the page.

@@ -1,0 +1,51 @@
+---
+title: Inici de sessió basat en el dispositiu a Oxy
+description: Com restauren les sessions les aplicacions d’Oxy amb un secret de dispositiu per origen, sense cookies, sense FedCM i sense redireccions.
+category: auth
+order: 1
+audience: developer
+featured: true
+updated: 2026-07-07
+tags: [auth, oauth, identity, device-session]
+---
+
+Les aplicacions d’Oxy fan servir un model de sessió **basat en el dispositiu i sense cookies**. Cada origen web (o aplicació nativa) desa el seu propi parell `{ deviceId, deviceSecret }`. El client genera testimonis de portador de curta durada presentant aquest secret a l’API d’Oxy: la prova és tenir el secret.
+
+## Per què importa
+
+Les cookies entre dominis, FedCM i les redireccions d’SSO s’han eliminat a tot l’ecosistema. L’autenticació basada en el dispositiu manté la sessió de cada aplicació limitada al seu propi origen i, alhora, permet als usuaris canviar de compte dins de l’aplicació amb el component compartit `OxyAccountDialog`.
+
+## Com funciona
+
+1. L’usuari inicia la sessió una vegada dins de l’aplicació (`OxyAccountDialog`: QR, contrasenya o traspàs des de Commons).
+2. L’SDK desa `deviceId` + `deviceSecret` per a aquell origen.
+3. En tornar a carregar la pàgina, `OxyProvider` arrenca en fred: genera un testimoni d’accés nou a partir del secret desat mitjançant `POST /session/device/token`.
+4. Les crides privades a l’API esperen `useAuth().canUsePrivateApi` fins que el testimoni és a punt.
+
+<Callout type="info" title="Sense cookies de sessió">
+  No hi ha cap cookie `oxy_device`, cap família de testimonis d’actualització ni cap superfície FedCM. Els secrets del dispositiu només viuen a l’emmagatzematge propi.
+</Callout>
+
+## Com integrar-ho
+
+Envolta l’aplicació amb `OxyProvider` de `@oxy.so/services` i registra el `clientId` d’OAuth de l’aplicació:
+
+```tsx
+import { OxyProvider, useAuth } from '@oxy.so/services'
+
+function App() {
+  return (
+    <OxyProvider baseURL="https://api.oxy.so" clientId={import.meta.env.VITE_OXY_CLIENT_ID}>
+      <YourApp />
+    </OxyProvider>
+  )
+}
+
+function SignInButton() {
+  const { isAuthenticated, signIn } = useAuth()
+  if (isAuthenticated) return null
+  return <button type="button" onClick={() => signIn()}>Sign in with Oxy</button>
+}
+```
+
+Consulta la [documentació de l’SDK de serveis](/developers/docs/services) per a la guia d’integració completa.

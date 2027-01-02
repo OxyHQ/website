@@ -801,6 +801,14 @@ const it = {
     wasThisHelpful: 'Questo articolo ti è stato utile?',
     helpfulYes: 'Sì',
     helpfulNo: 'No',
+    categories: {
+      'getting-started': 'Per iniziare',
+      account: 'Account',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: 'Autenticazione e accesso',
+    },
+    articleUnavailable: 'Impossibile caricare questo articolo. Riprova.',
   },
   academy: {
     title: 'Academy',
@@ -970,6 +978,7 @@ const it = {
     bridge: 'Bridge',
     redeem: 'Riscatta',
     wallet: 'Wallet',
+    swapCredit: 'Scambio eseguito da Uniswap',
   },
   astro: {
     seoTitle: 'Browser Astro',

@@ -3,6 +3,10 @@ import en, { type Translations } from './en';
 /** Russian translations. English remains the structural source of truth. */
 const ru: Translations = {
   ...en,
+  faircoin: {
+    ...en.faircoin,
+    swapCredit: 'Обмен выполняется через Uniswap',
+  },
   oxyosDownloads: {
     title: 'Загрузки',
     description: 'Скачайте последнюю версию OxyOS',
@@ -50,6 +54,32 @@ const ru: Translations = {
     clearFilters: 'Сбросить фильтры',
     noResults: 'Статьи не найдены. Измените запрос или сбросьте фильтры.',
     readTime: 'Чтение: {count} мин.',
+    seoTitle: 'Центр помощи',
+    seoDescription:
+      'Получите помощь по Oxy. Находите ответы на частые вопросы и руководства по устранению неполадок или свяжитесь с нашей службой поддержки.',
+    heading: 'Чем мы можем помочь?',
+    subheading: 'Статьи, руководства по устранению неполадок и рекомендации.',
+    searchPlaceholder: 'Искать статьи справки…',
+    categoriesHeading: 'Категории',
+    popularHeading: 'Популярные статьи',
+    contactCta: 'Не нашли нужное?',
+    contactCtaDescription:
+      'Наша служба поддержки готова помочь — обычно отвечает в течение нескольких часов.',
+    contactCtaButton: 'Связаться с поддержкой',
+    articleCountOne: '1 статья',
+    articleCountOther: 'Статей: {count}',
+    lastUpdated: 'Последнее обновление: {date}',
+    wasThisHelpful: 'Была ли эта статья полезной?',
+    helpfulYes: 'Да',
+    helpfulNo: 'Нет',
+    categories: {
+      'getting-started': 'Начало работы',
+      account: 'Аккаунт',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: 'Аутентификация и вход',
+    },
+    articleUnavailable: 'Не удалось загрузить эту статью. Попробуйте ещё раз.',
   },
   one: {
     ...en.one,

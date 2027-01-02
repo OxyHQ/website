@@ -12,6 +12,10 @@ type Props = Omit<LongformArticleProps, 'locale' | 'shareUrl'> & {
   /** For a page that must not be indexed, such as a draft previewed in development. */
   noIndex?: boolean;
   theme?: string;
+  /** The locales a data-driven document is really translated into; see `<SEO>`. */
+  translatedLocales?: readonly string[];
+  publishedTime?: string;
+  modifiedTime?: string;
 };
 
 /** One reading screen for institutional MDX and CMS legal documents. */
@@ -21,6 +25,9 @@ export default function TransparencyDocument({
   ogType,
   noIndex,
   theme = '',
+  translatedLocales,
+  publishedTime,
+  modifiedTime,
   ...article
 }: Props) {
   const locale = useCurrentLocale();
@@ -34,6 +41,9 @@ export default function TransparencyDocument({
         ogImage,
         ogType,
         noIndex,
+        translatedLocales,
+        publishedTime,
+        modifiedTime,
       }}
       className={`${theme} slice-theme bg-background text-foreground`}
       mainClassName="flex-1"

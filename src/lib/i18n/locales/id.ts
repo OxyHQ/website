@@ -3,6 +3,10 @@ import en, { type Translations } from './en';
 /** Indonesian translations. English remains the structural source of truth. */
 const id: Translations = {
   ...en,
+  faircoin: {
+    ...en.faircoin,
+    swapCredit: 'Pertukaran dijalankan oleh Uniswap',
+  },
   oxyosDownloads: {
     title: 'Unduhan',
     description: 'Unduh versi terbaru OxyOS',
@@ -50,6 +54,32 @@ const id: Translations = {
     clearFilters: 'Hapus filter',
     noResults: 'Tidak ada artikel ditemukan. Coba pencarian lain atau hapus filter.',
     readTime: '{count} menit baca',
+    seoTitle: 'Pusat Bantuan',
+    seoDescription:
+      'Dapatkan bantuan untuk Oxy. Temukan jawaban atas pertanyaan umum dan panduan pemecahan masalah, atau hubungi tim dukungan kami.',
+    heading: 'Ada yang bisa kami bantu?',
+    subheading: 'Telusuri artikel, panduan pemecahan masalah, dan praktik terbaik.',
+    searchPlaceholder: 'Cari artikel bantuan…',
+    categoriesHeading: 'Telusuri menurut kategori',
+    popularHeading: 'Artikel populer',
+    contactCta: 'Tidak menemukan yang Anda cari?',
+    contactCtaDescription:
+      'Tim dukungan kami siap membantu — biasanya membalas dalam beberapa jam.',
+    contactCtaButton: 'Hubungi dukungan',
+    articleCountOne: '1 artikel',
+    articleCountOther: '{count} artikel',
+    lastUpdated: 'Terakhir diperbarui: {date}',
+    wasThisHelpful: 'Apakah artikel ini membantu?',
+    helpfulYes: 'Ya',
+    helpfulNo: 'Tidak',
+    categories: {
+      'getting-started': 'Memulai',
+      account: 'Akun',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: 'Autentikasi & masuk',
+    },
+    articleUnavailable: 'Artikel ini tidak dapat dimuat. Coba lagi.',
   },
   one: {
     ...en.one,

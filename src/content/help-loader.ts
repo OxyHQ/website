@@ -2,6 +2,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import type { z } from 'zod';
 import { HelpFrontmatter, DEFAULT_LOCALE, parseLocaleFromPath } from './schemas';
 import type { MdxHeading } from '../../scripts/vite-mdx-headings';
+import { HELP_CATEGORY_IDS, type HelpCategoryId } from '../lib/helpCategories';
 
 /* ──────────────────────────────────────────────
  * help-loader.ts
@@ -23,7 +24,7 @@ import type { MdxHeading } from '../../scripts/vite-mdx-headings';
  * URL routes use the same slug verbatim: `/help/account/add-recovery-email`.
  * ──────────────────────────────────────────── */
 
-export type HelpCategoryId = 'account' | 'inbox' | 'console' | 'auth' | 'getting-started';
+export type { HelpCategoryId } from '../lib/helpCategories';
 
 export interface HelpEntry {
   slug: string;
@@ -38,56 +39,30 @@ export interface HelpEntry {
 }
 
 /**
- * Static metadata about a help category. Labels are kept here (not in
- * frontmatter) so the category list stays stable even when no articles
- * exist yet in a category.
+ * Static metadata about a help category. Names are dictionary entries
+ * (`help.categories.<id>`), so the list reads in the visitor's language and stays
+ * stable even when no articles exist yet in a category.
  */
 export interface HelpCategoryMeta {
   id: HelpCategoryId;
-  label: string;
-  description: string;
   /** Icon slug `CategoryCardIcon` maps to a Bloom Remix glyph (`CATEGORY_ICONS` in HelpPage). */
   icon: string;
   order: number;
 }
 
-export const HELP_CATEGORIES: HelpCategoryMeta[] = [
-  {
-    id: 'getting-started',
-    label: 'Getting started',
-    description: 'Set up your Oxy account and learn the basics.',
-    icon: 'sparkles',
-    order: 10,
-  },
-  {
-    id: 'account',
-    label: 'Account',
-    description: 'Profile, identity, security, and account management.',
-    icon: 'user-circle',
-    order: 20,
-  },
-  {
-    id: 'inbox',
-    label: 'Inbosh',
-    description: 'Write email, organize your mailbox and manage privacy settings.',
-    icon: 'inbox',
-    order: 30,
-  },
-  {
-    id: 'console',
-    label: 'Console',
-    description: 'Developer console — apps, API keys, usage metrics.',
-    icon: 'layout-dashboard',
-    order: 40,
-  },
-  {
-    id: 'auth',
-    label: 'Auth & sign-in',
-    description: 'Device sessions, sign-in flow, two-factor authentication.',
-    icon: 'shield-check',
-    order: 50,
-  },
-];
+const CATEGORY_ICONS: Record<HelpCategoryId, string> = {
+  'getting-started': 'sparkles',
+  account: 'user-circle',
+  inbox: 'inbox',
+  console: 'layout-dashboard',
+  auth: 'shield-check',
+};
+
+export const HELP_CATEGORIES: HelpCategoryMeta[] = HELP_CATEGORY_IDS.map((id, index) => ({
+  id,
+  icon: CATEGORY_ICONS[id],
+  order: (index + 1) * 10,
+}));
 
 /* ─── Glob loaders ─── */
 
@@ -212,6 +187,14 @@ export function loadHelpArticles(locale = DEFAULT_LOCALE): HelpEntry[] {
     if (entry) out.push(entry);
   }
   return out.sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+}
+
+/**
+ * The languages an article is written in: its own source file per locale. The
+ * default language always is; a locale without a file shows the English one.
+ */
+export function helpTranslatedLocales(slug: string): string[] {
+  return [...(index.bySlug.get(slug)?.keys() ?? [])].sort();
 }
 
 /** Load a single help article by slug + locale. */

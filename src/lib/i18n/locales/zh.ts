@@ -778,6 +778,14 @@ const zh = {
     wasThisHelpful: '这篇文章对你有帮助吗?',
     helpfulYes: '是',
     helpfulNo: '否',
+    categories: {
+      'getting-started': '入门',
+      account: '账户',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: '身份验证与登录',
+    },
+    articleUnavailable: '无法加载这篇文章，请重试。',
   },
   academy: {
     title: '学院',
@@ -940,6 +948,7 @@ const zh = {
     bridge: '跨链桥',
     redeem: '兑换',
     wallet: '钱包',
+    swapCredit: '兑换由 Uniswap 执行',
   },
   astro: {
     seoTitle: 'Astro 浏览器',

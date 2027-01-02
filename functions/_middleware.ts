@@ -19,6 +19,13 @@ import {
 } from './newsroom-document';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
 import { isNewsroomPreviewPath } from '../src/lib/newsroomPreview';
+import {
+  asRenderedDocument as asRenderedHelpDocument,
+  helpArticleOutcome,
+  withRenderedPostCache as withRenderedHelpCache,
+  type HelpDocumentOutcome,
+} from './help-document';
+import { matchHelpArticlePath } from './help-status';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 import { lowercaseProfilePath } from '../src/lib/username';
@@ -220,6 +227,50 @@ const onRequest: PagesFunction = async (context) => {
       ? await next(new Request(new URL(participation.document, url), request))
       : await next();
   if (!(response.headers.get('content-type') ?? '').includes('text/html')) return response;
+
+  // A help article written in the CMS and published since the deploy has no
+  // document, so its address arrives here as a 404. The API says which it is: a
+  // published article is rendered into the document the build would have written
+  // (a crawler or a link preview gets the article, not an empty shell), a draft
+  // or an unknown slug stays the 404 it is, and a backend failure is a 503 that
+  // is never cached: an outage must not de-index an address that is a real
+  // article. fairco.in has no help centre.
+  const helpPath =
+    response.status === 404 &&
+    !faircoinHost &&
+    (request.method === 'GET' || request.method === 'HEAD')
+      ? matchHelpArticlePath(url.pathname)
+      : null;
+  if (helpPath) {
+    const shell = await next(new Request(new URL('/app-shell', url).toString(), request));
+    if (shell.status !== 200) return response;
+    const served: { outcome: HelpDocumentOutcome } = { outcome: { kind: 'missing' } };
+    const html = await shell.text();
+    const rendered = await withRenderedHelpCache(
+      request,
+      (work) => context.waitUntil?.(work),
+      async () => {
+        served.outcome = await helpArticleOutcome(API_BASE, helpPath, html);
+        return served.outcome.kind === 'document'
+          ? asRenderedHelpDocument(shell, served.outcome.html)
+          : null;
+      },
+    );
+    if (rendered) return rendered;
+    const { outcome } = served;
+    if (outcome.kind === 'redirect') {
+      return Response.redirect(new URL(`${outcome.to}${url.search}`, url), 301);
+    }
+    if (outcome.kind === 'unavailable') {
+      const headers = new Headers({
+        'Cache-Control': 'no-store',
+        'Retry-After': '120',
+        'Content-Type': 'text/plain; charset=utf-8',
+      });
+      return new Response('The help centre is temporarily unavailable.', { status: 503, headers });
+    }
+    return response;
+  }
 
   // `_redirects` ends in `/*  /404.html  404`, so an unknown path arrives here
   // as a 404. Some of those paths are real surfaces with no build-time document:

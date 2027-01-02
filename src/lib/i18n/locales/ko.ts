@@ -791,6 +791,14 @@ const ko = {
     wasThisHelpful: '이 문서가 도움이 되었나요?',
     helpfulYes: '예',
     helpfulNo: '아니요',
+    categories: {
+      'getting-started': '시작하기',
+      account: '계정',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: '인증 및 로그인',
+    },
+    articleUnavailable: '이 문서를 불러오지 못했습니다. 다시 시도해 주세요.',
   },
   academy: {
     title: '아카데미',
@@ -956,6 +964,7 @@ const ko = {
     bridge: '브리지',
     redeem: '교환',
     wallet: '지갑',
+    swapCredit: '스왑은 Uniswap에서 실행됩니다',
   },
   astro: {
     seoTitle: 'Astro 브라우저',

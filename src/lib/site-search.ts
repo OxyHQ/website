@@ -337,7 +337,7 @@ export function searchFaircoinPages(
       snippet: `${copy.how} ${copy.state} ${copy.matchBody} ${copy.agreeBody} ${copy.reviewBody}`,
     },
     { url: '/wallet/', title: 'FAIRWallet', snippet: '' },
-    { url: '/buy/', title: 'Buy FairCoin', snippet: '' },
+    { url: '/buy/', title: 'Buy or sell FairCoin', snippet: '' },
     { url: '/bridge/', title: 'WFAIR bridge', snippet: '' },
     { url: '/unwrap/', title: 'Redeem WFAIR', snippet: '' },
   ];
