@@ -5,7 +5,8 @@ import { RiStackLine } from '@oxy.so/bloom/icons/RiStackLine';
 import { Search } from '@oxy.so/bloom/search';
 import { ComposerPanel } from '@oxy.so/bloom/composer-panel';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
-import { SUPPORT_EMAIL, startSupportConversation } from '../../lib/support';
+import { SUPPORT_EMAIL } from '../../lib/support';
+import { useSupport } from '../../lib/support-context';
 import { Link, useNavigate } from '../../lib/navigation';
 import { useTranslation } from '../../lib/i18n';
 import { markBrand } from '../../lib/trademark';
@@ -38,9 +39,10 @@ const focusClasses =
 
 const shortcutClasses = `flex min-h-32 flex-col items-start justify-between gap-6 rounded-2xl bg-card p-4 text-card-foreground motion-safe:transition-colors hover:bg-surface sm:p-5 ${focusClasses}`;
 
-/** Only the article search changes the URL. Support messages stay in the composer. */
+/** Only the article search changes the URL. The composer's text goes to the support chat, unsent. */
 export default function HelpPageContent() {
   const { t, locale } = useTranslation();
+  const support = useSupport();
   const { pathname, hash } = useLocation();
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -170,7 +172,7 @@ export default function HelpPageContent() {
                 setSending(true);
                 setSendFailed(false);
                 try {
-                  if (!(await startSupportConversation(value))) throw new Error('unavailable');
+                  if (!(await support.open(value))) throw new Error('unavailable');
                   setMessage((current) => (current === value ? '' : current));
                 } catch {
                   setSendFailed(true);

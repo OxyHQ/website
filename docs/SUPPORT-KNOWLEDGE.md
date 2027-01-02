@@ -1,7 +1,7 @@
 # Support knowledge feed
 
 What Oxy's support assistant knows about Oxy. The assistant is Gemies' support
-agent ("Oxana", `@oxyhq/support`); Gemies' API indexes this feed, so a visitor
+agent ("Oxana"); Gemies' API indexes this feed, so a visitor
 can ask it anything about Oxy, not only what the help centre happens to cover.
 
 ## The contract
