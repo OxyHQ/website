@@ -121,7 +121,7 @@ function NewsroomPreviewBanner({ post }: { post: NewsroomPost }) {
       {post.status === 'published'
         ? 'Preview of a published post. '
         : `Preview of an unpublished post (${post.status ?? 'draft'}). Only site admins can see this page. `}
-      <a href="/admin/newsroom" className="text-primary hover:underline">
+      <a href="/admin/newsroom/" className="text-primary hover:underline">
         Back to the admin
       </a>
     </div>

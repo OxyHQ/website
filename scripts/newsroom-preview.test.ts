@@ -110,7 +110,7 @@ describe('the preview page', () => {
     expect(matchNewsroomPostPath('/newsroom/preview')).toEqual({ slug: 'preview' });
   });
 
-  test('is served by the edge as private, no-store and noindex, with no API lookup', async () => {
+  test('is a 404 at the edge for everyone, carrying the shell, private and noindex, with no API lookup', async () => {
     const fetchSpy = spyOn(globalThis, 'fetch');
     try {
       for (const pathname of ['/newsroom/preview/bloom-language/', '/es/newsroom/preview/x/']) {
@@ -131,9 +131,12 @@ describe('the preview page', () => {
             });
           },
         } as unknown as Parameters<typeof onRequest>[0]);
-        expect(result.status).toBe(200);
+        // The edge sees no credential (sessions are bearers held by the page), so
+        // the document is a 404 for anyone; the page itself shows an admin the post.
+        expect(result.status).toBe(404);
         expect(await result.text()).toBe('application shell');
         expect(result.headers.get('Cache-Control')).toBe('private, no-store');
+        expect(result.headers.get('Referrer-Policy')).toBe('no-referrer');
         expect(result.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
       }
       // The edge neither asks the API for the post nor caches anything about it.
