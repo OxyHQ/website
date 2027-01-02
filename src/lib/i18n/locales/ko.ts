@@ -956,6 +956,7 @@ const ko = {
     bridge: '브리지',
     redeem: '교환',
     wallet: '지갑',
+    swapCredit: '스왑은 Uniswap에서 실행됩니다',
   },
   astro: {
     seoTitle: 'Astro 브라우저',

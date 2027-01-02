@@ -41,7 +41,7 @@ import AppShell from '../app/AppShell';
 import StepTransition from '../app/StepTransition';
 import SuccessCheckmark from '../app/SuccessCheckmark';
 import { satsToFair, shortIdentifier } from '../app/format';
-import { isValidFairAddress } from '../buy/validate';
+import { isValidFairAddress } from '../../../lib/swap/fair-address';
 import { FAIRWALLET_WEB_URL } from '../../../lib/faircoin-links';
 import { NO_BROWSER_WALLET_MESSAGE, describeConnectError } from './connect-error';
 import { useFaircoinWithdrawalStatus } from '../../../hooks/use-faircoin-withdrawal';

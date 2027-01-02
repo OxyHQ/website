@@ -6,7 +6,7 @@
  * `services/bridge/src/api/deposit.ts`). The page never asks for an intent by
  * itself: `requestDepositIntent` runs only when the reader submits the form.
  */
-import { getBridgeBaseUrl } from './faircoin-buy';
+import { getBridgeBaseUrl } from './faircoin-bridge';
 
 export const DEPOSIT_STATUSES = [
   'AWAITING',

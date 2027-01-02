@@ -6,7 +6,7 @@
  * client-side via the wagmi contract write, then we poll this endpoint until
  * the bridge releases native FAIR.
  */
-import { getBridgeBaseUrl } from './faircoin-buy';
+import { getBridgeBaseUrl } from './faircoin-bridge';
 
 export const WITHDRAWAL_STATUSES = [
   'DETECTED',

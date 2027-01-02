@@ -3,6 +3,10 @@ import en, { type Translations } from './en';
 /** Hindi translations. English remains the structural source of truth. */
 const hi: Translations = {
   ...en,
+  faircoin: {
+    ...en.faircoin,
+    swapCredit: 'स्वैप Uniswap द्वारा निष्पादित होता है',
+  },
   oxyosDownloads: {
     title: 'डाउनलोड',
     description: 'OxyOS का नवीनतम संस्करण डाउनलोड करें',

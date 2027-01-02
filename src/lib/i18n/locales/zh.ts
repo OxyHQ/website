@@ -940,6 +940,7 @@ const zh = {
     bridge: '跨链桥',
     redeem: '兑换',
     wallet: '钱包',
+    swapCredit: '兑换由 Uniswap 执行',
   },
   astro: {
     seoTitle: 'Astro 浏览器',

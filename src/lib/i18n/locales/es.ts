@@ -1183,6 +1183,7 @@ const es = {
     bridge: 'Puente',
     redeem: 'Canjear',
     wallet: 'Cartera',
+    swapCredit: 'Intercambio ejecutado por Uniswap',
   },
   astro: {
     seoTitle: 'Navegador Astro',

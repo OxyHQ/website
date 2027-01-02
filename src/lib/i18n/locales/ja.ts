@@ -967,6 +967,7 @@ const ja = {
     bridge: 'ブリッジ',
     redeem: '引き換え',
     wallet: 'ウォレット',
+    swapCredit: 'スワップは Uniswap が実行します',
   },
   astro: {
     seoTitle: 'Astroブラウザ',

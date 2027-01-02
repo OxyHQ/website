@@ -34,10 +34,16 @@ export default function BridgeStory() {
           <div className="faircoin-type-group">
             <h1 className="bridge-heading text-hero">{bridge.heroTitle}</h1>
             <p>{bridge.heroBody}</p>
-            <a href="#how-it-works" className="bridge-button">
-              {bridge.howCta}{' '}
-              <RiArrowDownLine width={18} height={18} fill="currentColor" aria-hidden />
-            </a>
+            <div className="bridge-links">
+              <Link className="bridge-button" to={href('/buy/')}>
+                {bridge.tradeCta}{' '}
+                <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
+              </Link>
+              <a href="#how-it-works" className="bridge-link">
+                {bridge.howCta}{' '}
+                <RiArrowDownLine width={18} height={18} fill="currentColor" aria-hidden />
+              </a>
+            </div>
           </div>
         </motion.header>
         <BridgeLandscape className="bridge-landscape" progress={progress} />
