@@ -145,6 +145,14 @@ describe('what the core says', () => {
     expect(spanish.get('core:earnings')?.content).toContain('Optional paid plans');
   });
 
+  test('describes Mention without a licence label, which a model turns into "open source" when it translates', () => {
+    for (const locale of KNOWLEDGE_LOCALES) {
+      const mention = buildCoreDocs(locale).find((doc) => doc.id === 'core:mention');
+      expect(mention?.content, locale).toContain('Oxy');
+      expect(mention?.content, locale).not.toMatch(/source|licen[cs]e|código|codi\b|code\b/i);
+    }
+  });
+
   test('is in a language only when the whole document is', () => {
     for (const locale of KNOWLEDGE_LOCALES) {
       for (const doc of buildCoreDocs(locale)) {

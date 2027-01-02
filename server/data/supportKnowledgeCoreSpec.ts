@@ -195,7 +195,11 @@ export const PRODUCT_TAGLINES: Readonly<Record<string, string>> = {
  * its home page captions, its product page and the AI page.
  */
 export const PRODUCT_EXTRA_KEYS: Readonly<Record<string, readonly string[]>> = {
-  mention: ['products.mentionDescription', 'home.appCaptions.mention'],
+  // What Mention is, not what it is licensed under: the licence has its own document (`core:licensing`).
+  // "A source-available social network" (`products.mentionDescription`) was the product's card line, and a
+  // model describing Mention in a language the site has not translated turned "source-available" into
+  // "open source" (production evaluation, 2027-01-02).
+  mention: ['mentionPage.faq1Answer', 'home.appCaptions.mention'],
   allo: ['products.alloDescription', 'home.appCaptions.allo'],
   gemies: ['ai.gemiesBody', 'home.appCaptions.gemies', 'pricingHub.faqGemiesPlansAnswer'],
   homiio: ['home.appCaptions.homiio'],
