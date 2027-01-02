@@ -92,8 +92,12 @@ function ReserveSnapshot() {
                   }).format(new Date(data.snapshotAt))}{' '}
                   UTC
                 </time>
-                {isError && ` · ${bridge.refreshFailed}`}
               </p>
+              {(data.stale || isError) && (
+                <p role="status" className="text-sm">
+                  {bridge.staleNotice}
+                </p>
+              )}
               {!data.pegHealthy && <p role="alert">{bridge.pegAlert}</p>}
             </>
           ) : (

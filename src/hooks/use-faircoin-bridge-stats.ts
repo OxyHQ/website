@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import {
-  type BridgeReserves,
-  parseBridgeReserves,
+  type ServedBridgeReserves,
+  parseServedBridgeReserves,
   rawAmount,
 } from '../../server/contracts/faircoinBridge';
-import { apiFetch, errorStatus } from '../api/client';
+import { apiFetch } from '../api/client';
 
-export type { BridgeReserves };
+export type { ServedBridgeReserves };
 
 export function formatBridgeAmount(raw: string, decimals: 8 | 18, locale: string): string {
   if (!rawAmount.test(raw)) return '—';
@@ -15,16 +15,17 @@ export function formatBridgeAmount(raw: string, decimals: 8 | 18, locale: string
   return new Intl.NumberFormat(locale, { maximumFractionDigits: decimals }).format(amount);
 }
 
-export async function fetchBridgeReserves(signal: AbortSignal): Promise<BridgeReserves | null> {
-  try {
-    const snapshot = await apiFetch('/faircoin/bridge/reserves', {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
-    });
-    return parseBridgeReserves(snapshot);
-  } catch (error) {
-    if (errorStatus(error) === 503) return null; // No usable snapshot yet.
-    throw error;
-  }
+/**
+ * Throws when there is no usable reading, so the query keeps the last good one
+ * it holds and reports the failure, instead of replacing it with nothing.
+ */
+export async function fetchBridgeReserves(signal: AbortSignal): Promise<ServedBridgeReserves> {
+  const body = await apiFetch('/faircoin/bridge/reserves', {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+  });
+  const reserves = parseServedBridgeReserves(body);
+  if (!reserves) throw new Error('Unusable bridge reserves response');
+  return reserves;
 }
 
 export function useBridgeReserves() {

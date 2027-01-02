@@ -186,10 +186,12 @@ const en = {
     custody: 'FAIR in custody',
     supply: 'WFAIR on Base',
     snapshotFrom: 'Snapshot from',
-    refreshFailed: 'Could not refresh',
+    staleNotice:
+      'Out of date: the latest update failed, so these are the last figures we received.',
     pegAlert: 'The operator flagged a problem with backing at the time of this snapshot.',
     checking: 'Checking the last snapshot…',
-    unavailable: 'Reserve figures are unavailable.',
+    unavailable:
+      'Reserve figures are unavailable right now. We keep checking and will show them as soon as the bridge answers.',
     retry: 'Try again',
     retrying: 'Checking…',
     contractTitle: 'WFAIR on Base',
