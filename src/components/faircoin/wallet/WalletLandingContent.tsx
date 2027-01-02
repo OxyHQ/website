@@ -2,12 +2,13 @@ import { useFairCoinHeader } from '../useFairCoinHeader';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { useFairCoinCopy, useFairCoinHref } from '../copy';
 import { Link } from '../../../lib/navigation';
+import { FAIRWALLET_WEB_URL } from '../../../lib/faircoin-links';
 import ExplorerStats from '../cash/ExplorerStats';
 import FairCoinSculpture from '../coin/FairCoinSculpture';
 import { BrandScope } from '../../../theme/BrandScope';
 import FaqSection, { FAQ_SURFACE } from '../../sections/FaqSection';
 import WalletScenes from './WalletScenes';
-import { DOWNLOAD, WalletHero } from './WalletHero';
+import { WalletHero } from './WalletHero';
 import './wallet.css';
 
 const features = ['send', 'receive', 'activity', 'pockets', 'lock'] as const;
@@ -123,7 +124,7 @@ export default function WalletLandingContent({
           <div className="container">
             <h2 className="text-section">{closingTitle.join(' ')}</h2>
             <p className="wallet-release text-body-lg text-muted-foreground">{copy.note}</p>
-            <ExplorerStats ctaHref={DOWNLOAD} ctaLabel={copy.getWallet} />
+            <ExplorerStats ctaHref={FAIRWALLET_WEB_URL} ctaLabel={copy.getWallet} />
           </div>
         </section>
       </BrandScope>

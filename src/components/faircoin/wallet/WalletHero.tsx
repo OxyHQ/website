@@ -1,13 +1,12 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { RiDownloadLine } from '@oxy.so/bloom/icons/RiDownloadLine';
+import { RiExternalLinkLine } from '@oxy.so/bloom/icons/RiExternalLinkLine';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
+import { FAIRWALLET_WEB_URL } from '../../../lib/faircoin-links';
 import { useFairCoinCopy } from '../copy';
 import LandingPhone from '../cash/LandingPhone';
 import FairCoinSculpture from '../coin/FairCoinSculpture';
 import { WalletMark } from './WalletMark';
-
-export const DOWNLOAD = 'https://github.com/FairCoinOfficial/FAIRWallet/releases/latest';
 
 export function WalletHero() {
   const hero = useRef<HTMLElement>(null);
@@ -59,8 +58,8 @@ export function WalletHero() {
             FAIRWallet
           </h1>
           <p className="text-intro">{copy.tagline}</p>
-          <a className="wallet-download-link" href={DOWNLOAD}>
-            <RiDownloadLine aria-hidden width={19} height={19} fill="currentColor" />
+          <a className="wallet-download-link" href={FAIRWALLET_WEB_URL}>
+            <RiExternalLinkLine aria-hidden width={19} height={19} fill="currentColor" />
             {copy.download}
           </a>
         </motion.div>

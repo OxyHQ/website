@@ -42,9 +42,9 @@ import {
 } from '../../../api/faircoin-buy';
 import { useFaircoinBuyQuote, useFaircoinBuyStatus } from '../../../hooks/use-faircoin-buy';
 import { validateAmount, isValidFairAddress } from './validate';
+import { FAIRWALLET_WEB_URL } from '../../../lib/faircoin-links';
 import { useWallClockSecond } from './useWallClockSecond';
 
-const FAIRWALLET_RELEASES_URL = 'https://github.com/FairCoinOfficial/FAIRWallet/releases';
 const FAIR_EXPLORER_BASE = 'https://explorer.fairco.in';
 const BASESCAN_BASE = 'https://basescan.org';
 
@@ -378,18 +378,18 @@ function AmountStep({ mutation, onQuoteIssued }: AmountStepProps) {
             type="text"
             autoComplete="off"
             spellCheck={false}
-            placeholder="FErMgtiwoX4zrmUi5MHY7iZ2qij32ckdDg"
+            placeholder="Your FairCoin address"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             onBlur={() => setTouched((t) => ({ ...t, address: true }))}
-            className="min-w-0 w-full bg-transparent font-mono text-body-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
+            className="min-w-0 w-full truncate bg-transparent font-mono text-body-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
           />
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>
             No wallet?{' '}
             <a
-              href={FAIRWALLET_RELEASES_URL}
+              href={FAIRWALLET_WEB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground underline-offset-4 hover:underline"

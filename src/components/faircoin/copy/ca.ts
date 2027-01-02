@@ -89,7 +89,7 @@ const ca: FairCoinCopy = {
     tagline: 'Envia i rep FairCoin amb les teves claus.',
     quickTitle: 'El teu moneder, al teu dispositiu.',
     keys: 'Les claus es queden al teu dispositiu. Desa la frase de recuperació on només tu hi puguis accedir.',
-    note: 'Disponible per a Android, macOS, Windows i Linux. S’apliquen comissions de xarxa. Les pantalles i els saldos són exemples.',
+    note: 'Fes servir FAIRWallet avui al navegador. Les aplicacions per a Android, macOS, Windows i Linux encara no estan publicades, i el codi font és públic a GitHub. S’apliquen comissions de xarxa. Les pantalles i els saldos són exemples.',
     features: {
       send: {
         title: 'Envia directament',
@@ -136,8 +136,8 @@ const ca: FairCoinCopy = {
         'Les transaccions a la cadena tenen una comissió de xarxa. Revisa la comissió que mostra FAIRWallet abans de confirmar el pagament.',
       ],
       [
-        'On puc baixar FAIRWallet?',
-        'Aconsegueix l’última versió amb el botó de baixada d’aquesta pàgina. A GitHub hi ha paquets per a Android, macOS, Windows i Linux. Consulta les notes de la versió per saber la versió i l’arquitectura compatibles.',
+        'On puc fer servir FAIRWallet?',
+        'Obre el moneder web a wallet.fairco.in amb el botó d’aquesta pàgina. Les aplicacions per a Android, macOS, Windows i Linux encara no tenen una versió publicada, així que avui no hi ha res per baixar de GitHub ni d’una botiga d’aplicacions. El codi font és públic si vols compilar-lo tu mateix.',
       ],
       [
         'Puc enviar FairCoin a algú que no fa servir FAIRWallet?',
@@ -154,8 +154,8 @@ const ca: FairCoinCopy = {
       buy: { label: 'Aconsegueix FairCoin per al pròxim pagament', cta: 'Aconsegueix FairCoin' },
       bridge: { label: 'Mou-te entre FairCoin i Base', cta: 'Explora el pont' },
     },
-    getWallet: 'Aconsegueix FAIRWallet',
-    download: 'Baixa FAIRWallet',
+    getWallet: 'Obre FAIRWallet',
+    download: 'Obre FAIRWallet',
   },
   chrome: {
     homeLabel: 'Pàgina principal de FairCoin',

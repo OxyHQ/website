@@ -35,7 +35,6 @@ export default function FairCoinBuyPage() {
       <SEO {...FAIRCOIN_APP_SEO.buy} />
       <Navbar
         transparent
-        transparentOnScroll
         transparentOn="light"
         brand={navbarBrand}
         customDropdowns={dropdowns}
