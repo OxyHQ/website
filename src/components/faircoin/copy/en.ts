@@ -12,6 +12,9 @@ const en = {
     walletTitle: 'FAIRWallet, your FairCoin wallet',
     walletDescription:
       'FAIRWallet is the official non-custodial wallet for FairCoin. Send, receive and manage FairCoin with your own keys on Android, macOS, Windows and Linux.',
+    bridgeTitle: 'FairCoin Bridge: FAIR and WFAIR',
+    bridgeDescription:
+      'See how the custodial bridge moves FAIR between FairCoin and Base. The minimum deposit is 10 FAIR. Check the latest reserve snapshot, the WFAIR contract and the bridge API.',
   },
   motion: {
     play: 'Play animations',
@@ -159,6 +162,90 @@ const en = {
     },
     getWallet: 'Open FAIRWallet',
     download: 'Open FAIRWallet',
+  },
+  bridge: {
+    heroTitle: 'FairCoin Bridge',
+    heroBody: 'Move FAIR between FairCoin and Base, one for one.',
+    howCta: 'See how it works',
+    depositTitle: 'From FAIR to WFAIR',
+    depositBody:
+      'For every FAIR you deposit, the bridge holds one FAIR and issues one WFAIR on Base.',
+    /** The bridge rejects a deposit below this (`MIN_DEPOSIT_FAIR`); see `BRIDGE_MIN_DEPOSIT_FAIR`. */
+    minimumTitle: 'Minimum deposit: 10 FAIR',
+    minimumBody:
+      'Send at least 10 FAIR in a single transfer. A deposit below 10 FAIR is not minted as WFAIR.',
+    wayBackCta: 'See the way back',
+    backTitle: 'Back to FairCoin',
+    backBody: 'Burn WFAIR on Base. Once confirmed, the bridge sends FAIR to your FairCoin address.',
+    unwrapCta: 'Unwrap WFAIR',
+    reservesTitle: 'Bridge reserves',
+    reservesBody:
+      'The operator holds FAIR in custody. Compare the balance it reports with the supply of WFAIR on Base at the same point in time.',
+    snapshotData: 'Snapshot data',
+    explorer: 'Explorer',
+    custody: 'FAIR in custody',
+    supply: 'WFAIR on Base',
+    snapshotFrom: 'Snapshot from',
+    refreshFailed: 'Could not refresh',
+    pegAlert: 'The operator flagged a problem with backing at the time of this snapshot.',
+    checking: 'Checking the last snapshot…',
+    unavailable: 'Reserve figures are unavailable.',
+    retry: 'Try again',
+    retrying: 'Checking…',
+    contractTitle: 'WFAIR on Base',
+    contractBody:
+      'Check the token address before using WFAIR. The bridge is custodial and experimental. It has not been independently audited.',
+    contractAddress: 'Contract address',
+    copyContract: 'Copy WFAIR contract address',
+    baseScan: 'BaseScan',
+    tokenList: 'Token list',
+    uniswap: 'Trade on Uniswap',
+    apiTitle: 'Bridge API',
+    apiBody:
+      'Choose a request to see the cURL example. Replace the addresses and IDs before you run it.',
+    sourceCode: 'Source code',
+    depositApi: 'Deposit API',
+    copied: 'Copied',
+    copyCurl: 'Copy cURL command for',
+    openResponse: 'Open response',
+    endpoints: {
+      health: {
+        title: 'Check service status',
+        description: 'Check whether the bridge service is responding.',
+      },
+      reserves: {
+        title: 'Read the reserve snapshot',
+        description:
+          'Read the last recorded supply, custody balance and timestamp. The service returns 503 before the first snapshot.',
+      },
+      deposit: {
+        title: 'Request a deposit address',
+        description:
+          'Request a deposit address for a Base recipient. Use the returned ID to follow the deposit.',
+      },
+      depositStatus: {
+        title: 'Track a deposit',
+        description: 'Look up a deposit by its intent ID.',
+      },
+      withdrawalStatus: {
+        title: 'Track a withdrawal',
+        description:
+          'Track the FairCoin payout using the transaction hash of a WFAIR burn on Base.',
+      },
+      buyQuote: {
+        title: 'Create a purchase order',
+        description:
+          'Create a purchase order and get payment instructions for the requested amount of FAIR.',
+      },
+      buyStatus: {
+        title: 'Look up a purchase',
+        description: 'Check the progress of a purchase using its order ID.',
+      },
+    },
+    moreTitle: 'More from FairCoin',
+    exploreFairCoin: 'Explore FairCoin',
+    getWallet: 'Get FAIRWallet',
+    buyFairCoin: 'Buy FairCoin',
   },
   chrome: {
     homeLabel: 'FairCoin homepage',
