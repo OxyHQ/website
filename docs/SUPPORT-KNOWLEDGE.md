@@ -40,9 +40,13 @@ A document:
 no translation the document is served in English, `locale: "en"`, at its English
 address; every locale lists the same documents.
 
+**Every `url` is a page the site serves**, in the language of the document (see
+"Every address is a page" below): a row the site has no page for is not a
+document, so the feed never sends an assistant to a 404.
+
 ## Guarantees
 
-- **Published and public only.** Help articles, posts and CMS rows with
+- **Published and public only.** The help centre's articles, posts with
   `status = published` (the filter the public routes apply), products shown in the
   catalogue (`showOnProducts`), the public CMS pages and legal documents. No
   draft, no admin-only or private content, no user data. Like the site's own
@@ -55,8 +59,10 @@ address; every locale lists the same documents.
   the rows on every request.
 - **`version` changes when any published document is added, changed or removed in
   any locale.** It is a SHA-256 over the sorted `kind:id:updatedAt` of every
-  published row, a digest of each translated collection, the core's revision and a
-  hash of the MDX files (a deploy). It reads two columns per row and never a body.
+  published row, a digest of each translated collection, the core's revision, a
+  hash of the MDX files (a deploy) and the locales that have pages (their
+  documents change address when one gains or loses them). It reads two columns per
+  row and never a body.
 - **Plain text.** Markdown, MDX, JSX and HTML are reduced to prose
   (`server/services/supportKnowledgeText.ts`); an `article-*` block keeps its
   words. A numbered heading keeps its number.
@@ -66,16 +72,39 @@ address; every locale lists the same documents.
 | Kind | Source | Address |
 |---|---|---|
 | `core` | `server/data/supportKnowledgeCore*.ts`: the curated core (below) | the page about it |
-| `help` | `src/content/help/**/*.mdx` (the help centre the site serves, with `.es.mdx` copies) and published `help_articles` rows whose slug no file has | `/help/<slug>/` |
+| `help` | `src/content/help/**/*.mdx`: the help centre the site serves, with `.es.mdx` copies. The `help_articles` table is not a source: the public help centre is MDX, so a row with no file has no page | `/help/<slug>/` |
 | `newsroom` | `newsroom_posts`, published | `/newsroom/<slug>/` |
 | `page` | `src/content/company/*.mdx` (manifesto, charter, influence, business, approach) and the CMS `pages` rows in `PAGE_PATHS` | the page |
-| `product` | `products` rows shown in the catalogue | its page on oxy.so (`landingUrl`, else `/apps/<id>/`) |
-| `legal` | `pages` rows with a `legal-` slug (synced from `content/legal/`) | `/transparency/legal/<slug>/` |
+| `product` | `products` rows shown in the catalogue, except the retired assistants (`alia`, `codea`, `codex-extension`) | its own page when the site routes one (`landingUrl`, else `href`, among `PRODUCT_PAGE_PATHS`; Mention's is `/mention/`), else `/apps/<id>/` |
+| `legal` | `pages` rows with a `legal-` slug (synced from `content/legal/`) whose slug is a document the site lists (`LEGAL_DOCUMENTS`) | `/transparency/legal/<slug>/` |
 
 Translations are the `translations` rows the API overlays for `?locale=`. A row
 counts when it carries the words a reader sees (a title, or for a product its
 name, tagline or description): a row that only holds an image description
 translates nothing.
+
+## Every address is a page
+
+What the site really serves decides each `url` (`server/data/supportKnowledgePaths.ts`),
+so the feed has no entry that is a 404:
+
+- **Rows need a page.** Help articles are the MDX files; a newsroom post's slug
+  and a catalogue id must each be one path segment; a retired assistant
+  redirects away; a `legal-` row the catalogue does not list (the retired
+  per-product terms) is "not found"; a CMS page is only one in `PAGE_PATHS`.
+- **A locale needs pages.** `/<code>/…` exists only for a locale the build
+  mirrors (`translationReady`, the same answer as `/api/locales`; the edge
+  redirects any other prefix to the English page) and for a route with a
+  translation (`hasLocalizedVariants`: not `/peable`, `/horizon`,
+  `/transparency/…` other than the translated legal documents, and FairCoin's
+  pages only in the languages it writes). Where the page is not served in the
+  requested locale the document is English, `locale: "en"`, at the English
+  address; a translation row is never used for a page that does not show it.
+- **Pinned to the site.** `scripts/support-knowledge-urls.test.ts` checks every
+  table here against the route table of `src/App.tsx`, `hasLocalizedVariants`,
+  the legal and transparency catalogues and the sitemap generator;
+  `server/services/supportKnowledge.test.ts` fails when any emitted `url` is not
+  in the set of servable addresses, in any of the fifteen locales.
 
 Left out on purpose: the synced developer documentation (`/developers/docs`,
 about two thousand English pages generated from package sources: the assistant
@@ -106,6 +135,8 @@ year, no "open source" and no "ad-free".
 ## Adding a source
 
 Build its documents in `server/services/supportKnowledge.ts` from the live table
-(or file), add its rows' `id` and `updatedAt` to `getKnowledgeVersion`, and pin it
-in `server/services/supportKnowledge.test.ts`: a draft never appears, and an
-unpublished document vanishes and moves the version.
+(or file), add its rows' `id` and `updatedAt` to `computeVersion`, and pin it
+in `server/services/supportKnowledge.test.ts`: a draft never appears, an
+unpublished document vanishes and moves the version, and its address is a page
+the site serves (extend `isServable` there and the tables in
+`supportKnowledgePaths.ts` with the route it lives at).

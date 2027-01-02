@@ -27,6 +27,7 @@ import {
   PRODUCT_EXTRA_KEYS,
   specKeys,
 } from './supportKnowledgeCoreSpec.js';
+import { type ServedIn, servedWhereTranslated } from './supportKnowledgePaths.js';
 import {
   CORE_PRODUCTS,
   CORE_TEXTS,
@@ -62,9 +63,15 @@ function partKeys(parts: readonly CorePart[]): string[] {
   return parts.flatMap((part) => ('key' in part ? [part.key] : []));
 }
 
-/** The language a document can be served in: `locale` when it has every sentence in it. */
-function languageOf(doc: ResolvedDoc, locale: string): string {
+/**
+ * The language a document can be served in: `locale` when it has every sentence
+ * in it and the page it is about is served in that language. A page the site
+ * does not serve in `locale` (its address would redirect to the English page) is
+ * described in English, so the text and the page it points at agree.
+ */
+function languageOf(doc: ResolvedDoc, locale: string, served: ServedIn): string {
   if (locale === DEFAULT_KNOWLEDGE_LOCALE) return DEFAULT_KNOWLEDGE_LOCALE;
+  if (!served(doc.path, locale)) return DEFAULT_KNOWLEDGE_LOCALE;
   const own = CORE_TEXTS[locale];
   if (!own) return DEFAULT_KNOWLEDGE_LOCALE;
   const keys = partKeys([doc.title, doc.summary, ...doc.content]).filter(
@@ -86,9 +93,10 @@ function text(part: CorePart, language: string): string {
 function build(
   doc: ResolvedDoc,
   locale: string,
+  served: ServedIn,
   around: { before?: readonly string[]; after?: readonly string[] } = {},
 ): KnowledgeDoc {
-  const language = languageOf(doc, locale);
+  const language = languageOf(doc, locale, served);
   const paragraphs = [
     ...(around.before ?? []),
     ...doc.content.map((part) => text(part, language)),
@@ -131,12 +139,18 @@ function productDoc(product: GeneratedCoreProduct): ResolvedDoc {
   };
 }
 
-/** Every core document, in `locale` where it is fully translated and in English where not. */
-export function buildCoreDocs(locale: string): KnowledgeDoc[] {
+/**
+ * Every core document, in `locale` where it is fully translated and its page is
+ * served in that language, and in English where not.
+ */
+export function buildCoreDocs(
+  locale: string,
+  served: ServedIn = servedWhereTranslated,
+): KnowledgeDoc[] {
   const docs: KnowledgeDoc[] = [];
   for (const spec of CORE_DOCS as readonly CoreDocSpec[]) {
     docs.push(
-      build(spec, locale, {
+      build(spec, locale, served, {
         after:
           spec.id === 'core:products' ? CORE_PRODUCTS.map((product) => productLine(product)) : [],
       }),
@@ -145,7 +159,7 @@ export function buildCoreDocs(locale: string): KnowledgeDoc[] {
   for (const product of CORE_PRODUCTS) {
     const doc = productDoc(product);
     // The name and the address lead the sentences, language-neutral.
-    docs.push(build(doc, locale, { before: [productLine(product)] }));
+    docs.push(build(doc, locale, served, { before: [productLine(product)] }));
   }
   return docs.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }

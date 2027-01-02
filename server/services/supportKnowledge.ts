@@ -8,7 +8,14 @@ import {
   COMPANY_DOCUMENT_PATHS,
   CONSOLIDATED_PRODUCT_PATHS,
   LEGAL_PREFIX,
+  LEGAL_SLUGS,
   PAGE_PATHS,
+  PRODUCT_ID_SEGMENT,
+  PRODUCT_PAGE_PATHS,
+  RETIRED_PRODUCT_IDS,
+  type ServedIn,
+  SLUG_SEGMENT,
+  servedIn,
 } from '../data/supportKnowledgePaths.js';
 import {
   KNOWLEDGE_PAGE_LIMIT,
@@ -17,8 +24,9 @@ import {
   type KnowledgePage,
 } from '../contracts/supportKnowledge.js';
 import { db } from '../db/postgres.js';
-import { helpArticles, newsroomPosts, pages, products, translations } from '../db/schema/index.js';
+import { newsroomPosts, pages, products, translations } from '../db/schema/index.js';
 import { applyTranslation } from '../utils/applyTranslation.js';
+import { getEnabledLocalesWithReadiness } from '../utils/localeReadiness.js';
 import {
   cleanTags,
   clipText,
@@ -36,6 +44,10 @@ import {
  * The public support knowledge feed (`GET /api/support/knowledge`): everything
  * a visitor could ask the support assistant about Oxy, as plain text, so that
  * Gemies' assistant can index it. `docs/SUPPORT-KNOWLEDGE.md` is the contract.
+ *
+ * Every document's `url` is a page the site serves, in the document's language
+ * (`data/supportKnowledgePaths.ts`): a row the site has no page for is not a
+ * document, and a language the site does not serve a page in is English.
  *
  * Nothing here is an index. Every request reads the live tables: what it serves
  * is what is published now, so unpublishing or deleting a row removes its
@@ -156,12 +168,14 @@ function fileDocs(
   set: FileSet,
   locale: string,
   pathOf: (slug: string) => string | null,
+  served: ServedIn,
 ): KnowledgeDoc[] {
   const docs: KnowledgeDoc[] = [];
   for (const document of set.documents) {
     const route = pathOf(document.slug);
     if (!route) continue;
-    const own = document.variants.get(locale);
+    // A translated copy is the page's text only where the page is served in that language.
+    const own = served(route, locale) ? document.variants.get(locale) : undefined;
     const variant = own ?? document.variants.get(DEFAULT_KNOWLEDGE_LOCALE);
     if (!variant) continue;
     const language = own ? locale : DEFAULT_KNOWLEDGE_LOCALE;
@@ -240,8 +254,10 @@ function localize<Row extends { _id: string; updatedAt: Date }>(
   locale: string,
   translation: Translation | undefined,
   readable: readonly string[],
+  served: boolean,
 ): Localized<Row> {
-  if (!translation || !hasText(translation.fields, readable)) {
+  // A page the site does not serve in `locale` shows the text as stored.
+  if (!served || !translation || !hasText(translation.fields, readable)) {
     return { row, locale: DEFAULT_KNOWLEDGE_LOCALE, updatedAt: row.updatedAt };
   }
   return {
@@ -259,49 +275,7 @@ function stringTags(value: unknown): string[] {
   return Array.isArray(value) ? value : [];
 }
 
-async function helpDocs(locale: string, fileHelp: KnowledgeDoc[]): Promise<KnowledgeDoc[]> {
-  const rows = await db
-    .select({
-      _id: helpArticles._id,
-      slug: helpArticles.slug,
-      title: helpArticles.title,
-      summary: helpArticles.summary,
-      content: helpArticles.content,
-      tags: helpArticles.tags,
-      updatedAt: helpArticles.updatedAt,
-    })
-    .from(helpArticles)
-    // The same filter the public list applies: nothing but published.
-    .where(eq(helpArticles.status, 'published'));
-  const shadowed = new Set(fileHelp.map((doc) => doc.id));
-  const fresh = rows.filter((row) => !shadowed.has(`help:${row.slug}`));
-  const own = await translationsOf(
-    'help',
-    locale,
-    fresh.map((row) => row._id),
-  );
-  return fresh.map((row) => {
-    const {
-      row: view,
-      locale: language,
-      updatedAt,
-    } = localize(row, locale, own.get(row._id), ['title', 'summary', 'content']);
-    const content = plain(view.content);
-    return {
-      id: `help:${row.slug}`,
-      kind: 'help' as const,
-      title: plain(view.title, 300),
-      summary: view.summary ? plain(view.summary, 500) : firstParagraph(content),
-      content,
-      url: knowledgeUrl(`/help/${row.slug}/`, language),
-      tags: cleanTags(stringTags(view.tags)),
-      locale: language,
-      updatedAt: updatedAt.toISOString(),
-    };
-  });
-}
-
-async function newsroomDocs(locale: string): Promise<KnowledgeDoc[]> {
+async function newsroomDocs(locale: string, served: ServedIn): Promise<KnowledgeDoc[]> {
   const rows = await db
     .select({
       _id: newsroomPosts._id,
@@ -317,18 +291,20 @@ async function newsroomDocs(locale: string): Promise<KnowledgeDoc[]> {
     .from(newsroomPosts)
     // As the public list and the post page do: published, and nothing else.
     .where(eq(newsroomPosts.status, 'published'));
+  // `/newsroom/:slug` is one path segment: a slug with a slash is not a page.
+  const servable = rows.filter((row) => SLUG_SEGMENT.test(row.slug));
   const own = await translationsOf(
     'newsroom',
     locale,
-    rows.map((row) => row._id),
+    servable.map((row) => row._id),
   );
-  return rows.map((row) => {
+  return servable.map((row) => {
     // The article's own words, as `translatedLocales` counts them: a title.
     const {
       row: view,
       locale: language,
       updatedAt,
-    } = localize(row, locale, own.get(row._id), ['title']);
+    } = localize(row, locale, own.get(row._id), ['title'], served(`/newsroom/${row.slug}`, locale));
     const content = plain(view.content);
     const lead = plain(view.resume, 500) || plain(view.description, 500);
     return {
@@ -345,19 +321,29 @@ async function newsroomDocs(locale: string): Promise<KnowledgeDoc[]> {
   });
 }
 
-/** Where a product is introduced on oxy.so. */
-function productPath(productId: string, landingUrl: string | null, href: string): string {
-  const internal = (value: string | null): string | null =>
-    value?.startsWith('/') && !value.startsWith('//') && value !== '/' ? value : null;
-  return (
-    CONSOLIDATED_PRODUCT_PATHS[productId] ??
-    internal(landingUrl) ??
-    internal(href) ??
-    `/apps/${productId}/`
-  );
+/**
+ * The page that introduces a product on oxy.so, or null when it has none: a
+ * retired assistant redirects away, and a catalogue id that is not one path
+ * segment cannot be `/apps/:name`. A product has a page of its own where the
+ * catalogue points at one the site routes (`landingUrl`, else `href`); any other
+ * shown product is on its `/apps/<id>/` page, which renders the catalogue row.
+ */
+export function productPath(
+  productId: string,
+  landingUrl: string | null,
+  href: string,
+): string | null {
+  if (RETIRED_PRODUCT_IDS.includes(productId)) return null;
+  const consolidated = CONSOLIDATED_PRODUCT_PATHS[productId];
+  if (consolidated) return consolidated;
+  for (const candidate of [landingUrl, href]) {
+    const own = candidate?.startsWith('/') ? `${candidate.replace(/\/+$/, '')}/` : null;
+    if (own && PRODUCT_PAGE_PATHS.includes(own)) return own;
+  }
+  return PRODUCT_ID_SEGMENT.test(productId) ? `/apps/${productId}/` : null;
 }
 
-async function productDocs(locale: string): Promise<KnowledgeDoc[]> {
+async function productDocs(locale: string, served: ServedIn): Promise<KnowledgeDoc[]> {
   const rows = await db
     .select({
       _id: products._id,
@@ -373,17 +359,27 @@ async function productDocs(locale: string): Promise<KnowledgeDoc[]> {
     })
     .from(products)
     .where(PUBLIC_PRODUCT);
+  const located = rows.flatMap((row) => {
+    const route = productPath(row.productId, row.landingUrl, row.href);
+    return route ? [{ row, route }] : [];
+  });
   const own = await translationsOf(
     'products',
     locale,
-    rows.map((row) => row._id),
+    located.map(({ row }) => row._id),
   );
-  return rows.map((row) => {
+  return located.map(({ row, route }) => {
     const {
       row: view,
       locale: language,
       updatedAt,
-    } = localize(row, locale, own.get(row._id), ['name', 'tagline', 'description']);
+    } = localize(
+      row,
+      locale,
+      own.get(row._id),
+      ['name', 'tagline', 'description'],
+      served(route, locale),
+    );
     const name = plain(view.name, 200);
     const site = /^https?:\/\//.test(row.href) ? `${name} — ${row.href}` : '';
     const content = [plain(view.tagline), plain(view.description), site]
@@ -395,7 +391,7 @@ async function productDocs(locale: string): Promise<KnowledgeDoc[]> {
       title: name,
       summary: plain(view.tagline, 500) || firstParagraph(content),
       content,
-      url: knowledgeUrl(productPath(row.productId, row.landingUrl, row.href), language),
+      url: knowledgeUrl(route, language),
       tags: cleanTags([row.lifecycle, row.section]),
       locale: language,
       updatedAt: updatedAt.toISOString(),
@@ -432,7 +428,10 @@ function sectionText(sections: unknown): string {
   return parts.filter(Boolean).join('\n\n');
 }
 
-async function pageDocs(locale: string): Promise<{ pages: KnowledgeDoc[]; legal: KnowledgeDoc[] }> {
+async function pageDocs(
+  locale: string,
+  served: ServedIn,
+): Promise<{ pages: KnowledgeDoc[]; legal: KnowledgeDoc[] }> {
   const rows = await db
     .select({
       _id: pages._id,
@@ -443,26 +442,35 @@ async function pageDocs(locale: string): Promise<{ pages: KnowledgeDoc[]; legal:
       updatedAt: pages.updatedAt,
     })
     .from(pages);
-  const wanted = rows.filter((row) => row.slug.startsWith(LEGAL_PREFIX) || PAGE_PATHS[row.slug]);
+  const wanted = rows
+    .map((row) => {
+      const legal = row.slug.startsWith(LEGAL_PREFIX);
+      const slug = legal ? row.slug.slice(LEGAL_PREFIX.length) : row.slug;
+      const route = legal
+        ? LEGAL_SLUGS.includes(slug)
+          ? `/transparency/legal/${slug}/`
+          : undefined
+        : PAGE_PATHS[row.slug];
+      return route ? { row, legal, slug, route } : null;
+    })
+    .filter((entry) => entry !== null);
   const own = await translationsOf(
     'pages',
     locale,
-    wanted.map((row) => row._id),
+    wanted.map(({ row }) => row._id),
   );
   const result = { pages: [] as KnowledgeDoc[], legal: [] as KnowledgeDoc[] };
-  for (const row of wanted) {
+  for (const { row, legal, slug, route } of wanted) {
     const {
       row: view,
       locale: language,
       updatedAt,
-    } = localize(row, locale, own.get(row._id), ['title', 'sections']);
+    } = localize(row, locale, own.get(row._id), ['title', 'sections'], served(route, locale));
     const body = sectionText(view.sections);
     const description = plain(view.description, 500);
     const content = clipText([description, body].filter(Boolean).join('\n\n'), MAX_CONTENT_CHARS);
     // A page with no words (the AI page holds only prompt phrases) says nothing to index.
     if (!content) continue;
-    const legal = row.slug.startsWith(LEGAL_PREFIX);
-    const slug = legal ? row.slug.slice(LEGAL_PREFIX.length) : row.slug;
     const target = legal ? result.legal : result.pages;
     target.push({
       id: `${legal ? 'legal' : 'page'}:${slug}`,
@@ -470,10 +478,7 @@ async function pageDocs(locale: string): Promise<{ pages: KnowledgeDoc[]; legal:
       title: plain(view.title, 300),
       summary: description || firstParagraph(content),
       content,
-      url: knowledgeUrl(
-        legal ? `/transparency/legal/${slug}/` : (PAGE_PATHS[row.slug] ?? '/'),
-        language,
-      ),
+      url: knowledgeUrl(route, language),
       tags: cleanTags(legal ? ['legal'] : []),
       locale: language,
       updatedAt: updatedAt.toISOString(),
@@ -485,17 +490,29 @@ async function pageDocs(locale: string): Promise<{ pages: KnowledgeDoc[]; legal:
 /* ─── The version ─── */
 
 /**
+ * The locales that have pages on the site (`translationReady`: the build mirrors
+ * only those at `/<code>/…`, and the edge redirects every other prefix to the
+ * English page). The same answer as `/api/locales`, which the prerender, the
+ * sitemap and the redirects read.
+ */
+async function readyLocales(): Promise<string[]> {
+  const locales = await getEnabledLocalesWithReadiness();
+  return locales
+    .filter((locale) => locale.translationReady)
+    .map((locale) => locale.code)
+    .sort();
+}
+
+/**
  * A hash that moves whenever any published document is added, changed or removed
- * in any locale, the core changes, or a deploy changes a file. It reads two
+ * in any locale, the core changes, a deploy changes a file, or a locale gains or
+ * loses its pages (which moves the addresses of its documents). It reads two
  * small columns of each published row, and one digest per translated
  * collection, never a body.
  */
-export async function getKnowledgeVersion(): Promise<string> {
-  const [help, posts, catalogue, cmsPages, translated] = await Promise.all([
-    db
-      .select({ id: helpArticles._id, updatedAt: helpArticles.updatedAt })
-      .from(helpArticles)
-      .where(eq(helpArticles.status, 'published')),
+async function computeVersion(): Promise<{ version: string; ready: string[] }> {
+  const [ready, posts, catalogue, cmsPages, translated] = await Promise.all([
+    readyLocales(),
     db
       .select({ id: newsroomPosts._id, updatedAt: newsroomPosts.updatedAt })
       .from(newsroomPosts)
@@ -517,7 +534,7 @@ export async function getKnowledgeVersion(): Promise<string> {
       select collection_name as collection,
              md5(string_agg(document_id || ':' || locale || ':' || updated_at::text, ',' order by document_id, locale)) as digest
       from translations
-      where collection_name in ('help', 'newsroom', 'products', 'pages')
+      where collection_name in ('newsroom', 'products', 'pages')
       group by collection_name
     `),
   ]);
@@ -530,7 +547,6 @@ export async function getKnowledgeVersion(): Promise<string> {
   const add = (kind: string, rows: { id: string; updatedAt: Date }[]): void => {
     for (const row of rows) lines.push(`${kind}:${row.id}:${row.updatedAt.toISOString()}`);
   };
-  add('help', help);
   add('newsroom', posts);
   add('product', catalogue);
   add('page', cmsPages);
@@ -539,7 +555,15 @@ export async function getKnowledgeVersion(): Promise<string> {
   lines.sort();
   lines.push(`core:${CORE_REVISION}`);
   lines.push(`files:${loadFiles().help.revision}:${loadFiles().company.revision}`);
-  return createHash('sha256').update(lines.join('\n')).digest('hex').slice(0, 32);
+  lines.push(`locales:${ready.join(',')}`);
+  return {
+    version: createHash('sha256').update(lines.join('\n')).digest('hex').slice(0, 32),
+    ready,
+  };
+}
+
+export async function getKnowledgeVersion(): Promise<string> {
+  return (await computeVersion()).version;
 }
 
 /* ─── The documents ─── */
@@ -549,26 +573,28 @@ function byKindThenId(a: KnowledgeDoc, b: KnowledgeDoc): number {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
 
-async function buildDocuments(locale: string): Promise<KnowledgeDoc[]> {
+async function buildDocuments(locale: string, ready: readonly string[]): Promise<KnowledgeDoc[]> {
+  const served = servedIn(new Set(ready));
   const { help, company } = loadFiles();
-  const fromFiles = fileDocs('help', help, locale, (slug) => `/help/${slug}/`);
-  const [fromHelp, news, catalogue, cms] = await Promise.all([
-    helpDocs(locale, fromFiles),
-    newsroomDocs(locale),
-    productDocs(locale),
-    pageDocs(locale),
+  // The help centre is the MDX the site serves: a `help_articles` row with no
+  // file has no page at `/help/<slug>/`, so it is not a document.
+  const fromFiles = fileDocs('help', help, locale, (slug) => `/help/${slug}/`, served);
+  const [news, catalogue, cms] = await Promise.all([
+    newsroomDocs(locale, served),
+    productDocs(locale, served),
+    pageDocs(locale, served),
   ]);
   const institutional = fileDocs(
     'page',
     company,
     locale,
     (slug) => COMPANY_DOCUMENT_PATHS[slug] ?? null,
+    served,
   );
   const taken = new Set(institutional.map((doc) => doc.id));
   return [
-    ...buildCoreDocs(locale),
+    ...buildCoreDocs(locale, served),
     ...fromFiles,
-    ...fromHelp,
     ...news,
     ...institutional,
     // A CMS row and an institutional file never share a slug today; if they did, the file is the page.
@@ -589,11 +615,15 @@ export function resetKnowledgeCache(): void {
   built.clear();
 }
 
-async function documentsFor(version: string, locale: string): Promise<KnowledgeDoc[]> {
+async function documentsFor(
+  version: string,
+  locale: string,
+  ready: readonly string[],
+): Promise<KnowledgeDoc[]> {
   const key = `${version}:${locale}`;
   const cached = built.get(key);
   if (cached) return cached;
-  const documents = await buildDocuments(locale);
+  const documents = await buildDocuments(locale, ready);
   built.set(key, documents);
   while (built.size > CACHE_SIZE) {
     const oldest = built.keys().next().value;
@@ -619,8 +649,8 @@ export async function getKnowledgePage(query: KnowledgeQuery): Promise<Knowledge
   const locale = resolveKnowledgeLocale(query.locale);
   const limit = positiveInt(query.limit, KNOWLEDGE_PAGE_LIMIT, KNOWLEDGE_PAGE_LIMIT);
   const page = positiveInt(query.page, 1, Number.MAX_SAFE_INTEGER);
-  const version = await getKnowledgeVersion();
-  const documents = await documentsFor(version, locale);
+  const { version, ready } = await computeVersion();
+  const documents = await documentsFor(version, locale, ready);
   const pageCount = Math.max(1, Math.ceil(documents.length / limit));
   return {
     version,
