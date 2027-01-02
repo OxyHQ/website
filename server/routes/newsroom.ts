@@ -47,7 +47,8 @@ const listQuerySchema = z
     tag: z.string().optional(),
     product: z.string().optional(),
     featured: z.string().optional(),
-    status: z.enum(['draft', 'published']).optional(),
+    // `all` is the CMS's unfiltered view; the route honours it for admins only.
+    status: z.enum(['draft', 'published', 'all']).optional(),
     search: z.string().optional(),
     author: z.string().optional(),
     limit: z.string().optional(),
@@ -110,8 +111,12 @@ router.get('/', localeMiddleware, optionalAuth, async (req, res) => {
     filters.push(sql`${newsroomPosts.products} @> ARRAY[${product.id}]::text[]`);
   }
 
-  // Default to published posts for public requests; only admins may select a status.
-  filters.push(eq(newsroomPosts.status, adminRequest && status ? status : 'published'));
+  // Published is the default for everyone, signed-in admins included: the public
+  // site sends the visitor's bearer too, and must not turn into a draft list for
+  // whoever happens to be an admin. Only an admin who asks can see another
+  // status (or `all`); anyone else always gets published posts.
+  const requestedStatus = adminRequest && status ? status : 'published';
+  if (requestedStatus !== 'all') filters.push(eq(newsroomPosts.status, requestedStatus));
 
   // Search on title and excerpt. `ilike` takes the pattern as a bound
   // parameter, so the user's string is never interpolated into SQL.

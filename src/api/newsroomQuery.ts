@@ -13,6 +13,8 @@ export interface NewsroomListParams {
   page?: number;
   author?: string;
   search?: string;
+  /** Admin-only on the server; everyone else always receives published posts. */
+  status?: 'draft' | 'published' | 'all';
 }
 
 export function newsroomPostsQueryKey(params: NewsroomListParams | undefined, locale: Locale) {

@@ -95,6 +95,9 @@ function CaptionText({ children }: { children: string }) {
 
 /** Small, safe Markdown subset for text nested inside a typed article block. */
 function RichText({ children }: { children: ReactNode }) {
+  // Every anchor of an article goes through the same link logic as its body:
+  // canonical trailing slash, the page's language, Mention's `?hl=`.
+  const localizedHref = useLocalizedHref();
   if (typeof children !== 'string') return <>{children}</>;
   return (
     <ReactMarkdown
@@ -110,7 +113,7 @@ function RichText({ children }: { children: ReactNode }) {
         li: ({ children: value }) => <li className="mt-1">{value}</li>,
         a: ({ href, children: value }) => (
           <a
-            href={href}
+            href={href && localizedHref(href)}
             target={href?.startsWith('http') ? '_blank' : undefined}
             rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
             className="font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
@@ -511,6 +514,7 @@ export function ArticleFootnotes({
   items,
   width = 'prose',
 }: OptionalWidth<ArticleFootnotesProps>) {
+  const localizedHref = useLocalizedHref();
   return (
     <section
       data-toc-skip
@@ -525,7 +529,7 @@ export function ArticleFootnotes({
             <span>{item.text}</span>{' '}
             {item.url && (
               <a
-                href={item.url}
+                href={localizedHref(item.url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary underline underline-offset-2"

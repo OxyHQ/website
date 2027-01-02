@@ -6,12 +6,19 @@ import {
   useProducts,
   type ProductRecord,
 } from '../../../api/hooks';
+import type { NewsroomListParams } from '../../../api/newsroomQuery';
 import type { NewsroomPost, NewsroomProductRef } from '../../../data/newsroom';
 import { apiFetch } from '../../../api/client';
 import { Button } from '@oxy.so/bloom/button';
 import { Switch } from '@oxy.so/bloom/switch';
 import { Checkbox } from '@oxy.so/bloom/checkbox';
 import { Badge } from '@oxy.so/bloom/badge';
+import { Pagination } from '@oxy.so/bloom/pagination';
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+  SegmentedControlItemText,
+} from '@oxy.so/bloom/segmented-control';
 import { Label } from '@oxy.so/bloom/label';
 import ConfirmDialog from '../ConfirmDialog';
 import { useConfirmAction } from '../useConfirmAction';
@@ -21,6 +28,16 @@ import MediaPicker from '../MediaPicker';
 import { NEWSROOM_THEME_PRESETS } from '../../../lib/newsroom-theme';
 import OptionSelect from '../../ui/OptionSelect';
 import { AdminField } from '../AdminField';
+
+type StatusFilter = NonNullable<NewsroomListParams['status']>;
+
+const PAGE_SIZE = 50;
+
+const STATUS_FILTERS: readonly { value: StatusFilter; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'published', label: 'Published' },
+  { value: 'draft', label: 'Drafts' },
+];
 
 function productIdOf(ref: string | NewsroomProductRef): string {
   if (typeof ref === 'string') return ref;
@@ -35,7 +52,15 @@ function stripProductsForEditing(post: NewsroomPost): NewsroomPost {
 }
 
 export default function NewsroomAdmin() {
-  const { data, refetch } = useNewsroomPosts<NewsroomPost>({ limit: 50 });
+  // The API lists published posts unless an admin asks for a status, so the
+  // list must always say which one it wants; `all` is every status.
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [page, setPage] = useState(1);
+  const { data, error, isPending, refetch } = useNewsroomPosts<NewsroomPost>({
+    limit: PAGE_SIZE,
+    page,
+    status: statusFilter,
+  });
   const { data: locales } = useLocales();
   const { data: productsData } = useProducts();
   const createPost = useCreateNewsroomPost();
@@ -46,6 +71,7 @@ export default function NewsroomAdmin() {
 
   const defaultLocale = locales?.find((l) => l.isDefault)?.code ?? 'en';
   const posts = data?.posts ?? [];
+  const total = data?.total ?? 0;
   const products = productsData ?? [];
   const isDefault = !activeLocale || activeLocale === defaultLocale;
 
@@ -321,7 +347,7 @@ export default function NewsroomAdmin() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-semibold text-foreground">Newsroom</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{posts.length} posts</p>
+          <p className="mt-1 text-sm text-muted-foreground">{total} posts</p>
         </div>
         {isDefault && (
           <Button appearance="solid" tone="accent" onPress={() => setEditing(emptyPost())}>
@@ -333,6 +359,23 @@ export default function NewsroomAdmin() {
       <div className="mt-4">
         <LocaleSwitcher activeLocale={activeLocale} onLocaleChange={setActiveLocale} />
       </div>
+
+      <SegmentedControl
+        label="Status"
+        type="radio"
+        value={statusFilter}
+        onValueChange={(next) => {
+          setStatusFilter(next as StatusFilter);
+          setPage(1);
+        }}
+        style={{ marginTop: 16, alignSelf: 'flex-start' }}
+      >
+        {STATUS_FILTERS.map((filter) => (
+          <SegmentedControlItem key={filter.value} value={filter.value}>
+            <SegmentedControlItemText>{filter.label}</SegmentedControlItemText>
+          </SegmentedControlItem>
+        ))}
+      </SegmentedControl>
 
       <div className="mt-6 flex flex-col gap-2">
         {posts.map((post) => (
@@ -380,10 +423,27 @@ export default function NewsroomAdmin() {
             </div>
           </div>
         ))}
-        {posts.length === 0 && (
-          <p className="py-8 text-center text-sm text-muted-foreground">No posts yet.</p>
+        {isPending && <p className="py-8 text-center text-sm text-muted-foreground">Loading...</p>}
+        {error && <p className="py-8 text-center text-sm text-error-text">Could not load posts.</p>}
+        {!isPending && !error && posts.length === 0 && (
+          <p className="py-8 text-center text-sm text-muted-foreground">
+            {statusFilter === 'draft'
+              ? 'No drafts.'
+              : statusFilter === 'published'
+                ? 'No published posts.'
+                : 'No posts yet.'}
+          </p>
         )}
       </div>
+
+      {data && data.pages > 1 && (
+        <Pagination
+          page={page}
+          totalPages={data.pages}
+          onChange={setPage}
+          style={{ marginTop: 24 }}
+        />
+      )}
 
       <ConfirmDialog
         control={deleteAction.control}
