@@ -21,14 +21,18 @@ const original = {
         { name: 'AWS_S3_BUCKET', value: 'oxy-oxy-api-media-usw2-237343248947' },
         { name: 'AWS_S3_KEY_PREFIX', value: 'public/' },
       ],
-      secrets: [{ name: 'INTERCOM_MESSENGER_SECRET', valueFrom: 'existing-secret' }],
+      // Retired with Intercom: a deploy drops it, and keeps the secrets still in use.
+      secrets: [
+        { name: 'INTERCOM_MESSENGER_SECRET', valueFrom: 'existing-secret' },
+        { name: 'DATABASE_URL', valueFrom: 'database-secret' },
+      ],
     },
     { name: 'sidecar', image: 'unchanged-sidecar' },
   ],
 };
 
 for (const wrongDigest of [false, true])
-  test(`pinned deployment ${wrongDigest ? 'rejects stale running image' : 'replaces only the app image, drops the retired S3 variables and verifies the running digest'}`, async () => {
+  test(`pinned deployment ${wrongDigest ? 'rejects stale running image' : 'replaces only the app image, drops the retired S3 variables and Intercom secret and verifies the running digest'}`, async () => {
     const dir = await mkdtemp(join(tmpdir(), 'website-deploy-test-'));
     try {
       await writeFile(join(dir, 'original.json'), JSON.stringify(original));
@@ -88,6 +92,7 @@ else: raise Exception(args)
             ...original.containerDefinitions[0],
             image: `registry/oxy/website-api@${digest}`,
             environment: [{ name: 'PORT', value: '8080' }],
+            secrets: [{ name: 'DATABASE_URL', valueFrom: 'database-secret' }],
           },
           original.containerDefinitions[1],
         ],

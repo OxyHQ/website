@@ -9,6 +9,9 @@ const ca: FairCoinCopy = {
     walletTitle: 'FAIRWallet, el teu moneder de FairCoin',
     walletDescription:
       'FAIRWallet és el moneder oficial sense custòdia de FairCoin. Envia, rep i gestiona FairCoin amb les teves claus a Android, macOS, Windows i Linux.',
+    bridgeTitle: 'Pont de FairCoin: FAIR i WFAIR',
+    bridgeDescription:
+      'Descobreix com el pont custodial mou FAIR entre FairCoin i Base. El dipòsit mínim és de 10 FAIR. Consulta l’última instantània de reserves, el contracte de WFAIR i l’API del pont.',
   },
   motion: {
     play: 'Reprodueix les animacions',
@@ -156,6 +159,90 @@ const ca: FairCoinCopy = {
     },
     getWallet: 'Obre FAIRWallet',
     download: 'Obre FAIRWallet',
+  },
+  bridge: {
+    heroTitle: 'Pont de FairCoin',
+    heroBody: 'Mou FAIR entre FairCoin i Base, un a un.',
+    howCta: 'Mira com funciona',
+    depositTitle: 'De FAIR a WFAIR',
+    depositBody: 'Per cada FAIR que dipositis, el pont en reté un i emet un WFAIR a Base.',
+    minimumTitle: 'Dipòsit mínim: 10 FAIR',
+    minimumBody:
+      'Envia almenys 10 FAIR en una sola transferència. Un dipòsit inferior a 10 FAIR no s’emet com a WFAIR.',
+    wayBackCta: 'Mira el camí de tornada',
+    backTitle: 'De tornada a FairCoin',
+    backBody:
+      'Crema WFAIR a Base. Quan es confirmi, el pont envia FAIR a la teva adreça de FairCoin.',
+    unwrapCta: 'Bescanvia WFAIR',
+    reservesTitle: 'Reserves del pont',
+    reservesBody:
+      'L’operador custodia els FAIR. Compara el saldo que informa amb el subministrament de WFAIR a Base en el mateix moment.',
+    snapshotData: 'Dades de la instantània',
+    explorer: 'Explorador',
+    custody: 'FAIR en custòdia',
+    supply: 'WFAIR a Base',
+    snapshotFrom: 'Instantània del',
+    refreshFailed: 'No s’ha pogut actualitzar',
+    pegAlert:
+      'L’operador va assenyalar un problema amb la cobertura en el moment d’aquesta instantània.',
+    checking: 'Consultant l’última instantània…',
+    unavailable: 'Les xifres de reserves no estan disponibles.',
+    retry: 'Torna-ho a provar',
+    retrying: 'Consultant…',
+    contractTitle: 'WFAIR a Base',
+    contractBody:
+      'Comprova l’adreça del token abans d’utilitzar WFAIR. El pont és custodial i experimental. No ha estat auditat de manera independent.',
+    contractAddress: 'Adreça del contracte',
+    copyContract: 'Copia l’adreça del contracte de WFAIR',
+    baseScan: 'BaseScan',
+    tokenList: 'Llista de tokens',
+    uniswap: 'Opera a Uniswap',
+    apiTitle: 'API del pont',
+    apiBody:
+      'Tria una sol·licitud per veure l’exemple de cURL. Substitueix les adreces i els ID abans d’executar-lo.',
+    sourceCode: 'Codi font',
+    depositApi: 'API de dipòsit',
+    copied: 'Copiat',
+    copyCurl: 'Copia l’ordre cURL de',
+    openResponse: 'Obre la resposta',
+    endpoints: {
+      health: {
+        title: 'Comprovar l’estat del servei',
+        description: 'Comprova si el servei del pont respon.',
+      },
+      reserves: {
+        title: 'Llegir la instantània de reserves',
+        description:
+          'Llegeix l’últim subministrament registrat, el saldo en custòdia i la marca de temps. El servei retorna 503 abans de la primera instantània.',
+      },
+      deposit: {
+        title: 'Demanar una adreça de dipòsit',
+        description:
+          'Demana una adreça de dipòsit per a un destinatari a Base. Fes servir l’ID retornat per seguir el dipòsit.',
+      },
+      depositStatus: {
+        title: 'Seguir un dipòsit',
+        description: 'Consulta un dipòsit amb l’ID de la seva sol·licitud.',
+      },
+      withdrawalStatus: {
+        title: 'Seguir una retirada',
+        description:
+          'Segueix el pagament en FairCoin amb el hash de la transacció que va cremar WFAIR a Base.',
+      },
+      buyQuote: {
+        title: 'Crear una comanda de compra',
+        description:
+          'Crea una comanda de compra i obté les instruccions de pagament per a la quantitat de FAIR que demanis.',
+      },
+      buyStatus: {
+        title: 'Consultar una compra',
+        description: 'Comprova com va una compra amb l’ID de la seva comanda.',
+      },
+    },
+    moreTitle: 'Més de FairCoin',
+    exploreFairCoin: 'Descobreix FairCoin',
+    getWallet: 'Aconsegueix FAIRWallet',
+    buyFairCoin: 'Compra FairCoin',
   },
   chrome: {
     homeLabel: 'Pàgina principal de FairCoin',

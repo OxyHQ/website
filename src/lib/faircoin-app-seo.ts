@@ -1,9 +1,13 @@
+import { faircoinCopy } from '../components/faircoin/copy/dictionaries';
 import type { FAIRCOIN_APP_DOCUMENT_PAGES } from './faircoin-routes';
 
 /**
- * Title and description of the FairCoin app pages that are written in English
- * only (`hasFaircoinTranslation` has no entry for them), so there is no
- * translation to keep in step: `/es/buy/` and `/ca/buy/` redirect to `/buy/`.
+ * Title and description of the FairCoin app pages in English. `buy` and `unwrap`
+ * are written in English only (`hasFaircoinTranslation` has no entry for them),
+ * so there is no translation to keep in step: `/es/buy/` and `/ca/buy/`
+ * redirect to `/buy/`. `bridge` is also written in Spanish and Catalan; its
+ * English tags come from the copy, and the other languages' from
+ * `scripts/localized-seo.ts`.
  *
  * The page components and the prerender both read this table, so the document a
  * crawler is served and the tags the app writes afterwards cannot differ. Titles
@@ -22,9 +26,8 @@ export const FAIRCOIN_APP_SEO = {
     canonicalPath: '/faircoin/buy',
   },
   bridge: {
-    title: 'FairCoin Bridge: FAIR and WFAIR',
-    description:
-      'See how the custodial bridge moves FAIR between FairCoin and Base. Check the latest reserve snapshot, the WFAIR contract and the bridge API.',
+    title: faircoinCopy('en').seo.bridgeTitle,
+    description: faircoinCopy('en').seo.bridgeDescription,
     canonicalPath: '/faircoin/bridge',
   },
   unwrap: {

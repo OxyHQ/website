@@ -31,6 +31,7 @@ import productsRouter from './routes/products.js';
 import homiioRouter from './routes/homiio.js';
 import categoriesRouter from './routes/categories.js';
 import newsroomRouter from './routes/newsroom.js';
+import newsroomSitemapRouter from './routes/newsroomSitemap.js';
 import coursesRouter from './routes/courses.js';
 import resourcesRouter from './routes/resources.js';
 import helpRouter from './routes/help.js';
@@ -55,7 +56,6 @@ import teamRouter from './routes/team.js';
 import mediaRouter from './routes/media.js';
 import referralsRouter from './routes/referrals.js';
 import adminAccessRouter from './routes/adminAccess.js';
-import intercomRouter from './routes/intercom.js';
 import salesRouter from './routes/sales.js';
 import createFaircoinApplicationsRouter from './routes/faircoinApplications.js';
 import { createFaircoinBridgeRouter } from './routes/faircoinBridge.js';
@@ -173,6 +173,7 @@ export function createApp(options: AppOptions): express.Express {
   app.use('/api/homiio', homiioRouter);
   app.use('/api/categories', categoriesRouter);
   app.use('/api/newsroom', newsroomRouter);
+  app.use('/api/newsroom-sitemap', newsroomSitemapRouter);
   app.use('/api/courses', coursesRouter);
   app.use('/api/resources', resourcesRouter);
   app.use('/api/help', helpRouter);
@@ -188,7 +189,6 @@ export function createApp(options: AppOptions): express.Express {
   app.use('/api/translations', translationsRouter);
   app.use('/api/backup', backupRouter);
   app.use('/api/upload', uploadRouter);
-  app.use('/api/intercom', intercomRouter);
 
   // Admin identity — the SPA's admin gate asks this instead of matching usernames.
   app.use('/api/admin', adminAccessRouter);
@@ -206,10 +206,13 @@ export function createApp(options: AppOptions): express.Express {
   app.use('/api/sales-inquiries', salesRouter);
 
   // Sitemap: generated at build time into `dist/sitemap.xml` by
-  // `scripts/prerender.ts`, from the exact route list it renders. It is not
-  // served from here — `robots.txt` points at `https://oxy.so/sitemap.xml`, and a
-  // second, shorter route list on this origin could advertise URLs the build
-  // never emitted. See the header of `scripts/sitemap.ts`.
+  // `scripts/prerender.ts`, from the exact route list it renders, except the
+  // Newsroom, which the Pages edge writes per request from
+  // `/api/newsroom-sitemap` so a post published after a deploy is listed at once.
+  // It is not served from here — `robots.txt` points at
+  // `https://oxy.so/sitemap.xml`, and a second, shorter route list on this
+  // origin could advertise URLs the build never emitted. See the header of
+  // `scripts/sitemap.ts`.
 
   app.get('/api/infra-status', async (_req, res) => {
     try {

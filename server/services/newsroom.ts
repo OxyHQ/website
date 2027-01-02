@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, isNull, sql } from 'drizzle-orm';
 import { db } from '../db/postgres.js';
 import { media, newsroomPosts, products, translations } from '../db/schema/index.js';
 
@@ -113,25 +113,95 @@ export async function attachSummaryCoverImages(
 export async function attachTranslatedLocales(
   posts: Record<string, unknown>[],
 ): Promise<Record<string, unknown>[]> {
-  const ids = [...new Set(posts.map((post) => String(post._id)))];
   const byPost = new Map<string, string[]>();
-  if (ids.length > 0) {
-    const rows = await db
-      .select({ documentId: translations.documentId, locale: translations.locale })
-      .from(translations)
-      .where(
-        and(
-          eq(translations.collectionName, 'newsroom'),
-          inArray(translations.documentId, ids),
-          sql`coalesce(${translations.fields}->>'title', '') <> ''`,
-        ),
-      );
-    for (const row of rows) {
-      byPost.set(row.documentId, [...(byPost.get(row.documentId) ?? []), row.locale]);
-    }
+  for (const row of await selectTranslatedRows(posts.map((post) => String(post._id)))) {
+    byPost.set(row.documentId, [...(byPost.get(row.documentId) ?? []), row.locale]);
   }
   for (const post of posts) {
     post.translatedLocales = (byPost.get(String(post._id)) ?? []).sort();
   }
   return posts;
+}
+
+/**
+ * The translation rows that count as a translation, for these posts: one query.
+ * The single definition of "translated into", shared by `translatedLocales` and
+ * the sitemap.
+ */
+async function selectTranslatedRows(
+  postIds: readonly string[],
+): Promise<{ documentId: string; locale: string; updatedAt: Date }[]> {
+  const ids = [...new Set(postIds)];
+  if (ids.length === 0) return [];
+  return db
+    .select({
+      documentId: translations.documentId,
+      locale: translations.locale,
+      updatedAt: translations.updatedAt,
+    })
+    .from(translations)
+    .where(
+      and(
+        eq(translations.collectionName, 'newsroom'),
+        inArray(translations.documentId, ids),
+        sql`coalesce(${translations.fields}->>'title', '') <> ''`,
+      ),
+    );
+}
+
+/** Most entries one sitemap page carries. */
+export const NEWSROOM_SITEMAP_MAX_PAGE = 500;
+
+export interface NewsroomSitemapEntry {
+  slug: string;
+  publishedAt: Date;
+  updatedAt: Date;
+  /** Each locale the post is translated into, and when that translation last changed. */
+  translations: { locale: string; updatedAt: Date }[];
+}
+
+/**
+ * What the sitemap needs to know about published posts, a page at a time.
+ *
+ * Only `status = 'published'` rows, whoever asks: this feeds a public file, so
+ * it takes no session and has no way to widen the filter. The cursor is the
+ * post's `_id` rather than an offset, so a post published or unpublished while
+ * a crawler is walking the pages neither repeats nor skips another one.
+ * `next` is the cursor for the following page, null on the last.
+ */
+export async function listNewsroomSitemapEntries(
+  after: string | undefined,
+  limit: number,
+): Promise<{ entries: NewsroomSitemapEntry[]; next: string | null }> {
+  const rows = await db
+    .select({
+      _id: newsroomPosts._id,
+      slug: newsroomPosts.slug,
+      publishedAt: newsroomPosts.publishedAt,
+      updatedAt: newsroomPosts.updatedAt,
+    })
+    .from(newsroomPosts)
+    .where(
+      and(eq(newsroomPosts.status, 'published'), after ? gt(newsroomPosts._id, after) : undefined),
+    )
+    .orderBy(asc(newsroomPosts._id))
+    .limit(limit + 1);
+  const page = rows.slice(0, limit);
+  const translated = await selectTranslatedRows(page.map((row) => row._id));
+  const byPost = new Map<string, { locale: string; updatedAt: Date }[]>();
+  for (const row of translated) {
+    byPost.set(row.documentId, [
+      ...(byPost.get(row.documentId) ?? []),
+      { locale: row.locale, updatedAt: row.updatedAt },
+    ]);
+  }
+  return {
+    entries: page.map((row) => ({
+      slug: row.slug,
+      publishedAt: row.publishedAt,
+      updatedAt: row.updatedAt,
+      translations: (byPost.get(row._id) ?? []).sort((a, b) => a.locale.localeCompare(b.locale)),
+    })),
+    next: rows.length > limit ? (page.at(-1)?._id ?? null) : null,
+  };
 }

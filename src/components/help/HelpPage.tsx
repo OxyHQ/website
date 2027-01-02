@@ -5,7 +5,7 @@ import { RiStackLine } from '@oxy.so/bloom/icons/RiStackLine';
 import { Search } from '@oxy.so/bloom/search';
 import { ComposerPanel } from '@oxy.so/bloom/composer-panel';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
-import { startIntercomConversation } from '../../lib/intercom';
+import { SUPPORT_EMAIL, startSupportConversation } from '../../lib/support';
 import { Link, useNavigate } from '../../lib/navigation';
 import { useTranslation } from '../../lib/i18n';
 import { markBrand } from '../../lib/trademark';
@@ -122,7 +122,7 @@ export default function HelpPageContent() {
                 setSending(true);
                 setSendFailed(false);
                 try {
-                  await startIntercomConversation(value);
+                  if (!(await startSupportConversation(value))) throw new Error('unavailable');
                   setMessage((current) => (current === value ? '' : current));
                 } catch {
                   setSendFailed(true);
@@ -290,13 +290,25 @@ export default function HelpPageContent() {
           >
             {t('help.contactCta')}
           </h2>
-          <a
-            href="mailto:support@oxy.so"
-            className={`inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-foreground motion-safe:transition-opacity hover:opacity-90 ${focusClasses}`}
-          >
-            {t('help.contactCtaButton')}
-            <RiArrowRightLine aria-hidden width={18} height={18} fill="currentColor" />
-          </a>
+          <div className="flex flex-col items-start gap-3">
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className={`inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-medium text-primary-foreground motion-safe:transition-opacity hover:opacity-90 ${focusClasses}`}
+            >
+              {t('help.contactCtaButton')}
+              <RiArrowRightLine aria-hidden width={18} height={18} fill="currentColor" />
+            </a>
+            {/* The address is printed, not only linked: reachable by a person in
+                any language and without a mail client (EU DSA, consumer law). */}
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              dir="ltr"
+              data-support-email
+              className={`inline-flex min-h-11 items-center font-medium underline underline-offset-4 ${focusClasses}`}
+            >
+              {SUPPORT_EMAIL}
+            </a>
+          </div>
         </div>
       </section>
     </div>
