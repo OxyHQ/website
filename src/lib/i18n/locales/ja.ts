@@ -801,6 +801,14 @@ const ja = {
     wasThisHelpful: 'この記事は役に立ちましたか?',
     helpfulYes: 'はい',
     helpfulNo: 'いいえ',
+    categories: {
+      'getting-started': 'はじめに',
+      account: 'アカウント',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: '認証とサインイン',
+    },
+    articleUnavailable: 'この記事を読み込めませんでした。もう一度お試しください。',
   },
   academy: {
     title: 'アカデミー',

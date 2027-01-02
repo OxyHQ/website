@@ -1025,6 +1025,14 @@ const en = {
     wasThisHelpful: 'Was this article helpful?',
     helpfulYes: 'Yes',
     helpfulNo: 'No',
+    categories: {
+      'getting-started': 'Getting started',
+      account: 'Account',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: 'Auth & sign-in',
+    },
+    articleUnavailable: 'This article could not be loaded. Please try again.',
   },
 
   // ── Academy ───────────────────────────────────────────────

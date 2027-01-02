@@ -101,4 +101,8 @@ export {
   type SEORenderOptions,
   type SEORenderResult,
 } from './ssr/renderSeo';
-export { renderNewsroomBody, renderStructuredData } from './ssr/renderNewsroomArticle';
+export {
+  renderHelpMarkdown,
+  renderNewsroomBody,
+  renderStructuredData,
+} from './ssr/renderNewsroomArticle';

@@ -802,6 +802,14 @@ const pt = {
     wasThisHelpful: 'Este artigo foi útil?',
     helpfulYes: 'Sim',
     helpfulNo: 'Não',
+    categories: {
+      'getting-started': 'Primeiros passos',
+      account: 'Conta',
+      inbox: 'Inbosh',
+      console: 'Console',
+      auth: 'Autenticação e início de sessão',
+    },
+    articleUnavailable: 'Não foi possível carregar este artigo. Tente novamente.',
   },
   academy: {
     title: 'Academia',

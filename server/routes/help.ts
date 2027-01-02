@@ -1,9 +1,15 @@
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
-import { and, asc, count, desc, eq, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, sql, type SQL } from 'drizzle-orm';
 import { db } from '../db/postgres.js';
-import { categories, media, helpFeedback, helpArticles as table } from '../db/schema/index.js';
+import {
+  categories,
+  media,
+  helpFeedback,
+  helpArticles as table,
+  translations,
+} from '../db/schema/index.js';
 import { populate, populateOne } from '../db/refs.js';
 import { optionalAuth, requireAuth } from '../middleware/auth.js';
 import { adminOnly, isSiteAdmin } from '../middleware/siteAdmin.js';
@@ -12,6 +18,7 @@ import { localizeMany, localizeOne } from '../utils/localize.js';
 import { toErrorMessage } from '../utils/errorMessage.js';
 import { parsePagination } from '../utils/parsePagination.js';
 import { validate } from '../utils/validate.js';
+import { HELP_ARTICLE_SLUG } from '../constants/helpSlug.js';
 
 const router = Router();
 
@@ -58,7 +65,7 @@ const refSchema = z
   .transform((v) => (v && v.length > 0 ? v : null));
 
 const helpArticleBodySchema = z.object({
-  slug: z.string().min(1),
+  slug: z.string().min(1).max(120).regex(HELP_ARTICLE_SLUG),
   title: z.string().min(1),
   summary: z.string().optional().default(''),
   content: z.string().optional().default(''),
@@ -83,6 +90,8 @@ const listQuerySchema = z
     limit: z.string().optional(),
     page: z.string().optional(),
     locale: z.string().optional(),
+    /** `true`: the article cards only, without each article's body. */
+    brief: z.string().optional(),
   })
   .passthrough();
 
@@ -95,6 +104,45 @@ const detailQuerySchema = z
 
 const slugParamsSchema = z.object({ slug: z.string().min(1) });
 
+/**
+ * Name, on each article, the locales it has a translation in: `translatedLocales`.
+ *
+ * A locale request is always answered (an untranslated article comes back in the
+ * default language), so the response alone cannot say whether `/es/help/<slug>/`
+ * is Spanish or English under a Spanish URL. A row counts only when it carries
+ * both a title and a body: that is what a reader sees. One query per page.
+ */
+async function attachTranslatedLocales<T extends { _id: string }>(
+  articles: T[],
+): Promise<Array<T & { translatedLocales: string[] }>> {
+  const ids = articles.map((article) => article._id);
+  const byArticle = new Map<string, string[]>();
+  if (ids.length > 0) {
+    const rows = await db
+      .select({ documentId: translations.documentId, locale: translations.locale })
+      .from(translations)
+      .where(
+        and(
+          eq(translations.collectionName, 'help'),
+          inArray(translations.documentId, ids),
+          sql`coalesce(${translations.fields}->>'title', '') <> ''`,
+          sql`coalesce(${translations.fields}->>'content', '') <> ''`,
+        ),
+      )
+      .orderBy(asc(translations.locale), asc(translations._id));
+    for (const row of rows) {
+      byArticle.set(row.documentId, [...(byArticle.get(row.documentId) ?? []), row.locale]);
+    }
+  }
+  return articles.map((article) => ({
+    ...article,
+    translatedLocales: byArticle.get(article._id) ?? [],
+  }));
+}
+
+/** The most cards a brief listing carries: the help centre shows them on one page. */
+const BRIEF_MAX_LIMIT = 100;
+
 router.get('/', optionalAuth, localeMiddleware, async (req, res) => {
   const {
     category,
@@ -103,6 +151,7 @@ router.get('/', optionalAuth, localeMiddleware, async (req, res) => {
     status,
     limit = '20',
     page = '1',
+    brief,
   } = validate(listQuerySchema, req.query);
 
   const filters: SQL[] = [];
@@ -118,7 +167,11 @@ router.get('/', optionalAuth, localeMiddleware, async (req, res) => {
   }
   const where = and(...filters);
 
-  const { pageNum, limitNum, skip } = parsePagination(page, limit);
+  const { pageNum, limitNum, skip } = parsePagination(
+    page,
+    limit,
+    brief === 'true' ? BRIEF_MAX_LIMIT : undefined,
+  );
   const [rows, [totals]] = await Promise.all([
     db
       .select()
@@ -132,7 +185,14 @@ router.get('/', optionalAuth, localeMiddleware, async (req, res) => {
   const total = Number(totals?.value ?? 0);
   const articles = await populate(rows, REFS);
 
-  const result = await localizeMany(req, 'help', articles);
+  const localized = await localizeMany(req, 'help', articles);
+  const result = (await attachTranslatedLocales(localized as Array<{ _id: string }>)).map(
+    (article) => {
+      if (brief !== 'true') return article;
+      const { content: _content, ...card } = article as typeof article & { content?: string };
+      return card;
+    },
+  );
 
   res.json({ articles: result, total, page: pageNum, pages: Math.ceil(total / limitNum) });
 });
@@ -147,7 +207,10 @@ router.get('/:slug', optionalAuth, localeMiddleware, async (req, res) => {
   if (article.status === 'draft' && (preview !== 'true' || !(await isSiteAdmin(req)))) {
     return res.status(404).json({ error: 'Help article not found' });
   }
-  res.json(await localizeOne(req, 'help', article));
+  const [localized] = await attachTranslatedLocales([
+    (await localizeOne(req, 'help', article)) as { _id: string },
+  ]);
+  res.json(localized);
 });
 
 router.post('/', requireAuth, adminOnly, async (req, res) => {
