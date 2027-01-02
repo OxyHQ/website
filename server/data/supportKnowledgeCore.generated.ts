@@ -229,8 +229,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "أين توجد خطط Gemies المستقلة؟",
     "pricingHub.faqPlanAnswer": "لا. يمكنك استخدام التطبيقات المجانية أو الاشتراك في تطبيقات منفردة أو اختيار حزمة Oxy One. قارن الاشتراكات والحدود المضمّنة في كل خطة.",
     "pricingHub.faqPlanQuestion": "هل أحتاج إلى Oxy One لاستخدام Oxy؟",
-    "products.alloDescription": "مراسلة مشفّرة من طرف إلى طرف مع محادثات جماعية وصوت ووسائط.",
-    "products.mentionDescription": "شبكة اجتماعية شيفرتها المصدرية متاحة. مُتّحدة، وتعود لك."
+    "products.alloDescription": "مراسلة مشفّرة من طرف إلى طرف مع محادثات جماعية وصوت ووسائط."
   },
   "bn": {
     "ai.gemiesBody": "আপনার গড়ে তোলা এআই সহকর্মী। প্রতিটি Gemie-র নিজস্ব Oxy অ্যাকাউন্ট ও স্মৃতি আছে।",
@@ -330,6 +329,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "home.heroTitleDefault": "Creant un futur on la tecnologia empodera les persones\nper viure vides connectades, plenes i sostenibles.",
     "home.seoDescription": "Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo i altres apps que comparteixen un sol compte d’Oxy. La major part del codi està disponible sota la Llicència Breathe 1.0.",
     "home.seoTitle": "Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies i altres apps",
+    "mentionPage.faq1Answer": "Mention és la xarxa social d'Oxy, connectada al Fedivers i a Bluesky. Pots seguir persones, compartir publicacions, fotos, vídeos i enquestes, i participar en converses al web i a Android.",
     "nav.allProducts": "Tots els productes",
     "nav.helpCenter": "Centre d’ajuda",
     "nav.statusDesc": "Estat en directe de cada servei",
@@ -367,8 +367,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "On són els plans independents de Gemies?",
     "pricingHub.faqPlanAnswer": "No. Pots fer servir les apps gratuïtes, subscriure’t a apps individuals o triar Oxy One com a paquet. Compara les subscripcions i els límits inclosos a cada pla.",
     "pricingHub.faqPlanQuestion": "Necessito Oxy One per fer servir Oxy?",
-    "products.alloDescription": "Missatgeria xifrada d’extrem a extrem amb xats de grup, veu i multimèdia.",
-    "products.mentionDescription": "Xarxa social de codi públic. Federada i teva."
+    "products.alloDescription": "Missatgeria xifrada d’extrem a extrem amb xats de grup, veu i multimèdia."
   },
   "de": {
     "ai.gemiesBody": "KI-Teamkollegen, die du formst. Jeder Gemie hat ein eigenes Oxy-Konto und ein eigenes Gedächtnis.",
@@ -429,8 +428,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "Standalone-Gemies-Pläne?",
     "pricingHub.faqPlanAnswer": "Nein. Du kannst die kostenlosen Apps nutzen, einzelne Apps abonnieren oder das Oxy-One-Paket wählen. Vergleiche die enthaltenen Abos und Grenzen der einzelnen Tarife.",
     "pricingHub.faqPlanQuestion": "Brauche ich Oxy One, um Oxy zu nutzen?",
-    "products.alloDescription": "Ende-zu-Ende-verschlüsseltes Messaging mit Gruppenchats, Stimme und Medien.",
-    "products.mentionDescription": "Quellzugängliches soziales Netzwerk. Föderiert und ganz dir."
+    "products.alloDescription": "Ende-zu-Ende-verschlüsseltes Messaging mit Gruppenchats, Stimme und Medien."
   },
   "en": {
     "ai.gemiesBody": "AI teammates you shape. Each Gemie has its own Oxy account and memory.",
@@ -472,6 +470,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "home.heroTitleDefault": "Creating a future where technology empowers individuals\nto live connected, fulfilling, and sustainable lives.",
     "home.seoDescription": "Oxy Platforms, Inc. builds Mention, Peable, Gemies, Homiio, Inbosh, Nilo and other apps that share one Oxy account. Most of the code is source-available under the Breathe License 1.0.",
     "home.seoTitle": "Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies and other apps",
+    "mentionPage.faq1Answer": "Mention is Oxy's social network, connected to the Fediverse and Bluesky. You can follow people, share posts, photos, videos and polls, and join conversations on the web and on Android.",
     "nav.allProducts": "All products",
     "nav.helpCenter": "Help center",
     "nav.statusDesc": "Live health of every service",
@@ -509,8 +508,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "Where are standalone Gemies plans?",
     "pricingHub.faqPlanAnswer": "No. You can use the free apps, subscribe to individual apps or choose Oxy One for a bundle. Compare the subscriptions and limits included in each plan.",
     "pricingHub.faqPlanQuestion": "Do I need Oxy One to use Oxy?",
-    "products.alloDescription": "End-to-end encrypted messaging with group chats, voice, and media.",
-    "products.mentionDescription": "A source-available social network. Federated, and yours to own."
+    "products.alloDescription": "End-to-end encrypted messaging with group chats, voice, and media."
   },
   "es": {
     "ai.gemiesBody": "Compañeros de IA que tú moldeas. Cada Gemie tiene su propia cuenta de Oxy y su propia memoria.",
@@ -552,6 +550,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "home.heroTitleDefault": "Creando un futuro donde la tecnología empodera a las personas\npara vivir vidas conectadas, plenas y sostenibles.",
     "home.seoDescription": "Oxy Platforms, Inc. crea Mention, Peable, Gemies, Homiio, Inbosh, Nilo y otras apps que comparten una sola cuenta de Oxy. La mayor parte del código está disponible bajo la Licencia Breathe 1.0.",
     "home.seoTitle": "Oxy (Oxy Platforms, Inc.): Mention, Peable, Gemies y otras apps",
+    "mentionPage.faq1Answer": "Mention es la red social de Oxy, conectada al Fediverso y a Bluesky. Puedes seguir a personas, compartir publicaciones, fotos, vídeos y encuestas, y participar en conversaciones en la web y en Android.",
     "nav.allProducts": "Todos los productos",
     "nav.helpCenter": "Centro de ayuda",
     "nav.statusDesc": "Estado en directo de cada servicio",
@@ -589,8 +588,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "¿Dónde están los planes independientes de Gemies?",
     "pricingHub.faqPlanAnswer": "No. Puedes usar las apps gratuitas, suscribirte a apps individuales o elegir Oxy One como paquete. Compara las suscripciones y los límites incluidos en cada plan.",
     "pricingHub.faqPlanQuestion": "¿Necesito Oxy One para usar Oxy?",
-    "products.alloDescription": "Mensajería cifrada de extremo a extremo con chats grupales, voz y multimedia.",
-    "products.mentionDescription": "Red social de código disponible. Federada y tuya."
+    "products.alloDescription": "Mensajería cifrada de extremo a extremo con chats grupales, voz y multimedia."
   },
   "fr": {
     "ai.gemiesBody": "Des coéquipiers IA que vous façonnez. Chaque Gemie a son propre compte Oxy et sa propre mémoire.",
@@ -651,8 +649,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "Où sont les plans Gemies autonomes ?",
     "pricingHub.faqPlanAnswer": "Non. Vous pouvez utiliser les apps gratuites, vous abonner à une app ou choisir le bouquet Oxy One. Comparez les abonnements et les limites inclus dans chaque offre.",
     "pricingHub.faqPlanQuestion": "Faut-il Oxy One pour utiliser Oxy ?",
-    "products.alloDescription": "Messagerie chiffrée de bout en bout avec discussions de groupe, voix et multimédia.",
-    "products.mentionDescription": "Réseau social dont le code source est disponible. Fédéré et à vous."
+    "products.alloDescription": "Messagerie chiffrée de bout en bout avec discussions de groupe, voix et multimédia."
   },
   "hi": {
     "ai.gemiesBody": "एआई टीममेट जिन्हें आप गढ़ते हैं। हर Gemie का अपना Oxy अकाउंट और अपनी मेमोरी होती है।",
@@ -829,8 +826,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "Dove sono i piani Gemies autonomi?",
     "pricingHub.faqPlanAnswer": "No. Puoi usare le app gratuite, abbonarti a singole app o scegliere il pacchetto Oxy One. Confronta gli abbonamenti e i limiti inclusi in ogni piano.",
     "pricingHub.faqPlanQuestion": "Serve Oxy One per usare Oxy?",
-    "products.alloDescription": "Messaggistica end-to-end crittografata con chat di gruppo, voce e media.",
-    "products.mentionDescription": "Rete sociale con codice disponibile. Federata e tua."
+    "products.alloDescription": "Messaggistica end-to-end crittografata con chat di gruppo, voce e media."
   },
   "ja": {
     "ai.gemiesBody": "あなたが育てるAIのチームメイト。Gemie にはそれぞれ専用のOxyアカウントとメモリがあります。",
@@ -891,8 +887,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "スタンドアロンのGemiesプランはどこ?",
     "pricingHub.faqPlanAnswer": "いいえ。無料アプリの利用、個別のアプリへの登録、Oxy Oneのバンドルから選べます。各プランに含まれるサブスクリプションと上限を比較してください。",
     "pricingHub.faqPlanQuestion": "Oxyの利用にOxy Oneは必要ですか？",
-    "products.alloDescription": "グループチャット、音声、メディアを備えた、エンドツーエンド暗号化メッセージング。",
-    "products.mentionDescription": "ソースコードが公開されているソーシャルネットワーク。連合型で、あなたのもの。"
+    "products.alloDescription": "グループチャット、音声、メディアを備えた、エンドツーエンド暗号化メッセージング。"
   },
   "ko": {
     "ai.gemiesBody": "내가 직접 만드는 AI 팀원입니다. 각 Gemie는 자신만의 Oxy 계정과 기억을 가집니다.",
@@ -953,8 +948,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "독립적인 Gemies 계획은 어디에 있나요?",
     "pricingHub.faqPlanAnswer": "아니요. 무료 앱을 사용하거나, 개별 앱을 구독하거나, Oxy One 번들을 선택할 수 있습니다. 각 플랜에 포함된 구독과 한도를 비교하세요.",
     "pricingHub.faqPlanQuestion": "Oxy를 사용하려면 Oxy One이 필요한가요?",
-    "products.alloDescription": "그룹 채팅, 음성, 미디어를 지원하는 종단 간 암호화 메시징.",
-    "products.mentionDescription": "소스 코드가 공개된 소셜 네트워크. 연합형이며 당신의 것."
+    "products.alloDescription": "그룹 채팅, 음성, 미디어를 지원하는 종단 간 암호화 메시징."
   },
   "pt": {
     "ai.gemiesBody": "Colegas de equipe de IA que você molda. Cada Gemie tem sua própria conta Oxy e sua própria memória.",
@@ -1015,8 +1009,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "Onde estão os planos Gemies independentes?",
     "pricingHub.faqPlanAnswer": "Não. Pode usar os apps gratuitos, assinar apps individuais ou escolher o pacote Oxy One. Compare as assinaturas e os limites incluídos em cada plano.",
     "pricingHub.faqPlanQuestion": "Preciso do Oxy One para usar o Oxy?",
-    "products.alloDescription": "Mensagens com encriptação ponto a ponto, conversas de grupo, voz e multimédia.",
-    "products.mentionDescription": "Rede social com código disponível. Federada e sua."
+    "products.alloDescription": "Mensagens com encriptação ponto a ponto, conversas de grupo, voz e multimédia."
   },
   "ru": {
     "ai.gemiesBody": "ИИ-напарники, которых вы создаёте. У каждого Gemie есть собственный аккаунт Oxy и собственная память.",
@@ -1135,7 +1128,6 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqGemiesPlansQuestion": "独立 Gemies 计划在哪里？",
     "pricingHub.faqPlanAnswer": "不需要。你可以使用免费应用、单独订阅应用，或选择 Oxy One 组合套餐。请比较每个套餐包含的订阅和限制。",
     "pricingHub.faqPlanQuestion": "使用 Oxy 需要 Oxy One 吗？",
-    "products.alloDescription": "端到端加密的消息传递,带有群聊、语音和媒体功能。",
-    "products.mentionDescription": "源代码公开的社交网络。联邦化，真正属于你。"
+    "products.alloDescription": "端到端加密的消息传递,带有群聊、语音和媒体功能。"
   }
 };
