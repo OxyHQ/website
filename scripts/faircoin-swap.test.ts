@@ -17,6 +17,8 @@ import {
   normalizeDecimalInput,
   parseAmount,
   parseFair,
+  weiToSats,
+  claimableWei,
   wholeSatWei,
 } from '../src/lib/swap/amounts';
 import {
@@ -151,6 +153,21 @@ describe('amounts and slippage', () => {
 
   test('puts the deadline 20 minutes out', () => {
     expect(deadlineFrom(1_700_000_000_999, 1200)).toBe(1_700_001_200n);
+  });
+});
+
+describe('FAIR already waiting in a wallet', () => {
+  test('one satoshi is the threshold, and dust below it is nothing', () => {
+    expect(claimableWei(0n)).toBe(0n);
+    expect(claimableWei(9_999_999_999n)).toBe(0n); // just under 1e-8 FAIR
+    expect(claimableWei(10_000_000_000n)).toBe(10_000_000_000n); // exactly one satoshi
+    expect(claimableWei(10_000_000_001n)).toBe(10_000_000_000n);
+  });
+
+  test('a holder of 14.95 is offered exactly 14.95, without the sub-satoshi dust', () => {
+    const balance = 14_950_000_000_000_000_000n + 123_456_789n;
+    expect(claimableWei(balance)).toBe(14_950_000_000_000_000_000n);
+    expect(formatFair(weiToSats(claimableWei(balance)))).toBe('14.95');
   });
 });
 
@@ -910,12 +927,14 @@ describe('translations', () => {
     }
   });
 
-  test('the main screen never says WFAIR, pool, liquidity or slippage', async () => {
-    const en = (await import('../src/components/faircoin/copy/en.ts')).default;
-    const allowed = new Set(['.unwrapLink']);
-    for (const [path, text] of flatten(en.trade)) {
-      if (allowed.has(path)) continue;
-      expect(text, path).not.toMatch(/wfair|\bpool|liquidity|slippage/i);
+  test('no language of the Buy / Sell screen names WFAIR, a pool, liquidity or slippage', async () => {
+    for (const code of ['en', 'es', 'ca']) {
+      const copy = (await import(`../src/components/faircoin/copy/${code}.ts`)).default;
+      for (const [path, text] of flatten(copy.trade)) {
+        expect(text, `${code} trade${path}`).not.toMatch(
+          /wfair|\bpool|liquidity|slippage|liquidez|liquiditat/i,
+        );
+      }
     }
   });
 });

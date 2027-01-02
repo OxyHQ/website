@@ -282,7 +282,12 @@ const ca: FairCoinCopy = {
     copyAddress: 'Copiar l’adreça',
     disconnect: 'Desconnectar el moneder',
     feeNote: 'El teu moneder et demana confirmar cada pas. La comissió de xarxa es paga en ETH.',
-    unwrapLink: 'Avançat: ja tens WFAIR? Converteix-lo en FAIR',
+    claimNotice: 'Tens FAIR esperant en aquest moneder: {amount} FAIR',
+    claimButton: 'Rebre el meu FAIR',
+    claimBody:
+      'Tria l’adreça de FairCoin a la qual enviar-lo. El teu moneder et demana confirmar una vegada.',
+    claimConfirm: 'Enviar el meu FAIR',
+    progressReceiveTitle: 'Enviant el teu FAIR',
     minimum: 'Mínim {min} FAIR',
     maximum: 'Fins a {max} FAIR ara mateix',
     checkingAvailability: 'Comprovant la disponibilitat…',

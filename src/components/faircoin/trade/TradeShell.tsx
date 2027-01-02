@@ -4,13 +4,7 @@ import { useFairCoinCopy } from '../copy';
 import Button from '../cash/FairCoinButton';
 
 /** Editorial FairCoin framing around the one-screen Buy / Sell card. */
-export default function TradeShell({
-  children,
-  footnote,
-}: {
-  children: ReactNode;
-  footnote?: ReactNode;
-}) {
+export default function TradeShell({ children }: { children: ReactNode }) {
   const { trade } = useFairCoinCopy();
   return (
     <div
@@ -39,11 +33,6 @@ export default function TradeShell({
             <div className="faircoin-editorial overflow-hidden rounded-[20px] bg-card p-4 text-foreground sm:p-7 lg:p-8">
               {children}
             </div>
-            {footnote ? (
-              <p className="mx-auto mt-5 max-w-[460px] px-2 text-center text-xs leading-relaxed">
-                {footnote}
-              </p>
-            ) : null}
           </div>
         </div>
       </section>

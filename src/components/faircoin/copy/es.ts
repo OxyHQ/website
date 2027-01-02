@@ -281,7 +281,12 @@ const es: FairCoinCopy = {
     copyAddress: 'Copiar dirección',
     disconnect: 'Desconectar monedero',
     feeNote: 'Tu monedero te pide confirmar cada paso. La comisión de red se paga en ETH.',
-    unwrapLink: 'Avanzado: ¿ya tienes WFAIR? Conviértelo en FAIR',
+    claimNotice: 'Tienes FAIR esperando en este monedero: {amount} FAIR',
+    claimButton: 'Recibir mi FAIR',
+    claimBody:
+      'Elige la dirección de FairCoin a la que enviarlo. Tu monedero te pide confirmar una vez.',
+    claimConfirm: 'Enviar mi FAIR',
+    progressReceiveTitle: 'Enviando tu FAIR',
     minimum: 'Mínimo {min} FAIR',
     maximum: 'Hasta {max} FAIR ahora mismo',
     checkingAvailability: 'Comprobando disponibilidad…',

@@ -135,14 +135,16 @@ export default function DeliveryProgress({
 
   return (
     <div className="flex flex-col gap-5">
-      {run.pending && needsSignature && !run.failure ? (
+      {run.kind === 'buy' && run.pending && needsSignature && !run.failure ? (
         <Notice tone="warning" title={trade.recoveryTitle}>
           {trade.recoveryBody}
         </Notice>
       ) : null}
 
       <Panel>
-        <h2 className="mb-4 text-base text-muted-foreground">{trade.progressTitle}</h2>
+        <h2 className="mb-4 text-base text-muted-foreground">
+          {run.kind === 'buy' ? trade.progressTitle : trade.progressReceiveTitle}
+        </h2>
         <StepList label={trade.progressLabel} steps={steps} />
       </Panel>
 

@@ -317,6 +317,30 @@ export function useTradeRunner() {
     [finishDelivery],
   );
 
+  /**
+   * Sends FAIR that is already in the reader's wallet to their FairCoin address,
+   * for a holder who never used this screen. The same signed delivery as a purchase.
+   */
+  const receiveFair = useCallback(
+    (owner: Address, fairAddress: string, amountWei: bigint) => {
+      const pending: PendingDelivery = {
+        kind: 'return',
+        owner,
+        fairAddress,
+        currency: null,
+        balanceBeforeWei: '0',
+        swapTxHash: null,
+        receivedWei: amountWei.toString(),
+        burnTxHash: null,
+        updatedAt: Date.now(),
+      };
+      savePending(pending);
+      setRun(deliveryFromPending(pending));
+      return finishDelivery(pending);
+    },
+    [finishDelivery],
+  );
+
   /** Forget a finished (or abandoned) trade and return to the form. */
   const reset = useCallback(() => {
     clearPending();
@@ -334,6 +358,7 @@ export function useTradeRunner() {
     startSell,
     sellMinted,
     returnFair,
+    receiveFair,
     reset,
   };
 }

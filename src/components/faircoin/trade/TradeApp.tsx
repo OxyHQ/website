@@ -14,9 +14,8 @@ import { RiLogoutBoxRLine } from '@oxy.so/bloom/icons/RiLogoutBoxRLine';
 import { useAccount, useDisconnect } from 'wagmi';
 import { useSwapLiquidity } from '../../../hooks/use-faircoin-swap';
 import { useTranslation } from '../../../lib/i18n';
-import { fc } from '../../../lib/faircoin-links';
-import { Link } from '../../../lib/navigation';
 import { useFairCoinCopy } from '../copy';
+import ClaimNotice from './ClaimNotice';
 import DeliveryProgress from './DeliveryProgress';
 import { Segmented } from './parts';
 import SaleProgress from './SaleProgress';
@@ -53,16 +52,7 @@ export default function TradeApp() {
   };
 
   return (
-    <TradeShell
-      footnote={
-        <Link
-          to={fc('/unwrap/')}
-          className="text-primary-foreground/70 underline-offset-4 hover:text-primary-foreground hover:underline"
-        >
-          {trade.unwrapLink}
-        </Link>
-      }
-    >
+    <TradeShell>
       <div className="flex flex-col gap-5">
         {run === null ? (
           <Segmented
@@ -97,6 +87,13 @@ export default function TradeApp() {
               <RiLogoutBoxRLine width={14} height={14} fill="currentColor" />
             </button>
           </div>
+        ) : null}
+
+        {run === null && owner ? (
+          <ClaimNotice
+            owner={owner}
+            onReceive={(address, amountWei) => void runner.receiveFair(owner, address, amountWei)}
+          />
         ) : null}
 
         {run === null ? (

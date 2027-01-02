@@ -81,3 +81,12 @@ export function wholeSatWei(wei: bigint): bigint {
 export function deadlineFrom(nowMs: number, seconds: number): bigint {
   return BigInt(Math.floor(nowMs / 1000) + seconds);
 }
+
+/**
+ * What a wallet's Base-token balance is worth delivering as FAIR: whole satoshis
+ * only. Anything under one satoshi (1e-8 FAIR) is dust and counts as nothing, so
+ * a wallet holding only dust is never offered a delivery the bridge would refuse.
+ */
+export function claimableWei(balanceWei: bigint): bigint {
+  return wholeSatWei(balanceWei);
+}
