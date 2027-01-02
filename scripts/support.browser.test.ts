@@ -19,11 +19,10 @@ const preview = process.env.TEST_ORIGIN
       { stdout: 'ignore', stderr: 'ignore' },
     );
 const origin = process.env.TEST_ORIGIN || `http://127.0.0.1:${port}`;
-const faircoin = `http://fairco.in:${new URL(origin).port}`;
+const faircoin = 'https://fairco.in';
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.CHROME_EXECUTABLE || undefined,
-  args: ['--host-resolver-rules=MAP fairco.in 127.0.0.1'],
 });
 
 const b64 = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -41,6 +40,11 @@ async function visit(path: string, { signedIn = false, at = origin } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const fixture = new SupportFixture();
   await routeSupport(context, at, fixture, (route, url) => {
+    // The same build, on the FairCoin host.
+    if (at === faircoin && url.origin === at && !url.pathname.startsWith('/api/'))
+      return route
+        .fetch({ url: `${origin}${url.pathname}${url.search}` })
+        .then((response) => route.fulfill({ response }));
     if (url.origin !== 'https://api.oxy.so' || !signedIn) return undefined;
     const headers = {
       'access-control-allow-origin': at,
@@ -222,7 +226,7 @@ const scenarios: Record<string, () => Promise<void>> = {
       );
       assert.equal(fixture.seen.filter(({ call }) => call.includes('/v1/')).length, 0);
 
-      const send = personForm(page).getByRole('button', { name: 'Solicitar' });
+      const send = personForm(page).getByRole('button', { name: 'Pedir una persona' });
       await send.click();
       assert.equal(fixture.calls('/support/handoff').length, 0, 'An address is required');
       await personForm(page).getByRole('textbox').first().fill('visitante@example.com');
@@ -241,10 +245,9 @@ const scenarios: Record<string, () => Promise<void>> = {
   },
 
   async 'the FairCoin site and the admin area have no support'() {
-    for (const { page, fixture } of [
-      await visit('/', { at: faircoin }),
-      await visit('/admin', { signedIn: true }),
-    ]) {
+    const apex = await visit('/', { at: faircoin });
+    await apex.page.getByRole('heading', { level: 1, name: /FairCoin/ }).waitFor();
+    for (const { page, fixture } of [apex, await visit('/admin', { signedIn: true })]) {
       await page.keyboard.press('Shift');
       await page.mouse.click(5, 5);
       await page.waitForTimeout(500);
