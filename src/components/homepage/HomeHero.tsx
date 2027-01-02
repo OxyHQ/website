@@ -501,7 +501,7 @@ export default function HomeHero() {
             band's right edge.
           */}
             <div className="hidden w-[30%] grow lg:block">
-              <div className="relative z-[3] hidden size-full flex-col justify-between overflow-hidden lg:flex">
+              <div className="relative z-[3] hidden size-full flex-col justify-end overflow-hidden lg:flex">
                 {/*
                 Fixed to the cell, not to the two blocks inside it: those slide
                 out on scroll and the picture has to stay where it is.
@@ -525,17 +525,24 @@ export default function HomeHero() {
                   type="button"
                   onClick={scrollToApps}
                   aria-label={t('one.exploreApps')}
-                  className="hidden w-fit cursor-pointer flex-col gap-2 p-10 transition-opacity will-change-transform hover:opacity-70 lg:flex"
+                  className="absolute start-0 top-0 hidden w-fit cursor-pointer flex-col gap-2 p-10 transition-opacity will-change-transform hover:opacity-70 lg:flex"
                 >
                   <ScrollArrow delay={0} />
                   <ScrollArrow delay={0.18} />
                   <ScrollArrow delay={0.36} />
                 </button>
 
+                {/*
+                Sits on the cell's floor, and the floor is the viewport's at rest.
+                The support launcher is fixed in that corner, so the block keeps
+                its clearance below the card: a flow-sized gap would instead ride
+                up whenever the cell is shorter than the arrows and the card
+                together, which is why the arrows are out of the flow above.
+              */}
                 <div className="flex w-full justify-end">
                   <div
                     ref={newsRef}
-                    className="relative flex w-full flex-col gap-2 p-10 will-change-transform"
+                    className="relative flex w-full flex-col gap-2 px-10 pt-10 pb-[var(--support-launcher-clearance)] will-change-transform"
                   >
                     <p className="font-mono text-label-sm uppercase text-muted-foreground">
                       {t('home.heroNewsroom')}

@@ -358,6 +358,14 @@ body {
   --site-banner-inset: var(--site-header-banner-visible-height);
   --site-header-chrome-height: calc(var(--site-banner-inset) + var(--site-header-height));
   --header-cell-size: 3rem;
+  /*
+   * The support messenger's launcher is fixed in the bottom-right corner of every
+   * page: a 48px circle 20px in from both edges, so 68px of viewport is its. Copy
+   * that sits at the foot of a full-height screen (the home hero's newsroom card)
+   * keeps this much clear below itself, plus a gap, so the launcher never lands on
+   * it. Raise it if Intercom's launcher size or offset changes.
+   */
+  --support-launcher-clearance: 5rem;
 }
 
 /* The home footer keeps the same wide columns as the original site. */
