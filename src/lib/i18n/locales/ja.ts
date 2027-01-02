@@ -1335,7 +1335,7 @@ const ja = {
     errorSummaryTitle: 'このフォームに問題があります',
   },
   products: {
-    mentionDescription: '利用可能なソーシャルネットワーク。連合型で、あなたのもの。',
+    mentionDescription: 'ソースコードが公開されているソーシャルネットワーク。連合型で、あなたのもの。',
     alloDescription:
       'グループチャット、音声、メディアを備えた、エンドツーエンド暗号化メッセージング。',
     inboxDescription: 'すべてのOxy製品の会話を、ひとつの場所に。',

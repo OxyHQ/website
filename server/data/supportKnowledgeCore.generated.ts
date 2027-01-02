@@ -230,7 +230,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqPlanAnswer": "لا. يمكنك استخدام التطبيقات المجانية أو الاشتراك في تطبيقات منفردة أو اختيار حزمة Oxy One. قارن الاشتراكات والحدود المضمّنة في كل خطة.",
     "pricingHub.faqPlanQuestion": "هل أحتاج إلى Oxy One لاستخدام Oxy؟",
     "products.alloDescription": "مراسلة مشفّرة من طرف إلى طرف مع محادثات جماعية وصوت ووسائط.",
-    "products.mentionDescription": "شبكة اجتماعية متاحة. مُتّحدة، وتعود لك."
+    "products.mentionDescription": "شبكة اجتماعية شيفرتها المصدرية متاحة. مُتّحدة، وتعود لك."
   },
   "bn": {
     "ai.gemiesBody": "আপনার গড়ে তোলা এআই সহকর্মী। প্রতিটি Gemie-র নিজস্ব Oxy অ্যাকাউন্ট ও স্মৃতি আছে।",
@@ -892,7 +892,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqPlanAnswer": "いいえ。無料アプリの利用、個別のアプリへの登録、Oxy Oneのバンドルから選べます。各プランに含まれるサブスクリプションと上限を比較してください。",
     "pricingHub.faqPlanQuestion": "Oxyの利用にOxy Oneは必要ですか？",
     "products.alloDescription": "グループチャット、音声、メディアを備えた、エンドツーエンド暗号化メッセージング。",
-    "products.mentionDescription": "利用可能なソーシャルネットワーク。連合型で、あなたのもの。"
+    "products.mentionDescription": "ソースコードが公開されているソーシャルネットワーク。連合型で、あなたのもの。"
   },
   "ko": {
     "ai.gemiesBody": "내가 직접 만드는 AI 팀원입니다. 각 Gemie는 자신만의 Oxy 계정과 기억을 가집니다.",
@@ -954,7 +954,7 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqPlanAnswer": "아니요. 무료 앱을 사용하거나, 개별 앱을 구독하거나, Oxy One 번들을 선택할 수 있습니다. 각 플랜에 포함된 구독과 한도를 비교하세요.",
     "pricingHub.faqPlanQuestion": "Oxy를 사용하려면 Oxy One이 필요한가요?",
     "products.alloDescription": "그룹 채팅, 음성, 미디어를 지원하는 종단 간 암호화 메시징.",
-    "products.mentionDescription": "이용 가능한 소셜 네트워크. 연합형이며 당신의 것."
+    "products.mentionDescription": "소스 코드가 공개된 소셜 네트워크. 연합형이며 당신의 것."
   },
   "pt": {
     "ai.gemiesBody": "Colegas de equipe de IA que você molda. Cada Gemie tem sua própria conta Oxy e sua própria memória.",
@@ -1136,6 +1136,6 @@ export const CORE_TEXTS: Readonly<Record<string, Readonly<Record<string, string>
     "pricingHub.faqPlanAnswer": "不需要。你可以使用免费应用、单独订阅应用，或选择 Oxy One 组合套餐。请比较每个套餐包含的订阅和限制。",
     "pricingHub.faqPlanQuestion": "使用 Oxy 需要 Oxy One 吗？",
     "products.alloDescription": "端到端加密的消息传递,带有群聊、语音和媒体功能。",
-    "products.mentionDescription": "可获取的社交网络。联邦化，真正属于你。"
+    "products.mentionDescription": "源代码公开的社交网络。联邦化，真正属于你。"
   }
 };

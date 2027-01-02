@@ -1286,7 +1286,7 @@ const zh = {
     errorSummaryTitle: '这个表单有问题',
   },
   products: {
-    mentionDescription: '可获取的社交网络。联邦化，真正属于你。',
+    mentionDescription: '源代码公开的社交网络。联邦化，真正属于你。',
     alloDescription: '端到端加密的消息传递,带有群聊、语音和媒体功能。',
     inboxDescription: '所有对话集中一处,横跨所有 Oxy 产品。',
     homiioDescription: '通过开放技术让可负担住房触手可及。',
