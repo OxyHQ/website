@@ -291,6 +291,8 @@ try {
   await page.getByRole('link', { name: 'View all articles', exact: true }).click();
   await page.locator('[data-help-result]').first().waitFor();
   // The repository's 17 articles and the one the CMS holds.
+  // The CMS card arrives with its own request, after the repository's articles.
+  await page.waitForFunction(() => document.querySelectorAll('[data-help-result]').length === 18);
   assert.equal(await page.locator('[data-help-result]').count(), 18);
   const assertArticleShareImage = async (path: string, product: string, prerendered = true) => {
     const image = `https://oxy.so/images/social/${product}.jpg?v=2`;
