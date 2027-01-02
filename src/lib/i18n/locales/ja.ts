@@ -1513,6 +1513,26 @@ const ja = {
       apps: '自分に合うOxyアプリは？',
     },
   },
+  supportChat: {
+    launcher: 'AIアシスタントの{name}とチャットする',
+    greeting: 'こんにちは！AIアシスタントの{name}です。ご用件は？',
+    placeholder: 'メッセージを入力…',
+    message: 'メッセージ',
+    send: '送信',
+    emailUs: '{email} 宛にメールでもお問い合わせいただけます。',
+    unavailableTitle: '現在チャットをご利用いただけません',
+    unavailableBody: 'メールアドレスを残していただければ、担当者がご連絡します。',
+    personTitle: '担当者と話す',
+    personBody:
+      'メールアドレスを残していただければ、担当者がご連絡します。担当者はこの会話を確認できます。',
+    personBodySignedIn: '担当者がアカウント経由でご連絡します。担当者はこの会話を確認できます。',
+    emailLabel: 'メールアドレス',
+    emailInvalid: '有効なメールアドレスを入力してください。',
+    submit: '担当者を依頼する',
+    submitting: '送信中…',
+    sent: '依頼を送信しました。担当者がご連絡します。',
+    failed: '依頼を送信できませんでした。もう一度お試しください。',
+  },
   // ── Report content / rights claim (/transparency/legal/report-content) ──
   contentClaim: {
     seoTitle: 'コンテンツの報告・権利侵害の申し立て',

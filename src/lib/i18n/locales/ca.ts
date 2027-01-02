@@ -1728,6 +1728,27 @@ const ca = {
       apps: "Quina app d'Oxy és la millor per a mi?",
     },
   },
+  supportChat: {
+    launcher: 'Xateja amb {name}, el nostre assistent d’IA',
+    greeting: 'Hola! Sóc {name}, un assistent d’IA. Com et puc ajudar?',
+    placeholder: 'Escriu el teu missatge…',
+    message: 'El teu missatge',
+    send: 'Envia',
+    emailUs: 'També ens pots escriure a {email}.',
+    unavailableTitle: 'El xat no està disponible ara mateix',
+    unavailableBody: 'Deixa’ns el teu correu i una persona de l’equip et respondrà.',
+    personTitle: 'Parla amb una persona',
+    personBody:
+      'Deixa’ns el teu correu i una persona de l’equip et respondrà. Veurà aquesta conversa.',
+    personBodySignedIn:
+      'Una persona de l’equip et respondrà a través del teu compte. Veurà aquesta conversa.',
+    emailLabel: 'El teu correu electrònic',
+    emailInvalid: 'Introdueix una adreça electrònica vàlida.',
+    submit: 'Demana una persona',
+    submitting: 'S’està enviant…',
+    sent: 'Sol·licitud enviada. Una persona de l’equip et respondrà.',
+    failed: 'No hem pogut enviar la sol·licitud. Torna-ho a provar.',
+  },
   // ── Report content / rights claim (/transparency/legal/report-content) ──
   contentClaim: {
     seoTitle: 'Denuncia contingut o fes una reclamació de drets',

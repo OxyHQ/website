@@ -1491,6 +1491,27 @@ const ko = {
       apps: '어떤 Oxy 앱이 저에게 맞나요?',
     },
   },
+  supportChat: {
+    launcher: 'AI 어시스턴트 {name} 채팅 열기',
+    greeting: '안녕하세요! 저는 AI 어시스턴트 {name}입니다. 무엇을 도울까요?',
+    placeholder: '메시지를 입력하세요…',
+    message: '내 메시지',
+    send: '보내기',
+    emailUs: '{email}(으)로 이메일을 보내셔도 됩니다.',
+    unavailableTitle: '지금은 채팅을 이용할 수 없습니다',
+    unavailableBody: '이메일을 남겨 주시면 팀의 담당자가 답변드립니다.',
+    personTitle: '상담원과 대화하기',
+    personBody:
+      '이메일을 남겨 주시면 팀의 담당자가 답변드립니다. 담당자는 이 대화 내용을 볼 수 있습니다.',
+    personBodySignedIn:
+      '팀의 담당자가 회원님의 계정으로 답변드립니다. 담당자는 이 대화 내용을 볼 수 있습니다.',
+    emailLabel: '이메일',
+    emailInvalid: '올바른 이메일 주소를 입력해 주세요.',
+    submit: '상담원 요청',
+    submitting: '보내는 중…',
+    sent: '요청을 보냈습니다. 팀의 담당자가 답변드립니다.',
+    failed: '요청을 보내지 못했습니다. 다시 시도해 주세요.',
+  },
   // ── Report content / rights claim (/transparency/legal/report-content) ──
   contentClaim: {
     seoTitle: '콘텐츠 신고 또는 권리 침해 신고',

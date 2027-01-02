@@ -1,280 +1,345 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
-import type { OxySupportApi, OxySupportInitConfig, SupportSettings } from '../src/lib/support';
+import { SUPPORTED_LOCALES } from '../src/lib/i18n/types';
+import { SUPPORT_GEMIE, TURNSTILE_SITE_KEY, isSupportDisabledPath } from '../src/lib/support';
+import { dictionary, flatten, placeholders } from './i18n-test-helpers';
 
-// The module keeps the widget's state at module level, as the page needs. Each
-// test loads its own copy so none inherits another's script or widget.
-type SupportModule = typeof import('../src/lib/support');
-let copies = 0;
-let SUPPORT_EMBED_URL: SupportModule['SUPPORT_EMBED_URL'];
-let ensureSupportReady: SupportModule['ensureSupportReady'];
-let isSupportDisabledPath: SupportModule['isSupportDisabledPath'];
-let setSupportSettings: SupportModule['setSupportSettings'];
-let startSupportConversation: SupportModule['startSupportConversation'];
+/**
+ * A visitor's way to Oxana, over a fake Turnstile and a fake Gemies API: nothing here reaches the
+ * network. The dialog itself is driven in `help.browser.test.ts`.
+ */
 
-/** A script element as far as `loadSupportScript` touches it. */
+type Visitor = typeof import('../src/lib/support-visitor');
+type Turnstile = typeof import('../src/lib/turnstile');
+
+interface Sent {
+  url: string;
+  body: Record<string, unknown>;
+  headers: Record<string, string>;
+  credentials: unknown;
+}
 interface FakeScript {
-  async?: boolean;
   src?: string;
-  dataset: Record<string, string>;
   onload?: () => void;
   onerror?: () => void;
   removed: boolean;
   remove(): void;
 }
+type Options = Record<string, unknown> & { callback: (token: string) => void };
 
-const scripts: FakeScript[] = [];
-const realWindow = (globalThis as { window?: unknown }).window;
-const realDocument = (globalThis as { document?: unknown }).document;
-let fakeWindow: { OxySupport?: OxySupportApi } & Record<string, unknown>;
+const real = {
+  window: (globalThis as { window?: unknown }).window,
+  document: (globalThis as { document?: unknown }).document,
+  fetch: globalThis.fetch,
+  now: Date.now,
+};
+let visitor: Visitor;
+let turnstile: Turnstile;
+let scripts: FakeScript[];
+let renders: { host: unknown; options: Options }[];
+let removed: string[];
+let sent: Sent[];
+let timers: (() => void)[];
+let storage: Map<string, string>;
+let page: Record<string, unknown>;
+let withdrawHost: (() => void) | undefined;
+/** What Cloudflare's widget does once rendered. */
+let onRender: (options: Options) => void;
+let answer: (request: Sent) => Response;
 
-function fakeWidget() {
-  const calls: {
-    init: OxySupportInitConfig[];
-    update: unknown[];
-    destroy: number;
-    start: unknown[];
-  } = {
-    init: [],
-    update: [],
-    destroy: 0,
-    start: [],
+const host = { name: 'host' } as unknown as HTMLElement;
+const granted = (token: string, expiresInSeconds = 1800) =>
+  Response.json({ token, expiresInSeconds });
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+/** Cloudflare's script arriving. */
+const arrive = (script = scripts.at(-1)) => {
+  page.turnstile = {
+    render: (element: unknown, options: Options) => {
+      renders.push({ host: element, options });
+      queueMicrotask(() => onRender(options));
+      return `widget-${renders.length}`;
+    },
+    remove: (id: string) => void removed.push(id),
   };
-  const widget: OxySupportApi = {
-    init: (config) => void calls.init.push(config),
-    update: (patch) => void calls.update.push(patch),
-    destroy: () => void calls.destroy++,
-    startConversation: async (draft) => void calls.start.push(draft),
-  };
-  return { widget, calls };
-}
-
-const settings = (overrides: Partial<SupportSettings> = {}): SupportSettings => ({
-  locale: 'es',
-  clientContext: '/help',
-  getAuthToken: () => 'token',
-  onRequestSignIn: () => undefined,
-  ...overrides,
-});
-
-/** The script the page appended, loaded as if the network had answered. */
-const settle = (script: FakeScript | undefined, widget?: OxySupportApi) => {
-  if (widget) fakeWindow.OxySupport = widget;
   script?.onload?.();
 };
 
+let copies = 0;
 beforeEach(async () => {
-  ({
-    SUPPORT_EMBED_URL,
-    ensureSupportReady,
-    isSupportDisabledPath,
-    setSupportSettings,
-    startSupportConversation,
-  } = (await import(`../src/lib/support?copy=${copies++}`)) as SupportModule);
-  scripts.length = 0;
-  fakeWindow = {
-    setTimeout: globalThis.setTimeout.bind(globalThis),
-    clearTimeout: globalThis.clearTimeout.bind(globalThis),
-  } as typeof fakeWindow;
-  (globalThis as { window?: unknown }).window = fakeWindow;
+  scripts = [];
+  renders = [];
+  removed = [];
+  sent = [];
+  timers = [];
+  storage = new Map();
+  onRender = (options) => options.callback(`human-${renders.length}`);
+  answer = () => granted(`visitor-${sent.length}`);
+  page = {
+    setTimeout: (callback: () => void) => timers.push(callback),
+    clearTimeout: (id: number) => {
+      timers[id - 1] = () => undefined;
+    },
+    sessionStorage: {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => void storage.set(key, value),
+    },
+  };
+  (globalThis as { window?: unknown }).window = page;
   (globalThis as { document?: unknown }).document = {
+    documentElement: { classList: { contains: () => true } },
     head: { appendChild: (script: FakeScript) => void scripts.push(script) },
     createElement: (): FakeScript => ({
-      dataset: {},
       removed: false,
       remove() {
         this.removed = true;
       },
     }),
   };
+  globalThis.fetch = (async (url: string, init: RequestInit) => {
+    const request = {
+      url,
+      body: JSON.parse(init.body as string),
+      headers: init.headers as Record<string, string>,
+      credentials: init.credentials,
+    };
+    sent.push(request);
+    return answer(request);
+  }) as unknown as typeof fetch;
+  // The session is module state, as the page needs; each test gets a module of its own. Turnstile's
+  // module is shared, so its host is withdrawn after each test.
+  visitor = (await import(`../src/lib/support-visitor?copy=${copies++}`)) as Visitor;
+  turnstile = await import('../src/lib/turnstile');
+  withdrawHost = turnstile.registerChallengeHost(host);
 });
-
 afterEach(() => {
-  setSupportSettings(null);
-  (globalThis as { window?: unknown }).window = realWindow;
-  (globalThis as { document?: unknown }).document = realDocument;
+  withdrawHost?.();
+  Date.now = real.now;
+  globalThis.fetch = real.fetch;
+  (globalThis as { window?: unknown }).window = real.window;
+  (globalThis as { document?: unknown }).document = real.document;
 });
 
-describe('where the widget never appears', () => {
-  test('the FairCoin host and the admin area are excluded, everything else is not', () => {
-    expect(isSupportDisabledPath('/pricing', true)).toBe(true);
-    expect(isSupportDisabledPath('/admin', false)).toBe(true);
-    expect(isSupportDisabledPath('/admin/settings', false)).toBe(true);
-    expect(isSupportDisabledPath('/administration', false)).toBe(false);
-    expect(isSupportDisabledPath('/help', false)).toBe(false);
-    expect(isSupportDisabledPath('/es/help', false)).toBe(false);
-  });
+/** Opens a session with the script arriving at once. */
+async function opened(locale = 'es') {
+  const session = visitor.ensureVisitorSession(locale);
+  await tick();
+  arrive();
+  return session;
+}
 
-  test('without settings (a disabled route) nothing loads and no conversation starts', async () => {
-    expect(await ensureSupportReady()).toBeNull();
-    expect(await startSupportConversation('hello')).toBe(false);
+test('support never appears on the FairCoin host or in the admin area', () => {
+  expect(isSupportDisabledPath('/pricing', true)).toBe(true);
+  expect(isSupportDisabledPath('/admin', false)).toBe(true);
+  expect(isSupportDisabledPath('/admin/settings', false)).toBe(true);
+  expect(isSupportDisabledPath('/administration', false)).toBe(false);
+  expect(isSupportDisabledPath('/help', false)).toBe(false);
+  expect(isSupportDisabledPath('/es/help', false)).toBe(false);
+});
+
+describe('a visitor’s session', () => {
+  test('nothing loads until it is asked for', () => {
     expect(scripts).toHaveLength(0);
+    expect(sent).toHaveLength(0);
+  });
+
+  test('passes Turnstile, then trades its token for a session', async () => {
+    await opened('pt');
+    expect(scripts.map((script) => script.src)).toEqual([
+      'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
+    ]);
+    expect(renders).toHaveLength(1);
+    expect(renders[0]?.host).toBe(host);
+    expect(renders[0]?.options).toMatchObject({
+      sitekey: TURNSTILE_SITE_KEY,
+      appearance: 'interaction-only',
+      language: 'pt-br',
+      theme: 'dark',
+    });
+    expect(removed).toEqual(['widget-1']);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({
+      url: 'https://api.gemies.ai/support/session',
+      credentials: 'omit',
+      body: { tenantId: 'oxy', locale: 'pt', turnstileToken: 'human-1' },
+    });
+    expect(sent[0]?.body.sessionId).toMatch(/^[A-Za-z0-9_-]{8,80}$/);
+    const credential = visitor.visitorCredential('pt');
+    expect(await credential.getAccessToken()).toBe('visitor-1');
+    expect(credential.extraHeaders).toEqual({ 'X-Support-Tenant': 'oxy' });
+  });
+
+  test('is kept while it lasts, with one page id for the tab', async () => {
+    const first = await opened();
+    expect(await visitor.ensureVisitorSession('es')).toBe(first);
+    expect(sent).toHaveLength(1);
+    Date.now = () => real.now() + 1_795_000; // about to end
+    expect((await visitor.ensureVisitorSession('es')).generation).not.toBe(first.generation);
+    expect(sent).toHaveLength(2);
+    expect(sent[1]?.body.sessionId).toBe(sent[0]?.body.sessionId);
+    expect([...storage.values()]).toEqual([sent[0]?.body.sessionId as string]);
+    // The token is never stored.
+    expect(JSON.stringify([...storage])).not.toContain('visitor-');
+  });
+
+  test('works where storage is blocked', async () => {
+    Object.defineProperty(page, 'sessionStorage', {
+      get: () => {
+        throw new Error('blocked');
+      },
+    });
+    await opened();
+    expect(sent[0]?.body.sessionId).toMatch(/^[A-Za-z0-9_-]{8,80}$/);
+  });
+
+  test('expired mid-chat, is renewed once for everybody who was refused', async () => {
+    await opened();
+    const credential = visitor.visitorCredential('es');
+    await Promise.all([credential.onSessionExpired(), credential.onSessionExpired()]);
+    expect(sent).toHaveLength(2);
+    expect(await credential.getAccessToken()).toBe('visitor-2');
+  });
+
+  test('a renewal that fails leaves no token, and the next one may pass', async () => {
+    await opened();
+    const credential = visitor.visitorCredential('es');
+    answer = () => Response.json({ error: 'verification_failed' }, { status: 400 });
+    await credential.onSessionExpired();
+    expect(await credential.getAccessToken()).toBeNull();
+    answer = () => granted('later');
+    await credential.onSessionExpired();
+    expect(await credential.getAccessToken()).toBe('later');
   });
 });
 
-describe('loading and initialising', () => {
-  test('loads the embed once, initialises once with the documented config', async () => {
-    const { widget, calls } = fakeWidget();
-    setSupportSettings(settings());
-    const first = ensureSupportReady();
-    const second = ensureSupportReady();
-    expect(scripts).toHaveLength(1);
-    expect(scripts[0]?.src).toBe(SUPPORT_EMBED_URL);
-    expect(scripts[0]?.src).toBe('https://api.gemies.ai/support/embed.js');
-    settle(scripts[0], widget);
-    expect(await first).toBe(widget);
-    expect(await second).toBe(widget);
-    await ensureSupportReady();
-    expect(scripts).toHaveLength(1);
-    expect(calls.init).toHaveLength(1);
-    expect(calls.init[0]).toMatchObject({
+describe('a visitor who cannot be verified', () => {
+  test.each([
+    [503, 'verification_unavailable'],
+    [400, 'verification_failed'],
+    [429, 'rate_limited'],
+  ])('%i %s is a refusal', async (status, error) => {
+    answer = () => Response.json({ error }, { status });
+    expect(opened()).rejects.toThrow(String(status));
+    await tick();
+    expect(await visitor.visitorCredential('es').getAccessToken()).toBeNull();
+  });
+
+  test('an answer without a token is a refusal', () => {
+    answer = () => Response.json({ ok: true });
+    expect(opened()).rejects.toThrow('without a token');
+  });
+
+  test('a blocked script is a refusal, and is tried again the next time', async () => {
+    const blocked = visitor.ensureVisitorSession('es');
+    scripts[0]?.onerror?.();
+    expect(blocked).rejects.toThrow('blocked');
+    await tick();
+    expect(scripts[0]?.removed).toBe(true);
+    expect(sent).toHaveLength(0);
+    await opened();
+    expect(scripts).toHaveLength(2);
+    expect(sent).toHaveLength(1);
+  });
+
+  test('a check that takes too long is a refusal, and a late script draws nothing', async () => {
+    const slow = visitor.ensureVisitorSession('es');
+    timers[0]?.();
+    expect(slow).rejects.toThrow('timed out');
+    await tick();
+    arrive();
+    await tick();
+    expect(renders).toHaveLength(0);
+    expect(sent).toHaveLength(0);
+  });
+
+  test('a person who is asked to act is given Turnstile’s own time', async () => {
+    onRender = (options) => {
+      (options['before-interactive-callback'] as () => void)();
+      timers[0]?.();
+      options.callback('human-after-a-while');
+    };
+    await opened();
+    expect(sent[0]?.body.turnstileToken).toBe('human-after-a-while');
+  });
+
+  test('a failed check is a refusal and its widget is removed', async () => {
+    onRender = (options) => (options['error-callback'] as () => void)();
+    expect(opened()).rejects.toThrow('error');
+    await tick();
+    expect(removed).toEqual(['widget-1']);
+  });
+});
+
+describe('asking for a person without the chat', () => {
+  const request = { email: 'a@b.co', reason: 'Help', locale: 'ca', clientContext: '/help/' };
+
+  test('sends the request without the visitor’s token', async () => {
+    await opened();
+    answer = () => Response.json({ ok: true, ticketId: 'ticket' });
+    expect(await visitor.requestPerson(request)).toBe(true);
+    expect(sent[1]).toMatchObject({
+      url: 'https://api.gemies.ai/support/handoff',
+      credentials: 'omit',
+      body: { ...request, tenantId: 'oxy', transcript: [], aiNoticeVersion: 'not-shown' },
+    });
+    expect(sent[1]?.body.sessionId).toBe(sent[0]?.body.sessionId);
+    expect(JSON.stringify(sent[1])).not.toContain('visitor-1');
+    expect(sent[1]?.headers.Authorization).toBeUndefined();
+  });
+
+  test('asked for in the chat, it carries the conversation, as the signed-in account', async () => {
+    answer = () => Response.json({ ok: true });
+    const conversation = {
+      conversationId: 'conversation-1',
+      aiNoticeVersion: 'v9',
+      transcript: [{ role: 'user' as const, content: 'Hi' }],
+    };
+    const { email: _email, ...rest } = request;
+    await visitor.requestPerson({ ...rest, conversation, accountToken: 'account' });
+    expect(sent[0]?.headers.Authorization).toBe('Bearer account');
+    expect(sent[0]?.body).toEqual({
+      ...rest,
+      ...conversation,
       tenantId: 'oxy',
-      apiBaseUrl: 'https://api.gemies.ai',
-      locale: 'es',
-      clientContext: '/help',
-      branding: { supportEmail: 'support@oxy.so' },
+      sessionId: sent[0]?.body.sessionId,
     });
   });
 
-  test('the widget asks the current settings for its token and sign-in', async () => {
-    const { widget, calls } = fakeWidget();
-    let signIns = 0;
-    setSupportSettings(settings({ getAuthToken: () => 'first', onRequestSignIn: () => signIns++ }));
-    const ready = ensureSupportReady();
-    settle(scripts[0], widget);
-    await ready;
-    const config = calls.init[0]!;
-    expect(await config.getAuthToken()).toBe('first');
-    setSupportSettings(
-      settings({ getAuthToken: () => 'second', onRequestSignIn: () => signIns++ }),
-    );
-    expect(await config.getAuthToken()).toBe('second');
-    config.onRequestSignIn();
-    expect(signIns).toBe(1);
-    setSupportSettings(null);
-    expect(await config.getAuthToken()).toBeNull();
-  });
-
-  test('a failed load leaves no script behind and can be retried', async () => {
-    setSupportSettings(settings());
-    const failed = ensureSupportReady();
-    scripts[0]?.onerror?.();
-    expect(await failed).toBeNull();
-    expect(scripts[0]?.removed).toBe(true);
-    const { widget, calls } = fakeWidget();
-    const retried = ensureSupportReady();
-    expect(scripts).toHaveLength(2);
-    settle(scripts[1], widget);
-    expect(await retried).toBe(widget);
-    expect(calls.init).toHaveLength(1);
-  });
-
-  test('turned off while the script loads, it is never initialised', async () => {
-    const { widget, calls } = fakeWidget();
-    setSupportSettings(settings());
-    const ready = ensureSupportReady();
-    setSupportSettings(null);
-    settle(scripts[0], widget);
-    expect(await ready).toBeNull();
-    expect(calls.init).toHaveLength(0);
-  });
-});
-
-describe('keeping language and route in sync', () => {
-  async function live(overrides?: Partial<OxySupportApi>) {
-    const { widget, calls } = fakeWidget();
-    Object.assign(widget, overrides);
-    setSupportSettings(settings());
-    const ready = ensureSupportReady();
-    settle(scripts[0], widget);
-    await ready;
-    return { widget, calls };
-  }
-
-  test('a new locale or route updates the one widget, never re-initialises it', async () => {
-    const { calls } = await live();
-    setSupportSettings(settings({ clientContext: '/pricing' }));
-    setSupportSettings(settings({ clientContext: '/pricing' })); // unchanged: no call
-    setSupportSettings(settings({ locale: 'fr', clientContext: '/fr/pricing' }));
-    expect(calls.update).toEqual([
-      { locale: 'es', clientContext: '/pricing' },
-      { locale: 'fr', clientContext: '/fr/pricing' },
-    ]);
-    expect(calls.init).toHaveLength(1);
-    expect(calls.destroy).toBe(0);
-  });
-
-  test('a build without update is re-initialised on a language change, not on navigation', async () => {
-    const { calls } = await live({ update: undefined });
-    setSupportSettings(settings({ clientContext: '/pricing' }));
-    expect(calls.init).toHaveLength(1);
-    setSupportSettings(settings({ locale: 'fr' }));
-    expect(calls.destroy).toBe(1);
-    expect(calls.init).toHaveLength(2);
-    expect(calls.init[1]?.locale).toBe('fr');
-  });
-
-  test('destroyed once when disabled or unmounted, and initialised afresh after', async () => {
-    const { widget, calls } = await live();
-    setSupportSettings(null);
-    setSupportSettings(null);
-    expect(calls.destroy).toBe(1);
-    setSupportSettings(settings());
-    expect(await ensureSupportReady()).toBe(widget);
-    expect(calls.init).toHaveLength(2);
-    expect(scripts).toHaveLength(1);
-  });
-});
-
-describe('startSupportConversation', () => {
-  test('loads the widget on demand, then starts with the draft', async () => {
-    const { widget, calls } = fakeWidget();
-    setSupportSettings(settings());
-    const started = startSupportConversation('I need help');
-    expect(scripts).toHaveLength(1);
-    settle(scripts[0], widget);
-    expect(await started).toBe(true);
-    expect(calls.init).toHaveLength(1);
-    expect(calls.start).toEqual(['I need help']);
-  });
-
-  test('starts straight away when the widget is already there, with no draft allowed', async () => {
-    const { widget, calls } = fakeWidget();
-    fakeWindow.OxySupport = widget;
-    setSupportSettings(settings());
-    expect(await startSupportConversation()).toBe(true);
-    expect(calls.start).toEqual([undefined]);
-    expect(scripts).toHaveLength(0);
-  });
-
-  test('reports false when the script is blocked', async () => {
-    setSupportSettings(settings());
-    const started = startSupportConversation('draft');
-    scripts[0]?.onerror?.();
-    expect(await started).toBe(false);
-  });
-
-  test('reports false when the widget throws', async () => {
-    const { widget } = fakeWidget();
-    widget.startConversation = () => {
-      throw new Error('boom');
+  test('says when it could not be sent', async () => {
+    answer = () => Response.json({ error: 'rate_limited' }, { status: 429 });
+    expect(await visitor.requestPerson(request)).toBe(false);
+    answer = () => {
+      throw new TypeError('offline');
     };
-    fakeWindow.OxySupport = widget;
-    setSupportSettings(settings());
-    expect(await startSupportConversation('draft')).toBe(false);
+    expect(await visitor.requestPerson(request)).toBe(false);
   });
+});
 
-  test('times out cleanly, and a widget that is ready later never sends the draft', async () => {
-    const { widget, calls } = fakeWidget();
-    const timers: (() => void)[] = [];
-    fakeWindow.setTimeout = ((callback: () => void) => timers.push(callback)) as never;
-    fakeWindow.clearTimeout = (() => undefined) as never;
-    setSupportSettings(settings());
-    const started = startSupportConversation('late draft');
-    expect(timers).toHaveLength(2); // the script deadline, then the start deadline
-    timers[1]?.();
-    expect(await started).toBe(false);
-    settle(scripts[0], widget);
-    await ensureSupportReady();
-    expect(calls.start).toEqual([]);
+describe('the words of support', () => {
+  const of = async (locale: (typeof SUPPORTED_LOCALES)[number]) =>
+    new Map(
+      [...flatten(await dictionary(locale))].filter(([key]) => key.startsWith('supportChat.')),
+    );
+
+  test.each(SUPPORTED_LOCALES.filter((locale) => locale !== 'en'))(
+    '%s has every string, translated, with the same placeholders',
+    async (locale) => {
+      const english = await of('en');
+      const own = await of(locale);
+      expect(english.size).toBe(17);
+      expect([...own.keys()].sort()).toEqual([...english.keys()].sort());
+      for (const [key, source] of english) {
+        expect(own.get(key)?.trim()).toBeTruthy();
+        expect(own.get(key)).not.toBe(source);
+        expect(placeholders(own.get(key) ?? '')).toEqual(placeholders(source));
+      }
+    },
+  );
+
+  test('name her, and say she is an AI, before anybody writes', async () => {
+    expect(SUPPORT_GEMIE.name).toBe('Oxana');
+    for (const locale of SUPPORTED_LOCALES) {
+      const words = await of(locale);
+      for (const key of ['supportChat.launcher', 'supportChat.greeting'])
+        expect(words.get(key)).toContain('{name}');
+    }
   });
 });

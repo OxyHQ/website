@@ -1144,6 +1144,27 @@ const id: Translations = {
       apps: 'Aplikasi Oxy mana yang cocok untuk saya?',
     },
   },
+  supportChat: {
+    launcher: 'Ngobrol dengan {name}, asisten AI kami',
+    greeting: 'Halo! Saya {name}, asisten AI. Ada yang bisa dibantu?',
+    placeholder: 'Ketik pesan Anda…',
+    message: 'Pesan Anda',
+    send: 'Kirim',
+    emailUs: 'Anda juga dapat mengirim surel ke {email}.',
+    unavailableTitle: 'Obrolan sedang tidak tersedia',
+    unavailableBody: 'Tinggalkan surel Anda dan seseorang dari tim kami akan menghubungi Anda.',
+    personTitle: 'Bicara dengan manusia',
+    personBody:
+      'Tinggalkan surel Anda dan seseorang dari tim kami akan menghubungi Anda. Mereka akan melihat percakapan ini.',
+    personBodySignedIn:
+      'Seseorang dari tim kami akan menghubungi Anda melalui akun Anda. Mereka akan melihat percakapan ini.',
+    emailLabel: 'Surel Anda',
+    emailInvalid: 'Masukkan alamat surel yang valid.',
+    submit: 'Minta bicara dengan manusia',
+    submitting: 'Mengirim…',
+    sent: 'Permintaan terkirim. Seseorang dari tim kami akan menghubungi Anda.',
+    failed: 'Kami tidak dapat mengirim permintaan Anda. Silakan coba lagi.',
+  },
   // ── Report content / rights claim (/transparency/legal/report-content) ──
   contentClaim: {
     seoTitle: 'Laporkan konten atau klaim hak',

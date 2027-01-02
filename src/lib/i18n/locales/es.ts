@@ -1753,6 +1753,26 @@ const es = {
       apps: '¿Qué app de Oxy es la mejor para mí?',
     },
   },
+  supportChat: {
+    launcher: 'Chatea con {name}, nuestro asistente de IA',
+    greeting: '¡Hola! Soy {name}, un asistente de IA. ¿En qué te ayudo?',
+    placeholder: 'Escribe tu mensaje…',
+    message: 'Tu mensaje',
+    send: 'Enviar',
+    emailUs: 'También puedes escribirnos a {email}.',
+    unavailableTitle: 'El chat no está disponible ahora mismo',
+    unavailableBody: 'Déjanos tu correo y una persona del equipo te responderá.',
+    personTitle: 'Hablar con una persona',
+    personBody: 'Déjanos tu correo y una persona del equipo te responderá. Verá esta conversación.',
+    personBodySignedIn:
+      'Una persona del equipo te responderá a través de tu cuenta. Verá esta conversación.',
+    emailLabel: 'Tu correo electrónico',
+    emailInvalid: 'Introduce una dirección de correo válida.',
+    submit: 'Pedir una persona',
+    submitting: 'Enviando…',
+    sent: 'Solicitud enviada. Una persona del equipo te responderá.',
+    failed: 'No pudimos enviar tu solicitud. Inténtalo de nuevo.',
+  },
   // ── Report content / rights claim (/transparency/legal/report-content) ──
   contentClaim: {
     seoTitle: 'Denunciar contenido o presentar una reclamación de derechos',

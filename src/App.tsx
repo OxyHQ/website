@@ -221,7 +221,9 @@ function LocaleLayout() {
   return (
     <LocaleProvider>
       <AskGemiesProvider>
-        <Outlet />
+        <SupportMessenger>
+          <Outlet />
+        </SupportMessenger>
       </AskGemiesProvider>
     </LocaleProvider>
   );
@@ -598,7 +600,6 @@ function AppProviders({ ssrStyles }: AppContentProps) {
           <OxyProvider baseURL={OXY_API} clientId={OXY_CLIENT_ID}>
             <AppSetup>
               <ScrollToTop />
-              <SupportMessenger />
               <Suspense
                 fallback={
                   <div

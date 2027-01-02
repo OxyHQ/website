@@ -2,6 +2,7 @@ import { appMounted } from './browser-handoff';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+import { SupportFixture, routeSupport } from './support-fixture';
 
 const reserved = Bun.serve({ port: 0, fetch: () => new Response('reserved') });
 const port = reserved.port;
@@ -29,42 +30,18 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   let feedbackFails = false;
   const feedbackRequests: { token: string; helpful: boolean }[] = [];
-  // The real embed is a third-party script that sends nothing from a test. This
-  // stands in for it at its real URL: it records every call on the widget and
-  // arrives only when `embedGate` opens, like a slow network would.
-  const embedGate = Promise.withResolvers<void>();
-  let embedRequests = 0;
-  const EMBED_STUB = `window.OxySupport = {
-    init: (config) => window.supportCalls.push(['init', {
-      ...config,
-      getAuthToken: typeof config.getAuthToken,
-      onRequestSignIn: typeof config.onRequestSignIn,
-    }]),
-    update: (patch) => window.supportCalls.push(['update', patch]),
-    destroy: () => window.supportCalls.push(['destroy']),
-    startConversation: (draft) => window.supportCalls.push(['startConversation', draft]),
-  };`;
-  await context.route('**/*', async (route) => {
-    const url = new URL(route.request().url());
-    if (url.href === 'https://api.gemies.ai/support/embed.js') {
-      embedRequests++;
-      await embedGate.promise;
-      return route.fulfill({ contentType: 'text/javascript', body: EMBED_STUB });
-    }
-    if (url.pathname === '/api/help/feedback') {
-      feedbackRequests.push(route.request().postDataJSON());
-      return route.fulfill({
-        status: feedbackFails ? 503 : 200,
-        json: feedbackFails ? { error: 'Unavailable' } : { ok: true },
-      });
-    }
-    if (url.origin !== origin) return route.abort();
-    if (url.pathname.startsWith('/api/'))
-      return route.fulfill({ status: 503, json: { error: 'Offline test' } });
-    return route.continue();
+  // Cloudflare and Gemies, answered here: nothing leaves the test.
+  const support = new SupportFixture();
+  support.turnstile = 'hang';
+  await routeSupport(context, origin, support, (route, url) => {
+    if (url.pathname !== '/api/help/feedback') return undefined;
+    feedbackRequests.push(route.request().postDataJSON());
+    return route.fulfill({
+      status: feedbackFails ? 503 : 200,
+      json: feedbackFails ? { error: 'Unavailable' } : { ok: true },
+    });
   });
   await context.addInitScript(() => {
-    (window as unknown as { supportCalls: unknown[][] }).supportCalls = [];
     Object.defineProperty(navigator, 'clipboard', {
       value: {
         writeText: async (text: string) => {
@@ -83,15 +60,9 @@ try {
   assert.equal(await page.locator('h1').count(), 1);
   const composer = page.getByRole('textbox', { name: 'Ask Oxy support a question' });
   const send = page.getByRole('button', { name: 'Submit', exact: true });
-  const supportCalls = (name: string) =>
-    page.evaluate(
-      (wanted) =>
-        (window as unknown as { supportCalls: unknown[][] }).supportCalls
-          .filter((call) => call[0] === wanted)
-          .map((call) => call[1]),
-      name,
-    );
-  const sentMessages = () => supportCalls('startConversation');
+  /** What waits in the dialog's composer, unsent. */
+  const dialogDraft = page.getByRole('textbox', { name: 'Your message' }).last();
+  const sentMessages = () => support.calls('/v1/chat/completions').length;
   const draftCleared = () =>
     page.waitForFunction(
       () =>
@@ -106,9 +77,9 @@ try {
   assert.equal(await email.getAttribute('href'), 'mailto:support@oxy.so');
   assert.equal(await email.isVisible(), true);
   // Nothing loads for a visitor who has not interacted with the page.
-  assert.equal(embedRequests, 0);
+  assert.equal(support.scriptRequests, 0);
 
-  // A blocked/slow widget must leave the draft intact and never send it later.
+  // A human check that never answers must leave the draft intact, and never send it later.
   await page.clock.install();
   await composer.fill('Keep this draft if support is unavailable');
   assert.equal(new URL(page.url()).search, '');
@@ -116,52 +87,35 @@ try {
   await send.click();
   await page.getByText('Opening support…').waitFor();
   assert.equal(await send.isDisabled(), true);
-  assert.deepEqual(await sentMessages(), []);
-  assert.equal(embedRequests, 1, 'the composer loads the widget on demand, from its real URL');
+  assert.equal(support.scriptRequests, 1, 'the composer asks for the check on demand');
   await page.clock.fastForward(20_100);
-  await page.getByRole('alert').waitFor();
-  assert.equal(await composer.inputValue(), 'Keep this draft if support is unavailable');
-  embedGate.resolve(); // the widget arrives after the composer gave up
-  await page.waitForFunction(() => 'OxySupport' in window);
+  await page.locator('[data-support-person]').waitFor();
+  assert.equal(
+    await page.locator('[data-support-person]').getByRole('textbox').nth(1).inputValue(),
+    'Keep this draft if support is unavailable',
+    'the form for a person starts from what was being asked',
+  );
   await page.clock.resume();
-  assert.deepEqual(await sentMessages(), []);
-  await send.click();
-  await draftCleared();
-  assert.deepEqual(await sentMessages(), ['Keep this draft if support is unavailable']);
+  await page.keyboard.press('Escape');
+  await page.locator('[data-support-person]').waitFor({ state: 'detached' });
+  assert.equal(await composer.inputValue(), 'Keep this draft if support is unavailable');
+  assert.equal(support.seen.length, 0);
 
-  // The widget was initialised once, for this page, in the page's language.
-  const inits = (await supportCalls('init')) as {
-    tenantId: string;
-    apiBaseUrl: string;
-    locale: string;
-    clientContext: string;
-    branding: { supportEmail: string };
-  }[];
-  assert.equal(inits.length, 1);
-  assert.deepEqual(inits[0], {
-    tenantId: 'oxy',
-    apiBaseUrl: 'https://api.gemies.ai',
-    locale: 'en',
-    clientContext: '/help/',
-    branding: { supportEmail: 'support@oxy.so' },
-    getAuthToken: 'function',
-    onRequestSignIn: 'function',
-  });
-
+  // Verified, the draft waits in the dialog with Oxana: read there, and sent by the person.
+  await page.reload();
+  await appMounted(page);
+  support.turnstile = 'passes';
   await composer.fill('I need help with my account.\nMy message stays private.');
   await send.click();
+  await page.getByText('You are talking to Oxana, an AI assistant').waitFor();
   await draftCleared();
-  await composer.fill('A second question');
-  await composer.press('Enter');
-  await draftCleared();
-  assert.deepEqual(await sentMessages(), [
-    'Keep this draft if support is unavailable',
+  assert.equal(
+    await dialogDraft.inputValue(),
     'I need help with my account.\nMy message stays private.',
-    'A second question',
-  ]);
-  assert.equal(await send.isDisabled(), true);
-  assert.equal((await supportCalls('init')).length, 1);
-  assert.equal(embedRequests, 1);
+  );
+  assert.equal(sentMessages(), 0);
+  await page.keyboard.press('Escape');
+  await page.getByText('You are talking to Oxana, an AI assistant').waitFor({ state: 'detached' });
 
   // The AI composer's native mic dictates into the draft without submitting.
   await page.evaluate(() => {
@@ -204,7 +158,7 @@ try {
       document.querySelector<HTMLTextAreaElement>('[data-testid=help-composer-input]')?.value ===
       'A dictated support question',
   );
-  assert.equal((await sentMessages()).length, 3);
+  assert.equal(sentMessages(), 0);
 
   // Article search is separate from the support composer, even while drafting.
   const articleSearch = page.getByPlaceholder('Search help articles…');
@@ -212,14 +166,14 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('[data-help-result]').length === 2);
   assert.equal(new URL(page.url()).search, '?q=Bitwarden');
   assert.equal(await composer.inputValue(), 'A dictated support question');
-  assert.equal((await sentMessages()).length, 3);
+  assert.equal(sentMessages(), 0);
   await page.locator('#help-results [data-testid="searchTextInputClearBtn"]').click();
   await page.waitForFunction(
     () => !window.location.search && !document.querySelector('[data-help-result]'),
   );
   assert.equal(await articleSearch.inputValue(), '');
   assert.equal(await composer.inputValue(), 'A dictated support question');
-  assert.equal((await sentMessages()).length, 3);
+  assert.equal(sentMessages(), 0);
 
   await page.goto(`${origin}/help/?q=Bitwarden`);
   await appMounted(page);
@@ -418,7 +372,7 @@ try {
   assert.deepEqual(prepaint, painted);
   assert.deepEqual(errors, []);
   console.log(
-    'Help browser checks passed: Bloom composer, Gemies Support handoff, timeout/retry, printed support email, topics, links, locale, responsive layout, prepaint palette.',
+    'Help browser checks passed: Bloom composer, the draft handed to Oxana unsent, the human path when unverified, printed support email, topics, links, locale, responsive layout, prepaint palette.',
   );
 } finally {
   await browser.close();
