@@ -888,7 +888,7 @@ const en = {
     faq3Question: 'Is the free tier a trial?',
     faq3Answer:
       'No. A free service should be genuinely useful rather than a preview that removes essential functions once you depend on it. Paid plans add capacity and tools that carry real operating costs.',
-    faq4Question: 'Is the code really open?',
+    faq4Question: 'Is the code public?',
     faq4Answer:
       'Most of our code is source-available under the Breathe License 1.0. It is public on GitHub so you can read it, inspect it, and build on it under the terms of the license.',
     faq5Question: 'What happens to my data if I leave?',

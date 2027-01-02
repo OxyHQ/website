@@ -106,6 +106,26 @@ export const CORE_DOCS: readonly CoreDocSpec[] = [
     tags: ['oxy one', 'plans', 'pricing', 'credits', 'billing'],
   },
   {
+    // The published answer to "is the code available, and under what licence?": the support assistant
+    // answers that question, in any language, with exactly this (`docs/SUPPORT-KNOWLEDGE.md`).
+    id: 'core:licensing',
+    path: '/',
+    title: { key: 'home.faq4Question' },
+    summary: { key: 'home.faq4Answer' },
+    content: [{ key: 'home.faq4Answer' }],
+    tags: ['code', 'licence', 'license', 'source code', 'github'],
+  },
+  {
+    // The published answer to "how does Oxy earn money?", which is also what it says about advertising:
+    // the revenue sources, and the business page that explains them.
+    id: 'core:earnings',
+    path: '/transparency/business/',
+    title: { key: 'home.faq2Question' },
+    summary: { key: 'home.faq2Answer' },
+    content: [{ key: 'home.faq2Answer' }],
+    tags: ['earnings', 'revenue', 'money', 'business model', 'pricing'],
+  },
+  {
     id: 'core:products',
     path: '/apps/',
     title: { key: 'nav.allProducts' },

@@ -115,7 +115,10 @@ entries, careers (Clarity Jobs) and the prompt phrases of CMS pages.
 
 `core:oxy` (the company and its mission), `core:account` (Oxy account, Oxy ID,
 sign-in), `core:oxy-one`, `core:products` (every product with its own site),
-`core:contact` (support e-mail, help centre, status page) and one `core:<product>`
+`core:contact` (support e-mail, help centre, status page), `core:licensing` and `core:earnings` (the
+published answers to "is the code available, under what licence?" and "how does Oxy earn money?": Gemies'
+support assistant answers those two questions, in the person's language, with exactly these documents and
+their links, so a change to the FAQ answer changes what she says) and one `core:<product>`
 for every product the site lists (`technologiesNavFallbackItems` and
 `PRODUCT_SITES`).
 
