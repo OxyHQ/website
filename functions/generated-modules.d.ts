@@ -8,4 +8,7 @@ declare module '*/newsroom-edge.generated.js' {
   export function renderNewsroomPostPage(
     request: import('../src/ssr/newsroomEdge').NewsroomEdgeRequest,
   ): Promise<string>;
+  export function renderHelpArticlePage(
+    request: import('../src/ssr/newsroomEdge').HelpEdgeRequest,
+  ): Promise<string>;
 }

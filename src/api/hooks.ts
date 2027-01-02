@@ -2,6 +2,7 @@ import { useCallback, useSyncExternalStore } from 'react';
 import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { apiFetch, errorStatus } from './client';
 import { useCurrentLocale } from '../lib/i18n';
+import { HELP_ARTICLE_SLUG, helpArticleQueryKey, type HelpCmsArticle } from '../lib/helpCms';
 import {
   subscribeFairCoinStats,
   getFairCoinStatsSnapshot,
@@ -705,6 +706,8 @@ export interface HelpArticleRecord {
   order: number;
   createdAt?: string;
   updatedAt?: string;
+  /** The locales the article really is translated into (a title and a body). */
+  translatedLocales?: string[];
 }
 
 interface HelpArticlesListResponse {
@@ -746,6 +749,34 @@ export function useHelpArticles(options: UseHelpArticlesOptions = {}) {
       apiFetch<HelpArticlesListResponse>(`/help${query ? `?${query}` : ''}`, { locale }),
     select: (data) => ({ ...data, articles: data.articles.map(normalizeHelpArticle) }),
     placeholderData: keepPreviousData,
+  });
+}
+
+/**
+ * One published help article from the CMS, in the visitor's language. A draft
+ * or an unknown slug is a 404 (`errorStatus`), never an empty article.
+ */
+export function useHelpCmsArticle(slug: string) {
+  const locale = useCurrentLocale();
+  return useQuery({
+    queryKey: helpArticleQueryKey(slug, locale),
+    queryFn: ({ signal }) =>
+      apiFetch<HelpCmsArticle>(`/help/${encodeURIComponent(slug)}`, { locale, signal }),
+    enabled: !!slug && HELP_ARTICLE_SLUG.test(slug),
+    staleTime: 60_000,
+    retry: (count, error) => errorStatus(error) !== 404 && count < 2,
+  });
+}
+
+/** The published CMS articles as cards (no bodies), for the help centre's lists and search. */
+export function useHelpCmsCards() {
+  const locale = useCurrentLocale();
+  return useQuery({
+    queryKey: ['help-cards', locale],
+    queryFn: ({ signal }) =>
+      apiFetch<HelpArticlesListResponse>('/help?brief=true&limit=100', { locale, signal }),
+    select: (data) => data.articles as HelpCmsArticle[],
+    staleTime: 5 * 60_000,
   });
 }
 

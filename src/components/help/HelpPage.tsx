@@ -11,7 +11,25 @@ import { useTranslation } from '../../lib/i18n';
 import { markBrand } from '../../lib/trademark';
 import { getHelpProductLogo } from './getHelpProductLogo';
 import { HELP_CATEGORIES, loadHelpArticles } from '../../content/help-loader';
+import { useHelpCmsCards } from '../../api/hooks';
+import { helpCmsCategoryId, helpCmsDescription, helpCmsPath } from '../../lib/helpCms';
+import type { HelpCategoryId } from '../../lib/helpCategories';
 import { useHelpDictation } from './useHelpDictation';
+
+/** One article in the lists and the search, whether it is kept in the repository or the CMS. */
+interface HelpListItem {
+  key: string;
+  href: string;
+  /** The language the article is written in. */
+  locale: string;
+  title: string;
+  description: string;
+  category: HelpCategoryId | null;
+  featured: boolean;
+  /** Unknown for a CMS article: a card carries no body. */
+  readingMinutes?: number;
+  searchText: string;
+}
 
 const normalizeSearch = (value: string) =>
   value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
@@ -47,20 +65,48 @@ export default function HelpPageContent() {
   const selectedTopic = HELP_CATEGORIES.find(
     (category) => category.id === (params.get('topic') ?? hash.slice(1)),
   );
+  const topicName = (id: HelpCategoryId) => t(`help.categories.${id}`);
   const showAll = params.get('all') === '1';
   const filtered = !!query.trim() || !!selectedTopic || showAll;
-  const articles = useMemo(() => loadHelpArticles(locale), [locale]);
+  const cmsCards = useHelpCmsCards().data;
+  const articles = useMemo<HelpListItem[]>(
+    () => [
+      ...loadHelpArticles(locale).map((article) => ({
+        key: article.slug,
+        href: `${article.locale === 'en' ? '' : `/${article.locale}`}/help/${article.slug}/`,
+        locale: article.locale,
+        title: article.frontmatter.title,
+        description: article.frontmatter.description,
+        category: article.frontmatter.category,
+        featured: article.frontmatter.featured,
+        readingMinutes: article.readingMinutes,
+        searchText: [
+          article.frontmatter.title,
+          article.frontmatter.description,
+          ...article.frontmatter.tags,
+          article.searchText,
+        ].join(' '),
+      })),
+      ...(cmsCards ?? []).map((article) => {
+        const written = article.translatedLocales?.includes(locale) ? locale : 'en';
+        return {
+          key: `cms:${article.slug}`,
+          href: helpCmsPath(article.slug, written),
+          locale: written,
+          title: article.title,
+          description: helpCmsDescription({ summary: article.summary, content: '' }),
+          category: helpCmsCategoryId(article),
+          featured: article.featured === true,
+          searchText: [article.title, article.summary, ...(article.tags ?? [])].join(' '),
+        };
+      }),
+    ],
+    [locale, cmsCards],
+  );
   const terms = normalizeSearch(query).trim().split(/\s+/).filter(Boolean);
   const results = articles.filter((article) => {
-    if (selectedTopic && article.frontmatter.category !== selectedTopic.id) return false;
-    const body = normalizeSearch(
-      [
-        article.frontmatter.title,
-        article.frontmatter.description,
-        ...article.frontmatter.tags,
-        article.searchText,
-      ].join(' '),
-    );
+    if (selectedTopic && article.category !== selectedTopic.id) return false;
+    const body = normalizeSearch(article.searchText);
     return terms.every((term) => body.includes(term));
   });
   function searchArticles(value: string) {
@@ -81,10 +127,12 @@ export default function HelpPageContent() {
   }, [selectedTopic]);
   const visibleArticles = filtered
     ? results
-    : articles.filter((article) => article.frontmatter.featured).slice(0, 4);
+    : articles.filter((article) => article.featured).slice(0, 4);
   const articleTitle = query.trim()
     ? t('help.searchResults')
-    : (selectedTopic?.label ?? t(showAll ? 'help.allArticles' : 'help.featuredHeading'));
+    : selectedTopic
+      ? topicName(selectedTopic.id)
+      : t(showAll ? 'help.allArticles' : 'help.featuredHeading');
 
   return (
     <div data-help-center>
@@ -182,7 +230,7 @@ export default function HelpPageContent() {
                 )}
               </span>
               <span className="text-lg leading-heading [overflow-wrap:anywhere] xl:text-xl">
-                {category.label}
+                {topicName(category.id)}
               </span>
             </Link>
           ))}
@@ -226,7 +274,7 @@ export default function HelpPageContent() {
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
               {filtered && (
                 <p role="status" className="text-muted-foreground">
-                  {query.trim() && selectedTopic && `${selectedTopic.label} · `}
+                  {query.trim() && selectedTopic && `${topicName(selectedTopic.id)} · `}
                   {t(results.length === 1 ? 'help.articleCountOne' : 'help.articleCountOther', {
                     count: results.length,
                   })}
@@ -243,9 +291,9 @@ export default function HelpPageContent() {
           {visibleArticles.length ? (
             <ul className="min-w-0 divide-y divide-border">
               {visibleArticles.map((article) => (
-                <li key={article.slug} className="first:[&_a]:pt-0">
+                <li key={article.key} className="first:[&_a]:pt-0">
                   <Link
-                    to={`${article.locale === 'en' ? '' : `/${article.locale}`}/help/${article.slug}/`}
+                    to={article.href}
                     data-help-result={filtered ? true : undefined}
                     className={`group flex items-center justify-between gap-5 rounded-sm py-6 ${focusClasses}`}
                   >
@@ -254,14 +302,16 @@ export default function HelpPageContent() {
                         lang={article.locale}
                         className="text-xl font-medium leading-heading group-hover:underline group-hover:underline-offset-4 sm:text-2xl"
                       >
-                        {article.frontmatter.title}
+                        {article.title}
                       </h3>
                       <p lang={article.locale} className="mt-2 text-pretty text-muted-foreground">
-                        {article.frontmatter.description}
+                        {article.description}
                       </p>
-                      <p className="mt-3 text-sm text-muted-foreground">
-                        {t('help.readTime', { count: article.readingMinutes })}
-                      </p>
+                      {article.readingMinutes !== undefined && (
+                        <p className="mt-3 text-sm text-muted-foreground">
+                          {t('help.readTime', { count: article.readingMinutes })}
+                        </p>
+                      )}
                     </div>
                     <span
                       className="shrink-0 text-primary-text motion-safe:transition-transform motion-safe:group-hover:translate-x-1 rtl:rotate-180"

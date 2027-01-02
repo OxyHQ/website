@@ -1,7 +1,8 @@
-import type { NewsroomEdgeRequest } from '../src/ssr/newsroomEdge';
+import type { HelpEdgeRequest, NewsroomEdgeRequest } from '../src/ssr/newsroomEdge';
 
 export interface NewsroomEdgeRenderer {
   renderNewsroomPostPage(request: NewsroomEdgeRequest): Promise<string>;
+  renderHelpArticlePage(request: HelpEdgeRequest): Promise<string>;
 }
 
 /**

@@ -1,0 +1,50 @@
+---
+title: Gestiona las claves de API
+description: Crea, guarda y sustituye las credenciales externas de una aplicación de Console.
+category: console
+order: 2
+audience: developer
+updated: 2026-12-16
+tags: [api, keys, security]
+---
+
+Abre tu aplicación en [Oxy Console](https://console.oxy.so/apps) y selecciona **Credenciales**. Una clave de API de máquina es un único token secreto. La credencial de un servicio externo tiene un ID de cliente y un secreto.
+
+## Crea una credencial
+
+<Steps>
+  <Step title="Elige un producto de API">
+    Marca **Productos de API externos** y guarda los productos que necesita tu aplicación.
+  </Step>
+  <Step title="Elige Crear credencial">
+    Ponle un nombre a la credencial, elige su tipo y su entorno, y selecciona solo los permisos que necesita la integración.
+  </Step>
+  <Step title="Guarda el secreto">
+    Copia el secreto cuando aparezca. Guárdalo en el gestor de secretos de tu servidor. Console no volverá a mostrarlo.
+  </Step>
+</Steps>
+
+## Usa una credencial de servicio
+
+Este ejemplo del lado del servidor usa una credencial de **Servicio externo**. Asigna a `OXY_API_KEY` su ID de cliente y a `OXY_API_SECRET` su secreto.
+
+```ts
+import { OxyServer } from '@oxy.so/core/server'
+
+const oxy = new OxyServer({
+  baseURL: 'https://api.oxy.so',
+  serviceAuth: { apiKey: process.env.OXY_API_KEY!, apiSecret: process.env.OXY_API_SECRET! },
+})
+
+const token = await oxy.serviceToken()
+```
+
+Para otros tipos de credencial, consulta la [documentación para desarrolladores](/developers/docs/core/).
+
+## Rota o revoca
+
+Comprueba qué despliegues dependen de una credencial antes de rotarla. Guarda la nueva cuando aparezca y actualiza cada despliegue. La revocación desactiva la credencial de forma permanente.
+
+<Callout type="danger" title="Mantén los secretos en el servidor">
+  Mantén los secretos fuera de las aplicaciones cliente, los repositorios públicos y los registros.
+</Callout>

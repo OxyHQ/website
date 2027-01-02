@@ -60,7 +60,7 @@ async function fetchJson<T>(url: URL): Promise<T | null> {
 }
 
 /** Whether `/<code>/newsroom/…` is a document the build would have mirrored. */
-function mirroredLocale(
+export function mirroredLocale(
   code: string | undefined,
   locales: SEOLocaleSeed[],
 ): Locale | undefined | null {

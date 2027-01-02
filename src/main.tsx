@@ -17,6 +17,7 @@ import { initTheme } from './theme';
 import App from './App.tsx';
 import { queryClient } from './api/queryClient';
 import { seedNewsroomBootstrap } from './lib/newsroom-bootstrap';
+import { seedHelpBootstrap } from './lib/help-bootstrap';
 import { preloadNewsroomPostRoute } from './lib/route-preload';
 import { loadLocaleDictionary } from './lib/i18n/dictionaries';
 import { resolveInitialLocale } from './lib/i18n/locale-preference';
@@ -62,6 +63,7 @@ const localeReady =
 // Seed it before React's first render so the index does not wait on the list
 // API and a direct article never regresses from readable prose to a loader.
 seedNewsroomBootstrap(queryClient);
+seedHelpBootstrap(queryClient);
 if (/^\/(?:[a-z]{2}\/)?newsroom\/[^/]+\/?$/.test(pathname)) {
   try {
     await preloadNewsroomPostRoute();

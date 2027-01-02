@@ -133,8 +133,8 @@ describe('what the feed contains', () => {
       },
     ]);
     const listed = await ids();
-    // The help centre is MDX in the repository: a database row has no page.
-    expect(listed).not.toContain('help:live-help');
+    // A published CMS article is a page at /help/live-help/.
+    expect(listed).toContain('help:live-help');
     expect(listed).toContain('newsroom:live-post');
     expect(listed).toContain('product:shown');
     expect(listed).not.toContain('help:draft-help');
@@ -186,10 +186,14 @@ describe('what the feed contains', () => {
     const spanish = await doc('help:getting-started/welcome', 'es');
     expect(spanish.locale).toBe('es');
     expect(spanish.url).toBe('https://oxy.so/es/help/getting-started/welcome/');
-    // One that is English only stays English, at its English address.
-    const english = await doc('help:console/api-keys', 'es');
-    expect(english.locale).toBe('en');
-    expect(english.url).toBe('https://oxy.so/help/console/api-keys/');
+    // Every article has a Spanish and a Catalan copy (`scripts/help-cms.test.ts`).
+    const apiKeys = await doc('help:console/api-keys', 'es');
+    expect(apiKeys.locale).toBe('es');
+    expect(apiKeys.url).toBe('https://oxy.so/es/help/console/api-keys/');
+    // A language the site has no pages in is served the English article, at its English address.
+    const german = await doc('help:console/api-keys', 'de');
+    expect(german.locale).toBe('en');
+    expect(german.url).toBe('https://oxy.so/help/console/api-keys/');
   });
 });
 
@@ -223,10 +227,21 @@ describe('unpublishing', () => {
   });
 
   test('a removed product leaves the feed; a help row nobody can open never was in it', async () => {
+    await db.insert(helpArticles).values([
+      { slug: 'db-article', title: 'DB article', content: 'Body.', status: 'published' },
+      // No address: not one lowercase-hyphen segment.
+      { slug: 'Not A Page', title: 'Nope', content: 'Body.', status: 'published' },
+    ]);
+    const withArticle = await version();
+    const untouched = await ids();
+    expect(untouched).toContain('help:db-article');
+    expect(untouched).not.toContain('help:Not A Page');
+    // A row with no address changes nothing the feed serves: neither its version.
     await db
-      .insert(helpArticles)
-      .values({ slug: 'db-only-article', title: 'DB only', content: 'Body.', status: 'published' });
-    const untouched = await version();
+      .update(helpArticles)
+      .set({ title: 'Renamed', updatedAt: new Date() })
+      .where(eq(helpArticles.slug, 'Not A Page'));
+    expect(await version()).toBe(withArticle);
     await db.insert(products).values({
       productId: 'gone',
       name: 'Gone',
@@ -236,19 +251,23 @@ describe('unpublishing', () => {
       mark: 'G',
     });
     const before = await version();
-    expect(before).not.toBe(untouched);
-    const listed = await ids();
-    expect(listed).toContain('product:gone');
-    expect(listed).not.toContain('help:db-only-article');
+    expect(before).not.toBe(withArticle);
+    expect(await ids()).toContain('product:gone');
 
+    // Unpublishing an article removes it at once and moves the version.
     await db
       .update(helpArticles)
       .set({ status: 'draft' })
-      .where(eq(helpArticles.slug, 'db-only-article'));
-    // Nothing the feed serves changed: neither did its version.
-    expect(await version()).toBe(before);
-    await db.delete(products).where(eq(products.productId, 'gone'));
+      .where(eq(helpArticles.slug, 'db-article'));
     expect(await version()).not.toBe(before);
+    expect(await ids()).not.toContain('help:db-article');
+    await db
+      .update(helpArticles)
+      .set({ status: 'published' })
+      .where(eq(helpArticles.slug, 'db-article'));
+    const restored = await version();
+    await db.delete(products).where(eq(products.productId, 'gone'));
+    expect(await version()).not.toBe(restored);
     expect(await ids()).not.toContain('product:gone');
   });
 
@@ -395,6 +414,7 @@ function legalCatalogue(): string[] {
 }
 
 interface Rows {
+  help: Set<string>;
   posts: Set<string>;
   shown: Set<string>;
 }
@@ -418,6 +438,9 @@ function isServable(url: string, rows: Rows, readyLocales: ReadonlySet<string>):
   const routes = appRoutes();
   if (routes.pages.has(bare)) return true;
   const segments = bare.split('/');
+  if (segments[1] === 'help' && segments.length === 3 && rows.help.has(segments[2] ?? '')) {
+    return true;
+  }
   if (segments[1] === 'help' && segments.length > 2) {
     return existsSync(new URL(`src/content/help/${segments.slice(2).join('/')}.mdx`, ROOT));
   }
@@ -446,6 +469,8 @@ describe('every address is a page the site serves', () => {
       .returning();
     await db.insert(helpArticles).values([
       { slug: 'db-only', title: 'DB only', content: 'Body.', status: 'published' },
+      { slug: 'db-draft', title: 'DB draft', content: 'Body.', status: 'draft' },
+      { slug: 'Bad Slug', title: 'No page', content: 'Body.', status: 'published' },
       { slug: 'getting-started/welcome', title: 'Shadowed', content: 'Body.', status: 'published' },
     ]);
     const catalogue = await db
@@ -505,7 +530,27 @@ describe('every address is a page the site serves', () => {
     await translate('newsroom', [{ _id: postId(only) }], ['fr']);
     await translate('products', catalogue, ['es', 'fr']);
     await translate('pages', cms, ['es', 'ca', 'fr']);
+    const [dbOnly] = await db
+      .select({ _id: helpArticles._id })
+      .from(helpArticles)
+      .where(eq(helpArticles.slug, 'db-only'));
+    await db.insert(translations).values([
+      {
+        locale: 'es',
+        collectionName: 'help',
+        documentId: dbOnly!._id,
+        fields: { title: 'Solo en la base', content: 'Cuerpo.' },
+      },
+      // A title alone is not a translated article: its page is English.
+      {
+        locale: 'ca',
+        collectionName: 'help',
+        documentId: dbOnly!._id,
+        fields: { title: 'Només títol' },
+      },
+    ]);
     return {
+      help: new Set(['db-only']),
       posts: new Set(['translated-post', 'english-post']),
       shown: new Set(catalogue.filter((row) => row.showOnProducts).map((row) => row.productId)),
     };
@@ -545,7 +590,9 @@ describe('every address is a page the site serves', () => {
     const rows = await seed();
     const readyLocales = new Set(['es', 'ca']);
     for (const url of [
-      'https://oxy.so/help/db-only/',
+      'https://oxy.so/help/db-draft/',
+      'https://oxy.so/help/Bad%20Slug/',
+      'https://oxy.so/ca/help/db-only-not-there/',
       'https://oxy.so/apps/alia/',
       'https://oxy.so/apps/off/',
       'https://oxy.so/newsroom/draft-post/',
@@ -566,9 +613,24 @@ describe('every address is a page the site serves', () => {
   test('a row the site has no page for is not a document', async () => {
     await seed();
     const listed = await ids();
-    // Help: the centre is MDX; database rows (even published, even with a shadowing slug) are not pages.
-    expect(listed).not.toContain('help:db-only');
-    expect(listed.filter((id) => id.startsWith('help:')).length).toBeGreaterThan(0);
+    // Help: a published CMS article with an address is a page; a draft, a slug that is not one
+    // segment and a row shadowed by a file are not.
+    expect(listed).toContain('help:db-only');
+    expect(listed).not.toContain('help:db-draft');
+    expect(listed).not.toContain('help:Bad Slug');
+    expect(listed.filter((id) => id.startsWith('help:')).length).toBeGreaterThan(1);
+    const spanish = await doc('help:db-only', 'es');
+    expect([spanish.locale, spanish.title, spanish.url]).toEqual([
+      'es',
+      'Solo en la base',
+      'https://oxy.so/es/help/db-only/',
+    ]);
+    const catalan = await doc('help:db-only', 'ca');
+    expect([catalan.locale, catalan.title, catalan.url]).toEqual([
+      'en',
+      'DB only',
+      'https://oxy.so/help/db-only/',
+    ]);
     expect((await doc('help:getting-started/welcome')).title).not.toBe('Shadowed');
     // Newsroom: a draft and a slug with a slash have no page.
     expect(listed).toContain('newsroom:translated-post');

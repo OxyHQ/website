@@ -66,6 +66,9 @@ import {
 } from './newsroom-first-paint-theme';
 import { NEWSROOM_FIRST_PAINT_LOGO } from './newsroom-first-paint-logo';
 import { parseFrontmatter, stripFrontmatter } from './mdx-frontmatter';
+import { buildHelpArticleRoute, type HelpArticleRoute } from './help-prerender';
+import { renderHelpArticleDocument } from './help-document';
+import { HELP_ARTICLE_SLUG, type HelpCmsArticle } from '../src/lib/helpCms';
 import { buildStatementRoutes, readStatementFiles } from './statements-routes';
 import { renderFaircoinParticipation } from './faircoin-participation-prerender';
 import { faircoinParticipationRoute } from '../src/lib/faircoin-participation-routes';
@@ -143,7 +146,6 @@ const storeProducts = (await readMercariaCatalog(createMercariaClient(), OXY_STO
 import { brandConfig } from '../src/lib/seo';
 import type { NewsroomPost, NewsroomPostSummary } from '../src/data/newsroom';
 import {
-  NEWSROOM_PRERENDER_MARKER,
   type NewsroomApiPost,
   buildNewsroomRoutes,
   normalizeNewsroomPost,
@@ -204,6 +206,9 @@ const API_BASE = process.env.VITE_API_URL || 'https://website-api.oxy.so';
 // intentionally lightweight; `view=full` is the explicit build-time contract.
 const NEWSROOM_API = `${API_BASE}/api/newsroom?view=full`;
 const JOBS_API = `${API_BASE}/api/jobs`;
+/** The help list caps `limit` at this many articles a page. */
+const HELP_PAGE_SIZE = 50;
+const HELP_API = `${API_BASE}/api/help`;
 const PRODUCTS_API = `${API_BASE}/api/products`;
 const FEATURES_API = `${API_BASE}/api/features`;
 /** The features list caps `limit` server-side; asking for more returns this many. */
@@ -238,6 +243,8 @@ type RenderStructuredDataFn = (data: Record<string, unknown>) => string;
 interface SsrRenderers {
   renderSEO: RenderSEOFn;
   renderMarkdownBody: RenderMarkdownFn;
+  /** A CMS help article's prose, with its links in the article's language. */
+  renderHelpMarkdown: (markdown: string, locale?: Locale) => string;
   renderNewsroomBody: (post: NewsroomPost, markdown: string, locale?: Locale) => string;
   renderNewsroomIndex: (
     posts: NewsroomPostSummary[],
@@ -327,6 +334,9 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
   if (typeof mod.renderMarkdownBody !== 'function') {
     throw new Error('[prerender] SSR bundle did not export renderMarkdownBody()');
   }
+  if (typeof mod.renderHelpMarkdown !== 'function') {
+    throw new Error('[prerender] SSR bundle did not export renderHelpMarkdown()');
+  }
   if (typeof mod.renderNewsroomBody !== 'function') {
     throw new Error('[prerender] SSR bundle did not export renderNewsroomBody()');
   }
@@ -342,6 +352,7 @@ async function buildSsrBundle(): Promise<SsrRenderers> {
   return {
     renderSEO: mod.renderSEO,
     renderMarkdownBody: mod.renderMarkdownBody,
+    renderHelpMarkdown: mod.renderHelpMarkdown,
     renderNewsroomBody: mod.renderNewsroomBody,
     renderNewsroomIndex: mod.renderNewsroomIndex,
     renderStructuredData: mod.renderStructuredData,
@@ -361,10 +372,18 @@ type NewsroomEdgeBundle = {
     localeSeed: SEOLocaleSeed[];
     seoData: SeoData | null;
   }) => Promise<string>;
+  renderHelpArticlePage: (request: {
+    appShell: string;
+    article: HelpCmsArticle;
+    locale?: Locale;
+    localeSeed: SEOLocaleSeed[];
+    seoData: SeoData | null;
+  }) => Promise<string>;
 };
 
 let newsroomEdgeBundle: Promise<NewsroomEdgeBundle> | undefined;
 let edgeMatches = 0;
+let edgeHelpMatches = 0;
 
 /**
  * The bundle `functions/_middleware.ts` renders a post published after this
@@ -412,6 +431,39 @@ async function assertEdgeRendersSameDocument(
   });
   if (fromEdge === html) {
     edgeMatches++;
+    return;
+  }
+  let at = 0;
+  while (at < html.length && html[at] === fromEdge[at]) at++;
+  throw new Error(
+    `the edge renderer writes a different document for ${job.url} (first difference at ${at}):\n` +
+      `  build: ${JSON.stringify(html.slice(Math.max(0, at - 40), at + 80))}\n` +
+      `  edge:  ${JSON.stringify(fromEdge.slice(Math.max(0, at - 40), at + 80))}`,
+  );
+}
+
+/** The same proof for a CMS help article: the edge must write the build's bytes. */
+async function assertEdgeRendersSameHelpDocument(
+  job: RenderJob,
+  html: string,
+  shell: string,
+  localeSeed: SEOLocaleSeed[],
+  seoData: SeoData | null,
+): Promise<void> {
+  const article = job.helpArticle?.article;
+  if (!article) return;
+  const source = helpSources.get(`${job.locale ?? ''}:${article.slug}`);
+  if (!source) return;
+  const edge = await loadNewsroomEdgeBundle();
+  const fromEdge = await edge.renderHelpArticlePage({
+    appShell: appShellDocument(shell),
+    article: source,
+    locale: job.locale,
+    localeSeed,
+    seoData,
+  });
+  if (fromEdge === html) {
+    edgeHelpMatches++;
     return;
   }
   let at = 0;
@@ -935,14 +987,22 @@ async function fetchJobs(): Promise<CareerJob[]> {
  * once. We use the default-locale variant for SEO meta — translated
  * variants share the same URL.
  */
-async function walkMdxEntries(
-  rootDir: string,
-): Promise<Array<{ slug: string; frontmatter: Record<string, unknown>; lastmod: string }>> {
+interface MdxEntry {
+  slug: string;
+  /** The default-locale source's, or the first translation's where there is no default. */
+  frontmatter: Record<string, unknown>;
+  lastmod: string;
+  /** Every language the entry is written in, with that source's own frontmatter. */
+  translations: Map<string, Record<string, unknown>>;
+}
+
+async function walkMdxEntries(rootDir: string): Promise<MdxEntry[]> {
   if (!existsSync(rootDir)) return [];
   const result: Array<{
     slug: string;
     frontmatter: Record<string, unknown>;
     isDefaultLocale: boolean;
+    locale: string;
     file: string;
   }> = [];
 
@@ -962,7 +1022,13 @@ async function walkMdxEntries(
         const slug = prefix ? `${prefix}/${slugBase}` : slugBase;
         const mdxRaw = await readFile(full, 'utf8');
         const frontmatter = parseFrontmatter(mdxRaw);
-        result.push({ slug, frontmatter, isDefaultLocale, file: full });
+        result.push({
+          slug,
+          frontmatter,
+          isDefaultLocale,
+          locale: localeMatch?.[1] ?? DEFAULT_LOCALE,
+          file: full,
+        });
       }
     }
   }
@@ -970,18 +1036,21 @@ async function walkMdxEntries(
 
   // Prefer the default-locale entry per slug; only fall back to a
   // localized version when no default exists.
-  const bySlug = new Map<
-    string,
-    { slug: string; frontmatter: Record<string, unknown>; lastmod: string }
-  >();
+  const bySlug = new Map<string, MdxEntry>();
   for (const e of result) {
-    if (e.isDefaultLocale || !bySlug.has(e.slug)) {
-      bySlug.set(e.slug, {
-        slug: e.slug,
-        frontmatter: e.frontmatter,
-        lastmod: SOURCE_DATES.file(path.relative(WEBSITE_ROOT, e.file)),
-      });
+    const lastmod = SOURCE_DATES.file(path.relative(WEBSITE_ROOT, e.file));
+    const entry = bySlug.get(e.slug) ?? {
+      slug: e.slug,
+      frontmatter: e.frontmatter,
+      lastmod,
+      translations: new Map<string, Record<string, unknown>>(),
+    };
+    entry.translations.set(e.locale, e.frontmatter);
+    if (e.isDefaultLocale) {
+      entry.frontmatter = e.frontmatter;
+      entry.lastmod = lastmod;
     }
+    bySlug.set(e.slug, entry);
   }
   return Array.from(bySlug.values());
 }
@@ -1176,26 +1245,90 @@ async function enumerateCompanyArticleRoutes(): Promise<RouteEntry[]> {
   return routes;
 }
 
+/**
+ * The CMS help articles exactly as the API served them, by locale and slug: what
+ * the edge renderer is given for the same article, to prove it writes the same
+ * document.
+ */
+const helpSources = new Map<string, HelpCmsArticle>();
+
+/**
+ * Every published help article the CMS has, in one language: the public list is
+ * paged, and an article past the first page is no less public. A failure is a
+ * failed build, not an empty help centre: an article this build does not know
+ * is served, from the next request on, by the edge.
+ */
+async function fetchHelpCmsArticles(locale?: Locale): Promise<HelpCmsArticle[]> {
+  const articles: HelpCmsArticle[] = [];
+  for (let page = 1; ; page++) {
+    const url = `${HELP_API}?limit=${HELP_PAGE_SIZE}&page=${page}${locale ? `&locale=${locale}` : ''}`;
+    const res = await fetchPrerender(url);
+    if (!res.ok) throw new Error(`[prerender] help API answered ${res.status} for ${url}`);
+    const data = (await res.json()) as { articles: HelpCmsArticle[]; pages: number };
+    for (const article of data.articles) {
+      if (article.status === 'draft') continue;
+      if (!HELP_ARTICLE_SLUG.test(article.slug) || typeof article.content !== 'string') {
+        console.warn(`[prerender] help article "${article.slug}" has no public address, skipped`);
+        continue;
+      }
+      helpSources.set(`${locale ?? ''}:${article.slug}`, article);
+      articles.push(article);
+    }
+    if (page >= data.pages) return articles;
+  }
+}
+
 async function enumerateHelpRoutes(): Promise<RouteEntry[]> {
   const entries = await walkMdxEntries(HELP_DIR);
-  return entries.map(({ slug, frontmatter, lastmod }) => {
+  const files = new Set(entries.map((entry) => entry.slug));
+  const fromFiles = entries.map(({ slug, frontmatter, lastmod, translations }): RouteEntry => {
     const title = typeof frontmatter.title === 'string' ? frontmatter.title : slug;
     const description =
       typeof frontmatter.description === 'string'
         ? frontmatter.description
         : `Help article: ${title}.`;
+    const localizedSeo: NonNullable<RouteEntry['localizedSeo']> = {};
+    for (const [code, source] of translations) {
+      if (code === DEFAULT_LOCALE || !SUPPORTED_LOCALES.includes(code as Locale)) continue;
+      if (typeof source.title !== 'string' || typeof source.description !== 'string') continue;
+      localizedSeo[code as Locale] = { title: source.title, description: source.description };
+    }
     return {
       url: `/help/${slug}`,
       lastmod,
+      localizedSeo,
       seo: {
         title,
         description,
         canonicalPath: `/help/${slug}`,
         ogImage: helpSocialImage(frontmatter.category, frontmatter.coverImage),
         ogType: 'article',
+        // The languages there is a source file for: the only ones whose mirror says anything new.
+        translatedLocales: [DEFAULT_LOCALE, ...Object.keys(localizedSeo)],
       },
     };
   });
+  const fromCms: RouteEntry[] = [];
+  for (const article of await fetchHelpCmsArticles()) {
+    // A source file at the same address is the article: it is what the app shows.
+    if (files.has(article.slug)) {
+      console.warn(
+        `[prerender] help article "${article.slug}" is also a source file; the file wins`,
+      );
+      continue;
+    }
+    const route = buildHelpArticleRoute(article);
+    fromCms.push({
+      url: route.url,
+      lastmod: route.lastmod,
+      seo: route.seo,
+      body: route.body,
+      structuredData: route.structuredData,
+      helpArticle: route,
+      prerenderKind: 'help-article',
+    });
+  }
+  return [...fromFiles, ...fromCms];
 }
 
 async function enumerateAcademyRoutes(): Promise<RouteEntry[]> {
@@ -1438,8 +1571,23 @@ async function expandRoutesForLocales(
         route,
       ]),
     );
+    // A help article's mirror carries the article as the API serves it in this
+    // language, for the ones the CMS holds a translation of.
+    const helpArticles = new Map(
+      (await fetchHelpCmsArticles(locale)).map((article) => [
+        article.slug,
+        buildHelpArticleRoute(article, locale),
+      ]),
+    );
     for (const job of mirrorable) {
       if (!hasLocalizedVariants(job.url, locale)) continue;
+      // A help article exists in the languages it is written in, and only those:
+      // in any other a mirror is the English page under another address.
+      if (job.url.startsWith('/help/') && job.seo.translatedLocales?.includes(locale) === false) {
+        continue;
+      }
+      const helpArticle = job.helpArticle ? helpArticles.get(job.helpArticle.article.slug) : null;
+      if (job.helpArticle && !helpArticle) continue;
       const legalSlug = legalSlugOf(job.url);
       const legal =
         legalSlug && hasLegalTranslation(legalSlug, locale)
@@ -1447,13 +1595,16 @@ async function expandRoutesForLocales(
           : null;
       const article = articles.get(job.url);
       expanded.push({
-        body: article?.body,
-        structuredData: article?.structuredData,
+        body: helpArticle?.body ?? article?.body,
+        structuredData: helpArticle?.structuredData ?? article?.structuredData,
+        helpArticle: helpArticle ?? undefined,
         url: job.url === '/' ? `/${locale}` : `/${locale}${job.url}`,
         seo: {
           ...job.seo,
           ...localizedSeoCopy(job.seo.canonicalPath, dictionary, locale),
           ...(legal && { title: legal.title, description: legal.description }),
+          ...job.localizedSeo?.[locale],
+          ...(helpArticle && { ...helpArticle.seo, canonicalPath: job.seo.canonicalPath }),
           ...article?.seo,
         },
         locale,
@@ -1675,7 +1826,11 @@ interface RouteEntry {
   /** Default-locale list data used before the client can fetch the CMS. */
   newsroomIndexPosts?: NewsroomPostSummary[];
   /** Stable marker read by the Pages middleware before considering an API fallback. */
-  prerenderKind?: 'newsroom-post';
+  prerenderKind?: 'newsroom-post' | 'help-article';
+  /** A CMS help article, as the API served it, with the route built from it. */
+  helpArticle?: HelpArticleRoute;
+  /** What a locale mirror says of the route where the route's own source is translated. */
+  localizedSeo?: Partial<Record<Locale, { title: string; description: string }>>;
   /** When the content changed, where the route knows better than its component. */
   lastmod?: string;
 }
@@ -1691,7 +1846,10 @@ interface RenderJob {
   /** On a locale mirror, only what was built for that locale. */
   structuredData?: Record<string, unknown>;
   newsroomIndexPosts?: NewsroomPostSummary[];
-  prerenderKind?: 'newsroom-post';
+  prerenderKind?: 'newsroom-post' | 'help-article';
+  helpArticle?: HelpArticleRoute;
+  /** What a locale mirror says of the route where the route's own source is translated. */
+  localizedSeo?: Partial<Record<Locale, { title: string; description: string }>>;
 }
 
 /**
@@ -1767,6 +1925,34 @@ async function writeRoute(
         cappedRoutes.push({ url: job.url, chars: job.body?.markdown.length ?? 0 });
       }
       await assertEdgeRendersSameDocument(job, html, shell, localeSeed, seoData);
+      const outFile = pathToFile(job.url);
+      await mkdir(path.dirname(outFile), { recursive: true });
+      await writeFile(outFile, html, 'utf8');
+      return true;
+    }
+    if (job.prerenderKind === 'help-article' && job.helpArticle) {
+      // The one document builder the Pages edge also calls for an article
+      // published after this deploy; see `help-document.ts`.
+      const { html, capped } = renderHelpArticleDocument({
+        appShell: appShellDocument(shell),
+        route: job.helpArticle,
+        locale: job.locale,
+        copy:
+          job.locale && job.locale !== DEFAULT_LOCALE
+            ? (await import(`../src/lib/i18n/locales/${job.locale}.ts`)).default
+            : en,
+        localeSeed,
+        seoData,
+        renderers: {
+          renderSEO: ssr.renderSEO,
+          renderMarkdownBody: ssr.renderHelpMarkdown,
+          renderStructuredData: ssr.renderStructuredData,
+        },
+      });
+      if (capped) {
+        cappedRoutes.push({ url: job.url, chars: job.helpArticle.body.markdown.length });
+      }
+      await assertEdgeRendersSameHelpDocument(job, html, shell, localeSeed, seoData);
       const outFile = pathToFile(job.url);
       await mkdir(path.dirname(outFile), { recursive: true });
       await writeFile(outFile, html, 'utf8');
@@ -1890,7 +2076,6 @@ async function writeRoute(
       injectFirstPaint(localized, firstPaint, bootstrap, isHome, newsroomTheme),
     );
     const structuredData = job.structuredData ? ssr.renderStructuredData(job.structuredData) : '';
-    const prerenderMarker = job.prerenderKind === 'newsroom-post' ? NEWSROOM_PRERENDER_MARKER : '';
     const newsroomFeed =
       job.seo.canonicalPath === '/newsroom' || job.seo.canonicalPath.startsWith('/newsroom/')
         ? `<link rel="alternate" type="application/rss+xml" title="Oxy Newsroom" href="${SITE_URL}/newsroom.xml">`
@@ -1901,7 +2086,6 @@ async function writeRoute(
         head,
         structuredData,
         pageData,
-        prerenderMarker,
         newsroomFeed,
         firstPaintHead,
         newsroomTheme ? renderNewsroomFirstPaintTheme(newsroomTheme) : '',
@@ -2225,7 +2409,8 @@ async function main(): Promise<void> {
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
   console.log(`[prerender] wrote ${succeeded} routes (${failed} failed) in ${elapsed}s`);
   console.log(
-    `[prerender] the edge renderer wrote the same bytes for ${edgeMatches} Newsroom documents`,
+    `[prerender] the edge renderer wrote the same bytes for ${edgeMatches} Newsroom documents ` +
+      `and ${edgeHelpMatches} help articles`,
   );
   if (cappedRoutes.length > 0) {
     const worst = cappedRoutes.reduce((a, b) => (b.chars > a.chars ? b : a));
