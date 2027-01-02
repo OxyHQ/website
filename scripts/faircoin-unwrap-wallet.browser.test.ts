@@ -69,6 +69,10 @@ const SYNTHETIC_WALLET = `
   };
 `;
 
+/** Coinbase's own hosts only: the apex or a subdomain, never a lookalike such as `evilcoinbase.com`. */
+const isCoinbaseHost = (hostname: string) =>
+  hostname === 'coinbase.com' || hostname.endsWith('.coinbase.com');
+
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.CHROME_EXECUTABLE || undefined,
@@ -86,7 +90,7 @@ async function openPicker(
   });
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
-    if (url.hostname.endsWith('coinbase.com')) {
+    if (isCoinbaseHost(url.hostname)) {
       coinbaseContacts.push(url.href);
       return route.fulfill({
         status: 200,
@@ -125,7 +129,7 @@ try {
     await opened.waitForLoadState('domcontentloaded');
     await Bun.sleep(1500);
     assert(
-      contacts.length > 0 || opened.url().includes('coinbase.com'),
+      contacts.length > 0 || isCoinbaseHost(new URL(opened.url()).hostname),
       'Coinbase was never contacted',
     );
     assert.equal(
