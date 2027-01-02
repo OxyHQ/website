@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+import { lazy } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { Navigate } from '../lib/navigation';
 import { useAuth } from '@oxy.so/services/ui/client';
 import * as Skeleton from '@oxy.so/bloom/skeleton';
@@ -30,6 +31,9 @@ import BadgesAdmin from '../components/admin/sections/BadgesAdmin';
 import ReferralsAdmin from '../components/admin/sections/ReferralsAdmin';
 import MediaAdmin from '../components/admin/sections/MediaAdmin';
 
+// Its own chunk: its staff need not administer the site, and nobody else opens it.
+const SupportAdmin = lazy(() => import('../components/admin/support/SupportAdmin'));
+
 /** Shared chrome for the three non-admin outcomes below. */
 function AdminGateScreen({
   overline,
@@ -52,7 +56,16 @@ function AdminGateScreen({
   );
 }
 
+/**
+ * The support inbox is decided by Gemies, so it is taken out before this site's
+ * own gate: a person may hold either key without the other.
+ */
 export default function AdminPage() {
+  const { pathname } = useLocation();
+  return /^\/admin\/support(?:\/|$)/.test(pathname) ? <SupportAdmin /> : <SiteAdminPage />;
+}
+
+function SiteAdminPage() {
   const { signIn } = useAuth();
   const { isAdmin, isAuthenticated, userId, username, permission, isPending, isError, refetch } =
     useAdminAccess();

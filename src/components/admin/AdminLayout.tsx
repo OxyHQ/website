@@ -28,6 +28,7 @@ import { RiChat3Line } from '@oxy.so/bloom/icons/RiChat3Line';
 import { RiLightbulbLine } from '@oxy.so/bloom/icons/RiLightbulbLine';
 import { RiMedalLine } from '@oxy.so/bloom/icons/RiMedalLine';
 import { RiUserAddLine } from '@oxy.so/bloom/icons/RiUserAddLine';
+import { RiInbox2Line } from '@oxy.so/bloom/icons/RiInbox2Line';
 import { RiArrowLeftLine } from '@oxy.so/bloom/icons/RiArrowLeftLine';
 
 interface AdminSection {
@@ -61,6 +62,9 @@ const PRIMARY_SECTIONS: AdminSection[] = [
   { id: 'locales', label: 'Locales', icon: RiTranslate2 },
 ];
 
+/** Gated by Gemies, not by this site's key: see `support/SupportAdmin.tsx`. */
+const SUPPORT_SECTION: AdminSection = { id: 'support', label: 'Support', icon: RiInbox2Line };
+
 const SECONDARY_SECTIONS: AdminSection[] = [
   { id: 'repos', label: 'Repositories', icon: RiGitMergeLine },
   { id: 'backup', label: 'Backup', icon: RiArchiveLine },
@@ -72,6 +76,14 @@ const SECONDARY_SECTIONS: AdminSection[] = [
 
 const ALL_SECTIONS = [...PRIMARY_SECTIONS, ...SECONDARY_SECTIONS];
 
+interface AdminLayoutProps {
+  children: ReactNode;
+  /** For somebody who answers customers but does not administer the site. */
+  supportOnly?: boolean;
+  /** The support section's name in its own language; the other sections are in English. */
+  supportLabel?: string;
+}
+
 function toNavItems(list: AdminSection[]): SidebarNavItem[] {
   return list.map((section) => ({
     key: section.id,
@@ -82,19 +94,30 @@ function toNavItems(list: AdminSection[]): SidebarNavItem[] {
 }
 
 const PRIMARY_ITEMS = toNavItems(PRIMARY_SECTIONS);
-const SECONDARY_ITEMS: SidebarNavItem[] = [
-  ...toNavItems(SECONDARY_SECTIONS),
-  { key: 'back-to-site', label: 'Back to site', icon: RiArrowLeftLine, href: '/' },
-];
+const BACK_TO_SITE: SidebarNavItem = {
+  key: 'back-to-site',
+  label: 'Back to site',
+  icon: RiArrowLeftLine,
+  href: '/',
+};
+const SECONDARY_ITEMS: SidebarNavItem[] = [...toNavItems(SECONDARY_SECTIONS), BACK_TO_SITE];
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
+export default function AdminLayout({
+  children,
+  supportOnly = false,
+  supportLabel = SUPPORT_SECTION.label,
+}: AdminLayoutProps) {
   const { user } = useAuth();
   const { openAccountDialog } = useOxy();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
   const activeSectionId = pathname.split('/admin/')[1]?.split('/')[0] ?? 'settings';
-  const activeSection = ALL_SECTIONS.find((section) => section.id === activeSectionId);
+  const support = { ...SUPPORT_SECTION, label: supportLabel };
+  const supportItems = toNavItems([support]);
+  const activeSection = [...ALL_SECTIONS, support].find(
+    (section) => section.id === activeSectionId,
+  );
 
   return (
     <AppShell
@@ -102,8 +125,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       navFrom="lg"
       contentMaxWidth={896}
       sidebar={{
-        items: PRIMARY_ITEMS,
-        secondaryItems: SECONDARY_ITEMS,
+        items: supportOnly ? supportItems : [...PRIMARY_ITEMS, ...supportItems],
+        secondaryItems: supportOnly ? [BACK_TO_SITE] : SECONDARY_ITEMS,
         selected: activeSectionId,
         onNavigate: (item) => {
           if (item.href) navigate(item.href);
