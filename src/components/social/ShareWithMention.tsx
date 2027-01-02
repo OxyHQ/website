@@ -1,4 +1,5 @@
 import { buildMentionComposeUrl } from '../../lib/mentionShare';
+import { useLocalizedHref } from '../../lib/useLocalizedHref';
 import MentionIcon from './MentionIcon';
 
 interface ShareWithMentionProps {
@@ -21,7 +22,8 @@ interface ShareWithMentionProps {
  * Mention's intent contract (see `src/lib/mentionShare.ts`).
  */
 export default function ShareWithMention({ title, url, hashtags, via }: ShareWithMentionProps) {
-  const mentionUrl = buildMentionComposeUrl({ text: title, url, hashtags, via });
+  const localizedHref = useLocalizedHref();
+  const mentionUrl = localizedHref(buildMentionComposeUrl({ text: title, url, hashtags, via }));
 
   return (
     <a
