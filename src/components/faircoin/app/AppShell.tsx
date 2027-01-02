@@ -24,6 +24,10 @@ interface AppShellProps {
   toolbar?: ReactNode;
   /** Optional muted note rendered under the card (e.g. "advanced users…"). */
   footnote?: ReactNode;
+  /** The stepper's accessible name; English by default. */
+  progressLabel?: string;
+  /** The link under the card: where it goes and what it says. Defaults to the FairCoin home. */
+  back?: { to: string; label: string };
 }
 
 /**
@@ -48,6 +52,8 @@ export default function AppShell({
   children,
   toolbar,
   footnote,
+  progressLabel = 'Progress',
+  back,
 }: AppShellProps) {
   return (
     <section className="relative overflow-hidden">
@@ -79,7 +85,7 @@ export default function AppShell({
         {/* Step indicator */}
         {steps && steps.length > 1 ? (
           <nav
-            aria-label="Progress"
+            aria-label={progressLabel}
             className="mb-3 flex items-center justify-center gap-2 text-label-sm font-medium uppercase tracking-wider text-muted-foreground"
           >
             {steps.map((step, idx) => {
@@ -129,10 +135,10 @@ export default function AppShell({
 
         <p className="mt-6 text-center text-xs text-muted-foreground/70">
           <Link
-            to={fc('/')}
+            to={back?.to ?? fc('/')}
             className="underline-offset-4 hover:text-muted-foreground hover:underline"
           >
-            ← Back to FairCoin
+            {back?.label ?? '← Back to FairCoin'}
           </Link>
         </p>
       </div>

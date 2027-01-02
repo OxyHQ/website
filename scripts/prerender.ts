@@ -775,6 +775,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
   '/faircoin/buy': FAIRCOIN_APP_SEO.buy,
   '/faircoin/unwrap': FAIRCOIN_APP_SEO.unwrap,
   '/faircoin/bridge': FAIRCOIN_APP_SEO.bridge,
+  '/faircoin/bridge/deposit': FAIRCOIN_APP_SEO['bridge/deposit'],
   '/faircoin/wallet': {
     title: faircoinCopy('en').seo.walletTitle,
     description: faircoinCopy('en').seo.walletDescription,

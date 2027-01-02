@@ -47,7 +47,7 @@ const SPA_FALLBACK_PATTERNS: readonly RegExp[] = [
   /^\/developers\/docs\/bloom\/_demo(?:\/[^/]+)?$/,
   // The FairCoin dApp needs a wallet to mean anything. On fairco.in these are
   // mounted at the apex, so both shapes have to resolve.
-  /^(?:\/faircoin)?\/(?:buy|unwrap|redeem|bridge|wallet)$/,
+  /^(?:\/faircoin)?\/(?:buy|unwrap|redeem|bridge(?:\/deposit)?|wallet)$/,
 ];
 
 /** Locale prefixes are stripped before matching, so `/es/u/nate` resolves too. */

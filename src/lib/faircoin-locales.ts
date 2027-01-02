@@ -13,7 +13,14 @@ export const FAIRCOIN_TRANSLATION_LOCALES = ['es', 'ca'] as const;
 export type FaircoinTranslationLocale = (typeof FAIRCOIN_TRANSLATION_LOCALES)[number];
 
 /** Pages with copy in every language above, as fairco.in addresses them. */
-const TRANSLATED_PAGES: readonly string[] = ['/', '/wallet', '/bridge', '/participate', '/pilot'];
+const TRANSLATED_PAGES: readonly string[] = [
+  '/',
+  '/wallet',
+  '/bridge',
+  '/bridge/deposit',
+  '/participate',
+  '/pilot',
+];
 
 /** `/faircoin/wallet/` → `/wallet`, `/faircoin` → `/`; apex paths pass through. */
 export function faircoinApexPath(path: string): string {
