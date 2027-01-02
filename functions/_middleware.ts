@@ -18,6 +18,7 @@ import {
   withRenderedPostCache,
 } from './newsroom-document';
 import { hasPrerenderedNewsroomPost, matchNewsroomPostPath } from './newsroom-status';
+import { isNewsroomPreviewPath } from '../src/lib/newsroomPreview';
 import { isSpaFallbackPath, localizedFallbackDocument } from '../src/lib/spaFallback';
 import { RETIRED_PRODUCT_LEGAL_PATHS } from '../src/lib/transparency';
 import { lowercaseProfilePath } from '../src/lib/username';
@@ -245,6 +246,26 @@ const onRequest: PagesFunction = async (context) => {
       headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
       response = new Response(shell.body, { status: 200, statusText: 'OK', headers });
     }
+  }
+
+  // The admin-only Newsroom preview is not a public resource, and the edge
+  // cannot tell who is asking: Oxy sessions are bearer tokens held by the page,
+  // never cookies, so a document request carries no credential. At the HTTP
+  // level the address therefore answers what any visitor without one would be
+  // told, a 404, with the app shell as its body. The shell mounts, and the page
+  // decides for itself from the server's answer whether the visitor is an admin
+  // (`NewsroomPostPreviewPage`): an admin sees the post, anyone else sees "Post
+  // not found". That is the same pattern the edge uses for a missing post.
+  //
+  // The document is private and noindex, and it is not a post the edge renders
+  // (`matchNewsroomPostPath` does not match it), so it returns here, before the
+  // Newsroom lookup below can ask the API about it or cache anything.
+  if (isNewsroomPreviewPath(url.pathname)) {
+    const headers = new Headers(response.headers);
+    headers.set('Cache-Control', 'private, no-store');
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    headers.set('Referrer-Policy', 'no-referrer');
+    return new Response(response.body, { status: 404, statusText: 'Not Found', headers });
   }
 
   // A Newsroom detail URL that reached the shell above has no document. That is

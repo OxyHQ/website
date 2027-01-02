@@ -32,7 +32,11 @@ import ErrorBoundary from './components/ErrorBoundary';
 import SupportMessenger from './components/integrations/SupportMessenger';
 import NewsroomRouteFallback from './components/newsroom/NewsroomRouteFallback';
 import { queryClient } from './api/queryClient';
-import { loadNewsroomPage, loadNewsroomPostPage } from './lib/route-preload';
+import {
+  loadNewsroomPage,
+  loadNewsroomPostPage,
+  loadNewsroomPostPreviewPage,
+} from './lib/route-preload';
 
 import HomePage from './pages/HomePage';
 // Keep the FairCoin routes lazy so only visitors to the connected
@@ -54,6 +58,7 @@ const StoreProductPage = lazy(() => import('./pages/StoreProductPage'));
 const PricingPage = lazy(() => import('./pages/PricingPage'));
 const NewsroomPage = lazy(loadNewsroomPage);
 const NewsroomPostPage = lazy(loadNewsroomPostPage);
+const NewsroomPostPreviewPage = lazy(loadNewsroomPostPreviewPage);
 const AcademyPage = lazy(() => import('./pages/AcademyPage'));
 const CourseDetailPage = lazy(() => import('./pages/CourseDetailPage'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
@@ -380,6 +385,15 @@ function PublicRoutes() {
         element={
           <Suspense fallback={<NewsroomRouteFallback />}>
             <NewsroomPostPage />
+          </Suspense>
+        }
+      />
+      {/* Admin-only preview of a post in any status (`src/lib/newsroomPreview.ts`). */}
+      <Route
+        path="newsroom/preview/:slug"
+        element={
+          <Suspense fallback={<NewsroomRouteFallback />}>
+            <NewsroomPostPreviewPage />
           </Suspense>
         }
       />
