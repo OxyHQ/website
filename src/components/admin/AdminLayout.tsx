@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useNavigate } from '../../lib/navigation';
 import { useAuth, useOxy } from '@oxy.so/services/ui/client';
-import { AppShell, AppShellMenuButton } from '@oxy.so/bloom/app-shell';
+import { AppShell } from '@oxy.so/bloom/app-shell';
 import { PageHeader } from '@oxy.so/bloom/page-header';
 import { Screen, ScreenScrollView } from '@oxy.so/bloom/screen';
 import type { SidebarNavItem, SidebarProps } from '@oxy.so/bloom/sidebar';
@@ -119,7 +119,7 @@ function writeCollapsed(collapsed: boolean): void {
  * lists here are editing surfaces, so the column stays narrower than the window
  * on a wide screen instead of stretching every field across it.
  */
-const CONTENT_MAX_WIDTH_CLASS = 'mx-auto w-full max-w-4xl';
+const CONTENT_MAX_WIDTH_CLASS = 'mx-auto w-full max-w-[56rem]';
 
 export default function AdminLayout() {
   const { user } = useAuth();
@@ -207,7 +207,6 @@ export default function AdminLayout() {
             // The shell already pads the route below the status bar.
             safeArea={false}
             onBack={null}
-            leading={<AppShellMenuButton />}
             title={activeSection?.label ?? 'Admin'}
           />
         }

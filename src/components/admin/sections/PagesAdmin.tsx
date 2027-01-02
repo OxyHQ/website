@@ -38,7 +38,7 @@ export default function PagesAdmin() {
             type="button"
             key={slug}
             onClick={() => setActiveSlug(slug)}
-            className="flex items-center justify-between rounded-md border border-border/40 px-4 py-3 text-left transition-colors hover:bg-muted/50"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border/40 px-4 py-3 text-left transition-colors hover:bg-muted/50"
           >
             <span className="text-sm font-medium text-foreground capitalize">{slug}</span>
             <span className="text-xs text-muted-foreground">/{slug === 'home' ? '' : slug}</span>
