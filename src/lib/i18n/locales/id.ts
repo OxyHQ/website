@@ -3,6 +3,10 @@ import en, { type Translations } from './en';
 /** Indonesian translations. English remains the structural source of truth. */
 const id: Translations = {
   ...en,
+  faircoin: {
+    ...en.faircoin,
+    swapCredit: 'Pertukaran dijalankan oleh Uniswap',
+  },
   oxyosDownloads: {
     title: 'Unduhan',
     description: 'Unduh versi terbaru OxyOS',

@@ -976,6 +976,7 @@ const fr = {
     bridge: 'Pont',
     redeem: 'Échanger',
     wallet: 'Portefeuille',
+    swapCredit: 'Échange exécuté par Uniswap',
   },
   astro: {
     seoTitle: 'Navigateur Astro',

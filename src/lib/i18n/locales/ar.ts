@@ -949,6 +949,7 @@ const ar = {
     bridge: 'جسر',
     redeem: 'استرداد',
     wallet: 'محفظة',
+    swapCredit: 'يتم تنفيذ المبادلة بواسطة Uniswap',
   },
   astro: {
     seoTitle: 'متصفح Astro',

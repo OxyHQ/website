@@ -150,9 +150,9 @@ test('the buy, bridge and unwrap pages are unique and named as asked', () => {
   const pages = Object.values(FAIRCOIN_APP_SEO);
   expect(new Set(pages.map((page) => page.title)).size).toBe(pages.length);
   expect(new Set(pages.map((page) => page.description)).size).toBe(pages.length);
-  // Only what the flow offers: USDC on Base. ETH, BTC and card are marked "soon".
-  expect(FAIRCOIN_APP_SEO.buy.description).toContain('USDC on Base');
-  expect(FAIRCOIN_APP_SEO.buy.description).not.toMatch(/\b(ETH|BTC|bitcoin|card|Apple|Google)\b/i);
+  // Only what the flow offers: USDC or ETH from the reader's own wallet on Base.
+  expect(FAIRCOIN_APP_SEO.buy.description).toContain('USDC or ETH');
+  expect(FAIRCOIN_APP_SEO.buy.description).not.toMatch(/\b(BTC|bitcoin|card|Apple|Google)\b/i);
   // Buy and unwrap have no translated copy, so a translated route must not exist;
   // the bridge and its deposit page are written in Spanish and Catalan, so their routes do.
   const translated = [FAIRCOIN_APP_SEO.bridge, FAIRCOIN_APP_SEO['bridge/deposit']];

@@ -3,6 +3,10 @@ import en, { type Translations } from './en';
 /** Bengali translations. English remains the structural source of truth. */
 const bn: Translations = {
   ...en,
+  faircoin: {
+    ...en.faircoin,
+    swapCredit: 'সোয়াপ Uniswap দ্বারা সম্পন্ন হয়',
+  },
   oxyosDownloads: {
     title: 'ডাউনলোড',
     description: 'OxyOS-এর সর্বশেষ সংস্করণ ডাউনলোড করুন',

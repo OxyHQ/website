@@ -6,7 +6,7 @@ import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { RiFileCopyLine } from '@oxy.so/bloom/icons/RiFileCopyLine';
 import { RiCheckLine } from '@oxy.so/bloom/icons/RiCheckLine';
 import { RiAddLine } from '@oxy.so/bloom/icons/RiAddLine';
-import { getBridgeBaseUrl } from '../../../api/faircoin-buy';
+import { getBridgeBaseUrl } from '../../../api/faircoin-bridge';
 import { FAIRCOIN_EXPLORER_URL } from '../../../api/faircoin-explorer';
 import { formatBridgeAmount, useBridgeReserves } from '../../../hooks/use-faircoin-bridge-stats';
 import { useSceneAnchor } from '../../../hooks/useSceneAnchor';
@@ -143,12 +143,6 @@ const endpoints: readonly Endpoint[] = [
   },
   { key: 'depositStatus', path: '/api/bridge/deposit/status/:id' },
   { key: 'withdrawalStatus', path: '/api/bridge/withdrawal/status/:burnTxHash' },
-  {
-    key: 'buyQuote',
-    path: '/api/buy/quote',
-    body: { fairAmount: '10', paymentCurrency: 'USDC_BASE', fairDestinationAddress: 'F…' },
-  },
-  { key: 'buyStatus', path: '/api/buy/status/:id' },
 ];
 
 function EndpointRow({ endpoint }: { endpoint: Endpoint }) {

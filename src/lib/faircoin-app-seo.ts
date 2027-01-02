@@ -14,15 +14,15 @@ import type { FAIRCOIN_APP_DOCUMENT_PAGES } from './faircoin-routes';
  * carry no brand suffix; `<SEO>` adds ` | FairCoin` on fairco.in, and the edge
  * rewrites the build's ` | Oxy` the same way.
  *
- * Each page states only what it does. The buy page lists the one way to get
- * FAIR that works today (USDC on Base); ETH, BTC and card payments are shown in
- * the flow as "soon" and are not offered here.
+ * Each page states only what it does. The buy page covers buying and selling
+ * FAIR with USDC or ETH from the reader's own wallet on Base; BTC and card
+ * payments are not offered anywhere.
  */
 export const FAIRCOIN_APP_SEO = {
   buy: {
     title: 'Get FairCoin (Fair Coin)',
     description:
-      'Get FairCoin (FAIR) by paying with USDC on Base. The official bridge delivers native FAIR to the FairCoin address you choose. No other payment method is available yet.',
+      'Buy or sell FairCoin (FAIR) with USDC or ETH from your own wallet on Base. The swap runs on Uniswap and the official bridge delivers native FAIR to the FairCoin address you choose.',
     canonicalPath: '/faircoin/buy',
   },
   bridge: {
