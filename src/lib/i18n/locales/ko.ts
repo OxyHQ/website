@@ -1316,7 +1316,7 @@ const ko = {
     errorSummaryTitle: '이 양식에 문제가 있습니다',
   },
   products: {
-    mentionDescription: '이용 가능한 소셜 네트워크. 연합형이며 당신의 것.',
+    mentionDescription: '소스 코드가 공개된 소셜 네트워크. 연합형이며 당신의 것.',
     alloDescription: '그룹 채팅, 음성, 미디어를 지원하는 종단 간 암호화 메시징.',
     inboxDescription: '모든 Oxy 제품의 대화를 한곳에서.',
     homiioDescription: '오픈 기술로 더 가까워지는 부담 가능한 주거.',

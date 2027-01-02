@@ -281,6 +281,13 @@
       "when": 1798874775418,
       "tag": "0039_faircoin_bridge_reserves",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1798904124509,
+      "tag": "0040_drop_open_source_claims",
+      "breakpoints": true
     }
   ]
 }
