@@ -55,7 +55,6 @@ import teamRouter from './routes/team.js';
 import mediaRouter from './routes/media.js';
 import referralsRouter from './routes/referrals.js';
 import adminAccessRouter from './routes/adminAccess.js';
-import intercomRouter from './routes/intercom.js';
 import salesRouter from './routes/sales.js';
 import createFaircoinApplicationsRouter from './routes/faircoinApplications.js';
 import { createFaircoinBridgeRouter } from './routes/faircoinBridge.js';
@@ -188,7 +187,6 @@ export function createApp(options: AppOptions): express.Express {
   app.use('/api/translations', translationsRouter);
   app.use('/api/backup', backupRouter);
   app.use('/api/upload', uploadRouter);
-  app.use('/api/intercom', intercomRouter);
 
   // Admin identity — the SPA's admin gate asks this instead of matching usernames.
   app.use('/api/admin', adminAccessRouter);

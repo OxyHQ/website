@@ -363,7 +363,7 @@ body {
    * page: a 48px circle 20px in from both edges, so 68px of viewport is its. Copy
    * that sits at the foot of a full-height screen (the home hero's newsroom card)
    * keeps this much clear below itself, plus a gap, so the launcher never lands on
-   * it. Raise it if Intercom's launcher size or offset changes.
+   * it. Raise it if the launcher's size or offset changes.
    */
   --support-launcher-clearance: 5rem;
 }

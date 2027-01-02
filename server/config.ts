@@ -53,10 +53,6 @@ export const config = {
      */
     rateLimitPerMinute: 600,
   },
-  // Server-only secret used to sign Intercom Messenger JWTs for authenticated
-  // Oxy users. It is optional so visitors keep working before the workspace
-  // security setting and production secret are enabled.
-  intercomMessengerSecret: process.env.INTERCOM_MESSENGER_SECRET || '',
   // Canonical public origin used to build absolute URLs (sitemap, feeds).
   siteUrl: 'https://oxy.so',
   // The locale served at the bare path; every other locale lives under

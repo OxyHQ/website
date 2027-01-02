@@ -29,8 +29,28 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   let feedbackFails = false;
   const feedbackRequests: { token: string; helpful: boolean }[] = [];
-  await context.route('**/*', (route) => {
+  // The real embed is a third-party script that sends nothing from a test. This
+  // stands in for it at its real URL: it records every call on the widget and
+  // arrives only when `embedGate` opens, like a slow network would.
+  const embedGate = Promise.withResolvers<void>();
+  let embedRequests = 0;
+  const EMBED_STUB = `window.OxySupport = {
+    init: (config) => window.supportCalls.push(['init', {
+      ...config,
+      getAuthToken: typeof config.getAuthToken,
+      onRequestSignIn: typeof config.onRequestSignIn,
+    }]),
+    update: (patch) => window.supportCalls.push(['update', patch]),
+    destroy: () => window.supportCalls.push(['destroy']),
+    startConversation: (draft) => window.supportCalls.push(['startConversation', draft]),
+  };`;
+  await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
+    if (url.href === 'https://api.gemies.ai/support/embed.js') {
+      embedRequests++;
+      await embedGate.promise;
+      return route.fulfill({ contentType: 'text/javascript', body: EMBED_STUB });
+    }
     if (url.pathname === '/api/help/feedback') {
       feedbackRequests.push(route.request().postDataJSON());
       return route.fulfill({
@@ -44,23 +64,7 @@ try {
     return route.continue();
   });
   await context.addInitScript(() => {
-    const fixture = window as unknown as {
-      Intercom: (command: string, ...args: unknown[]) => void;
-      supportCalls: unknown[][];
-      supportReady: boolean;
-      supportCallbacks: (() => void)[];
-    };
-    fixture.supportCalls = [];
-    fixture.supportReady = false;
-    fixture.supportCallbacks = [];
-    fixture.Intercom = (command: string, ...args: unknown[]) => {
-      fixture.supportCalls.push([command, ...args]);
-      if (command === 'ready') {
-        const callback = args[0] as () => void;
-        if (fixture.supportReady) queueMicrotask(callback);
-        else fixture.supportCallbacks.push(callback);
-      }
-    };
+    (window as unknown as { supportCalls: unknown[][] }).supportCalls = [];
     Object.defineProperty(navigator, 'clipboard', {
       value: {
         writeText: async (text: string) => {
@@ -79,83 +83,85 @@ try {
   assert.equal(await page.locator('h1').count(), 1);
   const composer = page.getByRole('textbox', { name: 'Ask Oxy support a question' });
   const send = page.getByRole('button', { name: 'Submit', exact: true });
-  const sentMessages = () =>
-    page.evaluate(() =>
-      (window as unknown as { supportCalls: unknown[][] }).supportCalls
-        .filter((call) => call[0] === 'startConversation')
-        .map((call) => call[1]),
+  const supportCalls = (name: string) =>
+    page.evaluate(
+      (wanted) =>
+        (window as unknown as { supportCalls: unknown[][] }).supportCalls
+          .filter((call) => call[0] === wanted)
+          .map((call) => call[1]),
+      name,
     );
-  const ready = () =>
-    page.evaluate(() => {
-      const fixture = window as unknown as {
-        supportReady: boolean;
-        supportCallbacks: (() => void)[];
-      };
-      fixture.supportReady = true;
-      fixture.supportCallbacks.splice(0).forEach((callback) => {
-        callback();
-        callback();
-      });
-    });
+  const sentMessages = () => supportCalls('startConversation');
+  const draftCleared = () =>
+    page.waitForFunction(
+      () =>
+        document.querySelector<HTMLTextAreaElement>('[data-testid=help-composer-input]')?.value ===
+        '',
+    );
   assert.equal(await page.locator('[data-testid=help-composer]').count(), 1);
-  await composer.fill('I need help with my account.\nMy message stays private.');
+
+  // The human contact stays printed on the page, whatever the widget does.
+  const email = page.locator('[data-support-email]');
+  assert.equal(await email.textContent(), 'support@oxy.so');
+  assert.equal(await email.getAttribute('href'), 'mailto:support@oxy.so');
+  assert.equal(await email.isVisible(), true);
+  // Nothing loads for a visitor who has not interacted with the page.
+  assert.equal(embedRequests, 0);
+
+  // A blocked/slow widget must leave the draft intact and never send it later.
+  await page.clock.install();
+  await composer.fill('Keep this draft if support is unavailable');
   assert.equal(new URL(page.url()).search, '');
   assert.equal(await page.locator('[data-help-result]').count(), 0);
   await send.click();
   await page.getByText('Opening support…').waitFor();
   assert.equal(await send.isDisabled(), true);
   assert.deepEqual(await sentMessages(), []);
-  await ready();
-  await page.waitForFunction(
-    () =>
-      document.querySelector<HTMLTextAreaElement>('[data-testid=help-composer-input]')?.value ===
-      '',
-  );
-  assert.deepEqual(await sentMessages(), [
-    'I need help with my account.\nMy message stays private.',
-  ]);
-  assert.ok(
-    await page.evaluate(() =>
-      (window as unknown as { supportCalls: unknown[][] }).supportCalls.some(
-        (call) => call[0] === 'show',
-      ),
-    ),
-  );
+  assert.equal(embedRequests, 1, 'the composer loads the widget on demand, from its real URL');
+  await page.clock.fastForward(20_100);
+  await page.getByRole('alert').waitFor();
+  assert.equal(await composer.inputValue(), 'Keep this draft if support is unavailable');
+  embedGate.resolve(); // the widget arrives after the composer gave up
+  await page.waitForFunction(() => 'OxySupport' in window);
+  await page.clock.resume();
+  assert.deepEqual(await sentMessages(), []);
+  await send.click();
+  await draftCleared();
+  assert.deepEqual(await sentMessages(), ['Keep this draft if support is unavailable']);
+
+  // The widget was initialised once, for this page, in the page's language.
+  const inits = (await supportCalls('init')) as {
+    tenantId: string;
+    apiBaseUrl: string;
+    locale: string;
+    clientContext: string;
+    branding: { supportEmail: string };
+  }[];
+  assert.equal(inits.length, 1);
+  assert.deepEqual(inits[0], {
+    tenantId: 'oxy',
+    apiBaseUrl: 'https://api.gemies.ai',
+    locale: 'en',
+    clientContext: '/help/',
+    branding: { supportEmail: 'support@oxy.so' },
+    getAuthToken: 'function',
+    onRequestSignIn: 'function',
+  });
+
+  await composer.fill('I need help with my account.\nMy message stays private.');
+  await send.click();
+  await draftCleared();
   await composer.fill('A second question');
   await composer.press('Enter');
-  await page.waitForFunction(
-    () =>
-      document.querySelector<HTMLTextAreaElement>('[data-testid=help-composer-input]')?.value ===
-      '',
-  );
+  await draftCleared();
   assert.deepEqual(await sentMessages(), [
+    'Keep this draft if support is unavailable',
     'I need help with my account.\nMy message stays private.',
     'A second question',
   ]);
   assert.equal(await send.isDisabled(), true);
-  assert.equal((await sentMessages()).length, 2);
-
-  // A blocked/slow SDK must leave the draft intact and never send it later.
-  await page.clock.install();
-  await page.evaluate(() => {
-    (window as unknown as { supportReady: boolean }).supportReady = false;
-  });
-  await composer.fill('Keep this draft if support is unavailable');
-  await send.click();
-  await page.getByText('Opening support…').waitFor();
-  await page.clock.fastForward(20_100);
-  await page.getByRole('alert').waitFor();
-  assert.equal(await composer.inputValue(), 'Keep this draft if support is unavailable');
-  await ready();
-  assert.equal((await sentMessages()).length, 2);
-  await send.click();
-  await page.waitForFunction(
-    () =>
-      document.querySelector<HTMLTextAreaElement>('[data-testid=help-composer-input]')?.value ===
-      '',
-  );
-  assert.equal((await sentMessages()).length, 3);
-  await page.clock.resume();
+  assert.equal((await supportCalls('init')).length, 1);
+  assert.equal(embedRequests, 1);
 
   // The AI composer's native mic dictates into the draft without submitting.
   await page.evaluate(() => {
@@ -412,7 +418,7 @@ try {
   assert.deepEqual(prepaint, painted);
   assert.deepEqual(errors, []);
   console.log(
-    'Help browser checks passed: Bloom composer, Intercom handoff, timeout/retry, topics, links, locale, responsive layout, prepaint palette.',
+    'Help browser checks passed: Bloom composer, Gemies Support handoff, timeout/retry, printed support email, topics, links, locale, responsive layout, prepaint palette.',
   );
 } finally {
   await browser.close();
