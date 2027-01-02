@@ -38,11 +38,12 @@ test('the oxy.so address of every FairCoin page reaches its fairco.in URL in one
     // A page written in the language keeps it.
     ['/es/faircoin/wallet/', '/es/wallet/'],
     ['/ca/faircoin/pilot/', '/ca/pilot/'],
+    ['/es/faircoin/bridge/', '/es/bridge/'],
+    ['/ca/faircoin/bridge', '/ca/bridge/'],
     ['/es/faircoin/participate', '/es/participate/'],
     // A page with no copy in the language goes to the English one directly:
     // `/es/buy/` would itself redirect to `/buy/`.
     ['/es/faircoin/buy/', '/buy/'],
-    ['/ca/faircoin/bridge/', '/bridge/'],
     ['/es/faircoin/unwrap/', '/unwrap/'],
     // A language FairCoin is not written in, and the default language's own prefix.
     ['/fr/faircoin/', '/'],
@@ -144,9 +145,14 @@ test('the buy, bridge and unwrap pages are unique and named as asked', () => {
   // Only what the flow offers: USDC on Base. ETH, BTC and card are marked "soon".
   expect(FAIRCOIN_APP_SEO.buy.description).toContain('USDC on Base');
   expect(FAIRCOIN_APP_SEO.buy.description).not.toMatch(/\b(ETH|BTC|bitcoin|card|Apple|Google)\b/i);
-  // These pages have no translated copy, so a translated route must not exist.
+  // Buy and unwrap have no translated copy, so a translated route must not exist;
+  // the bridge is written in Spanish and Catalan, so its routes do.
   for (const locale of ['es', 'ca']) {
-    for (const page of pages) expect(hasLocalizedVariants(page.canonicalPath, locale)).toBe(false);
+    for (const page of pages) {
+      expect(hasLocalizedVariants(page.canonicalPath, locale)).toBe(
+        page === FAIRCOIN_APP_SEO.bridge,
+      );
+    }
   }
 });
 

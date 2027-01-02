@@ -9,6 +9,9 @@ const es: FairCoinCopy = {
     walletTitle: 'FAIRWallet, tu monedero de FairCoin',
     walletDescription:
       'FAIRWallet es el monedero oficial sin custodia de FairCoin. Envía, recibe y gestiona FairCoin con tus propias claves en Android, macOS, Windows y Linux.',
+    bridgeTitle: 'Puente de FairCoin: FAIR y WFAIR',
+    bridgeDescription:
+      'Descubre cómo el puente custodial mueve FAIR entre FairCoin y Base. El depósito mínimo es de 10 FAIR. Consulta la última instantánea de reservas, el contrato de WFAIR y la API del puente.',
   },
   motion: {
     play: 'Reproducir animaciones',
@@ -156,6 +159,89 @@ const es: FairCoinCopy = {
     },
     getWallet: 'Abre FAIRWallet',
     download: 'Abre FAIRWallet',
+  },
+  bridge: {
+    heroTitle: 'Puente de FairCoin',
+    heroBody: 'Mueve FAIR entre FairCoin y Base, uno a uno.',
+    howCta: 'Mira cómo funciona',
+    depositTitle: 'De FAIR a WFAIR',
+    depositBody: 'Por cada FAIR que depositas, el puente retiene un FAIR y emite un WFAIR en Base.',
+    minimumTitle: 'Depósito mínimo: 10 FAIR',
+    minimumBody:
+      'Envía al menos 10 FAIR en una sola transferencia. Un depósito inferior a 10 FAIR no se emite como WFAIR.',
+    wayBackCta: 'Mira el camino de vuelta',
+    backTitle: 'De vuelta a FairCoin',
+    backBody:
+      'Quema WFAIR en Base. Cuando se confirme, el puente envía FAIR a tu dirección de FairCoin.',
+    unwrapCta: 'Canjea WFAIR',
+    reservesTitle: 'Reservas del puente',
+    reservesBody:
+      'El operador custodia los FAIR. Compara el saldo que informa con el suministro de WFAIR en Base en el mismo momento.',
+    snapshotData: 'Datos de la instantánea',
+    explorer: 'Explorador',
+    custody: 'FAIR en custodia',
+    supply: 'WFAIR en Base',
+    snapshotFrom: 'Instantánea del',
+    refreshFailed: 'No se pudo actualizar',
+    pegAlert: 'El operador señaló un problema con la cobertura en el momento de esta instantánea.',
+    checking: 'Consultando la última instantánea…',
+    unavailable: 'Las cifras de reservas no están disponibles.',
+    retry: 'Reintentar',
+    retrying: 'Consultando…',
+    contractTitle: 'WFAIR en Base',
+    contractBody:
+      'Comprueba la dirección del token antes de usar WFAIR. El puente es custodial y experimental. No ha sido auditado de forma independiente.',
+    contractAddress: 'Dirección del contrato',
+    copyContract: 'Copiar la dirección del contrato de WFAIR',
+    baseScan: 'BaseScan',
+    tokenList: 'Lista de tokens',
+    uniswap: 'Operar en Uniswap',
+    apiTitle: 'API del puente',
+    apiBody:
+      'Elige una solicitud para ver el ejemplo de cURL. Sustituye las direcciones y los ID antes de ejecutarlo.',
+    sourceCode: 'Código fuente',
+    depositApi: 'API de depósito',
+    copied: 'Copiado',
+    copyCurl: 'Copiar el comando cURL de',
+    openResponse: 'Abrir la respuesta',
+    endpoints: {
+      health: {
+        title: 'Comprobar el estado del servicio',
+        description: 'Comprueba si el servicio del puente responde.',
+      },
+      reserves: {
+        title: 'Leer la instantánea de reservas',
+        description:
+          'Lee el último suministro registrado, el saldo en custodia y la marca de tiempo. El servicio devuelve 503 antes de la primera instantánea.',
+      },
+      deposit: {
+        title: 'Pedir una dirección de depósito',
+        description:
+          'Pide una dirección de depósito para un destinatario en Base. Usa el ID devuelto para seguir el depósito.',
+      },
+      depositStatus: {
+        title: 'Seguir un depósito',
+        description: 'Consulta un depósito con el ID de su solicitud.',
+      },
+      withdrawalStatus: {
+        title: 'Seguir un retiro',
+        description:
+          'Sigue el pago en FairCoin con el hash de la transacción que quemó WFAIR en Base.',
+      },
+      buyQuote: {
+        title: 'Crear una orden de compra',
+        description:
+          'Crea una orden de compra y obtén las instrucciones de pago para la cantidad de FAIR que pidas.',
+      },
+      buyStatus: {
+        title: 'Consultar una compra',
+        description: 'Comprueba cómo va una compra con el ID de su orden.',
+      },
+    },
+    moreTitle: 'Más de FairCoin',
+    exploreFairCoin: 'Descubre FairCoin',
+    getWallet: 'Consigue FAIRWallet',
+    buyFairCoin: 'Compra FairCoin',
   },
   chrome: {
     homeLabel: 'Página principal de FairCoin',

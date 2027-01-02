@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
-import { buildSitemapIndexXml, buildSitemapXml, SITEMAP_CHILDREN } from './sitemap';
+import {
+  buildSitemapIndexXml,
+  buildSitemapXml,
+  LIVE_SITEMAP_CHILDREN,
+  SITEMAP_CHILDREN,
+} from './sitemap';
 
 describe('sitemap alternates for data-translated documents', () => {
   const options = { siteUrl: 'https://oxy.so', defaultLocale: 'en', localeCodes: ['es', 'ca'] };
@@ -75,6 +80,38 @@ describe('sitemap presentation', () => {
     expect(index).toContain(
       '<loc>https://oxy.so/sitemap-docs.xml</loc>\n    <lastmod>2026-02-01</lastmod>',
     );
+  });
+
+  test('leaves the Newsroom to the edge: no built child lists it, the index points at the live one', () => {
+    const entry = (path: string) => ({
+      path,
+      lastmod: '2026-12-01',
+      changefreq: 'monthly',
+      priority: 0.7,
+    });
+    const entries = [entry('/pricing'), entry('/newsroom'), entry('/newsroom/a-post')];
+    const owners = (path: string) =>
+      [...SITEMAP_CHILDREN, ...LIVE_SITEMAP_CHILDREN]
+        .filter(({ includes }) => includes(path))
+        .map(({ file }) => file);
+
+    expect(entries.map((item) => owners(item.path))).toEqual([
+      ['sitemap-pages.xml'],
+      ['sitemap-newsroom.xml'],
+      ['sitemap-newsroom.xml'],
+    ]);
+    // A page that merely starts with the same letters is not the Newsroom.
+    expect(owners('/newsroom-archive')).toEqual(['sitemap-pages.xml']);
+
+    const built = SITEMAP_CHILDREN.map(({ file, includes }) => ({
+      file,
+      entries: entries.filter((item) => includes(item.path)),
+    }));
+    const index = buildSitemapIndexXml(built, 'https://oxy.so');
+    // Its URLs carry their own dates, so the index states none for it.
+    expect(index).toContain('<loc>https://oxy.so/sitemap-newsroom.xml</loc>\n  </sitemap>');
+    expect(index).not.toContain('sitemap-newsroom.xml</loc>\n    <lastmod>');
+    expect(built.flatMap((child) => child.entries.map((item) => item.path))).toEqual(['/pricing']);
   });
 
   test('ships an XSLT 1.0 view that understands the sitemap namespace', async () => {

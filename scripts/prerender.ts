@@ -202,7 +202,7 @@ const STATEMENTS_DIR = path.join(WEBSITE_ROOT, 'src', 'content', 'statements');
 const API_BASE = process.env.VITE_API_URL || 'https://website-api.oxy.so';
 // Prerender needs article Markdown and editorial SEO fields. The public list is
 // intentionally lightweight; `view=full` is the explicit build-time contract.
-const NEWSROOM_API = `${API_BASE}/api/newsroom?limit=500&view=full`;
+const NEWSROOM_API = `${API_BASE}/api/newsroom?view=full`;
 const JOBS_API = `${API_BASE}/api/jobs`;
 const PRODUCTS_API = `${API_BASE}/api/products`;
 const FEATURES_API = `${API_BASE}/api/features`;
@@ -786,6 +786,7 @@ const STATIC_ROUTE_SEO: Record<string, SEOProps> = {
 
 interface NewsroomApiResponse {
   posts: NewsroomApiPost[];
+  pages?: number;
 }
 
 /**
@@ -794,17 +795,28 @@ interface NewsroomApiResponse {
  */
 const newsroomSources = new Map<string, NewsroomApiPost>();
 
+/** The API serves at most this many posts a page, whatever `limit` asks for. */
+const NEWSROOM_PAGE_SIZE = 50;
+
 async function fetchNewsroomPosts(locale?: Locale): Promise<NewsroomApiPost[]> {
   try {
-    const res = await fetchPrerender(locale ? `${NEWSROOM_API}&locale=${locale}` : NEWSROOM_API);
-    if (!res.ok) {
-      console.warn(`[prerender] newsroom API returned ${res.status}`);
-      return [];
+    const posts: NewsroomApiPost[] = [];
+    // `limit` is capped server-side (`parsePagination`), so one request is the
+    // newest 50 posts and nothing more: an archive past that was silently cut.
+    for (let page = 1; ; page += 1) {
+      const url = `${NEWSROOM_API}&limit=${NEWSROOM_PAGE_SIZE}&page=${page}${locale ? `&locale=${locale}` : ''}`;
+      const res = await fetchPrerender(url);
+      if (!res.ok) {
+        console.warn(`[prerender] newsroom API returned ${res.status}`);
+        return [];
+      }
+      const data = (await res.json()) as NewsroomApiResponse;
+      posts.push(...data.posts);
+      if (page >= (data.pages ?? 1) || data.posts.length === 0) break;
     }
-    const data = (await res.json()) as NewsroomApiResponse;
-    const posts = data.posts.filter((p) => (p.status ?? 'published') === 'published' && p.slug);
-    for (const post of posts) newsroomSources.set(`${locale ?? ''}:${post.slug}`, post);
-    return posts;
+    const published = posts.filter((p) => (p.status ?? 'published') === 'published' && p.slug);
+    for (const post of published) newsroomSources.set(`${locale ?? ''}:${post.slug}`, post);
+    return published;
   } catch (err) {
     console.warn('[prerender] newsroom fetch failed:', (err as Error).message);
     return [];

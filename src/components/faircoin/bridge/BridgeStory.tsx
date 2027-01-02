@@ -4,11 +4,13 @@ import { RiArrowDownLine } from '@oxy.so/bloom/icons/RiArrowDownLine';
 import { RiArrowRightLine } from '@oxy.so/bloom/icons/RiArrowRightLine';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { Link } from '../../../lib/navigation';
-import { useFairCoinHref } from '../copy';
+import { useFairCoinCopy, useFairCoinHref } from '../copy';
+import DepositMinimum from './DepositMinimum';
 import BridgeLandscape from './BridgeLandscape';
 
 export default function BridgeStory() {
   const href = useFairCoinHref();
+  const { bridge } = useFairCoinCopy();
   const story = useRef<HTMLDivElement>(null);
   const animated = useMediaQuery('(min-height: 38rem) and (prefers-reduced-motion: no-preference)');
   const still = useMotionValue(0);
@@ -31,10 +33,10 @@ export default function BridgeStory() {
           style={{ opacity: animated ? intro : 1 }}
         >
           <div className="faircoin-type-group">
-            <h1 className="bridge-heading text-hero">FairCoin Bridge</h1>
-            <p>Move FAIR between FairCoin and Base, one for one.</p>
+            <h1 className="bridge-heading text-hero">{bridge.heroTitle}</h1>
+            <p>{bridge.heroBody}</p>
             <a href="#how-it-works" className="bridge-button">
-              See how it works{' '}
+              {bridge.howCta}{' '}
               <RiArrowDownLine width={18} height={18} fill="currentColor" aria-hidden />
             </a>
           </div>
@@ -46,12 +48,11 @@ export default function BridgeStory() {
           style={{ opacity: animated ? deposit : 1 }}
         >
           <div className="faircoin-type-group">
-            <h2 className="bridge-heading text-page">From FAIR to WFAIR</h2>
-            <p>
-              For every FAIR you deposit, the bridge holds one FAIR and issues one WFAIR on Base.
-            </p>
+            <h2 className="bridge-heading text-page">{bridge.depositTitle}</h2>
+            <p>{bridge.depositBody}</p>
+            <DepositMinimum />
             <a href="#arrival" className="bridge-button">
-              See the way back{' '}
+              {bridge.wayBackCta}{' '}
               <RiArrowDownLine width={18} height={18} fill="currentColor" aria-hidden />
             </a>
           </div>
@@ -62,12 +63,10 @@ export default function BridgeStory() {
           style={{ opacity: animated ? arrival : 1 }}
         >
           <div className="faircoin-type-group">
-            <h2 className="bridge-heading text-page">Back to FairCoin</h2>
-            <p>
-              Burn WFAIR on Base. Once confirmed, the bridge sends FAIR to your FairCoin address.
-            </p>
+            <h2 className="bridge-heading text-page">{bridge.backTitle}</h2>
+            <p>{bridge.backBody}</p>
             <Link className="bridge-button" to={href('/unwrap/')}>
-              Unwrap WFAIR{' '}
+              {bridge.unwrapCta}{' '}
               <RiArrowRightLine width={18} height={18} fill="currentColor" aria-hidden />
             </Link>
           </div>
