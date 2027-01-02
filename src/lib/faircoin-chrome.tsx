@@ -299,7 +299,8 @@ export function useFairCoinDropdowns(): readonly NavDropdown[] | undefined {
 export function useFairCoinSimpleNavLinks(): readonly NavItem[] | undefined {
   const onFairCoinHost = isFairCoinHost();
   const { chrome } = useFairCoinCopy();
-  const buyHref = useMemo(() => fc('/buy'), []);
+  const href = useFairCoinHref();
+  const buyHref = href('/buy');
   return useMemo(
     () => (onFairCoinHost ? [{ label: chrome.buy, href: buyHref }] : undefined),
     [onFairCoinHost, chrome, buyHref],

@@ -12,6 +12,9 @@ const en = {
     walletTitle: 'FAIRWallet, your FairCoin wallet',
     walletDescription:
       'FAIRWallet is the official non-custodial wallet for FairCoin. Send, receive and manage FairCoin with your own keys on Android, macOS, Windows and Linux.',
+    buyTitle: 'Get FairCoin (Fair Coin)',
+    buyDescription:
+      'Buy or sell FairCoin (FAIR) with USDC or ETH from your own wallet on Base. The swap runs on Uniswap and the official bridge delivers native FAIR to the FairCoin address you choose.',
     bridgeTitle: 'FairCoin Bridge: FAIR and WFAIR',
     bridgeDescription:
       'See how the custodial bridge moves FAIR between FairCoin and Base. Check the latest reserve snapshot, the WFAIR contract and the bridge API.',

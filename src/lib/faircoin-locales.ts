@@ -16,6 +16,7 @@ export type FaircoinTranslationLocale = (typeof FAIRCOIN_TRANSLATION_LOCALES)[nu
 const TRANSLATED_PAGES: readonly string[] = [
   '/',
   '/wallet',
+  '/buy',
   '/bridge',
   '/bridge/deposit',
   '/participate',

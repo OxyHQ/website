@@ -5,7 +5,8 @@ import { hasLocalizedVariants } from '../src/lib/localizedRoute';
 import { buildSitemapXml } from './sitemap';
 import { localizedSeoCopy } from './localized-seo';
 import en from '../src/lib/i18n/locales/en';
-import { FAIRCOIN_TRANSLATION_LOCALES } from '../src/lib/faircoin-locales';
+import { FAIRCOIN_TRANSLATION_LOCALES, hasFaircoinTranslation } from '../src/lib/faircoin-locales';
+import { faircoinLegacyTarget } from '../src/lib/faircoin-routes';
 
 const LOCALES = [
   { code: 'en', isDefault: true, translationReady: false },
@@ -34,7 +35,7 @@ test('a language FairCoin is not written in 301s to the English page', async () 
     ['https://fairco.in/en/', 'https://fairco.in/'],
     ['https://fairco.in/de/wallet/?a=1', 'https://fairco.in/wallet/?a=1'],
     ['https://fairco.in/de/participate/', 'https://fairco.in/participate/'],
-    ['https://fairco.in/es/buy/', 'https://fairco.in/buy/'],
+    ['https://fairco.in/es/unwrap/', 'https://fairco.in/unwrap/'],
     ['https://oxy.so/de/faircoin/', 'https://oxy.so/faircoin/'],
   ]) {
     const { response } = await request(from!);
@@ -51,6 +52,8 @@ test('the languages FairCoin is written in are served, not redirected', async ()
     ['https://fairco.in/es/', '/es/faircoin/'],
     ['https://fairco.in/ca/wallet/', '/ca/faircoin/wallet/'],
     ['https://fairco.in/es/pilot/', '/es/faircoin/pilot/'],
+    ['https://fairco.in/es/buy/', '/es/faircoin/buy/'],
+    ['https://fairco.in/ca/buy/', '/ca/faircoin/buy/'],
   ]) {
     const { response, fetched } = await request(url!);
     expect(response.status).toBe(200);
@@ -64,7 +67,10 @@ test('only translated FairCoin pages have locale mirrors', () => {
   expect(hasLocalizedVariants('/faircoin', 'es')).toBe(true);
   expect(hasLocalizedVariants('/faircoin/wallet', 'ca')).toBe(true);
   expect(hasLocalizedVariants('/faircoin', 'de')).toBe(false);
-  expect(hasLocalizedVariants('/faircoin/buy', 'es')).toBe(false);
+  expect(hasLocalizedVariants('/faircoin/buy', 'es')).toBe(true);
+  expect(hasLocalizedVariants('/faircoin/buy', 'ca')).toBe(true);
+  expect(hasLocalizedVariants('/faircoin/buy', 'de')).toBe(false);
+  expect(hasLocalizedVariants('/faircoin/unwrap', 'es')).toBe(false);
 });
 
 test('each language has its own title and description', () => {
@@ -121,8 +127,11 @@ test('the fairco.in sitemap lists each translation with its alternates', () => {
     'https://fairco.in/es/',
     'https://fairco.in/ca/',
     'https://fairco.in/buy/',
+    'https://fairco.in/es/buy/',
+    'https://fairco.in/ca/buy/',
   ]);
   expect(xml.match(/hreflang="x-default" href="https:\/\/fairco\.in\/"/g)).toHaveLength(3);
+  expect(xml.match(/hreflang="x-default" href="https:\/\/fairco\.in\/buy\/"/g)).toHaveLength(3);
 });
 
 test('a fairco.in document keeps its translated head; the app shell gets the brand’s', async () => {
@@ -175,4 +184,27 @@ test('every wallet demo label is translated in each FairCoin language', async ()
       ),
     });
   }
+});
+
+test('the Buy / Sell page has its own Spanish and Catalan title and description', () => {
+  const [enSeo, esSeo, caSeo] = ['en', 'es', 'ca'].map(
+    (locale) => localizedSeoCopy('/faircoin/buy', en, locale)!,
+  );
+  expect(enSeo.title).toBe('Get FairCoin (Fair Coin)');
+  expect(new Set([enSeo.title, esSeo!.title, caSeo!.title]).size).toBe(3);
+  expect(new Set([enSeo.description, esSeo!.description, caSeo!.description]).size).toBe(3);
+  expect(esSeo!.description).toContain('Uniswap');
+  expect(caSeo!.description).toContain('Uniswap');
+});
+
+test('a link to /buy keeps the reader\u2019s language; /unwrap, with no copy, does not', () => {
+  // `useFairCoinHref` prefixes the locale exactly when this is true.
+  expect(hasFaircoinTranslation('/buy/', 'es')).toBe(true);
+  expect(hasFaircoinTranslation('/faircoin/buy/', 'ca')).toBe(true);
+  expect(hasFaircoinTranslation('/buy/', 'de')).toBe(false);
+  expect(hasFaircoinTranslation('/unwrap/', 'es')).toBe(false);
+  // The oxy.so address of a translated page maps to the same language on fairco.in.
+  expect(faircoinLegacyTarget('/es/faircoin/buy/')).toBe('/es/buy/');
+  expect(faircoinLegacyTarget('/ca/faircoin/buy/')).toBe('/ca/buy/');
+  expect(faircoinLegacyTarget('/es/faircoin/unwrap/')).toBe('/unwrap/');
 });

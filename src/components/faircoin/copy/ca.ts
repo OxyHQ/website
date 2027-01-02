@@ -9,6 +9,9 @@ const ca: FairCoinCopy = {
     walletTitle: 'FAIRWallet, el teu moneder de FairCoin',
     walletDescription:
       'FAIRWallet és el moneder oficial sense custòdia de FairCoin. Envia, rep i gestiona FairCoin amb les teves claus a Android, macOS, Windows i Linux.',
+    buyTitle: 'Aconsegueix FairCoin (Fair Coin)',
+    buyDescription:
+      'Compra o ven FairCoin (FAIR) amb USDC o ETH des del teu propi moneder a Base. L’intercanvi s’executa a Uniswap i el pont oficial lliura FAIR natiu a l’adreça de FairCoin que triïs.',
     bridgeTitle: 'Pont de FairCoin: FAIR i WFAIR',
     bridgeDescription:
       'Descobreix com el pont custodial mou FAIR entre FairCoin i Base. Consulta l’última instantània de reserves, el contracte de WFAIR i l’API del pont.',

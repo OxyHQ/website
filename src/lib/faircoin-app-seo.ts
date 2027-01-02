@@ -2,12 +2,11 @@ import { faircoinCopy } from '../components/faircoin/copy/dictionaries';
 import type { FAIRCOIN_APP_DOCUMENT_PAGES } from './faircoin-routes';
 
 /**
- * Title and description of the FairCoin app pages in English. `buy` and `unwrap`
- * are written in English only (`hasFaircoinTranslation` has no entry for them),
- * so there is no translation to keep in step: `/es/buy/` and `/ca/buy/`
- * redirect to `/buy/`. `bridge` and `bridge/deposit` are also written in
- * Spanish and Catalan; their English tags come from the copy, and the other
- * languages' from `scripts/localized-seo.ts`.
+ * Title and description of the FairCoin app pages in English. `unwrap` is
+ * written in English only (`hasFaircoinTranslation` has no entry for it), so
+ * `/es/unwrap/` and `/ca/unwrap/` redirect to `/unwrap/`. `buy`, `bridge` and
+ * `bridge/deposit` are also written in Spanish and Catalan; their English tags
+ * come from the copy, and the other languages' from `scripts/localized-seo.ts`.
  *
  * The page components and the prerender both read this table, so the document a
  * crawler is served and the tags the app writes afterwards cannot differ. Titles
@@ -20,9 +19,8 @@ import type { FAIRCOIN_APP_DOCUMENT_PAGES } from './faircoin-routes';
  */
 export const FAIRCOIN_APP_SEO = {
   buy: {
-    title: 'Get FairCoin (Fair Coin)',
-    description:
-      'Buy or sell FairCoin (FAIR) with USDC or ETH from your own wallet on Base. The swap runs on Uniswap and the official bridge delivers native FAIR to the FairCoin address you choose.',
+    title: faircoinCopy('en').seo.buyTitle,
+    description: faircoinCopy('en').seo.buyDescription,
     canonicalPath: '/faircoin/buy',
   },
   bridge: {
