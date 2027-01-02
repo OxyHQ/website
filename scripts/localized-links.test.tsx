@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
+import ArticleMarkdown from '../src/components/newsroom/article/ArticleMarkdown';
 import DiscussOnMention from '../src/components/social/DiscussOnMention';
 import ShareWithMention from '../src/components/social/ShareWithMention';
 import { hasLocalizedVariants } from '../src/lib/localizedRoute';
@@ -289,5 +290,64 @@ describe('no component links Mention without the helper', () => {
       )
       .map((file) => path.relative(root, file));
     expect(offenders).toEqual([]);
+  });
+});
+
+/**
+ * A CMS article is one document of its page's language, so every anchor in it
+ * (the prose, and the typed blocks nested in it: tabs, notes) takes the same
+ * canonical, localized form. The blocks once wrote their hrefs raw, which left
+ * `https://oxy.so/ai` (a 308) and an English or Mention-less target on es/ca.
+ */
+describe('a newsroom article links in the language of its page, blocks included', () => {
+  const fence = (name: string, body: unknown) => `\`\`\`${name}\n${JSON.stringify(body)}\n\`\`\``;
+  const article = [
+    'Prose: [Oxy AI](https://oxy.so/ai) and [Mention](https://mention.org/watch).',
+    fence('article-tabs', {
+      tabs: [
+        {
+          id: 'a',
+          label: 'A',
+          content: 'Tab: [Oxy AI](https://oxy.so/ai), [Mention](https://mention.org/watch)',
+        },
+        { id: 'b', label: 'B', content: 'Plain' },
+      ],
+    }),
+    fence('article-footnotes', {
+      items: [
+        { id: 'privacy', text: 'Privacy', url: 'https://oxy.so/transparency/legal/privacy/' },
+        { id: 'watch', text: 'Watch', url: 'https://mention.org/watch' },
+      ],
+    }),
+  ].join('\n\n');
+
+  const anchors = (location: string) =>
+    hrefsOn(location, <ArticleMarkdown content={article} />).filter(
+      (href) => !href.startsWith('#'),
+    );
+
+  test('Spanish', () => {
+    const hrefs = anchors('/es/newsroom/a-post/');
+    expect(hrefs).toContain('https://oxy.so/es/ai/');
+    expect(hrefs).toContain('https://oxy.so/es/transparency/legal/privacy/');
+    expect(hrefs).toContain('https://mention.org/watch?hl=es');
+    expect(hrefs).not.toContain('https://oxy.so/ai');
+    expect(hrefs).not.toContain('https://mention.org/watch');
+    // The prose link and the tab link are the same target.
+    expect(hrefs.filter((href) => href === 'https://oxy.so/es/ai/')).toHaveLength(2);
+  });
+
+  test('Catalan', () => {
+    const hrefs = anchors('/ca/newsroom/a-post/');
+    expect(hrefs).toContain('https://oxy.so/ca/ai/');
+    expect(hrefs).toContain('https://mention.org/watch?hl=ca');
+    expect(hrefs).not.toContain('https://mention.org/watch');
+  });
+
+  test('English keeps canonical, unprefixed links', () => {
+    const hrefs = anchors('/newsroom/a-post/');
+    expect(hrefs.filter((href) => href === 'https://oxy.so/ai/')).toHaveLength(2);
+    expect(hrefs).toContain('https://oxy.so/transparency/legal/privacy/');
+    expect(hrefs).not.toContain('https://oxy.so/ai');
   });
 });
