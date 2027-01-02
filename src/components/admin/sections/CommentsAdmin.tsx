@@ -53,8 +53,7 @@ export default function CommentsAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">Comments</h2>
-      <p className="mt-1 text-sm text-muted-foreground">{data?.total ?? 0} comments total</p>
+      <p className="text-sm text-muted-foreground">{data?.total ?? 0} comments total</p>
 
       {/* Status tabs */}
       <SegmentedControl
@@ -79,7 +78,7 @@ export default function CommentsAdmin() {
         {isPending && <p className="text-sm text-muted-foreground">Loading...</p>}
 
         {data?.comments.map((comment) => (
-          <div key={comment._id} className="rounded-xl border border-border p-4">
+          <div key={comment._id} className="rounded-md border border-border/40 p-4">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 text-sm">

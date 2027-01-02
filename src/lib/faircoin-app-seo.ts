@@ -5,9 +5,9 @@ import type { FAIRCOIN_APP_DOCUMENT_PAGES } from './faircoin-routes';
  * Title and description of the FairCoin app pages in English. `buy` and `unwrap`
  * are written in English only (`hasFaircoinTranslation` has no entry for them),
  * so there is no translation to keep in step: `/es/buy/` and `/ca/buy/`
- * redirect to `/buy/`. `bridge` is also written in Spanish and Catalan; its
- * English tags come from the copy, and the other languages' from
- * `scripts/localized-seo.ts`.
+ * redirect to `/buy/`. `bridge` and `bridge/deposit` are also written in
+ * Spanish and Catalan; their English tags come from the copy, and the other
+ * languages' from `scripts/localized-seo.ts`.
  *
  * The page components and the prerender both read this table, so the document a
  * crawler is served and the tags the app writes afterwards cannot differ. Titles
@@ -29,6 +29,11 @@ export const FAIRCOIN_APP_SEO = {
     title: faircoinCopy('en').seo.bridgeTitle,
     description: faircoinCopy('en').seo.bridgeDescription,
     canonicalPath: '/faircoin/bridge',
+  },
+  'bridge/deposit': {
+    title: faircoinCopy('en').seo.depositTitle,
+    description: faircoinCopy('en').seo.depositDescription,
+    canonicalPath: '/faircoin/bridge/deposit',
   },
   unwrap: {
     title: 'Unwrap coins',

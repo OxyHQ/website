@@ -38,3 +38,27 @@ export function parseBridgeReserves(body: unknown): BridgeReserves | null {
   if (pegHealthy && supply > custody * WEI_PER_SAT) return null;
   return { wfairSupplyWei, fairCustodySats, snapshotAt, pegHealthy };
 }
+
+/** What the website API serves: the bridge's figures plus how current they are. */
+export interface ServedBridgeReserves extends BridgeReserves {
+  /** True when the bridge did not answer the latest refresh and this is an older read. */
+  stale: boolean;
+  /** When the website last read the snapshot from the bridge. */
+  checkedAt: string;
+}
+
+/**
+ * Reads the website API's response. An older API that does not report
+ * freshness yields `stale: false` and a `checkedAt` equal to the snapshot time.
+ */
+export function parseServedBridgeReserves(body: unknown): ServedBridgeReserves | null {
+  const reserves = parseBridgeReserves(body);
+  if (!reserves) return null;
+  const { stale, checkedAt } = (body ?? {}) as Record<string, unknown>;
+  const checked = timestamp.safeParse(checkedAt);
+  return {
+    ...reserves,
+    stale: stale === true,
+    checkedAt: checked.success ? checked.data : reserves.snapshotAt,
+  };
+}

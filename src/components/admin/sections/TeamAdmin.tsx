@@ -295,7 +295,7 @@ export default function TeamAdmin() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-md border border-border/40 p-4">
             <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Socials
             </div>
@@ -403,8 +403,7 @@ export default function TeamAdmin() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-foreground">Team</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {members.length} {members.length === 1 ? 'member' : 'members'} · powers the public
             /company/team page.
           </p>

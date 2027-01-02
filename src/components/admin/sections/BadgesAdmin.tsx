@@ -43,8 +43,7 @@ export default function BadgesAdmin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-foreground">Badges</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Award and manage user badges</p>
+      <p className="text-sm text-muted-foreground">Award and manage user badges</p>
 
       {/* Badge catalog */}
       <div className="mt-6">
@@ -53,7 +52,7 @@ export default function BadgesAdmin() {
           {badgeIds.map((id) => {
             const badge = BADGE_DEFINITIONS[id];
             return (
-              <div key={id} className="rounded-xl border border-border p-3">
+              <div key={id} className="rounded-md border border-border/40 p-3">
                 <div className="flex items-center gap-2">
                   <Avatar
                     initials={badge.name.charAt(0)}
@@ -139,7 +138,7 @@ export default function BadgesAdmin() {
               return (
                 <div
                   key={b.badgeId}
-                  className="flex items-center justify-between rounded-xl border border-border p-3"
+                  className="flex items-center justify-between rounded-md border border-border/40 p-3"
                 >
                   <div className="flex items-center gap-3">
                     <Avatar

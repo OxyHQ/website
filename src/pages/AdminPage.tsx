@@ -149,192 +149,35 @@ function SiteAdminPage() {
 
   return (
     <Routes>
-      <Route index element={<Navigate to="settings" replace />} />
-      <Route
-        path="settings"
-        element={
-          <AdminLayout>
-            <SiteSettingsAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="seo"
-        element={
-          <AdminLayout>
-            <SeoAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="hero"
-        element={
-          <AdminLayout>
-            <HeroAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="pages"
-        element={
-          <AdminLayout>
-            <PagesAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="products"
-        element={
-          <AdminLayout>
-            <ProductsAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="incidents"
-        element={
-          <AdminLayout>
-            <IncidentsAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="categories"
-        element={
-          <AdminLayout>
-            <CategoriesAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="newsroom"
-        element={
-          <AdminLayout>
-            <NewsroomAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="courses"
-        element={
-          <AdminLayout>
-            <CoursesAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="resources"
-        element={
-          <AdminLayout>
-            <ResourcesAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="help"
-        element={
-          <AdminLayout>
-            <HelpAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="pricing"
-        element={
-          <AdminLayout>
-            <PricingAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="testimonials"
-        element={
-          <AdminLayout>
-            <TestimonialsAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="changelog"
-        element={
-          <AdminLayout>
-            <ChangelogAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="team"
-        element={
-          <AdminLayout>
-            <TeamAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="locales"
-        element={
-          <AdminLayout>
-            <LocalesAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="backup"
-        element={
-          <AdminLayout>
-            <BackupAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="comments"
-        element={
-          <AdminLayout>
-            <CommentsAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="features"
-        element={
-          <AdminLayout>
-            <FeaturesAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="repos"
-        element={
-          <AdminLayout>
-            <ReposAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="badges"
-        element={
-          <AdminLayout>
-            <BadgesAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="referrals"
-        element={
-          <AdminLayout>
-            <ReferralsAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route
-        path="media"
-        element={
-          <AdminLayout>
-            <MediaAdmin />
-          </AdminLayout>
-        }
-      />
-      <Route path="*" element={<Navigate to="settings" replace />} />
+      {/* One shell for every section, so moving between sections keeps the
+          sidebar, its scroll and its collapsed state instead of remounting them. */}
+      <Route element={<AdminLayout />}>
+        <Route index element={<Navigate to="settings" replace />} />
+        <Route path="settings" element={<SiteSettingsAdmin />} />
+        <Route path="seo" element={<SeoAdmin />} />
+        <Route path="hero" element={<HeroAdmin />} />
+        <Route path="pages" element={<PagesAdmin />} />
+        <Route path="products" element={<ProductsAdmin />} />
+        <Route path="incidents" element={<IncidentsAdmin />} />
+        <Route path="categories" element={<CategoriesAdmin />} />
+        <Route path="newsroom" element={<NewsroomAdmin />} />
+        <Route path="courses" element={<CoursesAdmin />} />
+        <Route path="resources" element={<ResourcesAdmin />} />
+        <Route path="help" element={<HelpAdmin />} />
+        <Route path="pricing" element={<PricingAdmin />} />
+        <Route path="testimonials" element={<TestimonialsAdmin />} />
+        <Route path="changelog" element={<ChangelogAdmin />} />
+        <Route path="team" element={<TeamAdmin />} />
+        <Route path="locales" element={<LocalesAdmin />} />
+        <Route path="backup" element={<BackupAdmin />} />
+        <Route path="comments" element={<CommentsAdmin />} />
+        <Route path="features" element={<FeaturesAdmin />} />
+        <Route path="repos" element={<ReposAdmin />} />
+        <Route path="badges" element={<BadgesAdmin />} />
+        <Route path="referrals" element={<ReferralsAdmin />} />
+        <Route path="media" element={<MediaAdmin />} />
+        <Route path="*" element={<Navigate to="settings" replace />} />
+      </Route>
     </Routes>
   );
 }

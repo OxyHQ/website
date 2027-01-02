@@ -16,6 +16,7 @@ export const FAIRCOIN_PAGES = [
   'wallet',
   'buy',
   'bridge',
+  'bridge/deposit',
   'unwrap',
   'redeem',
   'participate',
@@ -27,7 +28,13 @@ export const FAIRCOIN_PAGES = [
  * landing (`/`) and the participation pages (`faircoin-participation-routes.ts`).
  * `redeem` is a client-side alias of `unwrap` and has no document of its own.
  */
-export const FAIRCOIN_APP_DOCUMENT_PAGES = ['wallet', 'buy', 'bridge', 'unwrap'] as const;
+export const FAIRCOIN_APP_DOCUMENT_PAGES = [
+  'wallet',
+  'buy',
+  'bridge',
+  'bridge/deposit',
+  'unwrap',
+] as const;
 
 function isFaircoinPage(value: string | undefined): value is (typeof FAIRCOIN_PAGES)[number] {
   return FAIRCOIN_PAGES.some((page) => page === value);
@@ -47,9 +54,11 @@ export function faircoinLegacyTarget(pathname: string): string | null {
   const segments = pathname.split('/').filter(Boolean);
   const locale = SUPPORTED_LOCALES.find((code) => code === segments[0]);
   if (locale) segments.shift();
-  if (segments.shift() !== 'faircoin' || segments.length > 1) return null;
-  const [page] = segments;
-  if (page !== undefined && !isFaircoinPage(page)) return null;
+  if (segments.shift() !== 'faircoin') return null;
+  // A page name can span two segments (`bridge/deposit`); anything that is not
+  // exactly one is an asset or a path that is not ours.
+  const page = segments.join('/');
+  if (page !== '' && !isFaircoinPage(page)) return null;
   const apex = page ? `/${page}/` : '/';
   const keepsLocale = locale && locale !== DEFAULT_LOCALE && hasFaircoinTranslation(apex, locale);
   return `${keepsLocale ? `/${locale}` : ''}${apex}`;
