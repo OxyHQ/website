@@ -311,7 +311,7 @@ function DepositStep({
   return (
     <div className="flex flex-col gap-4" data-deposit-result>
       <div className="rounded-[16px] bg-background p-4 sm:p-5">
-        <h2 className="text-sm font-normal tracking-normal text-muted-foreground ![font-family:inherit]">
+        <h2 className="text-sm font-normal !tracking-normal text-muted-foreground ![font-family:inherit]">
           {copy.depositTitle}
         </h2>
         <div className="mt-3 flex flex-col items-center gap-3">
