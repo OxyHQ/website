@@ -92,10 +92,10 @@ they say about a post; `prerender.ts` checks that the bundle also writes the
 same bytes for every post and locale the build writes, and fails the build if it
 does not. The shell the document is built on is `app-shell.html`, in both.
 
-What stays out of the edge: the sitemap and `newsroom.xml`. `sitemap-pages.xml`
-lists every route of the site, and only the build knows the others, so a post
-published after the deploy appears there at the next deploy. The document
-itself is complete for whoever requests it; only the announcement waits.
+What stays out of the edge: `newsroom.xml`, which is a build artifact and gains
+a post at the next deploy. The sitemap is not: `sitemap-newsroom.xml` is written
+per request (see [Sitemaps](#sitemaps-and-llms-fulltxt)), so a post published
+after the deploy is announced as soon as it is published, not at the next deploy.
 
 **Never add a `200` rewrite to `_redirects` over a prefix that has documents.**
 `scripts/seo-contract.test.ts` fails on any `200` rule in that file at all.
@@ -242,13 +242,48 @@ JSON-LD types against `dist/`.
 
 ## Sitemaps and llms-full.txt
 
-`/sitemap.xml` is an index over `sitemap-pages.xml` and `sitemap-docs.xml`
-(`/developers/docs/*`). Every URL has a `lastmod` from the content itself: the
-CMS's or newsroom's `updatedAt`, the MDX file's last commit, the page's content
-modules (`scripts/route-sources.ts`), or, for synced docs, the source
-repository's history (`_synced/lastmod.json`). Checkouts are shallow, so
+`/sitemap.xml` is an index over `sitemap-pages.xml`, `sitemap-docs.xml`
+(`/developers/docs/*`) and `sitemap-newsroom.xml`. The first two are written by
+the build from the route list it renders. Every URL has a `lastmod` from the
+content itself: the CMS's or newsroom's `updatedAt`, the MDX file's last commit,
+the page's content modules (`scripts/route-sources.ts`), or, for synced docs, the
+source repository's history (`_synced/lastmod.json`). Checkouts are shallow, so
 `scripts/git-dates.ts` reads history from a blob-less clone under
 `node_modules/.git-history`. Never use the build time.
+
+**The Newsroom is the exception, and it is not built.** Articles are CMS data
+that changes between deploys, and a sitemap frozen at build time listed none
+published since (the climate-2050 article and its `/es/` version were missing for
+that reason). `functions/sitemap-newsroom.xml.ts` writes `sitemap-newsroom.xml`
+when it is asked for:
+
+- It reads `GET /api/newsroom-sitemap`: every post with `status = 'published'`,
+  its `publishedAt`, `updatedAt` and translations, in pages of up to 500 walked
+  by `_id` cursor, so a post published mid-read is neither repeated nor skipped.
+  The endpoint takes no session and has no parameter that widens the filter, so
+  a draft cannot reach the file; unpublishing removes the post within the cache.
+- `scripts/newsroom-sitemap.ts` decides the content, and is pure. The listing
+  (`/newsroom/`) and each article are listed, and each translation is its own
+  `<url>` with the reciprocal `xhtml:link` alternates. A translation is listed
+  only if the post has one (a row with a title) into a locale that
+  `/api/locales` says is `translationReady`: the conditions the edge renderer and
+  the build's mirrors use, so a URL here is a document in that language.
+- `lastmod` is the post's `updatedAt`, else its `publishedAt`, moved later by an
+  edit to a translation that is listed. The listing takes the newest article's.
+  The index gives this child no `lastmod`: its URLs carry their own.
+- One edge location keeps the file for 5 minutes (the API endpoint for 60 s).
+- It fails closed: any API failure is a 503 that is not cached, never a shorter
+  file, which a crawler would read as "these articles were removed". A file over
+  50,000 URLs (about 16,000 articles at three languages) throws for the same
+  reason; split the child, in `SITEMAP_CHILDREN`'s style, before then.
+- The build leaves `/newsroom` and `/newsroom/*` out of `sitemap-pages.xml`
+  (`isNewsroomPath`), so no URL is in two files, and `link-audit` and
+  `seo-dist-guard` read only the built children. fairco.in has no Newsroom and
+  gets a 404 for the file.
+
+To check it live: fetch `/sitemap.xml`, then `/sitemap-newsroom.xml`, and compare
+the `<loc>`s with `GET https://website-api.oxy.so/api/newsroom?view=full&limit=50`
+(`translatedLocales` is the list of locales per post).
 
 `/llms-full.txt` is `public/llms.txt` followed by the headings and prose of the
 product pages listed in `scripts/llms-full.ts`, taken from their rendered HTML.
